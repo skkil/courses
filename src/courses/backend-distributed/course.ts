@@ -1,0 +1,110 @@
+import type { Course } from "../types";
+
+const course: Course = {
+  slug: "backend-distributed",
+  code: "DSYS 600",
+  title: "Production Backend and Distributed Systems: From First Principles to Research",
+  en: "Production Backend and Distributed Systems",
+  tagline:
+    "From a single HTTP handler to Raft, Spanner-style transactions and multi-region operations, and on to research worth submitting to OSDI or SOSP.",
+  description:
+    "A year-long course that takes a student who can write a web endpoint to the level of a researcher in distributed systems. The first half builds and operates a real production backend: request paths, concurrency, performance modeling, APIs, data, caching, queues and streams, resilience, security, observability, SRE, containers, orchestration, delivery and cost. The second half builds a replicated, sharded, transactional store from scratch: system models, time, replication, consistency, failure detection, CRDTs, Paxos, Raft and its relatives, Byzantine fault tolerance, sharding, distributed transactions, geo-distribution, coordination avoidance and stream processing, then testing, formal methods and the anatomy of large-scale failures. Every week has a lab that grows one of two projects and ends with open research questions; the final part turns those questions into a paper.",
+  level: "Starts at upper-level undergraduate; ends at PhD research level",
+  language: "English",
+  status: "active",
+  prerequisites: [
+    "Comfortable programming in one systems or backend language (Go is used in the labs; Rust, Java or C++ work with small changes)",
+    "Data structures and algorithms at the level of a standard undergraduate course",
+    "Basic operating systems: processes, threads, virtual memory, files, sockets",
+    "Basic networking: IP, TCP and UDP at the level of an introductory course",
+    "Linux shell, git, and Docker at a beginner level",
+    "Discrete probability (for queueing and tail-latency analysis); the rest is taught when needed",
+  ],
+  outcomes: [
+    "Design, build and operate a multi-tenant backend service with explicit SLOs, and defend every design decision with measurements.",
+    "Predict latency and capacity from queueing models, then measure them without fooling yourself.",
+    "Make a service correct under retries, partial failure and concurrency: idempotency, outbox, sagas, isolation levels, and overload control.",
+    "Run the full production toolchain: observability, burn-rate alerting, incident response, containers, Kubernetes controllers, canary deployment and capacity planning.",
+    "Define and test consistency models precisely, and implement replication, failure detection, Paxos, Raft, sharding, two-phase commit and MVCC from scratch.",
+    "Read and critique the canonical and current literature (Lamport to the latest OSDI/SOSP/NSDI), and explain how production systems such as Spanner, Kafka, FoundationDB and Dynamo make their tradeoffs.",
+    "Find bugs with deterministic simulation, linearizability checking and TLA+ model checking.",
+    "Turn an open problem into a research question, evaluate it rigorously, and write a paper suitable for a top systems venue.",
+  ],
+  parts: [
+    { key: "P0", title: "Orientation", en: "Orientation", blurb: "The map of the field, the two projects you grow all year, and how to read papers and run experiments." },
+    { key: "P1", title: "Foundations: One Request, One Machine", en: "Foundations", blurb: "The request path, server concurrency, queueing theory and tail latency, API contracts, data access, and caching." },
+    { key: "P2", title: "Building Production Services", en: "Building Services", blurb: "Queues and the outbox, logs and streaming, service boundaries and sagas, resilience under overload, security, and performance engineering." },
+    { key: "P3", title: "Operating in Production", en: "Operations", blurb: "Observability, SRE practice, containers, cluster orchestration, safe delivery, and capacity and cost." },
+    { key: "P4", title: "Distributed Systems Foundations", en: "Foundations of Distribution", blurb: "System models and impossibility, time and clocks, replication, consistency models, failure detection, broadcast and CRDTs. Project B begins." },
+    { key: "P5", title: "Consensus and Coordination", en: "Consensus", blurb: "Paxos, Raft in full, the wider consensus family, coordination services and locks, and Byzantine fault tolerance." },
+    { key: "P6", title: "Distributed Data", en: "Distributed Data", blurb: "Sharding, distributed transactions, globally distributed databases, multi-region design, coordination avoidance, and stream processing." },
+    { key: "P7", title: "Correctness and Reliability at Scale", en: "Reliability at Scale", blurb: "Deterministic simulation and Jepsen-style testing, formal methods, how large systems fail, cloud infrastructure design, and the production capstone." },
+    { key: "P8", title: "Research", en: "Research", blurb: "Pick a problem from your research gaps, evaluate it rigorously, run the study, and write the paper." },
+  ],
+  projects: [
+    {
+      key: "A",
+      name: "Project A · Tally",
+      en: "Project A · Tally (production backend)",
+      blurb:
+        "A multi-tenant double-entry ledger and payments API that must never lose or duplicate money. It starts as one Go service with Postgres and grows a cache, an outbox and event stream, sagas, overload control, authorization, full telemetry, SLOs, containers, a Kubernetes operator, canary delivery, multi-region failover and cells. It is where production lessons become measurable.",
+      milestones: [
+        { week: 1, text: "First HTTP service with measured request-path costs" },
+        { week: 3, text: "Open-loop load generator with HDR histograms" },
+        { week: 4, text: "OpenAPI contract and idempotency keys" },
+        { week: 5, text: "Double-entry ledger schema; write skew found and fixed" },
+        { week: 7, text: "Transactional outbox and reliable webhooks" },
+        { week: 8, text: "CDC into a log and rebuildable projections" },
+        { week: 10, text: "Deadlines, retry budgets, breakers and load shedding under overload" },
+        { week: 13, text: "End-to-end OpenTelemetry instrumentation" },
+        { week: 14, text: "SLOs with burn-rate alerts and a first game day" },
+        { week: 16, text: "Kubernetes deployment and a tenant operator" },
+        { week: 17, text: "GitOps with automated canary analysis" },
+        { week: 34, text: "Three-region deployment with measured RPO and RTO" },
+        { week: 40, text: "Cells with shuffle sharding" },
+        { week: 41, text: "Design doc, readiness review and full game day" },
+      ],
+    },
+    {
+      key: "B",
+      name: "Project B · Strata",
+      en: "Project B · Strata (distributed store from scratch)",
+      blurb:
+        "A replicated, sharded, transactional key-value store written from scratch on a deterministic simulated network. It grows from an RPC layer to clocks, replication, a linearizability checker, membership, CRDTs, Paxos, Raft with snapshots and reconfiguration, a lock service, sharding, two-phase commit, MVCC, a full simulation-testing harness and a TLA+ specification. It is where distributed systems theory becomes code that has survived millions of simulated failures.",
+      milestones: [
+        { week: 19, text: "Deterministic simulated network with seeded replay" },
+        { week: 20, text: "Lamport, vector and hybrid logical clocks" },
+        { week: 21, text: "Primary-backup and Dynamo-style quorum replication" },
+        { week: 22, text: "Linearizability checking with Porcupine" },
+        { week: 23, text: "SWIM membership and fencing tokens" },
+        { week: 25, text: "Paxos and Multi-Paxos" },
+        { week: 26, text: "Raft election and log replication" },
+        { week: 27, text: "Linearizable KV on Raft with snapshots and membership changes" },
+        { week: 31, text: "Sharding with a replicated shard controller" },
+        { week: 32, text: "Two-phase commit across shards" },
+        { week: 33, text: "MVCC with HLC timestamps" },
+        { week: 37, text: "Full deterministic simulation test harness" },
+        { week: 38, text: "TLA+ specification and trace validation" },
+      ],
+    },
+    {
+      key: "R",
+      name: "Research Track",
+      en: "Research Track",
+      blurb:
+        "Every lecture ends with marked open questions; the notes tab collects what you write in them. In the last part you turn them into one research question, reproduce prior work, evaluate your idea on Project A or B (or a simulator built from them), and write a paper aimed at OSDI, SOSP, NSDI or EuroSys.",
+      milestones: [
+        { week: 0, text: "Research notebook and the habit of logging open questions" },
+        { week: 42, text: "Reproduce a recent result and write a proposal" },
+        { week: 43, text: "Evaluation plan and harness" },
+        { week: 44, text: "Full study" },
+        { week: 45, text: "Paper draft, mock review and talk" },
+      ],
+    },
+  ],
+  resources: [],
+  scripts: [],
+  extraPages: [],
+};
+
+export default course;
