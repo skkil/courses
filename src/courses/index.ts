@@ -13,8 +13,8 @@ export function getCourse(slug: string): Course {
 
 export const site = {
   name: "skkil courses",
-  tagline: "직접 만들며 배우는 대학원 수준의 과정들",
+  tagline: "Graduate-depth courses you learn by building",
   description:
-    "하나의 분야를 바닥에서부터 연구 수준까지 가르치는 과정 모음입니다. 각 과정은 주차별 강의, 실습, 프로젝트, 연구 빈칸으로 이루어집니다.",
+    "Courses that take one field from first principles to the research frontier. Each course is weekly lectures, labs, long-running projects, problem sets and open research questions.",
   repo: "https://github.com/skkil/courses",
 };

@@ -50,13 +50,13 @@ const lectureIndex = kind === "page"
   ? (await courseLectures(course.slug)).filter((l) => l.data.gap).map((l) => ({ id: lectureId(l), href: lectureHref(l), week: l.data.week, title: l.data.title }))
   : [];
 const pad = (n: number) => String(n).padStart(2, "0");
-const title = kind === "lecture" ? `${d.week}주차 · ${d.title}` : d.title;
+const title = kind === "lecture" ? `Week ${d.week} · ${d.title}` : d.title;
 ---
 <CourseLayout course={course} title={`${title} · ${course.title}`} description={d.summary} current={kind === "lecture" ? slug : slug} scripts={kind === "lecture" || d.scripts}>
   {kind === "lecture" ? (
     <main class="wrap">
       <div class="lec" data-lecture={slug}>
-        <nav class="lec-nav" aria-label="주차 목록">
+        <nav class="lec-nav" aria-label="Weeks">
           {course.parts.map((p) => {
             const ls = lectures.filter((l) => l.data.part === p.key);
             return ls.length ? (
@@ -83,32 +83,32 @@ const title = kind === "lecture" ? `${d.week}주차 · ${d.title}` : d.title;
           <p class="lec-summary">{d.summary}</p>
           {(d.lab || d.gap) && (
             <div class="lec-meta">
-              {d.topics.length > 0 && <div><span>핵심 개념</span>{d.topics.join(", ")}</div>}
+              {d.topics.length > 0 && <div><span>Key ideas</span>{d.topics.join(", ")}</div>}
               {d.lab && <div><span>Lab</span>{d.lab}</div>}
-              {d.gap && <div><span>연구 빈칸</span>{d.gap}</div>}
+              {d.gap && <div><span>Open problem</span>{d.gap}</div>}
             </div>
           )}
           {toc.length > 2 && (
-            <details class="lec-mobile-toc"><summary>이 강의의 절</summary>{toc.map((t) => <a href={`#${t.id}`}>{t.text}</a>)}</details>
+            <details class="lec-mobile-toc"><summary>In this lecture</summary>{toc.map((t) => <a href={`#${t.id}`}>{t.text}</a>)}</details>
           )}
           {d.status === "planned" && (
-            <div class="planned-note"><b>아직 쓰는 중인 주차입니다.</b> 아래는 다룰 내용의 윤곽입니다. 공개되면 강의 계획에 '공개'로 표시됩니다.</div>
+            <div class="planned-note"><b>This week is still being written.</b> Below is its outline. It will show as Published in the syllabus when it is ready.</div>
           )}
           <div class="prose">
             <Content />
           </div>
           {d.status !== "planned" && (
-            <label class="done"><input type="checkbox" id="donebox" /> 이 주차를 마쳤어요</label>
+            <label class="done"><input type="checkbox" id="donebox" /> I finished this week</label>
           )}
-          <nav class="lec-foot" aria-label="이전, 다음 주차">
-            {prev && <a href={lectureHref(prev)}><span>← {prev.data.week}주차</span>{prev.data.title}</a>}
-            {next && <a class="next" href={lectureHref(next)}><span>{next.data.week}주차 →</span>{next.data.title}</a>}
+          <nav class="lec-foot" aria-label="Previous and next week">
+            {prev && <a href={lectureHref(prev)}><span>← Week {prev.data.week}</span>{prev.data.title}</a>}
+            {next && <a class="next" href={lectureHref(next)}><span>Week {next.data.week} →</span>{next.data.title}</a>}
           </nav>
         </article>
 
         {toc.length > 1 && (
-          <aside class="lec-toc" aria-label="이 강의의 절">
-            <div class="h">이 강의의 절</div>
+          <aside class="lec-toc" aria-label="In this lecture">
+            <div class="h">In this lecture</div>
             {toc.map((t) => <a href={`#${t.id}`}>{t.text}</a>)}
           </aside>
         )}

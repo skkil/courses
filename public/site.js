@@ -16,10 +16,10 @@
   const fire = () => document.dispatchEvent(new Event("hwchange"));
 
   function copyText(text, btn, label) {
-    if (!navigator.clipboard) { btn.textContent = "직접 선택하세요"; return; }
+    if (!navigator.clipboard) { btn.textContent = "Select and copy"; return; }
     navigator.clipboard.writeText(text).then(
-      () => { btn.textContent = "복사됨"; setTimeout(() => (btn.textContent = label), 1400); },
-      () => { btn.textContent = "직접 선택하세요"; }
+      () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = label), 1400); },
+      () => { btn.textContent = "Select and copy"; }
     );
   }
 
@@ -30,8 +30,8 @@
     pre.replaceWith(wrap);
     wrap.append(pre);
     const b = document.createElement("button");
-    b.type = "button"; b.className = "copy"; b.textContent = "복사";
-    b.addEventListener("click", () => copyText(pre.innerText, b, "복사"));
+    b.type = "button"; b.className = "copy"; b.textContent = "Copy";
+    b.addEventListener("click", () => copyText(pre.innerText, b, "Copy"));
     wrap.append(b);
   }
 
@@ -44,15 +44,15 @@
     const k = g.dataset.gap;
     const ta = document.createElement("textarea");
     const st = document.createElement("div");
-    ta.placeholder = "내 가설, 관찰, 다음에 해 볼 실험…";
-    ta.setAttribute("aria-label", "연구 빈칸 메모");
+    ta.placeholder = "Your hypothesis, what you observed, the next experiment…";
+    ta.setAttribute("aria-label", "Notes on this open problem");
     ta.value = store.get("note." + k, "");
     st.className = "saved";
     let t;
     ta.addEventListener("input", () => {
       clearTimeout(t);
       t = setTimeout(() => {
-        st.textContent = store.set("note." + k, ta.value) ? "이 브라우저에 저장됨" : "저장이 막혀 있습니다. 내용을 따로 복사해 두세요.";
+        st.textContent = store.set("note." + k, ta.value) ? "Saved in this browser" : "This browser blocks saving. Copy your note somewhere else.";
       }, 400);
     });
     g.append(ta, st);
@@ -72,7 +72,7 @@
   // Progress marks on the syllabus, the lecture sidebar and the overview.
   const done = store.get("done", {});
   for (const el of document.querySelectorAll("[data-done-for]")) {
-    if (done[el.dataset.doneFor]) { el.textContent = "마침"; el.classList.add("ready"); }
+    if (done[el.dataset.doneFor]) { el.textContent = "Done"; el.classList.add("ready"); }
   }
   for (const el of document.querySelectorAll("[data-progress]")) {
     const ids = el.dataset.progress.split(",").filter(Boolean);
@@ -80,7 +80,7 @@
     const bar = el.querySelector("i");
     if (bar) bar.style.width = ids.length ? (100 * n) / ids.length + "%" : "0";
     const label = document.querySelector(`[data-progress-label="${el.id}"]`);
-    if (label) label.textContent = `${ids.length}개 중 ${n}개 마침`;
+    if (label) label.textContent = `${n} of ${ids.length} done`;
   }
 
   // Research notes page: gathers every blank you filled in, in lecture order.
@@ -95,12 +95,12 @@
       }
     }
     notesRoot.innerHTML = items.length
-      ? items.map(({ l, v }) => `<div class="pan"><div class="kicker"><a href="${esc(l.href)}">${esc(l.week)}주차 · ${esc(l.title)}</a></div><p style="white-space:pre-wrap;margin:0">${esc(v)}</p></div>`).join("")
-      : `<div class="pan"><p style="margin:0">아직 적은 노트가 없습니다. 강의 안의 점선 상자(연구 빈칸)에 적으면 여기에 모입니다.</p></div>`;
+      ? items.map(({ l, v }) => `<div class="pan"><div class="kicker"><a href="${esc(l.href)}">Week ${esc(l.week)} · ${esc(l.title)}</a></div><p style="white-space:pre-wrap;margin:0">${esc(v)}</p></div>`).join("")
+      : `<div class="pan"><p style="margin:0">No notes yet. Write in the open-problem boxes inside the lectures and they collect here.</p></div>`;
     const cp = document.getElementById("notes-copy");
     if (cp) cp.addEventListener("click", () => {
-      const md = items.map(({ l, v }) => `## ${l.week}주차 ${l.title}\n\n${v}\n`).join("\n");
-      copyText(md || "(노트 없음)", cp, "Markdown으로 복사");
+      const md = items.map(({ l, v }) => `## Week ${l.week}: ${l.title}\n\n${v}\n`).join("\n");
+      copyText(md || "(no notes)", cp, "Copy as Markdown");
     });
   }
 
@@ -112,10 +112,15 @@
       const hw = Object.assign({}, C.hwDefaults, store.get("hw", null) || {});
       hwRoot.innerHTML = `<div class="hwf">${Object.keys(C.hwMeta).map((k) => {
         const m = C.hwMeta[k];
-        return `<label>${esc(m[0])} (${esc(m[1])})<input type="number" step="any" min="0" id="hw-${k}" value="${esc(hw[k])}"><span class="src">${esc(m[2])} · 기본값 ${esc(C.hwDefaults[k])}</span></label>`;
+        return `<label>${esc(m[0])} (${esc(m[1])})<input type="number" step="any" min="0" id="hw-${k}" value="${esc(hw[k])}"><span class="src">${esc(m[2])} · default ${esc(C.hwDefaults[k])}</span></label>`;
       }).join("")}</div>
-      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center"><button type="button" id="hw-reset">기본값으로</button><span class="small muted" id="hw-msg"></span></div>`;
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center">${(C.hwPresets || []).map((p, i) => `<button type="button" data-preset="${i}">${esc(p.name)}</button>`).join("")}<button type="button" id="hw-reset">Reset to defaults</button><span class="small muted" id="hw-msg"></span></div>`;
       for (const k of Object.keys(C.hwMeta)) document.getElementById("hw-" + k).addEventListener("input", save);
+      hwRoot.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
+        const p = C.hwPresets[+b.dataset.preset];
+        for (const k of Object.keys(C.hwMeta)) if (p.values[k] != null) document.getElementById("hw-" + k).value = p.values[k];
+        save();
+      }));
       document.getElementById("hw-reset").addEventListener("click", () => { store.set("hw", null); draw(); fire(); });
     };
     const save = () => {
@@ -125,8 +130,8 @@
         hw[k] = v > 0 ? v : C.hwDefaults[k];
       }
       document.getElementById("hw-msg").textContent = store.set("hw", hw)
-        ? "저장됨. 이 브라우저에만 저장됩니다."
-        : "이 브라우저는 저장을 막고 있어, 페이지를 닫으면 값이 사라집니다.";
+        ? "Saved. Values stay in this browser only."
+        : "This browser blocks saving; values will be lost when you close the page.";
       fire();
     };
     draw();

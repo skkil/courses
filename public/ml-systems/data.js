@@ -1,25 +1,25 @@
-/* Course data: hardware defaults, model presets, syllabus. Rendered by app.js. */
+/* Course data for the ML Serving Systems calculators: hardware defaults and presets, model presets. */
 window.COURSE = {
   updated: "2026-12-11",
-  /* Your laptop (ThinkPad P16 Gen 2). spec = from vendor pages, est = estimate to replace with Lab 3 measurements. */
-  hwDefaults: {
-    gpuBW: 192,   // GB/s  RTX 1000 Ada Laptop, GDDR6 96-bit 16 Gbps (spec)
-    gpuF: 40,     // TFLOPS effective FP16 tensor (est)
-    cpuBW: 64,    // GB/s  DDR5-4000 x 2 channels, theoretical (Lenovo PSREF: 2-DIMM configs run at 4000)
-    cpuF: 1.0,    // TFLOPS FP32 AVX2, all cores (est)
-    pcie: 25,     // GB/s  PCIe 4.0 x16 practical H2D (est; x8 link would be ~12)
-    vram: 6,      // GB
-    ram: 64       // GB
-  },
+  /* Default machine: the entry tier below. Every calculator reads these values; a student replaces
+     them with their own measurements from Week 4. */
+  hwDefaults: { gpuBW: 272, gpuF: 45, cpuBW: 89.6, cpuF: 1.0, pcie: 12, vram: 8, ram: 32 },
   hwMeta: {
-    gpuBW: ["GPU 메모리 대역폭", "GB/s", "스펙"],
-    gpuF: ["GPU 실효 FP16 연산", "TFLOPS", "추정"],
-    cpuBW: ["CPU DRAM 대역폭", "GB/s", "이론값"],
-    cpuF: ["CPU 실효 연산 (AVX2)", "TFLOPS", "추정"],
-    pcie: ["PCIe 호스트→GPU", "GB/s", "추정"],
-    vram: ["VRAM", "GB", "스펙"],
-    ram: ["시스템 RAM", "GB", "스펙"]
+    gpuBW: ["Accelerator memory bandwidth", "GB/s", "datasheet peak"],
+    gpuF: ["Accelerator effective FP16/BF16 throughput", "TFLOPS", "estimate"],
+    cpuBW: ["CPU DRAM bandwidth", "GB/s", "theoretical"],
+    cpuF: ["CPU effective throughput (SIMD)", "TFLOPS", "estimate"],
+    pcie: ["Host-to-accelerator transfer", "GB/s", "estimate"],
+    vram: ["Accelerator memory", "GB", "datasheet"],
+    ram: ["System memory", "GB", "typical"]
   },
+  /* Typical machines. Sources and assumptions are on the Hardware page. */
+  hwPresets: [
+    { name: "Entry: 8 GB consumer GPU", values: { gpuBW: 272, gpuF: 45, cpuBW: 89.6, cpuF: 1.0, pcie: 12, vram: 8, ram: 32 } },
+    { name: "Workstation: 24 GB GPU", values: { gpuBW: 1008, gpuF: 150, cpuBW: 89.6, cpuF: 1.5, pcie: 25, vram: 24, ram: 64 } },
+    { name: "Apple Silicon: unified memory", values: { gpuBW: 273, gpuF: 9, cpuBW: 273, cpuF: 1.0, pcie: 273, vram: 48, ram: 64 } },
+    { name: "Cloud: H100 SXM 80 GB", values: { gpuBW: 3350, gpuF: 700, cpuBW: 300, cpuF: 3.0, pcie: 50, vram: 80, ram: 1024 } }
+  ],
   /* Architecture presets (from each model's config.json). */
   models: {
     llama8b: { name: "Llama-3.1-8B", L: 32, d: 4096, h: 32, kvh: 8, hd: 128, ffn: 14336, vocab: 128256, tied: false },

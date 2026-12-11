@@ -11,5 +11,8 @@ export async function courseLectures(course: string): Promise<Lecture[]> {
   return all.sort((a, b) => a.data.week - b.data.week);
 }
 
-export const statusLabel: Record<string, string> = { ready: "공개", draft: "초안", planned: "준비 중" };
-export const projectLabel: Record<string, string> = { A: "프로젝트 A", B: "프로젝트 B", R: "연구" };
+export const statusLabel: Record<string, string> = { ready: "Published", draft: "Draft", planned: "In preparation" };
+// Short labels for the project chips. A course may use any single-letter keys; R always means the research track.
+export const projectLabel: Record<string, string> = new Proxy({ R: "Research" } as Record<string, string>, {
+  get: (t, k: string) => t[k] ?? `Project ${k}`,
+});

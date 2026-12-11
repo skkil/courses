@@ -15,8 +15,8 @@ const { course, title, description, current, scripts = false } = Astro.props;
 const pages = (await getCollection("pages", (p) => p.data.course === course.slug)).sort((a, b) => a.data.order - b.data.order);
 const isLecture = /^w\d+$/.test(current);
 const tabs = [
-  { href: url(course.slug), label: "개요", key: "overview" },
-  { href: url(`${course.slug}/syllabus`), label: "강의 계획", key: "syllabus" },
+  { href: url(course.slug), label: "Overview", key: "overview" },
+  { href: url(`${course.slug}/syllabus`), label: "Syllabus", key: "syllabus" },
   ...pages.map((p) => ({ href: url(`${course.slug}/${p.id.split("/").pop()}`), label: p.data.tab, key: p.id.split("/").pop()! })),
 ];
 ---
@@ -26,7 +26,7 @@ const tabs = [
       <span class="code">{course.code}</span>
       <a class="title" href={url(course.slug)}>{course.title}</a>
       <div class="en">{course.en}</div>
-      <nav class="tabs" aria-label="과정 메뉴">
+      <nav class="tabs" aria-label="Course menu">
         {tabs.map((t) => (
           <a href={t.href} aria-current={t.key === current || (isLecture && t.key === "syllabus") ? "page" : undefined}>{t.label}</a>
         ))}
