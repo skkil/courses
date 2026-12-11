@@ -1,0 +1,47 @@
+---
+import CourseLayout from "../../layouts/Course.astro";
+import { courses, getCourse } from "../../courses";
+import { courseLectures, lectureHref, lectureId, statusLabel, projectLabel } from "../../lib/lectures";
+
+export function getStaticPaths() {
+  return courses.filter((c) => c.status === "active").map((c) => ({ params: { course: c.slug } }));
+}
+const course = getCourse(Astro.params.course!);
+const lectures = await courseLectures(course.slug);
+---
+<CourseLayout course={course} title={`강의 계획 · ${course.title}`} current="syllabus">
+  <main class="wrap">
+    <div class="read" style="padding-top:32px">
+      <h1>강의 계획</h1>
+      <p class="lede">주차마다 강의 하나, Lab 하나, 연구 빈칸 하나입니다. 공개된 주차는 눌러서 열고, 준비 중인 주차도 무엇을 다룰지 미리 볼 수 있습니다.</p>
+    </div>
+    {course.parts.map((p, i) => (
+      <section class="part" id={p.key.toLowerCase()} style={`--c:var(--p${i})`}>
+        <div class="part-head">
+          <span class="pk">{p.key}</span>
+          <h2>{p.title}</h2>
+          <span class="en">{p.en}</span>
+          <p>{p.blurb}</p>
+        </div>
+        <ol class="weeks">
+          {lectures.filter((l) => l.data.part === p.key).map((l) => (
+            <li>
+              <a class={`wk ${l.data.status}`} href={lectureHref(l)}>
+                <span class="no">W{String(l.data.week).padStart(2, "0")}</span>
+                <div>
+                  <div class="t">{l.data.title}</div>
+                  <div class="s">{l.data.summary}</div>
+                  <div class="tags">
+                    {l.data.projects.map((k) => <span class={`chip p${k.toLowerCase()}`}>{projectLabel[k] ?? k}</span>)}
+                    {l.data.topics.slice(0, 4).map((t) => <span class="chip">{t}</span>)}
+                  </div>
+                </div>
+                <span class={`st ${l.data.status === "ready" ? "ready" : ""}`} data-done-for={l.data.status === "ready" ? lectureId(l) : undefined}>{statusLabel[l.data.status]}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </main>
+</CourseLayout>

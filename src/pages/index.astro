@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { courses, site } from "../courses";
+import { url } from "../lib/url";
+
+const lectures = await getCollection("lectures");
+const stats = Object.fromEntries(
+  courses.map((c) => {
+    const ls = lectures.filter((l) => l.data.course === c.slug);
+    return [c.slug, { total: ls.length, ready: ls.filter((l) => l.data.status === "ready").length }];
+  })
+);
+---
+<Base title={site.name} active="hub">
+  <main class="wrap">
+    <section class="hero">
+      <h1>바닥부터 연구까지, 직접 만들며 배우는 과정</h1>
+      <p class="lede">{site.description} 강의는 Claude와 함께 한 주씩 쓰고, 출처를 확인한 뒤 이 저장소에 올립니다.</p>
+    </section>
+
+    <div class="section-title">열린 과정</div>
+    <div class="course-list">
+      {courses.filter((c) => c.status === "active").map((c) => (
+        <a class="course-card" href={url(c.slug)}>
+          <div>
+            <span class="code">{c.code}</span>
+            <h2>{c.title}</h2>
+            <p>{c.tagline}</p>
+          </div>
+          <span class="go">과정 열기 →</span>
+          <div class="meta">
+            <span>{c.en}</span>
+            <span>{stats[c.slug].total}주 구성 · {stats[c.slug].ready}주 공개</span>
+            <span>{c.level}</span>
+          </div>
+        </a>
+      ))}
+      {courses.filter((c) => c.status === "planned").map((c) => (
+        <div class="course-card soon">
+          <div><span class="code">{c.code}</span><h2>{c.title}</h2><p>{c.tagline}</p></div>
+          <span class="go muted">준비 중</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="section-title">이 사이트의 과정은 이렇게 생겼습니다</div>
+    <div class="cards">
+      <div class="card"><h3>주차별 강의</h3><p class="muted small">한 주에 한 강의. 직관, 정확한 모델, 숫자, 그리고 손으로 확인하는 Lab 순서로 갑니다.</p></div>
+      <div class="card"><h3>이어지는 프로젝트</h3><p class="muted small">Lab은 따로 놀지 않고 한 학기짜리 프로젝트에 한 조각씩 쌓입니다.</p></div>
+      <div class="card"><h3>연구 빈칸</h3><p class="muted small">강의마다 아직 답이 없는 질문을 남깁니다. 적은 메모는 연구 노트로 모이고, 마지막에 연구 프로젝트가 됩니다.</p></div>
+    </div>
+  </main>
+</Base>

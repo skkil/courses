@@ -1,0 +1,129 @@
+---
+import CourseLayout from "../../layouts/Course.astro";
+import { getCollection, render } from "astro:content";
+import { courses, getCourse } from "../../courses";
+import { courseLectures, lectureHref, lectureId, statusLabel, projectLabel } from "../../lib/lectures";
+import { url } from "../../lib/url";
+
+export async function getStaticPaths() {
+  const active = courses.filter((c) => c.status === "active").map((c) => c.slug);
+  const lectures = await getCollection("lectures", (l) => active.includes(l.data.course));
+  const pages = await getCollection("pages", (p) => active.includes(p.data.course));
+  return [
+    ...lectures.map((l) => ({ params: { course: l.data.course, slug: l.id.split("/").pop() }, props: { kind: "lecture", entry: l } })),
+    ...pages.map((p) => ({ params: { course: p.data.course, slug: p.id.split("/").pop() }, props: { kind: "page", entry: p } })),
+  ];
+}
+
+const { kind, entry } = Astro.props as any;
+const course = getCourse(Astro.params.course!);
+const slug = Astro.params.slug!;
+const { Content, headings } = await render(entry);
+
+// Table of contents: Markdown headings plus raw-HTML <h2 id="..."> headings.
+const toc: { id: string; text: string }[] = headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text }));
+for (const m of (entry.body ?? "").matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)) {
+  toc.push({ id: m[1], text: m[2].replace(/<[^>]+>/g, "") });
+}
+if (toc.length > 1 && kind === "lecture") {
+  // keep document order: raw and markdown headings may interleave
+  const body = entry.body ?? "";
+  toc.sort((a, b) => {
+    const pa = body.indexOf(`id="${a.id}"`) >= 0 ? body.indexOf(`id="${a.id}"`) : body.indexOf(a.text);
+    const pb = body.indexOf(`id="${b.id}"`) >= 0 ? body.indexOf(`id="${b.id}"`) : body.indexOf(b.text);
+    return pa - pb;
+  });
+}
+
+let lectures: any[] = [], prev: any, next: any, partIndex = 0, part: any;
+if (kind === "lecture") {
+  lectures = await courseLectures(course.slug);
+  const i = lectures.findIndex((l) => lectureId(l) === slug);
+  prev = lectures[i - 1];
+  next = lectures[i + 1];
+  partIndex = course.parts.findIndex((p) => p.key === entry.data.part);
+  part = course.parts[partIndex];
+}
+const d = entry.data;
+// The notes page lists the gaps of every lecture, so pages carry a small lecture index.
+const lectureIndex = kind === "page"
+  ? (await courseLectures(course.slug)).filter((l) => l.data.gap).map((l) => ({ id: lectureId(l), href: lectureHref(l), week: l.data.week, title: l.data.title }))
+  : [];
+const pad = (n: number) => String(n).padStart(2, "0");
+const title = kind === "lecture" ? `${d.week}주차 · ${d.title}` : d.title;
+---
+<CourseLayout course={course} title={`${title} · ${course.title}`} description={d.summary} current={kind === "lecture" ? slug : slug} scripts={kind === "lecture" || d.scripts}>
+  {kind === "lecture" ? (
+    <main class="wrap">
+      <div class="lec" data-lecture={slug}>
+        <nav class="lec-nav" aria-label="주차 목록">
+          {course.parts.map((p) => {
+            const ls = lectures.filter((l) => l.data.part === p.key);
+            return ls.length ? (
+              <Fragment>
+                <div class="ph">{p.title}</div>
+                {ls.map((l) => (
+                  <a href={lectureHref(l)} class={l.data.status === "planned" ? "planned" : ""} aria-current={lectureId(l) === slug ? "page" : undefined}>
+                    <span class="n">{pad(l.data.week)}</span><span>{l.data.title}</span>
+                  </a>
+                ))}
+              </Fragment>
+            ) : null;
+          })}
+        </nav>
+
+        <article>
+          <div class="kicker" style={`--c:var(--p${partIndex})`}>
+            <span class="pk">W{pad(d.week)}</span>
+            <span>{part?.title}</span>
+            {d.projects.map((k: string) => <span class={`chip p${k.toLowerCase()}`}>{projectLabel[k] ?? k}</span>)}
+            {d.status !== "ready" && <span class="chip">{statusLabel[d.status]}</span>}
+          </div>
+          <h1>{d.title}</h1>
+          <p class="lec-summary">{d.summary}</p>
+          {(d.lab || d.gap) && (
+            <div class="lec-meta">
+              {d.topics.length > 0 && <div><span>핵심 개념</span>{d.topics.join(", ")}</div>}
+              {d.lab && <div><span>Lab</span>{d.lab}</div>}
+              {d.gap && <div><span>연구 빈칸</span>{d.gap}</div>}
+            </div>
+          )}
+          {toc.length > 2 && (
+            <details class="lec-mobile-toc"><summary>이 강의의 절</summary>{toc.map((t) => <a href={`#${t.id}`}>{t.text}</a>)}</details>
+          )}
+          {d.status === "planned" && (
+            <div class="planned-note"><b>아직 쓰는 중인 주차입니다.</b> 아래는 다룰 내용의 윤곽입니다. 공개되면 강의 계획에 '공개'로 표시됩니다.</div>
+          )}
+          <div class="prose">
+            <Content />
+          </div>
+          {d.status !== "planned" && (
+            <label class="done"><input type="checkbox" id="donebox" /> 이 주차를 마쳤어요</label>
+          )}
+          <nav class="lec-foot" aria-label="이전, 다음 주차">
+            {prev && <a href={lectureHref(prev)}><span>← {prev.data.week}주차</span>{prev.data.title}</a>}
+            {next && <a class="next" href={lectureHref(next)}><span>{next.data.week}주차 →</span>{next.data.title}</a>}
+          </nav>
+        </article>
+
+        {toc.length > 1 && (
+          <aside class="lec-toc" aria-label="이 강의의 절">
+            <div class="h">이 강의의 절</div>
+            {toc.map((t) => <a href={`#${t.id}`}>{t.text}</a>)}
+          </aside>
+        )}
+      </div>
+    </main>
+  ) : (
+    <main class="wrap">
+      <div class={d.wide ? "" : "read"} style="padding-top:32px">
+        <h1>{d.title}</h1>
+        {d.summary && <p class="lede">{d.summary}</p>}
+        <div class="prose">
+          <Content />
+        </div>
+        <script type="application/json" id="lecture-index" set:html={JSON.stringify(lectureIndex)}></script>
+      </div>
+    </main>
+  )}
+</CourseLayout>

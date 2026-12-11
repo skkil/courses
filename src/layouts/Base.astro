@@ -1,0 +1,50 @@
+---
+import "../styles/global.css";
+import { site } from "../courses";
+import { url } from "../lib/url";
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: "hub" | "course";
+}
+const { title, description = site.description, active } = Astro.props;
+const full = title === site.name ? title : `${title} · ${site.name}`;
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
+    <script is:inline>
+      // Site-wide helpers: one storage wrapper that never throws.
+      window.SITE = {
+        get(k, d) { try { const v = localStorage.getItem("skc." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+        set(k, v) { try { localStorage.setItem("skc." + k, JSON.stringify(v)); return true; } catch { return false; } },
+      };
+    </script>
+  </head>
+  <body>
+    <header class="site-top">
+      <div class="in">
+        <a class="brand" href={url()}><span class="mark">sk</span>{site.name}</a>
+        <nav aria-label="사이트">
+          <a href={url()} aria-current={active === "hub" ? "page" : undefined}>과정 목록</a>
+          <a href={site.repo}>GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>{site.name} · {site.tagline}</span>
+        <span>내용 수정 제안은 <a href={site.repo}>GitHub 저장소</a>로 보내 주세요.</span>
+      </div>
+    </footer>
+  </body>
+</html>
