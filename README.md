@@ -14,6 +14,7 @@ src/
     <slug>/course.ts           one course: parts, projects, outcomes, resources
   content/
     lectures/<slug>/           one Markdown file per week: w00.md, w01.md, ...
+    units/<slug>/wNN/          optional: a week split into video-sized lessons, lab problems and exercises
     pages/<slug>/              the course's extra tabs (projects, research, notes, ...)
   pages/                       routes: hub, course overview, syllabus, lectures and pages
   layouts/, styles/, lib/      shared layouts, styles and helpers
@@ -44,6 +45,14 @@ Common blocks:
 - `<div class="lens">…</div>` an engineer's view aside, `<div class="callout">…</div>` a callout,
 - `<div class="qz">…</div>` a quiz, `<ul class="reads">…</ul>` an annotated reading list,
 - `<details>` for worked solutions.
+
+## Weeks split into video-sized units
+
+A week can be split into short units, each one page and one video: lessons (`lNN-<slug>.md`, 5 to 10 minutes, one idea each), lab problems (`labNN-<slug>.md`, one hands-on problem with steps and a worked solution) and exercises (`exNN-<slug>.md`, one pen-and-paper problem with hints and a worked solution). Put them in `src/content/units/<slug>/wNN/`. Each is served at `/<slug>/wNN/<file>/`, and the week page (`wNN.md`) then shows the list of units at the top and keeps the overview: objectives, prerequisites, how to take the week, open problems, quiz and reading list.
+
+Unit frontmatter: `course`, `week`, `kind` (`lesson` | `lab` | `exercise`), `order` (1, 2, ... within its kind), `title`, `minutes`, `summary`, and optionally `covers` (what the unit teaches), `needs` (for labs: hardware, files, time), `chapters` (the video outline, `- { t: "1:30", title: "..." }`, also usable as YouTube chapters), `recap` (sentences shown in a Recap box) and `video` (a YouTube video id; the page embeds it, and shows a "Video in production" note until it is set).
+
+In a lab or exercise, a `## Worked solution` section is folded behind a "Show the worked solution" button. Extra blocks for units: `<div class="keyidea">`, `<div class="expect">` (what you should see after a step), `<div class="pitfall">`. Links from a unit page are one level deeper: other weeks are `../../wNN/`, tabs `../../hardware/`, sibling units `../l02-<slug>/`, the week page `../`.
 
 ## Running locally
 

@@ -36,4 +36,25 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { lectures, pages };
+// Video-sized units of a week, under src/content/units/<course-slug>/wNN/<file>.md.
+// A week that has units shows them as its lessons, lab problems and exercises,
+// each on its own page at /<course>/wNN/<file>/. Weeks without units are unchanged.
+const units = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/units" }),
+  schema: z.object({
+    course: z.string(),
+    week: z.number(),
+    kind: z.enum(["lesson", "lab", "exercise"]),
+    order: z.number(),
+    title: z.string(),
+    minutes: z.number(),
+    summary: z.string(),
+    covers: z.array(z.string()).default([]),
+    needs: z.array(z.string()).default([]),
+    chapters: z.array(z.object({ t: z.string(), title: z.string() })).default([]),
+    recap: z.array(z.string()).default([]),
+    video: z.string().optional(),
+  }),
+});
+
+export const collections = { lectures, pages, units };

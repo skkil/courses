@@ -1,0 +1,142 @@
+---
+// One video-sized unit of a week: a lesson, a lab problem or an exercise.
+import CourseLayout from "../../../layouts/Course.astro";
+import { getCollection, render } from "astro:content";
+import { courses, getCourse } from "../../../courses";
+import { courseLectures, lectureHref, lectureId } from "../../../lib/lectures";
+import { weekUnits, unitHref, unitId, unitKey, unitWeek, unitCode, unitShort, kinds, kindLabel, fmtMinutes } from "../../../lib/units";
+import { url } from "../../../lib/url";
+
+export async function getStaticPaths() {
+  const active = courses.filter((c) => c.status === "active").map((c) => c.slug);
+  const units = await getCollection("units", (u) => active.includes(u.data.course));
+  return units.map((u) => ({ params: { course: u.data.course, slug: u.id.split("/")[1], unit: u.id.split("/").pop() }, props: { entry: u } }));
+}
+
+const { entry } = Astro.props as any;
+const course = getCourse(Astro.params.course!);
+const d = entry.data;
+const week = unitWeek(entry);
+const { Content, headings } = await render(entry);
+
+const lectures = await courseLectures(course.slug);
+const li = lectures.findIndex((l) => lectureId(l) === week);
+const lecture = lectures[li];
+const nextLecture = lectures[li + 1];
+const units = await weekUnits(course.slug, week);
+const i = units.findIndex((u) => u.id === entry.id);
+const prev = units[i - 1];
+const next = units[i + 1];
+const sameKind = units.filter((u) => u.data.kind === d.kind);
+const pos = sameKind.findIndex((u) => u.id === entry.id) + 1;
+const partIndex = course.parts.findIndex((p) => p.key === lecture?.data.part);
+const pad = (n: number) => String(n).padStart(2, "0");
+const toc = headings.filter((h) => h.depth === 2);
+const title = `${unitCode(entry)} · ${d.title}`;
+const label = kindLabel[d.kind];
+---
+<CourseLayout course={course} title={`${title} · ${course.title}`} description={d.summary} current={week} scripts={true}>
+  <main class="wrap">
+    <div class="lec unit" data-lecture={unitKey(entry)}>
+      <nav class="lec-nav unit-nav" aria-label={`Week ${d.week}`}>
+        <a class="up" href={lectureHref(lecture)}><span class="n">W{pad(d.week)}</span><span>{lecture?.data.title}<small>Week overview</small></span></a>
+        {kinds.map((k) => {
+          const us = units.filter((u) => u.data.kind === k.key);
+          return us.length ? (
+            <Fragment>
+              <div class="ph">{k.plural}</div>
+              {us.map((u) => (
+                <a href={unitHref(u)} aria-current={u.id === entry.id ? "page" : undefined}>
+                  <span class="n">{unitShort(u)}</span>
+                  <span>{u.data.title}<small><span data-done-for={unitKey(u)}>{fmtMinutes(u.data.minutes)}</span></small></span>
+                </a>
+              ))}
+            </Fragment>
+          ) : null;
+        })}
+      </nav>
+
+      <article>
+        <a class="crumb" href={lectureHref(lecture)}>← Week {d.week}: {lecture?.data.title}</a>
+        <div class="kicker" style={`--c:var(--p${partIndex})`}>
+          <span class="pk">W{pad(d.week)}</span>
+          <span>{label} {pos} of {sameKind.length}</span>
+          <span class="chip">{fmtMinutes(d.minutes)}</span>
+        </div>
+        <h1><span class="ucode">{unitShort(entry)}</span> {d.title}</h1>
+        <p class="lec-summary">{d.summary}</p>
+
+        {d.video ? (
+          <div class="video"><iframe src={`https://www.youtube-nocookie.com/embed/${d.video}`} title={d.title} loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        ) : (
+          <div class="video-soon"><i aria-hidden="true"></i><div><b>Video in production</b><span>The notes on this page are the complete {label.toLowerCase()}. The video will follow the outline {d.chapters.length ? "on the right" : "below"}.</span></div></div>
+        )}
+
+        {(d.covers.length > 0 || d.needs.length > 0) && (
+          <div class="unit-box">
+            {d.covers.length > 0 && (
+              <div><div class="h">{d.kind === "lesson" ? "In this lesson" : "In this problem"}</div><ul>{d.covers.map((c: string) => <li>{c}</li>)}</ul></div>
+            )}
+            {d.needs.length > 0 && (
+              <div><div class="h">What you need</div><ul>{d.needs.map((c: string) => <li>{c}</li>)}</ul></div>
+            )}
+          </div>
+        )}
+
+        {d.chapters.length > 0 && (
+          <details class="lec-mobile-toc"><summary>Video outline</summary>{d.chapters.map((c: any) => <span class="chap"><b>{c.t}</b>{c.title}</span>)}</details>
+        )}
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {d.recap.length > 0 && (
+          <div class="recap"><div class="h">Recap</div><ul>{d.recap.map((r: string) => <li>{r}</li>)}</ul></div>
+        )}
+
+        <label class="done"><input type="checkbox" id="donebox" /> I finished this {label.toLowerCase()}</label>
+
+        <nav class="lec-foot" aria-label="Previous and next">
+          {prev ? <a href={unitHref(prev)}><span>← {unitCode(prev)}</span>{prev.data.title}</a> : <a href={lectureHref(lecture)}><span>← Week {d.week} overview</span>{lecture?.data.title}</a>}
+          {next ? <a class="next" href={unitHref(next)}><span>{unitCode(next)} →</span>{next.data.title}</a>
+            : nextLecture ? <a class="next" href={lectureHref(nextLecture)}><span>Week {nextLecture.data.week} →</span>{nextLecture.data.title}</a> : null}
+        </nav>
+      </article>
+
+      <aside class="lec-toc" aria-label="Video outline">
+        {d.chapters.length > 0 ? (
+          <Fragment>
+            <div class="h">Video outline</div>
+            {d.chapters.map((c: any) => <span class="chap"><b>{c.t}</b>{c.title}</span>)}
+          </Fragment>
+        ) : toc.length > 1 ? (
+          <Fragment>
+            <div class="h">On this page</div>
+            {toc.map((t) => <a href={`#${t.slug}`}>{t.text}</a>)}
+          </Fragment>
+        ) : null}
+        {d.chapters.length > 0 && toc.length > 1 && (
+          <Fragment>
+            <div class="h" style="margin-top:18px">On this page</div>
+            {toc.map((t) => <a href={`#${t.slug}`}>{t.text}</a>)}
+          </Fragment>
+        )}
+      </aside>
+    </div>
+  </main>
+  <script is:inline>
+    // Fold the worked solution so learners try the problem first. Without JS it stays visible.
+    for (const h of document.querySelectorAll(".unit .prose h2")) {
+      if (!/^(worked-)?solution/.test(h.id)) continue;
+      const box = document.createElement("details");
+      box.className = "sol";
+      const s = document.createElement("summary");
+      s.textContent = "Show the worked solution";
+      box.append(s);
+      let n = h.nextElementSibling;
+      while (n && n.tagName !== "H2") { const x = n.nextElementSibling; box.append(n); n = x; }
+      h.after(box);
+    }
+  </script>
+</CourseLayout>

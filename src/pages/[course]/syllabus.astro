@@ -2,12 +2,21 @@
 import CourseLayout from "../../layouts/Course.astro";
 import { courses, getCourse } from "../../courses";
 import { courseLectures, lectureHref, lectureId, statusLabel, projectLabel } from "../../lib/lectures";
+import { courseUnits, unitWeek, fmtMinutes } from "../../lib/units";
 
 export function getStaticPaths() {
   return courses.filter((c) => c.status === "active").map((c) => ({ params: { course: c.slug } }));
 }
 const course = getCourse(Astro.params.course!);
 const lectures = await courseLectures(course.slug);
+const units = await courseUnits(course.slug);
+// "8 lessons · 7 problems · 2 h 10 min" for weeks split into video-sized units
+const unitLine = (id: string) => {
+  const us = units.filter((u) => unitWeek(u) === id);
+  if (!us.length) return "";
+  const n = us.filter((u) => u.data.kind === "lesson").length;
+  return `${n} lessons · ${us.length - n} problems · ${fmtMinutes(us.reduce((a, u) => a + u.data.minutes, 0))} of video`;
+};
 ---
 <CourseLayout course={course} title={`Syllabus · ${course.title}`} current="syllabus">
   <main class="wrap">
@@ -31,6 +40,7 @@ const lectures = await courseLectures(course.slug);
                 <div>
                   <div class="t">{l.data.title}</div>
                   <div class="s">{l.data.summary}</div>
+                  {unitLine(lectureId(l)) && <div class="uline">{unitLine(lectureId(l))}</div>}
                   <div class="tags">
                     {l.data.projects.map((k) => <span class={`chip p${k.toLowerCase()}`}>{projectLabel[k] ?? k}</span>)}
                     {l.data.topics.slice(0, 4).map((t) => <span class="chip">{t}</span>)}

@@ -4,6 +4,7 @@ import { getCollection, render } from "astro:content";
 import { courses, getCourse } from "../../courses";
 import { courseLectures, lectureHref, lectureId, statusLabel, projectLabel } from "../../lib/lectures";
 import { url } from "../../lib/url";
+import { weekUnits, unitHref, unitKey, unitShort, kinds, fmtMinutes, plural } from "../../lib/units";
 
 export async function getStaticPaths() {
   const active = courses.filter((c) => c.status === "active").map((c) => c.slug);
@@ -36,6 +37,10 @@ if (toc.length > 1 && kind === "lecture") {
 }
 
 let lectures: any[] = [], prev: any, next: any, partIndex = 0, part: any;
+// A week split into video-sized units shows them as a list at the top of the week page.
+const units = kind === "lecture" ? await weekUnits(entry.data.course, slug) : [];
+const unitMinutes = (k: string) => units.filter((u) => u.data.kind === k).reduce((a, u) => a + u.data.minutes, 0);
+if (units.length) toc.unshift({ id: "units", text: "Lessons and problems" });
 if (kind === "lecture") {
   lectures = await courseLectures(course.slug);
   const i = lectures.findIndex((l) => lectureId(l) === slug);
@@ -90,6 +95,31 @@ const title = kind === "lecture" ? `Week ${d.week} · ${d.title}` : d.title;
           )}
           {toc.length > 2 && (
             <details class="lec-mobile-toc"><summary>In this lecture</summary>{toc.map((t) => <a href={`#${t.id}`}>{t.text}</a>)}</details>
+          )}
+          {units.length > 0 && (
+            <section class="units" id="units">
+              <h2>This week, one video at a time</h2>
+              <p class="units-lede">{plural(units.filter((u) => u.data.kind === "lesson").length, "lesson", "lessons")}, then {plural(units.filter((u) => u.data.kind !== "lesson").length, "problem", "problems")} with worked solutions. Take them in order; each page is one short video and its notes.</p>
+              {kinds.map((k) => {
+                const us = units.filter((u) => u.data.kind === k.key);
+                return us.length ? (
+                  <div class={`ugroup ug-${k.key}`}>
+                    <div class="ugh"><b>{k.plural}</b><span>{us.length} · {fmtMinutes(unitMinutes(k.key))}</span></div>
+                    <ol class="ulist">
+                      {us.map((u) => (
+                        <li>
+                          <a href={unitHref(u)}>
+                            <span class="no">{unitShort(u)}</span>
+                            <span class="tt"><b>{u.data.title}</b><small>{u.data.summary}</small></span>
+                            <span class="mm" data-done-for={unitKey(u)}>{fmtMinutes(u.data.minutes)}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ) : null;
+              })}
+            </section>
           )}
           {d.status === "planned" && (
             <div class="planned-note"><b>This week is still being written.</b> Below is its outline. It will show as Published in the syllabus when it is ready.</div>
