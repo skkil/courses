@@ -1,0 +1,123 @@
+import type { Course } from "../types";
+
+const course: Course = {
+  slug: "game-servers",
+  code: "GSN 600",
+  title: "Game Server Development and Networking",
+  en: "Game Servers and Networking: From Sockets to Research",
+  tagline:
+    "From a single UDP packet to a live multiplayer service with millions of players, and from there to open research problems in networked games.",
+  description:
+    "A deep course on how real-time multiplayer games work over imperfect networks, and how the servers behind them are built and run. It starts at the physics of latency and the sockets API, goes down into the kernel packet path, io_uring and kernel bypass, builds a secure reliable transport over UDP, then a deterministic authoritative game server with client prediction, interpolation, lag compensation and rollback. It scales that to large worlds with interest management and spatial sharding, defends it against cheating and attacks, and runs it as a live service with matchmaking, fleet orchestration, persistence and operations. Every week ends with a lab that grows one of two running projects and with open research questions; the final part turns those questions into a research project aimed at a top venue.",
+  level: "Starts at upper-undergraduate systems level; ends at the frontier of current research",
+  language: "English",
+  status: "active",
+  prerequisites: [
+    "Comfortable programming in C or C++ (the labs use C++20; Rust is accepted for Project A with noted equivalents)",
+    "An operating systems course or equivalent: processes, threads, virtual memory, system calls",
+    "Linux command line and git; a Linux machine or virtual machine with at least 4 cores and root access",
+    "Basic probability and statistics (means, variance, percentiles); linear algebra for 2D/3D vectors",
+    "No prior networking or game development experience is assumed",
+  ],
+  outcomes: [
+    "Explain, measure and budget every millisecond between a player's input and its effect on another player's screen.",
+    "Write high-performance Linux network servers with epoll, io_uring and AF_XDP, and reason about tail latency on many cores.",
+    "Design and implement a secure, congestion-aware, reliable transport over UDP and compare it against QUIC, ENet and GameNetworkingSockets.",
+    "Build a deterministic authoritative game server with client prediction, reconciliation, interpolation, lag compensation and rollback, and quantify the fairness trade-offs of each.",
+    "Scale state replication to thousands of entities and many servers with delta compression, interest management and spatial sharding.",
+    "Threat-model a multiplayer game, implement server-side cheat defenses and DDoS filtering, and evaluate detection with honest error rates.",
+    "Operate a session-based game as a live service: matchmaking and skill rating, fleet orchestration on Kubernetes, persistence, observability and load testing.",
+    "Formulate an open research question in networked games, evaluate it with reproducible experiments, and write it up for a peer-reviewed venue.",
+  ],
+  parts: [
+    { key: "P0", title: "Orientation", en: "Orientation", blurb: "The latency budget, the shape of the field, the two projects and the research track." },
+    { key: "P1", title: "Networks from First Principles", en: "Networks from First Principles", blurb: "Where latency, jitter and loss come from; sockets, UDP and TCP in depth; measurement, emulation and NAT traversal." },
+    { key: "P2", title: "High-Performance Server I/O", en: "High-Performance Server I/O", blurb: "Event loops, io_uring, the kernel packet path, kernel bypass, and concurrency architectures for low tail latency." },
+    { key: "P3", title: "Building a Game Transport", en: "Building a Game Transport", blurb: "Serialization and bit-packing, reliability over UDP, congestion control, secure handshakes, and QUIC and its relatives." },
+    { key: "P4", title: "Real-Time Simulation and Netcode", en: "Real-Time Simulation and Netcode", blurb: "The tick loop, determinism, prediction and reconciliation, interpolation, lag compensation, lockstep and rollback." },
+    { key: "P5", title: "Replication and World Scale", en: "Replication and World Scale", blurb: "Delta compression and prioritization, interest management, MMO architecture, spatial sharding and distributed simulation." },
+    { key: "P6", title: "Security, Cheating and Fairness", en: "Security, Cheating and Fairness", blurb: "Authoritative design against cheats, anti-cheat and detection, DDoS and abuse at the network edge." },
+    { key: "P7", title: "Live Service Backend", en: "Live Service Backend", blurb: "Matchmaking and skill rating, sessions and fleet orchestration, persistence and economies, and operating a live game." },
+    { key: "P8", title: "Research", en: "Research", blurb: "Human factors and the research frontier, research methods, and a capstone project written as a paper." },
+  ],
+  projects: [
+    {
+      key: "A",
+      name: "Project A · netlab",
+      en: "Project A · netlab: transport and measurement lab",
+      blurb:
+        "A C++20 codebase for measuring networks and building transports. It starts as a UDP probe and a network emulation harness built from Linux namespaces and netem, grows event-loop, io_uring and XDP servers, and becomes libnetlab: a secure, reliable, congestion-aware game transport that Project B runs on.",
+      milestones: [
+        { week: 2, text: "netprobe: a UDP probe that measures RTT, jitter, loss and reordering" },
+        { week: 4, text: "Emulation harness: namespaces, netem profiles and scripted, repeatable experiments" },
+        { week: 7, text: "UDP server benchmarks: epoll vs recvmmsg vs io_uring, throughput and tail latency" },
+        { week: 8, text: "XDP filter and AF_XDP echo path" },
+        { week: 10, text: "Bit-packer, quantization and a fuzzed wire format" },
+        { week: 11, text: "Reliable and unreliable channels with acks, fragmentation and RTT estimation" },
+        { week: 12, text: "Pacing and delay-based rate control" },
+        { week: 13, text: "Connect tokens, AEAD encryption and replay protection" },
+        { week: 14, text: "Head-to-head comparison against a QUIC datagram transport" },
+      ],
+    },
+    {
+      key: "B",
+      name: "Project B · arena",
+      en: "Project B · arena: authoritative multiplayer game and live service",
+      blurb:
+        "A small real-time 2D arena game with a headless, deterministic, authoritative C++ server on top of libnetlab, a thin client and a headless bot client. It gains prediction, interpolation, lag compensation, rollback, delta-compressed replication and interest management, splits across servers, survives your own cheats, and finally runs as a live service with a matchmaker, Agones fleets, persistence, dashboards and a 10,000-client load test.",
+      milestones: [
+        { week: 15, text: "Headless fixed-tick simulation with an ECS and bots" },
+        { week: 16, text: "Deterministic simulation with a desync detector" },
+        { week: 17, text: "Client prediction and server reconciliation" },
+        { week: 19, text: "Server-side rewind for hit registration, with fairness metrics" },
+        { week: 20, text: "Rollback mode for a two-player variant" },
+        { week: 22, text: "Delta compression and grid interest management with 1,000 bots" },
+        { week: 23, text: "Two servers with entity handoff across a boundary" },
+        { week: 25, text: "Cheats written and defeated" },
+        { week: 28, text: "Matchmaker with skill rating and region selection" },
+        { week: 29, text: "Game server fleet on Kubernetes with Agones" },
+        { week: 31, text: "Persistence, observability and a 10,000-client load test" },
+      ],
+    },
+    {
+      key: "R",
+      name: "Research track",
+      en: "Research Track",
+      blurb:
+        "Every week leaves open research questions. The track collects them, narrows them to one question, and ends with a paper draft and a public artifact. The research page lists six candidate directions and the venues where work like this is published.",
+      milestones: [
+        { week: 0, text: "Candidate directions and a reading map" },
+        { week: 4, text: "A reproducible measurement harness that every later experiment uses" },
+        { week: 19, text: "First fairness measurements under heterogeneous latency" },
+        { week: 24, text: "Survey of open problems in distributed game simulation" },
+        { week: 32, text: "Research question fixed and related work checked again" },
+        { week: 33, text: "Evaluation plan, pilot results and threats to validity" },
+        { week: 34, text: "Paper draft and public artifact" },
+      ],
+    },
+  ],
+  resources: [
+    { title: "Gaffer On Games: Game Networking (Glenn Fiedler)", href: "https://gafferongames.com/categories/game-networking/", kind: "blog", note: "The classic article series on game networking, physics and protocols. Read most of it during Parts 3 to 5." },
+    { title: "Building a Game Network Protocol (Glenn Fiedler)", href: "https://gafferongames.com/categories/building-a-game-network-protocol/", kind: "blog", note: "Step by step design of a UDP game protocol; the reference design for Project A." },
+    { title: "Fast-Paced Multiplayer (Gabriel Gambetta)", href: "https://www.gabrielgambetta.com/client-server-game-architecture.html", kind: "blog", note: "The clearest short introduction to prediction, reconciliation, interpolation and lag compensation, with a live demo." },
+    { title: "Source Multiplayer Networking (Valve)", href: "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking", kind: "docs", note: "How a shipped engine does ticks, snapshots, interpolation and lag compensation." },
+    { title: "Liu, Xu and Claypool, A Survey and Taxonomy of Latency Compensation Techniques for Network Computer Games", href: "https://web.cs.wpi.edu/~claypool/papers/lag-taxonomy/", kind: "paper", note: "ACM Computing Surveys, 2022. The map of the academic literature on latency compensation." },
+    { title: "Glazer and Madhav, Multiplayer Game Programming", href: "https://www.oreilly.com/library/view/multiplayer-game-programming/9780134034355", kind: "book", note: "Textbook covering sockets, replication, latency and scale for games." },
+    { title: "Ignatchenko, Development and Deployment of Multiplayer Online Games", href: "https://leanpub.com/development-and-deployment-of-multiplayer-online-games-vol1", kind: "book", note: "A multi-volume practitioner's encyclopedia of MOG architecture, from authoritative servers to databases and deployment." },
+    { title: "High Performance Browser Networking (Ilya Grigorik)", href: "https://hpbn.co/", kind: "book", note: "Free online. Excellent chapters on latency, TCP, UDP, TLS, Wi-Fi and mobile networks." },
+    { title: "Beej's Guide to Network Programming", href: "https://beej.us/guide/bgnet/", kind: "book", note: "The friendliest guide to the sockets API." },
+    { title: "Lord of the io_uring", href: "https://unixism.net/loti/", kind: "docs", note: "A practical guide to io_uring with liburing examples." },
+    { title: "Game Networking Resources (curated list)", href: "https://github.com/unitycoder/Game-Networking-Resources", kind: "docs", note: "A long community-maintained list of talks, articles and libraries." },
+    { title: "Valve GameNetworkingSockets", href: "https://github.com/ValveSoftware/GameNetworkingSockets", kind: "tool", note: "A production game transport: reliable and unreliable messages, encryption, fragmentation." },
+    { title: "GGPO", href: "https://github.com/pond3r/ggpo", kind: "tool", note: "The reference rollback networking SDK, open source since 2019." },
+    { title: "Agones", href: "https://github.com/agones-dev/agones", kind: "tool", note: "Dedicated game server hosting and scaling on Kubernetes; used in Project B's live service part." },
+  ],
+  scripts: [],
+  extraPages: [
+    { slug: "projects", label: "Projects" },
+    { slug: "research", label: "Research" },
+    { slug: "notes", label: "Research notes" },
+  ],
+};
+
+export default course;

@@ -2,9 +2,10 @@ import type { Course } from "./types";
 import mlSystems from "./ml-systems/course";
 import backendDistributed from "./backend-distributed/course";
 import computerArchitecture from "./computer-architecture/course";
+import gameServers from "./game-servers/course";
 
 // Every course on the site, in the order the hub shows them.
-export const courses: Course[] = [mlSystems, backendDistributed, computerArchitecture];
+export const courses: Course[] = [mlSystems, backendDistributed, computerArchitecture, gameServers];
 
 export function getCourse(slug: string): Course {
   const c = courses.find((x) => x.slug === slug);
