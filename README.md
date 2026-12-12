@@ -17,7 +17,7 @@ src/
     units/<slug>/wNN/          optional: a week split into video-sized lessons, lab problems and exercises
     pages/<slug>/              the course's extra tabs (projects, research, notes, ...)
   pages/                       routes: hub, course overview, syllabus, lectures and pages
-  layouts/, styles/, lib/      shared layouts, styles and helpers
+  layouts/, styles/, lib/      shared layouts, styles and helpers (lib/math.mjs: math rendering for courses that opt in)
 public/
   site.js                      shared script for every course: progress, research notes, copy buttons, hardware form
   <slug>/                      a course's own scripts, if any (for example public/ml-systems/data.js and widgets.js)
@@ -53,6 +53,18 @@ A week can be split into short units, each one page and one video: lessons (`lNN
 Unit frontmatter: `course`, `week`, `kind` (`lesson` | `lab` | `exercise`), `order` (1, 2, ... within its kind), `title`, `minutes`, `summary`, and optionally `covers` (what the unit teaches), `needs` (for labs: hardware, files, time), `chapters` (the video outline, `- { t: "1:30", title: "..." }`, also usable as YouTube chapters), `recap` (sentences shown in a Recap box) and `video` (a YouTube video id; the page embeds it, and shows a "Video in production" note until it is set).
 
 In a lab or exercise, a `## Worked solution` section is folded behind a "Show the worked solution" button. Extra blocks for units: `<div class="keyidea">`, `<div class="expect">` (what you should see after a step), `<div class="pitfall">`. Links from a unit page are one level deeper: other weeks are `../../wNN/`, tabs `../../hardware/`, sibling units `../l02-<slug>/`, the week page `../`.
+
+## Mathematics in a course
+
+A course can opt in to typeset mathematics, rendered with KaTeX at build time so pages need no math script. Today only `calculus` does. To opt in another course, add its slug to `MATH_COURSES` in `src/lib/math.mjs` and copy `public/calculus/katex/` and `public/calculus/math.css` into `public/<slug>/` (or point `CSS_HREFS` at a shared copy). The helper runs as a Sätteri plugin (`markdown.processor` in `astro.config.mjs`) and touches only Markdown files under that course's `lectures`, `pages` and `units` folders, so `$` in other courses stays plain text.
+
+In an opted-in course:
+
+- inline math is an inline code span that starts and ends with `$`, written as a dollar sign, the TeX and a dollar sign between backticks;
+- display math is a fenced code block whose language is `math`;
+- inside raw HTML boxes (labs, `<details>`, tables), write `<code>$x^2$</code>`, escaping `<`, `>` and `&` in the TeX as `&lt;`, `&gt;` and `&amp;`. This form works only inside an HTML block; in an ordinary Markdown paragraph use the backtick form.
+
+A TeX error fails the build and names the file, so a typo never reaches the site. Avoid `|` inside math in Markdown tables; use `\lvert` and `\rvert`.
 
 ## Running locally
 
