@@ -1,0 +1,520 @@
+\chapter{Whole Numbers and Primes}
+
+\begin{opening}
+Two buses leave the same stop at 8:00. One comes back every 12 minutes, the other every 18 minutes. When is the next time they leave together?
+\end{opening}
+
+\bigpicture
+
+You could answer this by writing out two timetables and looking for a match, and for buses that is a perfectly good method. It stops being good when the numbers grow. Two satellites, two machines on a factory line, or two gears with 84 and 120 teeth raise the same question with lists too long to write, so it pays to understand what the match depends on.
+
+It depends on what 12 and 18 are \emph{made of}. Every whole number above 1 can be built by multiplying primes, the numbers that cannot be broken any further, and each number has exactly one such recipe. For 12 it is $2\times2\times3$, and for 18 it is $2\times3\times3$. With the two recipes side by side, you can read off the largest number that divides both and the smallest number that both divide, and that second number is the answer for the buses. Figure~\ref{fig:1map} shows how the ideas lean on one another.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm and 9mm]
+\node[mapbox](a){\textbf{Factors, multiples}\\what divides what};
+\node[mapbox,right=of a](b){\textbf{Primes}\\numbers that\\won't break};
+\node[mapbox,right=of b](c){\textbf{Prime recipes}\\one for each number};
+\node[mapbox,below=9mm of c](e){\textbf{Least common}\\\textbf{multiple}\\things that meet again};
+\node[mapbox,left=of e](d){\textbf{Greatest common}\\\textbf{divisor}\\equal shares};
+\node[mapbox,left=of d](f){\textbf{Remainders}\\what is left over};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);\draw[maparrow](c)--(e);\draw[maparrow](c.south west)--(d.north east);
+\draw[maparrow](a)--(f);\draw[maparrow](f)--(d);
+\end{tikzpicture}
+\caption{The chapter in one picture. The prime recipes give both the greatest common divisor and the least common multiple. Remainders give a second, faster road to the first of these.}\label{fig:1map}
+\end{figure}
+
+None of this is only for schedules. Simplifying a fraction (Chapter 3) uses the greatest common divisor, adding fractions uses the least common multiple, and factoring in Chapter 9 is the same game played with letters. The primes also have a job on the internet. Multiplying two large primes takes a computer no time at all, while recovering the primes from the product can be out of reach for every computer on Earth, and some of the locks that protect web traffic rest on that difference.
+
+\section{Factors and multiples}
+
+Take 12 square tiles and lay them out as a solid rectangle. One long row works. So do 2 rows of 6 and 3 rows of 4. Rows of 5 will not work, because 12 tiles fill two of them and leave 2 tiles with nowhere to go. Those 2 are the \emph{remainder}, a word we will need often.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=4.2mm,y=4.2mm]
+\newcommand{\tiles}[4]{\foreach\i in {1,...,#3}{\foreach\j in {1,...,#4}{\draw[mbblue,fill=mbtint](#1+\i-1,#2+\j-1)rectangle++(1,1);}}}
+\tiles{0}{0}{12}{1}\node at(6,-1){\small $1\times12$};
+\tiles{14}{0}{6}{2}\node at(17,-1){\small $2\times6$};
+\tiles{22}{0}{4}{3}\node at(24,-1){\small $3\times4$};
+\tiles{28}{1}{5}{2}\foreach\i in{0,1}{\draw[mbgrey,fill=black!12](28+\i,0)rectangle++(1,1);}
+\foreach\i in{2,3,4}{\draw[mbgrey,densely dotted](28+\i,0)rectangle++(1,1);}
+\node at(30.5,-1){\small rows of 5: 2 left over};
+\end{tikzpicture}
+\caption{Twelve tiles make three rectangles. Rows of 5 leave a gap.}\label{fig:1tiles}
+\end{figure}
+
+The side lengths that worked are 1, 2, 3, 4, 6 and 12, and those are called the factors of 12.
+
+\begin{definition}{Factor and multiple}
+If $a\times k=b$ for some whole number $k$, then $a$ is a \term{factor} of $b$, and $b$ is a \term{multiple} of $a$. We also say that $a$ \emph{divides} $b$, or that $b$ is \emph{divisible} by $a$.\index{divisible}
+\end{definition}
+
+Here $a$, $b$ and $k$ stand for any whole numbers at all, which saves us from saying the same thing about 3 and 12, then 4 and 12, then 5 and 20. Chapter 5 is about this habit of letting letters stand in for numbers. For now, read a sentence with letters by putting in numbers you like: ``$3\times4=12$, so 3 is a factor of 12, and 12 is a multiple of 3.''
+
+The two words describe one fact from opposite ends. Factors of 12 are found by looking inside 12, and there are only six of them. Multiples of 12 go outward, 12, 24, 36, 48, and never stop. A \term{whole number} is one of $0,1,2,3,\ldots$, and when we list factors we leave 0 out.
+
+\begin{mistake}
+Many people say that 0 is not a multiple of 7, because it isn't in the times table they learned. It is one, because $7\times0=0$. By the same reasoning 0 is a multiple of every number. As a factor it is useless: $0\times k$ is always 0, so it can never reach 12.
+\end{mistake}
+
+\subsection*{Finding every factor}
+
+Factors come in pairs, one for each side of the rectangle. That tells you how to list them without missing any: try $1,2,3,\ldots$ in turn, write down the partner each time one works, and stop when the partners meet.
+
+\begin{example}{All the factors of 36}
+\solution
+\step{Try small numbers and write the pairs} $1\times36$, $2\times18$, $3\times12$, $4\times9$. The number 5 fails, since $5\times7=35$. Then $6\times6$.
+
+\step{Know when to stop} After $6\times6$, any new factor would be larger than 6, so its partner would have to be smaller than 6, and we have tried all of those.
+
+The factors are 1, 2, 3, 4, 6, 9, 12, 18 and 36.
+
+\checkit There are nine of them. Pairs should give an even count, but 6 is its own partner, so it is counted once.
+\end{example}
+
+Knowing when to stop saves a great deal of work. To list the factors of 10,000 you try numbers up to 100 and no further, because $100\times100=10{,}000$.
+
+\subsection*{Seeing divisibility in the digits}
+
+Some factors can be spotted from the way a number is written. The rules in Table~\ref{tab:1tests} are worth knowing by heart, and they are easier to remember once you see where they come from.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lll@{}}\toprule
+Divisible by & Test & 4,572\\\midrule
+2 & the last digit is 0, 2, 4, 6 or 8 & yes, it ends in 2\\
+5 & the last digit is 0 or 5 & no\\
+10 & the last digit is 0 & no\\
+4 & the last two digits form a multiple of 4 & yes, $72=4\times18$\\
+3 & the digits add up to a multiple of 3 & yes, $4+5+7+2=18$\\
+9 & the digits add up to a multiple of 9 & yes, 18 again\\\bottomrule
+\end{tabular}
+\caption{Six tests, tried on 4,572.}\label{tab:1tests}
+\end{table}
+
+All of them rest on one fact about sums.
+
+\begin{property}{Factors survive adding and subtracting}
+If a number divides both $a$ and $b$, then it divides $a+b$, and it divides the difference when the smaller is taken from the larger. It also divides every multiple of $a$.
+\end{property}
+
+Think of 7. If you have 5 full boxes of seven and 3 more full boxes of seven, you have 8 full boxes. Take 3 boxes away from the 5 and you have 2 full boxes. Double the 5 and you have 10. The same is true for boxes of any size, because full boxes stay full.
+
+Now look at 4,572. It is 4,570 and 2. Any number of tens is a multiple of 2, of 5 and of 10, so for those three tests only the last digit can make a difference. Splitting it as 4,500 and 72 explains the test for 4. A hundred is $4\times25$, so the 4,500 is a multiple of 4 already, and only the 72 is left to check.
+
+For 9, use the fact that 10, 100 and 1,000 are each one more than a multiple of 9. For instance $1{,}000=999+1$, so four thousands are $4\times999$ and 4 more. In the same way the five hundreds are $5\times99$ and 5 more, and the seven tens are $7\times9$ and 7 more. Collect the extras:
+\[
+4{,}572=4\times999+5\times99+7\times9+\underbrace{(4+5+7+2)}_{18}.
+\]
+The first three pieces are multiples of 9 whatever the digits are. Only the digit sum is left to check. The same line proves the test for 3, because 999, 99 and 9 are multiples of 3 too.
+
+\quickq{Can you change one digit of 7,154 to make it divisible by 9? Is there more than one way?}
+
+\section{Prime numbers}
+
+With 12 tiles you had a choice of rectangles. With 7 you don't. Seven tiles make one row of 7 and nothing else, and the same is true of 2, 3, 5, 11 and 13.
+
+\begin{definition}{Prime and composite numbers}
+A whole number greater than 1 is a \term{prime number} if its only factors are 1 and itself. A whole number greater than 1 that is not prime is a \term{composite number}, and it can be written as a product of two smaller numbers, both greater than 1.
+\end{definition}
+
+The number 1 is neither. You might expect it to be prime, since it has no factors except itself, but there is a good reason to leave it out. We are about to say that each number has \emph{one} recipe made of primes. If 1 counted as a prime, then 6 would have the recipes $2\times3$, $1\times2\times3$, $1\times1\times2\times3$, and so on for ever, all saying the same thing.
+
+\subsection*{A sieve for primes}
+
+Eratosthenes, who ran the library at Alexandria more than 2,200 years ago and made a famous estimate of the size of the Earth, is credited with a way to find primes without testing numbers one at a time. Write out the numbers from 2 to 100. Keep 2 and cross out every later multiple of 2. The next number still standing is 3; keep it and cross out its later multiples. Then 5, then 7.
+
+After 7 you can stop, and everything still standing is prime. The reason is the stopping rule from the last section. The next prime is 11, and a composite number whose smallest prime factor is 11 would be at least $11\times11=121$, which is off the board. Figure~\ref{fig:1sieve} shows the result.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=8.6mm,y=6.2mm]
+\tikzset{cell/.style={font=\small,minimum width=7.8mm,minimum height=5.4mm,inner sep=0pt}}
+\foreach\n in {1,...,100}{\pgfmathtruncatemacro\c{mod(\n-1,10)}\pgfmathtruncatemacro\r{(\n-1-\c)/10}
+ \pgfmathtruncatemacro\s{\n==1?0:((mod(\n,2)==0)?(\n==2?1:2):((mod(\n,3)==0)?(\n==3?1:3):((mod(\n,5)==0)?(\n==5?1:5):((mod(\n,7)==0)?(\n==7?1:7):1))))}
+ \ifcase\s\relax \node[cell,text=black!45]at(\c,-\r){\n};\or \node[cell,fill=mbblue,text=white,font=\small\bfseries]at(\c,-\r){\n};
+ \or \node[cell,fill=black!5,text=black!50]at(\c,-\r){\n};\or \node[cell,fill=black!17,text=black!60]at(\c,-\r){\n};
+ \or\or \node[cell,fill=mbmid!55,text=black!65]at(\c,-\r){\n};
+ \or\or \node[cell,fill=mbmid,text=black!75]at(\c,-\r){\n};\fi}
+\foreach\t/\f/\y in {removed by 2/black!5/2,removed by 3/black!17/3,removed by 5/mbmid!55/4,removed by 7/mbmid/5,prime/mbblue/1}{
+ \fill[\f](10.3,-\y-0.35)rectangle++(0.6,0.7);\node[right,font=\small]at(11,-\y){\t};}
+\end{tikzpicture}
+\caption{The sieve up to 100. The 25 dark squares are the primes, and the shading shows which prime removed each of the others first.}\label{fig:1sieve}
+\end{figure}
+
+\begin{method}{Is this number prime?}
+Try dividing by the primes $2,3,5,7,11,\ldots$ in order. Stop as soon as the prime times itself is larger than the number. If nothing has divided it by then, the number is prime.
+\end{method}
+
+\begin{example}{Testing 221 and 223}
+\solution
+\step{Decide how far to go} $13\times13=169$ and $17\times17=289$, so for both numbers the primes 2, 3, 5, 7, 11 and 13 are enough.
+
+\step{Test 221} It is odd, its digit sum is 5, and it doesn't end in 0 or 5. Dividing by 7 gives 31 with 4 over, and by 11 gives 20 with 1 over. But $13\times17=221$, so 221 is composite.
+
+\step{Test 223} The remainders on dividing by 2, 3, 5, 7, 11 and 13 are 1, 1, 3, 6, 3 and 2. None is 0, so 223 is prime.
+
+\checkit For 223, we have $13\times17=221$, which confirms the last remainder, 2.
+\end{example}
+
+People often take 51, 57, 87 and 91 for primes because they don't appear in the usual times tables. They are $3\times17$, $3\times19$, $3\times29$ and $7\times13$.
+
+\subsection*{The primes never run out}
+
+There are 25 primes below 100, 168 below 1,000 and 1,229 below 10,000. They get rarer. Do they stop? You can't settle that by looking, since there is always further to look, and it took an argument, which appears in Euclid's \emph{Elements} from around 300 BC.
+
+\begin{theorem}{There is no last prime}
+However many primes you have listed, there is another one that isn't on your list.
+\end{theorem}
+\begin{proof}
+Suppose your list is 2, 3 and 5. Multiply them together and add 1, which gives $2\times3\times5+1=31$. Dividing 31 by 2 leaves 1, because $2\times3\times5$ is a multiple of 2 and we went one past it. Dividing by 3 or by 5 also leaves 1. So no prime on the list divides 31.
+
+But some prime divides it. Either the new number is prime itself, or it breaks into smaller pieces, and the pieces break until only primes are left. Whichever prime we find that way was not on the list. Nothing here used the fact that the list was 2, 3, 5, so the same steps work for any list, however long.
+\end{proof}
+
+\begin{mistake}
+The argument does not say that the new number is always prime. With the list 2, 3, 5, 7, 11, 13 it gives $30{,}030+1=30{,}031$, and that is $59\times509$. The promise is only that its prime factors are new, and 59 and 509 are.
+\end{mistake}
+
+The search for large ones still goes on. In October 2024 a prime with 41,024,320 digits was found, the largest known at that time, and by Euclid's argument there are infinitely many beyond it.
+
+\quickq{Every prime except 2 is odd. Why can no other even number be prime?}
+
+\section{Breaking a number into primes}
+
+Take 360 and split it any way you like, say $36\times10$. Split the pieces again. Keep going until nothing will split, and you have a \emph{factor tree}\index{factor tree}.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[level distance=9mm,every node/.style={font=\small,inner sep=1.2mm},
+ leaf/.style={circle,draw=mbblue,fill=mbtint,inner sep=0.8mm},edge from parent/.style={draw=mbgrey},
+ level 1/.style={sibling distance=32mm},level 2/.style={sibling distance=16mm},level 3/.style={sibling distance=9mm},level 4/.style={sibling distance=8mm}]
+\node{360} child{node{36} child{node{4} child{node[leaf]{2}} child{node[leaf]{2}}} child{node{9} child{node[leaf]{3}} child{node[leaf]{3}}}}
+ child{node{10} child{node[leaf]{2}} child{node[leaf]{5}}};
+\begin{scope}[xshift=74mm]
+\node{360} child{node[leaf]{5}} child{node{72} child{node{8} child{node[leaf]{2}} child{node{4} child{node[leaf]{2}} child{node[leaf]{2}}}} child{node{9} child{node[leaf]{3}} child{node[leaf]{3}}}};
+\end{scope}
+\end{tikzpicture}
+\caption{Two trees for 360. The branches differ, but the leaves are the same: three 2s, two 3s and one 5.}\label{fig:1tree}
+\end{figure}
+
+Try a third tree of your own. You will end up with three 2s, two 3s and a 5 again, whatever you do on the way.
+
+\begin{theorem}{One recipe for each number}
+Every whole number greater than 1 is a prime or a product of primes. Apart from the order in which the primes are written, there is only one way to do it. This product is called the \term{prime factorization} of the number.
+\end{theorem}
+
+Half of this we have already explained: keep splitting, the pieces keep getting smaller, and the process has to end at primes. The other half says that two people who split differently must finish with the same primes. It feels obvious only because we have seen it happen so often, and it is not easy to prove. The proof comes in Volume 33, and Volume 60 visits number systems where the statement is false.
+
+Repeated primes are written with a small raised number, called the \term{exponent}, that counts them. So $2\times2\times2$ is $2^3$, read ``2 to the power 3''.\index{power} A prime that appears once has exponent 1, which is usually not written. Then
+\[360=2^3\times3^2\times5.\]
+Chapter 4 has much more to say about this notation.
+
+\begin{example}{The prime factorization of 1,260}
+\solution
+When a tree gets untidy, a ladder of divisions keeps things in order. Divide by the smallest prime that works, and repeat with the result.
+\[
+1{,}260\xrightarrow{\ \div2\ }630\xrightarrow{\ \div2\ }315\xrightarrow{\ \div3\ }105\xrightarrow{\ \div3\ }35\xrightarrow{\ \div5\ }7\xrightarrow{\ \div7\ }1
+\]
+Collect the primes you divided by: $1{,}260=2^2\times3^2\times5\times7$.
+
+\checkit $4\times9\times5\times7=36\times35=1{,}260$.
+\end{example}
+
+\subsection*{Reading factors from the recipe}
+
+Once you have the recipe for a number, its factors are there to be read. A factor of $72=2^3\times3^2$ can only be built from the primes inside 72, so it uses no 2s, one, two or three of them, and no 3s, one or two of them. Four choices for the 2s and three for the 3s give $4\times3=12$ factors, and they fit in a table.
+
+\begin{table}[H]\centering
+\begin{tabular}{@{}c|cccc@{}}
+ & no 2s & one 2 & two 2s & three 2s\\\hline
+no 3s & 1 & 2 & 4 & 8\\
+one 3 & 3 & 6 & 12 & 24\\
+two 3s & 9 & 18 & 36 & 72
+\end{tabular}
+\caption{Every factor of $72=2^3\times3^2$ appears exactly once.}\label{tab:1grid}
+\end{table}
+
+\begin{property}{Counting factors}
+To count the factors of a number, write its prime factorization, add 1 to each exponent, and multiply the results.
+\end{property}
+
+For $360=2^3\times3^2\times5^1$ that gives $4\times3\times2=24$ factors, and we never had to list them. The ``add 1'' is there because using none of a prime is also a choice.
+
+Square numbers can be recognized from their recipes. Since $36=6\times6$, whatever primes are in the first 6 are repeated in the second, so every exponent in $36=2^2\times3^2$ is even. It works backward too: when all the exponents are even, the primes can be dealt into two equal piles. So $2^4\times5^2=400$ is a square, namely $20\times20$, and 360 isn't one.
+
+\quickq{How many factors does $2^4\times7$ have? Which number is it?}
+
+\section{The greatest common divisor}
+
+You have a red ribbon 48 cm long and a blue one 36 cm long, and you want to cut both into pieces of one equal length, a whole number of centimeters, with no ribbon left over. How long can the pieces be?
+
+A piece length has to be a factor of 48 and also of 36. The factors they share are 1, 2, 3, 4, 6 and 12. Any of those would do, and the longest is 12 cm, which gives 4 red pieces and 3 blue ones.
+
+\begin{definition}{Greatest common divisor}
+Let $a$ and $b$ be whole numbers greater than 0. The largest number that divides both is their \term{greatest common divisor}, written $\gcd(a,b)$. (``Divisor'' is another word for factor.) If $\gcd(a,b)=1$, the two numbers are called \term{coprime}.
+\end{definition}
+
+So $\gcd(48,36)=12$. The numbers 8 and 15 are coprime, although neither of them is prime. Being coprime is a fact about a pair, and it says that the two have no prime in common.
+
+\subsection*{From the recipes}
+
+Write the two factorizations one above the other:
+\begin{align*}
+48&=2\times2\times2\times2\times3\\
+36&=2\times2\times\phantom{2\times2\times{}}3\times3
+\end{align*}
+A common divisor may use only what both numbers have. They share two 2s and one 3, so the greatest common divisor is $2\times2\times3=12$. In general, take each prime as many times as it appears in \emph{both}, which means the smaller of the two exponents. A prime that is missing from one of the numbers is left out. With $12=2^2\times3$ and $10=2\times5$, the 3 and the 5 drop out, one 2 is shared, and $\gcd(12,10)=2$.
+
+Three or more numbers work the same way: keep only what all of them have. Since $48=2^4\times3$, $36=2^2\times3^2$ and $30=2\times3\times5$, the greatest common divisor of the three is $2\times3=6$. You can also go two at a time, first $\gcd(48,36)=12$ and then $\gcd(12,30)=6$.
+
+\subsection*{Euclid's method: no primes needed}
+
+Breaking a large number into primes can take a very long time. There is a quicker way to find the greatest common divisor. It is in Euclid's book too, and computers still use it every day. Picture a rectangle 84 cm by 60 cm that you want to cover with equal square tiles, as large as possible. Start by cutting off the biggest squares you can.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.95mm,y=0.95mm]
+\draw[fill=mbtint,draw=mbblue](0,0)rectangle(60,60);\draw[mbgrey,densely dotted](12,0)--(12,60)(24,0)--(24,60)(36,0)--(36,60)(48,0)--(48,60)(0,12)--(60,12)(0,24)--(60,24)(0,36)--(60,36)(0,48)--(60,48);\node[fill=mbtint,inner sep=1.5pt] at(30,30){$60\times60$};
+\draw[fill=mbmid!70,draw=mbblue](60,36)rectangle(84,60);\draw[mbgrey,densely dotted](72,36)--(72,60)(60,48)--(84,48);\node[font=\small,fill=mbmid!70,inner sep=1pt]at(72,48){$24\times24$};
+\draw[fill=mbmid!70,draw=mbblue](60,12)rectangle(84,36);\draw[mbgrey,densely dotted](72,12)--(72,36)(60,24)--(84,24);\node[font=\small,fill=mbmid!70,inner sep=1pt]at(72,24){$24\times24$};
+\draw[fill=mbblue,draw=white](60,0)rectangle(72,12);\node[font=\footnotesize,white]at(66,6){$12\times12$};
+\draw[fill=mbblue,draw=white](72,0)rectangle(84,12);\node[font=\footnotesize,white]at(78,6){$12\times12$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}](0,-2)--(84,-2)node[midway,below=5pt]{\small 84};
+\draw[decorate,decoration={brace,amplitude=4pt}](-2,0)--(-2,60)node[midway,left=5pt]{\small 60};
+
+\end{tikzpicture}
+\caption{Cutting squares from an $84\times60$ rectangle. The last square to fit, $12\times12$, tiles everything before it, as the dotted lines show.}\label{fig:1euclid}
+\end{figure}
+
+One square of side 60 fits, and a strip 24 wide remains. Two squares of side 24 fit in the strip, leaving a piece 24 by 12. Two squares of side 12 finish it exactly. That last square fits a whole number of times into the 24s, therefore into the 60, therefore into the 84. So 12 cm tiles cover everything. No larger tile does, for a reason we will come to in a moment.
+
+With numbers instead of scissors, each cut is a division with remainder:
+\begin{align*}
+84&=1\times60+24\\
+60&=2\times24+12\\
+24&=2\times12+0
+\end{align*}
+
+\begin{method}{Euclid's algorithm for the greatest common divisor}\index{Euclid's algorithm}
+Divide the larger number by the smaller and keep the remainder. Then replace the pair by the smaller number and the remainder, and repeat. When the remainder is 0, the number you just divided by is the greatest common divisor.
+\end{method}
+\begin{proof}
+Look at the second line, $60=2\times24+12$. A number that divides both 60 and 24 also divides $2\times24$, and therefore the difference $60-2\times24=12$. In the other direction, a number that divides both 24 and 12 divides $2\times24+12=60$. So the pair $(60,24)$ and the pair $(24,12)$ have exactly the same common divisors, and the same greatest one. Every line works like this.
+
+The pairs get smaller, and in the end the remainder is 0. Here $24=2\times12+0$ says that 12 divides 24. Nothing larger than 12 can divide 12, so $\gcd(24,12)=12$, and that is also the greatest common divisor of the pair we started with.
+\end{proof}
+
+\begin{example}{The greatest common divisor of 1,071 and 462}
+\solution
+\step{Divide and keep the remainders}
+\begin{align*}
+1{,}071&=2\times462+147\\
+462&=3\times147+21\\
+147&=7\times21+0
+\end{align*}
+\step{Read the answer} The last number we divided by is 21, so $\gcd(1{,}071,462)=21$.
+
+\checkit $1{,}071=21\times51$ and $462=21\times22$. Since $51=3\times17$ and $22=2\times11$ share no prime, nothing larger than 21 divides both.
+\end{example}
+
+Three lines were enough for numbers above a thousand. A phone does the same for two numbers of 600 digits in a fraction of a second. Factoring numbers of that size can be beyond all the computers in the world.
+
+\quickq{Can two different prime numbers have a greatest common divisor larger than 1?}
+
+\section{The least common multiple}
+
+Back to the bus stop. The first bus leaves 12, 24, 36, 48, \ldots\ minutes after 8:00, and the second leaves after 18, 36, 54, \ldots\ minutes. The first time on both lists is 36, so they leave together again at 8:36.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.5mm,y=6mm]
+\draw[-latex](-2,0)--(80,0)node[right]{\small min};
+\foreach\t in{0,12,...,72}{\draw(\t,-0.12)--(\t,0.12);\node[below,font=\scriptsize]at(\t,-0.15){\t};\fill[mbblue](\t,0.75)circle(1.1mm);}
+\foreach\t in{0,18,...,72}{\draw[thick,fill=white](\t,1.6)circle(1.1mm);}
+\foreach\t in{18,54}{\draw(\t,-0.12)--(\t,0.12);\node[below,font=\scriptsize]at(\t,-0.15){\t};}
+\foreach\t in{0,36,72}{\draw[helper](\t,0.1)--(\t,2.3);}
+\node[left,font=\small]at(-3,0.75){every 12};\node[left,font=\small]at(-3,1.6){every 18};
+\end{tikzpicture}
+\caption{The buses meet at 0, 36 and 72 minutes, every multiple of 36.}\label{fig:1bus}
+\end{figure}
+
+\begin{definition}{Least common multiple}
+Let $a$ and $b$ be whole numbers greater than 0. The smallest number greater than 0 that is a multiple of both is their \term{least common multiple}, written $\operatorname{lcm}(a,b)$.
+\end{definition}
+
+The recipes give this one too. A common multiple of $12=2^2\times3$ and $18=2\times3^2$ has to contain two 2s, or 12 won't divide it, and two 3s, or 18 won't. Nothing more is needed, so the least common multiple is $2^2\times3^2=36$. For each prime, take the \emph{larger} of the two exponents.
+
+Compare the two rules on $12=2^2\times3$ and $18=2\times3^2$. The greatest common divisor takes one 2, and the least common multiple takes two, which together are the three 2s found in $12\times18$. It is the same with the 3s, one and two. For every prime, one rule takes the smaller exponent and the other takes the larger, so between them they use up exactly what the two numbers contain.
+
+\begin{property}{The two are linked}
+For any two whole numbers $a$ and $b$ greater than 0,
+\[\gcd(a,b)\times\operatorname{lcm}(a,b)=a\times b.\]
+\end{property}
+
+You can test it on the buses: $6\times36=216=12\times18$. The property is useful because Euclid's algorithm finds the greatest common divisor quickly, and one multiplication and one division then give the least common multiple.
+
+\begin{example}{Gears that line up}
+Two gears turn together. One has 84 teeth and the other has 120, and a dot of paint marks the pair of teeth that touch now. After how many turns of each gear do the two dots touch again?
+
+\solution
+\step{Say what has to match} The number of teeth that have gone by must be a multiple of 84 and of 120, so we want $\operatorname{lcm}(84,120)$.
+
+\step{Find the greatest common divisor} $120=1\times84+36$, then $84=2\times36+12$, then $36=3\times12+0$. It is 12.
+
+\step{Use the link} $\operatorname{lcm}(84,120)=84\times120\div12=7\times120=840$.
+
+\step{Turn teeth into turns} $840\div84=10$ turns of the small gear and $840\div120=7$ turns of the large one.
+
+\checkit 10 and 7 are coprime. If they had a common factor, the dots would have met sooner.
+\end{example}
+
+For three numbers, the rule about exponents doesn't change: take the largest exponent of each prime that appears anywhere. With $6=2\times3$, $8=2^3$ and $15=3\times5$ the least common multiple is $2^3\times3\times5=120$. The product link, however, works only for two numbers at a time.
+
+\subsection*{An example with wings}
+
+In parts of the eastern United States there are cicadas that live underground for years and come up all together, some broods every 13 years and others every 17. Both numbers are prime, so they are coprime, and the least common multiple is $13\times17=221$. In 2024 a 13-year brood and a 17-year brood came up in the same spring. The last time those two had done so was 1803.
+
+One idea in biology is that long prime cycles help the insects, because they rarely match the cycles of predators. Suppose a predator is common every 4 years. If it once matches a 12-year brood, it will meet that brood every time, but a 13-year brood would meet it only once in 52 years. Biologists still argue about whether that is the real reason.
+
+\begin{mistake}
+``Greatest'' is attached to the divisor and ``least'' to the multiple, and it is easy to mix up which one a problem wants. Ask whether the answer can be larger than the numbers you were given. If you cut things into equal shares, it can't, and you want a common divisor. If you are waiting for things to meet again, it can't be smaller than either number, and you want a common multiple.
+\end{mistake}
+
+\section{Puzzles with remainders}
+
+Most divisions don't come out even. Share 17 cookies among 5 people and each gets 3, with 2 left on the plate.
+
+\begin{property}{Division with remainder}
+For whole numbers $a$ and $b$ with $b>0$, there is exactly one pair of whole numbers $q$ and $r$ with
+\[a=b\times q+r\qquad\text{with $r$ smaller than $b$.}\]
+The number $q$ is the \term{quotient} and $r$ is the \term{remainder}.
+\end{property}
+
+The condition that $r$ is smaller than $b$ is what makes it exact. You could write $17=5\times2+7$, but then the plate still holds enough for another round. A remainder of 0 is the case we have been studying, where $b$ divides $a$.
+
+\subsection*{Counting in circles}
+
+Suppose today is a Wednesday. Which day will it be 100 days from now? Seven days bring you back to Wednesday, so full weeks can be thrown away. Since $100=7\times14+2$, only the 2 matters, and the answer is Friday.
+
+The same thought finds the last digit of a number far too large to write. Multiply 7 by itself again and again and watch only the last digits:
+\[7,\quad 49,\quad 343,\quad 2{,}401,\quad 16{,}807,\quad\ldots\]
+The last digits run 7, 9, 3, 1 and then 7 again. When you multiply a number by 7, only its last digit affects the last digit of the answer (try 43 and 2,403). So once 7 returns, the whole cycle of four must repeat. After 100 sevens we have gone round exactly 25 times, and the last digit of $7^{100}$ is 1.
+
+\subsection*{Finding a number from its leftovers}
+
+\begin{example}{The egg seller}
+A woman carries a basket of eggs to market. Counted out in twos, threes, fours, fives or sixes, there is always 1 egg left over. Counted in sevens, none is left. What is the smallest number of eggs she can have? (Versions of this puzzle are more than a thousand years old.)
+
+\solution
+\step{Remove the extra egg} With one egg taken away, the rest divides evenly by 2, 3, 4, 5 and 6. So the number of eggs is 1 more than a multiple of $\operatorname{lcm}(2,3,4,5,6)=60$.
+
+\step{Bring in the sevens} The candidates are 1, 61, 121, 181, 241, 301, \ldots\ A single egg can't be counted out in sevens. Divide the others by 7: the remainders are 5, 2, 6, 3 and 0.
+
+She has 301 eggs.
+
+\checkit $301=7\times43$, and $301=60\times5+1$.
+\end{example}
+
+When the leftovers are all different, there is no single egg to remove. You can still line up the lists.
+
+\begin{example}{Three different leftovers}
+Find the smallest number that leaves 2 when divided by 3, 3 when divided by 5, and 2 when divided by 7. This one is from a Chinese text, the \emph{Sunzi Suanjing}, written some 1,500 years ago.
+
+\solution
+\step{Start with the largest divisor} The numbers that leave 2 on division by 7 are 2, 9, 16, 23, 30, \ldots\ Starting here keeps the list short.
+
+\step{Apply the next condition} We need remainder 3 on division by 5, so the number ends in 3 or 8. The first on the list is 23.
+
+\step{Apply the last condition} $23=3\times7+2$ leaves 2. It works, and we checked every smaller candidate on the way, so 23 is the smallest.
+
+\checkit $23=5\times4+3$ and $23=7\times3+2$. Adding $3\times5\times7=105$ changes none of the remainders, so 128, 233 and 338 work as well.
+\end{example}
+
+Volume 33 turns this into a theorem that tells you exactly when such puzzles have an answer. Computers use it to do arithmetic on enormous numbers in small pieces.
+
+\quickq{A number leaves 3 when divided by 4 and 4 when divided by 5. What happens if you add 1 to it?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{45mm}L{100mm}@{}}\toprule
+If you want to & do this\\\midrule
+list all factors of a number & Try 1, 2, 3, \ldots\ and write the partners. Stop when they meet.\\[2pt]
+test whether it is prime & Divide by primes until the prime times itself is larger than the number.\\[2pt]
+count its factors & Write the prime factorization, add 1 to each exponent, multiply.\\[2pt]
+cut into equal shares & Find the greatest common divisor: smaller exponents, or Euclid's algorithm.\\[2pt]
+know when things meet again & Find the least common multiple: larger exponents, or $a\times b\div\gcd(a,b)$.\\[2pt]
+follow something that repeats & Throw away full cycles and keep the remainder.\\\bottomrule
+\end{tabular}
+\end{table}
+Remember also that each whole number above 1 has exactly one prime factorization, and that a number dividing two others divides their sum and their difference.
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}List all the factors of each number.
+\begin{rowparts}\item 28 \item 45 \item 49\end{rowparts}\end{problem}
+
+\begin{problem}Without dividing, decide which of 2, 3, 4, 5, 9 and 10 divide each number.
+\begin{rowparts}\item 5,724 \item 8,145\end{rowparts}\end{problem}
+
+\begin{problem}Which of 51, 91, 97, 101 and 119 are prime? For each one that isn't, write it as a product.\end{problem}
+
+\begin{problem}Write the prime factorization of each number.
+\begin{rowparts}\item 84 \item 225 \item 1,001\end{rowparts}\end{problem}
+
+\begin{problem}Find the greatest common divisor.
+\begin{rowparts}\item 42 and 70 \item 64 and 81 \item 45, 75 and 105\end{rowparts}\end{problem}
+
+\begin{problem}Find the least common multiple.
+\begin{rowparts}\item 8 and 14 \item 15 and 25 \item 4, 6 and 9\end{rowparts}\end{problem}
+
+\begin{problem}Find the quotient and the remainder.
+\begin{rowparts}\item 100 divided by 7 \item 5,000 divided by 12 \item 23 divided by 40\end{rowparts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}One lighthouse flashes every 45 seconds and another every 60 seconds. They flash together at 9:00 exactly.
+\begin{parts}\item When do they next flash together? \item How many times do they flash together from 9:00 to 10:00, counting both ends?\end{parts}\end{problem}
+
+\begin{problem}A teacher has 72 pencils, 108 stickers and 60 erasers, and wants to make as many identical gift bags as possible with nothing left over. How many bags can be made, and what goes in each?\end{problem}
+
+\begin{problem}A floor is 420 cm long and 315 cm wide. It is to be covered with equal square tiles, without cutting any. What is the largest tile that works, and how many are needed?\end{problem}
+
+\begin{problem}Look at the number 504.
+\begin{parts}\item Write its prime factorization. \item How many factors does it have? \item What is the smallest number you can multiply it by to get a square number? Which square do you get?\end{parts}\end{problem}
+
+\begin{problem}Use Euclid's algorithm to find $\gcd(1{,}512,\,1{,}155)$. Then find the least common multiple of the two numbers.\end{problem}
+
+\begin{problem}One digit is missing in each number. Find every digit that fits.
+\begin{rowparts}\item $4{,}7\square2$ is divisible by 9. \item $6{,}3\square8$ is divisible by both 3 and 4.\end{rowparts}\end{problem}
+
+\begin{problem}Today is a Tuesday. What day of the week will it be
+\begin{rowparts}\item 365 days from now? \item 1,000 days from now?\end{rowparts}\end{problem}
+
+\begin{problem}Two numbers have greatest common divisor 6 and least common multiple 180. One of them is 30. What is the other?\end{problem}
+
+\begin{problem}A gear with 16 teeth drives a gear with 40 teeth. Each gear has one scratched tooth, and the two scratches are touching now. How many turns does each gear make before they touch again?\end{problem}
+
+\begin{problem}Between 200 and 300 chairs stand in a hall. In rows of 8, in rows of 10 and in rows of 12, there are always 3 chairs left over. How many chairs are there?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Minho says, ``If a number is divisible by 4 and by 6, then it is divisible by 24.''
+\begin{parts}\item Find a number that is divisible by 4 and by 6 but not by 24. \item What is the largest number that divides \emph{every} number of this kind? \item The same kind of statement is true for 3 and 8. What is different about that pair?\end{parts}\end{problem}
+
+\begin{problem}Some numbers have exactly three factors.
+\begin{parts}\item Find the four smallest. \item What do they have in common, and why? \item How many are there below 1,000?\end{parts}\end{problem}
+
+\begin{problem}Start with 41. Add 2, then add 4, then add 6, and so on, always adding the next even number. The list begins 41, 43, 47, 53, 61, 71.
+\begin{parts}\item Write the next five numbers and check that they are prime. \item The 41st number on the list is 1,681. Is it prime? \item What does this tell you about deciding that something is always true by trying examples?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Multiply all the whole numbers from 1 to 100 together. How many zeros does the result have at the end?\end{starproblem}
+
+\begin{starproblem}A corridor has 100 closed lockers, numbered 1 to 100, and 100 students. The first student changes every locker, opening it. The second changes every second locker, the third every third locker, and so on, where ``change'' means open it if it is closed and close it if it is open. Which lockers are open when all 100 students have passed?\end{starproblem}
+
+\begin{starproblem}What is the smallest number that has exactly 12 factors? Explain how you know that nothing smaller works.\end{starproblem}
+
+\begin{starproblem}Write any three-digit number twice in a row to make a six-digit number, such as 357,357.
+\begin{parts}\item Show that the result is always divisible by 7, by 11 and by 13. \item What is the remainder when 357,360 is divided by 13?\end{parts}\end{starproblem}
+
+\begin{starproblem}\begin{parts}\item Explain why two whole numbers that differ by 1 are always coprime. \item Someone picks 51 different numbers from 1 to 100. Show that two of the chosen numbers must be coprime. \item Can you pick 50 numbers from 1 to 100 with no two of them coprime?\end{parts}\end{starproblem}
+\countproblems

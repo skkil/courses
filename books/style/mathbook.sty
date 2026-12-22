@@ -1,0 +1,145 @@
+% mathbook.sty : shared style for every volume of the series.
+% Build with XeLaTeX. Latin Modern text, Computer Modern math.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathbook}[2026/12/22 Textbook style]
+\RequirePackage{fontspec}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=27mm,headheight=16pt,headsep=7mm]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage[table]{xcolor}
+\RequirePackage{graphicx,booktabs,array,needspace,multicol,cancel}
+\RequirePackage[inline]{enumitem}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,decorations.pathreplacing}
+\RequirePackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{fancyhdr,titlesec,titletoc,caption,float}
+\RequirePackage{imakeidx}\makeindex[intoc,columns=2]
+\RequirePackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\captionsetup{belowskip=0pt}\setlength{\intextsep}{9pt plus 2pt}
+% ---- colours: one navy accent, greys for helpers
+\definecolor{mbblue}{RGB}{31,58,110}
+\definecolor{mbtint}{RGB}{237,241,248}
+\definecolor{mbmid}{RGB}{156,176,209}
+\definecolor{mbgrey}{gray}{0.42}
+\definecolor{mbgrid}{gray}{0.86}
+
+% ---- text
+\linespread{1.12}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.6em plus 0.1em}
+\widowpenalty=10000 \clubpenalty=10000 \raggedbottom \emergencystretch=1.5em
+\newcommand{\mblabel}[1]{{\sffamily\bfseries\color{mbblue}#1}}
+% \term{prime number} sets a new word in bold and indexes it; \term[index entry]{text}
+\newcommand{\term}[2][]{\textbf{#2}\if\relax\detokenize{#1}\relax\index{#2}\else\index{#1}\fi}
+
+% ---- numbering: Definition 1.1, Example 1.2, ... share one counter per chapter
+\newcounter{mbbox}[chapter]\renewcommand{\thembbox}{\thechapter.\arabic{mbbox}}
+\newcounter{mbq}[chapter]\renewcommand{\thembq}{\thechapter.\arabic{mbq}}
+\newcounter{mbprob}[chapter]\newcounter{mbstar}[chapter]
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{1}
+
+% ---- headings
+\titleformat{\chapter}[display]{\normalfont\color{mbblue}}
+  {\sffamily\bfseries\large\MakeUppercase{\chaptertitlename}\ \thechapter}{2.5mm}{\fontsize{25}{29}\selectfont\bfseries\raggedright}
+  [\vspace{2.5mm}{\color{mbblue}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{2mm}{9mm}
+\titleformat{\section}{\normalfont\Large\bfseries\color{mbblue}}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{9mm plus 2mm}{3mm}
+\titleformat{\subsection}{\normalfont\large\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6mm plus 1mm}{1.5mm}
+\titlecontents{chapter}[0pt]{\addvspace{8pt}\bfseries}{\makebox[2em][l]{\thecontentslabel}}{}{\hfill\contentspage}
+\titlecontents{section}[2em]{\small}{\makebox[2.8em][l]{\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+\captionsetup{labelfont={bf,color=mbblue},labelsep=period,font=small,width=0.9\textwidth}
+
+% ---- running header: chapter title on the left, page on the right
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\ifnum\value{chapter}>0 \chaptertitlename\ \thechapter\enspace\textbullet\enspace\fi #1}{}}
+\fancyhead[L]{\small\sffamily\color{mbgrey}\leftmark}
+\fancyhead[R]{\small\sffamily\color{mbgrey}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\sffamily\color{mbgrey}\thepage}}
+
+% ---- chapter opener: the question, then the big picture
+\newtcolorbox{opening}{enhanced,frame hidden,sharp corners,boxrule=0pt,colback=mbtint,left=5mm,right=5mm,top=3.5mm,bottom=3.5mm,
+  borderline west={2.2pt}{0pt}{mbblue},parbox=false,after skip=5mm,
+  before upper={\mblabel{Opening question}\par\vspace{0.5mm}}}
+\newcommand{\bigpicture}{\subsection*{\color{mbblue}The big picture}}
+
+% ---- boxed statements
+\tcbset{mbframe/.style={enhanced,sharp corners,colback=white,colframe=mbblue,boxrule=0.9pt,
+  left=4.5mm,right=4.5mm,top=3mm,bottom=3mm,before skip=5mm,after skip=5mm,parbox=false,
+  before upper={\setlength{\parskip}{0.5em}}}}
+\newcommand{\mbnewbox}[2]{\newenvironment{#1}[1]{\refstepcounter{mbbox}\begin{tcolorbox}[mbframe]%
+  \mblabel{#2 \thembbox}\enspace\textbf{##1}\par}{\end{tcolorbox}}}
+\mbnewbox{definition}{Definition}
+\mbnewbox{property}{Property}
+\mbnewbox{theorem}{Theorem}
+\mbnewbox{method}{Method}
+\mbnewbox{law}{Law}
+
+% ---- worked example: rule on the left, numbered steps, a check
+\newenvironment{example}[1]{\refstepcounter{mbbox}\begin{tcolorbox}[enhanced,breakable,lines before break=6,blanker,parbox=false,
+  left=4.5mm,borderline west={1pt}{0pt}{mbmid},before skip=5mm,after skip=5mm]%
+  \setlength{\parskip}{0.55em}\mblabel{Example \thembbox}\enspace\textbf{#1}\par}{\end{tcolorbox}}
+\newcounter{mbstep}
+\newcommand{\solution}[1][]{\setcounter{mbstep}{0}\par\mblabel{Solution#1}\par\nobreak}
+\newcommand{\step}[1]{\stepcounter{mbstep}\par\textbf{Step \arabic{mbstep}\enspace #1.}\enspace}
+\newcommand{\checkit}{\par\textbf{Check.}\enspace}
+\renewcommand{\proofname}{Why it is true}
+\renewcommand{\qedsymbol}{\textcolor{mbblue}{$\blacksquare$}}
+
+% ---- common mistake, and a quick question answered at the back
+% ragged-right table column
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtcolorbox{mistake}{mbframe,colframe=mbgrey,boxrule=0.7pt,colback=black!2,
+  before upper={\setlength{\parskip}{0.5em}{\sffamily\bfseries Common mistake}\par}}
+\newcommand{\quickq}[1]{\par\medskip\refstepcounter{mbq}{\leftskip=4.5mm\rightskip=4.5mm\relax
+  \mblabel{Quick question \thembq}\enspace #1\par}\medskip}
+
+% ---- chapter summary
+\newenvironment{chaptersummary}{\section*{Summary}\addcontentsline{toc}{section}{Summary}}{}
+
+% ---- problems: 25 a chapter, the last 5 starred. \countproblems stops the build if the count is off.
+\newcommand{\problems}{\section*{Problems}\addcontentsline{toc}{section}{Problems}}
+\newcommand{\problemgroup}[1]{\subsection*{#1}}
+\newenvironment{problem}{\par\needspace{3\baselineskip}\refstepcounter{mbprob}%
+  \begin{list}{\textbf{\thembprob.}}{\leftmargin=8mm\labelwidth=6mm\labelsep=2mm\topsep=1.5mm\parsep=0.4em\itemsep=0pt}\item}{\end{list}}
+\renewcommand{\thembprob}{\arabic{mbprob}}
+\newenvironment{starproblem}{\par\needspace{3\baselineskip}\refstepcounter{mbprob}\stepcounter{mbstar}%
+  \begin{list}{\llap{\textcolor{mbblue}{$\bigstar$}\,}\textbf{\thembprob.}}{\leftmargin=8mm\labelwidth=6mm\labelsep=2mm\topsep=1.5mm\parsep=0.4em\itemsep=0pt}\item}{\end{list}}
+\newlist{parts}{enumerate}{1}\setlist[parts]{label=(\alph*),leftmargin=7mm,itemsep=0.5mm,topsep=0.5mm}
+% parts set in one row, for short items: \begin{rowparts}\item 28 \item 45\end{rowparts}
+\newlist{mbrow}{enumerate*}{1}\setlist[mbrow]{label=(\alph*),itemjoin=\hspace{9mm}}
+\newenvironment{rowparts}{\par\vspace{0.5mm}\begin{mbrow}}{\end{mbrow}\par}
+\newcommand{\countproblems}{\ifnum\value{mbprob}=25\else
+  \PackageError{mathbook}{Chapter \thechapter\space has \arabic{mbprob} problems, not 25}{}\fi
+  \ifnum\value{mbstar}=5\else
+  \PackageError{mathbook}{Chapter \thechapter\space has \arabic{mbstar} starred problems, not 5}{}\fi}
+
+% ---- answers at the back: \answersfor{1}{Title}, then \ans{7}{...}, \qans{1.2}{...}, \fullsol{21}{...}
+\newcommand{\answersfor}[2]{\section*{Chapter #1\enspace #2}\addcontentsline{toc}{section}{Chapter #1\enspace #2}\setcounter{mbans}{0}}
+\newcounter{mbans}
+\newcommand{\answerhead}[1]{\subsection*{#1}}
+\newcommand{\ans}[2]{\stepcounter{mbans}\par{\hangindent=7mm\hangafter=1\noindent\makebox[7mm][l]{\textbf{#1.}}#2\par}}
+\newcommand{\qans}[2]{\par{\hangindent=10mm\hangafter=1\noindent\makebox[10mm][l]{\textbf{#1}}#2\par}}
+\newcommand{\fullsol}[2]{\stepcounter{mbans}\par\medskip{\noindent\textcolor{mbblue}{$\bigstar$}\,\textbf{#1.}\enspace #2\par}}
+\newcommand{\countanswers}{\ifnum\value{mbans}=25\else\PackageError{mathbook}{\arabic{mbans} answers, not 25}{}\fi}
+
+% ---- graphs: grey grid, axes with small arrows, navy for the main curve
+\pgfplotsset{mbaxis/.style={axis lines=middle,grid=both,grid style={mbgrid},
+  xlabel={$x$},ylabel={$y$},
+  every axis x label/.style={at={(ticklabel* cs:1.02)},anchor=west},
+  every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south},
+  ticklabel style={font=\scriptsize},axis line style={-latex},samples=80},
+  mbsquare/.style={mbaxis,axis equal image}}
+\tikzset{main/.style={mbblue,thick},other/.style={black,semithick},helper/.style={mbgrey,densely dashed},
+  mapbox/.style={draw=mbblue,line width=0.6pt,fill=white,align=center,font=\small,inner sep=2.2mm},
+  maparrow/.style={-{Latex[length=2.2mm]},mbblue,line width=0.7pt},
+  dot/.style={circle,fill=mbblue,inner sep=0pt,minimum size=1.7mm}}
+\newcommand{\bookseries}{Mathematics, Physics and Engineering}
+% \bookcover{1}{Title}{Subtitle}
+\newcommand{\bookcover}[3]{\begin{titlepage}\color{mbblue}\vspace*{35mm}
+  {\sffamily\bfseries\large VOLUME #1\par}\vspace{6mm}{\fontsize{34}{40}\selectfont\bfseries\raggedright #2\par}\vspace{5mm}
+  {\color{mbblue}\rule{\textwidth}{1.2pt}}\par\vspace{5mm}{\Large\color{black}#3\par}\vfill
+  {\sffamily\color{mbgrey}\bookseries\par\medskip A series from middle school to graduate level\par}\end{titlepage}}
