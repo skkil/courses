@@ -1,0 +1,257 @@
+\chapter{Motion in a Plane}
+
+\begin{opening}
+Where must you aim to hit something that starts falling when you throw?
+\end{opening}
+
+\bigpicture
+
+A can hangs from a branch. You throw a ball at it, and at the moment when the ball leaves your hand, the can falls. Should you aim below it? No, aim straight at it. Without gravity the ball would fly straight to the can and hit it. With gravity, both are lower than that by the same amount, $\frac12gt^2$, at every moment. So they meet anyway, only lower down.
+
+The key is that a motion in a plane can be split into two motions along lines. Sideways the ball moves at constant velocity, and up and down it falls like any stone. Neither motion affects the other. Velocity and acceleration are vectors, and an acceleration can change the length of the velocity arrow, its direction, or both. If it changes only the direction, the speed stays constant and the path bends, for example into a circle, as for a car in a bend or the Moon.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\draw[main](-0.4,0)--(9.4,0);\coordinate(A)at(0,1);\draw[helper](A)--(8,5);\fill[mbblue](8,5)circle(3pt)node[anchor=west,xshift=3pt]{can at the start};
+\draw[main,domain=0:8,samples=50]plot(\x,{1+0.5*\x-0.046875*\x*\x});
+\foreach\k in{1,2,3,4}{\pgfmathsetmacro\X{2*\k}\pgfmathsetmacro\Y{1+0.5*\X}\pgfmathsetmacro\Z{\Y-0.046875*\X*\X}\draw[black!50,-latex](\X,\Y)--(\X,\Z);\fill[mbblue](\X,\Z)circle(2.2pt);\pgfmathsetmacro\W{5-0.046875*\X*\X}\ifnum\k<4\fill[black!45](8,\W)circle(2.6pt);\fi}
+\fill(A)circle(2.2pt)node[anchor=east]{hand};\node[anchor=west]at(8.15,2.0){they meet};\node[anchor=south,rotate=26.5]at(3.2,2.75){line of aim};
+\end{tikzpicture}
+\caption{The ball and the can at four moments. Both fall below the dashed line of aim by the same distance.}\label{fig:53can}
+\end{figure}
+
+\section{Vectors in use}
+
+\keyidea{Position, velocity and acceleration are vectors. The acceleration is the change of the velocity vector divided by time, so a change of direction is an acceleration too.}
+
+In Volume~4 a vector was an arrow with components. Now the position vector $\vc r=(x,y)$ depends on time, and
+\[\vc v=\frac{\Delta\vc r}{\Delta t},\qquad\vc a=\frac{\Delta\vc v}{\Delta t}.\]
+Each component behaves like a motion along a line. For a very short $\Delta t$ the velocity points along the path. The acceleration can point anywhere.
+
+\begin{example}{Around the corner}
+A car drives east at 15~m/s, turns, and 5~s later drives north at 15~m/s. Find its average acceleration.
+
+\solution
+\step{Velocities} $\vc v_1=(15,0)$ and $\vc v_2=(0,15)$.
+
+\step{Change} $\Delta\vc v=(-15,15)$, with the length $15\sqrt2\approx21.2$ m/s.
+
+\step{Acceleration} $\frac{21.2}5\approx4.2$~m/s$^2$ to the northwest, into the bend. The speedometer has shown 54~km/h all the time.
+\end{example}
+
+\quickq{A ball hits a wall at 8~m/s and bounces straight back at 6~m/s. How large is the change of its velocity?}
+
+\section{Projectiles}
+
+\keyidea{Sideways: constant velocity. Up and down: free fall. Together this is a parabola.}
+
+\begin{law}{Projectile motion}\index{projectile}
+A body that starts at $(0,0)$ with the speed $v_0$ at the angle $\theta$ above the horizontal, and on which only gravity acts, has
+\[x=v_0\cos\theta\cdot t,\qquad y=v_0\sin\theta\cdot t-\tfrac12gt^2.\]
+If it lands at the height where it started, the range is
+\[R=\frac{v_0^2\sin2\theta}g.\]
+\end{law}
+\begin{proof}
+The two formulas are the motions of Chapter~2 with $v_x=v_0\cos\theta$ and $v_y=v_0\sin\theta$. Landing means $y=0$, so $t=\frac{2v_0\sin\theta}g$. Put this into $x$ and use $2\sin\theta\cos\theta=\sin2\theta$.
+\end{proof}
+
+If you put $t=\frac x{v_0\cos\theta}$ into $y$, you get
+\[y=x\tan\theta-\frac{g}{2v_0^2\cos^2\theta}\,x^2,\]
+a quadratic function of $x$. So the path is a parabola. The range is largest for $\theta=45\dg$, and two angles that add up to $90\dg$ give the same range.
+
+\begin{example}{A kick}
+A ball is kicked at 20~m/s and $35\dg$ from the ground. Find how long it flies, how high, and how far.
+
+\solution
+\step{Components} $v_x=20\cos35\dg\approx16.4$ and $v_y=20\sin35\dg\approx11.5$ m/s.
+
+\step{Up and down} It is at the top after $\frac{11.5}{9.8}\approx1.17$~s, so the flight takes 2.34~s. The height is $\frac{11.5^2}{19.6}\approx6.7$~m.
+
+\step{Sideways} $16.4\cdot2.34\approx38$ m.
+\end{example}
+
+In air the ball doesn't go as far, and the way down is steeper than the way up. For a stone the difference is small, for a table tennis ball it is large.
+
+\begin{mistake}
+At the top of the path the velocity isn't 0, unless you throw straight up. Only its vertical part is. The horizontal part is the same all the time.
+\end{mistake}
+
+\quickq{A ball rolls off a table with 2~m/s, another is dropped at the same moment from the same height. Which reaches the floor first?}
+
+\section{Crossing a river}
+
+\keyidea{Velocities add as vectors. The fastest way across and the way to a point straight across are two different directions.}
+
+In Volume~4 you added the velocity of a swimmer and that of the water. What is the \emph{best} direction? It depends on what you want.
+
+Only the part of your velocity that points across brings you to the other side. So the crossing is shortest in \emph{time} if you use all your speed for it and point straight across. You are carried downstream, but you don't lose any time by it. If you want to arrive \emph{straight across}, you must point upstream so that the sideways part cancels the current, and it takes longer.
+
+\begin{example}{A ferry}
+A ferry makes 5~m/s through the water. The river is 400~m wide and flows at 3~m/s. Compare the two ways.
+
+\solution
+\step{Shortest time} Across at 5~m/s: 80~s. The ferry lands $3\cdot80=240$~m downstream.
+
+\step{Straight across} The upstream part must be 3~m/s, so $\sqrt{25-9}=4$~m/s are left for crossing: 100~s.
+\end{example}
+
+The same reasoning is used for planes in a side wind and for robots on moving belts. It also explains why rain that falls straight down seems to come from the front when you run. Seen from you, the rain has its own velocity minus yours.
+
+\quickq{Rain falls at 6~m/s. You ride a bicycle at 6~m/s. At which angle to the horizontal does it seem to fall?}
+
+\section{Turning in a circle}
+
+\keyidea{A body in a circle at constant speed is accelerated toward the center, by $\frac{v^2}r$.}
+
+\begin{law}{Circular motion}\index{circular motion}\index{centripetal acceleration}
+A body that moves with the constant speed $v$ in a circle of radius $r$ needs the time $T=\dfrac{2\pi r}v$ for one turn. Its acceleration points to the center and has the size
+\[a=\frac{v^2}r=\frac{4\pi^2r}{T^2}.\]
+It is called \term{centripetal acceleration}.
+\end{law}
+\begin{proof}
+In a short time $\Delta t$ the position vector turns by a small angle, and its tip moves by $\Delta r=v\Delta t$. The velocity is always perpendicular to the position, so it turns by the same angle. The triangle of the two positions (sides $r$, $r$, $\Delta r$) and the triangle of the two velocities (sides $v$, $v$, $\Delta v$) are similar. So $\frac{\Delta v}v=\frac{\Delta r}r=\frac{v\Delta t}r$, and $\frac{\Delta v}{\Delta t}=\frac{v^2}r$. For the direction, look at Figure~\ref{fig:53circle}: for a small angle $\Delta\vc v$ is perpendicular to $\vc v_1$ and points to the center.
+\end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\begin{scope}\coordinate(O)at(0,0);\draw[helper](O)circle(2);\coordinate(P)at(20:2);\coordinate(Q)at(60:2);\draw[main](O)--(P)node[midway,below]{$r$}(O)--(Q)node[midway,left]{$r$};\draw[line width=1.4pt,black!60](P)--(Q);\node[anchor=east]at(40:1.86){$\Delta r$};
+\draw[-latex,line width=1.4pt,mbblue](P)--++(110:1.7)node[anchor=west]{$\vc v_1$};\draw[-latex,line width=1.4pt,mbblue](Q)--++(150:1.7)node[anchor=south]{$\vc v_2$};\pic[ang,angle radius=6mm]{angle=P--O--Q};\fill(O)circle(1.8pt);\end{scope}
+\begin{scope}[xshift=68mm,yshift=-2mm]\coordinate(S)at(0,0);\coordinate(A)at(110:2.3);\coordinate(B)at(150:2.3);\draw[-latex,line width=1.4pt,mbblue](S)--(A)node[midway,right]{$\vc v_1$};\draw[-latex,line width=1.4pt,mbblue](S)--(B)node[midway,below left]{$\vc v_2$};\draw[-latex,line width=1.4pt,black!60](A)--(B)node[midway,above left]{$\Delta\vc v$};\pic[ang,angle radius=7mm]{angle=A--S--B};\end{scope}
+\end{tikzpicture}
+\caption{Position and velocity turn by the same angle, so the two triangles are similar.}\label{fig:53circle}
+\end{figure}
+
+\begin{example}{A fast curve}
+A car drives through a curve with the radius 60~m at 54~km/h. How large is the acceleration? What if it goes 108~km/h?
+
+\solution
+\step{54 km/h} This is 15~m/s, so $a=\frac{225}{60}=3.75$~m/s$^2$.
+
+\step{108 km/h} Twice the speed gives four times the acceleration, 15~m/s$^2$. Tires on a dry road can give about 8. The car leaves the road.
+\end{example}
+
+There must be something that causes this acceleration: friction for the car, a string for a stone that is whirled around, gravity for the Moon. If it stops, the body doesn't fly outward. It goes on straight ahead, along the tangent.
+
+\quickq{Where does the acceleration point in the lowest point of a swing, and why isn't it 0 there?}
+
+\section{Frames of reference}
+
+\keyidea{The laws of motion are the same in a room at rest and in a room that moves with constant velocity. If the room itself is accelerated, things in it seem to be pushed.}
+
+A \term{frame of reference}\index{frame of reference} is a place from which you measure: the ground, a train, the Earth. Drop a coin in a train that moves smoothly at 80~m/s. It lands at your feet, although the train moves about 40~m during the fall. The coin had the speed of the train from the start, and it keeps it. Seen from the train it falls straight down. Seen from the ground it flies in a long parabola. Both descriptions follow the same laws.
+
+\begin{law}{Galileo's principle of relativity}\index{relativity!Galileo}
+No experiment inside a closed room shows whether the room is at rest or moves with constant velocity.
+\end{law}
+
+When a bus brakes, you seem to be thrown forward. From outside you see that nothing pushes you forward. The bus slows down, and your body goes on. In a curve you seem to be pressed outward, and from outside you see the opposite: the seat pushes you inward, because without it you would go straight on. The outward push is called the \term{centrifugal force}\index{centrifugal force}. It appears only if you describe the motion from the turning frame.
+
+\begin{example}{Two views of one throw}
+On a ship that sails at 6~m/s a sailor throws a ball straight up at 9.8~m/s. Where does it come down, seen from the deck and seen from the shore?
+
+\solution
+\step{From the deck} Up and down on the same line. It is back in the hand after 2~s.
+
+\step{From the shore} The ball has the horizontal velocity 6~m/s all the time. It flies along a parabola and comes down 12~m farther on. The sailor has moved 12~m as well.
+\end{example}
+
+\quickq{The Earth's surface moves at about 370~m/s in Seoul because the Earth turns. Why don't you land somewhere else when you jump?}
+
+\section{Sports}
+
+\keyidea{In real throws start and landing are often at different heights, the air matters and the body has limits. The formulas still tell you which changes help most.}
+
+Range grows with the \emph{square} of the speed: 10\% more speed gives about 21\% more range. A wrong angle matters less. Between $40\dg$ and $50\dg$ the factor $\sin2\theta$ is at least 0.98. So athletes train for speed first.
+
+A shot is released about 2~m above the ground, so it should leave at less than $45\dg$. In addition, people can push harder at a flatter angle. Good athletes use $35\dg$ to $40\dg$. A long jumper leaves the ground at only about $20\dg$, because the high running speed can't be turned upward.
+
+\begin{example}{A free throw}
+A basketball leaves the hand 2.10~m above the floor. The hoop is 3.05~m high, and its center is 4.23~m away. With which speed must the ball leave at $52\dg$?
+
+\solution
+\step{Equation of the path} With $x=4.23$ and $y=0.95$:
+\[0.95=4.23\tan52\dg-\frac{9.8\cdot4.23^2}{2v_0^2\cos^252\dg}.\]
+
+\step{Solve} $4.23\tan52\dg\approx5.41$ and $\frac{9.8\cdot17.89}{2\cdot0.379}\approx231.3$. So $\frac{231.3}{v_0^2}=4.46$ and $v_0\approx7.2$ m/s.
+\end{example}
+
+\quickq{A javelin thrower improves the speed from 25 to 30~m/s. By about how much does the range grow without air?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+vectors & $\vc v=\frac{\Delta\vc r}{\Delta t}$ along the path, $\ \vc a=\frac{\Delta\vc v}{\Delta t}$. A turn is an acceleration.\\[2pt]
+projectiles & Constant velocity sideways, free fall vertically. $R=\frac{v_0^2\sin2\theta}g$.\\[2pt]
+crossing & Pointing straight across is fastest. To arrive opposite, point upstream.\\[2pt]
+circle & $a=\frac{v^2}r$ toward the center, $\ T=\frac{2\pi r}v$.\\[2pt]
+frames & Same laws in every frame with constant velocity.\\[2pt]
+sports & Range grows with $v_0^2$. A high release needs a flatter angle.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A body moves from $(2,1)$ to $(8,9)$ in 5~s (in m). Find its average velocity as a vector and its size.\end{problem}
+
+\begin{problem}A runner goes once around a 400~m track in 50~s. Find the average speed and the average velocity.\end{problem}
+
+\begin{problem}A ball is thrown horizontally at 12~m/s from a cliff 45~m high. When and where does it land, and how fast is it then?\end{problem}
+
+\begin{problem}A ball starts at 15~m/s and $50\dg$ from flat ground. Find the components of the velocity, the time of flight and the range. Which other angle gives the same range?\end{problem}
+
+\begin{problem}Find the acceleration.
+\begin{parts}\item A child on a merry-go-round, 3~m from the center, one turn in 6~s. \item A point on the rim of a washing machine drum, radius 0.25~m, 1,200 turns a minute. Compare with $g$.\end{parts}\end{problem}
+
+\begin{problem}The river is 90~m wide and flows at 1.2~m/s. Your boat makes 2~m/s. How long does the fastest crossing take, where do you land, and how long does it take to arrive straight across?\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item At constant speed the acceleration is 0. \item In a throw without air the acceleration is the same everywhere on the path. \item When the string breaks, a whirled stone flies directly away from the center. \item If you throw a ball twice as fast at the same angle, it flies twice as far.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A fire hose sends water out at 25~m/s at $60\dg$. A burning window is 20~m away. How high does the water hit the wall?\end{problem}
+
+\begin{problem}You kick a ball at 18~m/s toward a wall 3~m high and 24~m away. At which angles between $20\dg$ and $70\dg$ does the ball clear the wall? Try $30\dg$, $45\dg$ and $60\dg$ first, and then find the limits with a computer or by trying.\end{problem}
+
+\begin{problem}A plane drops a packet from a height of 500~m while it flies horizontally at 70~m/s. How far before the target must it be dropped? Where is the plane when the packet lands? (Leave out the air.)\end{problem}
+
+\begin{problem}The Moon circles the Earth at a distance of $3.84\cdot10^8$~m once in 27.3 days. Find its speed and its acceleration, and compare the acceleration with $g$. The Moon is 60 Earth radii away. What do you notice?\end{problem}
+
+\begin{problem}How fast may a car go through a curve of radius 80~m if the tires can give at most 7~m/s$^2$? And on a wet road with 4~m/s$^2$?\end{problem}
+
+\begin{problem}Snow falls straight down at 1.5~m/s. A car drives at 15~m/s. At which angle to the horizontal do the flakes hit the windshield, seen from the car? What does the driver see?\end{problem}
+
+\begin{problem}A long jumper takes off at 9.0~m/s at $20\dg$. How far would the jump be on the level? The body's center is 0.6~m lower at landing than at takeoff. How far is it then?\end{problem}
+
+\begin{problem}A pilot flies a loop with the radius 300~m. At the lowest point the acceleration must not be more than $4g$. How fast may the plane be there?\end{problem}
+
+\begin{problem}A space station has the shape of a ring with the radius 100~m. It turns so that people at the rim feel as heavy as on the Earth. How long does one turn take?\end{problem}
+
+\begin{problem}Two people play with a ball in a train that moves at 40~m/s. They stand 5~m apart along the train, and the ball flies at 10~m/s between them, seen from the train. How fast is it seen from the ground, in each direction? How long is the way of one throw, seen from the ground?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Film a throw from the side with your phone, with a meter stick in the picture.
+\begin{parts}\item Read the position of the ball in every third picture. (The film has 30 pictures a second, or 60. Look it up.) \item Draw $x$ against $t$ and $y$ against $t$. What do the two graphs look like? \item Find $g$ from the second graph. Does the air matter for your ball?\end{parts}\end{problem}
+
+\begin{problem}Sit on a turning chair with a full glass of water in your hand, or put the glass on a turntable.
+\begin{parts}\item What does the surface of the water look like while it turns? \item Explain it from the outside. \item Why does tea in a cup look the same way when you stir it?\end{parts}\end{problem}
+
+\begin{problem}Before Galileo many said that the Earth can't be moving, or else a stone dropped from a tower would fall far behind it.
+\begin{parts}\item How would you answer? \item The top of a tower is a little farther from the Earth's axis than its foot. Is it faster or slower? So where does the stone land, exactly under the point of release, a little to the east, or a little to the west? \item Estimate the difference of the two speeds for a tower of 100~m at the equator.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Prove the claim of the opening question. A ball starts at $(0,0)$ at the speed $v_0$ and is aimed at a can at $(d,h)$, which begins to fall at the same moment. Show that they meet, for every $v_0$ that is large enough. How large must it be, if they are to meet before the can reaches the ground, at the height 0?\end{starproblem}
+
+\begin{starproblem}You throw with the speed $v_0$ on level ground. Show that a point at the distance $x$ and the height $y$ can be reached exactly if $y\le\dfrac{v_0^2}{2g}-\dfrac{gx^2}{2v_0^2}$. \emph{Hint}: write the path with $u=\tan\theta$ and ask when the quadratic equation for $u$ has a solution. (The limit is a parabola too. It is called the parabola of safety.)\end{starproblem}
+
+\begin{starproblem}You stand at the foot of a hill that rises at the angle $\alpha$ and throw up the slope with the speed $v_0$. Show that the distance along the slope is $\dfrac{2v_0^2\cos\theta\sin(\theta-\alpha)}{g\cos^2\alpha}$, and find the best angle $\theta$. (Use a formula for products of Volume~4, Chapter~5.)\end{starproblem}
+
+\begin{starproblem}You are in the rain, which falls straight down at the speed $w$. You have to go the distance $d$ to the bus. Treat yourself as a box with the front area $A_f$ and the top area $A_t$. How much water hits you if you walk at the speed $v$? Does running help? What is the least amount that you can't avoid?\end{starproblem}
+
+\begin{starproblem}A dog at one corner of a square with the side 10~m runs toward a second dog at the next corner, that dog runs toward a third at the next corner, the third toward a fourth, and the fourth toward the first. All run at 5~m/s, always exactly toward the next one. What figure do the four dogs form at every moment? When do they meet, and how far has each run? \emph{Hint}: how fast does the distance between two neighbors shrink?\end{starproblem}
+\countproblems
