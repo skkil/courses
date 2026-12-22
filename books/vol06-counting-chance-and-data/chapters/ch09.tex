@@ -1,0 +1,380 @@
+\chapter{From Sample to Population}
+
+\begin{opening}
+How can 1,000 people tell you about 50 million?
+\end{opening}
+
+\bigpicture
+
+To find out whether a soup needs salt you taste one spoonful. You don't eat the whole pot, and a big pot needs no bigger spoon than a small one. But you have to stir first.
+
+Stirring means here that chance decides who is asked. Then the share of ``yes'' among 1,000 people is a random variable, and you know its distribution from Chapter~6. It lies within about 3 percentage points of the true share in 95 of 100 samples. This holds for a town and for a country of 50 million alike.
+
+If chance doesn't decide, even a huge sample can be wrong. In 1936 an American magazine collected 2.4 million answers and predicted the wrong president. This chapter is about both sides: how to calculate the error that chance makes, and how to recognize the errors that no calculation shows.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\node[mapbox,text width=38mm,minimum height=20mm](p)at(0,0){\textbf{Population}\\50 million\\true share $p$, unknown};
+\node[mapbox,text width=30mm,minimum height=14mm](s)at(8.6,0){\textbf{Sample}\\$n=1{,}000$\\share $\hat p=52\%$};
+\draw[maparrow]([yshift=4mm]p.east)--node[above,font=\small]{chance selects}([yshift=4mm]s.west);
+\draw[maparrow]([yshift=-4mm]s.west)--node[below,font=\small,align=center]{conclusion with a margin:\\$p=52\%\pm3\%$}([yshift=-4mm]p.east);
+\end{tikzpicture}
+\caption{Chance leads from the population to the sample. The conclusion goes the other way.}\label{fig:69map}
+\end{figure}
+
+\section{Why random samples work}
+
+\keyidea{If everyone has the same chance of being chosen, the sample usually resembles the population, and more closely the larger it is. A large sample without chance can be far off.}
+
+\begin{definition}{Population, sample, bias}\index{population}\index{sample}\index{bias}\index{random sample}
+The \term{population} is the whole group you want to know about. The \term{sample} is the part you really look at. In a (simple) \term{random sample} every group of $n$ members has the same chance of being chosen. A method has a \term{bias} if it is wrong in the same direction again and again.
+\end{definition}
+
+We write $p$ for the true share in the population and $\hat p$ (``p hat'') for the share in the sample.
+
+The random errors get smaller when the sample grows. A bias doesn't. Suppose you want to know how many people in a city cycle, and you ask at a bicycle shop. With 10 answers the result is bad, and with 10,000 answers it is just as bad, but looks reliable.
+
+\begin{example}{The poll of 1936}\label{ex:69digest}
+You know this poll from Volume~2. The magazine \emph{Literary Digest} sent out 10 million cards before the American presidential election of 1936. The addresses came mostly from telephone books and lists of car owners. About 2.4 million came back. Of those for one of the two main candidates, 57\% were for Landon. In the election he got only about 38\% of these votes, and Roosevelt won. What went wrong?
+
+\solution
+\step{Who was asked} Telephones and cars were a luxury in 1936. People with less money were asked less often.
+
+\step{Who answered} Three out of four didn't answer. Those who were angry with the president sent their cards back more often. Later studies found that this did even more damage than the lists.
+
+\step{Size doesn't help} With 2.4 million random answers the error by chance would have been less than a tenth of a percentage point.
+\end{example}
+
+These two kinds of bias are still the main ones. \term[selection bias]{Selection bias}: not everyone can get into the sample. \term[nonresponse bias]{Nonresponse bias}: those who answer differ from those who don't.
+
+How do you draw a random sample? You need a list of the population. Give everyone a number and let a random generator choose, for example with \texttt{=RANDBETWEEN(1,850)} in a spreadsheet. Picking people who ``look typical'' isn't random, and neither is asking the first who come along.
+
+\quickq{A school wants to know how its students like the lunch. It asks 50 students who are standing in line for lunch. Which bias is there?}
+
+\section{How averages vary}
+
+\keyidea{Take many samples, and their averages form a bell around the true value. Its width is $\frac\sigma{\sqrt n}$, and the size of the population hardly matters.}
+
+Ask $n$ random people a yes-or-no question. The number $X$ of ``yes'' is binomial with the mean $np$ and the standard deviation $\sqrt{np(1-p)}$. The share is $\hat p=\frac Xn$. Divide both numbers by $n$.
+
+\begin{theorem}{Spread of a sample}\index{standard error}
+For random samples of the size $n$:
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item The share $\hat p$ has the mean $p$ and the standard deviation $\sqrt{\dfrac{p(1-p)}n}$.
+\item The average $\bar X$ of a quantity with the mean $\mu$ and the standard deviation $\sigma$ has the mean $\mu$ and the standard deviation $\dfrac\sigma{\sqrt n}$.
+\end{itemize}
+For large $n$ both are nearly normal. The standard deviation of an estimate is called its \term{standard error}.
+\end{theorem}
+
+\begin{proof}
+The first statement comes from Sections~6.3 and~6.4. For the second, the sum of $n$ independent values has the mean $n\mu$ and the standard deviation $\sigma\sqrt n$ (Section~5.6). Divide by $n$. The bell comes from the central limit theorem.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=4.8cm,axis lines=left,axis y line=none,xmin=0.38,xmax=0.72,ymin=0,ymax=27,xtick={0.4,0.45,0.5,0.55,0.6,0.65,0.7},xticklabels={40\%,45\%,50\%,55\%,60\%,65\%,70\%},ticklabel style={font=\small},clip=false]
+\addplot[main,domain=0.49:0.61,samples=100]{0.39894/0.01573*exp(-(x-0.55)^2/2/0.01573^2)};
+\addplot[line width=1.1pt,black!65,dashed,domain=0.385:0.715,samples=100]{0.39894/0.04975*exp(-(x-0.55)^2/2/0.04975^2)};
+\node[font=\small,anchor=west]at(axis cs:0.57,20){$n=1{,}000$};\node[font=\small,anchor=west]at(axis cs:0.625,4.6){$n=100$};
+\end{axis}
+\end{tikzpicture}
+\caption{Where the share $\hat p$ of a sample falls if the true share is $p=55\%$.}\label{fig:69spread}
+\end{figure}
+
+For half the error you need four times as many people, and for a tenth a hundred times as many.
+
+The size $N$ of the population doesn't appear at all. Strictly speaking, you don't ask anyone twice, so the draws aren't quite independent. This makes the standard error smaller by the factor $\sqrt{\frac{N-n}{N-1}}$ (Problem~21). For $n=1{,}000$ from 50 million the factor is 0.99999. Even from 50{,}000 it is 0.99.
+
+\begin{example}{Average commute}
+In a city the time to work has the standard deviation 18 minutes. A random sample of 400 people has the mean 34 minutes. How precise is this?
+
+\solution
+\step{Standard error} $\frac{18}{\sqrt{400}}=0.9$ minutes.
+
+\step{Meaning} In 95\% of all samples the mean lies within about 1.8 minutes of the true one.
+\end{example}
+
+Don't confuse the two standard deviations. A single person's time spreads by 18 minutes, and that stays so however many you ask. The \emph{average} spreads by 0.9 minutes.
+
+\quickq{Find the standard error of $\hat p$ for $p=0.2$ and $n=1{,}600$.}
+
+\section{Margin of error}
+
+\keyidea{The interval $\hat p\pm1.96$ standard errors catches the true share in about 95\% of all samples.}
+
+If $\hat p$ lies within 1.96 standard errors of $p$ in 95\% of all samples, then $p$ also lies within 1.96 standard errors of $\hat p$ in these samples. The distance is the same from both ends. Only $p$ isn't known, so we put $\hat p$ into the formula for the standard error.
+
+\begin{method}{95\% confidence interval}\index{confidence interval}\index{margin of error}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Share: $\hat p\pm1.96\sqrt{\dfrac{\hat p(1-\hat p)}n}$, if there are at least about 10 of both ``yes'' and ``no''.
+\item Average: $\bar x\pm1.96\cdot\dfrac s{\sqrt n}$, if $n$ is at least about 30.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Before an election}
+In a random sample of 1,000 voters, 520 are for a proposal. Can it be sure of a majority?
+
+\solution
+\step{Standard error} $\sqrt{\frac{0.52\cdot0.48}{1{,}000}}\approx0.0158$.
+
+\step{Margin} $1.96\cdot0.0158\approx0.031$. The interval goes from 48.9\% to 55.1\%.
+
+\step{Answer} No. A true share of 49.5\% fits the data too.
+\end{example}
+
+For shares near 50\% the margin is nearly $\frac1{\sqrt n}$. That gives a quick estimate: 1,000 people, 3 points; 100 people, 10 points; 10,000 people, 1 point.
+
+What does 95\% mean? It speaks about the \emph{method}. If 100 institutes each draw a sample of their own and calculate the interval, about 95 of the intervals contain the true value and about 5 don't. Nobody knows whether their own interval is one of the 5.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[x=42cm,y=0.155cm]
+\draw[helper](0.55,-1)--(0.55,41);\node[font=\small,anchor=north]at(0.55,-1){$p=55\%$};
+\draw[line width=0.8pt,mbblue](0.5363,0)--(0.5977,0);\fill[mbblue](0.567,0)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5302,1)--(0.5918,1);\fill[mbblue](0.561,1)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5051,2)--(0.5669,2);\fill[mbblue](0.536,2)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5111,3)--(0.5729,3);\fill[mbblue](0.542,3)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5302,4)--(0.5918,4);\fill[mbblue](0.561,4)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5161,5)--(0.5779,5);\fill[mbblue](0.547,5)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5172,6)--(0.5788,6);\fill[mbblue](0.548,6)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5262,7)--(0.5878,7);\fill[mbblue](0.557,7)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5121,8)--(0.5739,8);\fill[mbblue](0.543,8)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.4940,9)--(0.5560,9);\fill[mbblue](0.525,9)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5111,10)--(0.5729,10);\fill[mbblue](0.542,10)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5242,11)--(0.5858,11);\fill[mbblue](0.555,11)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5131,12)--(0.5749,12);\fill[mbblue](0.544,12)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5051,13)--(0.5669,13);\fill[mbblue](0.536,13)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.4981,14)--(0.5599,14);\fill[mbblue](0.529,14)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5232,15)--(0.5848,15);\fill[mbblue](0.554,15)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5262,16)--(0.5878,16);\fill[mbblue](0.557,16)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5212,17)--(0.5828,17);\fill[mbblue](0.552,17)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5061,18)--(0.5679,18);\fill[mbblue](0.537,18)circle(1.3pt);
+\draw[line width=1.8pt,black](0.5545,19)--(0.6155,19);\fill[black](0.585,19)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5182,20)--(0.5798,20);\fill[mbblue](0.549,20)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5383,21)--(0.5997,21);\fill[mbblue](0.569,21)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5071,22)--(0.5689,22);\fill[mbblue](0.538,22)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5151,23)--(0.5769,23);\fill[mbblue](0.546,23)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5151,24)--(0.5769,24);\fill[mbblue](0.546,24)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5282,25)--(0.5898,25);\fill[mbblue](0.559,25)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5353,26)--(0.5967,26);\fill[mbblue](0.566,26)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5021,27)--(0.5639,27);\fill[mbblue](0.533,27)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5091,28)--(0.5709,28);\fill[mbblue](0.540,28)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5151,29)--(0.5769,29);\fill[mbblue](0.546,29)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.4981,30)--(0.5599,30);\fill[mbblue](0.529,30)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5464,31)--(0.6076,31);\fill[mbblue](0.577,31)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5353,32)--(0.5967,32);\fill[mbblue](0.566,32)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5121,33)--(0.5739,33);\fill[mbblue](0.543,33)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5011,34)--(0.5629,34);\fill[mbblue](0.532,34)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5182,35)--(0.5798,35);\fill[mbblue](0.549,35)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5091,36)--(0.5709,36);\fill[mbblue](0.540,36)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5282,37)--(0.5898,37);\fill[mbblue](0.559,37)circle(1.3pt);
+\draw[line width=0.8pt,mbblue](0.5302,38)--(0.5918,38);\fill[mbblue](0.561,38)circle(1.3pt);
+\draw[line width=1.8pt,black](0.4830,39)--(0.5450,39);\fill[black](0.514,39)circle(1.3pt);
+\end{tikzpicture}
+\caption{Forty simulated polls with $n=1{,}000$ and the true share $p=55\%$. The thick black intervals miss it.}\label{fig:69ci}
+\end{figure}
+
+\begin{mistake}
+The margin of error covers only chance. It says nothing about a wrong list, about people who didn't answer or answered falsely, or about a badly worded question. In real polls these errors are often as large as the margin itself, or larger.
+\end{mistake}
+
+\quickq{How many people do you need for a margin of $\pm2$ points if $p$ is near 50\%?}
+
+\section{Simulation tests}
+
+\keyidea{Suppose that the treatment does nothing. Then the labels of the groups are pure chance. Shuffle them many times and see how often you get a difference as large as the real one.}
+
+Ten people learn a list of 20 words. Five of them, chosen by lot, sleep before the test, and five stay awake.
+
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{\hspace{8mm}}c@{}}\toprule
+&&&&&&Mean\\\midrule
+Slept&14&11&16&13&17&14.2\\
+Awake&10&12&9&11&8&10.0\\\bottomrule
+\end{tabular}
+\end{center}
+
+The difference is 4.2 words. Could it be luck? Assume that sleep makes no difference. Then each person would have remembered the same number in either group, and the ten numbers were only divided by lot into two groups. We can divide them again, as often as we like.
+
+\begin{method}{Permutation test}\index{permutation test}\index{simulation}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Calculate the difference of the means in the real data.
+\item Write all values on cards, shuffle, and deal them into two groups of the original sizes. Calculate the difference.
+\item Repeat this many times, for example 10,000 times by computer.
+\item The \term[p-value@$p$-value]{$p$-value} (Section~6.5) is the share of the shuffles whose difference is at least as large as the real one, in the direction you had in mind before the experiment. If you'd report a difference in either direction, count both.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Sleep and memory}\label{ex:69sleep}
+Find the $p$-value for the table above.
+
+\solution
+\step{Number of divisions} $\binom{10}5=252$. That is few enough for a computer to go through all.
+
+\step{Count} A difference of 4.2 or more appears in 3 of them. This gives $\frac3{252}\approx1.2\%$.
+
+\step{Both directions} If you'd also have reported a difference in favor of the other group, count the differences of $-4.2$ or less too: $\frac6{252}\approx2.4\%$.
+
+\step{Conclusion} Luck alone does this only in one case in forty. That is evidence that sleep helps. But ten people are few, so be cautious.
+\end{example}
+
+The idea is that of Section~6.5, but it needs no formula and no bell. It works for means, medians or any other number you can calculate. The division by lot at the start of the experiment is exactly what justifies the shuffling.
+
+In Python the whole test takes a few lines.
+
+\begin{verbatim}
+import random
+slept, awake = [14, 11, 16, 13, 17], [10, 12, 9, 11, 8]
+values = slept + awake
+count = 0
+for _ in range(10000):
+    random.shuffle(values)
+    if sum(values[:5]) - sum(values[5:]) >= 21:   # 5 * 4.2
+        count += 1
+print(count / 10000)                              # about 0.012
+\end{verbatim}
+
+\quickq{Three plants get music and three don't. All three with music grow taller than all three without. How large is the $p$-value for ``music helps''?}
+
+\section{Polls and experiments}
+
+\keyidea{A poll shows how things are. An experiment shows what happens if you change something. A poll needs chance in the selection, and an experiment needs chance in the division into groups.}
+
+\begin{definition}{Experiment and observation}\index{experiment}\index{observational study}\index{control group}\index{placebo}
+In an \term{observational study} you only watch or ask. In an \term{experiment} you decide who gets the treatment. If the decision is made by lot, the experiment is \term{randomized}. Those who don't get it are the \term{control group}. If they get something that looks the same but has no effect, it is called a \term{placebo}. The study is \term{double-blind} if neither the participants nor those who measure know who is in which group.
+\end{definition}
+
+Each of these parts protects against something. The control group shows what would have happened anyway, because most colds get better by themselves. The placebo is needed since people often feel better just because they are treated. Blinding is needed because people see what they expect to see. And division by lot makes the groups alike in everything apart from chance differences, even in things that nobody has thought of.
+
+\begin{example}{Two ways to study a pill}
+(a) 5,000 people who take a vitamin pill are ill less often than 5,000 who don't. (b) 1,000 people are divided by lot. Half get the pill and half a placebo. Of the first group 210 have a cold in winter, and of the second 215. What do you conclude?
+
+\solution
+\step{(a) Observation} People who take vitamins may also eat better, do more sport and have more money. The numbers are large, but the groups aren't alike.
+
+\step{(b) Experiment} The groups are alike apart from the pill and from chance. The shares are 42\% and 43\%. Each has a standard error of about 2.2 points, so the difference has one of $\sqrt{2.2^2+2.2^2}\approx3.1$ points. A difference of 1 point is easily chance.
+
+\step{(b) Conclusion} The experiment found no effect. An effect of a few points can't be excluded with 1,000 people.
+\end{example}
+
+Note the last step. ``No effect was found'' isn't the same as ``there is no effect''. Say how large the effect could still be.
+
+With polls the wording matters as well. ``Should the city \emph{waste} money on a new stadium?'' and ``Should the city \emph{invest} in a new stadium?''\ ask for the same thing and get different answers. The order of the questions matters, and some people don't like to admit the truth. (Problem~17 shows a clever way out.)
+
+\quickq{In a test of a new cream the doctor knows who got the real one. Which protection is missing, and what can go wrong?}
+
+\section{Reading a study critically}
+
+\keyidea{Ask who was studied, compared with what, how large the effect is, how sure it is, and how many other things were tried.}
+
+\begin{method}{Seven questions for a study}\index{critical reading}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item What exactly was measured, and does it fit the headline?
+\item Who was studied, and how were they chosen? How many dropped out or didn't answer?
+\item Compared with what? Were the groups divided by lot?
+\item How large is the effect in plain numbers, such as ``5 instead of 4 of 1,000''?
+\item How uncertain is it? Is there an interval?
+\item How many other things were tested, and was the question fixed before the data came?
+\item Who paid, and has anyone found the same thing again?
+\end{enumerate}
+\end{method}
+
+Question~4 deserves an example. ``The new medicine lowers the risk by 50\%.'' If the risk falls from 20 of 100 to 10 of 100, that is a great deal. If it falls from 2 of 10,000 to 1 of 10,000, then 10,000 people must take the medicine so that one of them benefits. Always ask: percent \emph{of what}?
+
+The $p$-value is often misread. A small $p$-value doesn't say that the effect is large. With a million people even a useless difference of 0.3 percentage points shows up. It also isn't the probability that the result is false. That depends on how likely the claim was before, as in Chapter~4.
+
+\begin{example}{How many published results are true}
+A field tests 1,000 ideas, and 100 of them are really true. A test finds 80\% of the true effects, and among the false ideas 5\% look like a success by chance. What share of the successes is real?
+
+\solution
+\step{Count} True and found: 80. False but found: 5\% of 900, which is 45.
+
+\step{Share} $\frac{80}{80+45}=64\%$. More than a third of the successes are mistakes, although everyone worked honestly.
+\end{example}
+
+This is Bayes' rule again. So wait until a result has been found a second time.
+
+\quickq{A headline says ``Risk doubled!''. The risk went from 1 to 2 in 100,000. How many more cases does that mean in a city of a million people?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+random sample & Chance selects. More data reduces random errors but not a bias.\\[2pt]
+standard error & $\sqrt{\frac{p(1-p)}n}$ for shares, $\frac\sigma{\sqrt n}$ for averages.\\[2pt]
+95\% interval & Estimate $\pm1.96$ standard errors. For shares roughly $\pm\frac1{\sqrt n}$.\\[2pt]
+permutation test & Shuffle the labels. How often is the difference as large as the real one?\\[2pt]
+experiment & Control group, division by lot, placebo, blinding.\\[2pt]
+reading & Who, compared with what, how large, how sure, how many tries?\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+
+\problemgroup{Check the ideas}
+
+\begin{problem}Name the population, the sample and a possible bias.
+\begin{parts}\item A radio station asks its listeners to call and say whether they like jazz. \item To find the average size of families, a teacher asks all students of a school how many children their parents have. \item A company sends 5,000 customers a questionnaire about their satisfaction, and 300 answer.\end{parts}\end{problem}
+
+\begin{problem}Find the standard error of $\hat p$ for
+\begin{rowparts}\item $p=0.5$, $n=400$ \item $p=0.2$, $n=2{,}500$ \item $p=0.9$, $n=900$\end{rowparts}\end{problem}
+
+\begin{problem}In a random sample of 1,200 people, 540 have a pet. Find the 95\% interval for the share in the population.\end{problem}
+
+\begin{problem}How many people must be asked for a margin of 5, 3 and 1 points if the share is near 50\%?\end{problem}
+
+\begin{problem}The scores in a national test have $\sigma=15$. A random group of 36 students has the mean 103. Find the 95\% interval for the national mean.\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item For a country with ten times as many people you need a sample ten times as large. \item A 95\% interval contains 95\% of the people's values. \item Asking four times as many people halves the margin of error. \item A sample of a million people without random selection is better than 1,000 chosen at random.\end{parts}\end{problem}
+
+\begin{problem}Observation or experiment?
+\begin{parts}\item Two groups of patients chosen by lot get different medicines. \item The incomes of people with and without a degree are compared. \item A website shows each visitor one of two designs at random and counts the purchases.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}In a poll of 1,000 people, party A has 38\% and party B 36\%. For the difference of two shares in the \emph{same} poll the standard error is $\sqrt{\frac{\hat p_A+\hat p_B-(\hat p_A-\hat p_B)^2}n}$. Is A really ahead?\end{problem}
+
+\begin{problem}A factory tests 200 random parts, and 3 of them are defective.
+\begin{parts}\item Calculate the interval with the formula. What is strange, and why? \item In another test 0 of 200 are defective. For which true share $p$ would this happen only in 5\% of the cases? Compare with $\frac3n$, the ``rule of three''.\end{parts}\end{problem}
+
+\begin{problem}In a poll, 700 women and 300 men have answered. 60\% of the women and 40\% of the men say yes.
+\begin{parts}\item What is the share of yes in the sample? \item In the population there are as many women as men. Correct the result by giving the two groups the weights $\frac12$ and $\frac12$. \item What does this correction assume?\end{parts}\end{problem}
+
+\begin{problem}Six plants are divided by lot. With light at night they grow 12, 15 and 17~cm, without it 8, 9 and 11~cm. Find the $p$-value of the permutation test for ``light helps''. Could the test with three plants per group ever give less than 5\%?\end{problem}
+
+\begin{problem}``People who eat this sausage every day have a 50\% higher risk of the illness.'' Without the sausage 2 of 10,000 people get it each year. How many more cases a year are there among a million people who eat it every day?\end{problem}
+
+\begin{problem}A lab tests 20 kinds of food that all have no effect, each at the 5\% level. How likely is at least one ``success''? A colleague then reports only this one. What should the lab have done?\end{problem}
+
+\begin{problem}By which factor is the standard error smaller for $n=1{,}000$ if the population has only $N=1{,}500$ people? What happens for $N=n$, and why does that make sense?\end{problem}
+
+\begin{problem}A new app for learning words is tested with 60 students, divided by lot into two groups of 30. With the app they learn 24.5 words on average, without it 21.0. In both groups $s=6$. Find the standard error of the difference, $\sqrt{\frac{s^2}{30}+\frac{s^2}{30}}$, and the 95\% interval for the effect. What do you conclude?\end{problem}
+
+\begin{problem}A field tests 1,000 ideas, but only 10 are true. The test finds 80\% of the true ones, and 5\% of the false ones look like a success. What share of the successes is real? How does the result change if only successes that are found again in a second study are counted?\end{problem}
+
+\begin{problem}To ask about something embarrassing, one can do this. Each person secretly tosses a coin. With heads they say ``yes'' in any case. With tails they tell the truth.
+\begin{parts}\item Why does nobody have to be afraid of saying ``yes''? \item 320 of 500 people say ``yes''. Estimate the true share. \item Find the margin of error of this estimate. What is the price of the method?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Fill a bag with beans of two colors, without counting. Draw 30 at random, find the share of one color and the 95\% interval, and put them back. Repeat this 20 times. Then count the whole bag. How many intervals contain the true share?\end{problem}
+
+\begin{problem}Use random digits from a spreadsheet, \texttt{=RANDBETWEEN(0,9)}, or the last digits of phone numbers.
+\begin{parts}\item Take 40 samples of 4 digits and calculate their averages. Draw a histogram. \item Find the standard deviation of the 40 averages, and compare it with $\frac\sigma{\sqrt4}$. For one random digit $\sigma\approx2.87$.\end{parts}\end{problem}
+
+\begin{problem}Find a poll or a study in the news and work through the seven questions of Section~9.6. Which of them can't be answered from the article? Look for the original, and see whether it answers them.\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Draw $n$ people without repetition from a population of $N$ in which the share $p$ says yes. Let $X_i=1$ if the $i$-th person drawn says yes, and otherwise 0. By symmetry the mean of $(X_i-p)(X_j-p)$ has the same value $c$ for all pairs $i\ne j$.
+\begin{parts}\item Look at the case $n=N$, where the sum of all $X_i$ is certain, and show that $c=-\frac{p(1-p)}{N-1}$. \item Show that the variance of $\hat p$ is $\frac{p(1-p)}n\cdot\frac{N-n}{N-1}$.\end{parts}\end{starproblem}
+
+\begin{starproblem}(a) Show that $\sqrt{p(1-p)}\le\frac12$, so the margin is never larger than about $\frac1{\sqrt n}$. (b) A better interval contains all $p$ with $|\hat p-p|\le z\sqrt{\frac{p(1-p)}n}$, where $z=1.96$. Square this, and solve the quadratic inequality. (c) Use it for the 3 defective parts of 200 in Problem~9.\end{starproblem}
+
+\begin{starproblem}A country has two halves. In the north a share $p_1$ says yes, in the south $p_2$. Instead of a random sample of $n$ people from everywhere, you draw $\frac n2$ in each half and take the average of the two shares. Show that the variance is smaller than for the simple sample, by exactly $\frac{(p_1-p_2)^2}{4n}$. Calculate both standard errors for $p_1=0.8$, $p_2=0.2$ and $n=1{,}000$.\end{starproblem}
+
+\begin{starproblem}How large must an experiment be? In two groups of $n$ people the true success rates are 50\% and 55\%. The difference counts as shown if it is larger than 1.96 of its standard errors. Show that the chance of this is about 80\% if the true difference is 2.8 standard errors, and find $n$. How large must $n$ be for 50\% and 60\%?\end{starproblem}
+
+\begin{starproblem}You take $n$ independent values from a population in which exactly half of the values lie above the median $M$ and half below. Show that the interval from the smallest to the largest of your values contains $M$ with the probability $1-\left(\frac12\right)^{n-1}$. How many values do you need for 95\%? What are the advantages and disadvantages compared with $\bar x\pm1.96\frac s{\sqrt n}$?\end{starproblem}
+\countproblems

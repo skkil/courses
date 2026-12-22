@@ -1,0 +1,314 @@
+\chapter{Rules of Probability}
+
+\begin{opening}
+In a class of 23, why is a shared birthday more likely than not?
+\end{opening}
+
+\bigpicture
+
+Because there are so many \emph{pairs}. You may think of your own birthday, and for you there are only 22 others. But any two of the 23 can match, and that makes $\binom{23}2=253$ pairs. Each pair matches only once in 365 cases, and with 253 chances one of them often does. The exact probability is about 51\%.
+
+It is hard to add up all the ways to match. It is easy to calculate that \emph{nobody} matches: the second person must avoid one day, the third two days, and so on. Multiply, and subtract from 1. The sections of this chapter build up to this calculation.
+
+Volume~2 introduced probability with dice and trees. Here you get rules that work for all chances, including those that aren't equally likely, and even for points thrown at random on a line or a square.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=11.5cm,height=5.4cm,xmin=0,xmax=63,ymin=0,ymax=1.1,xtick={10,20,23,30,40,50,60},xticklabels={10,,23,30,40,50,60},ytick={0.5,1},xlabel={people},ylabel={probability}]
+\addplot[only marks,mark=*,mark size=1.1pt,mbblue]table[row sep=\\]{1 0.0000\\2 0.0027\\3 0.0082\\4 0.0164\\5 0.0271\\6 0.0405\\7 0.0562\\8 0.0743\\9 0.0946\\10 0.1169\\11 0.1411\\12 0.1670\\13 0.1944\\14 0.2231\\15 0.2529\\16 0.2836\\17 0.3150\\18 0.3469\\19 0.3791\\20 0.4114\\21 0.4437\\22 0.4757\\23 0.5073\\24 0.5383\\25 0.5687\\26 0.5982\\27 0.6269\\28 0.6545\\29 0.6810\\30 0.7063\\31 0.7305\\32 0.7533\\33 0.7750\\34 0.7953\\35 0.8144\\36 0.8322\\37 0.8487\\38 0.8641\\39 0.8782\\40 0.8912\\41 0.9032\\42 0.9140\\43 0.9239\\44 0.9329\\45 0.9410\\46 0.9483\\47 0.9548\\48 0.9606\\49 0.9658\\50 0.9704\\51 0.9744\\52 0.9780\\53 0.9811\\54 0.9839\\55 0.9863\\56 0.9883\\57 0.9901\\58 0.9917\\59 0.9930\\60 0.9941\\};
+\addplot[helper]coordinates{(0,0.5)(23,0.5)(23,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{The probability that at least two people share a birthday. It passes $\frac12$ at 23, and at 57 it is already 99\%.}\label{fig:63birth}
+\end{figure}
+
+\section{Events as sets}
+
+\keyidea{List all outcomes. An event is a set of outcomes, and its probability is the sum of the probabilities of its outcomes.}
+
+\begin{definition}{Sample space, event, probability}\index{sample space}\index{event}\index{probability}
+The \term{sample space} $S$ is the set of all possible outcomes of an experiment, of which exactly one happens. An \term{event} is a subset of $S$. If $S$ is finite, each outcome gets a \term{probability}, a number of at least 0, and all of them add to 1. The probability $P(A)$ of an event is the sum over its outcomes. If all outcomes are equally likely,
+\[P(A)=\frac{|A|}{|S|}.\]
+\end{definition}
+
+For a die, $S=\{1,2,3,4,5,6\}$, and ``even'' is the event $\{2,4,6\}$. $P(S)=1$ and $P(\varnothing)=0$.
+
+You may choose the outcomes as it suits you, but they must be equally likely if you want to count. For two dice take the 36 ordered pairs and not the 11 sums, because a 7 is more likely than a 2.
+
+\begin{example}{Drawing cards}\label{ex:63cards}
+You draw 2 cards from 52. What is the probability that both are hearts?
+
+\solution
+\step{Outcomes} All sets of two cards, equally likely: $\binom{52}2=1{,}326$.
+
+\step{Event} $\binom{13}2=78$. So $\frac{78}{1{,}326}=\frac1{17}\approx0.059$.
+\end{example}
+
+What does the number mean? If you repeat the experiment very often under the same conditions, the event happens in about this fraction of the cases. For things that happen only once, such as an election, a probability expresses how sure you are. The rules are the same for both.
+
+\quickq{A coin is tossed three times. What is the probability of exactly two heads?}
+
+\section{Or, and, not}
+
+\keyidea{Not: subtract from 1. Or: add, and subtract the overlap.}
+
+\begin{theorem}{Rules for events}\index{complement!of an event}
+For all events $A$ and $B$:
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $P(\text{not }A)=1-P(A)$. The event ``not $A$'' is written $\bar A$.
+\item $P(A\cup B)=P(A)+P(B)-P(A\cap B)$, where $A\cup B$ means ``$A$ or $B$ or both'', and $A\cap B$ ``both''.
+\item If $A$ and $B$ can't happen together, they are called \term[mutually exclusive events]{mutually exclusive}, and $P(A\cup B)=P(A)+P(B)$.
+\end{itemize}
+\end{theorem}
+
+\begin{example}{Umbrella}
+The weather service says 40\% for rain on Saturday, 50\% on Sunday, and 25\% for rain on both days. What is the probability of a dry weekend? Of rain on exactly one day?
+
+\solution
+\step{Rain at all} $0.40+0.50-0.25=0.65$.
+
+\step{Dry} $1-0.65=0.35$.
+
+\step{Exactly one day} $0.65-0.25=0.40$.
+\end{example}
+
+A two-way table holds all of this at once, and you only have to add and subtract along its lines:
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & rain on Sunday & dry on Sunday & total\\\midrule
+rain on Saturday & 0.25 & 0.15 & 0.40\\
+dry on Saturday & 0.25 & 0.35 & 0.60\\\midrule
+total & 0.50 & 0.50 & 1\\\bottomrule
+\end{tabular}
+\end{table}
+
+\quickq{$P(A)=0.7$ and $P(B)=0.6$. Can $A$ and $B$ be mutually exclusive? What is the smallest possible value of $P(A\cap B)$?}
+
+\section{Conditional probability}
+
+\keyidea{If you know that $B$ has happened, only the outcomes in $B$ are left. Count the share of $A$ among them.}
+
+\begin{definition}{Conditional probability}\index{conditional probability}
+For $P(B)>0$, the \term{conditional probability} of $A$ given $B$ is
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}.\]
+\end{definition}
+
+In the table above, given that it rains on Saturday, the probability of rain on Sunday is $\frac{0.25}{0.40}=0.625$. It is larger than 0.50. After a rainy Saturday a rainy Sunday is more likely.
+
+\begin{theorem}{Multiplication rule}\index{multiplication rule}
+If the conditional probabilities are defined,
+\[P(A\cap B)=P(A)\,P(B\mid A),\qquad P(A\cap B\cap C)=P(A)\,P(B\mid A)\,P(C\mid A\cap B),\]
+and so on. In a tree you multiply along a path, and add the paths that belong to the event.
+\end{theorem}
+
+The two hearts of Example~\ref{ex:63cards} are quicker in this way: $\frac{13}{52}\cdot\frac{12}{51}=\frac1{17}$.
+
+\begin{example}{Two factories}\label{ex:63fact}
+A shop gets 70\% of its lamps from factory $A$ and 30\% from $B$. 2\% of the lamps from $A$ and 5\% of those from $B$ are broken. What is the probability that a lamp is broken?
+
+\begin{center}
+\begin{tikzpicture}[fig,every node/.style={font=\small}]
+\coordinate(O)at(0,0);\node(A)at(3,0.9){$A$};\node(B)at(3,-0.9){$B$};
+\node[anchor=west](a1)at(6,1.35){broken: $0.7\cdot0.02=0.014$};\node[anchor=west](a2)at(6,0.45){fine: $0.686$};\node[anchor=west](b1)at(6,-0.45){broken: $0.3\cdot0.05=0.015$};\node[anchor=west](b2)at(6,-1.35){fine: $0.285$};
+\draw[main](O)--node[above]{0.7}(A);\draw[main](O)--node[below]{0.3}(B);\draw[main](A)--node[above]{0.02}(a1.west);\draw[main](A)--node[below]{0.98}(a2.west);\draw[main](B)--node[above]{0.05}(b1.west);\draw[main](B)--node[below]{0.95}(b2.west);
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Two paths lead to ``broken''} $0.014+0.015=0.029$, so 2.9\%.
+
+\checkit The result must lie between 2\% and 5\%, and nearer to 2\%.
+\end{example}
+
+\begin{theorem}{Total probability}\index{total probability}
+If exactly one of the events $B_1,\dots,B_n$ happens, each with a positive probability, then
+\[P(A)=P(A\mid B_1)P(B_1)+\dots+P(A\mid B_n)P(B_n).\]
+\end{theorem}
+
+\begin{mistake}
+$P(A\mid B)$ and $P(B\mid A)$ are different things. Most professional basketball players are tall, but most tall people aren't professional basketball players. Chapter~4 is about how to turn one into the other.
+\end{mistake}
+
+\quickq{You roll two dice. What is the probability that the sum is 8, given that the first die shows a 3? And given that at least one die shows a 3?}
+
+\section{Independence}
+
+\keyidea{Two events are independent if knowing one doesn't change the probability of the other. Then, and only then, you may simply multiply.}
+
+\begin{definition}{Independent events}
+$A$ and $B$ are \term[independent events]{independent} if
+\[P(A\cap B)=P(A)\,P(B).\]
+If $P(B)>0$, this is the same as $P(A\mid B)=P(A)$. Several events are independent if for \emph{every} selection of them the probability that all happen is the product.
+\end{definition}
+
+Tosses of a coin are independent, because a coin has no memory. After five heads in a row the next toss is still $\frac12$. The belief that tails is now ``due'' is called the \emph{gambler's fallacy}.
+
+Independent isn't the same as mutually exclusive. If $A$ and $B$ exclude each other, then $B$ tells you a lot about $A$: that it didn't happen.
+
+\begin{theorem}{At least once}
+If an event has the probability $p$ in each of $n$ independent trials, it happens at least once with the probability $1-(1-p)^n$.
+\end{theorem}
+
+\begin{example}{Rare but often tried}
+An event has the probability $\frac1{100}$. How likely is it at least once in 100 independent trials? How many trials give 95\%?
+
+\solution
+\step{100 trials} $1-0.99^{100}\approx1-0.366=0.634$.
+
+\step{95 percent} $0.99^n\le0.05$, so $n\ge\frac{\log0.05}{\log0.99}\approx298.1$: 299 trials.
+\end{example}
+
+Often independence is only an assumption, and it can be dangerously wrong. In several serious accidents, parts of a machine that were thought to fail independently failed together for one common reason, such as cold, water or a fire.
+
+\quickq{A plane has two engines. Each fails on a flight with the probability $10^{-5}$. What is the probability that both fail, if they are independent? Name a reason why they might not be.}
+
+\section{The birthday problem}
+
+\keyidea{For ``at least one match'' calculate ``no match'' step by step. The number of pairs grows like the square of the number of people.}
+
+Assume that all 365 days are equally likely and leave out February 29. Let the people come in one after the other. All birthdays are different with the probability
+\[\frac{365}{365}\cdot\frac{364}{365}\cdot\frac{363}{365}\cdots\frac{365-n+1}{365}.\]
+
+\begin{theorem}{Birthday problem}\index{birthday problem}
+If each of $n$ people gets one of $N$ equally likely values, independently, then for $n\le N$
+\[P(\text{at least two are equal})=1-\frac{N(N-1)\cdots(N-n+1)}{N^n}\approx1-e^{-n(n-1)/(2N)}.\]
+The approximation is good if $n$ is much smaller than $N$. A match becomes more likely than not at about $n\approx1.18\sqrt N$.
+\end{theorem}
+\begin{proof}[Why the approximation works]
+For small $x$, $1-x\approx e^{-x}$. So the product of the factors $1-\frac kN$ is about $e^{-(1+2+\dots+(n-1))/N}=e^{-n(n-1)/(2N)}$. This is $\frac12$ if $n(n-1)=2N\ln2$, so $n\approx\sqrt{2\ln2}\sqrt N\approx1.18\sqrt N$.
+\end{proof}
+
+For $N=365$ the exact value is 0.507 at $n=23$ and 0.476 at 22. In reality birthdays aren't spread quite evenly over the year, and that makes matches a little \emph{more} likely.
+
+The square root is important in computer science. From every file a program calculates a number with 64 bits (a \emph{hash}) that behaves like a random one, so $N=2^{64}\approx1.8\cdot10^{19}$. Two different files are likely to share a number not after $10^{19}$ files, but already after about 5 billion.
+
+\begin{example}{Your own birthday}
+How many \emph{other} people must be in a room so that somebody shares \emph{your} birthday with a probability of more than $\frac12$?
+
+\solution
+\step{Nobody} Each of $n$ people misses your day with $\frac{364}{365}$. So $\left(\frac{364}{365}\right)^n<\frac12$.
+
+\step{Solve} $n>\frac{\ln2}{\ln\frac{365}{364}}\approx252.7$, so 253.
+
+With 253 others there are 253 chances for a match with \emph{you}. Among 23 people there are also 253 pairs.
+\end{example}
+
+\quickq{Twelve people each choose a month at random. Is it likely that all months are different?}
+
+\section{Geometric probability}
+
+\keyidea{If a point is chosen at random in a region, the probability is a ratio of lengths or areas.}
+
+\begin{definition}{Geometric probability}\index{geometric probability}
+A point is chosen \term[uniform distribution]{uniformly} at random in a region $S$ of the plane if the probability that it falls into a part $A$ is
+\[P(A)=\frac{\text{area of }A}{\text{area of }S}.\]
+On a line use lengths, and in space volumes.
+\end{definition}
+
+Here there are infinitely many outcomes, and each single point has the probability 0, although one of them will happen. So probability 0 doesn't mean impossible.
+
+\begin{example}{The meeting}
+Two friends agree to meet between 12 and 1 o'clock. Each comes at a random moment, independently, and waits 15 minutes. What is the probability that they meet?
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.62]
+\fill[mbblue!18](0,0)--(1.5,0)--(6,4.5)--(6,6)--(4.5,6)--(0,1.5)--cycle;\draw[main](0,0)rectangle(6,6);\draw[helper](1.5,0)--(6,4.5)(0,1.5)--(4.5,6);
+\node[anchor=north]at(3,-0.7){first friend comes};\node[rotate=90,anchor=south]at(-0.8,3){second comes};\node[anchor=north,font=\small]at(0,0){12:00};\node[anchor=north,font=\small]at(6,0){1:00};\node[anchor=north,font=\small]at(1.5,0){12:15};\node at(3,3){meet};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Picture} The two independent random times make a uniformly chosen point $(x,y)$ in a square with the side 60. They meet if $|x-y|\le15$.
+
+\step{Areas} The two white triangles make together a square with the side 45. So $1-\frac{45^2}{60^2}=1-\frac9{16}=\frac7{16}\approx0.44$.
+\end{example}
+
+You can also turn this around. Throw random points at a square with a quarter circle in it, and the fraction inside is about $\frac\pi4$. In this way random numbers can measure areas that are hard to calculate. This is called the \term{Monte Carlo method}\index{Monte Carlo method}, and it is one of the most important tools of modern science (Volume~16).
+
+\quickq{A stick of 1~m is broken at a random point. What is the probability that the shorter piece is less than 20~cm long?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+events & Sets of outcomes. Equally likely: $P(A)=\frac{|A|}{|S|}$.\\[2pt]
+not, or & $1-P(A)$, and $P(A)+P(B)-P(A\cap B)$.\\[2pt]
+conditional & $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$. Multiply along a path, add the paths.\\[2pt]
+independent & $P(A\cap B)=P(A)P(B)$. At least once in $n$ trials: $1-(1-p)^n$.\\[2pt]
+birthdays & Match likely from about $1.18\sqrt N$ people.\\[2pt]
+geometric & Ratio of lengths, areas or volumes.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Two dice are rolled. Find the probability that
+\begin{parts}\item the sum is 9, \item both show the same, \item the larger number is 4 (both may be 4), \item the product is odd.\end{parts}\end{problem}
+
+\begin{problem}$P(A)=0.5$, $P(B)=0.4$, $P(A\cap B)=0.1$. Find $P(A\cup B)$, $P(\bar A)$, $P(A\mid B)$, $P(B\mid A)$ and the probability that neither happens. Are $A$ and $B$ independent?\end{problem}
+
+\begin{problem}From 7 red and 5 blue balls three are drawn without putting them back. Find the probability that
+\begin{parts}\item all are red, \item exactly one is blue, \item at least one is blue.\end{parts}\end{problem}
+
+\begin{problem}A basketball player hits 80\% of the free throws, independently. What is the probability of three hits in a row, of at least one hit in two throws, of exactly one hit in two throws?\end{problem}
+
+\begin{problem}The table shows 200 students.
+\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule & by bus & on foot & total\\\midrule younger & 45 & 35 & 80\\ older & 75 & 45 & 120\\\bottomrule\end{tabular}\end{center}
+\begin{parts}\item Find $P(\text{bus})$, $P(\text{bus}\mid\text{younger})$ and $P(\text{younger}\mid\text{bus})$. \item Are ``bus'' and ``younger'' independent?\end{parts}\end{problem}
+
+\begin{problem}A point is chosen at random in the square $0\le x\le1$, $0\le y\le1$. Find the probability that
+\begin{rowparts}\item $x<0.3$ \item $x+y<1$ \item $x+y<\frac12$ \item $x=y$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $P(A)=0$, then $A$ can't happen. \item If $A$ and $B$ are independent, so are $A$ and $\bar B$. \item If a coin has shown 10 heads, tails is more likely now. \item $P(A\mid B)+P(\bar A\mid B)=1$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}You draw 5 cards from 52. What is the probability of (a) a flush (all of one suit, including straight flushes), (b) at least one ace, (c) exactly one pair?\end{problem}
+
+\begin{problem}A device has three parts that work independently with the probabilities 0.95, 0.9 and 0.8. What is the probability that it works, if (a) all three parts are needed, (b) one of them is enough, (c) at least two are needed?\end{problem}
+
+\begin{problem}60\% of the emails in an account are spam. The word ``prize'' appears in 20\% of the spam and in 1\% of the other mails. What fraction of all mails contains it?\end{problem}
+
+\begin{problem}How often must you roll a die to get a 6 at least once with a probability of (a) more than 50\%, (b) more than 99\%?\end{problem}
+
+\begin{problem}The Chevalier de M\'er\'e, a French gambler of the 17th century, bet on at least one 6 in 4 rolls of one die, and later on at least one double 6 in 24 rolls of two dice. An old rule of gamblers said that both were equally good. Calculate both.\end{problem}
+
+\begin{problem}Four people guess a number from 1 to 10 at random. What is the probability that at least two have the same number? How many people are needed for more than 50\%?\end{problem}
+
+\begin{problem}A bus comes every 12 minutes and a train every 20 minutes. You come at a random moment, and the two timetables have nothing to do with each other. What is the probability that you wait
+\begin{parts}\item less than 5 minutes for the bus, \item less than 5 minutes for at least one of the two?\end{parts}\end{problem}
+
+\begin{problem}Anna and Ben take turns tossing a coin, and Anna begins. The first one with heads wins. What is Anna's probability? \emph{Hint}: a geometric series, or think about what happens after two tails.\end{problem}
+
+\begin{problem}In a family with two children, a boy and a girl are equally likely and independent. Find the probability that both are girls if you know that
+\begin{parts}\item the older one is a girl, \item at least one is a girl, \item a child of the family whom you meet by chance is a girl.\end{parts}\end{problem}
+
+\begin{problem}A lottery draws 6 of 45. Find the probability that you have (a) none right, (b) exactly 3 right, (c) at least 3 right.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Collect the birthdays of groups of 23 people. (Football matches are useful: two teams and the referee are 23 people.)
+\begin{parts}\item In how many of your groups is there a match? \item How many do you expect? \item What would change if more people were born in September than in other months?\end{parts}\end{problem}
+
+\begin{problem}Let a spreadsheet or a program choose 1,000 random points in a unit square.
+\begin{parts}\item Which fraction has $x^2+y^2<1$? What do you get for $\pi$? \item Repeat it with 100 and with 10,000 points. How does the error change? \item Use the same method for the area under $y=x^2$ from 0 to 1.\end{parts}\end{problem}
+
+\begin{problem}Three doors: behind one is a car, behind the others a goat. You choose a door. The host, who knows where the car is, opens another door with a goat and offers you to switch.
+\begin{parts}\item From Volume~2 you know that switching wins with the probability $\frac23$. Show it with a tree. \item What changes if the host doesn't know, and only by luck opens a door with a goat? \item Explain in one sentence why the two cases differ.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Three points are chosen at random on a circle. What is the probability that the triangle contains the center? \emph{Hint}: fix the first two points and look at where the third one may lie. Use symmetry or an average.\end{starproblem}
+
+\begin{starproblem}A stick is broken at two random points, chosen independently. What is the probability that the three pieces form a triangle?\end{starproblem}
+
+\begin{starproblem}100 passengers board a plane with 100 seats. The first one has lost the boarding pass and takes a seat at random. All the others take their own seat if it is free, and otherwise a random free one. What is the probability that the last passenger gets the right seat? Start with 2, 3 and 4 passengers.\end{starproblem}
+
+\begin{starproblem}A needle of the length 1 falls on a floor with parallel lines at the distance 1. Let $y$ be the distance of its middle to the nearest line and $\theta$ its angle to the lines. Assume that $y$ is uniform between 0 and $\frac12$ and $\theta$ between 0 and $\pi$, independently. Show that it crosses a line exactly if $y\le\frac12\sin\theta$. The area under the sine curve from 0 to $\pi$ is 2 (Volume~7). Conclude that the probability is $\frac2\pi$.\end{starproblem}
+
+\begin{starproblem}Give an example of three events in two coin tosses such that every two of them are independent, but not all three. Then show that if $A$, $B$ and $C$ are independent, $A$ and $B\cup C$ are independent too.\end{starproblem}
+\countproblems

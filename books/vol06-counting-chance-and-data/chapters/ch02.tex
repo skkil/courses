@@ -1,0 +1,329 @@
+\chapter{Pascal's Triangle and the Binomial Theorem}
+
+\begin{opening}
+How many shortest walks lead from your home to a corner 6 blocks east and 4 blocks north?
+\end{opening}
+
+\bigpicture
+
+Every shortest walk has 10 blocks, 6 of them east and 4 north. The only question is \emph{which} of the 10 blocks go north. So there are $\binom{10}4=210$ walks.
+
+You can also find the number without any formula. Write a 1 at every corner that you can reach in only one way. At every other corner write the sum of the two corners from which you can come. The numbers that fill the map in this way form a famous pattern, Pascal's triangle. It holds all binomial coefficients, and you get each of them by a single addition.
+
+The same numbers appear when you multiply out a power such as $(a+b)^{10}$, because there, too, you choose from each bracket either $a$ or $b$. That is the binomial theorem. It is used in probability, in calculus and for quick approximations.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.82]
+\foreach\x in{0,...,6}\draw[line width=0.6pt,black!45](\x,0)--(\x,4);\foreach\y in{0,...,4}\draw[line width=0.6pt,black!45](0,\y)--(6,\y);
+\draw[line width=2pt,mbblue](0,0)--(2,0)--(2,1)--(3,1)--(3,3)--(5,3)--(5,4)--(6,4);
+\foreach\x/\y/\n in{0/0/1,1/0/1,2/0/1,3/0/1,4/0/1,5/0/1,6/0/1,0/1/1,1/1/2,2/1/3,3/1/4,4/1/5,5/1/6,6/1/7,0/2/1,1/2/3,2/2/6,3/2/10,4/2/15,5/2/21,6/2/28,0/3/1,1/3/4,2/3/10,3/3/20,4/3/35,5/3/56,6/3/84,0/4/1,1/4/5,2/4/15,3/4/35,4/4/70,5/4/126,6/4/210}\node[fill=white,inner sep=1.5pt,font=\small]at(\x,\y){\n};
+\node[anchor=north east]at(-0.15,-0.1){home};\node[anchor=south west]at(6.15,4){goal};
+\end{tikzpicture}
+\caption{Each number away from the edges is the sum of the number to its left and the number below it. One of the 210 walks is drawn.}\label{fig:62grid}
+\end{figure}
+
+\section{Building Pascal's triangle}
+
+\keyidea{Every number inside the triangle is the sum of the two above it. Row $n$ holds the numbers $\binom n0,\binom n1,\dots,\binom nn$.}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\foreach\n/\k in{2/2,3/2,4/2,5/2}\fill[mbblue!20]({(\k-\n/2)*1.1},-0.72*\n)circle(0.33);
+\foreach\n in{0,...,7}{\node[anchor=east,font=\small,black!60]at(-4.6,-0.72*\n){$n=\n$};}
+\foreach\row[count=\n from 0]in{{1},{1,1},{1,2,1},{1,3,3,1},{1,4,6,4,1},{1,5,10,10,5,1},{1,6,15,20,15,6,1},{1,7,21,35,35,21,7,1}}\foreach\v[count=\k from 0]in\row\node(p\n-\k)at({(\k-\n/2)*1.1},-0.72*\n){\v};
+\draw[mbblue,line width=0.9pt](p6-3)circle(0.36);
+\end{tikzpicture}
+\caption{Pascal's triangle up to row 7. The circled 20 is $10+10$, the sum of the two numbers above it.}\label{fig:62pascal}
+\end{figure}
+
+\begin{theorem}{Pascal's rule}\index{Pascal's triangle}\index{Pascal's rule}
+For $1\le k\le n-1$,
+\[\binom nk=\binom{n-1}{k-1}+\binom{n-1}k.\]
+\end{theorem}
+\begin{proof}
+Choose $k$ of $n$ people, and look at one of them, say Anna. If she is chosen, $k-1$ others come from the remaining $n-1$. If not, all $k$ come from the remaining $n-1$. The two cases exclude each other, so add.
+\end{proof}
+
+The numbering starts with row 0 and with place 0. So the third number in row 5 is $\binom52=10$.
+
+The triangle was known in India, Persia and China many centuries before Blaise Pascal wrote his book about it in 1654.
+
+\quickq{Row 8 begins with 1, 8, 28, 56, 70. Write the rest of it and the whole of row 9.}
+
+\section{Paths on a grid}
+
+\keyidea{A path of $r$ steps right and $u$ steps up is a choice of the places for the steps up. There are $\binom{r+u}u$ of them.}
+
+\begin{theorem}{Lattice paths}\index{lattice path}
+The number of paths from $(0,0)$ to $(r,u)$ that take only unit steps to the right or up is
+\[\binom{r+u}u=\binom{r+u}r.\]
+\end{theorem}
+
+If a path must pass through a certain point, cut it there and multiply. If a point is closed, subtract the paths that go through it.
+
+\begin{example}{A closed corner}
+You walk from $(0,0)$ to $(6,4)$ as in the opening question. How many of the walks pass the bakery at $(2,1)$? How many avoid a building site at $(4,2)$?
+
+\solution
+\step{Bakery} To the bakery $\binom31=3$, and from there 4 east and 3 north: $\binom73=35$. Together $3\cdot35=105$.
+
+\step{Building site} Through it go $\binom62\cdot\binom42=15\cdot6=90$ walks. So $210-90=120$ avoid it.
+\end{example}
+
+A sequence of 10 coin tosses is also a path, with heads as up and tails as right. So the number of sequences with exactly 4 heads is 210 as well. In Chapter~6 this becomes the binomial distribution.
+
+\quickq{How many paths lead from $(0,0)$ to $(3,3)$? How many of them pass through $(1,2)$?}
+
+\section{The binomial theorem}
+
+\keyidea{Multiply out $(a+b)^n$: from each bracket you take $a$ or $b$. The term $a^{n-k}b^k$ appears $\binom nk$ times.}
+
+\begin{theorem}{Binomial theorem}\index{binomial theorem}
+For all numbers $a,b$ and every whole number $n\ge0$,
+\[(a+b)^n=\sum_{k=0}^n\binom nk a^{n-k}b^k=a^n+\binom n1a^{n-1}b+\binom n2a^{n-2}b^2+\dots+b^n.\]
+\end{theorem}
+\begin{proof}
+Write the power as $n$ brackets $(a+b)(a+b)\cdots(a+b)$. When you multiply out, each term takes one letter from each bracket. You get $a^{n-k}b^k$ whenever you take $b$ from exactly $k$ of the brackets, and these $k$ brackets can be chosen in $\binom nk$ ways.
+\end{proof}
+
+You know the case $n=2$ from Volume~1. For $n=4$, row 4 of the triangle gives
+\[(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4.\]
+
+\begin{example}{Powers with signs and numbers}
+Multiply out $(2x-3)^4$.
+
+\solution
+\step{Name the parts} $a=2x$ and $b=-3$. The powers of $-3$ change their sign.
+
+\step{Use row 4} $16x^4+4\cdot8x^3\cdot(-3)+6\cdot4x^2\cdot9+4\cdot2x\cdot(-27)+81$.
+
+\step{Result} $16x^4-96x^3+216x^2-216x+81$.
+
+\checkit At $x=1$: $(-1)^4=1$, and $16-96+216-216+81=1$.
+\end{example}
+
+\begin{example}{One term only}
+What is the coefficient of $x^7$ in $(x+2)^{10}$? And that of $x^4$ in $\left(x^2+\frac1x\right)^8$?
+
+\solution
+\step{First} $x^7$ means $k=3$: $\binom{10}3\cdot2^3=120\cdot8=960$.
+
+\step{Second} The term with $k$ is $\binom8k(x^2)^{8-k}x^{-k}=\binom8kx^{16-3k}$. $16-3k=4$ gives $k=4$, so $\binom84=70$.
+\end{example}
+
+\begin{mistake}
+$(2x)^3$ is $8x^3$ and not $2x^3$. Write the parentheses around $a$ and $b$ before you calculate.
+\end{mistake}
+
+\quickq{Multiply out $(1-x)^5$.}
+
+\section{Patterns in the triangle}
+
+\keyidea{Row $n$ adds up to $2^n$, and with alternating signs to 0. The triangular numbers and the Fibonacci numbers are in the triangle too.}
+
+\begin{theorem}{Sums of a row}
+For $n\ge1$:
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $\binom n0+\binom n1+\dots+\binom nn=2^n$
+\item $\binom n0-\binom n1+\binom n2-\dots\pm\binom nn=0$
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Put $a=b=1$ into the binomial theorem, and then $a=1$, $b=-1$.
+\end{proof}
+
+The second line says that a set has as many subsets with an even number of elements as with an odd number.
+
+Along the diagonals stand the ones, then the whole numbers, then the triangular numbers $1,3,6,10,15,\dots$, and then the sums of the triangular numbers. A sum along a diagonal always appears one step down beside its end. In Figure~\ref{fig:62pascal} the shaded numbers show it: $1+3+6+10=20$. (That is Problem~25 of Chapter~1. It is called the \emph{hockey stick rule} because of its shape in the triangle.) The flat diagonals, such as $\binom50+\binom41+\binom32=1+4+3$, add up to the Fibonacci numbers.
+
+Now color all odd numbers (Figure~\ref{fig:62sier}). The more rows you take, the clearer you see a pattern of triangles inside triangles, the \term{Sierpinski triangle}\index{Sierpinski triangle}.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[scale=0.155]
+\fill[mbblue](-0.45,0)rectangle++(0.9,-0.9);\fill[mbblue](-0.95,-1)rectangle++(0.9,-0.9);\fill[mbblue](0.05,-1)rectangle++(0.9,-0.9);\fill[mbblue](-1.45,-2)rectangle++(0.9,-0.9);\fill[mbblue](0.55,-2)rectangle++(0.9,-0.9);\fill[mbblue](-1.95,-3)rectangle++(0.9,-0.9);
+\fill[mbblue](-0.95,-3)rectangle++(0.9,-0.9);\fill[mbblue](0.05,-3)rectangle++(0.9,-0.9);\fill[mbblue](1.05,-3)rectangle++(0.9,-0.9);\fill[mbblue](-2.45,-4)rectangle++(0.9,-0.9);\fill[mbblue](1.55,-4)rectangle++(0.9,-0.9);\fill[mbblue](-2.95,-5)rectangle++(0.9,-0.9);
+\fill[mbblue](-1.95,-5)rectangle++(0.9,-0.9);\fill[mbblue](1.05,-5)rectangle++(0.9,-0.9);\fill[mbblue](2.05,-5)rectangle++(0.9,-0.9);\fill[mbblue](-3.45,-6)rectangle++(0.9,-0.9);\fill[mbblue](-1.45,-6)rectangle++(0.9,-0.9);\fill[mbblue](0.55,-6)rectangle++(0.9,-0.9);
+\fill[mbblue](2.55,-6)rectangle++(0.9,-0.9);\fill[mbblue](-3.95,-7)rectangle++(0.9,-0.9);\fill[mbblue](-2.95,-7)rectangle++(0.9,-0.9);\fill[mbblue](-1.95,-7)rectangle++(0.9,-0.9);\fill[mbblue](-0.95,-7)rectangle++(0.9,-0.9);\fill[mbblue](0.05,-7)rectangle++(0.9,-0.9);
+\fill[mbblue](1.05,-7)rectangle++(0.9,-0.9);\fill[mbblue](2.05,-7)rectangle++(0.9,-0.9);\fill[mbblue](3.05,-7)rectangle++(0.9,-0.9);\fill[mbblue](-4.45,-8)rectangle++(0.9,-0.9);\fill[mbblue](3.55,-8)rectangle++(0.9,-0.9);\fill[mbblue](-4.95,-9)rectangle++(0.9,-0.9);
+\fill[mbblue](-3.95,-9)rectangle++(0.9,-0.9);\fill[mbblue](3.05,-9)rectangle++(0.9,-0.9);\fill[mbblue](4.05,-9)rectangle++(0.9,-0.9);\fill[mbblue](-5.45,-10)rectangle++(0.9,-0.9);\fill[mbblue](-3.45,-10)rectangle++(0.9,-0.9);\fill[mbblue](2.55,-10)rectangle++(0.9,-0.9);
+\fill[mbblue](4.55,-10)rectangle++(0.9,-0.9);\fill[mbblue](-5.95,-11)rectangle++(0.9,-0.9);\fill[mbblue](-4.95,-11)rectangle++(0.9,-0.9);\fill[mbblue](-3.95,-11)rectangle++(0.9,-0.9);\fill[mbblue](-2.95,-11)rectangle++(0.9,-0.9);\fill[mbblue](2.05,-11)rectangle++(0.9,-0.9);
+\fill[mbblue](3.05,-11)rectangle++(0.9,-0.9);\fill[mbblue](4.05,-11)rectangle++(0.9,-0.9);\fill[mbblue](5.05,-11)rectangle++(0.9,-0.9);\fill[mbblue](-6.45,-12)rectangle++(0.9,-0.9);\fill[mbblue](-2.45,-12)rectangle++(0.9,-0.9);\fill[mbblue](1.55,-12)rectangle++(0.9,-0.9);
+\fill[mbblue](5.55,-12)rectangle++(0.9,-0.9);\fill[mbblue](-6.95,-13)rectangle++(0.9,-0.9);\fill[mbblue](-5.95,-13)rectangle++(0.9,-0.9);\fill[mbblue](-2.95,-13)rectangle++(0.9,-0.9);\fill[mbblue](-1.95,-13)rectangle++(0.9,-0.9);\fill[mbblue](1.05,-13)rectangle++(0.9,-0.9);
+\fill[mbblue](2.05,-13)rectangle++(0.9,-0.9);\fill[mbblue](5.05,-13)rectangle++(0.9,-0.9);\fill[mbblue](6.05,-13)rectangle++(0.9,-0.9);\fill[mbblue](-7.45,-14)rectangle++(0.9,-0.9);\fill[mbblue](-5.45,-14)rectangle++(0.9,-0.9);\fill[mbblue](-3.45,-14)rectangle++(0.9,-0.9);
+\fill[mbblue](-1.45,-14)rectangle++(0.9,-0.9);\fill[mbblue](0.55,-14)rectangle++(0.9,-0.9);\fill[mbblue](2.55,-14)rectangle++(0.9,-0.9);\fill[mbblue](4.55,-14)rectangle++(0.9,-0.9);\fill[mbblue](6.55,-14)rectangle++(0.9,-0.9);\fill[mbblue](-7.95,-15)rectangle++(0.9,-0.9);
+\fill[mbblue](-6.95,-15)rectangle++(0.9,-0.9);\fill[mbblue](-5.95,-15)rectangle++(0.9,-0.9);\fill[mbblue](-4.95,-15)rectangle++(0.9,-0.9);\fill[mbblue](-3.95,-15)rectangle++(0.9,-0.9);\fill[mbblue](-2.95,-15)rectangle++(0.9,-0.9);\fill[mbblue](-1.95,-15)rectangle++(0.9,-0.9);
+\fill[mbblue](-0.95,-15)rectangle++(0.9,-0.9);\fill[mbblue](0.05,-15)rectangle++(0.9,-0.9);\fill[mbblue](1.05,-15)rectangle++(0.9,-0.9);\fill[mbblue](2.05,-15)rectangle++(0.9,-0.9);\fill[mbblue](3.05,-15)rectangle++(0.9,-0.9);\fill[mbblue](4.05,-15)rectangle++(0.9,-0.9);
+\fill[mbblue](5.05,-15)rectangle++(0.9,-0.9);\fill[mbblue](6.05,-15)rectangle++(0.9,-0.9);\fill[mbblue](7.05,-15)rectangle++(0.9,-0.9);\fill[mbblue](-8.45,-16)rectangle++(0.9,-0.9);\fill[mbblue](7.55,-16)rectangle++(0.9,-0.9);\fill[mbblue](-8.95,-17)rectangle++(0.9,-0.9);
+\fill[mbblue](-7.95,-17)rectangle++(0.9,-0.9);\fill[mbblue](7.05,-17)rectangle++(0.9,-0.9);\fill[mbblue](8.05,-17)rectangle++(0.9,-0.9);\fill[mbblue](-9.45,-18)rectangle++(0.9,-0.9);\fill[mbblue](-7.45,-18)rectangle++(0.9,-0.9);\fill[mbblue](6.55,-18)rectangle++(0.9,-0.9);
+\fill[mbblue](8.55,-18)rectangle++(0.9,-0.9);\fill[mbblue](-9.95,-19)rectangle++(0.9,-0.9);\fill[mbblue](-8.95,-19)rectangle++(0.9,-0.9);\fill[mbblue](-7.95,-19)rectangle++(0.9,-0.9);\fill[mbblue](-6.95,-19)rectangle++(0.9,-0.9);\fill[mbblue](6.05,-19)rectangle++(0.9,-0.9);
+\fill[mbblue](7.05,-19)rectangle++(0.9,-0.9);\fill[mbblue](8.05,-19)rectangle++(0.9,-0.9);\fill[mbblue](9.05,-19)rectangle++(0.9,-0.9);\fill[mbblue](-10.45,-20)rectangle++(0.9,-0.9);\fill[mbblue](-6.45,-20)rectangle++(0.9,-0.9);\fill[mbblue](5.55,-20)rectangle++(0.9,-0.9);
+\fill[mbblue](9.55,-20)rectangle++(0.9,-0.9);\fill[mbblue](-10.95,-21)rectangle++(0.9,-0.9);\fill[mbblue](-9.95,-21)rectangle++(0.9,-0.9);\fill[mbblue](-6.95,-21)rectangle++(0.9,-0.9);\fill[mbblue](-5.95,-21)rectangle++(0.9,-0.9);\fill[mbblue](5.05,-21)rectangle++(0.9,-0.9);
+\fill[mbblue](6.05,-21)rectangle++(0.9,-0.9);\fill[mbblue](9.05,-21)rectangle++(0.9,-0.9);\fill[mbblue](10.05,-21)rectangle++(0.9,-0.9);\fill[mbblue](-11.45,-22)rectangle++(0.9,-0.9);\fill[mbblue](-9.45,-22)rectangle++(0.9,-0.9);\fill[mbblue](-7.45,-22)rectangle++(0.9,-0.9);
+\fill[mbblue](-5.45,-22)rectangle++(0.9,-0.9);\fill[mbblue](4.55,-22)rectangle++(0.9,-0.9);\fill[mbblue](6.55,-22)rectangle++(0.9,-0.9);\fill[mbblue](8.55,-22)rectangle++(0.9,-0.9);\fill[mbblue](10.55,-22)rectangle++(0.9,-0.9);\fill[mbblue](-11.95,-23)rectangle++(0.9,-0.9);
+\fill[mbblue](-10.95,-23)rectangle++(0.9,-0.9);\fill[mbblue](-9.95,-23)rectangle++(0.9,-0.9);\fill[mbblue](-8.95,-23)rectangle++(0.9,-0.9);\fill[mbblue](-7.95,-23)rectangle++(0.9,-0.9);\fill[mbblue](-6.95,-23)rectangle++(0.9,-0.9);\fill[mbblue](-5.95,-23)rectangle++(0.9,-0.9);
+\fill[mbblue](-4.95,-23)rectangle++(0.9,-0.9);\fill[mbblue](4.05,-23)rectangle++(0.9,-0.9);\fill[mbblue](5.05,-23)rectangle++(0.9,-0.9);\fill[mbblue](6.05,-23)rectangle++(0.9,-0.9);\fill[mbblue](7.05,-23)rectangle++(0.9,-0.9);\fill[mbblue](8.05,-23)rectangle++(0.9,-0.9);
+\fill[mbblue](9.05,-23)rectangle++(0.9,-0.9);\fill[mbblue](10.05,-23)rectangle++(0.9,-0.9);\fill[mbblue](11.05,-23)rectangle++(0.9,-0.9);\fill[mbblue](-12.45,-24)rectangle++(0.9,-0.9);\fill[mbblue](-4.45,-24)rectangle++(0.9,-0.9);\fill[mbblue](3.55,-24)rectangle++(0.9,-0.9);
+\fill[mbblue](11.55,-24)rectangle++(0.9,-0.9);\fill[mbblue](-12.95,-25)rectangle++(0.9,-0.9);\fill[mbblue](-11.95,-25)rectangle++(0.9,-0.9);\fill[mbblue](-4.95,-25)rectangle++(0.9,-0.9);\fill[mbblue](-3.95,-25)rectangle++(0.9,-0.9);\fill[mbblue](3.05,-25)rectangle++(0.9,-0.9);
+\fill[mbblue](4.05,-25)rectangle++(0.9,-0.9);\fill[mbblue](11.05,-25)rectangle++(0.9,-0.9);\fill[mbblue](12.05,-25)rectangle++(0.9,-0.9);\fill[mbblue](-13.45,-26)rectangle++(0.9,-0.9);\fill[mbblue](-11.45,-26)rectangle++(0.9,-0.9);\fill[mbblue](-5.45,-26)rectangle++(0.9,-0.9);
+\fill[mbblue](-3.45,-26)rectangle++(0.9,-0.9);\fill[mbblue](2.55,-26)rectangle++(0.9,-0.9);\fill[mbblue](4.55,-26)rectangle++(0.9,-0.9);\fill[mbblue](10.55,-26)rectangle++(0.9,-0.9);\fill[mbblue](12.55,-26)rectangle++(0.9,-0.9);\fill[mbblue](-13.95,-27)rectangle++(0.9,-0.9);
+\fill[mbblue](-12.95,-27)rectangle++(0.9,-0.9);\fill[mbblue](-11.95,-27)rectangle++(0.9,-0.9);\fill[mbblue](-10.95,-27)rectangle++(0.9,-0.9);\fill[mbblue](-5.95,-27)rectangle++(0.9,-0.9);\fill[mbblue](-4.95,-27)rectangle++(0.9,-0.9);\fill[mbblue](-3.95,-27)rectangle++(0.9,-0.9);
+\fill[mbblue](-2.95,-27)rectangle++(0.9,-0.9);\fill[mbblue](2.05,-27)rectangle++(0.9,-0.9);\fill[mbblue](3.05,-27)rectangle++(0.9,-0.9);\fill[mbblue](4.05,-27)rectangle++(0.9,-0.9);\fill[mbblue](5.05,-27)rectangle++(0.9,-0.9);\fill[mbblue](10.05,-27)rectangle++(0.9,-0.9);
+\fill[mbblue](11.05,-27)rectangle++(0.9,-0.9);\fill[mbblue](12.05,-27)rectangle++(0.9,-0.9);\fill[mbblue](13.05,-27)rectangle++(0.9,-0.9);\fill[mbblue](-14.45,-28)rectangle++(0.9,-0.9);\fill[mbblue](-10.45,-28)rectangle++(0.9,-0.9);\fill[mbblue](-6.45,-28)rectangle++(0.9,-0.9);
+\fill[mbblue](-2.45,-28)rectangle++(0.9,-0.9);\fill[mbblue](1.55,-28)rectangle++(0.9,-0.9);\fill[mbblue](5.55,-28)rectangle++(0.9,-0.9);\fill[mbblue](9.55,-28)rectangle++(0.9,-0.9);\fill[mbblue](13.55,-28)rectangle++(0.9,-0.9);\fill[mbblue](-14.95,-29)rectangle++(0.9,-0.9);
+\fill[mbblue](-13.95,-29)rectangle++(0.9,-0.9);\fill[mbblue](-10.95,-29)rectangle++(0.9,-0.9);\fill[mbblue](-9.95,-29)rectangle++(0.9,-0.9);\fill[mbblue](-6.95,-29)rectangle++(0.9,-0.9);\fill[mbblue](-5.95,-29)rectangle++(0.9,-0.9);\fill[mbblue](-2.95,-29)rectangle++(0.9,-0.9);
+\fill[mbblue](-1.95,-29)rectangle++(0.9,-0.9);\fill[mbblue](1.05,-29)rectangle++(0.9,-0.9);\fill[mbblue](2.05,-29)rectangle++(0.9,-0.9);\fill[mbblue](5.05,-29)rectangle++(0.9,-0.9);\fill[mbblue](6.05,-29)rectangle++(0.9,-0.9);\fill[mbblue](9.05,-29)rectangle++(0.9,-0.9);
+\fill[mbblue](10.05,-29)rectangle++(0.9,-0.9);\fill[mbblue](13.05,-29)rectangle++(0.9,-0.9);\fill[mbblue](14.05,-29)rectangle++(0.9,-0.9);\fill[mbblue](-15.45,-30)rectangle++(0.9,-0.9);\fill[mbblue](-13.45,-30)rectangle++(0.9,-0.9);\fill[mbblue](-11.45,-30)rectangle++(0.9,-0.9);
+\fill[mbblue](-9.45,-30)rectangle++(0.9,-0.9);\fill[mbblue](-7.45,-30)rectangle++(0.9,-0.9);\fill[mbblue](-5.45,-30)rectangle++(0.9,-0.9);\fill[mbblue](-3.45,-30)rectangle++(0.9,-0.9);\fill[mbblue](-1.45,-30)rectangle++(0.9,-0.9);\fill[mbblue](0.55,-30)rectangle++(0.9,-0.9);
+\fill[mbblue](2.55,-30)rectangle++(0.9,-0.9);\fill[mbblue](4.55,-30)rectangle++(0.9,-0.9);\fill[mbblue](6.55,-30)rectangle++(0.9,-0.9);\fill[mbblue](8.55,-30)rectangle++(0.9,-0.9);\fill[mbblue](10.55,-30)rectangle++(0.9,-0.9);\fill[mbblue](12.55,-30)rectangle++(0.9,-0.9);
+\fill[mbblue](14.55,-30)rectangle++(0.9,-0.9);\fill[mbblue](-15.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-14.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-13.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-12.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-11.95,-31)rectangle++(0.9,-0.9);
+\fill[mbblue](-10.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-9.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-8.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-7.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-6.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-5.95,-31)rectangle++(0.9,-0.9);
+\fill[mbblue](-4.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-3.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-2.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-1.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](-0.95,-31)rectangle++(0.9,-0.9);\fill[mbblue](0.05,-31)rectangle++(0.9,-0.9);
+\fill[mbblue](1.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](2.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](3.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](4.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](5.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](6.05,-31)rectangle++(0.9,-0.9);
+\fill[mbblue](7.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](8.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](9.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](10.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](11.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](12.05,-31)rectangle++(0.9,-0.9);
+\fill[mbblue](13.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](14.05,-31)rectangle++(0.9,-0.9);\fill[mbblue](15.05,-31)rectangle++(0.9,-0.9);
+\end{tikzpicture}
+\caption{The odd numbers in rows 0 to 31.}\label{fig:62sier}
+\end{figure}
+
+\quickq{How many subsets with an even number of elements does a set of 10 elements have?}
+
+\section{Approximating powers}
+
+\keyidea{For a small $x$ the first two or three terms of $(1+x)^n$ are enough. $(1+x)^n\approx1+nx$.}
+
+\[(1+x)^n=1+nx+\frac{n(n-1)}2x^2+\frac{n(n-1)(n-2)}6x^3+\dots+x^n\]
+If $nx$ is much smaller than 1, each term is much smaller than the one before. So a few terms give a good value, and the first one that you leave out tells roughly how large the error is.
+
+\begin{example}{Without a calculator}
+Find $1.02^8$ with three terms. How far off is $1+nx$?
+
+\solution
+\step{Terms} $1+8\cdot0.02+28\cdot0.0004=1+0.16+0.0112=1.1712$.
+
+\step{Next term} $56\cdot0.000008\approx0.00045$. So the value is about 1.17165. (It is $1.17166$.)
+
+\step{Two terms} $1+nx=1.16$ is too small by about 0.012, close to the third term.
+\end{example}
+
+This explains why a few percent a year become more than you expect: 2\% for 8 years give more than 16\%, because of the interest on the interest. Most of that is the third term.
+
+In physics and engineering $(1+x)^n\approx1+nx$ is used all the time, also with exponents that aren't whole numbers. $\sqrt{1+x}=(1+x)^{1/2}\approx1+\frac x2$. Why that is allowed is shown in Volume~7.
+
+\begin{example}{Relative errors}
+The side of a cube is measured too large by 1.5\%. By how much is the volume too large?
+
+\solution
+\step{Rule} $(1+0.015)^3\approx1+3\cdot0.015=1.045$, so about 4.5\%.
+
+\step{Next term} $3\cdot0.015^2\approx0.0007$. The rule is good enough. This is where the rule for relative uncertainties in Volume~5 comes from.
+\end{example}
+
+\quickq{Estimate $0.99^{10}$ with three terms.}
+
+\section{Identities by counting}
+
+\keyidea{A formula with binomial coefficients often says that one set has been counted in two ways. Find the set, and you have the proof.}
+
+\begin{theorem}{Vandermonde's identity}\index{Vandermonde's identity}
+For whole numbers $m,n,r\ge0$,
+\[\binom{m+n}r=\binom m0\binom nr+\binom m1\binom n{r-1}+\dots+\binom mr\binom n0.\]
+In particular $\binom{2n}n=\binom n0^2+\binom n1^2+\dots+\binom nn^2$.
+\end{theorem}
+\begin{proof}
+Choose $r$ people from $m$ women and $n$ men. On the left you don't look at who is what. On the right the choices are sorted by the number of women, $0,1,\dots,r$. For the special case take $m=r=n$ and use $\binom n{n-k}=\binom nk$.
+\end{proof}
+
+\begin{example}{Two proofs}
+Show that $1\cdot\binom n1+2\cdot\binom n2+\dots+n\cdot\binom nn=n\,2^{n-1}$.
+
+\solution
+\step{By counting} Both sides count the ways to choose a team of any size with a captain from $n$ people. Left: by the size $k$ of the team. Right: first the captain ($n$ ways), then for each other person in or out.
+
+\step{By algebra} By Theorem~\ref{thm:61two}, $k\binom nk=n\binom{n-1}{k-1}$. So the sum is $n$ times the sum of row $n-1$, which is $n\cdot2^{n-1}$.
+\end{example}
+
+\quickq{Check $\binom63=\binom30^2+\binom31^2+\binom32^2+\binom33^2$.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+Pascal's rule & $\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$, the sum of the two above.\\[2pt]
+paths & $\binom{r+u}u$ paths with $r$ steps right and $u$ up. Through a point: multiply.\\[2pt]
+binomial theorem & $(a+b)^n=\sum\binom nka^{n-k}b^k$.\\[2pt]
+row sums & $2^n$, and 0 with alternating signs.\\[2pt]
+small $x$ & $(1+x)^n\approx1+nx+\frac{n(n-1)}2x^2$.\\[2pt]
+counting proofs & Find a set that both sides count.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Write down row 10 of the triangle. What is its sum, and what is its largest number?\end{problem}
+
+\begin{problem}Multiply out.
+\begin{rowparts}\item $(x+1)^5$ \item $(a-b)^4$ \item $(2+y)^3$ \item $(3x-2y)^3$\end{rowparts}\end{problem}
+
+\begin{problem}Find the coefficient of
+\begin{parts}\item $x^3$ in $(1+x)^9$, \item $x^5$ in $(x-2)^8$, \item $a^4b^3$ in $(2a+b)^7$.\end{parts}\end{problem}
+
+\begin{problem}How many shortest paths lead on a grid from $(1,2)$ to $(6,5)$? How many of them pass through $(4,4)$?\end{problem}
+
+\begin{problem}Estimate with three terms, and compare with a calculator.
+\begin{rowparts}\item $1.01^{12}$ \item $0.98^6$ \item $1.003^{20}$\end{rowparts}\end{problem}
+
+\begin{problem}Solve for $n$.
+\begin{rowparts}\item $\binom n2=45$ \item $\binom n3=5n$, $n\ge3$ \item $\binom n4=\binom n6$, $n\ge6$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item In row 11 the largest number appears twice. \item $(a+b)^6$ has 6 terms. \item The numbers in the expansion of $(1+x)^n$ add up to $2^n$. \item $(1+x)^{-1}\approx1-x$ for small $x$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A chess king stands on a board of 8 by 8 squares in the lower left corner. It moves only one square right or one up at a time. In how many ways can it reach the upper right corner? In how many without passing the square 4 to the right of its start and 4 up?\end{problem}
+
+\begin{problem}You toss a coin 8 times. How many sequences of heads and tails
+\begin{parts}\item are there, \item have exactly 3 heads, \item have at most 2 heads, \item have more heads than tails?\end{parts}\end{problem}
+
+\begin{problem}Find the term without $x$ in $\left(x+\frac1x\right)^{10}$ and in $\left(2x^2-\frac1x\right)^6$.\end{problem}
+
+\begin{problem}Money grows by 3\% a year. Use the binomial theorem to estimate the factor after 5 years to four decimals. Which part of the growth is interest on interest?\end{problem}
+
+\begin{problem}Calculate $(1+\sqrt2)^4$ and $(1-\sqrt2)^4$ exactly. What is their sum? Explain why $(1+\sqrt2)^n$ is very close to a whole number for large $n$.\end{problem}
+
+\begin{problem}Use $(1+i)^8$, once with the binomial theorem and once with length and angle (Volume~4, Chapter~11), to find $\binom80-\binom82+\binom84-\binom86+\binom88$.\end{problem}
+
+\begin{problem}Use the binomial theorem to show that
+\begin{parts}\item $11^2,11^3,11^4$ can be read from the triangle, and why this stops at $11^5$, \item $9^n-1$ is divisible by 8 for every $n\ge1$, \item $6^{20}$ leaves the remainder 1 when divided by 25. \emph{Hint}: $6=1+5$.\end{parts}\end{problem}
+
+\begin{problem}During the year the Earth's distance from the Sun is up to 1.7\% larger or smaller than its average. By how many percent does the strength of sunlight change, if it falls with the square of the distance? Use $(1+x)^n\approx1+nx$ with $n=-2$, and compare with the exact values.\end{problem}
+
+\begin{problem}Relativity gives a moving body of mass $m$ the energy $mc^2\left(1-\frac{v^2}{c^2}\right)^{-1/2}$. Use $(1+x)^n\approx1+nx$ to show that for small speeds this is about $mc^2+\frac12mv^2$. What is the second part?\end{problem}
+
+\begin{problem}How many numbers are in the first 20 rows of the triangle (rows 0 to 19)? How many of them do you have to calculate if you use the symmetry and leave out the ones?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Color the multiples of 3 in the first 27 rows of the triangle, by hand or with a program or spreadsheet.
+\begin{parts}\item Describe the pattern. \item Compare with the pattern for 2. \item For which rows $n$ are all numbers except the two ends divisible by 2? By 3? By 6?\end{parts}\end{problem}
+
+\begin{problem}Let $p$ be a prime number.
+\begin{parts}\item Show that $\binom pk$ is divisible by $p$ for $0<k<p$. (Look at the formula with factorials.) \item Where does the proof fail for $p=4$? \item Conclude that $2^p-2$ is divisible by $p$. Test it with 7, 11 and 9.\end{parts}\end{problem}
+
+\begin{problem}A Galton board has rows of pins. A ball falls and goes at each pin to the left or to the right.
+\begin{parts}\item Compare the ways of a ball with paths on a grid. \item After 6 rows there are 7 boxes. How many ways lead to each? \item 640 balls fall. How many do you expect in each box? Try it with coins: 6 tosses for each ball.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Show that along row $n$ the numbers grow as long as $k<\frac{n+1}2$ and then fall. (If $n$ is odd, the two in the middle are equal.) \emph{Hint}: look at the ratio $\binom nk:\binom n{k-1}$. Use the same idea to find the largest number in the expansion of $(1+3x)^{20}$, that is, the largest of the numbers $\binom{20}k3^k$.\end{starproblem}
+
+\begin{starproblem}Show that the sums along the flat diagonals, $\binom n0+\binom{n-1}1+\binom{n-2}2+\dots$, are the Fibonacci numbers. Do it once with Pascal's rule and once by counting ways to climb stairs (Chapter~1, Problem~19).\end{starproblem}
+
+\begin{starproblem}The \term{multinomial theorem}\index{multinomial theorem} says that in $(a+b+c)^n$ the term $a^ib^jc^k$ with $i+j+k=n$ has the coefficient $\frac{n!}{i!\,j!\,k!}$. Prove it. How many different terms are there? What is the coefficient of $x^4$ in $(1+x+x^2)^5$?\end{starproblem}
+
+\begin{starproblem}In how many ways can you walk from $(0,0)$ to $(n,n)$ if you may also take a diagonal step, from $(x,y)$ to $(x+1,y+1)$? Fill in a table for $n\le4$, and find a formula as a sum. \emph{Hint}: how many ways have exactly $d$ diagonal steps?\end{starproblem}
+
+\begin{starproblem}How many subsets of a set with $n$ elements have a number of elements that is divisible by 4? Add the expansions of $(1+1)^n$, $(1-1)^n$, $(1+i)^n$ and $(1-i)^n$ to find a formula, and use it for $n=8$ and $n=100$.\end{starproblem}
+\countproblems

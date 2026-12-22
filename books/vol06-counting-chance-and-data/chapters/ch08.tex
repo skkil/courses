@@ -1,0 +1,349 @@
+\chapter{Two Variables at Once}
+
+\begin{opening}
+Ice cream sales and drownings rise together. Is ice cream dangerous?
+\end{opening}
+
+\bigpicture
+
+No. On hot days people buy more ice cream, and on hot days more people swim. The heat drives both numbers up. Neither of them causes the other.
+
+So far each person or each day in our data came with one number. Now there are two, such as height and weight, or hours of study and points in the exam. We draw every pair as a point. If the points gather around a line, one number tells you something about the other. A single value, the \emph{correlation} $r$, says how closely they follow a line, and the \emph{best-fit line} turns one number into a prediction of the other.
+
+Such a pattern still needs an explanation. When two things go together, one may cause the other, or the other way around, or a third thing may be behind both, or it may be an accident. Telling these apart is the hardest and most useful part of the chapter.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=5cm,axis lines=left,xmin=0,xmax=90,ymin=0,ymax=15,xlabel={ice cream sales (1,000)},ylabel={drownings},xtick={20,40,60,80},ytick={5,10},label style={font=\small},ticklabel style={font=\small},name=pl]
+\addplot[only marks,mark=*,mark size=1.6pt,mbblue]coordinates{(11,2)(13,1)(20,3)(31,4)(48,7)(66,10)(80,13)(78,12)(52,7)(30,4)(17,2)(12,2)};
+\end{axis}
+\node[mapbox,text width=24mm,minimum height=8mm](h)at(9.3,3.1){\textbf{hot weather}};
+\node[mapbox,text width=24mm,minimum height=8mm](i)at(7.7,0.6){ice cream};
+\node[mapbox,text width=24mm,minimum height=8mm](d)at(10.9,0.6){drownings};
+\draw[maparrow](h)--(i);\draw[maparrow](h)--node[right=1mm,font=\small]{swimming}(d);
+\end{tikzpicture}
+\caption{Twelve months in an invented seaside town. The two numbers rise together ($r=0.99$) because both follow the weather.}\label{fig:68ice}
+\end{figure}
+
+\section{Scatter plots}
+
+\keyidea{Draw one point for each pair of numbers. Look at the picture before you calculate anything.}
+
+\begin{definition}{Scatter plot}\index{scatter plot}
+In a \term{scatter plot} each individual is a point. Its horizontal position shows one variable, $x$, and its vertical position the other, $y$. If you want to predict one variable from the other, the one you predict goes on the vertical axis.
+\end{definition}
+
+Ask four questions about the cloud of points.
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Direction.} Does it rise to the right (positive) or fall (negative)?
+\item \textbf{Form.} Does it follow a line, a curve, or nothing?
+\item \textbf{Strength.} Do the points lie close to this line or curve?
+\item \textbf{Exceptions.} Are there points far from the rest, or separate groups?
+\end{itemize}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\foreach\k in{0,...,3}\coordinate(o\k)at(3.75*\k,0);
+\pgfplotsset{cloud/.style={width=4.7cm,height=4.4cm,xmin=-3.2,xmax=3.2,ymin=-3.2,ymax=3.2,xtick=\empty,ytick=\empty,title style={font=\small,yshift=-1mm},only marks,mark size=1pt}}
+\begin{axis}[cloud,at={(o0)},title={$r=0.95$}]\addplot[mbblue,mark=*]coordinates{(0.42,-0.24)(0.78,0.99)(0.08,0.11)(-0.66,-0.82)(-0.14,0.64)(-0.79,-0.39)(0.49,-0.04)(2.04,1.77)(-0.18,0.06)(-0.34,-0.37)(1.01,1.12)(0.85,0.70)(0.54,0.71)(-0.71,-0.07)(0.38,0.06)(1.26,1.15)(-1.21,-1.23)(-0.14,-0.08)(-1.89,-2.08)(-1.15,-1.21)(-1.82,-1.64)(0.13,0.45)(-1.12,-0.53)(0.74,0.13)(0.61,0.21)(0.19,0.40)(-2.64,-3.03)(-0.24,-0.39)(0.36,0.26)(0.55,0.95)(-1.44,-0.98)(-0.16,-0.27)(-0.77,-0.81)(-0.57,-0.59)(1.70,2.03)(-0.56,-0.65)(0.38,0.20)(1.49,1.40)(-0.29,-0.30)(0.28,0.16)(0.55,0.04)(0.49,0.41)(-1.07,-1.09)(0.51,0.87)(2.06,2.01)};\end{axis}
+\begin{axis}[cloud,at={(o1)},title={$r=0.6$}]\addplot[mbblue,mark=*]coordinates{(0.18,1.69)(0.91,0.62)(-0.15,-0.17)(1.31,0.75)(0.20,-0.66)(0.82,1.70)(-1.14,-0.98)(0.57,0.45)(-1.56,-1.45)(-1.92,-1.49)(-0.11,-1.12)(-0.74,1.00)(0.38,0.24)(2.56,2.54)(-0.66,-0.17)(-0.45,-0.74)(0.42,0.10)(0.72,0.04)(0.02,0.20)(-0.01,-0.19)(0.94,0.41)(0.75,-0.75)(-0.88,-1.09)(0.12,1.86)(0.24,-0.34)(-0.90,-1.34)(0.48,0.78)(-0.69,1.17)(1.22,-0.56)(0.41,0.20)(0.30,-0.27)(-0.41,-1.76)(0.08,0.94)(-1.88,-0.88)(-0.98,-0.29)(0.59,-0.23)(-2.02,-0.49)(1.09,0.26)(-1.62,-0.85)(1.00,-0.35)(-0.68,-1.38)(1.02,2.05)(0.34,-0.12)(-1.40,-0.31)(1.51,0.99)};\end{axis}
+\begin{axis}[cloud,at={(o2)},title={$r=0$}]\addplot[mbblue,mark=*]coordinates{(-0.44,0.53)(-0.51,-0.96)(0.67,-0.26)(-0.30,-0.90)(-0.14,-0.74)(0.04,0.45)(1.24,-0.23)(0.72,0.82)(0.41,0.71)(-0.57,2.19)(-1.42,-1.64)(1.00,1.46)(1.02,0.44)(-0.13,0.18)(0.58,-1.12)(0.83,-0.01)(0.88,1.27)(0.97,0.43)(-0.45,0.18)(1.59,0.39)(-1.28,1.07)(0.91,0.48)(0.53,-1.92)(0.92,-0.23)(1.97,-1.26)(1.56,-2.73)(-1.17,-0.67)(-1.73,1.13)(0.87,0.53)(-1.03,-1.30)(0.00,-0.75)(0.89,1.68)(-1.69,-0.09)(-2.17,-0.35)(0.29,0.26)(0.06,0.29)(-0.24,1.01)(0.06,0.83)(-0.87,0.20)(-1.55,-1.32)(-0.16,0.72)(-0.99,-0.78)(-1.69,0.89)(0.54,-0.95)(-0.05,0.07)};\end{axis}
+\begin{axis}[cloud,at={(o3)},title={$r=-0.8$}]\addplot[mbblue,mark=*]coordinates{(-0.12,0.15)(-1.58,0.09)(1.80,-1.54)(1.51,-1.74)(-0.63,1.06)(0.75,-1.11)(0.31,0.14)(-3.01,3.31)(0.17,-0.36)(-0.18,-0.29)(-0.02,0.13)(-1.31,0.97)(-0.41,-0.38)(-0.31,0.53)(1.21,0.45)(0.26,-0.39)(-0.12,-0.07)(1.59,-1.93)(-0.73,0.75)(-0.54,-0.46)(-2.13,0.84)(1.63,-0.38)(0.96,-1.36)(0.91,0.04)(0.63,0.55)(0.01,0.15)(0.13,0.26)(-0.39,1.61)(-0.34,0.10)(-0.05,-0.38)(1.57,-2.13)(0.51,-0.37)(-0.18,1.13)(-0.75,1.21)(-0.82,-0.04)(1.67,-1.86)(0.45,-0.70)(-0.04,0.21)(-0.49,0.22)(-1.34,1.15)(-0.18,0.33)(0.86,-0.87)(-0.55,0.37)(-0.36,0.40)(-0.36,0.20)};\end{axis}
+\end{tikzpicture}
+\caption{Four clouds of 45 points with different correlations.}\label{fig:68clouds}
+\end{figure}
+
+\begin{example}{Reading a cloud}
+Each point is a used car of one model. The horizontal axis shows its age and the vertical axis its price. What do you expect?
+
+\solution
+\step{Direction and form} The price falls with age. It falls fast in the first years and slowly later, so the form is a curve.
+
+\step{Strength} Cars of the same age differ in condition and distance driven, so the points spread around the curve.
+
+\step{Exceptions} A thirty-year-old car in perfect condition may be a collector's item and lie far above the others.
+\end{example}
+
+\quickq{Which direction do you expect for (a) the height and the shoe size of adults, (b) the outside temperature and the heating bill, (c) the last digit of a phone number and the income?}
+
+\section{Correlation}
+
+\keyidea{Turn both variables into standard scores and take the average of the products. The result is a number between $-1$ and $1$.}
+
+A person who is taller than average and also heavier than average has two positive standard scores, and their product is positive. For a small and light person both are negative, and the product is positive too. If most products are positive, the cloud rises.
+
+In this chapter the mean $\bar x$ and the standard deviation $s_x$ of $n$ data values are those of Chapter~5, with the probability $\frac1n$ for each value:
+\[\bar x=\frac1n\sum x_i,\qquad s_x=\sqrt{\frac1n\sum(x_i-\bar x)^2}.\]
+
+\begin{definition}{Correlation}\index{correlation}
+If neither $s_x$ nor $s_y$ is 0, the \term{correlation} of $n$ pairs $(x_i,y_i)$ is the mean of the products of the standard scores:
+\[r=\frac1n\sum_{i=1}^n\frac{x_i-\bar x}{s_x}\cdot\frac{y_i-\bar y}{s_y}.\]
+\end{definition}
+
+\begin{theorem}{Limits of the correlation}
+Whenever $r$ is defined, $-1\le r\le1$. The values $1$ and $-1$ appear only if all points lie exactly on a line that isn't horizontal or vertical.
+\end{theorem}
+
+\begin{proof}
+Let $u_i$ and $v_i$ be the standard scores. The mean of the $u_i^2$ is 1, because this is the variance divided by $s_x^2$. The same holds for the $v_i^2$. Squares are never negative, so
+\[0\le\frac1n\sum(u_i-v_i)^2=1-2r+1=2(1-r),\]
+which gives $r\le1$. If $r=1$, every $u_i-v_i$ is 0, and the points lie on a line. The same calculation with $u_i+v_i$ gives $r\ge-1$.
+\end{proof}
+
+Correlation has no unit. It doesn't change if you measure in inches instead of centimeters, or if you exchange $x$ and $y$.
+
+\begin{example}{Five pairs}\label{ex:68five}
+Find the correlation of $(1,2)$, $(2,3)$, $(3,5)$, $(4,4)$, $(5,6)$.
+
+\solution
+\step{Means and spread} $\bar x=3$ and $\bar y=4$. The distances from the mean are $-2,-1,0,1,2$ and $-2,-1,1,0,2$. The mean of the squares is $\frac{10}5=2$ for both, so $s_x=s_y=\sqrt2$.
+
+\step{Products} $(-2)(-2)+(-1)(-1)+0\cdot1+1\cdot0+2\cdot2=9$. The mean is 1.8.
+
+\step{Divide} $r=\dfrac{1.8}{\sqrt2\cdot\sqrt2}=0.9$.
+\end{example}
+
+In a spreadsheet write \texttt{=CORREL(A2:A50,B2:B50)}. A calculator also has $r$ under two-variable statistics. (Many calculators show two standard deviations. One divides by $n$, the other by $n-1$, for a reason that Volume~19 explains. For $r$ this makes no difference, as long as you use the same one for $x$ and $y$.)
+
+What is a ``strong'' correlation? In a physics lab 0.99 can be disappointing. Among people, where a thousand influences are at work, 0.4 is often a lot. The heights of parents and of their children have about 0.5.
+
+\quickq{Every value $y$ is replaced by $-2y$. What happens to $r$?}
+
+\section{The best-fit line}
+
+\keyidea{Choose the line for which the squares of the vertical errors have the smallest sum. In standard scores its slope is $r$.}
+
+You want to predict $y$ from $x$ with a line $\hat y=mx+b$. (Read $\hat y$ as ``y hat''. It is the predicted value.) For each point the error is the vertical distance $y_i-\hat y_i$. Positive and negative errors would cancel in a sum, so we add their squares.
+
+\begin{theorem}{Best-fit line}\index{best-fit line}\index{least squares}\index{regression line}
+Among all lines, the sum of the squares of the vertical errors is smallest for the line through $(\bar x,\bar y)$ with the slope
+\[m=r\cdot\frac{s_y}{s_x}.\]
+It is also called the \term{regression line} or least-squares line.
+\end{theorem}
+
+\begin{proof}
+Use standard scores $u$ and $v$. A line has the form $\hat v=mu+c$ there. The mean of the squared errors is
+\[\frac1n\sum(v_i-mu_i-c)^2=1+m^2+c^2-2mr,\]
+because the means of $u$ and $v$ are 0, those of $u^2$ and $v^2$ are 1, and that of $uv$ is $r$. Complete the square:
+\[1+m^2+c^2-2mr=(m-r)^2+c^2+(1-r^2).\]
+This is smallest for $m=r$ and $c=0$, so $\hat v=ru$. Going back to $x$ and $y$ gives
+\[\frac{\hat y-\bar y}{s_y}=r\cdot\frac{x-\bar x}{s_x}.\qedhere\]
+\end{proof}
+
+\begin{example}{Line for five pairs}\label{ex:68line}
+Find the best-fit line for the data of Example~\ref{ex:68five}, and predict $y$ for $x=4.5$.
+
+\solution
+\step{Slope} $m=0.9\cdot\frac{\sqrt2}{\sqrt2}=0.9$.
+
+\step{Through the mean point} $4=0.9\cdot3+b$ gives $b=1.3$. The line is $\hat y=0.9x+1.3$.
+
+\step{Predict} $\hat y=0.9\cdot4.5+1.3=5.35$.
+\end{example}
+
+The formula $\hat v=ru$ has a surprising side. If $r=0.5$ and a father is 2 standard deviations taller than average, the predicted son is only 1 standard deviation taller. This is \term{regression to the mean}\index{regression to the mean}. No force pulls the sons back. Very tall men are tall partly by luck, and luck isn't passed on. For the same reason a record season is usually followed by a weaker one, and the worst accident spot of one year usually has fewer accidents in the next, even if nobody has put up a warning sign.
+
+\begin{example}{Television news and age}\label{ex:68tv}
+In an American survey of 1996, 944 people said on how many days a week they watch the news on television. (You will work with these data in the project.) Mean age 47.0 years with $s=16.4$, mean number of days 3.73 with $s=2.68$, and $r=0.41$. Find the best-fit line and the prediction for people of 30 and of 70.
+
+\solution
+\step{Slope} $m=0.41\cdot\frac{2.68}{16.4}\approx0.067$ days per year of age.
+
+\step{Constant} $b=3.73-0.067\cdot47.0\approx0.58$.
+
+\step{Predict} About 2.6 days at 30 and 5.3 days at 70.
+\end{example}
+
+\quickq{$\bar x=10$, $s_x=2$, $\bar y=50$, $s_y=8$, $r=-0.5$. Find the best-fit line.}
+
+\section{Residuals}
+
+\keyidea{A residual is what the line got wrong. Plot the residuals. If they show a pattern, a line was the wrong model.}
+
+\begin{definition}{Residual}\index{residual}
+The \term{residual} of a point is $y_i-\hat y_i$, the measured value minus the predicted one.
+\end{definition}
+
+The proof above also tells us how large the residuals are. In standard scores the mean of their squares is $1-r^2$.
+
+\begin{theorem}{What the line explains}\index{r-squared@$r^2$}
+The mean of the residuals of the best-fit line is 0, and their standard deviation is $s_y\sqrt{1-r^2}$. One says that the line explains the share $r^2$ of the variance of $y$.
+\end{theorem}
+
+For the television data $r^2\approx0.17$. Age explains 17\% of the variance in watching the news. About the other 83\% it says nothing. The residuals still have the standard deviation $2.68\cdot\sqrt{0.83}\approx2.4$ days, so a prediction for a single person is poor. For the \emph{average} of a large group of the same age it is good.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5cm,axis lines=left,xmin=0,xmax=5.6,ymin=0,ymax=7.2,xtick={1,...,5},ytick={2,4,6},ticklabel style={font=\small},name=l]
+\addplot[main,domain=0.4:5.4]{0.9*x+1.3};
+\foreach\x/\y in{1/2,2/3,3/5,4/4,5/6}{\edef\t{\noexpand\draw[mbblue!50,line width=1.6pt](axis cs:\x,\y)--(axis cs:\x,{0.9*\x+1.3});}\t}
+\addplot[only marks,mark=*,mark size=2pt,black]coordinates{(1,2)(2,3)(3,5)(4,4)(5,6)};
+\end{axis}
+\begin{axis}[at={(8.2cm,0)},width=7.2cm,height=5cm,axis y line=left,axis x line=middle,xmin=0,xmax=5.6,ymin=-1.4,ymax=1.4,xtick={1,...,5},ytick={-1,1},ticklabel style={font=\small},xticklabels=\empty,clip=false]\foreach\k in{1,...,5}{\edef\t{\noexpand\node[font=\noexpand\small,anchor=north]at(axis cs:\k,-1.4){\k};}\t}
+\foreach\x/\y in{1/-0.2,2/-0.1,3/1,4/-0.9,5/0.2}{\edef\t{\noexpand\draw[mbblue!50,line width=1.6pt](axis cs:\x,0)--(axis cs:\x,\y);}\t}
+\addplot[only marks,mark=*,mark size=2pt,black]coordinates{(1,-0.2)(2,-0.1)(3,1)(4,-0.9)(5,0.2)};
+\end{axis}
+\end{tikzpicture}
+\caption{The line of Example~\ref{ex:68line} with its residuals, and the residuals alone.}\label{fig:68res}
+\end{figure}
+
+A good residual plot looks like noise around 0, equally wide everywhere. A bend tells you that the relation is curved. A funnel tells you that predictions get worse in one direction.
+
+One point far from the others can turn the whole line. The four points $(1,1)$, $(1,2)$, $(2,1)$, $(2,2)$ have $r=0$. Add the single point $(10,10)$, and $r$ jumps to 0.98. So look for such points first, and find out what they are. Correct a typing error. But don't throw out a real value just because it is inconvenient.
+
+\begin{mistake}
+Predicting far outside the data is called \term{extrapolation}\index{extrapolation}. A child is 1.10~m tall at the age of 5 and grows 6~cm a year until 10. By the same line the adult of 30 would be 2.60~m tall. A line describes the range where you have data, and nothing beyond it.
+\end{mistake}
+
+\quickq{A line with $r=0.8$ predicts exam points with $s_y=10$. How large is the standard deviation of the residuals?}
+
+\section{Curved relationships}
+
+\keyidea{Correlation sees only lines. If the cloud is curved, change the scale until it is straight, and then fit a line.}
+
+The points $(-2,4)$, $(-1,1)$, $(0,0)$, $(1,1)$, $(2,4)$ lie exactly on $y=x^2$. Still $r=0$, because the products on the left cancel those on the right. So $r=0$ means ``no \emph{linear} relation'', and not ``no relation''.
+
+Logarithms straighten two common kinds of curves, as in Volume~3, Chapter~7.
+
+\begin{method}{Straightening a curve}\index{logarithmic scale}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Exponential growth $y=a\cdot b^x$: plot $\log y$ against $x$. The slope is $\log b$.
+\item Power law $y=a\cdot x^k$: plot $\log y$ against $\log x$. The slope is $k$.
+\item Fit a line to the new points, check the residuals, and turn the result back.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Growing audience}
+A channel has 3, 6.2, 11.8, 24.5 and 47.5 thousand followers after 0, 1, 2, 3 and 4 months. Find a formula.
+
+\solution
+\step{Try a line} $r=0.94$, which looks good. But the residuals are $5.9$, $-1.7$, $-6.8$, $-4.8$, $7.4$: positive, negative, positive. This is a bend.
+
+\step{Take logarithms} $\log_{10}y$: 0.477, 0.792, 1.072, 1.389, 1.677. Now $r=0.9998$, and the line is $0.482+0.300x$.
+
+\step{Turn back} $y\approx10^{0.482}\cdot10^{0.300x}\approx3.03\cdot2.00^x$. The number doubles every month.
+\end{example}
+
+\quickq{You plot $\log_{10}y$ against $\log_{10}x$ and get a line with the slope $\frac12$ through $(0,1)$. What is the formula for $y$?}
+
+\section{Correlation is not cause}
+
+\keyidea{Two things that go together may have a common cause, or the cause may run backward, or it may be selection or chance. An experiment is the surest way to find out.}
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}L{31mm}L{53mm}L{60mm}@{}}\toprule
+Explanation & What happens & Example\\\midrule
+$x$ causes $y$ & a real effect & More fertilizer, more wheat.\\[2pt]
+$y$ causes $x$ & the arrow runs backward & Streets with many police patrols have many crimes. The patrols are sent there.\\[2pt]
+common cause & $z$ drives both & Children with larger feet read better. They are older.\\[2pt]
+selection & only some cases are in the data & Among actors in films, talent and good looks go against each other, because nobody with neither gets the job (Problem~16).\\[2pt]
+chance & many pairs were tried & Among a thousand time series some pairs always run in parallel.\\\bottomrule
+\end{tabular}
+\caption{Five explanations for the same cloud of points.}\label{tab:68why}
+\end{table}
+
+A common cause is also called a \term{confounder}\index{confounder}. If you know it and have measured it, you can compare like with like. Look at children of the \emph{same} age, and the connection between feet and reading disappears. But you can never be sure that you know all confounders.
+
+The way out is to decide yourself who gets what. Give one half of the plants, chosen by lot, the fertilizer. Then the two halves differ in nothing else, apart from chance, and chance can be calculated. This is an experiment, and Chapter~9 shows how to judge it.
+
+\begin{example}{Breakfast and grades}
+A survey finds that students who eat breakfast have better grades. A newspaper writes: ``Breakfast makes you smarter.'' Name two other explanations, and say how one could find out.
+
+\solution
+\step{Common cause} Children from homes with more time and money may get both breakfast and help with homework. Or: those who go to bed early have time for breakfast and are awake in class.
+
+\step{Backward} Students who are doing badly may sleep badly from worry and have no appetite.
+
+\step{Find out} Offer breakfast at school in 50 classes chosen by lot from 100, and compare the grades after a year.
+\end{example}
+
+Where experiments are impossible or wrong, as with smoking, many different observations must point in the same direction: more cigarettes, more cancer; first the smoking, then the illness; fewer cases among those who stop; and a mechanism that can be shown in the lab.
+
+\quickq{People who own a sports watch are healthier. Give a common cause.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+scatter plot & Direction, form, strength, exceptions.\\[2pt]
+correlation & $r$ is the mean product of the standard scores, $-1\le r\le1$.\\[2pt]
+best-fit line & Through $(\bar x,\bar y)$ with the slope $r\frac{s_y}{s_x}$.\\[2pt]
+residual & Measured minus predicted, with the standard deviation $s_y\sqrt{1-r^2}$.\\[2pt]
+curves & Use $\log y$ for exponential growth, and $\log x$ and $\log y$ for power laws.\\[2pt]
+cause & Think of the backward arrow, a common cause, selection and chance.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+
+\problemgroup{Check the ideas}
+
+\begin{problem}Do you expect a positive, a negative or no correlation?
+\begin{parts}\item the age of a used phone and its price \item the length and the weight of fish of one kind \item the number of a house and the age of the person who lives there \item the time spent on the way to school and the time left for sleep\end{parts}\end{problem}
+
+\begin{problem}Find $r$ and the best-fit line for $(0,1)$, $(1,3)$, $(2,4)$, $(3,8)$. Draw the points and the line.\end{problem}
+
+\begin{problem}Find $r$ and the best-fit line for $(2,9)$, $(4,7)$, $(6,6)$, $(8,2)$, and the four residuals.\end{problem}
+
+\begin{problem}For students who studied between 1 and 6 hours, the line $\hat y=46.8+5.2x$ gives the points in a test.
+\begin{parts}\item What does 5.2 mean? \item What is predicted for 3.5 hours? \item A student studied for 6 hours and got 80 points. Find the residual. \item Why shouldn't you use the line for 20 hours?\end{parts}\end{problem}
+
+\begin{problem}The fathers of a country have the mean height 175~cm and the sons 177~cm, both with the standard deviation 7~cm, and $r=0.5$. What height do you predict for the son of a father of 189~cm, and of 161~cm?\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item $r$ stays the same if heights are given in inches instead of centimeters. \item If $r=0$, then $x$ and $y$ have nothing to do with each other. \item If $r=0.8$, then 80\% of the points lie on the line. \item The best-fit line always goes through $(\bar x,\bar y)$.\end{parts}\end{problem}
+
+\begin{problem}A line with $r=0.6$ predicts values with $s_y=10$. Which share of the variance does it explain? How large is the standard deviation of the residuals?\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A spring is stretched by 1, 2, 3, 4 and 5~cm, and the forces are 2.1, 3.8, 6.2, 7.9 and 10.1~N. Find the best-fit line. What is the spring constant in N/m, and what should the constant $b$ be in theory?\end{problem}
+
+\begin{problem}Two tests both have the mean 60 and the standard deviation 10, with $r=0.7$.
+\begin{parts}\item The best group in the first test had 80 points on average. What do you expect in the second test? \item And for a group that had 45? \item A teacher praises the best and scolds the weakest, and concludes that praise does harm and scolding helps. What is wrong?\end{parts}\end{problem}
+
+\begin{problem}Five cars have the masses 1.0, 1.2, 1.4, 1.6 and 1.8~tons and use 5.1, 5.9, 6.4, 7.4 and 7.9 liters of fuel per 100~km. Find the line, and predict the use for 1.5~tons. What would the line say for a bicycle, and why is this no surprise?\end{problem}
+
+\begin{problem}A culture of bacteria has 50, 82, 133, 220 and 360 cells after 0, 1, 2, 3 and 4 hours. Take logarithms, fit a line, and give a formula and the doubling time.\end{problem}
+
+\begin{problem}The distances of Mercury, Venus, Earth, Mars and Jupiter from the Sun are 0.39, 0.72, 1, 1.52 and 5.20 (Earth~$=1$), and their years last 0.24, 0.62, 1, 1.88 and 11.9 Earth years. Plot the logarithms and find the slope. Which law do you see?\end{problem}
+
+\begin{problem}Calculate $r$ for $(1,1)$, $(1,2)$, $(2,1)$, $(2,2)$, and then with the fifth point $(10,10)$. Draw both. What do you learn?\end{problem}
+
+\begin{problem}In the survey of Example~\ref{ex:68tv}, the mean numbers of days for the age groups 25, 35, \dots, 85 are 2.45, 2.72, 3.47, 4.43, 4.92, 5.73, 6.03.
+\begin{parts}\item Find $r$ for these seven points. \item For the 944 people it was only 0.41. Why is it so much larger for the averages? \item Can you conclude that a person will watch more news when growing older?\end{parts}\end{problem}
+
+\begin{problem}Find the most likely explanation in Table~\ref{tab:68why} for each correlation.
+\begin{parts}\item Where many firefighters are sent, the damage is large. \item People who sleep in hospital are more often ill than people who sleep at home. \item Countries with more televisions per person have a longer life expectancy. \item The number of films with one actor and the number of people who drowned in pools ran in parallel for ten years.\end{parts}\end{problem}
+
+\begin{problem}400 people apply to a film school. Half can write well, half can act well, and the two are independent. The school takes everyone who can do at least one of them.
+\begin{parts}\item Make the two-way table. \item Which share of the good writers among the \emph{accepted} can act? Which share of the bad writers? \item What would you conclude if you saw only the accepted students?\end{parts}\end{problem}
+
+\begin{problem}A researcher measures 20 quantities for each person and calculates the correlation for every pair. In truth there is no connection at all. A pair counts as ``remarkable'' if such an $r$ comes up by chance only in 5\% of the cases. How many pairs are there, and how many remarkable ones do you expect?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Make two columns with 10 random numbers each in a spreadsheet and calculate \texttt{CORREL}.
+\begin{parts}\item Repeat it 40 times. How often is $r$ above 0.6 or below $-0.6$? \item Do the same with 100 numbers in each column. How large does $r$ get now? \item What does this say about studies with ten people?\end{parts}\end{problem}
+
+\begin{problem}Measure the arm span and the height of at least 15 people. Draw the scatter plot, find $r$ and the line, and look at the residuals. Is ``arm span equals height'' a better rule than your line?\end{problem}
+
+\begin{problem}Find a news story with a headline of the kind ``$x$ makes you $y$''.
+\begin{parts}\item Was it an experiment or an observation? \item Give at least two other explanations. \item Describe an experiment that would settle it. Is it possible, and would it be right to do it?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Show that the residuals of the best-fit line have the sum 0, and that their correlation with $x$ is 0. Why must this be so if the line is really the best one?\end{starproblem}
+
+\begin{starproblem}If you predict $x$ from $y$ instead, you get another line. Show that the slopes $m$ (of $y$ on $x$) and $m'$ (of $x$ on $y$) satisfy $m\cdot m'=r^2$. When are the two lines the same? Find both for the data of Example~\ref{ex:68five} and draw them.\end{starproblem}
+
+\begin{starproblem}Sometimes the line must go through the origin, as for a spring. Show by completing the square that $\hat y=mx$ has the smallest sum of squared errors for
+\[m=\frac{\sum x_iy_i}{\sum x_i^2},\]
+and use this for the spring of Problem~8.\end{starproblem}
+
+\begin{starproblem}Take the four points $(\pm1,\pm1)$ and a fifth point $(a,a)$ with $a>1$. Show that $r=\dfrac{a^2}{a^2+5}$. How far away must the point be for $r=0.9$?\end{starproblem}
+
+\begin{starproblem}Two shares both gain $\mu$ per year on average, with the standard deviation $s$, and their gains have the correlation $r$. (That is, the mean of $(X-\mu)(Y-\mu)$ is $r\cdot s^2$.) You put half of your money in each. Show that your gain has the standard deviation $s\sqrt{\frac{1+r}2}$. What happens for $r=1$, 0 and $-1$? What does ``Don't put all your eggs in one basket'' need besides several baskets?\end{starproblem}
+\countproblems

@@ -1,0 +1,314 @@
+\chapter{Random Variables and Expected Value}
+
+\begin{opening}
+Should you ever pay for a lottery ticket if you only care about the average?
+\end{opening}
+
+\bigpicture
+
+Almost never. Take a lottery in which a ticket costs 2 dollars and half of the money goes back to the players as prizes. If somebody bought \emph{all} tickets, they would get back half of what they paid. So the average ticket is worth 1 dollar, and on average you lose the other. Whether the prizes are few and large or many and small makes no difference to this.
+
+The average result of a random experiment, when it is repeated very often, is called the \emph{expected value}. It turns a complicated game into one number that you can compare with a price.
+
+Losing 1 dollar for sure isn't the same as losing 1,000 dollars once in 1,000 cases. A second number, the \emph{standard deviation}, says how far the results usually are from the average. With these two numbers, and with the rules for adding them, you can say a lot about a random quantity without knowing all its details.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\draw[-latex,line width=0.8pt](-0.3,0)--(11.6,0);
+\foreach\x/\h in{0/0.2,1/0.5,2/1.0,3/1.7,4/2.0,5/1.6,6/1.1,7/0.75,8/0.45,9/0.25,10/0.12}\draw[main,fill=mbblue!15](\x,0)rectangle(\x+0.85,\h);
+\coordinate(M)at(4.82,0);\draw[main,fill=mbblue](M)--++(-0.25,-0.45)--++(0.5,0)--cycle;\node[anchor=north]at(4.82,-0.5){expected value: the balance point};
+\draw[latex-latex,line width=1pt,black!65](2.82,2.35)--(6.82,2.35)node[midway,anchor=south]{standard deviation: the width on each side};\draw[helper](4.82,0)--(4.82,2.35);
+\end{tikzpicture}
+\caption{A random number described by two numbers: where it is and how much it spreads.}\label{fig:65two}
+\end{figure}
+
+\section{Numbers from chance}
+
+\keyidea{A random variable gives a number to each outcome of an experiment. It lets you calculate with chance.}
+
+\begin{definition}{Random variable}\index{random variable}
+A \term{random variable} $X$ is a rule that assigns a number to each outcome of a random experiment. $P(X=x)$ is the probability of all outcomes with the value $x$.
+\end{definition}
+
+Roll two dice. The outcome is a pair, such as $(3,5)$. The sum $X$, the larger number $Y$, or the win in a game that you play with them are random variables. Capital letters stand for the random variable, small letters for a value that it can take.
+
+\begin{example}{A small game}\label{ex:65game}
+You pay 1 dollar and toss three coins. For three heads you get 5 dollars, for exactly two heads 1 dollar, and otherwise nothing. Let $G$ be your gain. Which values does it take?
+
+\solution
+\step{Three heads} $G=5-1=4$, in 1 of 8 cases.
+
+\step{Two heads} $G=1-1=0$, in 3 of 8 cases.
+
+\step{Otherwise} $G=-1$, in 4 of 8 cases.
+\end{example}
+
+\quickq{You roll two dice, and $D$ is the difference, larger minus smaller. Which values can $D$ take, and what is $P(D=0)$?}
+
+\section{Probability distributions}
+
+\keyidea{The distribution of a random variable lists its values with their probabilities. They add to 1.}
+
+\begin{definition}{Distribution}
+The \term{distribution} of a random variable $X$ that takes the values $x_1,x_2,\dots$ is the list of the probabilities $p_i=P(X=x_i)$. All $p_i\ge0$, and $p_1+p_2+\dots=1$.
+\end{definition}
+
+For the sum of two dice you know it from Volume~2: 7 has $\frac6{36}$, and the probabilities fall by $\frac1{36}$ on both sides.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=8pt,width=6.6cm,height=4.4cm,axis lines=left,ymin=0,ymax=0.2,xmin=1.2,xmax=12.8,xtick={2,...,12},ytick={0.05,0.10,0.15},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},ticklabel style={font=\scriptsize},title={\small sum of two dice}]
+\addplot[main,fill=mbblue!20]coordinates{(2,0.0278)(3,0.0556)(4,0.0833)(5,0.1111)(6,0.1389)(7,0.1667)(8,0.1389)(9,0.1111)(10,0.0833)(11,0.0556)(12,0.0278)};
+\end{axis}
+\begin{axis}[xshift=7.4cm,ybar,bar width=12pt,width=6.6cm,height=4.4cm,axis lines=left,ymin=0,ymax=0.37,xmin=0.3,xmax=6.7,xtick={1,...,6},ytick={0.1,0.2,0.3},ticklabel style={font=\scriptsize},title={\small larger number of two dice}]
+\addplot[main,fill=mbblue!20]coordinates{(1,0.0278)(2,0.0833)(3,0.1389)(4,0.1944)(5,0.25)(6,0.3056)};
+\end{axis}
+\end{tikzpicture}
+\caption{Two random variables of the same experiment.}\label{fig:65dist}
+\end{figure}
+
+Some variables can take infinitely many values. Toss a coin until heads appears, and let $N$ be the number of tosses. Then $P(N=n)=\left(\frac12\right)^n$ for $n=1,2,3,\dots$ The sum is a geometric series with the value 1.
+
+\begin{theorem}{Waiting for the first success}\index{geometric distribution}
+Independent trials with the success probability $p>0$ are repeated until the first success. The number $N$ of trials has the \term{geometric distribution}
+\[P(N=n)=(1-p)^{n-1}p\qquad(n=1,2,3,\dots).\]
+\end{theorem}
+
+\quickq{$X$ takes the values 1, 2, 3 with the probabilities $c$, $2c$, $3c$. Find $c$ and $P(X\ge2)$.}
+
+\section{Expected value}
+
+\keyidea{Multiply each value by its probability and add. The result is the long-run average, and also the balance point of the distribution.}
+
+\begin{definition}{Expected value}\index{expected value}
+The \term{expected value} (or mean) of $X$ is
+\[E(X)=x_1p_1+x_2p_2+\dots\]
+It is often written $\mu$. If there are infinitely many values, the sum may be infinite (Problem~20).
+\end{definition}
+
+Why is this the average? In 1,000 repetitions the value $x_i$ appears about $1{,}000\,p_i$ times. Add up all values and divide by 1,000.
+
+For one die $E(X)=\frac{1+2+3+4+5+6}6=3.5$. The die never shows 3.5. The expected value isn't the value that you should expect in one roll. It is what remains per roll in the long run.
+
+\begin{example}{The small game}
+Is the game of Example~\ref{ex:65game} good for you?
+
+\solution
+\step{Expected gain} $E(G)=4\cdot\frac18+0\cdot\frac38+(-1)\cdot\frac48=0$.
+
+On average you neither win nor lose.
+\end{example}
+
+\begin{theorem}{Two useful expected values}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item If $g$ is a function, $E(g(X))=g(x_1)p_1+g(x_2)p_2+\dots$ In particular $E(aX+b)=aE(X)+b$.
+\item Waiting for the first success with the probability $p$ takes $E(N)=\dfrac1p$ trials on average.
+\end{itemize}
+\end{theorem}
+\begin{proof}[Why the waiting time is $\frac1p$]
+One trial is needed in any case. With the probability $1-p$ it fails, and then you stand where you were at the beginning. So $E=1+(1-p)E$, and $E=\frac1p$. (That $E$ is finite is shown in Problem~22.)
+\end{proof}
+
+So you wait on average 6 rolls for a six. Don't replace $E(g(X))$ by $g(E(X))$. For a die $E(X^2)=\frac{91}6\approx15.2$, but $3.5^2=12.25$.
+
+\quickq{A card game pays 10 dollars for an ace, 2 dollars for a king, a queen or a jack, and nothing otherwise. What is the expected payment for one card from 52?}
+
+\section{Fair games and insurance}
+
+\keyidea{A game is fair if the expected gain is 0. Insurance has a negative expected value for you, and it can still be wise.}
+
+\begin{definition}{Fair game}
+A game is \term[fair game]{fair} if the expected gain of each player, prizes minus costs, is 0.
+\end{definition}
+
+\begin{example}{Roulette}
+A wheel has the numbers 0 to 36. You bet 10 dollars on red (18 of the 37 numbers). If you win, you get your bet back and 10 dollars more. Find the expected gain.
+
+\solution
+\step{Calculate} $10\cdot\frac{18}{37}-10\cdot\frac{19}{37}=-\frac{10}{37}\approx-0.27$ dollars.
+
+The casino keeps 2.7\% of every bet on average. No system of betting changes this, because every single bet has a negative expected value, and the sum of negative numbers is negative.
+\end{example}
+
+An insurance works like a lottery with the signs turned around. You pay a small sum for sure, and are spared a large loss that is unlikely.
+
+\begin{example}{Insuring a phone and a house}
+(a) A phone worth 800 dollars is broken or stolen within a year with the probability 6\%. (b) A house worth 400,000 dollars burns down with the probability 0.02\%. What is the fair price of each insurance for a year?
+
+\solution
+\step{(a) Phone} $0.06\cdot800=48$ dollars.
+
+\step{(b) House} $0.0002\cdot400{,}000=80$ dollars.
+
+Companies must also pay their staff, so they charge more, perhaps 90 and 200 dollars. For the phone you can do without: you could pay the loss yourself, and on average you save. Without a house, most families would be ruined. To avoid that, it is worth paying more than the expected loss.
+\end{example}
+
+The expected value is the right measure if the amounts are small for you and the game is repeated often. If a single result would change your life, it is not enough. Economists describe this with the \emph{utility} of money: the first 1,000 dollars are worth more to you than the next.
+
+\quickq{A raffle sells 500 tickets at 2 dollars. There are one prize of 300, two of 100 and ten of 10 dollars. Find the expected gain for one ticket.}
+
+\section{Variance}
+
+\keyidea{The variance is the average squared distance from the mean. Its square root, the standard deviation, tells in the same units how much a random variable usually spreads.}
+
+Two investments both bring 100 dollars on average. One gives 90 or 110, the other 0 or 200, both with equal chances. The expected value doesn't see the difference.
+
+\begin{definition}{Variance and standard deviation}\index{variance}\index{standard deviation}
+For a random variable $X$ with the expected value $\mu$,
+\[\operatorname{Var}(X)=E\bigl((X-\mu)^2\bigr)=(x_1-\mu)^2p_1+(x_2-\mu)^2p_2+\dots\]
+is the \term{variance}, and $\sigma=\sqrt{\operatorname{Var}(X)}$ is the \term{standard deviation}.
+\end{definition}
+
+Why squares? The plain distances $x_i-\mu$ always average to 0, since those above and below cancel. Squares are never negative, and they lead to simple rules in the next section.
+
+\begin{theorem}{Rules for the variance}
+For a random variable $X$ with the mean $\mu$ and numbers $a,b$,
+\[\operatorname{Var}(X)=E(X^2)-\mu^2,\qquad\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X).\]
+So the standard deviation of $aX+b$ is $|a|\,\sigma$.
+\end{theorem}
+\begin{proof}
+$E\bigl((X-\mu)^2\bigr)=E(X^2-2\mu X+\mu^2)=E(X^2)-2\mu\cdot\mu+\mu^2$. For the second rule, $aX+b$ has the mean $a\mu+b$, and the distances from it are $a(X-\mu)$.
+\end{proof}
+
+\begin{example}{One die}
+Find the variance and the standard deviation of one roll.
+
+\solution
+\step{Mean of the squares} $\frac{1+4+9+16+25+36}6=\frac{91}6$.
+
+\step{Variance} $\frac{91}6-\left(\frac72\right)^2=\frac{35}{12}\approx2.92$, so $\sigma\approx1.71$.
+
+\checkit The distances from 3.5 are 0.5, 1.5 and 2.5, and 1.71 lies among them.
+\end{example}
+
+How likely is a value far from the mean? There is a rule that holds for \emph{every} distribution with a finite standard deviation $\sigma>0$: values that are at least $k$ standard deviations away from the mean have together at most the probability $\frac1{k^2}$. This is \term{Chebyshev's inequality}\index{Chebyshev's inequality} (Problem~23). For most distributions in practice the true probability is much smaller.
+
+\quickq{A temperature has the mean $20\dg$C and the standard deviation $5\dg$C. What are both in degrees Fahrenheit? ($F=1.8C+32$)}
+
+\section{Adding random variables}
+
+\keyidea{Expected values always add. Variances add if the variables are independent. So the spread of a sum grows only like the square root of the number of terms.}
+
+\begin{theorem}{Sums}\index{expected value!of a sum}\index{variance!of a sum}
+For random variables $X$ and $Y$ of the same experiment,
+\[E(X+Y)=E(X)+E(Y),\]
+whether they are independent or not. If they are independent, that is, if $P(X=x\text{ and }Y=y)=P(X=x)P(Y=y)$ for all values, then
+\[\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y).\]
+\end{theorem}
+\begin{proof}[Why it is true]
+Write the expected value as a sum over all outcomes of the experiment, each with its probability. For each outcome the value of $X+Y$ is the sum of the two values, so the whole sum splits into two. For the variance, subtract the means first. This changes no variance, so we may assume that both means are 0. Then $E\bigl((X+Y)^2\bigr)=E(X^2)+2E(XY)+E(Y^2)$, and for independent variables $E(XY)=E(X)E(Y)=0$ (multiply out the two sums on the right to see this).
+\end{proof}
+
+The first rule lets you find expected values without the distribution. Cut a complicated number into simple parts that are 0 or 1.
+
+\begin{example}{Hats}
+$n$ people take their hats at random from a box. How many get their own hat on average?
+
+\solution
+\step{Cut into parts} Let $X_i=1$ if person $i$ gets the right hat, and 0 otherwise. Then $E(X_i)=\frac1n$.
+
+\step{Add} $E(X_1+\dots+X_n)=n\cdot\frac1n=1$, for every $n$.
+
+The $X_i$ aren't independent, but the rule doesn't ask for this.
+\end{example}
+
+\begin{theorem}{Many terms of the same kind}\index{square root law}
+Let $X_1,\dots,X_n$ be independent, each with the mean $\mu$ and the standard deviation $\sigma$. Their sum has the mean $n\mu$ and the standard deviation $\sigma\sqrt n$. Their average has the mean $\mu$ and the standard deviation $\dfrac\sigma{\sqrt n}$.
+\end{theorem}
+
+This is why repeated measurements help, but slowly: for half the error you need four times as many. It also explains why a casino or an insurance company with a million customers has hardly any risk \emph{compared with its income}, although every single customer is unpredictable.
+
+\begin{example}{100 dice}
+You roll 100 dice. Find the mean and the standard deviation of the sum and of the average.
+
+\solution
+\step{Sum} Mean 350, standard deviation $1.71\cdot\sqrt{100}\approx17.1$.
+
+\step{Average} Mean 3.5, standard deviation $\frac{1.71}{10}\approx0.17$.
+\end{example}
+
+\begin{mistake}
+Standard deviations don't add. For two independent variables with $\sigma=3$ and $\sigma=4$ the sum has $\sqrt{3^2+4^2}=5$ and not 7. It is like Pythagoras.
+\end{mistake}
+
+\quickq{A letter carrier needs 40 minutes for one street with $\sigma=5$ minutes, and 30 minutes for another with $\sigma=12$ minutes, independently. Find the mean and $\sigma$ of the total time.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+random variable & A number for each outcome. Its distribution lists $P(X=x_i)$.\\[2pt]
+expected value & $E(X)=\sum x_ip_i$, the long-run average. $E(aX+b)=aE(X)+b$.\\[2pt]
+waiting & First success takes $\frac1p$ trials on average.\\[2pt]
+fair & Expected gain 0. Insurance pays for less risk.\\[2pt]
+variance & $E(X^2)-\mu^2$, $\ \sigma$ is its root.\\[2pt]
+sums & Means always add, variances for independent variables. Average of $n$: $\sigma/\sqrt n$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}$X$ takes the values 0, 1, 2, 5 with the probabilities 0.4, 0.3, 0.2, 0.1. Find $E(X)$, $\operatorname{Var}(X)$ and $\sigma$.\end{problem}
+
+\begin{problem}Two coins are tossed. Find the distribution, the mean and the variance of the number of heads.\end{problem}
+
+\begin{problem}$X$ has the mean 10 and the standard deviation 3. Find both for
+\begin{rowparts}\item $X+5$ \item $4X$ \item $-X$ \item $2X-7$\end{rowparts}\end{problem}
+
+\begin{problem}A wheel has 10 equal fields: one with 20 dollars, three with 5 and six with 0. What price for one spin is fair?\end{problem}
+
+\begin{problem}How many times do you have to roll a die on average until
+\begin{parts}\item a 1 or a 2 appears, \item a 6 appears for the third time?\end{parts}\end{problem}
+
+\begin{problem}Find $E(X)$ for the larger number of two dice (Figure~\ref{fig:65dist}). Then find the mean of the smaller number without its distribution. \emph{Hint}: what is the sum of the two?\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item $E(X)$ is always one of the values of $X$. \item If $\operatorname{Var}(X)=0$, $X$ always has the same value. \item $E(X^2)\ge E(X)^2$. \item $\operatorname{Var}(X+X)=2\operatorname{Var}(X)$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A lottery with 1 million tickets at 1 dollar has one prize of 300,000, ten of 10,000 and 5,000 of 20 dollars. Find the expected gain for one ticket and the percentage of the money that is paid back.\end{problem}
+
+\begin{problem}In a multiple-choice test each question has 5 answers. A right answer gives 1 point. How many points must a wrong one take away so that guessing brings nothing on average? Is guessing worthwhile if you can exclude two answers?\end{problem}
+
+\begin{problem}A shop buys sandwiches for 2 dollars and sells them for 5. What is left in the evening is thrown away. The demand is 10, 11, 12 or 13, with the probabilities 0.2, 0.3, 0.3, 0.2. How many should it buy to earn the most on average?\end{problem}
+
+\begin{problem}Roulette: you bet 1 dollar on a single number. If it comes, you get your dollar back and 35 more. Compare the expected gain and the standard deviation with those of a bet of 1 dollar on red.\end{problem}
+
+\begin{problem}An insurance company has 10,000 customers. Each one has a loss of 5,000 dollars with the probability 1\% in a year, independently. Find the mean and the standard deviation of the total payment. How large is the standard deviation compared with the mean? And with 100 customers?\end{problem}
+
+\begin{problem}You measure a length with an instrument whose standard deviation is 2~mm. How many independent measurements do you need for an average with a standard deviation of 0.5~mm, and of 0.1~mm? Why can't you reach every accuracy in this way?\end{problem}
+
+\begin{problem}A blood test is needed for 100 people, and each has the disease with the probability 2\%, independently. Instead of 100 tests, the samples of 10 people are mixed and tested together. If the mixture is positive, all 10 are tested one by one. How many tests are needed on average?\end{problem}
+
+\begin{problem}An elevator starts with 8 people and there are 5 floors above. Each person gets off at one of them at random. At how many floors does it stop on average? \emph{Hint}: one variable for each floor.\end{problem}
+
+\begin{problem}A box of cereal has one of 6 different figures in it, all equally likely. How many boxes must you buy on average to have all six? \emph{Hint}: after you have $k$ different ones, how long do you wait for a new one?\end{problem}
+
+\begin{problem}An investment brings 8\% on average with a standard deviation of 20\%. You split your money equally among $n$ such investments that are independent. Find the mean and the standard deviation of the whole for $n=4$ and $n=16$. Why does this work less well in a real crisis?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Roll two dice 50 times, or let a spreadsheet do it 1,000 times.
+\begin{parts}\item Calculate the mean and the standard deviation of the sums, and compare them with the theory. \item Plot the running average after 1, 2, 3, \dots\ rolls. What do you see? \item Does the \emph{sum} also come closer to 7 times the number of rolls?\end{parts}\end{problem}
+
+\begin{problem}Offer friends a choice: 50 dollars for sure, or a coin toss for 100 dollars or nothing. Then: 40 dollars for sure or the same toss. (Ask only, or play for points.)
+\begin{parts}\item What do people choose? \item At which sure amount do they change? \item Repeat it with 500,000 and 1 million. Explain the difference.\end{parts}\end{problem}
+
+\begin{problem}In the \emph{St.\ Petersburg game} a coin is tossed until heads appears. If this happens at toss $n$, you get $2^n$ dollars.
+\begin{parts}\item Show that the expected payment is infinite. \item How much would you pay to play? \item The bank has only 1 million dollars and pays at most this. What is the expected payment now?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Show that the number $c$ for which $E\bigl((X-c)^2\bigr)$ is smallest is the expected value. \emph{Hint}: write $X-c=(X-\mu)+(\mu-c)$.\end{starproblem}
+
+\begin{starproblem}Show that $E(N)=P(N\ge1)+P(N\ge2)+P(N\ge3)+\dots$ for a random variable with the values $0,1,2,\dots$ Use this to find the expected value of the geometric distribution again.\end{starproblem}
+
+\begin{starproblem}Let $X\ge0$ and $a>0$. Show that $P(X\ge a)\le\dfrac{E(X)}a$ (\term{Markov's inequality}\index{Markov's inequality}). Use it for $(X-\mu)^2$ to prove Chebyshev's inequality. Conclude that the average of $n$ independent variables with the same distribution and a finite standard deviation lies within any given distance $d$ of $\mu$ with a probability that comes as close to 1 as you like, if $n$ is large enough. (This is the \term{law of large numbers}\index{law of large numbers}.)\end{starproblem}
+
+\begin{starproblem}You roll a die and may stop and take the number in dollars, or roll again and must take the second result. When should you stop, and what is the game worth? And if you may roll up to three times?\end{starproblem}
+
+\begin{starproblem}A random order of the numbers $1,\dots,n$ is read from left to right. Each number that is larger than all before it is a \emph{record}. Show that there are $1+\frac12+\frac13+\dots+\frac1n$ records on average. How many is that for $n=10$ and $n=1{,}000$? What does it say about ``the hottest day ever'' in a climate that doesn't change?\end{starproblem}
+\countproblems

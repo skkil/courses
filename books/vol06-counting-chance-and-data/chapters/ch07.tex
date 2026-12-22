@@ -1,0 +1,309 @@
+\chapter{The Normal Distribution}
+
+\begin{opening}
+Why do heights, measurement errors and coin counts all make the same shape?
+\end{opening}
+
+\bigpicture
+
+Because all three are sums of many small independent effects. The number of heads is a sum of many tosses. A measurement is a little wrong for a hundred small reasons, some upward and some downward. Your height depends on thousands of genes and on many influences in childhood. When many small independent numbers are added, a very large sum needs most of them to go in the same direction, and that is rare. The middle can happen in many more ways. The result is nearly always the same curve, the \emph{bell curve} or \emph{normal distribution}, whatever the single parts look like.
+
+This fact is called the \emph{central limit theorem}. It has a very practical side. A normal distribution is completely described by two numbers, the mean $\mu$ and the standard deviation $\sigma$. From these two you can answer every question of the kind ``How many are larger than \dots?'' with a single table.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=5.4cm,axis lines=left,axis y line=none,xmin=-3.7,xmax=3.7,ymin=0,ymax=0.47,xtick={-3,-2,-1,0,1,2,3},xticklabels={$\mu-3\sigma$,$\mu-2\sigma$,$\mu-\sigma$,$\mu$,$\mu+\sigma$,$\mu+2\sigma$,$\mu+3\sigma$},ticklabel style={font=\small},clip=false]
+\addplot[draw=none,fill=mbblue!35,domain=-1:1,samples=60]{0.39894*exp(-x^2/2)}\closedcycle;
+\addplot[draw=none,fill=mbblue!18,domain=1:2,samples=40]{0.39894*exp(-x^2/2)}\closedcycle;\addplot[draw=none,fill=mbblue!18,domain=-2:-1,samples=40]{0.39894*exp(-x^2/2)}\closedcycle;
+\addplot[main,domain=-3.6:3.6,samples=140]{0.39894*exp(-x^2/2)};
+\node[font=\small]at(axis cs:0,0.15){68\%};\node[font=\small]at(axis cs:1.42,0.05){13.5\%};\node[font=\small]at(axis cs:-1.42,0.05){13.5\%};\node[font=\small,anchor=south]at(axis cs:2.6,0.05){2.5\%};\node[font=\small,anchor=south]at(axis cs:-2.6,0.05){2.5\%};
+\end{axis}
+\end{tikzpicture}
+\caption{The normal distribution, with rounded shares. About 95\% lie within two standard deviations of the mean.}\label{fig:67bell}
+\end{figure}
+
+\section{From bars to a curve}
+
+\keyidea{For quantities that can take any value, probability is an area under a curve. The curve is called the density.}
+
+A height can be 171.3~cm or 171.3482~cm. Each exact value has the probability 0, as for the points in Section~3.6. It makes sense only to ask for ranges, such as ``between 170 and 175''. Draw a histogram in which the \emph{area} of each bar is the share of the people in it. With more people and narrower bars, its upper edge comes closer and closer to a smooth curve.
+
+\begin{definition}{Density}
+A \term[continuous random variable]{continuous} random variable $X$ is described by a \term[density (probability)]{density}, a curve $y=f(x)$ that is never below the axis and has the total area 1 under it. The probability $P(a\le X\le b)$ is the area under the curve between $a$ and $b$.
+\end{definition}
+
+Since single points have the probability 0, it doesn't matter whether you write $<$ or $\le$. The height of the curve isn't a probability. It can even be larger than 1. Only areas count.
+
+\begin{example}{Two simple densities}
+(a) A bus comes at a random moment in the next 10 minutes. Find the density and $P(3\le X\le5)$. (b) A density is a triangle: it falls in a line from $f(0)=h$ to $f(4)=0$. Find $h$ and $P(X>2)$.
+
+\solution
+\step{(a) Rectangle} The base is 10, so the height is $\frac1{10}$. $P(3\le X\le5)=2\cdot\frac1{10}=0.2$.
+
+\step{(b) Triangle} $\frac12\cdot4\cdot h=1$, so $h=\frac12$. The part beyond 2 is a triangle with the base 2 and the height $\frac14$: $P(X>2)=\frac14$.
+\end{example}
+
+For other curves you need the area under a curve. Volume~7 teaches how to calculate it. Here a table is enough.
+
+\quickq{A density has the constant value $c$ from 2 to 7 and is 0 elsewhere. Find $c$ and $P(X<4)$.}
+
+\section{The bell shape}
+
+\keyidea{The bell curve is symmetric around $\mu$, is steepest at the distance $\sigma$ from it, and is almost 0 beyond $3\sigma$.}
+
+\begin{definition}{Normal distribution}\index{normal distribution}\index{bell curve}
+$X$ has the \term{normal distribution} with the mean $\mu$ and the standard deviation $\sigma>0$ if its density is
+\[f(x)=\frac1{\sigma\sqrt{2\pi}}\,e^{-\frac12\left(\frac{x-\mu}\sigma\right)^2}.\]
+One writes $X\sim N(\mu,\sigma^2)$. For $\mu=0$ and $\sigma=1$ it is the \term{standard normal distribution}\index{standard normal distribution}.
+\end{definition}
+
+You know the parts of the formula. $\left(\frac{x-\mu}\sigma\right)^2$ measures the distance from the mean in units of $\sigma$, squared. In the exponent with a minus sign it makes the curve small on both sides. The factor in front only makes the total area 1. (Why $\pi$ appears is one of the surprises of Volume~9.) The curve bends downward in the middle and upward outside. The change lies exactly at $\mu-\sigma$ and $\mu+\sigma$, so you can read $\sigma$ off a drawing. There the curve is steepest.
+
+A larger $\mu$ moves the curve to the right. A larger $\sigma$ makes it wider and lower.
+
+\begin{theorem}{The 68--95--99.7 rule}\index{68--95--99.7 rule}
+For every normal distribution, about 68\% of the probability lies within $\sigma$ of the mean, 95\% within $2\sigma$, and 99.7\% within $3\sigma$.
+\end{theorem}
+
+\begin{example}{Heights}\label{ex:67height}
+The heights of the women in a country are nearly normal with $\mu=163$~cm and $\sigma=6$~cm. Which heights do the middle 95\% have? How many are taller than 175~cm?
+
+\solution
+\step{Middle 95 percent} $163\pm12$, so from 151 to 175~cm.
+
+\step{Taller than 175} Outside are 5\%, half of them above: about 2.5\%, one in 40.
+\end{example}
+
+\quickq{Bags of rice weigh on average 1,000~g with $\sigma=4$~g, normally distributed. What share has less than 988~g?}
+
+\section{Standard scores}
+
+\keyidea{Measure every value in standard deviations from its mean. Then all normal distributions become the same one.}
+
+\begin{definition}{Standard score}\index{standard score}\index{z-score@$z$-score}
+The \term{standard score} (or $z$-score) of a value $x$ is
+\[z=\frac{x-\mu}\sigma.\]
+\end{definition}
+
+$z=1.5$ means ``one and a half standard deviations above the mean''. If $X$ is normal with $\mu$ and $\sigma$, then $Z=\frac{X-\mu}\sigma$ is standard normal. So one table is enough for all.
+
+With standard scores you can also compare things that have different units.
+
+\begin{example}{Which result is better?}
+Lea has 78 points in a mathematics test with the mean 65 and $\sigma=10$. In a language test with the mean 72 and $\sigma=5$ she has 81. In which test is she better compared with the others?
+
+\solution
+\step{Mathematics} $z=\frac{78-65}{10}=1.3$.
+
+\step{Language} $z=\frac{81-72}5=1.8$. This is the better result, although the distance to the mean is smaller.
+\end{example}
+
+IQ tests are scaled so that the mean is 100 and the standard deviation 15. A result of 130 means $z=2$, and about 2.5\% have more.
+
+\quickq{What height has a woman with $z=-0.5$ in Example~\ref{ex:67height}?}
+
+\section{Areas and tables}
+
+\keyidea{The table gives $\Phi(z)$, the area to the left of $z$. With symmetry and subtraction you get every other area.}
+
+\begin{definition}{The function $\Phi$}
+For the standard normal distribution $\Phi(z)=P(Z\le z)$ is the area to the left of $z$. By symmetry $\Phi(-z)=1-\Phi(z)$.
+\end{definition}
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}cc@{\hspace{7mm}}cc@{\hspace{7mm}}cc@{\hspace{7mm}}cc@{\hspace{7mm}}cc@{}}\toprule
+$z$ & $\Phi(z)$ & $z$ & $\Phi(z)$ & $z$ & $\Phi(z)$ & $z$ & $\Phi(z)$ & $z$ & $\Phi(z)$\\\midrule
+0.0 & 0.5000 & 0.7 & 0.7580 & 1.4 & 0.9192 & 2.1 & 0.9821 & 2.8 & 0.9974\\
+0.1 & 0.5398 & 0.8 & 0.7881 & 1.5 & 0.9332 & 2.2 & 0.9861 & 2.9 & 0.9981\\
+0.2 & 0.5793 & 0.9 & 0.8159 & 1.6 & 0.9452 & 2.3 & 0.9893 & 3.0 & 0.9987\\
+0.3 & 0.6179 & 1.0 & 0.8413 & 1.7 & 0.9554 & 2.4 & 0.9918 & 3.5 & 0.9998\\
+0.4 & 0.6554 & 1.1 & 0.8643 & 1.8 & 0.9641 & 2.5 & 0.9938 & 4.0 & 0.99997\\
+0.5 & 0.6915 & 1.2 & 0.8849 & 1.9 & 0.9713 & 2.6 & 0.9953 &  & \\
+0.6 & 0.7257 & 1.3 & 0.9032 & 2.0 & 0.9772 & 2.7 & 0.9965 &  & \\
+\bottomrule
+\end{tabular}
+\caption{The standard normal distribution. For values in between, take a value in between, or a calculator (\texttt{normalcdf}) or a spreadsheet (\texttt{=NORM.S.DIST(z,TRUE)}).}\label{tab:67phi}
+\end{table}
+
+\begin{method}{Questions about a normal distribution}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Sketch the bell and shade the area that you want.
+\item Turn the borders into standard scores.
+\item Left of $z$: $\Phi(z)$. Right of $z$: $1-\Phi(z)$. Between: $\Phi(z_2)-\Phi(z_1)$.
+\item If the share is given and the value wanted, look for the share \emph{inside} the table, read off $z$ and go back with $x=\mu+z\sigma$.
+\end{enumerate}
+\end{method}
+
+\begin{example}{How high must a door be}
+The heights of the men of a country are normal with $\mu=176$~cm and $\sigma=7$~cm. (a) What share is between 170 and 185~cm? (b) How high must a door be so that 99\% of the men can walk through without bending?
+
+\solution
+\step{(a) Scores} $\frac{170-176}7\approx-0.86$ and $\frac{185-176}7\approx1.29$.
+
+\step{(a) Area} $\Phi(1.29)-\Phi(-0.86)\approx0.901-0.195=0.706$, so 71\%. (With a calculator. In the table, 1.29 lies just before 1.3.)
+
+\step{(b) Backward} $\Phi(z)=0.99$ gives $z\approx2.33$. So $176+2.33\cdot7\approx192.3$~cm.
+\end{example}
+
+Some values are worth remembering: 90\% of the area lies within $\pm1.645$, 95\% within $\pm1.96$ and 99\% within $\pm2.576$. ``Two standard deviations'' is a rounded 1.96.
+
+\quickq{Find $P(Z>1.2)$ and $P(-1<Z<0.5)$ from the table.}
+
+\section{Approximating the binomial}
+
+\keyidea{For many trials the bars of the binomial distribution follow a bell with $\mu=np$ and $\sigma=\sqrt{np(1-p)}$. Each bar reaches half a unit to both sides, so include the whole bar.}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,axis lines=left,ymin=0,ymax=0.14,xmin=7.5,xmax=33,xtick={10,15,20,25,30},ytick={0.05,0.1},yticklabel style={/pgf/number format/fixed},ticklabel style={font=\small}]
+\addplot[ybar,bar width=6.6pt,draw=mbblue,line width=0.6pt,fill=mbblue!12]table[row sep=\\]{8 0.0002\\9 0.0005\\10 0.0014\\11 0.0035\\12 0.0076\\13 0.0147\\14 0.0260\\15 0.0415\\16 0.0606\\17 0.0808\\18 0.0987\\19 0.1109\\20 0.1146\\21 0.1091\\22 0.0959\\23 0.0778\\24 0.0584\\};
+\addplot[ybar,bar width=6.6pt,draw=mbblue,line width=0.6pt,fill=mbblue!55]table[row sep=\\]{25 0.0405\\26 0.0259\\27 0.0154\\28 0.0084\\29 0.0043\\30 0.0020\\31 0.0009\\32 0.0003\\};
+\addplot[line width=1.3pt,black!75,domain=8:32.5,samples=120]{0.39894/3.4641*exp(-(x-20)^2/24)};
+\draw[helper](axis cs:24.5,0)--(axis cs:24.5,0.09)node[anchor=south,text=black,font=\small]{24.5};
+\end{axis}
+\end{tikzpicture}
+\caption{Binomial distribution with $n=50$, $p=0.4$, and the normal curve with $\mu=20$, $\sigma\approx3.46$. The bars for 25 and more begin at 24.5.}\label{fig:67binom}
+\end{figure}
+
+\begin{theorem}{Normal approximation}\index{normal approximation}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item If $X$ is binomial and $np$ and $n(1-p)$ are both at least about 10, then for whole numbers $a\le b$
+\[P(a\le X\le b)\approx\Phi\left(\frac{b+0.5-np}{\sqrt{np(1-p)}}\right)-\Phi\left(\frac{a-0.5-np}{\sqrt{np(1-p)}}\right).\]
+\item \term[central limit theorem]{Central limit theorem}: the sum of many independent random variables with the same distribution, which has a finite standard deviation, is nearly normally distributed, whatever this distribution is.
+\end{itemize}
+\end{theorem}
+
+The 0.5 is called the \emph{continuity correction}. The bar for the value $b$ reaches from $b-0.5$ to $b+0.5$. A proof of the theorem comes in Volume~16. You can see it at work with dice: the distribution for one die is flat, for two it is a triangle, and for three or four you can hardly tell it from a bell.
+
+\begin{example}{At least sixty heads}
+What is the probability of at least 60 heads in 100 tosses?
+
+\solution
+\step{Mean and spread} $\mu=50$, $\sigma=5$.
+
+\step{With the correction} $z=\frac{59.5-50}5=1.9$, so $1-\Phi(1.9)\approx0.029$.
+
+\checkit The exact value is 0.0284. Without the correction you'd get 0.023.
+\end{example}
+
+\quickq{A die is rolled 180 times. Estimate the probability of at most 20 sixes.}
+
+\section{When data is not normal}
+
+\keyidea{Incomes, city sizes and waiting times are not normal. Check the shape before you use the bell, above all when you ask about extreme values.}
+
+The bell needs many small effects that are \emph{added}. It fails
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item if effects \emph{multiply}, as with incomes, prices or the size of cities. Then there is a long tail to the right. Often the \emph{logarithm} of the data is normal.
+\item if there is a wall, such as 0 for waiting times or the highest score in an easy test.
+\item if two groups are mixed, such as the heights of children and adults. Then there may be two hills.
+\item if the parts aren't independent, as in the financial markets, where fear spreads from one to the next.
+\end{itemize}
+
+\begin{method}{Is it normal?}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Draw a histogram. One hill? Symmetric?
+\item Compare the mean and the median. For a bell they are nearly equal.
+\item Count: are about 68\% within $\sigma$, 95\% within $2\sigma$, and hardly any beyond $3\sigma$?
+\end{enumerate}
+\end{method}
+
+The danger is in the tails. In a normal distribution a value beyond $5\sigma$ appears less than once in a million cases, and one beyond $10\sigma$ practically never. On October 19, 1987, stock prices in New York fell by more than 20\% in one day, more than twenty times the usual standard deviation of a day. In a normal world this would never have happened in the age of the universe.
+
+\begin{example}{Waiting times}
+In an office the waiting times have the mean 12 minutes and the standard deviation 11 minutes. Can they be normal?
+
+\solution
+\step{Use the bell} In a normal distribution $\Phi\left(\frac{0-12}{11}\right)=\Phi(-1.09)\approx14\%$ would wait less than 0 minutes.
+
+\step{Conclusion} That is impossible, so the distribution can't be normal. It has a wall at 0 and a tail to the right.
+\end{example}
+
+But \emph{averages} of such data are often nearly normal, by the central limit theorem. The mean waiting time of 50 people follows a bell, although the single times don't. That is the basis of Chapter~9.
+
+\quickq{In a town the mean income is 52,000 and the median 38,000 dollars. What does this say about the shape?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+density & Probability is area under a curve with the total area 1.\\[2pt]
+bell & $N(\mu,\sigma^2)$: 68\%, 95\%, 99.7\% within 1, 2, 3 $\sigma$.\\[2pt]
+standard score & $z=\frac{x-\mu}\sigma$.\\[2pt]
+table & $\Phi(z)$ is the area to the left, $\Phi(-z)=1-\Phi(z)$.\\[2pt]
+binomial & $\mu=np$, $\sigma=\sqrt{np(1-p)}$. Include whole bars: ``at least 60'' begins at 59.5.\\[2pt]
+limits & Sums of many independent parts are nearly normal. Products, walls, mixtures aren't.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+Use Table~\ref{tab:67phi}, a calculator or a spreadsheet. Take the quantities in Problems 8 to 17 as normal or nearly normal.
+
+\problemgroup{Check the ideas}
+
+\begin{problem}A density is $f(x)=\frac x8$ for $0\le x\le4$ and 0 elsewhere. Check that the area is 1, and find $P(X\le2)$ and the value that is exceeded with the probability $\frac12$.\end{problem}
+
+\begin{problem}Find
+\begin{rowparts}\item $P(Z\le1.4)$ \item $P(Z>0.7)$ \item $P(Z\le-1.6)$ \item $P(-2<Z<1)$\end{rowparts}\end{problem}
+
+\begin{problem}$X$ is normal with $\mu=50$ and $\sigma=8$. Find $P(X<62)$, $P(X>46)$ and $P(42<X<66)$.\end{problem}
+
+\begin{problem}Which $z$ has
+\begin{parts}\item 80\% of the area to its left, \item 5\% to its right, \item 50\% between $-z$ and $z$?\end{parts}\end{problem}
+
+\begin{problem}Without a table: IQ values have $\mu=100$ and $\sigma=15$. What share lies between 85 and 115, above 115, below 70, between 100 and 130?\end{problem}
+
+\begin{problem}Two normal curves have the same mean. One has twice the standard deviation of the other. How are their greatest heights related? Sketch both.\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item Every data set with one hill is normal. \item For a normal variable $P(X=\mu)$ is larger than $P(X=\mu+\sigma)$. \item $\Phi(2)-\Phi(-2)=2\Phi(2)-1$. \item If all values are multiplied by 10, the standard scores stay the same.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A machine fills bottles with 500~ml on average and $\sigma=3$~ml.
+\begin{parts}\item What share has less than 495~ml? \item To which mean must it be set so that only 1\% has less than 495~ml? \item Or how small must $\sigma$ become if the mean stays at 500~ml?\end{parts}\end{problem}
+
+\begin{problem}The scores in an exam are normal with $\mu=62$ and $\sigma=12$. The best 10\% get an A. From which score on? The lowest 5\% fail. Up to which score?\end{problem}
+
+\begin{problem}An airline knows that 8\% of the passengers don't come. It has 300 seats and sells 320 tickets. Estimate the probability that there are too few seats.\end{problem}
+
+\begin{problem}40\% of the voters support a proposal. You ask 600 at random. How likely is it that in the sample
+\begin{parts}\item more than 250 support it, \item the share lies between 38\% and 42\%, \item the majority supports it?\end{parts}\end{problem}
+
+\begin{problem}The way to school takes on average 24 minutes with $\sigma=4$ minutes. When must you leave so that you are late (after 8:00) only once in 50 days?\end{problem}
+
+\begin{problem}The weight of an apple has the mean 180~g and $\sigma=25$~g. Twelve apples are chosen independently and put into a bag. Find the mean and the standard deviation of the total weight. What share of the bags has less than 2~kg?\end{problem}
+
+\begin{problem}A bolt has the diameter $9.95\pm0.02$~mm and a hole $10.00\pm0.015$~mm (mean and $\sigma$, both normal and independent). In how many cases doesn't the bolt fit? \emph{Hint}: look at the difference. The difference of independent normal variables is normal too.\end{problem}
+
+\begin{problem}The height of the men in a country has $\mu=176$~cm and $\sigma=7$~cm, and that of the women 163~cm and 6~cm. What share of the men is smaller than an average woman? What share of the women is taller than an average man? How likely is a random woman taller than a random man?\end{problem}
+
+\begin{problem}Two countries have the mean test scores 500 and 510, both with $\sigma=100$. Compare the shares above 500, above 700 and above 800. What do you notice about small differences of the mean?\end{problem}
+
+\begin{problem}A light bulb lasts 1,200 hours on average with $\sigma=150$ hours (normal). A company replaces all its 1,000 bulbs at once. After how many hours should it do so if at most 3\% may have failed before?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Let a spreadsheet make 1,000 sums of 12 random numbers between 0 and 1 (\texttt{=RAND()}).
+\begin{parts}\item Find the mean and the standard deviation, and compare with 6 and 1. \item Draw a histogram. \item Do the same with sums of 2 numbers, and with \emph{products} of 12. Describe the shapes.\end{parts}\end{problem}
+
+\begin{problem}Collect at least 50 values of something: heights in a group (one sex, adults), the times you need for a trip, the lengths of leaves of one tree, the numbers of words in sentences of a book.
+\begin{parts}\item Test with the method of Section~7.6 whether they are normal. \item If not, which of the four reasons fits? \item Take logarithms. Is it better now?\end{parts}\end{problem}
+
+\begin{problem}``Six sigma'' is a slogan in industry.
+\begin{parts}\item How many defects per million do you expect if the limits are $6\sigma$ away on both sides, and how many with $3\sigma$? (For large $z$ use a spreadsheet.) \item Companies speak of 3.4 defects per million, because they allow the mean to shift by $1.5\sigma$. Check this number. \item Why is it dangerous to trust such small numbers?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}The curve $y=e^{-x^2/2}$ is steepest at $x=1$. Make this plausible without calculus: compare the slopes of the chords over the short intervals $[1-h,1]$ and $[1,1+h]$, and over neighboring intervals elsewhere, for $h=0.01$. Then show that the density of $N(\mu,\sigma^2)$ comes from that of $N(0,1)$ by stretching with $\sigma$ sideways and with $\frac1\sigma$ upward, and that this keeps the area.\end{starproblem}
+
+\begin{starproblem}You add the numbers of $n$ dice. Find the distribution for $n=1,2,3$ by counting, and compare $P(X\ge15)$ for three dice with the normal approximation. For $n=20$ estimate the probability that the sum is at least 80.\end{starproblem}
+
+\begin{starproblem}A shop sells on average 100 loaves of bread a day with $\sigma=20$ (normal). A loaf costs 1 dollar to make and is sold for 3, and what is left is thrown away. Show that it is best to bake so many that all are sold with the probability $\frac13$. \emph{Hint}: what does one more loaf bring on average? How many loaves is that?\end{starproblem}
+
+\begin{starproblem}In a sample of 1,000 people the heights have the mean 170~cm and $\sigma=9$~cm. The group consists half of men with $\mu=176$~cm, $\sigma=7$ and half of women with 164~cm and 6. Show that the variance of the mixture is the mean of the variances plus the variance of the means, and compare with the data. Does this mixture have two hills? Compare the height of the density at 164, 170 and 176.\end{starproblem}
+
+\begin{starproblem}For large $z$, $1-\Phi(z)$ is about $\dfrac1{z\sqrt{2\pi}}e^{-z^2/2}$. Compare with the table for $z=2$ and $z=3$. Estimate with it how rare a value beyond $20\sigma$ is, as a power of 10, and compare with the number of days since the beginning of the universe.\end{starproblem}
+\countproblems

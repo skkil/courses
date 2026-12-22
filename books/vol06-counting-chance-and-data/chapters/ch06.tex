@@ -1,0 +1,283 @@
+\chapter{The Binomial Distribution}
+
+\begin{opening}
+Someone gets 8 out of 10 on a true or false quiz. Were they guessing?
+\end{opening}
+
+\bigpicture
+
+Suppose they were. Then each answer is like a coin toss. There are $2^{10}=1{,}024$ equally likely sequences of right and wrong, and $\binom{10}8=45$ of them have exactly 8 right. With 9 and 10 right there are 10 and 1 more. So a guesser gets 8 or more with the probability $\frac{56}{1{,}024}\approx5.5\%$.
+
+That isn't proof. One guesser in eighteen does as well. But it makes guessing less believable, and for 16 or more out of 20 the probability would already be 0.6\%. This is how statisticians judge a claim: assume that only chance is at work, and calculate how often chance alone would give such a result.
+
+The calculation works whenever something is tried $n$ times independently, and each time succeeds with the same probability $p$. The number of successes has the \emph{binomial distribution}. It describes guesses, coin tosses, defects in a factory, and voters in a sample.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=13pt,width=11cm,height=5cm,axis lines=left,ymin=0,ymax=0.29,xmin=-0.7,xmax=10.7,xtick={0,...,10},ytick={0.1,0.2},ticklabel style={font=\small},xlabel={right answers},ylabel={probability},label style={font=\small},bar shift=0pt]
+\addplot[main,fill=mbblue!12]coordinates{(0,0.001)(1,0.0098)(2,0.0439)(3,0.1172)(4,0.2051)(5,0.2461)(6,0.2051)(7,0.1172)};
+\addplot[main,fill=mbblue!65]coordinates{(8,0.0439)(9,0.0098)(10,0.001)};
+\end{axis}
+\end{tikzpicture}
+\caption{The results of someone who only guesses. The dark bars, 8 or more, have together 5.5\%.}\label{fig:66quiz}
+\end{figure}
+
+\section{Success or failure}
+
+\keyidea{Many questions have the same form: $n$ independent trials, each with only two results and the same probability of success.}
+
+\begin{definition}{Bernoulli trials}\index{Bernoulli trial}
+A \term{Bernoulli trial} is an experiment with two results, called success (probability $p$) and failure (probability $q=1-p$). The model of this chapter is a fixed number $n$ of such trials that are independent and all have the same $p$. Let $X$ be the number of successes.
+\end{definition}
+
+``Success'' is only a word for what you count. In a hospital it may be a complication.
+
+Before you use the model, check its three conditions: a fixed $n$, the same $p$, independence. The number of rainy days in a week doesn't fit well, because rain today makes rain tomorrow more likely. Drawing cards without putting them back doesn't fit exactly, since $p$ changes. But if a sample is small compared with the whole population (as a rule of thumb, less than a tenth), the change is so small that the model is good.
+
+\quickq{Which of these fit? (a) The number of sixes in 20 rolls. (b) The number of rolls until the first six. (c) The number of left-handed people among 50 people chosen at random from a large city.}
+
+\section{The binomial formula}
+
+\keyidea{Each sequence with $k$ successes has the probability $p^kq^{n-k}$, and there are $\binom nk$ such sequences.}
+
+\begin{theorem}{Binomial distribution}\index{binomial distribution}
+The number $X$ of successes in $n$ independent trials with the success probability $p$ has the distribution
+\[P(X=k)=\binom nkp^k(1-p)^{n-k}\qquad(k=0,1,\dots,n).\]
+\end{theorem}
+\begin{proof}
+A given sequence with $k$ successes and $n-k$ failures has the probability $p^k(1-p)^{n-k}$, by independence, whatever the order. The places of the $k$ successes can be chosen in $\binom nk$ ways.
+\end{proof}
+
+By the binomial theorem all these probabilities add up to $(p+(1-p))^n=1$. That is where the name comes from.
+
+For ``at least'' and ``at most'' you add several terms, or go over to the opposite. For large $n$ use a calculator (often called \texttt{binompdf} for one value and \texttt{binomcdf} for ``at most''), or a spreadsheet.
+
+\begin{example}{Free throws}
+A player hits 70\% of the free throws. What is the probability of exactly 4 hits in 5 throws, and of at least 4?
+
+\solution
+\step{Exactly 4} $\binom54\cdot0.7^4\cdot0.3=5\cdot0.2401\cdot0.3\approx0.360$.
+
+\step{At least 4} Add $0.7^5\approx0.168$: about 0.528.
+\end{example}
+
+\begin{mistake}
+Don't forget the factor $\binom nk$. $0.7^4\cdot0.3$ is the probability that the \emph{last} throw misses and all others hit. The miss can also be at any other place.
+\end{mistake}
+
+\quickq{You roll a die 4 times. What is the probability of exactly two sixes?}
+
+\section{Shape and center}
+
+\keyidea{The distribution is a single hill around $np$. It is symmetric for $p=\frac12$ and skewed otherwise, but the more trials, the more symmetric it looks.}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=5pt,width=5.4cm,height=4.2cm,axis lines=left,ymin=0,ymax=0.36,xmin=-0.8,xmax=10.8,xtick={0,5,10},ytick={0.1,0.2,0.3},ticklabel style={font=\scriptsize},title={\small $n=10$, $p=0.2$}]\addplot[main,fill=mbblue!20]table[row sep=\\]{0 0.1074\\1 0.2684\\2 0.3020\\3 0.2013\\4 0.0881\\5 0.0264\\6 0.0055\\7 0.0008\\8 0.0001\\9 0.0000\\10 0.0000\\};\end{axis}
+\begin{axis}[xshift=5.1cm,ybar,bar width=5pt,width=5.4cm,height=4.2cm,axis lines=left,ymin=0,ymax=0.36,xmin=-0.8,xmax=10.8,xtick={0,5,10},ytick=\empty,ticklabel style={font=\scriptsize},title={\small $n=10$, $p=0.7$}]\addplot[main,fill=mbblue!20]table[row sep=\\]{0 0.0000\\1 0.0001\\2 0.0014\\3 0.0090\\4 0.0368\\5 0.1029\\6 0.2001\\7 0.2668\\8 0.2335\\9 0.1211\\10 0.0282\\};\end{axis}
+\begin{axis}[xshift=10.2cm,ybar,bar width=3.2pt,width=5.8cm,height=4.2cm,axis lines=left,ymin=0,ymax=0.36,xmin=-1,xmax=25,xtick={0,10,20},ytick=\empty,ticklabel style={font=\scriptsize},title={\small $n=50$, $p=0.2$}]\addplot[main,fill=mbblue!20]table[row sep=\\]{0 0.0000\\1 0.0002\\2 0.0011\\3 0.0044\\4 0.0128\\5 0.0295\\6 0.0554\\7 0.0870\\8 0.1169\\9 0.1364\\10 0.1398\\11 0.1271\\12 0.1033\\13 0.0755\\14 0.0499\\15 0.0299\\16 0.0164\\17 0.0082\\18 0.0037\\19 0.0016\\20 0.0006\\21 0.0002\\22 0.0001\\};\end{axis}
+\end{tikzpicture}
+\caption{Three binomial distributions. Their centers are at 2, 7 and 10.}\label{fig:66shape}
+\end{figure}
+
+\begin{theorem}{Mean of the binomial distribution}
+The number $X$ of successes in $n$ trials has the mean
+\[E(X)=np.\]
+For $p<1$ the most likely value is the largest whole number that is at most $(n+1)p$. (If $(n+1)p$ is itself a whole number between 1 and $n$, that number and the one before it are equally likely.)
+\end{theorem}
+\begin{proof}
+Write $X=X_1+\dots+X_n$, where $X_i$ is 1 if the $i$-th trial is a success and 0 otherwise. Then $E(X_i)=1\cdot p+0\cdot q=p$, and expected values add. The second statement is Problem~21.
+\end{proof}
+
+\begin{example}{Seeds}
+80\% of the seeds of a plant grow. You sow 24. How many plants do you expect? What is the most likely number, and how likely is it?
+
+\solution
+\step{Mean} $24\cdot0.8=19.2$.
+
+\step{Most likely} $25\cdot0.8=20$ is a whole number, so 20 and 19 are equally likely: $\binom{24}{20}0.8^{20}0.2^4\approx0.196$.
+
+Even the most likely number appears only in one of five cases. For exactly 50 heads in 100 tosses it is only 8\%.
+\end{example}
+
+\quickq{Find the mean and the most likely value for $n=15$ and $p=0.3$.}
+
+\section{Spread}
+
+\keyidea{The standard deviation is $\sqrt{npq}$. Most results lie within two standard deviations of $np$.}
+
+\begin{theorem}{Spread of the binomial distribution}
+The number $X$ of successes has the variance and the standard deviation
+\[\operatorname{Var}(X)=np(1-p),\qquad\sigma=\sqrt{np(1-p)}.\]
+The \emph{share} of successes, $\frac Xn$, has the mean $p$ and the standard deviation $\sqrt{\dfrac{p(1-p)}n}$.
+\end{theorem}
+\begin{proof}
+For one trial $E(X_i^2)=p$, so the variance is $p-p^2=p(1-p)$. The trials are independent, so the variances add.
+\end{proof}
+
+If $np$ and $nq$ are both at least about 10, about 95\% of the results lie between $np-2\sigma$ and $np+2\sigma$. Chapter~7 explains where this comes from.
+
+\begin{example}{100 tosses and 10,000 tosses}
+Which numbers of heads are usual in 100 and in 10,000 tosses of a fair coin?
+
+\solution
+\step{100 tosses} Mean 50, $\sigma=\sqrt{100\cdot\frac14}=5$. 40 to 60 is usual, so 40\% to 60\%.
+
+\step{10,000 tosses} Mean 5,000, $\sigma=50$. 4,900 to 5,100 is usual, so 49\% to 51\%.
+
+The number of heads spreads \emph{more}, and the share of heads \emph{less}.
+\end{example}
+
+\quickq{In a large country 20\% of the people have a certain blood type. Which numbers are usual in a sample of 400 people?}
+
+\section{Judging a claim}
+
+\keyidea{Assume that nothing but chance is at work. If a result as extreme as yours would then be very rare, chance is a poor explanation.}
+
+A factory says that at most 5\% of its chips are defective. You test 60 chips and find 8 defective ones. Is the claim still believable?
+
+\begin{method}{A test of a claim}\index{hypothesis test}\index{null hypothesis}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Write down the \term{null hypothesis}: the claim, with a number for $p$. Before you look at the data, decide which results would speak against it.
+\item Calculate the probability of your result \emph{or a more extreme one}, if the null hypothesis is true. This is the \term[p-value@$p$-value]{$p$-value}.
+\item If it is below a limit chosen before (often 5\%), the result is called \term{statistically significant}, and you \emph{reject} the null hypothesis. If not, you keep it, but it isn't proved.
+\end{enumerate}
+\end{method}
+
+\begin{example}{The chips}
+Test the factory's claim with the 8 defective chips among 60.
+
+\solution
+\step{Null hypothesis} $p=0.05$, the value in the claim that suits the factory best. Many defects speak against it. 3 are expected.
+
+\step{Probability} $P(X\ge8)=1-P(X\le7)\approx0.0098$. (A spreadsheet adds the terms.)
+
+\step{Decide} Below 5\%, so reject the claim. Such a bad sample would come only in 1 of 100 cases if the factory were right.
+\end{example}
+
+The quiz of the opening has the $p$-value 5.5\%, just above the usual limit. So guessing isn't ruled out.
+
+The $p$-value is often misunderstood.
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item The $p$-value is \emph{not} the probability that the null hypothesis is true. That would be the condition turned around (Chapter~4), and for it you would need a prior.
+\item ``Not significant'' doesn't mean ``no effect''. Perhaps the sample was too small to show it.
+\item If you test 20 true claims at the 5\% level, about one of them will be rejected by chance alone. Whoever tests many things and reports only the ``significant'' ones misleads.
+\end{itemize}
+
+\quickq{A friend says that she can taste whether milk was poured first into the tea. She gets 9 of 10 cups right. What is the $p$-value for ``she only guesses''?}
+
+\section{Rare events}
+
+\keyidea{Many trials with a tiny probability each: only the average number $\lambda=np$ matters. The probabilities are $e^{-\lambda}\frac{\lambda^k}{k!}$.}
+
+A book of 300 pages has 90 misprints, scattered at random. How many pages have none? You could treat each misprint as a trial that hits a given page with $p=\frac1{300}$. But for rare events there is a simpler formula.
+
+\begin{theorem}{Poisson approximation}\index{Poisson distribution}
+If $n$ is large, $p$ is small and $\lambda=np$, then
+\[P(X=k)\approx e^{-\lambda}\,\frac{\lambda^k}{k!}\qquad(k=0,1,2,\dots).\]
+The distribution on the right is called the \term{Poisson distribution} with the mean $\lambda$. Its standard deviation is $\sqrt\lambda$.
+\end{theorem}
+\begin{proof}[Why it is true]
+$\binom nkp^k(1-p)^{n-k}=\frac{n(n-1)\cdots(n-k+1)}{n^k}\cdot\frac{\lambda^k}{k!}\cdot\left(1-\frac\lambda n\right)^{n-k}$. For large $n$ and fixed $k$ the first factor is nearly 1, and the last one nearly $e^{-\lambda}$, since $1-x\approx e^{-x}$ for small $x$ (Chapter~3).
+\end{proof}
+
+You don't need to know $n$ and $p$ separately. The number of calls in an hour, of accidents at a crossing in a year, of atoms that decay in a second, or of goals in a football match all come from very many small chances. An average is enough to calculate with.
+
+\begin{example}{Misprints and earthquakes}
+(a) How many of the 300 pages are without a misprint? (b) A region has on average 1.5 stronger earthquakes a year. How likely is a year with 4 or more?
+
+\solution
+\step{(a) Pages} $\lambda=\frac{90}{300}=0.3$ for a page. $P(X=0)=e^{-0.3}\approx0.741$, so about 222 pages.
+
+\step{(b) Quakes} $P(X\le3)=e^{-1.5}\left(1+1.5+\frac{2.25}2+\frac{3.375}6\right)\approx0.934$. So $P(X\ge4)\approx0.066$, about once in 15 years. (This treats the quakes as independent. Real ones often come in groups.)
+\end{example}
+
+Even independent events seem to come in clusters. With 1.5 a year on average, years with 0 and years with 4 both happen. That three accidents happen in one week doesn't yet need a special reason.
+
+\quickq{A shop has on average 3 customers in ten minutes. What is the probability that nobody comes in ten minutes?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+conditions & Fixed $n$, two results, the same $p$, independent.\\[2pt]
+formula & $P(X=k)=\binom nkp^k(1-p)^{n-k}$.\\[2pt]
+center & $E(X)=np$.\\[2pt]
+spread & $\sigma=\sqrt{np(1-p)}$. About 95\% within $np\pm2\sigma$, if $np$ and $nq$ are at least 10.\\[2pt]
+judging & $p$-value: probability of such a result or a more extreme one if only chance is at work.\\[2pt]
+rare events & $e^{-\lambda}\frac{\lambda^k}{k!}$ with $\lambda=np$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+You may use a calculator or a spreadsheet for sums of many terms. In a spreadsheet, \texttt{=BINOM.DIST(k,n,p,TRUE)} gives $P(X\le k)$, and with \texttt{FALSE} it gives $P(X=k)$.
+
+\problemgroup{Check the ideas}
+
+\begin{problem}A coin is tossed 6 times. Find the probability of
+\begin{parts}\item exactly 3 heads, \item at most 1 head, \item at least 2 heads.\end{parts}\end{problem}
+
+\begin{problem}$X$ is binomial with $n=5$ and $p=0.3$. Make the whole table of $P(X=k)$, and check that the sum is 1.\end{problem}
+
+\begin{problem}Find the mean and the standard deviation for
+\begin{rowparts}\item $n=100$, $p=0.5$ \item $n=400$, $p=0.1$ \item $n=50$, $p=0.98$\end{rowparts}\end{problem}
+
+\begin{problem}Is the binomial model good here? If not, say which condition fails.
+\begin{parts}\item The number of girls among 200 newborn children. \item The number of aces among 5 cards from one deck. \item The number of goals of a team in a match. \item The number of students of a class who are ill on a day in winter.\end{parts}\end{problem}
+
+\begin{problem}A Poisson variable has $\lambda=2$. Find $P(X=0)$, $P(X=1)$, $P(X=2)$ and $P(X\ge3)$.\end{problem}
+
+\begin{problem}Which numbers of successes are usual (within two standard deviations) for
+\begin{parts}\item 900 tosses of a coin, \item 180 rolls of a die, counting sixes, \item 1,600 people, if 20\% of all have the property?\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item For $n=10$ and $p=\frac12$, 5 successes have the probability $\frac12$. \item The probability of $k$ successes with $p$ equals that of $n-k$ successes with $1-p$. \item A $p$-value of 3\% means that the null hypothesis is true with the probability 3\%. \item With four times as many trials the share of successes spreads half as much.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}An airline sells 105 tickets for 100 seats, because each passenger fails to come with the probability 8\%. What is the probability that there are too few seats? (Count those who don't come.)\end{problem}
+
+\begin{problem}90\% of the parcels of a service arrive on time. You send 12. Find the probability that all arrive on time, that at least 10 do, and that fewer than 9 do.\end{problem}
+
+\begin{problem}The blood type O negative is found in 7\% of a population. How many people must you ask so that the probability is at least 95\% that one or more of them have it?\end{problem}
+
+\begin{problem}A test has 20 questions with 4 answers each. You need 12 right answers to pass. How likely is that by guessing? And if you know 6 answers for sure and guess the rest?\end{problem}
+
+\begin{problem}A message is sent as bits. Each bit is wrong with the probability 0.01. To be safe each bit is sent three times, and the majority counts. What is the probability of a wrong bit now? How likely is a message of 1,000 bits without an error, with and without this trick?\end{problem}
+
+\begin{problem}A die shows 28 sixes in 120 rolls. Is it fair? Estimate with the standard deviation, and then find the $p$-value for ``at least 28''.\end{problem}
+
+\begin{problem}A medicine helped 60\% of the patients in the past. A new one helps 15 of 20. Is it better? Find the $p$-value. What would you do next?\end{problem}
+
+\begin{problem}A call center gets on average 4 calls a minute.
+\begin{parts}\item How likely is a minute without a call? \item How likely are more than 7 calls in a minute? \item What is the probability that no call comes in the next 30 seconds?\end{parts}\end{problem}
+
+\begin{problem}In a cake dough there are 60 raisins, and it is cut into 20 equal pieces. How likely is a piece without a raisin? How many raisins must the dough have so that at least 99\% of the pieces have one?\end{problem}
+
+\begin{problem}Two teams play a series, and the first with 4 wins gets the title. The better team wins each game with the probability 60\%, independently. What is the probability that it gets the title? Compare with a single game.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Toss 10 coins at once, 50 times, and write down the numbers of heads. (Or let a class do it together.)
+\begin{parts}\item Draw the bars beside those of the theory (Figure~\ref{fig:66quiz}). \item Calculate the mean and the standard deviation of your numbers. \item How large are the differences that you'd expect from chance alone?\end{parts}\end{problem}
+
+\begin{problem}Ask someone to invent a sequence of 100 coin tosses, and let another person really toss a coin 100 times. Look at both without knowing which is which.
+\begin{parts}\item Find the longest run of equal results in each. \item Which sequence is the real one? \item Estimate how likely a run of at least 6 is among 100 real tosses, with a simulation.\end{parts}\end{problem}
+
+\begin{problem}A newspaper writes: ``Study shows that people born in spring are better at chess ($p=0.04$).'' The study looked at 12 games and 4 seasons.
+\begin{parts}\item How many comparisons may have been made? \item How many ``significant'' ones do you expect if there is no effect at all? \item What would convince you?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Show that $\dfrac{P(X=k)}{P(X=k-1)}=\dfrac{n-k+1}k\cdot\dfrac p{1-p}$, and conclude that the probabilities grow as long as $k<(n+1)p$. That proves the statement about the most likely value.\end{starproblem}
+
+\begin{starproblem}Prove $E(X)=np$ directly from the formula, with $k\binom nk=n\binom{n-1}{k-1}$ (Chapter~1). Then find $E\bigl(X(X-1)\bigr)$ in the same way, and from it the variance.\end{starproblem}
+
+\begin{starproblem}You toss a fair coin $2n$ times. Show that the probability of exactly $n$ heads is $\frac{1\cdot3\cdot5\cdots(2n-1)}{2\cdot4\cdot6\cdots(2n)}$. Call it $a_n$ and show that $\frac12\cdot\frac1{2n}\le a_n^2\le\frac1{2n+1}$. So it falls like $\frac1{\sqrt n}$. \emph{Hint}: for the upper bound multiply $a_n^2$ out and compare $\frac{(2k-1)(2k+1)}{(2k)^2}$ with 1. For the lower bound begin with $\frac12$ and compare $\frac{(2k+1)^2}{2k(2k+2)}$ with 1.\end{starproblem}
+
+\begin{starproblem}Let $X$ and $Y$ be independent Poisson variables with the means $\lambda$ and $\mu$. Show that $X+Y$ is a Poisson variable with the mean $\lambda+\mu$. (Use the binomial theorem.) Two teams score on average 1.6 and 1.1 goals in a match. How likely is a match without any goal, and how likely a draw? (For the draw add up to 5 goals for each team.)\end{starproblem}
+
+\begin{starproblem}A fisherman catches 100 fish in a lake, marks them and lets them go. A week later he catches 80 fish, and 5 of them are marked. Estimate the number $N$ of fish. Then find a range for $N$: for which $N$ is ``5 marked'' within two standard deviations of what the binomial model expects? What has to be true for this method to work?\end{starproblem}
+\countproblems

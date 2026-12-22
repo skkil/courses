@@ -1,0 +1,284 @@
+\chapter{Bayes' Rule}
+
+\begin{opening}
+A test is 99\% accurate and you test positive. Why might you still probably be fine?
+\end{opening}
+
+\bigpicture
+
+Suppose that 1 person in 1,000 has the disease, and that the test gives the right answer in 99\% of the cases, for ill and for healthy people alike. Imagine 100,000 people who are tested. 100 of them are ill, and 99 of these test positive. 99,900 are healthy, and 1\% of them, 999, test positive by mistake. So there are $99+999=1{,}098$ positive results, and only 99 belong to people who are ill. That is 9\%.
+
+The test is good. But healthy people are so much more numerous that even their few false results outnumber the true ones. What you want to know is ``How likely is it that I am ill, given a positive test?'' What the test's 99\% tells you is the opposite question: ``How likely is a positive test, given that I am ill?'' \emph{Bayes' rule} turns the one into the other, and for this it needs to know how common the disease is.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,every node/.style={font=\small},node distance=7mm]
+\node[mapbox](a)at(0,0){100,000 people};\node[mapbox](b)at(4.3,1){100 ill};\node[mapbox](c)at(4.3,-1){99,900 healthy};
+\node[mapbox,fill=mbblue!20](d)at(9,1.6){\textbf{99 positive}};\node[mapbox](e)at(9,0.6){1 negative};\node[mapbox,fill=mbblue!20](f)at(9,-0.5){\textbf{999 positive}};\node[mapbox](g)at(9,-1.5){98,901 negative};
+\draw[maparrow](a)--(b);\draw[maparrow](a)--(c);\draw[maparrow](b)--(d.west);\draw[maparrow](b)--(e.west);\draw[maparrow](c)--(f.west);\draw[maparrow](c)--(g.west);
+\end{tikzpicture}
+\caption{Of the 1,098 people with a positive test, 99 are ill.}\label{fig:64tree}
+\end{figure}
+
+\section{Two-way tables}
+
+\keyidea{Imagine a large number of cases and sort them by two questions at once. A conditional probability is a cell divided by its row or by its column.}
+
+Our brains are bad with conditional percentages and good with counts. So don't begin with a formula. Take 1,000 or 100,000 imagined cases and fill in a table.
+
+\begin{method}{From percentages to a table}\index{two-way table}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Choose a convenient total, such as 10,000.
+\item Split it by the question whose percentages you know without a condition (ill or healthy).
+\item Split each part with the conditional percentages (positive or negative).
+\item Add up the other way, and divide the cell you want by its new total.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Language course}
+In a course 40\% are beginners. 70\% of the beginners and 20\% of the others use an app every day. You see someone with the app. How likely is it that this is a beginner?
+
+\solution
+\step{Table for 100 people}
+\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule & app & no app & total\\\midrule beginners & 28 & 12 & 40\\others & 12 & 48 & 60\\\midrule total & 40 & 60 & 100\\\bottomrule\end{tabular}\end{center}
+
+\step{Read the column} $\frac{28}{40}=0.70$. Before you saw the app it was 0.40.
+\end{example}
+
+By chance both $P(\text{app}\mid\text{beginner})$ and $P(\text{beginner}\mid\text{app})$ are 0.70 here. In general they differ. The first divides 28 by the row, the second by the column.
+
+\quickq{Find $P(\text{beginner}\mid\text{no app})$ from the table.}
+
+\section{Turning a condition around}
+
+\keyidea{$P(H\mid E)$ is $P(E\mid H)$ times $\frac{P(H)}{P(E)}$. Evidence makes a hypothesis more likely if it fits the hypothesis better than it fits the alternatives.}
+
+$P(H\cap E)$ can be written in two ways, $P(E)\,P(H\mid E)$ and $P(H)\,P(E\mid H)$. Set them equal and divide.
+
+\begin{theorem}{Bayes' rule}\index{Bayes' rule}
+For events $H$ and $E$ with $P(E)>0$ and $0<P(H)<1$,
+\[P(H\mid E)=\frac{P(E\mid H)\,P(H)}{P(E)}=\frac{P(E\mid H)\,P(H)}{P(E\mid H)\,P(H)+P(E\mid\bar H)\,P(\bar H)}.\]
+If exactly one of the hypotheses $H_1,\dots,H_n$ is true, each with a positive probability, the denominator is the sum of all $P(E\mid H_i)\,P(H_i)$.
+\end{theorem}
+
+$H$ stands for a hypothesis and $E$ for the evidence. $P(H)$ is the \term[prior probability]{prior}, what you think before you see the evidence. $P(H\mid E)$ is the \term[posterior probability]{posterior}, what you should think afterward. $P(E\mid H)$ is called the \term{likelihood}. The denominator only makes sure that all posteriors add up to 1.
+
+The rule is named after Thomas Bayes, an English minister. It was published in 1763, two years after his death, and Laplace made it into a general method.
+
+\begin{example}{Which factory?}
+In Example~\ref{ex:63fact}, 70\% of the lamps come from $A$ with 2\% broken, and 30\% from $B$ with 5\% broken. You find a broken lamp. Where does it come from?
+
+\solution
+\step{Products} $A$: $0.7\cdot0.02=0.014$. $\ B$: $0.3\cdot0.05=0.015$.
+
+\step{Divide by the sum} $P(B\mid\text{broken})=\frac{0.015}{0.029}\approx0.52$.
+
+\checkit $B$ makes fewer lamps but more broken ones, and the two effects almost cancel.
+\end{example}
+
+\quickq{Three boxes hold two gold coins, two silver coins, and one of each. You take a box at random and from it a coin at random. It is gold. How likely is it that the other coin in the box is gold too?}
+
+\section{Base rates}
+
+\keyidea{Before you judge the evidence, ask how common the thing is. If you leave this out, you believe in rare things far too easily.}
+
+Someone wears glasses, reads a lot and speaks softly. Is this person a librarian or a farmer? Many people say librarian, because the description fits. But in most countries there are many times more farmers than librarians. Even if the description fits only one farmer in twenty and half of all librarians, there may be more farmers who fit.
+
+\begin{definition}{Base rate}\index{base rate}
+The \term{base rate} is the share of cases with a property in the whole population, before you know anything about the single case. Leaving it out is called \emph{base rate neglect}.
+\end{definition}
+
+\begin{example}{The alarm at the door}
+A shop's alarm rings for 98\% of the stolen goods and by mistake for 0.5\% of the honest customers. One customer in 500 steals. The alarm rings. How likely is it that this is a thief?
+
+\solution
+\step{10,000 customers} 20 steal, and 19.6 of them set it off. Of the 9,980 others, 49.9 do.
+
+\step{Share} $\frac{19.6}{19.6+49.9}\approx0.28$.
+
+So in more than two of three cases the customer is honest, and the staff should be polite.
+\end{example}
+
+For a rare property there is a quick estimate. If the base rate $p$ is small and the test finds nearly every case, the posterior is about $\frac p{p+f}$, where $f$ is the rate of false alarms. As long as $f$ is larger than $p$, most alarms are false.
+
+\quickq{A program finds 99\% of all forged payments and marks 1\% of the correct ones. One payment in 10,000 is forged. Roughly what fraction of the marked payments is forged?}
+
+\section{Medical tests}
+
+\keyidea{A test has two qualities: how many ill people it finds and how many healthy people it clears. What a result means for you depends on these and on the base rate.}
+
+\begin{definition}{Words for tests}\index{predictive value}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \term[sensitivity]{Sensitivity}: $P(\text{positive}\mid\text{ill})$.
+\item \term[specificity]{Specificity}: $P(\text{negative}\mid\text{healthy})$. The rate of false positives is 1 minus this.
+\item \term[positive predictive value]{Positive predictive value}: $P(\text{ill}\mid\text{positive})$, and in the same way the \term{negative predictive value}, $P(\text{healthy}\mid\text{negative})$.
+\end{itemize}
+\end{definition}
+
+The first two belong to the test. The last two also depend on who is tested. For this reason ``99\% accurate'' alone says very little.
+
+\begin{example}{The same test in two places}\label{ex:64two}
+A test has the sensitivity 90\% and the specificity 95\%. What does a positive result mean (a) in a screening of everybody, where 1\% are ill, (b) in a clinic, where 30\% of the patients with these symptoms are ill?
+
+\solution
+\step{(a) Screening} $\frac{0.01\cdot0.90}{0.01\cdot0.90+0.99\cdot0.05}=\frac{0.0090}{0.0585}\approx0.15$.
+
+\step{(b) Clinic} $\frac{0.30\cdot0.90}{0.30\cdot0.90+0.70\cdot0.05}=\frac{0.270}{0.305}\approx0.89$.
+
+A negative result is reassuring in both: $P(\text{ill}\mid\text{negative})$ is about 0.1\% in (a) and 4\% in (b).
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=9.6cm,height=5.8cm,xmin=0,xmax=1.06,ymin=0,ymax=1.1,xtick={0.01,0.3,0.5,1},xticklabels={1\%,30\%,50\%,100\%},ytick={0.15,0.5,0.89},yticklabels={15\%,50\%,89\%},xlabel={ill before the test},ylabel={ill after the test}]
+\addplot[main,domain=0:1,samples=200]{0.9*x/(0.9*x+0.05*(1-x))};\addplot[other,domain=0:1,samples=100]{0.1*x/(0.1*x+0.95*(1-x))};\addplot[helper,domain=0:1]{x};
+\addplot[only marks,mark=*,mbblue]coordinates{(0.01,0.154)(0.3,0.885)};
+\node[anchor=north west,font=\small]at(axis cs:0.315,0.86){positive};\node[anchor=south east,font=\small]at(axis cs:0.88,0.51){negative};
+\end{axis}
+\end{tikzpicture}
+\caption{What a result of the test in Example~\ref{ex:64two} does to the probability of being ill. The dashed line means no change.}\label{fig:64curve}
+\end{figure}
+
+There is a price to pay for sensitivity. If a doctor calls every slightly raised value ``positive'', few ill people are missed, but many healthy ones are frightened and get further examinations. Where the limit should be depends on what is worse.
+
+\quickq{A test for a disease has the sensitivity 100\%. You test negative. What do you know?}
+
+\section{Updating twice}
+
+\keyidea{In odds the rule is a single multiplication: new odds are old odds times how much better the evidence fits. If a second piece of evidence is independent of the first, both among the $H$ cases and among the others, multiply again.}
+
+\begin{definition}{Odds}\index{odds}
+The \term{odds} of an event with the probability $p<1$ are $\dfrac p{1-p}$. A probability of 0.8 means odds of 4, or ``4 to 1''. From odds $o$ you come back with $p=\dfrac o{1+o}$.
+\end{definition}
+
+\begin{theorem}{Bayes' rule in odds}\index{likelihood ratio}\index{Bayes' rule!in odds}
+If $0<P(H)<1$ and $P(E\mid\bar H)>0$,
+\[\frac{P(H\mid E)}{P(\,\bar H\mid E)}=\frac{P(H)}{P(\,\bar H\,)}\cdot\frac{P(E\mid H)}{P(E\mid\bar H\,)}.\]
+The last factor is called the \term{likelihood ratio} of the evidence.
+\end{theorem}
+\begin{proof}
+Write Bayes' rule for $H$ and for $\bar H$, and divide. $P(E)$ cancels.
+\end{proof}
+
+A likelihood ratio of 18 makes the odds 18 times as large, whatever they were. A ratio of 1 changes nothing: such evidence is worthless.
+
+\begin{example}{A second test}
+In the screening of Example~\ref{ex:64two} a person tests positive, takes the same kind of test again, and it is positive again. How likely is it that the person is ill, if the two tests are independent among the ill and among the healthy?
+
+\solution
+\step{Prior odds} $\frac{0.01}{0.99}=\frac1{99}$.
+
+\step{Likelihood ratio} $\frac{0.90}{0.05}=18$ for each test.
+
+\step{After both} $\frac{18\cdot18}{99}\approx3.27$, so $p=\frac{3.27}{4.27}\approx0.77$.
+
+After one test it was 0.15.
+\end{example}
+
+The word \emph{independent} is important again. If the first result was wrong because of a medicine that the person takes, the second will be wrong for the same reason, and it adds nothing. A different kind of test is better than the same one again.
+
+This is how a simple spam filter works. For each word it knows how much more often it appears in spam than in other mail. It starts with the prior odds and multiplies by the ratio of each word.
+
+\quickq{The prior is 20\%, and the evidence has the likelihood ratio 6. Find the posterior.}
+
+\section{Evidence in court}
+
+\keyidea{``If innocent, this evidence would be very unlikely'' is not the same as ``given this evidence, innocence is very unlikely''.}
+
+A trace at the scene of a crime matches a suspect. An expert says that only 1 person in 1,000,000 would match by chance. Is the suspect guilty with a probability of 99.9999\%? That would be the condition turned around without Bayes' rule. It is called the \term{prosecutor's fallacy}\index{prosecutor's fallacy}.
+
+\begin{example}{A match in a database}
+The trace is compared with a database of 500,000 people, and exactly one matches. The guilty person is somewhere among the 50 million people of the country, all equally likely at first, and matches for sure. How strong is the evidence?
+
+\solution
+\step{Expected matches in the country} Of the innocent, about $50{,}000{,}000\cdot\frac1{1{,}000{,}000}=50$ people match by chance.
+
+\step{Compare} One guilty person and about 50 innocent ones match. From the match alone, the suspect is guilty with a probability of about $\frac1{51}\approx2\%$.
+
+Other evidence must narrow down the group: who lived near, who had a reason, who was elsewhere. (That nobody else in the database matches raises the value a little. Problem~24 shows by how much.)
+\end{example}
+
+The opposite mistake, sometimes called the \emph{defense attorney's fallacy}, is to say: ``51 people match, so the evidence is worthless.'' It isn't. Before, the suspect was one of 50 million, and now one of 51. In odds it is a factor of a million, and together with other evidence it can be decisive.
+
+The second danger is to multiply probabilities that aren't independent. In a British trial of 1999 an expert said that two cases of sudden infant death in one family happen by chance only once in 73 million. He had squared the probability of a single case, $\frac1{8{,}543}$. But the cases aren't independent, because brothers and sisters share genes and surroundings. And even a correct small number would have had to be compared with the probability of the other explanation, a double murder, which is also very rare. The mother was convicted. In 2003 the verdict was overturned, mainly because medical findings had been kept from the defense, and the judges criticized the number too.
+
+\quickq{A witness is right in 80\% of all cases about the color of a car at night. In the town 90\% of the cars are dark and 10\% light. The witness says ``light''. How likely is it that the car was light?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+two-way table & Imagine 10,000 cases, split twice, divide a cell by its column.\\[2pt]
+Bayes' rule & $P(H\mid E)=\frac{P(E\mid H)P(H)}{P(E)}$.\\[2pt]
+base rate & For rare things most alarms are false, if $f$ is larger than $p$.\\[2pt]
+tests & Sensitivity and specificity belong to the test, predictive values also to the group.\\[2pt]
+odds & New odds $=$ old odds times likelihood ratio.\\[2pt]
+court & $P(\text{evidence}\mid\text{innocent})$ isn't $P(\text{innocent}\mid\text{evidence})$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Fill in a table for 1,000 people: 30\% exercise. Of these 10\% have back pain, and of the others 25\%. Find the share of those with back pain who exercise.\end{problem}
+
+\begin{problem}$P(H)=0.3$, $P(E\mid H)=0.8$, $P(E\mid\bar H)=0.2$. Find $P(E)$, $P(H\mid E)$ and $P(H\mid\bar E)$.\end{problem}
+
+\begin{problem}Turn into odds, or back into a probability.
+\begin{rowparts}\item 0.75 \item 0.1 \item odds of 9 \item odds of $\frac14$\end{rowparts}\end{problem}
+
+\begin{problem}A test has the sensitivity 95\% and the specificity 98\%. What fraction of the ill people is missed? What fraction of the healthy people gets a wrong result? Find its likelihood ratio for a positive result.\end{problem}
+
+\begin{problem}For which evidence does $P(H\mid E)=P(H)$ hold? Give an example, and say it with the likelihood ratio.\end{problem}
+
+\begin{problem}A box holds 3 fair coins and 1 coin with heads on both sides. You take one at random and toss heads. How likely is it that you have the false coin? And after two heads, after three?\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If the prior is 0, no evidence can change it. \item A test with the specificity 100\% gives no false positives. \item If a disease becomes more common, the sensitivity of the test rises. \item $P(E\mid H)+P(E\mid\bar H)=1$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}2\% of a population have a disease. A test finds 97\% of the ill and gives 4\% false positives.
+\begin{parts}\item How likely is it that a person with a positive result is ill? \item And a person with a negative result? \item How rare must the false positives be for the answer in (a) to reach 90\%?\end{parts}\end{problem}
+
+\begin{problem}Three machines make 50\%, 30\% and 20\% of the screws. 1\%, 2\% and 4\% of them are bad. A bad screw is found. From which machine does it come, and with which probabilities?\end{problem}
+
+\begin{problem}In a spam filter ``free'' appears in 30\% of the spam and 3\% of the other mail, ``meeting'' in 1\% of the spam and 10\% of the other mail. Half of all mail is spam. A mail contains both words. How likely is it that it is spam, if the words are treated as independent within each kind of mail?\end{problem}
+
+\begin{problem}The forecast says rain on 25\% of all days. When it rains, it was forecast in 80\% of the cases. It rains on 20\% of the days. The forecast for tomorrow says rain. How likely is rain?\end{problem}
+
+\begin{problem}A student either knows the answer to a question with 4 choices (with the probability 0.6) or guesses. The answer is right. How likely is it that the student knew it? What if there are 2 choices?\end{problem}
+
+\begin{problem}An airport checks 10 million passengers a year. Suppose that one of them is dangerous, and that a program recognizes such a person in 99.9\% of the cases, with 0.1\% false alarms. How many alarms are there in a year, and what fraction of them is right?\end{problem}
+
+\begin{problem}Someone tests positive in Problem~8 and then takes a second, independent test with the same qualities, which is negative. How likely is it that the person is ill?\end{problem}
+
+\begin{problem}In a town 85\% of the taxis are green and 15\% blue. A witness says that a taxi was blue. In tests the witness names both colors correctly in 80\% of the cases. How likely is it that it was blue? How many independent witnesses who say ``blue'' are needed for more than 95\%?\end{problem}
+
+\begin{problem}Among 100 new ideas for a medicine, 10 really work. A study finds an effect in 80\% of those that work and, by chance, in 5\% of those that don't. What fraction of the published ``effects'' is real, if only studies with an effect are published? What does that mean for reading the news?\end{problem}
+
+\begin{problem}You have lost your keys. The probability is 60\% that they are in the bag and 40\% that they are in the car. You look through the bag quickly. If they are there, you find them in 80\% of the cases. You don't find them. Where should you look next?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Look up the sensitivity and the specificity of a real test, for example a self-test for an infection.
+\begin{parts}\item What do the makers say, and for which group was it measured? \item Calculate the predictive values for base rates of 0.1\%, 1\%, 10\% and 50\%. \item Write three sentences that explain a positive result to someone who has never heard of Bayes.\end{parts}\end{problem}
+
+\begin{problem}Ask ten people the question of the opening, with ``1 in 1,000''.
+\begin{parts}\item What do they answer? \item Ask others in the form of counts: ``Of 1,000 people one is ill \dots'' Do more of them come close? \item Which way would you want your doctor to use?\end{parts}\end{problem}
+
+\begin{problem}Play this with a friend. One of two bags holds 7 red and 3 blue balls (or cards), the other 3 red and 7 blue. Your friend tosses a coin in secret to choose a bag, and then draws one ball at a time, puts it back, and tells you the color.
+\begin{parts}\item Update your probability after each draw. What is the likelihood ratio of a red ball? \item Show that only the difference between the numbers of red and blue balls matters. \item How large must the difference be until you are 99\% sure?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Solve the problem of the three doors (Chapter~3, Problem~20) with odds. Now let there be $n$ doors, and the host opens $k$ doors with goats, with $k\le n-2$. Find the probability of winning with and without switching.\end{starproblem}
+
+\begin{starproblem}A coin has the unknown probability $p$ of heads, and at first each of the values $0,\frac1{10},\frac2{10},\dots,1$ is equally likely. It is tossed 3 times and shows heads each time. Find the posterior probability of each value, and the probability that the next toss is heads. (Laplace found, for infinitely many equally likely values of $p$, the answer $\frac{n+1}{n+2}$ after $n$ heads. How close are you?)\end{starproblem}
+
+\begin{starproblem}The positive predictive value of a test with the sensitivity $s$ and the rate $f$ of false positives is to be at least $q$. Show that the base rate must be at least $p=\dfrac{qf}{qf+(1-q)s}$. Find $p$ for $s=0.9$, $f=0.05$ and $q=0.5$, and explain the result with odds.\end{starproblem}
+
+\begin{starproblem}In the example with the database, the country has $N$ innocent people and one guilty, and $n$ people of the country are in the database. Each innocent person matches with the probability $m$. Exactly one person in the database matches. Show that this person is guilty with the probability $\dfrac1{1+(N+1-n)m}$. Compute it for $N=50$ million, $n=500{,}000$ and $m=10^{-6}$, and for the case that everybody is in the database.\end{starproblem}
+
+\begin{starproblem}You update with several pieces of evidence, one after the other. Show that the order doesn't matter, if they are independent under $H$ and under $\bar H$. Then show that logarithms turn the rule into an addition. A piece of evidence gives $10\log_{10}$ of its likelihood ratio, in \emph{decibels}. How many decibels do you need to come from 1 in 1,000,000 to more than 99\%?\end{starproblem}
+\countproblems

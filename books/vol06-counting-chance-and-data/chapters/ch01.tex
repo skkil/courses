@@ -1,0 +1,302 @@
+\chapter{Counting Without Listing}
+
+\begin{opening}
+How many handshakes happen if everyone in a room of 30 shakes hands once?
+\end{opening}
+
+\bigpicture
+
+Each of the 30 people shakes 29 hands. That makes $30\cdot29=870$. But in this way every handshake has been counted twice, once for each of the two people. So there are $\frac{870}2=435$.
+
+This small calculation shows how counting works. You don't write a list. You imagine how a list could be made, step by step, and multiply the numbers of choices. Then you ask whether some things were counted more than once, and divide. With these two moves, \emph{multiply} and \emph{divide}, you can count passwords, lottery tickets, hands of cards and seating plans, even when there are more of them than atoms in the universe.
+
+Counting is also the way into probability. If all outcomes are equally likely, a probability is one count divided by another. Chapters~2, 3 and~6 use it all the time.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=9mm and 9mm]
+\node[mapbox,text width=40mm](a){\textbf{Build it in steps}\\multiply the choices};
+\node[mapbox,text width=40mm,right=of a](b){\textbf{Counted twice?}\\divide by the number of times};
+\node[mapbox,text width=40mm,right=of b](c){\textbf{Too many cases?}\\count the opposite, or count in another way};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);
+\end{tikzpicture}
+\caption{The three ideas of this chapter.}\label{fig:61map}
+\end{figure}
+
+\newpage
+\section{The product rule}
+
+\keyidea{If something is built in steps, multiply the numbers of choices. If the cases exclude each other, add them.}
+
+\begin{theorem}{Product rule and sum rule}\index{product rule}\index{sum rule}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If a first step can be done in $m$ ways, and after each of them a second step in $n$ ways, both together can be done in $m\cdot n$ ways. The same holds for more steps.
+\item If a set is split into two parts that have nothing in common, with $m$ and $n$ elements, it has $m+n$ elements.
+\end{itemize}
+\end{theorem}
+
+A tree shows why. The first step gives $m$ branches, and each of them has $n$ branches of its own. The rule needs only that the \emph{number} of choices in the second step is always the same. The choices themselves may depend on the first step.
+
+\begin{example}{License plates}
+A plate has three letters (26 each) and then three digits. How many plates are there? How many without a repeated character?
+
+\solution
+\step{All plates} $26^3\cdot10^3=17{,}576{,}000$.
+
+\step{No repeats} The second letter has only 25 choices left, whichever the first was: $26\cdot25\cdot24\cdot10\cdot9\cdot8=11{,}232{,}000$.
+\end{example}
+
+If you choose $k$ times from $n$ things and may repeat, there are $n^k$ results. That is why a password of eight small letters has $26^8\approx2.1\cdot10^{11}$ possibilities, and why each further letter makes it 26 times as hard to guess.
+
+\quickq{How many subsets does a set with 5 elements have? (Decide for each element: in or out.)}
+
+\section{Arrangements}
+
+\keyidea{$n$ different things can be put in a row in $n!$ ways. If only $k$ of them are used, stop multiplying after $k$ factors.}
+
+For the first place there are $n$ choices, for the second $n-1$, and so on down to 1.
+
+\begin{theorem}{Arrangements}\index{permutation}\index{factorial}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item $n$ different things can be arranged in $n!=n(n-1)\cdots2\cdot1$ ways. Such an order is a \term{permutation}. By agreement $0!=1$.
+\item The number of ways to put $k$ of the $n$ things in order is
+\[n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}\qquad(0\le k\le n).\]
+\end{itemize}
+\end{theorem}
+
+$n!$, read ``$n$ factorial'', grows faster than any exponential function. $10!$ is about 3.6 million. A deck of 52 cards has $52!\approx8\cdot10^{67}$ orders. If you shuffle well, the order in your hands has almost surely never existed before.
+
+\begin{example}{A race and a round table}
+(a) Eight runners start. In how many ways can the three medals be given? (b) In how many ways can 6 people sit around a round table, if only the clockwise order around the table matters and not the chairs?
+
+\solution
+\step{(a) Medals} $8\cdot7\cdot6=336$.
+
+\step{(b) Round table} In a row of chairs there are $6!=720$ orders. Turning the whole circle by one place changes nothing, so each seating was counted 6 times: $\frac{720}6=120$.
+\end{example}
+
+\quickq{In how many orders can 5 books stand on a shelf? And if two of them must stand side by side?}
+
+\section{Selections}
+
+\keyidea{If the order doesn't matter, count the ordered choices and divide by $k!$, the number of orders of each choice.}
+
+Choose 3 of 8 people for a team. With order there are $8\cdot7\cdot6=336$ choices. Each team of three appears in all its $3!=6$ orders, so there are $\frac{336}6=56$ teams.
+
+\begin{theorem}{Selections}\index{combination}\index{binomial coefficient}
+From $n$ different things, a set of $k$ can be chosen in
+\[\binom nk=\frac{n!}{k!\,(n-k)!}=\frac{n(n-1)\cdots(n-k+1)}{k!}\]
+ways, for $0\le k\le n$. It is read ``$n$ choose $k$'' and called a \term{binomial coefficient}. For $k>n$ it is 0.
+\end{theorem}
+
+The handshakes are $\binom{30}2=435$, since a handshake is a set of two people. Whoever chooses $k$ things to take also chooses $n-k$ things to leave, so $\binom nk=\binom n{n-k}$. In particular $\binom n0=\binom nn=1$.
+
+\begin{example}{A lottery and a committee}\label{ex:61lotto}
+(a) A lottery draws 6 of 45 numbers. How many tickets are possible? (b) From 7 women and 5 men, a committee of 3 women and 2 men is chosen. In how many ways?
+
+\solution
+\step{(a) Lottery} $\binom{45}6=8{,}145{,}060$. With one ticket you win the first prize about once in 8 million drawings.
+
+\step{(b) Two steps} First the women, then the men: $\binom73\cdot\binom52=35\cdot10=350$.
+\end{example}
+
+\begin{mistake}
+Ask yourself whether two results that differ only in the order are the same for the question. For medals they are different, and for a team they are the same.
+\end{mistake}
+
+\quickq{How many diagonals does a polygon with 10 corners have?}
+
+\section{Repeats and identical objects}
+
+\keyidea{If some objects look the same, divide by the ways to swap them. If you share identical things out, count positions of dividers.}
+
+The word LEVEL has five letters, with L and E twice each. If the letters had different colors, there would be $5!=120$ orders. Without colors, swapping the two L's or the two E's changes nothing, so $\frac{120}{2!\cdot2!}=30$ are left.
+
+\begin{theorem}{Arrangements with identical objects}\index{multinomial coefficient}
+If $n$ objects consist of groups of $n_1,n_2,\dots,n_r$ equal ones, they have
+\[\frac{n!}{n_1!\,n_2!\cdots n_r!}\]
+different orders.
+\end{theorem}
+
+The second kind of question is about sharing. In how many ways can 7 equal apples be given to 3 children, if a child may get none? Draw the 7 apples as stars and put 2 bars between the children's parts:
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\foreach\x in{0,1,3,4,5,6,8}\node[mbblue,font=\Large]at(\x,0){$\star$};\foreach\x in{2,7}\draw[line width=1.6pt,black!65](\x,-0.35)--(\x,0.35);
+\draw[helper](-0.3,-0.5)--node[below,text=black]{2}(1.3,-0.5);\draw[helper](2.7,-0.5)--node[below,text=black]{4}(6.3,-0.5);\draw[helper](7.7,-0.5)--node[below,text=black]{1}(8.3,-0.5);
+\end{tikzpicture}
+\end{center}
+
+Every way of sharing is one picture, and every picture is one way. In a row of 9 places you choose the 2 places for the bars, so there are $\binom92=36$ ways.
+
+\begin{theorem}{Stars and bars}\index{stars and bars}
+The number of ways to share $n$ identical things among $k$ different people is
+\[\binom{n+k-1}{k-1}.\]
+It is also the number of solutions of $x_1+\dots+x_k=n$ in whole numbers $x_i\ge0$.
+\end{theorem}
+
+\begin{example}{Ice cream}
+A shop has 8 kinds of ice cream. How many different cups with 3 scoops are there, if kinds may repeat and the order in the cup doesn't matter?
+
+\solution
+\step{Translate} Let $x_i$ be the number of scoops of kind $i$. Then $x_1+\dots+x_8=3$.
+
+\step{Count} $\binom{3+7}7=\binom{10}3=120$.
+
+\checkit Three different kinds: $\binom83=56$. Two of one kind and one of another: $8\cdot7=56$. All equal: 8. Together 120.
+\end{example}
+
+\quickq{How many orders do the letters of BANANA have?}
+
+\section{Counting the opposite}
+
+\keyidea{``At least one'' is easier through ``none''. If cases overlap, add them and subtract what was counted twice.}
+
+How many four-digit PIN codes contain at least one 7? You could count the codes with one, two, three and four sevens. It is easier to count those \emph{without} any 7: $9^4=6{,}561$. So the answer is $10{,}000-6{,}561=3{,}439$.
+
+For two sets $A$ and $B$, the \emph{union} $A\cup B$ holds everything that is in $A$ or in $B$ or in both. The \emph{intersection} $A\cap B$\index{intersection}\index{union} holds what is in both.
+
+\begin{theorem}{Complement and overlap}\index{complement}\index{inclusion-exclusion}
+Write $|A|$ for the number of elements of a finite set $A$.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If $A$ is a part of a set $S$, the rest has $|S|-|A|$ elements.
+\item $|A\cup B|=|A|+|B|-|A\cap B|$.
+\item $|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+For the last line look at one element. If it is in exactly one set, it is counted once. If it is in exactly two, it is counted $2-1=1$ time. If it is in all three, it is counted $3-3+1=1$ time.
+\end{proof}
+
+\begin{example}{Divisible by 4 or 6}
+How many numbers from 1 to 300 are divisible by 4 or by 6?
+
+\solution
+\step{Each alone} $\frac{300}4=75$ and $\frac{300}6=50$.
+
+\step{Both} Divisible by 4 and by 6 means divisible by 12, the least common multiple (not $4\cdot6=24$): $\frac{300}{12}=25$.
+
+\step{Together} $75+50-25=100$.
+\end{example}
+
+\quickq{How many three-digit numbers contain at least one even digit?}
+
+\section{Counting in two ways}
+
+\keyidea{Count the same things in two different ways, and the two results must be equal. That proves formulas without calculation.}
+
+At a party, let everybody say how many hands they have shaken, and add the numbers. Each handshake is counted by both people. So the sum is twice the number of handshakes, and it is always even. It follows that the number of people who have shaken an \emph{odd} number of hands is even. (This is the \term{handshake lemma}\index{handshake lemma} of graph theory, see Volume~15.)
+
+\begin{theorem}{Two identities by counting}\label{thm:61two}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item $\dbinom n0+\dbinom n1+\dots+\dbinom nn=2^n$
+\item $k\dbinom nk=n\dbinom{n-1}{k-1}\qquad(1\le k\le n)$
+\end{itemize}
+\end{theorem}
+\begin{proof}
+First line: both sides count all subsets of a set of $n$ elements. On the left they are sorted by size, and on the right you decide for each element whether it is in.
+
+Second line: both sides count teams of $k$ out of $n$ people with a captain. On the left choose the team first and then its captain. On the right choose the captain first and then the other $k-1$ members from the other $n-1$ people.
+\end{proof}
+
+\begin{example}{A sum of numbers}
+Find $1+2+\dots+(n-1)$ by counting handshakes.
+
+\solution
+\step{First way} $n$ people come into a room one after the other. Each newcomer shakes hands with all who are there: $0+1+2+\dots+(n-1)$.
+
+\step{Second way} Every pair has shaken hands once: $\binom n2=\frac{n(n-1)}2$.
+
+So $1+2+\dots+(n-1)=\frac{n(n-1)}2$, in agreement with Volume~3, Chapter~10.
+\end{example}
+
+\quickq{In a group of 9 people, can everybody be friends with exactly 5 of the others?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+product and sum & Steps multiply, separate cases add. $k$ choices from $n$ with repeats: $n^k$.\\[2pt]
+arrangements & $n!$ orders, $\frac{n!}{(n-k)!}$ for $k$ places.\\[2pt]
+selections & $\binom nk=\frac{n!}{k!(n-k)!}$ if the order doesn't matter.\\[2pt]
+identical objects & $\frac{n!}{n_1!\cdots n_r!}$ orders. Sharing $n$ things among $k$ people: $\binom{n+k-1}{k-1}$.\\[2pt]
+opposite, overlap & All minus none. $|A\cup B|=|A|+|B|-|A\cap B|$.\\[2pt]
+two ways & Count one thing twice and set the results equal.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A restaurant offers 4 starters, 6 main dishes and 3 desserts.
+\begin{parts}\item How many menus with all three courses are there? \item How many if you may leave out the dessert?\end{parts}\end{problem}
+
+\begin{problem}Calculate without a calculator.
+\begin{rowparts}\item $6!$ \item $\frac{12!}{10!}$ \item $\binom93$ \item $\binom{50}{48}$\end{rowparts}\end{problem}
+
+\begin{problem}Does the order matter? Count.
+\begin{parts}\item From 12 students choose a president and a treasurer. \item From 12 students choose two for the cleaning. \item From 12 songs make a playlist of 3. \item From 12 songs choose 3 for a competition.\end{parts}\end{problem}
+
+\begin{problem}How many orders do the letters of these words have?
+\begin{rowparts}\item TABLE \item LETTER \item SUCCESS\end{rowparts}\end{problem}
+
+\begin{problem}How many numbers from 1 to 1,000 are divisible by 5 or by 7? How many by neither?\end{problem}
+
+\begin{problem}How many subsets of a set with 8 elements have exactly 3 elements, at least 7 elements, at least one element?\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item $\binom{20}{7}=\binom{20}{13}$ \item $(2n)!=2\cdot n!$ \item There are more ways to choose 10 of 20 people than 5 of 20. \item $\binom n2+\binom{n+1}2=n^2$\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A password has 8 characters, each a small letter or a digit.
+\begin{parts}\item How many are there? \item How many contain at least one digit? \item A computer tries a billion passwords a second. How long does it need for all? And for 12 characters?\end{parts}\end{problem}
+
+\begin{problem}Five couples sit down in a row of ten chairs.
+\begin{parts}\item In how many ways? \item In how many ways if each couple sits together? \item What fraction is that?\end{parts}\end{problem}
+
+\begin{problem}A hand in poker has 5 of the 52 cards. How many hands
+\begin{parts}\item are there, \item have all five cards of the same suit, \item have four cards of the same rank, \item have no two cards of the same rank?\end{parts}\end{problem}
+
+\begin{problem}A class of 24 students is divided into groups.
+\begin{parts}\item In how many ways can a red team of 12 and a blue team of 12 be formed? \item And two teams without names? \item And four study groups of 6 without names? (Leave factorials.)\end{parts}\end{problem}
+
+\begin{problem}In how many ways can you give 10 equal candies to 4 children, (a) if some may get nothing, (b) if each gets at least one?\end{problem}
+
+\begin{problem}How many four-digit numbers (from 1000 to 9999)
+\begin{parts}\item have only different digits, \item are even and have only different digits, \item have digits that get larger from left to right?\end{parts}\end{problem}
+
+\begin{problem}In a survey of 100 students 60 like football, 45 like basketball and 30 like tennis. 25 like football and basketball, 15 football and tennis, 12 basketball and tennis, and 8 like all three. How many like none of the three? How many like exactly one?\end{problem}
+
+\begin{problem}There are 12 points on a circle.
+\begin{parts}\item How many lines go through two of them? \item How many triangles have their corners in these points? \item How many of the triangles have one given point $P$ of the twelve as a corner?\end{parts}\end{problem}
+
+\begin{problem}A bit is 0 or 1, and a byte has 8 bits.
+\begin{parts}\item How many bytes are there? \item How many have exactly three ones? \item How many begin and end with the same bit? \item A color on a screen has 3 bytes. How many colors are there?\end{parts}\end{problem}
+
+\begin{problem}A tournament has 16 teams.
+\begin{parts}\item How many games are played if each team plays each other team once? \item How many if the loser of each game is out? Find the answer in one line, by counting losers.\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Braille writes each character with a pattern of 6 points that are raised or flat.
+\begin{parts}\item How many patterns with at least one raised point are there? \item Is that enough for letters, digits and signs? Look up how the problem is solved. \item How many points would you need for 100 characters?\end{parts}\end{problem}
+
+\begin{problem}Let $a_n$ be the number of ways to climb $n$ stairs if each step takes 1 or 2 stairs.
+\begin{parts}\item List the ways for $n=1,2,3,4,5$. \item Find a rule that gives $a_n$ from the two values before, and explain it. \item Where have you seen these numbers?\end{parts}\end{problem}
+
+\begin{problem}Explain each formula in words, by counting something in two ways.
+\begin{parts}\item $\binom nk=\binom n{n-k}$ \item $\binom{2n}2=2\binom n2+n^2$ (think of $n$ women and $n$ men) \item $3^n=\binom n0\cdot2^n+\binom n1\cdot2^{n-1}+\dots+\binom nn\cdot2^0$\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}All diagonals of a convex polygon with $n$ corners are drawn, and no three of them meet in one point inside. How many crossing points do they have inside the polygon? \emph{Hint}: how many corners determine one crossing point?\end{starproblem}
+
+\begin{starproblem}Ten chairs stand in a row. In how many ways can 4 equal coats be put on four of them, if no two coats may be on neighboring chairs? Find a formula for $n$ chairs and $k$ coats, and one for chairs in a circle.\end{starproblem}
+
+\begin{starproblem}Four people put their hats in a box, and each one takes a hat at random. In how many ways does nobody get their own hat? Use the theorem on overlaps for four sets. The signs go on alternating: minus for two sets, plus for three, minus for four. Then find a formula for $n$ people, and show that the fraction of such orders comes close to $\frac1e$, if you know that $e^{-1}=1-1+\frac1{2!}-\frac1{3!}+\frac1{4!}-\dots$\end{starproblem}
+
+\begin{starproblem}How many paths on a grid lead from $(0,0)$ to $(5,5)$ with steps right and up, which never go above the diagonal $y=x$? \emph{Hint}: take a path that does go above it. From the first point above the diagonal on, exchange right and up. Where does the new path end?\end{starproblem}
+
+\begin{starproblem}Show by counting that $\dbinom rr+\dbinom{r+1}r+\dots+\dbinom nr=\dbinom{n+1}{r+1}$. (Sort the sets by their largest element.) Use $r=2$ to find a formula for $1^2+2^2+\dots+n^2$.\end{starproblem}
+\countproblems
