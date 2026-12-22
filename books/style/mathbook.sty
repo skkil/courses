@@ -9,7 +9,7 @@
 \RequirePackage{graphicx,booktabs,array,needspace,multicol,cancel}
 \RequirePackage[inline]{enumitem}
 \RequirePackage{tikz}
-\usetikzlibrary{arrows.meta,calc,positioning,patterns,decorations.pathreplacing}
+\usetikzlibrary{angles,quotes,arrows.meta,calc,positioning,patterns,decorations.pathreplacing}
 \RequirePackage{pgfplots}\pgfplotsset{compat=1.18}
 \usepgfplotslibrary{fillbetween}
 \RequirePackage[most]{tcolorbox}
@@ -47,7 +47,7 @@
   {\sffamily\bfseries\large\MakeUppercase{\chaptertitlename}\ \thechapter}{2.5mm}{\fontsize{25}{29}\selectfont\bfseries\raggedright}
   [\vspace{2.5mm}{\color{mbblue}\titlerule[1pt]}]
 \titlespacing*{\chapter}{0pt}{2mm}{9mm}
-\titleformat{\section}{\Needspace{9\baselineskip}\normalfont\Large\bfseries\color{mbblue}}{\thesection}{0.8em}{}
+\titleformat{\section}{\Needspace{12\baselineskip}\normalfont\Large\bfseries\color{mbblue}}{\thesection}{0.8em}{}
 \titlespacing*{\section}{0pt}{9mm plus 2mm}{3mm}
 \titleformat{\subsection}{\normalfont\large\bfseries}{}{0pt}{}
 \titlespacing*{\subsection}{0pt}{6mm plus 1mm}{1.5mm}
@@ -73,10 +73,10 @@
 \newcommand{\keyidea}[1]{\par\nopagebreak{\large\itshape\color{mbblue}#1\par}\nopagebreak\vspace{1mm}}
 
 % ---- boxed statements
-\tcbset{mbframe/.style={enhanced,sharp corners,colback=white,colframe=mbblue,boxrule=0.9pt,
+\tcbset{mbframe/.style={enhanced,sharp corners,colback=white,frame hidden,boxrule=0pt,borderline={0.9pt}{0pt}{#1},
   left=4.5mm,right=4.5mm,top=3mm,bottom=3mm,before skip=5mm,after skip=5mm,parbox=false,
   before upper={\setlength{\parskip}{0.5em}}}}
-\newcommand{\mbnewbox}[2]{\newenvironment{#1}[1]{\refstepcounter{mbbox}\begin{tcolorbox}[mbframe]%
+\newcommand{\mbnewbox}[2]{\newenvironment{#1}[1]{\refstepcounter{mbbox}\begin{tcolorbox}[mbframe=mbblue]%
   \mblabel{#2 \thembbox}\enspace\textbf{##1}\par}{\end{tcolorbox}}}
 \mbnewbox{definition}{Definition}
 \mbnewbox{property}{Property}
@@ -98,7 +98,7 @@
 % ---- common mistake, and a quick question answered at the back
 % ragged-right table column
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newtcolorbox{mistake}{mbframe,colframe=black!50,boxrule=0.9pt,colback=black!4,
+\newtcolorbox{mistake}{mbframe=black!50,colback=black!4,
   before upper={\setlength{\parskip}{0.5em}{\sffamily\bfseries Common mistake}\par}}
 \newcommand{\quickq}[1]{\par\medskip\refstepcounter{mbq}{\leftskip=4.5mm\rightskip=4.5mm\relax
   \mblabel{Quick question \thembq}\enspace #1\par}\medskip}
@@ -140,7 +140,7 @@
   ticklabel style={font=\scriptsize},axis line style={-latex},samples=80},
   mbsquare/.style={mbaxis,axis equal image}}
 \tikzset{main/.style={mbblue,thick},other/.style={black,semithick},helper/.style={mbgrey,densely dashed},
-  mapbox/.style={draw=mbblue,line width=0.6pt,fill=white,align=center,font=\small,inner sep=2.2mm},
+  mapbox/.style={draw=mbblue,line width=0.6pt,fill=white,align=center,font=\small,inner sep=2.2mm,execute at begin node={\hyphenpenalty=10000 }},
   maparrow/.style={-{Latex[length=2.2mm]},mbblue,line width=0.7pt},
   dot/.style={circle,fill=mbblue,inner sep=0pt,minimum size=1.7mm}}
 \newcommand{\bookseries}{Mathematics, Physics and Engineering}
@@ -149,3 +149,8 @@
   {\sffamily\bfseries\large VOLUME #1\par}\vspace{6mm}{\fontsize{34}{40}\selectfont\bfseries\raggedright #2\par}\vspace{5mm}
   {\color{mbblue}\rule{\textwidth}{1.2pt}}\par\vspace{5mm}{\Large\color{black}#3\par}\vfill
   {\sffamily\color{mbgrey}\bookseries\par\medskip A series from middle school to graduate level\par}\end{titlepage}}
+% ---- geometry figures: degrees, a filled shape, the mark for an angle
+\newcommand{\dg}{^\circ}
+\tikzset{shape fill/.style={fill=mbtint,draw=mbblue,thick},shape two/.style={fill=mbmid!75,draw=mbblue,thick},
+  ang/.style={draw=mbblue,fill=mbmid!55,angle radius=6mm,angle eccentricity=1.5,font=\small},
+  rt/.style={draw=mbblue,angle radius=2.6mm},fig/.style={font=\small,line join=round}}

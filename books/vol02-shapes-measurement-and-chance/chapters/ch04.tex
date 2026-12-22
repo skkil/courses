@@ -1,0 +1,361 @@
+\chapter{Area}
+
+\begin{opening}
+Two fields are surrounded by fences of the same length. Must the two fields have the same area?
+\end{opening}
+
+\bigpicture
+
+No, and the difference can be enormous. With 40 m of fence you can enclose a square of 100 square meters, or a strip 19 m long and 1 m wide with only 19. The length of the edge says little about how much is inside. The two have to be measured separately.
+
+To measure what is inside, you count unit squares. For a rectangle a multiplication does the counting. All the other formulas of this chapter come from the rectangle by a single idea: \emph{if you cut a figure into pieces and move the pieces, the area doesn't change}. A parallelogram can be cut and turned into a rectangle, a triangle is half of a parallelogram, and any polygon is made of triangles.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.9]
+\draw[shape fill](0,0)rectangle(2.2,1.2);\node[align=center]at(1.1,-0.65){rectangle\\$bh$};
+\draw[maparrow](2.5,0.6)--(3.1,0.6);
+\begin{scope}[xshift=34mm]\draw[shape fill](0,0)--(2.2,0)--(2.8,1.2)--(0.6,1.2)--cycle;\draw[helper](0.6,1.2)--(0.6,0);\node[align=center]at(1.3,-0.65){parallelogram\\$bh$};\end{scope}
+\draw[maparrow](6.3,0.6)--(6.9,0.6);
+\begin{scope}[xshift=71mm]\draw[helper](2.2,0)--(2.8,1.2)--(0.6,1.2);\draw[shape fill](0,0)--(2.2,0)--(0.6,1.2)--cycle;\node[align=center]at(1.2,-0.65){triangle\\$\frac12bh$};\end{scope}
+\draw[maparrow](10.0,0.6)--(10.6,0.6);
+\begin{scope}[xshift=108mm]\draw[shape fill](0,0.3)--(1.5,0)--(2.7,0.5)--(1.9,1.3)--(0.5,1.2)--cycle;\draw[helper](0,0.3)--(2.7,0.5)(0,0.3)--(1.9,1.3);\node[align=center]at(1.35,-0.65){any polygon\\cut into triangles};\end{scope}
+\end{tikzpicture}
+\caption{The whole chapter: each shape is measured with the one before it.}
+\end{figure}
+
+\section{Counting squares}
+
+\keyidea{Area is the number of unit squares that fill a figure. Pieces add up, and moving or turning a piece changes nothing.}
+
+\begin{definition}{Area}
+The \term{area} of a flat figure is the number of squares with side 1, whole or in parts, that fill it exactly. If the side of the unit square is 1 cm, the unit of area is the square centimeter, $\text{cm}^2$.
+\end{definition}
+
+We use three rules all the time. Congruent figures have the same area. If a figure is cut into pieces, the areas of the pieces add up to the whole. And a unit square has the area 1.
+
+\subsection*{Units}
+
+A square meter is 100 cm long and 100 cm wide, so it holds $100\cdot100=10{,}000$ square centimeters.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lll@{}}\toprule
+Unit & Equal to & About the size of\\\midrule
+$1\text{ cm}^2$ & $100\text{ mm}^2$ & a fingernail\\
+$1\text{ m}^2$ & $10{,}000\text{ cm}^2$ & a small table\\
+1 hectare (ha) & $10{,}000\text{ m}^2$ & a square of 100 m by 100 m\\
+$1\text{ km}^2$ & $1{,}000{,}000\text{ m}^2=100$ ha & a small village\\\bottomrule
+\end{tabular}
+\caption{Each area unit is the square of a length unit, so the factor is squared too.}
+\end{table}
+
+\begin{mistake}
+``1 m is 100 cm, so $1\text{ m}^2$ is $100\text{ cm}^2$.'' One hundred square centimeters make only a strip 1 m long and 1 cm wide. You need 100 such strips.
+\end{mistake}
+
+\subsection*{Curved shapes}
+
+What about a lake? Lay a grid of squares over the map. Count the squares that lie completely inside, and then those that contain at least a bit of the lake. The area is somewhere between the two counts. With smaller squares, the two numbers move closer together.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}
+\foreach\x/\y in{2/1,3/1,4/1,2/2,3/2,4/2,5/2,3/3,4/3,5/3}\fill[mbmid!60](\x,\y)rectangle+(1,1);
+\draw[mbgrid](0,0)grid(8,5);
+\draw[main]plot[smooth cycle,tension=0.8]coordinates{(1.4,2.2)(2.3,0.6)(4.4,0.7)(6.4,1.6)(6.6,3.6)(4.6,4.6)(2.6,4.0)};
+\end{scope}
+\end{tikzpicture}
+\caption{The lake is larger than the 10 shaded squares and smaller than all the squares it touches.}\label{fig:24lake}
+\end{figure}
+
+Squeezing an area between a number that is too small and one that is too large, and then refining, is how calculus finds the area of anything with a curved edge.
+
+\quickq{How many square millimeters are there in a square meter?}
+
+\section{Rectangles and parallelograms}
+
+\keyidea{Both have the area base times height, $A=bh$. The height is measured at a right angle to the base, not along the slanted side.}
+
+A rectangle 5 cm wide and 3 cm high holds 3 rows of 5 squares, 15 in all. The rule ``width times height'' also holds when the sides are fractions. For example, in Volume~1, Chapter~3, a rectangle of $\frac45$ by $\frac23$ had the area $\frac8{15}$.
+
+\begin{property}{Area of rectangles and parallelograms}\index{area!of a parallelogram}
+A rectangle with sides $b$ and $h$ has the area $bh$. A parallelogram with a side $b$, its \term[base]{base}, and the distance $h$ between this side and the opposite one, its \term{height}, also has the area
+\[A=bh.\]
+\end{property}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\draw[shape two](0,0)--(1,0)--(1,1.6)--cycle;\draw[shape fill](1,0)--(3.4,0)--(4.4,1.6)--(1,1.6)--cycle;
+\coordinate(F)at(1,0);\coordinate(G)at(1,1.6);\coordinate(H)at(3.4,0);\pic[rt]{right angle=H--F--G};
+\node[anchor=west]at(1.02,0.85){$h$};\draw[decorate,decoration={brace,mirror,amplitude=4pt}](0,-0.1)--(3.4,-0.1)node[midway,below=4pt]{$b$};
+\draw[maparrow](5.0,0.8)--(6.0,0.8);
+\begin{scope}[xshift=62mm]\draw[shape fill](1,0)--(3.4,0)--(4.4,1.6)--(1,1.6)--cycle;\draw[shape two](3.4,0)--(4.4,0)--(4.4,1.6)--cycle;
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}](1,-0.1)--(4.4,-0.1)node[midway,below=4pt]{$b$};\node[anchor=west]at(4.45,0.8){$h$};\end{scope}
+\end{tikzpicture}
+\caption{Cut off the dark triangle, slide it to the other side, and the parallelogram has become a rectangle with the same base and height.}\label{fig:24para}
+\end{figure}
+
+If the parallelogram leans over so far that the triangle can't be cut off in one piece, cut it into several strips parallel to the base and do the same with each.
+
+\begin{mistake}
+Multiplying the two \emph{sides} of a parallelogram gives too much, unless it is a rectangle. Take a square frame of rods and push it over, as in Chapter 2. The sides stay the same, but the area shrinks, and it goes to nothing when the frame is flat.
+\end{mistake}
+
+Any side can serve as the base, as long as you take the height that belongs to it. This gives a useful equation: both products describe the same area.
+
+\begin{example}{Two bases, one area}
+A parallelogram has sides of 12 cm and 8 cm. The height on the 12 cm side is 6 cm. How large is the height on the 8 cm side?
+
+\solution
+\step{Find the area} $A=12\cdot6=72\text{ cm}^2$.
+
+\step{Use the other base} $8\cdot h=72$, so $h=9$ cm.
+\end{example}
+
+\quickq{A parallelogram and a rectangle have the same sides, 7 cm and 4 cm. Which has the larger area?}
+
+\section{Triangles by cutting}
+
+\keyidea{A triangle is half of a parallelogram, so $A=\frac12bh$. Triangles with the same base and the same height have the same area, whatever they look like.}
+
+Take a second copy of the triangle, turn it by half a turn, and put the two together along one of the other two sides, not the base. They make a parallelogram with the same base and height.
+
+\begin{property}{Area of a triangle}\index{area!of a triangle}
+A triangle with a side $b$ and the height $h$ on it has the area
+\[A=\frac12bh.\]
+The height is the distance from the opposite corner to the line through the base. In an obtuse triangle it can lie outside.
+\end{property}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\draw[shape fill](0,0)--(2.6,0)--(0.8,1.6)--cycle;\draw[helper](2.6,0)--(3.4,1.6)--(0.8,1.6);\draw[helper](0.8,1.6)--(0.8,0);\node[anchor=west]at(0.8,0.6){$h$};\node[anchor=north]at(1.3,0){$b$};
+\begin{scope}[xshift=56mm]
+\draw[other](-0.6,1.6)--(6.6,1.6);\draw[shape fill,fill opacity=0.6](0,0)--(2.2,0)--(0.4,1.6)--cycle;\draw[shape two,fill opacity=0.4](0,0)--(2.2,0)--(2.9,1.6)--cycle;\draw[main,densely dashed](0,0)--(5.6,1.6)--(2.2,0);
+\draw[main](0,0)--(2.2,0);\node[anchor=north]at(1.1,0){$b$};\draw[helper](6.2,0)--(6.2,1.6);\node[anchor=west]at(6.2,0.8){$h$};\draw[helper](2.2,0)--(6.4,0);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: two copies make a parallelogram. Right: three triangles with the same base and height. All three have the same area.}\label{fig:24tri}
+\end{figure}
+
+In the right half of Figure~\ref{fig:24tri} you can slide the top corner along a line parallel to the base, and the area never changes. Many area problems are solved by sliding a corner to a better place.
+
+\begin{example}{The height on the longest side}
+A right triangle has legs of 6 cm and 8 cm, and its longest side is 10 cm. Find its area and the height on the longest side.
+
+\solution
+\step{Use a leg as the base} The other leg is then the height, since they meet at a right angle: $A=\frac12\cdot6\cdot8=24\text{ cm}^2$.
+
+\step{Use the longest side} $\frac12\cdot10\cdot h=24$, so $h=4.8$ cm.
+
+\checkit The height is shorter than both legs, as it must be, since the shortest way to the longest side is the perpendicular.
+\end{example}
+
+\quickq{A segment joins a corner of a triangle to the midpoint of the opposite side. How do the areas of the two parts compare?}
+
+\section{Trapezoids and odd shapes}
+
+\keyidea{Cut a strange shape into triangles and rectangles, or put it in a rectangle and take away what is too much.}
+
+A diagonal cuts a trapezoid with parallel sides $a$ and $c$ into two triangles. Both have the height $h$, one with the base $a$ and the other with the base $c$. So the area is $\frac12ah+\frac12ch$.
+
+\begin{property}{Area of a trapezoid and of a kite}\index{area!of a trapezoid}
+A trapezoid with parallel sides $a$ and $c$ at the distance $h$ has the area
+\[A=\frac{a+c}2\cdot h,\]
+the \emph{average} of the parallel sides times the height. A kite or a rhombus with diagonals $d$ and $e$ has the area $A=\frac12de$.
+\end{property}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\draw[shape fill](0,0)--(3.6,0)--(0.8,1.5)--cycle;\draw[shape two](3.6,0)--(2.6,1.5)--(0.8,1.5)--cycle;\node[anchor=north]at(1.8,0){$a$};\node[anchor=south]at(1.7,1.5){$c$};\draw[helper](0.8,1.5)--(0.8,0);\node[anchor=east]at(0.82,0.55){$h$};
+\begin{scope}[xshift=62mm,yshift=8mm]\draw[helper](-1.3,-0.8)rectangle(2.2,0.8);\draw[shape fill](-1.3,0)--(0,0.8)--(2.2,0)--(0,-0.8)--cycle;\draw[other](-1.3,0)--(2.2,0)(0,-0.8)--(0,0.8);\node[anchor=south]at(1,-0.04){$d$};\node[anchor=east]at(0.03,0.3){$e$};\end{scope}
+\end{tikzpicture}
+\caption{Left: a trapezoid is two triangles. Right: a kite fills half of the rectangle around it.}
+\end{figure}
+
+For a kite without a dent, the picture shows why. The diagonals are perpendicular, and they divide the rectangle into four small rectangles. The kite takes half of each.
+
+\begin{example}{Painting a wall}
+The end wall of a house is 8 m wide. It is 3 m high at the sides, and the roof rises to 5.5 m in the middle. The wall has one window of 1.2 m by 1.5 m. How much paint is needed if a liter covers $8\text{ m}^2$?
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\draw[shape fill](0,0)--(8,0)--(8,3)--(4,5.5)--(0,3)--cycle;\draw[helper](0,3)--(8,3);\draw[main,fill=white](5.2,0.9)rectangle(6.4,2.4);
+\node[anchor=north]at(4,0){8 m};\node[anchor=east]at(0,1.5){3 m};\draw[helper](4,3)--(4,5.5);\node[anchor=west]at(4,4){2.5 m};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Cut the wall} A rectangle, $8\cdot3=24\text{ m}^2$, and a triangle of height 2.5 m, $\frac12\cdot8\cdot2.5=10\text{ m}^2$.
+
+\step{Take away the window} $1.2\cdot1.5=1.8\text{ m}^2$, which leaves $34-1.8=32.2\text{ m}^2$.
+
+\step{Paint} $32.2\div8\approx4.03$. Four liters will just about do for one coat.
+
+\checkit Cut the wall down the middle instead: two trapezoids with sides 3 and 5.5 and height 4 have the area $2\cdot\frac{8.5}2\cdot4=34\text{ m}^2$.
+\end{example}
+
+\quickq{What does the trapezoid formula give if $c=a$, and what if $c=0$?}
+
+\section{Same perimeter, different area}
+
+\keyidea{Equal perimeters can enclose very different areas. Among rectangles with the same perimeter, the square has the largest area.}
+
+The \term{perimeter} of a figure is the length of its boundary. For a rectangle with sides $a$ and $b$ it is $2(a+b)$. Take 40 m of fence, so that $a+b=20$.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lccccccc@{}}\toprule
+Length (m) & 19 & 18 & 16 & 14 & 12 & 11 & 10\\
+Width (m) & 1 & 2 & 4 & 6 & 8 & 9 & 10\\\midrule
+Area ($\text{m}^2$) & 19 & 36 & 64 & 84 & 96 & 99 & 100\\\bottomrule
+\end{tabular}
+\caption{Rectangles with a perimeter of 40 m.}\label{tab:24fence}
+\end{table}
+
+Look at how much is missing from 100: 81, 64, 36, 16, 4, 1 and 0. These are the squares of 9, 8, 6, 4, 2, 1 and 0, which is how far the sides are from 10. The picture shows why.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\draw[shape fill](0,0)rectangle(2.4,3);\draw[shape two](2.4,0)rectangle(3,3);\node at(1.2,-0.3){$s$ by $s$};\node at(2.7,1.5){$d$};
+\draw[maparrow](3.6,1.5)--(4.6,1.5);
+\begin{scope}[xshift=56mm]\draw[shape fill](0,0)rectangle(2.4,3);\draw[shape two](0,3)rectangle(2.4,3.6);\draw[helper](2.4,3)rectangle(3,3.6);\node at(1.2,3.3){$d$};\node[anchor=west]at(3.05,3.3){missing: $d\cdot d$};\node at(1.2,-0.3){$s-d$ by $s+d$};\end{scope}
+\end{tikzpicture}
+\caption{Cut a strip of width $d$ from the square and lay it on top. The strip is too long by $d$, so a square of side $d$ is lost.}\label{fig:24strip}
+\end{figure}
+
+\begin{property}{Best rectangle}
+If a rectangle has the same perimeter as a square with side $s$, and its sides are $s-d$ and $s+d$, its area is $s^2-d^2$. So no rectangle with this perimeter has a larger area than the square.
+\end{property}
+
+If any shape is allowed, you can do better than the square. A regular hexagon with 40 m of fence has about $115\text{ m}^2$, and a circle about $127\text{ m}^2$, the best of all shapes. (Why the circle wins is harder to prove. Volume 32 comes back to it.) The bees of Chapter 3 profit from the same thing: for cells of equal area, hexagons need less wall than squares or triangles.
+
+In the other direction there is no limit. A strip that is long and thin enough has a huge perimeter and almost no area.
+
+\quickq{A rectangle has the area $36\text{ m}^2$. What is the smallest perimeter it can have?}
+
+\section{Area on a grid}
+
+\keyidea{If the corners of a polygon lie on grid points, put it in a box and subtract. Or count points: inside points plus half of the edge points, minus 1.}
+
+\begin{example}{A triangle on a grid}
+Find the area of the triangle with the corners $A$, $B$ and $C$ in Figure~\ref{fig:24grid}.
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\draw[mbgrid](0,0)grid(8,7);
+\draw[helper](1,1)rectangle(7,6);\draw[shape fill,fill opacity=0.7](1,2)--(7,1)--(4,6)--cycle;
+\foreach\x in{0,...,8}\foreach\y in{0,...,7}\fill[mbgrey](\x,\y)circle(1.1pt);
+\foreach\p in{(1,2),(7,1),(4,6)}\fill[mbblue]\p circle(2.6pt);
+\node[anchor=east]at(1,2){$A$};\node[anchor=west]at(7,1){$B$};\node[anchor=south]at(4,6){$C$};
+\node at(1.75,4.8){6};\node at(6.1,4.7){7.5};\node at(2.6,1.32){3};
+\end{tikzpicture}
+\captionof{figure}{The box is 6 by 5. Three right triangles have to go.}\label{fig:24grid}
+\end{center}
+
+\solution
+\step{The box} $6\cdot5=30$.
+
+\step{The triangles outside} $\frac12\cdot6\cdot1=3$ at the bottom, $\frac12\cdot3\cdot5=7.5$ on the right and $\frac12\cdot3\cdot4=6$ on the left.
+
+\step{Subtract} $30-3-7.5-6=13.5$.
+\end{example}
+
+There is a surprising shortcut, found by Georg Pick in 1899.
+
+\begin{theorem}{Pick's theorem}\index{Pick's theorem}
+Let a polygon without holes have all its corners on grid points. If there are $I$ grid points inside and $B$ on its boundary, corners included, then its area is
+\[A=I+\frac B2-1.\]
+\end{theorem}
+
+In the triangle above, the only grid points on the boundary are the three corners, and 13 points lie inside. This gives $13+\frac32-1=13.5$, as before.
+
+Why should points know anything about area? Think of each grid point as the center of a unit square of its own. A point inside contributes its whole square. A point in the middle of an edge contributes half of one, because half of what surrounds it lies inside the polygon. A corner contributes a little less than half, depending on the angle there. In Chapter 3 you saw that the exterior angles of a convex polygon add up to one full turn, and that is why these losses add up to exactly 1. (At a dent the corner contributes more than half, and this gain is subtracted from the losses.) (This is an explanation, not yet a proof. The squares can stick out over an edge, and one has to show that this evens out.)
+
+\quickq{A polygon on a grid has 4 grid points on its boundary and none inside. What is its area?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{46mm}L{98mm}@{}}\toprule
+Figure & Area\\\midrule
+rectangle, parallelogram & $bh$, with the height perpendicular to the base\\[2pt]
+triangle & $\frac12bh$\\[2pt]
+trapezoid & $\frac{a+c}2\cdot h$\\[2pt]
+kite, rhombus & $\frac12de$, from the diagonals\\[2pt]
+any polygon & Cut it into triangles, or subtract from a box.\\[2pt]
+polygon on grid points & $I+\frac B2-1$\\\bottomrule
+\end{tabular}
+\end{table}
+Units of area grow with the square: $1\text{ m}^2=10{,}000\text{ cm}^2$. The perimeter doesn't determine the area.
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find the area.
+\begin{parts}\item a rectangle of 7 cm by 4.5 cm \item a parallelogram with base 8 cm and height 3 cm \item a triangle with base 10 cm and height 7 cm \item a trapezoid with parallel sides of 6 cm and 10 cm, 5 cm apart\end{parts}\end{problem}
+
+\begin{problem}Change the units.
+\begin{rowparts}\item $3\text{ m}^2$ to $\text{cm}^2$ \item $450\text{ mm}^2$ to $\text{cm}^2$ \item 2.5 ha to $\text{m}^2$\end{rowparts}\end{problem}
+
+\begin{problem}A rectangle has the area $60\text{ cm}^2$, and one side is 12 cm. Find the other side and the perimeter.\end{problem}
+
+\begin{problem}A triangle has the area $24\text{ cm}^2$, and one side is 8 cm. How large is the height on this side?\end{problem}
+
+\begin{problem}The diagonals of a rhombus are 10 cm and 6 cm. Find its area.\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item Two rectangles with the same area have the same perimeter. \item If you double the base of a triangle and keep the height, the area doubles. \item Two triangles with the same base and the same height are congruent. \item If you double all sides of a rectangle, the area doubles.\end{parts}\end{problem}
+
+\begin{problem}A parallelogram has sides of 10 cm and 6 cm, and the height on the 10 cm side is 4.8 cm. Find the area and the other height.\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}An L-shaped room is a rectangle of 6 m by 5 m from which a corner of 2 m by 1.5 m is missing. A square meter of flooring costs 24 dollars. How much does the floor cost?\end{problem}
+
+\begin{problem}A right triangle has legs of 9 cm and 12 cm, and its longest side is 15 cm. Find the distance from the corner with the right angle to the longest side.\end{problem}
+
+\begin{problem}A garden of 12 m by 8 m is surrounded by a path 1 m wide, so that the outer edge of the path is a rectangle too. What is the area of the path?\end{problem}
+
+\begin{problem}A field is a trapezoid. Its parallel sides are 120 m and 80 m long and 50 m apart. What is its area in hectares?\end{problem}
+
+\begin{problem}On a grid, a triangle has its corners at the points 1 to the right and 1 up, 7 to the right and 2 up, and 3 to the right and 6 up from one grid point.
+\begin{parts}\item Find its area with a box. \item Check it with Pick's theorem.\end{parts}\end{problem}
+
+\begin{problem}$D$ is a point on the side $BC$ of $\triangle ABC$ with $BD:DC=2:3$. The area of $\triangle ABC$ is $40\text{ cm}^2$. Find the areas of $\triangle ABD$ and $\triangle ADC$.\end{problem}
+
+\begin{problem}You have 36 m of fence for a rectangle.
+\begin{parts}\item What is the largest area you can enclose? \item Which rectangle encloses exactly $80\text{ m}^2$? \item Which one encloses $45\text{ m}^2$?\end{parts}\end{problem}
+
+\begin{problem}A paper kite has diagonals of 1.2 m and 0.8 m. It is cut from a rectangle that just contains it. What is its area, and what percent of the paper is wasted?\end{problem}
+
+\begin{problem}All sides of a hexagon meet at right angles. In order they are 8, 3, 3, 4, 5 and 7 cm long. Draw it and find its area in two ways.\end{problem}
+
+\begin{problem}Through a point on a diagonal of a parallelogram, draw the parallels to its sides. They make four small parallelograms. Show that the two that the diagonal doesn't pass through have the same area. (Use that a diagonal halves a parallelogram.)\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Trace your hand on squared paper.
+\begin{parts}\item Count the squares completely inside, and count all the squares that are touched. What do the two numbers tell you? \item Do it again with squares half as wide (draw them in). Compare the two gaps, measured in square centimeters. \item How could you estimate the area from the two counts?\end{parts}\end{problem}
+
+\begin{problem}For some rectangles the number of square centimeters equals the number of centimeters in the perimeter.
+\begin{parts}\item Find all such rectangles whose sides are whole numbers of centimeters. \item Would the same rectangles still have this property if you measured in inches? Explain.\end{parts}\end{problem}
+
+\begin{problem}Test Pick's theorem and see where it comes from.
+\begin{parts}\item Draw several polygons with 8 grid points on the boundary and 0, 1, 2 and 3 points inside. What happens to the area each time a point is added inside? \item Two polygons on the grid are glued together along a common edge that contains $k$ grid points, its ends included. Show that if the formula is right for both, it is right for the new polygon.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Cut an 8 by 8 square into two trapezoids and two right triangles as in the left picture. The four pieces seem to form a rectangle of 5 by 13, as on the right. But $8\cdot8=64$ and $5\cdot13=65$. Where does the extra square come from?
+\begin{center}\begin{tikzpicture}[fig,scale=0.33]
+\draw[mbgrid](0,0)grid(8,8);\draw[shape fill,fill opacity=0.6](0,0)--(5,0)--(3,5)--(0,5)--cycle;\draw[shape fill,fill opacity=0.6](5,0)--(8,0)--(8,5)--(3,5)--cycle;\draw[shape two,fill opacity=0.6](0,5)--(8,5)--(0,8)--cycle;\draw[shape two,fill opacity=0.6](8,5)--(8,8)--(0,8)--cycle;
+\begin{scope}[xshift=130mm,yshift=15mm]\draw[mbgrid](0,0)grid(13,5);
+\draw[shape fill,fill opacity=0.6](0,0)--(5,0)--(5,3)--(0,5)--cycle;\draw[shape two,fill opacity=0.6](5,0)--(13,0)--(5,3)--cycle;\draw[shape fill,fill opacity=0.6](8,5)--(13,5)--(13,0)--(8,2)--cycle;\draw[shape two,fill opacity=0.6](0,5)--(8,5)--(8,2)--cycle;
+\end{scope}
+\end{tikzpicture}\end{center}\end{starproblem}
+
+\begin{starproblem}$P$ is any point inside an equilateral triangle. Show that its distances to the three sides always have the same sum, wherever $P$ is. What is this sum?\end{starproblem}
+
+\begin{starproblem}The midpoints of the four sides of a convex quadrilateral are joined in order. Show that the figure you get has exactly half of the area of the quadrilateral. \emph{Hint}: look at the four triangles that are cut off, and compare each with a triangle made by a diagonal. You may use that the area is multiplied by $\frac14$ when two sides of a triangle are halved and the angle between them stays the same.\end{starproblem}
+
+\begin{starproblem}Two sisters inherit a field in the shape of a convex quadrilateral $ABCD$. They want to divide it into two parts of equal area with one straight fence that starts at the corner $A$. How can they find the other end of the fence? \emph{Hint}: turn the quadrilateral into a triangle with the same area by sliding a corner.\end{starproblem}
+
+\begin{starproblem}Two squares have sides of 10 cm. A corner of the second lies at the center of the first. The second square can be turned around this corner. How large is the area that both cover, and why doesn't it depend on the position?\end{starproblem}
+\countproblems

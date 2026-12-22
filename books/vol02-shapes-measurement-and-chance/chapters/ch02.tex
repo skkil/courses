@@ -1,0 +1,392 @@
+\chapter{Triangles and Congruence}
+
+\begin{opening}
+A friend on the phone wants to cut exactly the same triangle that you have in front of you. It has three sides and three angles. How many of these six measurements do you have to read out?
+\end{opening}
+
+\bigpicture
+
+Three are enough, if you choose them well. Three sides will do. So will two sides and the angle between them, or one side and two angles. Once they are fixed, the other three measurements can't be anything but what they are. Two triangles that agree in such a set of three are \emph{congruent}, which means that one fits exactly on the other.
+
+This has two uses. In the real world it means that a triangle is rigid. Three rods bolted together at the ends can't change their shape, and that is why bridges, roofs and cranes are full of triangles. In geometry it gives the standard way to \emph{prove} things. To show that two lengths or two angles are equal, find two triangles that contain them and show that the triangles are congruent.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm and 9mm,mapbox/.append style={text width=36mm,minimum height=12mm}]
+\node[mapbox](a){\textbf{Angle sum}\\always $180\dg$};
+\node[mapbox,right=of a](b){\textbf{What fixes a triangle}\\three measurements};
+\node[mapbox,right=of b](c){\textbf{Congruence tests}\\SSS, SAS, ASA};
+\node[mapbox,below=of a](d){\textbf{Real structures}\\rigid frames, distances};
+\node[mapbox,below=of b](e){\textbf{Proofs}\\equal lengths, equal angles};
+\node[mapbox,below=of c](f){\textbf{Isosceles triangles}\\equal sides, equal angles};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);\draw[maparrow](c)--(f);\draw[maparrow](f)--(e);\draw[maparrow](c)--(e);\draw[maparrow](e)--(d);
+\end{tikzpicture}
+\caption{The chapter in one picture. The congruence tests are the center of it.}
+\end{figure}
+
+\section{The angle sum of a triangle}
+
+\keyidea{The three angles of every triangle add up to $180\dg$. So two angles always tell you the third.}
+
+A triangle with the corners $A$, $B$ and $C$ is written $\triangle ABC$. Its corners are also called \emph{vertices}.
+
+\begin{theorem}{Angle sum}\index{angle sum!of a triangle}
+In every triangle the angles add up to $180\dg$.
+\end{theorem}
+\begin{proof}
+Draw the line through $C$ parallel to $AB$ (Figure~\ref{fig:22sum}, left). By alternate angles, the angle to the left of $\gamma$ equals $\alpha$ and the one to the right equals $\beta$. Together with $\gamma$ they make a straight line, so $\alpha+\gamma+\beta=180\dg$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(B)at(3.8,0);\coordinate(C)at(1.3,2);\coordinate(L)at(-0.6,2);\coordinate(R)at(4.2,2);
+\pic[ang,"$\alpha$"]{angle=B--A--C};\pic[ang,fill=white,"$\beta$"]{angle=C--B--A};\pic[ang,fill=mbblue!45,angle radius=5mm,"$\gamma$",angle eccentricity=1.6]{angle=A--C--B};
+\pic[ang,"$\alpha$"]{angle=L--C--A};\pic[ang,fill=white,"$\beta$"]{angle=B--C--R};
+\draw[main](A)--(B)--(C)--cycle;\draw[helper](L)--(R);
+\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};\node[anchor=south]at(C){$C$};
+\begin{scope}[xshift=70mm]
+\coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(C)at(1,2);\coordinate(D)at(4.6,0);
+\pic[ang,"$\alpha$"]{angle=B--A--C};\pic[ang,fill=mbblue!45,angle radius=5mm,"$\gamma$",angle eccentricity=1.6]{angle=A--C--B};\pic[ang,fill=white,"$\delta$"]{angle=D--B--C};
+\draw[main](A)--(B)--(C)--cycle;\draw[main](B)--(D);
+\node[anchor=north east]at(A){$A$};\node[anchor=north]at(B){$B$};\node[anchor=south]at(C){$C$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: why the sum is $180\dg$. Right: an exterior angle $\delta=\alpha+\gamma$.}\label{fig:22sum}
+\end{figure}
+
+(Greek letters are often used for angles: $\alpha$ is alpha, $\beta$ beta, $\gamma$ gamma, $\delta$ delta.)
+
+If you extend one side of a triangle, you get an \term{exterior angle}, $\delta$ in the picture. It is the neighbor of $\beta$, so $\delta=180\dg-\beta$, and that is exactly $\alpha+\gamma$. An exterior angle equals the sum of the two angles that are not next to it. This often saves a step.
+
+It follows that a triangle has at most one angle of $90\dg$ or more. If it has a right angle, it is a \term{right triangle}. The other two angles are then complementary.
+
+\quickq{Two angles of a triangle are $35\dg$ and $75\dg$. How large is the third?}
+
+\section{What it takes to fix a triangle}
+
+\keyidea{Three measurements fix a triangle if they are three sides, two sides with the angle between them, or one side and two angles. Three angles don't, because they fix only the shape.}
+
+Try to build a triangle from given pieces and see how much freedom is left.
+
+\textbf{Three sides.} Draw the first side. The third corner has to lie on two circles, as in Chapter 1. These cross in two points that are mirror images of each other, so up to turning it over there is only one triangle. But the circles cross only if the lengths allow it.
+
+\begin{property}{Triangle inequality}\index{triangle inequality}
+In every triangle, two sides together are longer than the third. The other way around, if the longest of three lengths is shorter than the other two together, there is a triangle with these sides.
+\end{property}
+
+\textbf{Two sides and the angle between them.} Draw the angle and measure off the two sides on its rays. Joining the ends gives the triangle, with no choice left.
+
+\textbf{One side and two angles.} Two angles give the third, so you know the angles at both ends of the side. Draw them, and the two rays meet in the third corner.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(B)at(1.9,0);\coordinate(C)at(0.6,1.2);\draw[shape fill](A)--(B)--(C)--cycle;
+\begin{scope}[xshift=24mm,scale=1.45]\draw[shape fill](0,0)--(1.9,0)--(0.6,1.2)--cycle;\end{scope}
+\node at(2.6,-0.55){same angles, different sizes};
+\begin{scope}[xshift=76mm]
+\coordinate(A)at(0,0);\coordinate(B)at(28:3.4);\coordinate(X)at(5.4,0);
+\draw[mbmid]($(B)+(222:2)$)arc(222:318:2);
+\coordinate(D)at(1.798,0);\coordinate(E)at(4.206,0);
+\pic[ang,angle radius=7mm]{angle=X--A--B};
+\draw[main](A)--(B)--(E);\draw[main](B)--(D);\draw[other](A)--(X);
+\foreach\p in{A,B,D,E}\fill[mbblue](\p)circle(1.4pt);
+\node[anchor=north east]at(A){$A$};\node[anchor=south]at(B){$B$};\node[anchor=north]at(D){$C_1$};\node[anchor=north]at(E){$C_2$};
+\node at(2.6,-1.2){same two sides and angle, two triangles};
+\end{scope}
+\end{tikzpicture}
+\caption{Two sets of three measurements that aren't enough. On the right, $\triangle ABC_1$ and $\triangle ABC_2$ share the side $AB$ and the angle at $A$, and $BC_1=BC_2$.}\label{fig:22ssa}
+\end{figure}
+
+\textbf{What doesn't work.} Three angles leave the size open. And if you know two sides and an angle that is \emph{not} between them, there may be two different triangles, as the right half of Figure~\ref{fig:22ssa} shows.
+
+\quickq{Can a triangle have sides of 4 cm, 5 cm and 10 cm?}
+
+\section{Tests for congruence}
+
+\keyidea{Two triangles are congruent if they agree in three sides (SSS), two sides and the angle between them (SAS), or two angles and a side in the same position (ASA). Then they agree in everything else too.}
+
+\begin{definition}{Congruent figures}
+Two figures are \term{congruent}, written $\cong$, if one can be moved onto the other so that they match exactly. Moving may include turning the figure over.
+\end{definition}
+
+When you write $\triangle ABC\cong\triangle DEF$, the order of the letters says what lands on what: $A$ on $D$, $B$ on $E$ and $C$ on $F$. So $AB=DE$, $BC=EF$ and $\angle C=\angle F$, without looking at any picture.
+
+\begin{theorem}{Congruence tests}\index{congruence tests}
+Two triangles are congruent if they agree in
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \textbf{SSS}: all three sides,
+\item \textbf{SAS}: two sides and the angle between them, or
+\item \textbf{ASA}: two angles and one side in the same position. (The side may lie between the angles or not, as long as it lies opposite equal angles in the two triangles.)
+\end{itemize}
+\end{theorem}
+
+(Many books call the second case of ASA by its own name, AAS.) The reason is in the last section: in these cases the construction leaves only one possible triangle, up to turning it over. For right triangles there is one more test. If two right triangles have the same longest side and one more side in common, they are congruent, because with a right angle at $A$, the two crossing points in Figure~\ref{fig:22ssa} lie on opposite sides of $A$, and only one of them is on the ray.
+
+\begin{example}{Which test?}
+In Figure~\ref{fig:22which}, are the two triangles in each pair congruent?
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.95]
+\coordinate(A)at(0,0);\coordinate(B)at(2.2,0);\coordinate(C)at(50:1.6);\pic[ang,angle radius=4mm]{angle=B--A--C};\draw[main](A)--(B)--(C)--cycle;
+\node at(1.1,-0.25){7};\node at(0.3,0.75){5};\node at(0.68,0.2){\scriptsize$50\dg$};
+\begin{scope}[shift={(4.6,1.4)},rotate=200]\coordinate(A)at(0,0);\coordinate(B)at(2.2,0);\coordinate(C)at(50:1.6);\pic[ang,angle radius=4mm]{angle=B--A--C};\draw[main](A)--(B)--(C)--cycle;
+\node at(1.1,-0.28){7};\node at(0.3,0.75){5};\node at(0.75,0.24){\scriptsize$50\dg$};\end{scope}
+\node at(2.35,-0.9){(a)};
+\begin{scope}[xshift=77mm]
+\coordinate(A)at(0,0);\coordinate(B)at(2.2,0);\coordinate(C)at(0.9,1.4);\pic[ang,angle radius=4mm]{angle=B--A--C};\pic[ang,angle radius=4mm]{angle=C--B--A};\draw[main](A)--(B)--(C)--cycle;
+\node at(1.1,-0.25){6};\node at(0.72,0.25){\scriptsize$57\dg$};\node at(1.5,0.24){\scriptsize$47\dg$};
+\begin{scope}[xshift=30mm]\coordinate(A)at(0,0);\coordinate(B)at(2.2,0);\coordinate(C)at(1.3,1.4);\pic[ang,angle radius=4mm]{angle=B--A--C};\pic[ang,angle radius=4mm]{angle=A--C--B};\draw[main](A)--(B)--(C)--cycle;
+\node at(1.1,-0.25){6};\node at(0.72,0.22){\scriptsize$47\dg$};\node at(1.25,0.75){\scriptsize$76\dg$};\end{scope}
+\node at(2.6,-0.9){(b)};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Lengths are in centimeters.}\label{fig:22which}
+\end{center}
+
+\solution
+\step{(a) Compare what is given} Two sides, 5 and 7, and the angle between them agree. By SAS the triangles are congruent.
+
+\step{(b) Find the missing angles} On the left the third angle is $180\dg-57\dg-47\dg=76\dg$. On the right it is $180\dg-47\dg-76\dg=57\dg$. So the triangles have the same three angles.
+
+\step{(b) Look at the position of the side} In both triangles, the 6 cm side lies opposite the $76\dg$. By ASA they are congruent.
+\end{example}
+
+\begin{mistake}
+``Two sides and an angle are equal, so the triangles are congruent.'' The angle must lie \emph{between} the two sides. There is no test ``SSA'', and Figure~\ref{fig:22ssa} is the reason.
+\end{mistake}
+
+\quickq{Two right triangles both have legs (the sides next to the right angle) of 3 cm and 4 cm. Which test shows that they are congruent?}
+
+\section{Isosceles triangles}
+
+\keyidea{If two sides of a triangle are equal, so are the angles opposite them, and the other way around.}
+
+\begin{definition}{Isosceles triangle}
+A triangle with at least two equal sides is \term[isosceles triangle]{isosceles}. If exactly two are equal, the third side is called the \emph{base}, and the angles at its ends are the \emph{base angles}.
+\end{definition}
+
+An equilateral triangle is therefore also isosceles.
+
+\begin{theorem}{Isosceles triangles}
+In $\triangle ABC$, if $CA=CB$, then $\angle A=\angle B$. And if $\angle A=\angle B$, then $CA=CB$.
+\end{theorem}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(B)at(2.8,0);\coordinate(C)at(1.4,2.2);\coordinate(M)at(1.4,0);
+\pic[ang]{angle=B--A--C};\pic[ang]{angle=C--B--A};\pic[ang,fill=white,angle radius=5mm]{angle=A--C--M};\pic[ang,fill=white,angle radius=6mm]{angle=M--C--B};
+\draw[main](A)--(B)--(C)--cycle;\draw[helper](C)--(M);
+\draw[mbblue,semithick]($(A)!0.5!(C)+(147:0.12)$)--($(A)!0.5!(C)+(-33:0.12)$)($(B)!0.5!(C)+(33:0.12)$)--($(B)!0.5!(C)+(213:0.12)$);
+\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};\node[anchor=south]at(C){$C$};\node[anchor=north]at(M){$M$};
+\end{tikzpicture}
+\caption{The bisector at $C$ cuts an isosceles triangle into two congruent halves. Small strokes mark equal sides.}\label{fig:22iso}
+\end{figure}
+
+\begin{proof}
+Let the bisector of the angle at $C$ meet $AB$ at $M$. If $CA=CB$, the triangles $AMC$ and $BMC$ agree in $CA=CB$, in the angle at $C$ and in the shared side $CM$. By SAS they are congruent, so $\angle A=\angle B$. If instead $\angle A=\angle B$ is given, the triangles agree in two angles and the shared side $CM$, which lies opposite the equal angles. By ASA they are congruent, so $CA=CB$.
+\end{proof}
+
+The congruent halves give more for free: $AM=BM$, and the angles at $M$ are both $90\dg$. In an isosceles triangle, the bisector at the top is also the perpendicular bisector of the base.
+
+In an equilateral triangle, all three angles are equal by the theorem. So each is $60\dg$, as promised in Chapter 1. A related fact is worth remembering without proof: in any triangle, the longer side lies opposite the larger angle.
+
+\begin{example}{How far is the lighthouse?}
+A ship sails on a straight course. At $A$ the lighthouse $L$ is seen at an angle of $34\dg$ to the course. After 5 km, at $B$, the angle is $68\dg$. How far is the ship from the lighthouse at $B$?
+
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(L)at($(B)+(68:3)$);\coordinate(D)at(5.4,0);
+\pic[ang,angle radius=9mm,"$34\dg$",angle eccentricity=1.4]{angle=B--A--L};\pic[ang,"$68\dg$",angle eccentricity=1.6]{angle=D--B--L};
+\draw[main,-latex](A)--(D);\draw[other](A)--(L)--(B);\foreach\p in{A,B,L}\fill[mbblue](\p)circle(1.4pt);
+\node[anchor=north]at(A){$A$};\node[anchor=north]at(B){$B$};\node[anchor=south]at(L){$L$};\node[anchor=north]at(1.5,0){5 km};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Use the exterior angle} At $B$ the $68\dg$ is an exterior angle of $\triangle ABL$. It equals $34\dg+\angle L$, so $\angle L=34\dg$.
+
+\step{Equal angles, equal sides} The angles at $A$ and $L$ are equal, so the sides opposite them are equal: $BL=AB=5$ km.
+\end{example}
+
+Sailors call this doubling the angle. It gives a distance without any calculation.
+
+\quickq{One angle of an isosceles triangle is $100\dg$. How large are the other two?}
+
+\section{Writing a first proof}
+
+\keyidea{A proof is a chain of statements, each with its reason, leading from what is given to what you want. For equal lengths or angles, the middle of the chain is usually a pair of congruent triangles.}
+
+\begin{method}{Planning a geometric proof}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Draw a figure that isn't special, for instance not accidentally isosceles. Mark what is given.
+\item Write down what you want to show.
+\item Work backward: which two triangles contain the two lengths or angles? Is a line missing from the figure?
+\item Collect three matching pieces, find the test, and write it down with reasons.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Two segments that halve each other}\label{ex:22halve}
+The segments $AB$ and $CD$ cross at $M$, and $M$ is the midpoint of both. Show that $AC=BD$ and $AC\parallel BD$.
+
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate(M)at(0,0);\coordinate(A)at(200:2.1);\coordinate(B)at(20:2.1);\coordinate(C)at(135:1.3);\coordinate(D)at(-45:1.3);
+\draw[shape fill](A)--(M)--(C)--cycle;\draw[shape fill](B)--(M)--(D)--cycle;
+\pic[ang,angle radius=3.5mm]{angle=C--M--A};\pic[ang,angle radius=3.5mm]{angle=D--M--B};
+\node[anchor=east]at(A){$A$};\node[anchor=west]at(B){$B$};\node[anchor=south]at(C){$C$};\node[anchor=north]at(D){$D$};\node[anchor=south]at(M)[yshift=1.5mm]{$M$};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Find the triangles} $AC$ is a side of $\triangle AMC$, and $BD$ is a side of $\triangle BMD$.
+
+\step{Collect three pieces} $MA=MB$, because $M$ is the midpoint of $AB$. $MC=MD$, because $M$ is the midpoint of $CD$. $\angle AMC=\angle BMD$, because they are vertical angles.
+
+\step{Conclude} The angle lies between the two sides, so $\triangle AMC\cong\triangle BMD$ by SAS. Therefore $AC=BD$.
+
+\step{Read off more} The angles at $A$ and $B$ are equal too. They are alternate angles at the line $AB$, so $AC\parallel BD$.
+\end{example}
+
+Notice what a proof doesn't use. ``It looks equal'' and ``I measured it'' are not reasons. The drawing helps you find the chain, but the chain has to hold for every drawing of the same situation.
+
+In Chapter 1 we argued by folding, and you can now prove the same facts with triangles. For example, if $P$ is equally far from $A$ and $B$ and isn't the midpoint $M$ of $AB$ itself, then $\triangle AMP\cong\triangle BMP$ by SSS. The angles at $M$ are therefore equal, so each is $90\dg$, and $P$ lies on the perpendicular bisector.
+
+\quickq{A point $P$ on the bisector of an angle is joined to both sides of the angle by perpendicular segments. Which test shows that the two segments are equally long?}
+
+\section{Congruence in real structures}
+
+\keyidea{A triangle of rods can't change its shape, because its sides fix its angles. Every other polygon of rods can, until you add diagonals.}
+
+Bolt four strips of cardboard together at the ends to make a square. It is floppy: push a corner and it leans over. The four sides stay the same, and the angles change. Add a diagonal strip, and it is stiff at once, because now it consists of two triangles, and by SSS each of them has only one shape.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\draw[main,line width=1.4pt](0,0)--(1.7,0)--(1.7,1.7)--(0,1.7)--cycle;
+\draw[helper](0,0)--(1.7,0)--(2.4,1.549)--(0.7,1.549)--cycle;\draw[-latex,mbgrey](1.9,1.95)--(2.5,1.8);
+\begin{scope}[xshift=37mm]\draw[main,line width=1.4pt](0,0)--(1.7,0)--(1.7,1.7)--(0,1.7)--cycle;\draw[main,line width=1.4pt](0,0)--(1.7,1.7);\foreach\p in{(0,0),(1.7,0),(1.7,1.7),(0,1.7)}\fill[mbblue]\p circle(2pt);\end{scope}
+\foreach\p in{(0,0),(1.7,0),(1.7,1.7),(0,1.7)}\fill[mbblue]\p circle(2pt);
+\begin{scope}[xshift=70mm]
+\draw[main,line width=1.4pt](0,0)--(6,0)--(5.25,1.3)--(0.75,1.3)--cycle(0.75,1.3)--(1.5,0)--(2.25,1.3)--(3,0)--(3.75,1.3)--(4.5,0)--(5.25,1.3);
+\foreach\x in{0,1.5,3,4.5,6}\fill[mbblue](\x,0)circle(2pt);\foreach\x in{0.75,2.25,3.75,5.25}\fill[mbblue](\x,1.3)circle(2pt);
+\end{scope}
+\end{tikzpicture}
+\caption{A square of rods leans over. One diagonal makes it stiff. A bridge truss is a row of triangles.}
+\end{figure}
+
+Look for triangles on a bicycle frame, an electricity pylon, a shelf bracket or the roof of a sports hall. Sometimes you \emph{want} the shape to change, as in a folding gate or a desk lamp, and then the parts form quadrilaterals.
+
+\begin{example}{The width of a river}
+You stand at $A$, directly across from a tree $T$ on the other bank. Without crossing, find the width $AT$.
+
+\begin{center}
+\begin{tikzpicture}[fig]
+\fill[mbtint](-0.8,0.35)rectangle(5.4,1.75);
+\coordinate(A)at(0.4,0);\coordinate(T)at(0.4,1.9);\coordinate(M)at(2.4,0);\coordinate(B)at(4.4,0);\coordinate(C)at(4.4,-1.9);
+\pic[rt]{right angle=M--A--T};\pic[rt]{right angle=M--B--C};
+\draw[main](A)--(B)--(C);\draw[helper](A)--(T);\draw[other](T)--(C);
+\foreach\p in{A,B,C,M,T}\fill[mbblue](\p)circle(1.4pt);
+\node[anchor=north]at(A){$A$};\node[anchor=south]at(T){$T$};\node[anchor=north east]at(M){$M$};\node[anchor=south]at(B)[yshift=1mm,fill=mbtint,inner sep=1pt]{$B$};\node[anchor=west]at(C){$C$};\node at(3.2,1.2){river};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Lay out two equal lengths} Walk along the bank at a right angle to $AT$, say 20 steps. Put a stick in the ground at $M$. Walk 20 more steps in the same direction to $B$.
+
+\step{Turn and walk away from the river} At $B$, turn by $90\dg$ away from the river and walk until the stick $M$ and the tree $T$ are exactly in line. Call this point $C$.
+
+\step{Compare the triangles} $\triangle AMT$ and $\triangle BMC$ agree in the right angle, in $AM=BM$ and in the vertical angles at $M$. By ASA they are congruent, so $AT=BC$. Measure $BC$ on dry land.
+\end{example}
+
+\quickq{How many diagonals do you need to make a frame of five rods stiff?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{50mm}L{94mm}@{}}\toprule
+Fact & What it says\\\midrule
+angle sum & $\alpha+\beta+\gamma=180\dg$. An exterior angle equals the two far angles together.\\[2pt]
+triangle inequality & Two sides together are longer than the third.\\[2pt]
+congruence tests & SSS, SAS (angle between the sides), ASA (side in the same position). Not three angles, not SSA.\\[2pt]
+isosceles triangle & Equal sides lie opposite equal angles. In an equilateral triangle each angle is $60\dg$.\\[2pt]
+proof & Given, wanted, two triangles, three matching pieces, a test, a conclusion.\\[2pt]
+rigidity & A triangle of rods is stiff. Other polygons need diagonals.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find the missing angles.
+\begin{parts}\item Two angles of a triangle are $52\dg$ and $61\dg$. \item A right triangle has an angle of $28\dg$. \item An isosceles triangle has the angle $40\dg$ between its two equal sides.\end{parts}\end{problem}
+
+\begin{problem}Which of these can be the sides of a triangle?
+\begin{rowparts}\item 3, 4, 8 \item 5, 5, 9 \item 2, 3, 5\end{rowparts}\end{problem}
+
+\begin{problem}An exterior angle of a triangle is $110\dg$, and one of the two angles that are not next to it is $45\dg$. Find all three angles of the triangle.\end{problem}
+
+\begin{problem}Two triangles agree in the measurements named. Are they always congruent? If so, by which test?
+\begin{parts}\item two sides and the angle between them \item three angles \item three sides \item two angles and the side between them \item two sides and an angle opposite one of them\end{parts}\end{problem}
+
+\begin{problem}$\triangle ABC\cong\triangle DEF$, with $AB=5$ cm, $BC=7$ cm, $\angle A=80\dg$ and $\angle B=55\dg$. Which other lengths and angles do you know, and what are they?\end{problem}
+
+\begin{problem}One angle of an isosceles triangle is $50\dg$. What can the other two be? Give all possibilities.\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item A triangle can have two obtuse angles. \item Every equilateral triangle is isosceles. \item Two equilateral triangles are always congruent. \item If the two legs of one right triangle are as long as the two legs of another, the triangles are congruent.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}The second angle of a triangle is twice the first, and the third is $20\dg$ larger than the first. Find the angles.\end{problem}
+
+\begin{problem}Find $x$ and $y$.
+\begin{center}\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(D)at(1.9,0);\coordinate(B)at(4.75,0);\coordinate(C)at($(D)+(64:1.9)$);
+\pic[ang,angle radius=7mm,"$32\dg$",angle eccentricity=1.5]{angle=D--A--C};\pic[ang,angle radius=6mm,"$x$",angle eccentricity=0.6]{angle=C--D--A};\pic[ang,angle radius=6mm,"$y$",angle eccentricity=1.4]{angle=D--C--B};\pic[ang,angle radius=8mm,"$41\dg$",angle eccentricity=1.45]{angle=C--B--D};
+\draw[main](A)--(B)--(C)--cycle;\draw[main](C)--(D);
+\draw[mbblue,semithick]($(A)!0.5!(D)+(0,0.12)$)--($(A)!0.5!(D)+(0,-0.12)$)($(D)!0.5!(C)+(154:0.12)$)--($(D)!0.5!(C)+(-26:0.12)$);
+\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};\node[anchor=south]at(C){$C$};\node[anchor=north]at(D){$D$};
+\end{tikzpicture}\end{center}\end{problem}
+
+\begin{problem}A ship sees a lighthouse at $27\dg$ to its straight course. After 3.2 km it sees it at $54\dg$. How far away is the lighthouse now? What if the second angle were $90\dg$ and the first $45\dg$?\end{problem}
+
+\begin{problem}A lake lies between two trees $A$ and $B$. You put a stick at a point $M$ from which you can walk to both. Then you walk from $A$ to $M$ and just as far beyond it, to $C$, and from $B$ to $M$ and just as far beyond it, to $D$. Explain why $CD$ is as long as the distance $AB$ that you couldn't measure.\end{problem}
+
+\begin{problem}A kite $ABCD$ has $AB=AD$ and $CB=CD$. Prove that the diagonal $AC$ bisects the angle at $A$.\end{problem}
+
+\begin{problem}Let $M$ be the midpoint of $AB$, and draw any line through $M$ except the line $AB$. Prove that $A$ and $B$ have the same distance from this line.\end{problem}
+
+\begin{problem}A garden gate is a frame of rods in the shape of a polygon. What is the smallest number of diagonals that makes it stiff if the frame has
+\begin{rowparts}\item 4 \item 6 \item $n$ sides?\end{rowparts}\end{problem}
+
+\begin{problem}Construct a triangle with a side of 6 cm and angles of $60\dg$ and $45\dg$ at its ends, using only a compass and a straightedge (after measuring the 6 cm). What is the third angle?\end{problem}
+
+\begin{problem}Two sides of an isosceles triangle are 4 cm and 9 cm. How long is the third side? Answer again for 4 cm and 7 cm.\end{problem}
+
+\begin{problem}In $\triangle ABC$, $AB=AC$ and $\angle A=36\dg$. The bisector of $\angle B$ meets $AC$ at $D$. Find all the angles in the figure, and show that $AD=BD=BC$.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Draw an angle of $30\dg$ at $A$, and on one of its sides a point $B$ with $AB=8$ cm. Now look for a point $C$ on the other side so that $BC$ has a given length.
+\begin{parts}\item How many such triangles are there for $BC=3$, 4, 5 and 9 cm? Use a compass. \item Explain why exactly one length below 8 cm gives a single triangle. What kind of triangle is it?\end{parts}\end{problem}
+
+\begin{problem}With matches laid end to end you can make triangles whose sides are whole numbers of matches.
+\begin{parts}\item Find all the triangles that use exactly 12 matches, and all that use 15. \item Explain why the longest side always has fewer than half of the matches.\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item Cut out a paper triangle, tear off its corners and put them side by side. What do you see? Is this a proof of the angle sum? \item On a globe, take the North Pole and two points on the equator that are a quarter of the way around apart. The meridians and the equator make a triangle. What is its angle sum? \item Which step of the proof in this chapter fails on a globe?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}A five-pointed star is drawn without lifting the pencil. Show that the angles at its five points add up to $180\dg$, even when the star is irregular.
+\begin{center}\begin{tikzpicture}[fig,scale=0.8]
+\coordinate(A)at(95:1.8);\coordinate(B)at(20:1.9);\coordinate(C)at(-50:1.7);\coordinate(D)at(230:1.9);\coordinate(E)at(165:1.7);
+\pic[ang,angle radius=4mm,"$a$",angle eccentricity=1.6]{angle=D--A--C};\pic[ang,angle radius=4mm,"$b$",angle eccentricity=1.6]{angle=E--B--D};\pic[ang,angle radius=4mm,"$c$",angle eccentricity=1.6]{angle=A--C--E};\pic[ang,angle radius=4mm,"$d$",angle eccentricity=1.6]{angle=B--D--A};\pic[ang,angle radius=4mm,"$e$",angle eccentricity=1.6]{angle=C--E--B};
+\draw[main](A)--(C)--(E)--(B)--(D)--cycle;
+\end{tikzpicture}\end{center}\end{starproblem}
+
+\begin{starproblem}In a right triangle, the midpoint $M$ of the longest side is joined to the corner $C$ with the right angle. Show that $CM$ is half as long as the longest side. \emph{Hint}: extend $CM$ beyond $M$ by its own length.\end{starproblem}
+
+\begin{starproblem}On the sides $AB$ and $AC$ of a triangle $ABC$ with an acute angle at $A$, equilateral triangles $ABD$ and $ACE$ are built outward. Show that $DC=BE$.\end{starproblem}
+
+\begin{starproblem}$P$ is a point inside $\triangle ABC$. Show that $PB+PC<AB+AC$. \emph{Hint}: extend $BP$ until it meets $AC$.\end{starproblem}
+
+\begin{starproblem}In $\triangle ABC$, $AB=AC$ and $\angle A=20\dg$. A point $D$ on $AC$ satisfies $AD=BC$. Show that $\angle ADB=150\dg$. \emph{Hint}: build an equilateral triangle on $BC$, on the side of $A$, with its third corner $E$ inside the triangle, and look for congruent triangles.\end{starproblem}
+\countproblems

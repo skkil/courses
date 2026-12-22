@@ -1,0 +1,308 @@
+\chapter{First Probability}
+
+\begin{opening}
+Roll two dice and add the numbers. Why does the sum 7 come up so much more often than the sum 12?
+\end{opening}
+
+\bigpicture
+
+Because there are six ways to get 7 and only one way to get 12. For 12 both dice must show 6. For 7 you can have 1 and 6, 2 and 5, 3 and 4, and each of these the other way around. If the dice are fair, all 36 pairs are equally likely, so 7 has the chance $\frac6{36}$ and 12 only $\frac1{36}$.
+
+That is the first idea of the chapter: \emph{find outcomes that are equally likely, and count}. The second idea connects this number with the real world. Nobody can say what the next roll will be. But over thousands of rolls, 7 will come up in about one sixth of them. Chance is unpredictable in a single case and very reliable in the long run, and insurance, medicine and casinos all live on that. When counting gets too hard, there is a third way. Let dice, coins or a computer play the game many times, and watch.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=7.2mm,y=4.6mm]
+\foreach\s/\n in{2/1,3/2,4/3,5/4,6/5,7/6,8/5,9/4,10/3,11/2,12/1}{\foreach\k in{1,...,\n}{\ifnum\s=7\draw[shape two](\s-0.45,\k-1)rectangle(\s+0.45,\k);\else\draw[shape fill](\s-0.45,\k-1)rectangle(\s+0.45,\k);\fi
+\ifnum\s<8\pgfmathtruncatemacro{\a}{\k}\else\pgfmathtruncatemacro{\a}{\s-7+\k}\fi\pgfmathtruncatemacro{\b}{\s-\a}\node[font=\scriptsize]at(\s,\k-0.5){\a+\b};}\node[anchor=north]at(\s,-0.05){\s};}
+\end{tikzpicture}
+\caption{All 36 pairs of two dice, sorted by their sum. The first number is one die and the second number the other.}\label{fig:20dice}
+\end{figure}
+
+\section{Chance as a number}
+
+\keyidea{The probability of an event is a number from 0 (impossible) to 1 (certain). The probability that it doesn't happen is 1 minus that number.}
+
+An experiment with chance, such as rolling a die, has several possible \term{outcomes}\index{outcome}. An \term{event} is something that may or may not happen, and it consists of one or more outcomes. ``An even number'' is the event with the outcomes 2, 4 and 6.
+
+\begin{definition}{Probability}
+The \term{probability} $P(A)$ of an event $A$ is a number between 0 and 1 that says how likely it is. Impossible events have the probability 0 and certain ones 1. The probabilities of all the single outcomes add up to 1.
+\end{definition}
+
+You may write it as a fraction, a decimal or a percent: $\frac14$, 0.25 and 25\% say the same.
+
+\begin{property}{The opposite event}\index{complement of an event}
+\[P(\text{not }A)=1-P(A).\]
+\end{property}
+
+If the chance of rain is 35\%, the chance of a dry day is 65\%. This small rule often saves a lot of work, because the opposite of an event may be much easier to count.
+
+What does ``35\% chance of rain'' mean for a day that happens only once? The forecast says: on days with weather like this, it rains about 35 times out of 100. You can't prove such a forecast wrong on one day. You can check it over a year by collecting all the days with 35\% and counting how many were wet.
+
+\quickq{The probability that a seed comes up is 0.92. What is the probability that it doesn't?}
+
+\section{Equally likely outcomes}
+
+\keyidea{If all outcomes are equally likely, the probability is the number of favorable outcomes divided by the number of all outcomes.}
+
+\begin{property}{Counting rule}
+If an experiment has $n$ equally likely outcomes and $k$ of them belong to the event $A$, then
+\[P(A)=\frac kn.\]
+\end{property}
+
+A bag holds 3 red, 5 blue and 2 green marbles. If you take one without looking, each of the 10 marbles is equally likely, so $P(\text{red})=\frac3{10}$ and $P(\text{not green})=\frac8{10}$.
+
+The words ``equally likely'' carry the weight here. They are true for a well-made die, for shuffled cards and for marbles that feel the same. They aren't true for ``it rains or it doesn't'', which has two outcomes but not the chance $\frac12$.
+
+\begin{mistake}
+``With two dice there are 11 possible sums, so each has the probability $\frac1{11}$.'' The sums aren't equally likely. The 36 \emph{pairs} are, and that is why they are the right things to count.
+\end{mistake}
+
+\begin{example}{Two coins}
+You toss two coins. What is the probability of one head and one tail?
+
+\solution
+\step{Tell the coins apart} Think of a silver coin and a gold one. The outcomes, silver first, are HH, HT, TH and TT, and all four are equally likely.
+
+\step{Count} HT and TH belong to the event. The probability is $\frac24=\frac12$.
+
+\checkit It doesn't matter if the coins look the same to you. They behave as two separate coins, whatever they look like. ``Two heads, two tails, or one of each'' are three outcomes that aren't equally likely.
+\end{example}
+
+\quickq{You roll one die. What is the probability of a number greater than 4?}
+
+\section{Listing with tables and trees}
+
+\keyidea{A table shows all the pairs of two steps, and a tree shows any number of steps. Both make sure that you count every outcome once.}
+
+\begin{example}{Sums of two dice}
+Find the probability that the sum of two dice is (a) 8, (b) at least 10.
+
+\begin{center}\small
+\begin{tikzpicture}[x=7mm,y=6mm]
+\foreach\a in{1,...,6}{\node at(\a,0.95){\textbf{\a}};\node at(0,1-\a-0.05){\textbf{\a}};
+\foreach\b in{1,...,6}{\pgfmathtruncatemacro{\s}{\a+\b}\ifnum\s=8\fill[mbmid!75](\a-0.5,1-\b-0.5)rectangle+(1,1);\fi\ifnum\s>9\fill[mbtint](\a-0.5,1-\b-0.5)rectangle+(1,1);\fi\draw[mbgrid](\a-0.5,1-\b-0.5)rectangle+(1,1);\node at(\a,1-\b){\s};}}
+\draw[main](0.5,0.5)--(6.5,0.5)(0.5,0.5)--(0.5,-5.5);
+\end{tikzpicture}
+\captionof{figure}{First die across the top, second die down the side, sums in the cells.}
+\end{center}
+
+\solution
+\step{(a) Count the 8s} There are 5, on a diagonal: $P=\frac5{36}\approx0.14$.
+
+\step{(b) Count 10, 11 and 12} There are $3+2+1=6$: $P=\frac6{36}=\frac16$.
+\end{example}
+
+For three or more steps a table doesn't work, but a tree does. For three coins, the first step splits into H and T, each of these splits again, and so does each of those. There are $2\cdot2\cdot2=8$ paths, all equally likely: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT. Three of them have exactly two heads, so $P(\text{two heads})=\frac38$.
+
+In a tree you multiply the numbers of branches: a menu with 3 starters, 4 main courses and 2 desserts has $3\cdot4\cdot2=24$ different meals. Volume 6 builds a whole art of counting on this.
+
+\quickq{Three coins are tossed. What is the probability of at least one head? Use the opposite event.}
+
+\section{Two events in a row}
+
+\keyidea{Along a path of a tree you multiply the probabilities. If several paths lead to your event, you add them.}
+
+The branches of a tree needn't be equally likely. Write its probability on each branch. Then you don't need to list single outcomes any more.
+
+\begin{example}{Two marbles}
+A bag holds 4 red and 3 blue marbles. You take two, one after the other, without putting the first one back. Find the probability of (a) two red ones, (b) two different colors.
+
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate(S)at(0,0);\node[mapbox,inner sep=1.4mm](R)at(2.6,0.9){R};\node[mapbox,inner sep=1.4mm](B)at(2.6,-0.9){B};
+\node[mapbox,inner sep=1.4mm](RR)at(5.6,1.35){R};\node[mapbox,inner sep=1.4mm](RB)at(5.6,0.45){B};\node[mapbox,inner sep=1.4mm](BR)at(5.6,-0.45){R};\node[mapbox,inner sep=1.4mm](BB)at(5.6,-1.35){B};
+\draw[main](S)--(R)node[midway,above left=-1mm]{$\frac47$};\draw[main](S)--(B)node[midway,below left=-1mm]{$\frac37$};
+\draw[main](R)--(RR)node[pos=0.55,above=-0.3mm]{$\frac36$};\draw[main](R)--(RB)node[pos=0.55,below=-0.3mm]{$\frac36$};\draw[main](B)--(BR)node[pos=0.55,above=-0.3mm]{$\frac46$};\draw[main](B)--(BB)node[pos=0.55,below=-0.3mm]{$\frac26$};
+\node[anchor=west]at(6.2,1.35){$\frac47\cdot\frac36=\frac{12}{42}$};\node[anchor=west]at(6.2,0.45){$\frac47\cdot\frac36=\frac{12}{42}$};\node[anchor=west]at(6.2,-0.45){$\frac37\cdot\frac46=\frac{12}{42}$};\node[anchor=west]at(6.2,-1.35){$\frac37\cdot\frac26=\frac6{42}$};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Fill in the branches} After a red marble, 3 red and 3 blue are left. After a blue one, 4 red and 2 blue.
+
+\step{(a) Multiply along one path} $\frac47\cdot\frac36=\frac27$.
+
+\step{(b) Add two paths} $\frac{12}{42}+\frac{12}{42}=\frac47$.
+
+\checkit All four paths together: $\frac{12+12+12+6}{42}=1$.
+\end{example}
+
+Why multiply? In 42 tries you expect a red marble first in $\frac47$ of them, which is 24. In $\frac36$ of those 24, the second is red as well, so in 12. It is a fraction of a fraction, and Volume 1, Chapter 3 showed that this means multiplying.
+
+If you put the first marble back, the second draw doesn't depend on the first, and its branches are $\frac47$ and $\frac37$ again. Two events are \term[independent events]{independent} if one of them doesn't change the probability of the other. Then $P(A\text{ and }B)=P(A)\cdot P(B)$. Coins and dice are independent from one toss to the next.
+
+\begin{example}{At least one six}
+You roll a die four times. What is the probability of at least one six?
+
+\solution
+\step{Look at the opposite} ``No six at all'' is a single path: $\left(\frac56\right)^4=\frac{625}{1{,}296}\approx0.482$.
+
+\step{Subtract} $1-0.482=0.518$, a little more than half.
+\end{example}
+
+\begin{mistake}
+Adding $\frac16$ four times gives $\frac46$, which is wrong. By the same reasoning, seven rolls would have the probability $\frac76$. You may add probabilities only for events that can't happen together, and two of the rolls can both be a six.
+\end{mistake}
+
+\subsection*{Turning a condition around}
+
+A tree also helps when you see the result and ask for the cause. An illness affects 2\% of people. A test finds 95\% of those who have it, but it also gives a false alarm for 10\% of those who don't. Your test is positive. How worried should you be?
+
+Think of 1,000 people. Of these, 20 are ill, and the test finds 19 of them. The other 980 are healthy, and 98 of them get a false alarm. So there are $19+98=117$ positive tests, and only 19 belong to people who are ill. That is about 16\%. The test isn't bad, but the illness is rare, and so most alarms come from the many healthy people. (Problem 25 of Volume 1, Chapter 3 was a case of the same kind. Volume 6 treats it in general.)
+
+\quickq{You toss a coin and roll a die. What is the probability of a head and a six?}
+
+\section{Chance as long-run frequency}
+
+\keyidea{Repeat an experiment many times, and the fraction of times that an event happens settles near its probability. Single results stay as unpredictable as ever.}
+
+Toss a coin 10 times, and 7 heads are nothing special. Toss it 10,000 times, and 7,000 heads would mean that something is wrong with the coin. The number of times an event happens divided by the number of tries is its \term{relative frequency}.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=118mm,height=56mm,xmin=0,xmax=520,ymin=0,ymax=1.09,xtick={100,200,...,500},ytick={0,0.25,0.5,0.75,1},xlabel={tosses},ylabel={fraction of heads}]
+\addplot[main]coordinates{(1,1.000)(2,1.000)(3,1.000)(4,0.750)(5,0.600)(6,0.500)(8,0.500)(10,0.600)(12,0.500)(15,0.533)(18,0.500)(22,0.455)(26,0.423)(30,0.400)(35,0.400)(40,0.425)(50,0.420)(60,0.417)(70,0.400)(80,0.438)(100,0.490)(120,0.558)(140,0.557)(160,0.556)(180,0.550)(200,0.545)(230,0.548)(260,0.538)(300,0.530)(340,0.535)(380,0.529)(420,0.524)(460,0.526)(500,0.528)};
+\addplot[other]coordinates{(1,1.000)(2,0.500)(3,0.667)(4,0.500)(5,0.400)(6,0.500)(8,0.500)(10,0.600)(12,0.583)(15,0.533)(18,0.500)(22,0.455)(26,0.462)(30,0.433)(35,0.429)(40,0.450)(50,0.440)(60,0.383)(70,0.386)(80,0.412)(100,0.430)(120,0.417)(140,0.443)(160,0.463)(180,0.478)(200,0.480)(230,0.470)(260,0.485)(300,0.483)(340,0.488)(380,0.492)(420,0.493)(460,0.487)(500,0.490)};
+\addplot[helper,domain=0:500]{0.5};
+\end{axis}
+\end{tikzpicture}
+\caption{Two series of 500 tosses, made by a computer. At first the fraction jumps about. Later it stays near $\frac12$.}\label{fig:20lln}
+\end{figure}
+
+\begin{law}{Law of large numbers}\index{law of large numbers}
+If an experiment is repeated independently many times, the relative frequency of an event gets close to its probability, and the more repetitions there are, the closer it tends to be.
+\end{law}
+
+Volume 16 makes ``tends to be'' precise and proves it. It works in both directions. If you know the probability, you can predict the long run: 600 rolls of a die give about 100 sixes. If you don't know it, you can estimate it from the data. Nobody can calculate from symmetry how often a thumbtack lands with its point up, but you can throw it 500 times. That is also how insurance companies know the chance of a car accident.
+
+\begin{mistake}
+``Heads came five times in a row, so tails is due now.'' The coin has no memory, and the next toss is $\frac12$ as always. The fraction returns to $\frac12$ not because tails make up for the past, but because five extra heads hardly matter among thousands of later tosses.
+\end{mistake}
+
+\subsection*{What a game is worth}
+
+You pay 1 dollar to roll two dice, and you get 5 dollars for a sum of 7. Should you play? In 36 games you pay 36 dollars and win about 6 times, which brings 30 dollars. So you lose about 6 dollars in 36 games, or 17 cents a game. Any single game may go well, but in the long run the owner of the game wins. All lotteries and casinos are built this way.
+
+\quickq{A die is rolled 300 times. About how often will you see a 5 or a 6?}
+
+\section{Simulating with coins and dice}
+
+\keyidea{If you can't calculate a probability, imitate the situation with dice or a computer, repeat it many times, and count.}
+
+\begin{method}{Simulation}\index{simulation}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Choose a device whose chances match the situation. (A coin for $\frac12$, a die for $\frac16$ or $\frac13$, random digits for anything else.)
+\item Say exactly what one trial is and what counts as a success.
+\item Carry out many trials and write down every result.
+\item The relative frequency is your estimate. Repeat everything to see how much it varies.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Three doors}
+In a game show there are three closed doors. A car is behind one of them, and goats are behind the others. You choose a door. The host knows where the car is. He opens one of the other two doors and shows a goat. Now you may stay with your door or switch to the other closed one. What should you do?
+
+\solution
+\step{Simulate it} Take three cards, one of them red for the car. One player is the host and sees the cards. Play 30 games in which you always stay, and 30 in which you always switch.
+
+\step{Look at the result} Staying wins about 10 times and switching about 20 times.
+
+\step{Explain it} Your first choice is right with the probability $\frac13$. Then staying wins. With the probability $\frac23$ your first choice is a goat. The host has to show you the other goat, and the car is behind the remaining door. Then switching wins. So switching wins with the probability $\frac23$.
+\end{example}
+
+When this puzzle appeared in a magazine in 1990, thousands of readers, some of them mathematicians, wrote in to say that the answer was wrong and that the chances must be equal. A simulation settles the argument in ten minutes.
+
+In a spreadsheet, \texttt{=RANDBETWEEN(1,6)} is a die. Copy it into 10,000 cells, and you have more rolls than you could make in a day. From Volume 3 on you will write such experiments in Python. Physicists, engineers and banks use the same method for questions that nobody can solve with a formula, such as how a crowd leaves a stadium. It is known as the Monte Carlo method.
+
+\quickq{How can you simulate an event with the probability $\frac14$ using two coins?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{50mm}L{94mm}@{}}\toprule
+Idea & Rule\\\midrule
+probability & From 0 to 1. $P(\text{not }A)=1-P(A)$.\\[2pt]
+equally likely outcomes & favorable outcomes divided by all outcomes\\[2pt]
+tables and trees & List every outcome once.\\[2pt]
+several steps & Multiply along a path, add different paths.\\[2pt]
+independent events & $P(A\text{ and }B)=P(A)\cdot P(B)$\\[2pt]
+at least one & Calculate ``none'' and subtract from 1.\\[2pt]
+long run & Relative frequency settles near the probability. A coin has no memory.\\[2pt]
+simulation & Imitate, repeat, count.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}You roll a fair die. Find the probability of
+\begin{rowparts}\item a 5 \item an even number \item less than 3 \item a 7\end{rowparts}\end{problem}
+
+\begin{problem}A box contains 6 white, 9 black and 5 gray socks. You take one without looking. Find
+\begin{rowparts}\item $P(\text{black})$ \item $P(\text{not gray})$ \item $P(\text{white or gray})$\end{rowparts}\end{problem}
+
+\begin{problem}Two dice are rolled. Find the probability that
+\begin{parts}\item the sum is 5 \item both show the same number \item the sum is not 7\end{parts}\end{problem}
+
+\begin{problem}Three coins are tossed. List all outcomes and find the probability of
+\begin{rowparts}\item exactly one head \item at least two heads \item three equal sides\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item After ten heads in a row, tails is more likely than heads. \item If $P(A)=\frac12$, then $A$ happens in exactly 50 of 100 tries. \item A match can be won, drawn or lost, so the probability of a win is $\frac13$. \item If $P(A)=0.3$, then $P(\text{not }A)=0.7$.\end{parts}\end{problem}
+
+\begin{problem}A fair die is rolled 600 times. About how many sixes do you expect? Would 108 surprise you? Would 200?\end{problem}
+
+\begin{problem}A thumbtack is thrown 400 times and lands with its point up 248 times. Estimate the probability of ``point up''. Why can't you calculate it by counting equally likely outcomes?\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A bag holds 5 red and 3 white balls. You take two without putting the first back. Draw a tree and find the probability of
+\begin{rowparts}\item two white balls \item one of each color\end{rowparts}\end{problem}
+
+\begin{problem}Do the last problem again, but put the first ball back before you take the second.\end{problem}
+
+\begin{problem}A spinner has three sectors with angles of $120\dg$, $90\dg$ and $150\dg$, colored red, blue and white.
+\begin{parts}\item Find the probability of each color. \item You spin it twice. What is the probability of the same color both times?\end{parts}\end{problem}
+
+\begin{problem}Two archers hit the target with the probabilities 0.8 and 0.6, independently of each other. Each shoots once. Find the probability that
+\begin{rowparts}\item both hit \item neither hits \item exactly one hits\end{rowparts}\end{problem}
+
+\begin{problem}A machine makes screws, and 2\% of them are faulty. What is the probability that a box of 20 contains at least one faulty screw? (Use a calculator.)\end{problem}
+
+\begin{problem}Someone guesses your four-digit PIN. What is the probability of getting it right in one try? In three different tries? What if it is known to consist of four different digits?\end{problem}
+
+\begin{problem}Roll two dice and take the \emph{difference} between the larger and the smaller number. Make a table. Which difference is the most likely, and what is its probability?\end{problem}
+
+\begin{problem}A game costs 2 dollars. You toss three coins and get 10 dollars for three heads and 3 dollars for exactly two heads. How much do you win or lose per game in the long run?\end{problem}
+
+\begin{problem}A rare illness affects 1 person in 1,000. A test always finds it, but it also gives a false alarm for 2\% of healthy people. Somebody tests positive. What is the probability that this person is ill? Think of 100,000 people.\end{problem}
+
+\begin{problem}A family has three children. Assume that boys and girls are equally likely and independent. Which is more likely, three children of the same sex, or two of one and one of the other? Find both probabilities.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Roll two dice 72 times (or have a group share the work) and record the sums.
+\begin{parts}\item Draw the frequencies next to the ones you expect, namely 2, 4, 6, 8, 10, 12, 10, 8, 6, 4 and 2. \item Combine your results with those of other people. What happens to the relative frequencies? \item Does a sum that you didn't get at all prove that something is wrong?\end{parts}\end{problem}
+
+\begin{problem}Every box of cereal contains one of 6 different toys, each with the same probability. How many boxes do you have to buy to get them all?
+\begin{parts}\item Guess. Then simulate it with a die, at least 10 times, and take the mean. \item Why do the last toys take so long? \item How would you simulate it if one toy were twice as common as each of the others?\end{parts}\end{problem}
+
+\begin{problem}Two friends argue about the three doors. One says, ``When one door is open, two doors are left, so the chance is $\frac12$ each.''
+\begin{parts}\item Explain the mistake. \item Imagine 100 doors. You choose one, and the host opens 98 doors with goats. Would you switch? What are the two probabilities? \item What if the host doesn't know where the car is, opens one of the other two doors at random, and happens to show a goat? Simulate or list the cases.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Four dice carry unusual numbers. $A$: 4, 4, 4, 4, 0, 0. $B$: 3 on all sides. $C$: 6, 6, 2, 2, 2, 2. $D$: 5, 5, 5, 1, 1, 1. You choose a die, then your opponent chooses another one. Both roll, and the higher number wins.
+\begin{parts}\item Find the probability that $A$ beats $B$, that $B$ beats $C$, that $C$ beats $D$ and that $D$ beats $A$. \item Which die should you choose? Would you rather choose first or second?\end{parts}\end{starproblem}
+
+\begin{starproblem}Two players toss a coin again and again. One gets a point for heads, the other for tails. The first to reach 3 points wins a prize of 64 gold coins. They have to stop when the score is 2 to 1.
+\begin{parts}\item How should they divide the prize fairly? \item What if they stop at 2 to 0, or at 1 to 0?\end{parts}
+(Pascal and Fermat discussed this question in letters in 1654, and probability theory grew out of them.)\end{starproblem}
+
+\begin{starproblem}Three cards lie in a hat. One is red on both sides, one is blue on both sides, and one is red on one side and blue on the other. You draw a card and put it on the table without looking at the other side. The side you see is red. What is the probability that the other side is red too?\end{starproblem}
+
+\begin{starproblem}A drawer contains red and blue socks. You take two without looking, and the probability that both are red is exactly $\frac12$.
+\begin{parts}\item Show that 3 red socks and 1 blue one are a solution. \item Show that with exactly one blue sock this is the only solution. \item Check that 15 red and 6 blue socks also work.\end{parts}\end{starproblem}
+
+\begin{starproblem}Finding $\pi$ by chance. A point is chosen at random in a square with side 1, so that every part of the square is hit in proportion to its area.
+\begin{parts}\item What is the probability that its distance from the lower left corner is at most 1? \item A computer chooses 10,000 points, and 7,881 of them satisfy this condition. Which estimate of $\pi$ does this give? \item In 100 points, would you trust the first decimal? Compare this method with the polygons of Archimedes in Chapter 5.\end{parts}\end{starproblem}
+\countproblems

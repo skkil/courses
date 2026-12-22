@@ -1,0 +1,416 @@
+\chapter{Angles, Lines and Constructions}
+
+\begin{opening}
+You have a compass and a ruler, but every mark on the ruler has worn off. A line segment is drawn on your paper. How do you find its exact middle?
+\end{opening}
+
+\bigpicture
+
+You could measure the segment and halve the number, but every measurement is a little off. The pencil line has a width, and the ruler has gaps between its marks. Geometry has another way. It starts from a few facts that everyone accepts and \emph{reasons} from them, and what it finds is exact for every drawing at once.
+
+This chapter shows how much comes out of very little. Two facts about angles, that a half turn is $180\dg$ and that parallel lines point the same way, give you every angle in a tangle of lines once you know one or two of them. Then one fact about a compass, that all points of a circle are equally far from its center, lets you find middles, halve angles and draw right angles without measuring anything.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm and 8mm,mapbox/.append style={text width=38mm,minimum height=13mm}]
+\node[mapbox](a){\textbf{A half turn is $180\dg$}\\lines and angles};
+\node[mapbox,right=of a](b){\textbf{Crossing lines}\\opposite angles are equal};
+\node[mapbox,right=of b](c){\textbf{Parallel lines}\\angles are copied};
+\node[mapbox,below=of a](d){\textbf{A circle keeps one distance}\\compass, straightedge};
+\node[mapbox,right=of d](e){\textbf{Halving}\\segments and angles};
+\node[mapbox,right=of e](f){\textbf{Shortest way}\\from a point to a line};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);\draw[maparrow](d)--(e);\draw[maparrow](e)--(f);
+\end{tikzpicture}
+\caption{Two starting facts and what follows from each.}
+\end{figure}
+
+For the middle of a segment, draw two equal circles, one around each end, big enough to cross. The line through the two crossing points cuts the segment exactly in half. Section~\ref{sec:21bisect} shows why it can't miss.
+
+\section{Points, lines and angles}
+
+\keyidea{An angle measures how far you turn from one direction to another. A full turn is $360\dg$, so a half turn is $180\dg$ and a quarter turn is $90\dg$.}
+
+A \emph{point} marks a place and has no size. Through two different points there is exactly one straight \term{line}, and it goes on forever in both directions. The part of a line between two points $A$ and $B$ is the \term{segment} $AB$, and its length is also written $AB$. If the line starts at a point and goes on forever in one direction, it is a \term{ray}.
+
+\begin{definition}{Angle}
+Two rays from the same point $O$ form an \term{angle}. The point $O$ is the \term[vertex of an angle]{vertex} and the rays are the \emph{sides} of the angle. The size of the angle is the turn that takes one side to the other, measured in \textbf{degrees}\index{degree}, with 360 degrees in a full turn.
+\end{definition}
+
+If the sides go through $A$ and $B$, the angle is written $\angle AOB$, with the vertex in the middle, or just $\angle O$ when only one angle could be meant. Unless something else is said, the smaller of the two possible turns is meant. The length of the drawn sides doesn't matter: an angle doesn't grow when you extend its sides.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\foreach \x/\a/\n/\s in {0/40/acute/{less than $90\dg$},33/90/right/{$90\dg$},66/130/obtuse/{between $90\dg$ and $180\dg$},108/180/straight/{$180\dg$}}{
+\begin{scope}[xshift=\x mm]
+\coordinate(O)at(0,0);\coordinate(A)at(1.5,0);\coordinate(B)at(\a:1.5);
+\ifnum\a=90 \pic[rt]{right angle=A--O--B};\else\pic[ang]{angle=A--O--B};\fi
+\draw[main](A)--(O)--(B);\fill[mbblue](O)circle(1.2pt);
+\node[anchor=north,align=center,font=\small]at(\a/2:0.05)[yshift=-1mm]{\textbf{\n}\\\s};
+\end{scope}}
+\end{tikzpicture}
+\caption{The kinds of angle up to a half turn. Between a half turn and a full turn an angle is called \emph{reflex}. A small square marks a right angle.}
+\end{figure}
+
+Two lines that meet at a right angle are \term{perpendicular}, written $\perp$. Angles that lie side by side add up. In particular, angles that together make a straight line have the sum $180\dg$, and angles all the way around a point have the sum $360\dg$.
+
+\begin{example}{The hands of a clock}
+What is the angle between the hands of a clock at 4:00, and at 4:30?
+
+\solution
+\step{Find the angle between two numbers} Twelve equal parts make $360\dg$, so each is $30\dg$.
+
+\step{4:00} The hands are 4 parts apart: $4\cdot30\dg=120\dg$.
+
+\step{4:30} The minute hand points at 6. The hour hand has moved too, and is halfway between 4 and 5. They are $1\frac12$ parts apart: $45\dg$.
+\end{example}
+
+\quickq{Through what angle does the minute hand turn in 20 minutes?}
+
+\section{Angles made by crossing lines}
+
+\keyidea{When two lines cross, opposite angles are equal and neighbors add up to $180\dg$. One of the four angles gives you the other three.}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\coordinate(O)at(0,0);\coordinate(A)at(10:2.6);\coordinate(B)at(72:1.7);\coordinate(C)at(190:2.6);\coordinate(D)at(252:1.7);
+\pic[ang,"$a$"]{angle=A--O--B};\pic[ang,fill=white,angle radius=5mm,"$b$"]{angle=B--O--C};\pic[ang,"$c$"]{angle=C--O--D};\pic[ang,fill=white,angle radius=5mm,"$d$"]{angle=D--O--A};
+\draw[main](A)--(C)(B)--(D);
+\end{tikzpicture}
+\caption{Here $a=62\dg$. So $b=118\dg$, $c=62\dg$ and $d=118\dg$.}\label{fig:21cross}
+\end{figure}
+
+\begin{theorem}{Vertical angles}
+When two lines cross, the angles opposite each other are equal. They are called \term{vertical angles}, because they share a vertex.
+\end{theorem}
+\begin{proof}
+In Figure~\ref{fig:21cross}, $a$ and $b$ together make a straight line, so $a+b=180\dg$. The angles $b$ and $c$ also make a straight line, so $b+c=180\dg$. Both $a$ and $c$ are what is missing from $b$ to $180\dg$, and so they are equal.
+\end{proof}
+
+This is the first proof in the book, and it is typical. No angle was measured, and the argument holds for every pair of crossing lines.
+
+Two angles with the sum $180\dg$ are called \term[supplementary angles]{supplementary}, and two with the sum $90\dg$ are \term[complementary angles]{complementary}.
+
+\quickq{Two lines cross and all four angles are equal. How large are they?}
+
+\section{Parallel lines}
+
+\keyidea{A line that crosses two parallel lines makes the same angles with both. So angles can be carried from one place to another.}
+
+\begin{definition}{Parallel lines}
+Two different lines in a plane are \term{parallel}, written $\parallel$, if they have no point in common, however far you extend them.
+\end{definition}
+
+When a third line crosses two others, it makes eight angles, four at each crossing. Angles in the same position at the two crossings are \term{corresponding angles}. Angles between the two lines, one at each crossing and on opposite sides of the third line, are \term{alternate angles}.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\foreach \x in {0,72}{\begin{scope}[xshift=\x mm]
+\coordinate(P)at(0,0);\coordinate(Q)at(1.2,1.6);
+\coordinate(Pr)at(3.4,0);\coordinate(Pl)at(-1.4,0);\coordinate(Qr)at(3.4,1.6);\coordinate(Ql)at(-1.4,1.6);\coordinate(T)at($(P)!1.55!(Q)$);\coordinate(S)at($(P)!-0.5!(Q)$);
+\ifnum\x=0
+\pic[ang]{angle=Pr--P--Q};\pic[ang]{angle=Qr--Q--T};
+\node at(1.0,-1.25){corresponding angles};
+\else
+\pic[ang]{angle=Pr--P--Q};\pic[ang]{angle=Ql--Q--P};
+\node at(1.0,-1.25){alternate angles};
+\fi
+\draw[main](Pl)--(Pr)(Ql)--(Qr);\draw[other](S)--(T);
+\end{scope}}
+\end{tikzpicture}
+\caption{The upper and lower lines are parallel, and the marked angles in each picture are equal.}\label{fig:21par}
+\end{figure}
+
+\begin{property}{Angles at parallel lines}
+If two parallel lines are crossed by a third line, then corresponding angles are equal and alternate angles are equal. The other way around, if two corresponding angles or two alternate angles are equal, then the lines are parallel.
+\end{property}
+
+The part about corresponding angles is one of the facts we start from. You can see it by sliding the lower line up along the crossing line without turning it, until it lies on the upper one. The rest follows: the alternate angle at the upper crossing is the vertical angle of the corresponding one, and so it is just as large.
+
+\begin{example}{A bend between two parallel lines}\label{ex:21bend}
+In Figure~\ref{fig:21bend} the two horizontal lines are parallel. How large is the angle at $P$?
+
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,2);\coordinate(A2)at(4.4,2);\coordinate(P)at(2.6,0.95);\coordinate(B)at(0.9,-0.4);\coordinate(B2)at(4.4,-0.4);
+\pic[ang,angle radius=8mm,"$x$",angle eccentricity=1.35]{angle=A--P--B};
+\pic[ang,angle radius=9mm,"$22\dg$",angle eccentricity=1.45]{angle=P--A--A2};
+\pic[ang,angle radius=9mm,"$38\dg$",angle eccentricity=1.45]{angle=B2--B--P};
+\draw[main](-0.8,2)--(4.6,2)(-0.8,-0.4)--(4.6,-0.4);\draw[other](A)--(P)--(B);\draw[helper](-0.8,0.95)--(4.6,0.95);
+\node[anchor=west]at(P)[xshift=0.5mm,yshift=2mm]{$P$};
+\end{tikzpicture}
+\captionof{figure}{The dashed line is not given. You add it.}\label{fig:21bend}
+\end{center}
+
+\solution
+\step{Add a line} Draw the line through $P$ parallel to the other two. It cuts the angle $x$ into an upper and a lower part.
+
+\step{Carry the angles over} The upper part and the $22\dg$ are alternate angles at the upper pair of parallel lines, so the upper part is $22\dg$. In the same way the lower part is $38\dg$.
+
+\step{Add} $x=22\dg+38\dg=60\dg$.
+\end{example}
+
+Adding a helpful line, as in Step 1, is a trick you will use often. A line that is parallel or perpendicular to something you already have is often the right one.
+
+\subsection*{Measuring the Earth with one angle}
+
+About 240 BC Eratosthenes, whose sieve for primes is in Volume 1, Chapter 1, used alternate angles to find the size of the Earth. At noon on midsummer day the Sun stood straight above the town of Syene in Egypt. At the same moment in Alexandria, roughly 800 km to the north, a vertical stick threw a shadow, and the Sun's rays made an angle of about $7.2\dg$ with the stick. The Sun is so far away that its rays are practically parallel. So the angle at the center of the Earth between the two towns is an alternate angle to the one at the stick, and it is $7.2\dg$ too (Figure~\ref{fig:21erat}). That is $\frac1{50}$ of a full turn, and the way around the Earth is therefore about $50\cdot800=40{,}000$ km. (His own unit of length was the stadion, and we aren't sure how long it was. The method is right in any unit.)
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\coordinate(C)at(0,0);\coordinate(S)at(0:3.2);\coordinate(X)at(24:3.2);\coordinate(X2)at(24:4.9);\coordinate(XE)at($(X2)-(1.97,0)$);
+\draw[mbmid,thick](-14:3.2)arc(-14:44:3.2);
+\draw[helper](C)--(S);\draw[helper](C)--(X);
+\pic[ang,angle radius=10mm,"$7.2\dg$",angle eccentricity=1.45]{angle=S--C--X};\pic[ang,angle radius=8mm]{angle=XE--X2--X};
+\draw[line width=1.6pt,mbblue](X)--(X2);
+\draw[other,-latex](7.6,0)--(S);\draw[other,-latex](7.6,1.993)--(6.0,1.993);\draw[other](6.1,1.993)--(XE);
+\fill[mbblue](S)circle(1.4pt)(X)circle(1.4pt)(C)circle(1.4pt);
+\node[anchor=south]at($(X2)+(-0.7,0.02)$){$7.2\dg$};
+\node[anchor=north west]at(S)[yshift=-0.5mm]{Syene};\node[anchor=west]at(X)[xshift=2.5mm,yshift=-1.5mm]{Alexandria};\node[anchor=north]at(C)[yshift=-1mm]{center of the Earth};
+\node[anchor=west]at(7.7,1){the Sun's rays};
+\end{tikzpicture}
+\caption{Eratosthenes' idea. The angle and the stick are drawn much too large.}\label{fig:21erat}
+\end{figure}
+
+\quickq{Two parallel lines are crossed by a third, and one of the eight angles is $70\dg$. What are the sizes of the others?}
+
+\section{Compass and straightedge}
+
+\keyidea{A straightedge draws the line through two points, and a compass draws all points at one distance from a center. With these two you can build exact figures without measuring.}
+
+A \term{straightedge} is a ruler without marks. In a \term{construction} you may use only these two tools: lines through two points you already have, circles around a point you have with a radius taken from the drawing, and the points where they cross.
+
+\begin{definition}{Circle}
+A \term{circle} consists of all points of a plane that have the same distance from one point, the \term[center of a circle]{center}. This distance is the \term{radius}.
+\end{definition}
+
+If a point lies on a circle around $A$ with radius 5 cm, you \emph{know} that it is 5 cm from $A$.
+
+\begin{example}{A triangle with three equal sides}
+Construct a triangle whose three sides are all as long as a given segment $AB$.
+
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(B)at(2,0);\coordinate(C)at(60:2);
+\draw[mbmid](A)circle(2)(B)circle(2);\draw[shape fill](A)--(B)--(C)--cycle;
+\foreach\p/\q in {A/south east,B/south west,C/south}\fill[mbblue](\p)circle(1.4pt);
+\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};\node[anchor=south]at(C)[yshift=1mm]{$C$};
+\end{tikzpicture}
+\captionof{figure}{The first construction in Euclid's \emph{Elements}.}\label{fig:21equi}
+\end{center}
+
+\solution
+\step{Two circles} Draw the circle around $A$ through $B$ and the circle around $B$ through $A$.
+
+\step{Connect} They cross in two points. Take one, $C$, and draw $AC$ and $BC$.
+
+\checkit $C$ is on the first circle, so $AC=AB$. It is on the second, so $BC=AB$.
+\end{example}
+
+A triangle with three equal sides is called \term[equilateral triangle]{equilateral}. In Chapter 2 you will see that each of its angles is $60\dg$, so this is also a way to draw an exact angle of $60\dg$.
+
+The same idea works for other lengths: draw one side, and then a circle around each end with one of the other two lengths as radius. But not every three lengths make a triangle.
+
+\quickq{In Figure~\ref{fig:21equi}, what goes wrong if you want sides of 5 cm, 2 cm and 2 cm?}
+
+\section{Bisecting a segment and an angle}\label{sec:21bisect}
+
+\keyidea{Two equal circles have a mirror line between them. That line halves the segment between their centers, and the same idea halves an angle.}
+
+To \term{bisect} something is to cut it into two equal parts.
+
+\begin{method}{The perpendicular bisector of $AB$}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Set the compass to any radius larger than half of $AB$. Draw a circle around $A$ and one around $B$ with this same radius.
+\item Draw the line through the two points where they cross.
+\end{enumerate}
+This line is the \term{perpendicular bisector} of $AB$. It cuts $AB$ in half, at a right angle.
+\end{method}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(B)at(3.2,0);\coordinate(P)at(1.6,1.386);\coordinate(Q)at(1.6,-1.386);\coordinate(M)at(1.6,0);
+\draw[mbmid](A)++(-65:2.117)arc(-65:65:2.117);\draw[mbmid](B)++(115:2.117)arc(115:245:2.117);
+\draw[helper](A)--(P)--(B)--(Q)--cycle;\pic[rt]{right angle=B--M--P};
+\draw[main](A)--(B);\draw[main](1.6,-2)--(1.6,2);
+\foreach\p in{A,B,P,Q,M}\fill[mbblue](\p)circle(1.4pt);
+\node[anchor=east]at(A){$A$};\node[anchor=west]at(B){$B$};\node[anchor=west]at(P)[xshift=1mm,yshift=1mm]{$P$};\node[anchor=west]at(Q)[xshift=1mm,yshift=-1mm]{$Q$};\node[anchor=north east]at(M){$M$};
+\begin{scope}[xshift=72mm,yshift=-10mm]
+\coordinate(O)at(0,0);\coordinate(X)at(0:2);\coordinate(Y)at(56:2);\coordinate(Z)at(28:3.1);
+\draw[mbmid](O)++(-8:2)arc(-8:64:2);\draw[mbmid](Z)++(192:0.2);
+\draw[mbmid](X)++(20:1.638)arc(20:85:1.638);\draw[mbmid](Y)++(-27:1.638)arc(-27:36:1.638);
+\draw[other](O)--(3.6,0)(O)--(56:3.2);\draw[main](O)--(28:3.9);
+\pic[ang,angle radius=7mm]{angle=X--O--Z};\pic[ang,angle radius=8.5mm,fill=none]{angle=Z--O--Y};
+\foreach\p in{O,X,Y}\fill[mbblue](\p)circle(1.4pt);\path[name path=a](X)circle(1.638);
+\node[anchor=north]at(O){$O$};\node[anchor=north]at(X){$X$};\node[anchor=south east]at(Y){$Y$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the middle $M$ of $AB$. Right: halving the angle at $O$.}\label{fig:21bis}
+\end{figure}
+
+\begin{proof}
+Fold the paper along the line $PQ$. The points $P$ and $Q$ stay where they are. The point $A$ is at a distance $r$ from both $P$ and $Q$, where $r$ is the radius we chose, and it lands on the other side of the fold at a point with the same two distances. There is only one such point there, and it is $B$. So $A$ lands on $B$. Then $AM$ lands exactly on $BM$, which makes them equal, and the two angles at $M$ land on each other as well. They are equal and add up to $180\dg$, so each is $90\dg$.
+\end{proof}
+
+The folding shows more. \emph{Every} point of the line $PQ$ is equally far from $A$ and $B$, because the fold carries one distance onto the other. No other point is. From a point $R$ on $A$'s side, the straight way to $B$ crosses the line $PQ$ at some point $X$. Since $XB=XA$, this way is as long as going from $R$ to $X$ and then to $A$, and that is longer than going straight to $A$.
+
+\begin{property}{What the perpendicular bisector is for}
+The perpendicular bisector of $AB$ consists of exactly the points that are equally far from $A$ and $B$.
+\end{property}
+
+A city could use this to decide which of two fire stations is nearer to each house. The border between their areas is the perpendicular bisector.
+
+\begin{method}{The bisector of an angle}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Draw a circle around the vertex $O$. It meets the two sides at $X$ and $Y$.
+\item Draw two circles with the same radius around $X$ and $Y$, large enough to cross inside the angle.
+\item The ray from $O$ through this crossing point is the \term{angle bisector}.
+\end{enumerate}
+\end{method}
+
+It works for the same reason. A fold along that ray carries $X$ to $Y$, and so one side of the angle lands on the other.
+
+\begin{mistake}
+The compass must keep the \emph{same} opening for both circles in the last step. If you change it in between, the figure loses its mirror symmetry and the line is not the bisector.
+\end{mistake}
+
+\quickq{How could you construct an angle of $30\dg$?}
+
+\section{Distance from a point to a line}
+
+\keyidea{The shortest way from a point to a line meets the line at a right angle. Its length is what we call the distance.}
+
+Your house is at $P$ and a straight road runs past it at some distance. Which point of the road is nearest?
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\coordinate(P)at(1.2,1.7);\coordinate(F)at(1.2,0);\coordinate(Q)at(3.1,0);\coordinate(R)at(1.2,-1.7);\coordinate(E)at(4,0);
+\pic[rt]{right angle=E--F--P};\draw[main](-0.8,0)--(4.2,0);\draw[main](P)--(F);\draw[other](P)--(Q);\draw[helper](F)--(R)--(Q);
+\foreach\p in{P,F,Q,R}\fill[mbblue](\p)circle(1.4pt);
+\node[anchor=south]at(P){$P$};\node[anchor=north east]at(F){$F$};\node[anchor=south west]at(Q){$Q$};\node[anchor=north]at(R){$P'$};
+\begin{scope}[xshift=70mm]
+\coordinate(P)at(1.8,1.4);\coordinate(A)at(0.2,0);\coordinate(B)at(3.4,0);\coordinate(S)at(1.8,-1.4);
+\draw[mbmid](P)++(212:2.126)arc(212:328:2.126);\draw[mbmid](A)++(-55:2.126)arc(-55:-28:2.126);\draw[mbmid](B)++(208:2.126)arc(208:235:2.126);
+\draw[main](-0.6,0)--(4.3,0);\draw[main](P)--(1.8,-1.8);
+\foreach\p in{P,A,B,S}\fill[mbblue](\p)circle(1.4pt);
+\node[anchor=south]at(P){$P$};\node[anchor=south east]at(A){$A$};\node[anchor=south west]at(B){$B$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: why the perpendicular is shortest. Right: how to construct it.}\label{fig:21dist}
+\end{figure}
+
+\begin{theorem}{Shortest distance to a line}
+Let $P$ be a point that is not on a given line, and let $F$ be the point of the line for which $PF$ is perpendicular to the line. Then $PF$ is shorter than $PQ$ for every other point $Q$ of the line.
+\end{theorem}
+\begin{proof}
+Reflect $P$ in the line to get $P'$ (Figure~\ref{fig:21dist}, left). Reflecting keeps lengths, so the bent path $PQP'$ has the length $2\cdot PQ$. The path $PFP'$ has the length $2\cdot PF$. It is straight, because the two angles at $F$ add up to $180\dg$. The straight path between two points is the shortest, so $2\cdot PF<2\cdot PQ$.
+\end{proof}
+
+\begin{definition}{Distance from a point to a line}
+The \term[distance!from a point to a line]{distance} from a point $P$ to a line is the length $PF$, where $F$ is the point of the line for which $PF$ is perpendicular to the line. If $P$ lies on the line, the distance is 0.
+\end{definition}
+
+To construct the perpendicular, draw a circle around $P$ that cuts the line in two points $A$ and $B$. Then $P$ is equally far from both, so it lies on the perpendicular bisector of $AB$, and you know how to draw that.
+
+This is also how you put a right angle at a given point $M$ of a line: mark two points on the line equally far from $M$, and draw the perpendicular bisector of the segment between them.
+
+\quickq{The distance between two parallel lines is measured along a perpendicular. Why would a slanted segment be a bad choice?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{52mm}L{92mm}@{}}\toprule
+Fact or tool & What it says\\\midrule
+turns & Full turn $360\dg$, half turn $180\dg$, right angle $90\dg$.\\[2pt]
+crossing lines & Opposite angles are equal, and neighbors add up to $180\dg$.\\[2pt]
+parallel lines & Corresponding angles are equal, and so are alternate angles. If they are equal, the lines are parallel.\\[2pt]
+circle & All points at one distance from a center.\\[2pt]
+perpendicular bisector of $AB$ & All points equally far from $A$ and $B$. Two equal circles give it.\\[2pt]
+angle bisector & Mirror line of the angle.\\[2pt]
+distance from $P$ to a line & Measured along the perpendicular, which is the shortest way.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}What kind of angle is each? Choose from acute, right, obtuse, straight and reflex.
+\begin{rowparts}\item $35\dg$ \item $90\dg$ \item $142\dg$ \item $180\dg$ \item $210\dg$\end{rowparts}\end{problem}
+
+\begin{problem}An angle measures $37\dg$. How many degrees are missing to
+\begin{rowparts}\item a right angle \item a straight angle \item a full turn?\end{rowparts}\end{problem}
+
+\begin{problem}Two lines cross, and one of the angles is $48\dg$. Find the other three.\end{problem}
+
+\begin{problem}Through how many degrees does
+\begin{parts}\item the minute hand turn in 5 minutes? \item the minute hand turn in 1 minute? \item the hour hand turn in 1 hour, and in 10 minutes?\end{parts}\end{problem}
+
+\begin{problem}True or false? Correct the false ones.
+\begin{parts}\item Two different lines in a plane that never meet are parallel. \item Vertical angles always add up to $180\dg$. \item The bisector of a $100\dg$ angle makes two angles of $50\dg$. \item If alternate angles are equal, the two lines are parallel.\end{parts}\end{problem}
+
+\begin{problem}A point $P$ lies on the perpendicular bisector of $AB$, and $PA=6$ cm. How long is $PB$? A point $Q$ has $QA=5$ cm and $QB=5.1$ cm. On which side of the bisector does it lie?\end{problem}
+
+\begin{problem}Copy a segment of about 7 cm onto paper and bisect it with a compass and a straightedge. Measure the two halves. If they are not equal to the millimeter, what caused the difference?\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Three angles lie side by side on a straight line. The second is twice the first, and the third is three times the first. How large are they?\end{problem}
+
+\begin{problem}What is the angle between the hands of a clock at
+\begin{rowparts}\item 5:00 \item 3:30 \item 9:15?\end{rowparts}\end{problem}
+
+\begin{problem}The two horizontal lines are parallel. Find $a$, $b$ and $c$.
+\begin{center}\begin{tikzpicture}[fig]
+\coordinate(T)at(1.6,2);\coordinate(L)at(0,0);\coordinate(R)at(2.88,0);\coordinate(Tl)at(-0.8,2);\coordinate(Tr)at(4.4,2);\coordinate(Rr)at(4.4,0);\coordinate(Ll)at(-0.9,0);
+\coordinate(L)at($(1.6,2)+(231.34:2.561)$);\coordinate(R)at($(1.6,2)+(-57.4:2.374)$);
+\pic[ang,"$51\dg$"]{angle=Tl--T--L};\pic[ang,angle radius=4.5mm,"$a$",angle eccentricity=1.6]{angle=L--T--R};
+\pic[ang,"$b$"]{angle=R--L--T};\pic[ang,angle radius=5mm,"$123\dg$",angle eccentricity=1.75]{angle=Rr--R--T};\pic[ang,"$c$"]{angle=R--T--Tr};
+\draw[main](Tl)--(Tr)(Ll)--(Rr);\draw[other](L)--(T)--(R);
+\end{tikzpicture}\end{center}\end{problem}
+
+\begin{problem}As in Example~\ref{ex:21bend}, two parallel lines are joined by a path with one bend. The path makes angles of $35\dg$ and $48\dg$ with the two lines, on the inside. How large is the angle at the bend?\end{problem}
+
+\begin{problem}Two straight roads cross at an angle of $76\dg$.
+\begin{parts}\item What angle does the bisector of this angle make with each road? \item What angle does it make with the bisector of the neighboring angle? \item Would the answer to (b) change if the roads crossed at a different angle?\end{parts}\end{problem}
+
+\begin{problem}Describe how to construct an angle of
+\begin{rowparts}\item $45\dg$ \item $15\dg$ \item $75\dg$\end{rowparts}\end{problem}
+
+\begin{problem}Three houses $A$, $B$ and $C$, not on one line, want to dig a well that is equally far from all of them. How can they find the place on a map with a compass and a straightedge?\end{problem}
+
+\begin{problem}A ray of light meets a mirror at an angle of $30\dg$ to the mirror and leaves it at the same angle on the other side.
+\begin{parts}\item What is the angle between the incoming and the outgoing ray? \item How must a mirror be placed to turn a ray through a right angle, as in a periscope?\end{parts}\end{problem}
+
+\begin{problem}On another planet the Sun stands straight above town $A$. At the same time, in town $B$, 600 km to the north, a vertical stick and the Sun's rays make an angle of $12\dg$. How far is it around the planet?\end{problem}
+
+\begin{problem}Draw a line $\ell$. Where are all the points whose distance from $\ell$ is exactly 3 cm? Where are all the points whose distance from a given \emph{point} is exactly 3 cm? How many points are 3 cm from a line and also 3 cm from a point that lies on that line?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Take a sheet of paper with a ragged edge and no straight side.
+\begin{parts}\item Fold it once. Why is the fold a straight line? \item Fold it again so that the first fold lands on itself. Explain why you now have a right angle. \item How do you fold a marked point $A$ onto a marked point $B$, and what is the fold line called? \item How do you fold the bisector of an angle?\end{parts}\end{problem}
+
+\begin{problem}Several lines pass through one point.
+\begin{parts}\item How many pairs of vertical angles are there with 2 lines, and with 3 lines? (With 3 lines, count angles such as the one between the first and the second line, and don't forget those that have the third line inside.) \item Find a rule for $n$ lines and explain it.\end{parts}\end{problem}
+
+\begin{problem}On a globe, the ``straight'' lines are the great circles, such as the equator and the meridians, since the shortest way between two places runs along one of them.
+\begin{parts}\item At what angle does each meridian meet the equator? \item Two meridians make equal corresponding angles with the equator. Do they stay apart? \item Which statement of this chapter fails on a globe? Why is that no contradiction?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}A path runs between two parallel walls. It starts on the lower wall, bends at three points $P$, $Q$ and $R$, and ends on the upper wall. The angles, inside the zigzag, are $a$ at the start, $p$, $q$ and $r$ at the bends and $b$ at the end, as in the picture. Show that $a+q+b=p+r$.
+\begin{center}\begin{tikzpicture}[fig]
+\coordinate(A)at(0.4,0);\coordinate(P)at($(A)+(38:2.6)$);\coordinate(Q)at($(P)+(148:2.2)$);\coordinate(R)at($(Q)+(42:2.6)$);\coordinate(B)at($(R)+(145:2)$);\coordinate(A2)at(4,0);\path(B);\coordinate(B2)at($(B)+(3,0)$);
+\pic[ang,"$a$"]{angle=A2--A--P};\pic[ang,"$p$"]{angle=Q--P--A};\pic[ang,"$q$"]{angle=P--Q--R};\pic[ang,"$r$"]{angle=B--R--Q};\pic[ang,"$b$"]{angle=R--B--B2};
+\draw[main](-1,0)--(4.6,0);\draw[main]($(B)-(1.6,0)$)--($(B)+(3.6,0)$);\draw[other](A)--(P)--(Q)--(R)--(B);
+\node[anchor=west]at(P)[xshift=0.5mm]{$P$};\node[anchor=east]at(Q)[xshift=-0.5mm]{$Q$};\node[anchor=west]at(R)[xshift=0.5mm]{$R$};
+\end{tikzpicture}\end{center}\end{starproblem}
+
+\begin{starproblem}Two mirrors stand at a right angle to each other. A ray of light hits the first mirror at an angle of $x$ degrees to it, is reflected to the second mirror and leaves that one. (A mirror sends a ray back at the same angle at which it came.) Show that the outgoing ray is parallel to the incoming one, whatever $x$ is. Bicycle reflectors work this way, with three mirrors. You may use that the angles of a triangle add up to $180\dg$.\end{starproblem}
+
+\begin{starproblem}A line $\ell$ and a point $P$ not on it are given. Construct the line through $P$ that is parallel to $\ell$, and explain why your construction is right.\end{starproblem}
+
+\begin{starproblem}To \emph{trisect} an angle is to divide it into three equal parts.
+\begin{parts}\item Trisect a right angle with a compass and a straightedge. \item Use (a) to trisect an angle of $45\dg$. \item Your friend says, ``Then every angle can be trisected: bisecting it works for every angle, too.'' What is wrong with this argument? (No construction trisects every angle. That it can't exist, not even for $60\dg$, was proved only in 1837.)\end{parts}\end{starproblem}
+
+\begin{starproblem}One line cuts the plane into 2 regions, and two crossing lines cut it into 4.
+\begin{parts}\item What is the largest number of regions with 3 lines, and with 4? \item If you add a 5th line, how many new regions can it make at most, and why? \item What is the largest number of regions with 10 lines?\end{parts}\end{starproblem}
+\countproblems

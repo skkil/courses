@@ -1,0 +1,335 @@
+\chapter{Similarity and Scale}
+
+\begin{opening}
+A tree in the park is too tall to climb. But the sun is shining, and you have a stick and a tape measure. How tall is the tree?
+\end{opening}
+
+\bigpicture
+
+Measure the stick and its shadow, then the shadow of the tree. If the stick is 1.5 times as long as its shadow, then the tree is 1.5 times as long as its shadow too. The two right triangles, one small and one large, have the same angles because the sun's rays are parallel. So they have the same \emph{shape}, and in figures of the same shape all lengths are multiplied by the same number.
+
+This idea, called \emph{similarity}, lets you measure things you can't reach: trees, mountains, the Moon. It also explains maps, photographs and models. There is one trap in it. When all lengths double, the area doesn't double. It becomes 4 times as large, and the volume 8 times. A lot of nature and engineering depends on that difference, as you will see here and in the next chapter.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\draw[shape fill](0,0)--(0.8,0)--(0,1.2)--cycle;\draw[line width=1.8pt,mbblue](0,0)--(0,1.2);\node[anchor=north]at(0.4,0){shadow};\node[anchor=east]at(0,0.6){stick};
+\begin{scope}[xshift=28mm]\draw[shape fill](0,0)--(1.6,0)--(0,2.4)--cycle;\draw[line width=1.8pt,mbblue](0,0)--(0,2.4);\node[anchor=north]at(0.8,0){shadow};\node[anchor=east]at(0,1.2){tree};\end{scope}
+\begin{scope}[xshift=68mm]\node[mapbox,text width=60mm,anchor=south west]at(0,0.35){\textbf{Scale factor $k$}\\every angle stays the same\\every length is multiplied by $k$\\every area by $k^2$\\every volume by $k^3$};\end{scope}
+\end{tikzpicture}
+\caption{Same shape, different size. The whole chapter is in the box on the right.}
+\end{figure}
+
+\section{Same shape, different size}
+
+\keyidea{Two figures are similar if one is an enlarged or reduced copy of the other. Angles agree, and all lengths are multiplied by one scale factor.}
+
+\begin{definition}{Similar figures}
+Two figures are \term[similar figures]{similar}, written $\sim$, if one becomes congruent to the other when all its lengths are multiplied by the same positive number $k$. This number is the \term{scale factor}.
+\end{definition}
+
+If $k>1$ the copy is larger, if $k<1$ it is smaller, and for $k=1$ the figures are congruent. For polygons this means two things at once: corresponding angles are equal, \emph{and} corresponding sides have the same ratio. A square and a longer rectangle have the same angles, but their sides don't match. A square and a slanted rhombus have matching sides, but their angles don't.
+
+As with congruence, the order of the letters tells you what corresponds. If $\triangle ABC\sim\triangle DEF$, then
+\[\frac{DE}{AB}=\frac{EF}{BC}=\frac{DF}{AC}=k.\]
+
+\begin{example}{Finding a missing side}
+$\triangle ABC\sim\triangle DEF$, with $AB=6$, $BC=9$, $AC=7.5$ and $DE=4$. Find $EF$ and $DF$.
+
+\solution
+\step{Find the scale factor from a pair you know} $k=\frac{DE}{AB}=\frac46=\frac23$.
+
+\step{Multiply} $EF=\frac23\cdot9=6$ and $DF=\frac23\cdot7.5=5$.
+
+\checkit Within each triangle the ratios agree too: $\frac{AB}{BC}=\frac69$ and $\frac{DE}{EF}=\frac46$ are both $\frac23$.
+\end{example}
+
+That check is worth a second look. You can compare \emph{across} the figures (small side to large side) or \emph{within} one figure (one side to another). Both give a correct equation. With the tree, the ratio within a triangle, height to shadow, is the handy one.
+
+\begin{mistake}
+Similar doesn't mean ``the same amount larger''. A rectangle of 3 by 4 and one of 5 by 6 differ by 2 in both sides, but they aren't similar, since $\frac53\ne\frac64$. Similar figures are \emph{multiplied}, not added to.
+\end{mistake}
+
+\quickq{Are all rectangles similar? Are all circles?}
+
+\section{Tests for similar triangles}
+
+\keyidea{For triangles, two equal angles are enough. Then all sides are in the same ratio.}
+
+\begin{theorem}{Similarity tests}\index{similarity tests}
+Two triangles are similar if
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \textbf{AA}: they agree in two angles, or
+\item \textbf{SAS}: two pairs of sides have the same ratio and the angles between them are equal, or
+\item \textbf{SSS}: all three pairs of sides have the same ratio.
+\end{itemize}
+\end{theorem}
+
+You will use AA nearly all the time. (With two angles, the third agrees as well.) It holds only for triangles, as the rectangles show. The reason for it is the following fact about parallel lines.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\coordinate(A)at(1.2,2.4);\coordinate(B)at(0,0);\coordinate(C)at(3.8,0);\coordinate(D)at($(A)!0.42!(B)$);\coordinate(E)at($(A)!0.42!(C)$);
+\fill[mbmid!75](D)--(E)--(B)--cycle;\fill[mbtint](A)--(D)--(E)--cycle;
+\draw[main](A)--(B)--(C)--cycle(D)--(E);\draw[other](B)--(E);\draw[helper](D)--(C);
+\node[anchor=south]at(A){$A$};\node[anchor=north east]at(B){$B$};\node[anchor=north west]at(C){$C$};\node[anchor=east]at(D)[xshift=-0.5mm]{$D$};\node[anchor=south west]at(E){$E$};
+\end{tikzpicture}
+\caption{$DE$ is parallel to $BC$. The triangles $DBE$ and $DEC$ have the same area.}\label{fig:27para}
+\end{figure}
+
+\begin{theorem}{A parallel to a side of a triangle}
+If $D$ lies on $AB$, $E$ lies on $AC$ and $DE\parallel BC$, then
+\[\frac{AD}{DB}=\frac{AE}{EC}\qquad\text{and}\qquad\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}.\]
+\end{theorem}
+\begin{proof}
+Compare areas. $\triangle ADE$ and $\triangle DBE$ have the same height from $E$, so their areas are in the ratio $AD:DB$. In the same way, the areas of $\triangle ADE$ and $\triangle DEC$ are in the ratio $AE:EC$. But $\triangle DBE$ and $\triangle DEC$ have the common base $DE$ and the same height, since $B$ and $C$ are on a parallel to $DE$. So their areas are equal, and the two ratios are the same.
+
+The second statement follows by comparing each part with the whole side. For $\frac{DE}{BC}$, draw the parallel to $AB$ through $E$. It meets $BC$ at a point $F$ with $BF=DE$, and the first part of the theorem at the corner $C$ gives $\frac{BF}{BC}=\frac{AE}{AC}$.
+\end{proof}
+
+Now take two triangles with the same angles. Put the small one into the corner of the large one. Because the corresponding angles are equal, the third sides are parallel, and the theorem says that all sides are in the same ratio. That is AA.
+
+\begin{example}{Pythagoras once more}
+In a right triangle the height from the right angle cuts the hypotenuse $c$ into the parts $p$ (next to $a$) and $q$ (next to $b$). Show that $a^2=cp$ and $b^2=cq$.
+
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(B)at(5,0);\coordinate(C)at(3.2,2.4);\coordinate(H)at(3.2,0);
+\draw[shape fill](A)--(H)--(C)--cycle;\draw[shape two](H)--(B)--(C)--cycle;\pic[rt]{right angle=A--C--B};\pic[rt]{right angle=B--H--C};
+\node[anchor=south east]at(1.6,1.2){$b$};\node[anchor=south west]at(4.1,1.2){$a$};\node[anchor=north]at(1.6,0){$q$};\node[anchor=north]at(4.1,0){$p$};\node[anchor=south]at(C){$C$};\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Find similar triangles} The dark triangle and the whole triangle share the angle at $B$, and both have a right angle. By AA they are similar.
+
+\step{Compare hypotenuse and the side next to $B$} In the dark triangle these are $a$ and $p$, and in the whole triangle $c$ and $a$. So $\frac pa=\frac ac$, which gives $a^2=cp$.
+
+\step{The other side} In the same way $b^2=cq$.
+\end{example}
+
+Add the two results: $a^2+b^2=c(p+q)=c^2$. This is another proof of the Pythagorean theorem, and it takes one line.
+
+\quickq{A triangle has angles of $50\dg$ and $60\dg$, another has $60\dg$ and $70\dg$. Are they similar?}
+
+\section{Shadows and mirrors}
+
+\keyidea{To measure something out of reach, make a small triangle that is similar to a large one, and compare.}
+
+\begin{example}{The tree}
+A stick of 1.20 m throws a shadow of 0.80 m. At the same moment the shadow of a tree is 9.4 m long. How tall is the tree?
+
+\solution
+\step{Why the triangles are similar} Stick and tree stand upright, so both triangles have a right angle. The sun's rays are parallel, so they meet the ground at the same angle.
+
+\step{Compare height and shadow} $\frac{\text{height}}{9.4}=\frac{1.20}{0.80}=1.5$, so the height is $1.5\cdot9.4=14.1$ m.
+\end{example}
+
+On a cloudy day, use a mirror. Lay it flat on the ground between you and the tree, and step back until you see the treetop in it. A mirror sends light back at the angle at which it came, so the two triangles in Figure~\ref{fig:27mirror} are similar.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\coordinate(M)at(0,0);\coordinate(E)at(-1.25,1.0);\coordinate(F)at(-1.25,0);\coordinate(T)at(3.75,3.0);\coordinate(G)at(3.75,0);
+\pic[ang,angle radius=5mm]{angle=E--M--F};\pic[ang,angle radius=5mm]{angle=G--M--T};\pic[rt]{right angle=M--F--E};\pic[rt]{right angle=T--G--M};
+\draw[main](-2,0)--(4.8,0);\draw[other](E)--(M)--(T);\draw[line width=1.6pt,mbblue](F)--(E);\draw[line width=1.6pt,mbblue](G)--(T);\draw[line width=2.2pt,mbgrey](-0.25,-0.03)--(0.25,-0.03);
+\node[anchor=east]at(-1.25,0.5){1.6 m};\node[anchor=north]at(-0.7,-0.05){2 m};\node[anchor=north]at(1.9,-0.05){15 m};\node[anchor=north]at(0,-0.42){mirror};\node[anchor=west]at(3.8,1.5){$h$};\node[anchor=south]at(E){your eye};
+\end{tikzpicture}
+\caption{A mirror on the ground. Equal angles at the mirror and right angles at the feet make the triangles similar. (Not drawn to scale.)}\label{fig:27mirror}
+\end{figure}
+
+Here $\frac h{15}=\frac{1.6}2$, so the tree is 12 m high.
+
+The same triangle is at work when you cover the Moon with your thumb. Two things look equally large if their size and their distance from the eye have the same ratio. The Sun is about 400 times as wide as the Moon and also about 400 times as far away, and that is why the Moon can just cover it in a total eclipse.
+
+\quickq{Your shadow is as long as you are tall. How can you find the height of any building at this moment?}
+
+\section{Midpoints and parallel lines}
+
+\keyidea{The segment that joins the midpoints of two sides of a triangle is parallel to the third side and half as long.}
+
+\begin{property}{Midsegment}\index{midsegment}
+If $D$ and $E$ are the midpoints of the sides $AB$ and $AC$ of a triangle, then $DE\parallel BC$ and $DE=\frac12BC$.
+\end{property}
+
+The reason is the SAS test. $\triangle ADE$ and $\triangle ABC$ share the angle at $A$, and both $AD:AB$ and $AE:AC$ are $\frac12$. So they are similar with $k=\frac12$, the angles at $D$ and $B$ are equal, and the lines are parallel.
+
+\begin{example}{The midpoints of a quadrilateral}\label{ex:27var}
+Join the midpoints $K$, $L$, $M$, $N$ of the sides of any quadrilateral $ABCD$. Show that $KLMN$ is a parallelogram.
+
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(B)at(3.6,-0.3);\coordinate(C)at(4.3,1.9);\coordinate(D)at(0.9,2.5);
+\coordinate(K)at($(A)!0.5!(B)$);\coordinate(L)at($(B)!0.5!(C)$);\coordinate(M)at($(C)!0.5!(D)$);\coordinate(N)at($(D)!0.5!(A)$);
+\draw[main](A)--(B)--(C)--(D)--cycle;\draw[shape two,fill opacity=0.5](K)--(L)--(M)--(N)--cycle;\draw[helper](A)--(C);
+\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};\node[anchor=south west]at(C){$C$};\node[anchor=south east]at(D){$D$};\node[anchor=north]at(K){$K$};\node[anchor=west]at(L){$L$};\node[anchor=south]at(M){$M$};\node[anchor=east]at(N){$N$};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Add a diagonal} In $\triangle ABC$, $KL$ is a midsegment, so $KL\parallel AC$ and $KL=\frac12AC$.
+
+\step{Use the other triangle} In $\triangle ACD$, $NM$ is a midsegment, so $NM\parallel AC$ and $NM=\frac12AC$.
+
+\step{Conclude} $KL$ and $NM$ are parallel and equal, so $KLMN$ is a parallelogram.
+\end{example}
+
+You found this by experiment in Chapter 3, Problem 18. The proof works for quadrilaterals with a dent too.
+
+Parallel lines can also divide a segment into any number of equal parts, which no amount of halving can do for 3 or 5.
+
+\begin{method}{Dividing $AB$ into $n$ equal parts}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Draw any ray from $A$ that doesn't lie along $AB$. With the compass, mark $n$ equal steps on it.
+\item Join the last mark to $B$.
+\item Draw parallels to this line through the other marks. They cut $AB$ into $n$ equal parts.
+\end{enumerate}
+\end{method}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(B)at(5,0);\coordinate(R)at(35:4.2);
+\draw[main](A)--(B);\draw[other](A)--(35:4.7);
+\foreach\k in{1,2,3}{\coordinate(P\k)at(35:\k*1.3);\coordinate(Q\k)at(\k*5/3,0);\fill[mbblue](P\k)circle(1.5pt)(Q\k)circle(1.5pt);}
+\draw[main](P3)--(B);\draw[helper](P1)--(Q1)(P2)--(Q2);\fill[mbblue](A)circle(1.5pt);
+\node[anchor=east]at(A){$A$};\node[anchor=west]at(B){$B$};
+\end{tikzpicture}
+\caption{A third of a segment, exactly.}
+\end{figure}
+
+\quickq{The sides of a triangle are 8, 10 and 12 cm. What is the perimeter of the triangle made by the three midpoints?}
+
+\section{How area and volume scale}
+
+\keyidea{If all lengths are multiplied by $k$, all areas are multiplied by $k^2$ and all volumes by $k^3$.}
+
+Enlarge a square of side 1 by the factor 3. The new square holds $3\cdot3=9$ of the old ones. Enlarge a cube of edge 1 by the factor 3, and it holds $3\cdot3\cdot3=27$. What is true for one small square is true for every figure, because its area is made of small squares.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.5]
+\newcommand{\cuboid}[3]{\foreach\i in{1,...,#1}\foreach\j in{1,...,#1}{\draw[fill=mbtint,draw=mbblue,thin](#2+\i-1,#3+\j-1)rectangle+(1,1);\draw[fill=mbmid!60,draw=mbblue,thin](#2+\i-1+0.42*\j-0.42,#3+#1+0.32*\j-0.32)--++(1,0)--++(0.42,0.32)--++(-1,0)--cycle;\draw[fill=mbmid,draw=mbblue,thin](#2+#1+0.42*\i-0.42,#3+\j-1+0.32*\i-0.32)--++(0.42,0.32)--++(0,1)--++(-0.42,-0.32)--cycle;}}
+\cuboid{1}{0}{0}\cuboid{2}{3.2}{0}\cuboid{3}{7.8}{0}
+\node at(0.7,-0.7){$k=1$};\node at(4.5,-0.7){$k=2$};\node at(9.7,-0.7){$k=3$};
+\node at(0.7,-1.6){1 cube};\node at(4.5,-1.6){8 cubes};\node at(9.7,-1.6){27 cubes};
+\end{tikzpicture}
+\caption{Each face grows from 1 to 4 to 9 squares, and the volume from 1 to 8 to 27 cubes.}
+\end{figure}
+
+\begin{example}{Two bottles}
+Two bottles have exactly the same shape. The small one is 20 cm high and holds 0.4 L. The large one is 30 cm high. How much does it hold, and how much more paper does its label need?
+
+\solution
+\step{Scale factor} $k=\frac{30}{20}=1.5$.
+
+\step{Volume} $1.5^3=3.375$, so it holds $3.375\cdot0.4=1.35$ L.
+
+\step{Area} $1.5^2=2.25$. The label needs 2.25 times as much paper.
+\end{example}
+
+You can also go backward. If one sphere has 8 times the volume of another, its radius is $\sqrt[3]8=2$ times as large. And if a map shows an area 16 times as large as another map does, its lengths are 4 times as large.
+
+\quickq{A photograph is enlarged so that it needs 9 times as much paper. By what factor did its width grow?}
+
+\section{Maps and models}
+
+\keyidea{A scale $1:n$ means that every length in reality is $n$ times the length on the map. Areas are $n^2$ times as large.}
+
+On a map with the scale $1:25{,}000$, 1 cm stands for 25,000 cm, which is 250 m.
+
+\begin{example}{A lake on a map}
+On a $1:25{,}000$ map a straight path measures 6.4 cm and a lake covers $3\text{ cm}^2$. Find the real length and the real area.
+
+\solution
+\step{Length} $6.4\cdot250=1{,}600$ m, or 1.6 km.
+
+\step{Area} A square centimeter on the map is a square of 250 m by 250 m, so $62{,}500\text{ m}^2$. The lake covers $3\cdot62{,}500=187{,}500\text{ m}^2$, almost 19 hectares.
+\end{example}
+
+\begin{mistake}
+Don't multiply the area by 25,000. Areas need the \emph{square} of the scale, and working with ``1 cm is 250 m'' keeps you safe.
+\end{mistake}
+
+Models obey the same rule with one more dimension. A model car on the scale $1:18$ is 18 times shorter than the real one, its paint covers $18^2=324$ times less, and if it were made of the same materials in the same way, it would be $18^3=5{,}832$ times lighter.
+
+A flat map of the whole Earth can't be similar to the globe. Chapter 1, Problem 20, showed that the geometry of a sphere is different from that of a plane, so every world map has to give up something. The common web map keeps angles right, which helps with navigation, but its scale grows toward the poles. On it Greenland looks about as large as Africa, which is really 14 times as large.
+
+\quickq{Two towns are 12 km apart. How far apart are they on a $1:200{,}000$ map?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{50mm}L{94mm}@{}}\toprule
+Idea & What it says\\\midrule
+similar figures & Same angles, and every length multiplied by the same $k$.\\[2pt]
+tests for triangles & AA, or SAS and SSS with ratios. AA is nearly always enough.\\[2pt]
+parallel to a side & It cuts the other two sides in the same ratio and makes a similar triangle.\\[2pt]
+midsegment & Parallel to the third side, and half of it.\\[2pt]
+area and volume & Multiplied by $k^2$ and $k^3$.\\[2pt]
+scale $1:n$ & Real lengths are $n$ times, real areas $n^2$ times those on the map.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Are two triangles with these sides similar? If so, give the scale factor.
+\begin{rowparts}\item 4, 6, 8 and 6, 9, 12 \item 4, 6, 8 and 6, 9, 11\end{rowparts}\end{problem}
+
+\begin{problem}$\triangle ABC\sim\triangle PQR$, $AB=5$, $BC=8$, $PQ=7.5$, $PR=6$ and $\angle A=100\dg$. Find $QR$, $AC$ and $\angle P$.\end{problem}
+
+\begin{problem}A rectangle of 6 cm by 4 cm is enlarged by the factor 2.5. Find the new sides, the new perimeter and the new area.\end{problem}
+
+\begin{problem}The edges of a cube are tripled. What happens to its surface and its volume?\end{problem}
+
+\begin{problem}A map has the scale $1:50{,}000$.
+\begin{parts}\item How long is a road in reality that measures 3.6 cm on the map? \item How long is a road of 5 km on the map?\end{parts}\end{problem}
+
+\begin{problem}Always true, or not?
+\begin{parts}\item Two squares are similar. \item Two isosceles triangles are similar. \item Two equilateral triangles are similar. \item Congruent figures are similar. \item Two right triangles with an angle of $25\dg$ are similar.\end{parts}\end{problem}
+
+\begin{problem}$D$ and $E$ are the midpoints of the sides $AB$ and $AC$ of a triangle, $BC=14$ cm and $\angle B=48\dg$. Find $DE$ and $\angle ADE$.\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A post of 1.2 m has a shadow of 0.9 m. A church tower has a shadow of 28.5 m at the same time. How high is the tower?\end{problem}
+
+\begin{problem}You lay a mirror on the ground 24 m from a wall and stand 1.8 m behind it on the other side. Your eyes are 1.65 m above the ground, and you see the top of the wall in the mirror. How high is the wall?\end{problem}
+
+\begin{problem}A coin with a diameter of 2 cm just covers the full Moon when you hold it 2.2 m from your eye. The Moon is 384,000 km away. Find its diameter.\end{problem}
+
+\begin{problem}In $\triangle ABC$, $D$ is on $AB$ and $E$ is on $AC$ with $DE\parallel BC$. $AD=4$, $DB=6$, $AE=3$ and $DE=5$. Find $EC$ and $BC$.\end{problem}
+
+\begin{problem}A photograph of 10 cm by 15 cm is enlarged until its shorter side is 24 cm. How long is the longer side? How many times as much paper does it need?\end{problem}
+
+\begin{problem}A model car has the scale $1:18$ and is 25 cm long.
+\begin{parts}\item How long is the real car? \item The real wheels have a diameter of 63 cm. How large are the model's wheels? \item The real car has a mass of 1,500 kg. What would the model weigh if it were made of the same materials in the same way?\end{parts}\end{problem}
+
+\begin{problem}On a plan with the scale $1:200$ a garden has an area of $45\text{ cm}^2$. How large is it really, in square meters?\end{problem}
+
+\begin{problem}A right triangle has legs of 6 cm and 8 cm. The height from the right angle cuts the hypotenuse into two parts. Find the parts and the height, using similar triangles.\end{problem}
+
+\begin{problem}A pizza with a diameter of 24 cm is enough for one person. How many people does a pizza with a diameter of 36 cm feed if it is equally thick? And a cake of the same shape, scaled up in every direction, thickness included?\end{problem}
+
+\begin{problem}Divide a segment of 11 cm into 7 equal parts with a compass and a straightedge. Explain why the parts are equal.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}The midpoints of the sides of a quadrilateral make a parallelogram (Example~\ref{ex:27var}).
+\begin{parts}\item How do the sides of this parallelogram depend on the diagonals of the quadrilateral? \item When is it a rhombus? When is it a rectangle? When is it a square? \item Find a quadrilateral that isn't a square but gives a square.\end{parts}\end{problem}
+
+\begin{problem}A \emph{pinhole camera} is a closed box with a tiny hole in the front. Light from an object falls through the hole onto the back wall and makes a picture there.
+\begin{parts}\item Draw the light rays from the top and the bottom of a tree. Why is the picture upside down? \item The box is 20 cm deep. A tree 8 m high stands 40 m from the hole. How large is its picture? \item What happens to the picture if you go twice as far away? What if the box is twice as deep? Build one from a shoebox and test it.\end{parts}\end{problem}
+
+\begin{problem}For triangles, equal angles are enough for similarity, and so are equal ratios of the sides.
+\begin{parts}\item Find two quadrilaterals with the same angles that aren't similar. \item Find two with the same sides, in the same order, that aren't similar. \item What is special about triangles? Use what you know about rods from Chapter 2.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}A \emph{median} joins a corner of a triangle to the midpoint of the opposite side. Show that two medians $AD$ and $BE$ cut each other in the ratio $2:1$, with the longer part next to the corner. Conclude that all three medians meet in one point.\end{starproblem}
+
+\begin{starproblem}Two vertical poles, 6 m and 3 m high, stand on flat ground. A wire runs from the top of each pole to the foot of the other. How high above the ground do the wires cross? Show that the answer doesn't depend on the distance between the poles, and find a formula for poles of heights $a$ and $b$.\end{starproblem}
+
+\begin{starproblem}In a regular pentagon with side 1, find the length $d$ of a diagonal. \emph{Hint}: in Chapter 3, Problem 17, a side and two diagonals made a triangle with angles of $36\dg$, $72\dg$ and $72\dg$. Bisect one of the $72\dg$ angles and look for a smaller triangle of the same shape.\end{starproblem}
+
+\begin{starproblem}A square stands inside a triangle with base $b$ and height $h$. One side of the square lies on the base, and its other two corners lie on the other two sides of the triangle. Find the side of the square. (Assume that the angles at the base are not obtuse.)\end{starproblem}
+
+\begin{starproblem}In a trapezoid the diagonals cut each other and make four triangles. The triangles at the two parallel sides have the areas $4\text{ cm}^2$ and $9\text{ cm}^2$. Find the area of the trapezoid.\end{starproblem}
+\countproblems

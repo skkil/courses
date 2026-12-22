@@ -1,0 +1,341 @@
+\chapter{Circles and Pi}
+
+\begin{opening}
+A rope fits tightly around the Earth along the equator, 40,000 km long. Somebody adds one meter to it and lifts it everywhere by the same amount. Could a mouse crawl under it?
+\end{opening}
+
+\bigpicture
+
+All circles have the same shape. If one is three times as wide as another, it is also three times as far around. So the distance around divided by the distance across is one fixed number, the same for a coin and for the equator. This number is called $\pi$, and it is a little more than 3.14.
+
+The way around a circle is $2\pi r$, and the area inside is $\pi r^2$. A slice of a circle has its share of both. In this chapter you will see how to find $\pi$ without measuring anything, by trapping the circle between polygons, and how the area comes out of cutting a pizza.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\draw[shape fill](0,0)circle(1.15);\draw[main](0,0)--(1.15,0);\fill[mbblue](0,0)circle(1.4pt);\node[anchor=south]at(0.57,0){$r$};
+\node[align=center]at(0,-1.75){around: $2\pi r$\\inside: $\pi r^2$};
+\begin{scope}[xshift=42mm]\draw[mbmid](0,0)circle(1.15);\draw[shape two](0,0)--(20:1.15)arc(20:100:1.15)--cycle;\coordinate(O)at(0,0);\node[align=center]at(0,-1.75){$x\dg$ of $360\dg$:\\$\frac x{360}$ of both};\end{scope}
+\begin{scope}[xshift=84mm]\draw[shape fill,even odd rule](0,0)circle(1.15)(0,0)circle(0.65);\node[align=center]at(0,-1.75){ring:\\subtract};\end{scope}
+\begin{scope}[xshift=118mm]\draw[main](0,0)circle(0.75);\draw[other](-0.4,-0.75)--(2.2,-0.75);\draw[helper](1.7,0)circle(0.75);\draw[maparrow](0.5,1.0)--(1.3,1.0);\node[align=center]at(0.7,-1.75){one turn moves\\it by $2\pi r$};\end{scope}
+\end{tikzpicture}
+\caption{What one number does for you.}
+\end{figure}
+
+For the rope, let $h$ be the gap. The radius grows by $h$, so the way around grows by $2\pi h$, and this must be 1 m. So $h$ is about 16 cm, enough for a mouse and even for a cat. The size of the Earth never comes into it. The answer would be the same for a rope around a football.
+
+\section{Around and across}
+
+\keyidea{The circumference of a circle is $\pi$ times its diameter: $C=\pi d=2\pi r$, with $\pi\approx3.14$.}
+
+A segment through the center of a circle with both ends on the circle is a \term{diameter}. Its length $d$ is twice the radius, $d=2r$. The length of the circle itself is its \term{circumference} $C$.
+
+\begin{definition}{The number pi}
+The ratio of circumference to diameter is the same for every circle. It is called $\pi$ (the Greek letter pi):
+\[\pi=\frac Cd=3.14159265\ldots\]
+\end{definition}
+
+Why is it the same? Enlarging a drawing by a factor of 3, say, multiplies \emph{every} length in it by 3, straight or curved. So $C$ and $d$ grow together, and their ratio stays the same. Any circle is an enlarged or reduced copy of any other.
+
+For everyday work 3.14 is good enough, and so is $\frac{22}7=3.1428\ldots$ Neither \emph{is} $\pi$. The decimals of $\pi$ go on forever without repeating, because $\pi$ is irrational, like the $\sqrt2$ of Volume~1, Chapter~4. If you need an exact answer, leave the letter in, as in $C=10\pi$ cm, and round only at the end.
+
+\begin{example}{Around and back}
+(a) A round table is 1.2 m across. How long is its edge? (b) The trunk of a tree is 1.9 m around. How thick is it?
+
+\solution
+\step{(a) Diameter given} $C=\pi\cdot1.2\approx3.77$ m.
+
+\step{(b) Circumference given} $d=\frac C\pi=\frac{1.9}\pi\approx0.605$ m, so about 60 cm.
+
+\checkit A quick estimate with $\pi\approx3$ gives 3.6 m and 63 cm.
+\end{example}
+
+\quickq{The radius of a circle grows by 1 cm. By how much does the circumference grow?}
+
+\section{Where pi comes from}
+
+\keyidea{A polygon inside the circle is shorter than the circle, and a polygon outside is longer. With more and more sides the two close in on $\pi$.}
+
+How do we know the decimals of $\pi$? Nobody could measure a circle to a hundred places. Around 250 BC Archimedes found a way to calculate them instead.
+
+Take a circle with the diameter 1, so that its circumference is exactly $\pi$. A regular hexagon inside it has sides as long as the radius (Chapter 3), so its perimeter is $6\cdot\frac12=3$. The circle takes a longer way between the corners than the straight sides do. So $\pi>3$. A square around the circle has the perimeter 4, and so $\pi<4$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\foreach\x/\n in{0/6,48/12,96/24}{\begin{scope}[xshift=\x mm]
+\pgfmathsetmacro{\R}{1.35/cos(180/\n)}
+\draw[mbmid,thick](0,0)circle(1.35);
+\draw[main](0:1.35)\foreach\k in{1,...,\n}{--(\k*360/\n:1.35)};
+\draw[other](180/\n:\R)\foreach\k in{1,...,\n}{--(\k*360/\n+180/\n:\R)};
+\node at(0,-1.95){\n\ sides};
+\end{scope}}
+\end{tikzpicture}
+\caption{The circle is caught between the inner and the outer polygon. With 24 sides you can hardly tell them apart.}
+\end{figure}
+
+Archimedes doubled the number of sides again and again, from 6 to 96, and calculated both perimeters each time. (Problem 24 of Chapter 6 shows how to do it for the inner polygon.)
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Sides & 6 & 12 & 24 & 48 & 96\\\midrule
+inner polygon & 3 & 3.1058 & 3.1326 & 3.1394 & 3.1410\\
+outer polygon & 3.4641 & 3.2154 & 3.1597 & 3.1461 & 3.1427\\\bottomrule
+\end{tabular}
+\caption{Perimeters for a circle of diameter 1. The value of $\pi$ is always between them.}
+\end{table}
+
+He concluded that $\pi$ is between $3\frac{10}{71}$ and $3\frac17$. It is the same idea as counting squares on a map in Chapter 4: one number that is too small, one that is too large, and then a finer polygon. Today there are much faster formulas, which you will meet with infinite series in Volume 7, and computers have worked out more than a hundred trillion digits.
+
+\quickq{Why does the hexagon inside the circle show that $\pi$ can't be exactly 3?}
+
+\section{The area of a circle by slicing}
+
+\keyidea{Cut a circle into slices and lay them side by side, points up and points down. The thinner the slices, the closer they come to a rectangle of height $r$ and width $\pi r$, so $A=\pi r^2$.}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\foreach\k in{0,...,15}{\pgfmathsetmacro{\c}{int(mod(\k,2))}
+\ifnum\c=0\draw[shape fill,thin](0,0)--(\k*22.5:1.4)arc(\k*22.5:\k*22.5+22.5:1.4)--cycle;\else\draw[shape two,thin](0,0)--(\k*22.5:1.4)arc(\k*22.5:\k*22.5+22.5:1.4)--cycle;\fi}
+\draw[maparrow](1.8,0)--(2.6,0);
+\begin{scope}[xshift=31mm,yshift=-7mm]
+\pgfmathsetmacro{\w}{2*1.4*sin(11.25)}\pgfmathsetmacro{\h}{1.4*cos(11.25)}
+\foreach\k in{0,...,7}{\begin{scope}[xshift=\k*\w cm]
+\draw[shape fill,thin](\w/2,\h)--++(-101.25:1.4)arc(-101.25:-78.75:1.4)--cycle;
+\draw[shape two,thin](\w,0)--++(101.25:1.4)arc(101.25:78.75:1.4)--cycle;\end{scope}}
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}](0,-0.12)--(8*\w,-0.12)node[midway,below=4pt]{half of the circumference, $\pi r$};
+\node[anchor=west]at(8.45*\w,\h/2){$r$};
+\end{scope}
+\end{tikzpicture}
+\caption{Sixteen slices. Half of the crust is at the bottom and half at the top.}\label{fig:25slice}
+\end{figure}
+
+With 16 slices the lower edge is still bumpy and the sides lean. With 100 slices the bumps are hard to see, and with 10,000 you couldn't tell the figure from a rectangle. The area is the same all the time, because the slices are only moved.
+
+\begin{theorem}{Area of a circle}\index{area!of a circle}
+A circle with radius $r$ has the area
+\[A=\pi r^2.\]
+\end{theorem}
+
+Compare it with squares: $r^2$ is a square on the radius. Four of them make the square around the circle, so the circle's area must be less than $4r^2$. It is about $3.14\,r^2$.
+
+\begin{example}{Which is more pizza?}
+A pizzeria offers one pizza with a diameter of 32 cm or two with a diameter of 22 cm, for the same price. Which is more?
+
+\solution
+\step{Take the radii} They are 16 cm and 11 cm.
+
+\step{Compare} $\pi\cdot16^2=256\pi$ and $2\cdot\pi\cdot11^2=242\pi$. The single large pizza is more. You don't need the value of $\pi$ for this.
+\end{example}
+
+\begin{mistake}
+Twice the diameter is \emph{four} times the area, since $\pi(2r)^2=4\pi r^2$. And $\pi r^2$ means $\pi\cdot(r^2)$: square the radius first, and don't use the diameter by accident.
+\end{mistake}
+
+\quickq{A circle has the area $49\pi\text{ cm}^2$. How long is its circumference?}
+
+\section{Arcs and sectors}
+
+\keyidea{A sector with the angle $x\dg$ is the fraction $\frac x{360}$ of the circle. Its arc and its area are the same fraction of the circumference and of the circle's area.}
+
+A part of a circle between two of its points is an \term{arc}. The region between two radii and an arc, the slice of pizza, is a \term{sector}. The angle at the center is the \term{central angle}.
+
+\begin{property}{Arc and sector}
+In a circle with radius $r$, a central angle of $x\dg$ belongs to
+\[\text{an arc of length }\ b=\frac x{360}\cdot2\pi r\qquad\text{and a sector of area }\ S=\frac x{360}\cdot\pi r^2.\]
+Also $S=\frac12br$.
+\end{property}
+
+The last formula looks like the one for a triangle with the base $b$ and the height $r$. That is no accident: thin slices are nearly triangles, and the sector is made of them.
+
+\begin{example}{A windshield wiper}
+A wiper blade is attached to an arm. Its near end is 15 cm and its far end 55 cm from the center, and it turns through $120\dg$. What area does it wipe?
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.042]
+\draw[shape fill](30:15)--(30:55)arc(30:150:55)--(150:15)arc(150:30:15);\draw[helper](30:15)--(0,0)--(150:15);\coordinate(O)at(0,0);\coordinate(A)at(30:20);\coordinate(B)at(150:20);\draw[line width=1.6pt,mbblue](110:15)--(110:55);\draw[helper](0,0)--(110:15);
+\node[anchor=north]at(0,-1){$120\dg$};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{A big sector minus a small one} Both have the central angle $120\dg$, a third of a full turn.
+
+\step{Calculate} $\frac13\pi\cdot55^2-\frac13\pi\cdot15^2=\frac13\pi(3{,}025-225)=\frac{2{,}800}3\pi\approx2{,}932\text{ cm}^2$.
+\end{example}
+
+\quickq{A sector has a radius of 6 cm and an arc of 4 cm. Find its area without finding the angle.}
+
+\section{Rolling wheels}
+
+\keyidea{When a wheel rolls without slipping, one full turn moves it forward by its circumference.}
+
+Imagine wet paint on the tire. In one turn, every part of the edge touches the road once, so the stripe of paint on the road is exactly as long as the edge.
+
+\begin{example}{Counting turns}
+The wheels of a bicycle have a diameter of 70 cm. (a) How many turns does a wheel make in 1 km? (b) At 18 km/h, how many turns does it make in a second?
+
+\solution
+\step{(a) One turn} $C=\pi\cdot0.70\approx2.20$ m. So 1 km takes $1{,}000\div2.199\approx455$ turns.
+
+\step{(b) Meters per second} $18\text{ km/h}=5\text{ m/s}$, and $5\div2.2\approx2.3$ turns per second.
+\end{example}
+
+This is how a bicycle computer measures speed. It counts the turns, and you have told it the circumference. The circumference of a worn tire is a little smaller than the number you typed in, so the computer shows slightly too much.
+
+\subsection*{Wheels that drive each other}
+
+Two gears that mesh, or two wheels joined by a belt, move their edges by the same length. So a small wheel must turn more often than a large one. If the circumferences are in the ratio $3:1$, the small wheel makes 3 turns for each turn of the large one. On a bicycle you choose this ratio when you shift gears.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\draw[main](0,0)circle(1.2);\draw[main](4.2,0)circle(0.4);\fill[mbblue](0,0)circle(1.4pt)(4.2,0)circle(1.4pt);
+\pgfmathsetmacro{\t}{90-asin(0.8/4.2)}
+\draw[other](\t:1.2)--($(4.2,0)+(\t:0.4)$)(-\t:1.2)--($(4.2,0)+(-\t:0.4)$);
+\draw[-latex,mbgrey](100:0.8)arc(100:20:0.8);\draw[-latex,mbgrey]($(4.2,0)+(100:0.65)$)arc(100:-60:0.65);
+\node at(0,-1.55){1 turn};\node at(4.2,-1.55){3 turns};
+\end{tikzpicture}
+\caption{A belt carries the same length past both wheels.}
+\end{figure}
+
+\quickq{A gear with 44 teeth drives one with 16 teeth. How many turns does the small one make for each turn of the large one?}
+
+\section{Mixed shapes}
+
+\keyidea{Cut figures with curved edges into sectors, rectangles and triangles, and add or subtract.}
+
+\begin{example}{A running track}
+A track consists of two straight parts of 84.39 m and two half circles. Runners in the inside lane run on a line whose half circles have a radius of 36.80 m. (a) How long is one lap? (b) How much longer is a lap on a line 1.22 m farther out, the width of one lane?
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.028]
+\draw[main](0,36.8)--(84.39,36.8)arc(90:-90:36.8)--(0,-36.8)arc(270:90:36.8);
+\draw[other](0,44)--(84.39,44)arc(90:-90:44)--(0,-44)arc(270:90:44);
+\draw[helper](0,-36.8)--(0,36.8)(84.39,-36.8)--(84.39,36.8);\draw[-latex](84.39,0)--+(35:36.8);\node[anchor=west]at(131,8){36.80 m};\draw[helper](130,8)--(103,13);\node[anchor=south]at(42,-36){84.39 m};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{(a) Put the half circles together} They make one full circle: $2\cdot84.39+2\pi\cdot36.80\approx168.78+231.22=400.0$ m.
+
+\step{(b) Only the circles change} The straight parts are the same. The radius grows by 1.22 m, so the lap grows by $2\pi\cdot1.22\approx7.67$ m.
+
+\checkit That is why, in a 400 m race, each runner starts 7 to 8 m ahead of the runner in the next lane inside. The answer to (b) doesn't depend on the size of the track, just as with the rope.
+\end{example}
+
+\begin{example}{A leaf}\label{ex:25leaf}
+In a square with sides of 10 cm, two quarter circles are drawn around opposite corners. Find the area that lies in both of them.
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.2]
+\fill[mbmid!75](10,0)arc(0:90:10)arc(180:270:10);\draw[main](0,0)rectangle(10,10);\draw[main](10,0)arc(0:90:10);\draw[main](0,10)arc(180:270:10);
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Add the quarter circles} Each has the area $\frac14\pi\cdot10^2=25\pi$. Together they cover the whole square, and the leaf is covered twice.
+
+\step{Subtract the square} So the leaf is $2\cdot25\pi-100=50\pi-100\approx57.1\text{ cm}^2$.
+\end{example}
+
+When two pieces overlap, adding them counts the overlap twice. You will use the same idea for counting and for chance, in Volume 6.
+
+\quickq{A circle is cut out of a square with side 10 cm, as large as possible. How much of the square is left over?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{46mm}L{98mm}@{}}\toprule
+Quantity & Formula\\\midrule
+circumference & $C=\pi d=2\pi r$\\[2pt]
+area & $A=\pi r^2$\\[2pt]
+arc with central angle $x\dg$ & $b=\frac x{360}\cdot2\pi r$\\[2pt]
+sector & $S=\frac x{360}\cdot\pi r^2=\frac12br$\\[2pt]
+one turn of a wheel & moves it by $2\pi r$\\[2pt]
+the number $\pi$ & 3.14159\ldots, irrational, the same for all circles, trapped between polygons\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+Use a calculator where you need one. Give exact answers with $\pi$ first, then round.
+
+\begin{problem}Find the circumference and the area of a circle with
+\begin{rowparts}\item radius 5 cm \item diameter 12 cm.\end{rowparts}\end{problem}
+
+\begin{problem}The circumference of a circle is 1 m. Find its radius.\end{problem}
+
+\begin{problem}A sector has a radius of 6 cm and a central angle of $60\dg$. Find its arc and its area.\end{problem}
+
+\begin{problem}A circle has an area of $50\text{ cm}^2$. Find its radius.\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If you double the radius, the circumference doubles. \item If you double the radius, the area doubles. \item $\pi=\frac{22}7$. \item The ratio $\frac Cd$ is the same for a coin and for the Moon's equator.\end{parts}\end{problem}
+
+\begin{problem}What fraction of the circle is a sector with a central angle of
+\begin{rowparts}\item $40\dg$ \item $72\dg$ \item $150\dg$?\end{rowparts}\end{problem}
+
+\begin{problem}A wheel has a diameter of 60 cm. How far does it roll in 100 turns?\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A pizza with a diameter of 26 cm costs 9 dollars, and one with a diameter of 36 cm costs 15 dollars. Which gives you more for your money?\end{problem}
+
+\begin{problem}The minute hand of a tower clock is 1.2 m long. How far does its tip move in 45 minutes, and what area does the hand sweep over?\end{problem}
+
+\begin{problem}Find the shaded areas. Both squares have sides of 10 cm.
+\begin{center}\begin{tikzpicture}[fig,scale=0.24]
+\draw[shape two](0,0)rectangle(10,10);\draw[main,fill=white](5,5)circle(5);\node at(5,-1.6){(a)};
+\begin{scope}[xshift=170mm]\draw[shape two](0,0)rectangle(10,10);\draw[main,fill=white](0,0)--(5,0)arc(0:90:5)--cycle;\draw[main,fill=white](10,0)--(10,5)arc(90:180:5)--cycle;\draw[main,fill=white](10,10)--(5,10)arc(180:270:5)--cycle;\draw[main,fill=white](0,10)--(0,5)arc(270:360:5)--cycle;\node at(5,-1.6){(b)};\end{scope}
+\end{tikzpicture}\end{center}\end{problem}
+
+\begin{problem}A ring has an outer radius of 5 cm and an inner radius of 3 cm. Find its area. Which circle has the same area?\end{problem}
+
+\begin{problem}A goat is tied to an outside corner of a barn with a rope of 5 m. The barn is a rectangle of 6 m by 4 m. How large is the area where it can graze?\end{problem}
+
+\begin{problem}A sector has the radius 10 cm and the area $30\pi\text{ cm}^2$. Find its central angle and its arc.\end{problem}
+
+\begin{problem}A satellite circles the Earth 400 km above the ground in 92 minutes. The radius of the Earth is about 6,370 km. How fast does it fly, in km/h?\end{problem}
+
+\begin{problem}On a bicycle, the front gear has 44 teeth and the rear one 16. The wheels have a diameter of 68 cm. How far does the bicycle move with one turn of the pedals? How far with a rear gear of 32 teeth?\end{problem}
+
+\begin{problem}A tree has a trunk with a circumference of 1.9 m. Each year its trunk grows a ring about 3 mm wide. Roughly how old is it?\end{problem}
+
+\begin{problem}A window is a rectangle, 80 cm wide and 100 cm high, with a half circle on top. Find its area and its perimeter.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Measure $\pi$ at home. Take several round things, from a coin to a plate, a string and a ruler.
+\begin{parts}\item Make a table with the circumference, the diameter and their ratio. \item Which object gives the best value, and why? \item For a thin object it helps to wrap the string around it ten times. Why?\end{parts}\end{problem}
+
+\begin{problem}You can walk from $A$ to $B$ along one large half circle with the diameter $AB$, or along several small half circles in a row whose diameters fill $AB$.
+\begin{center}\begin{tikzpicture}[fig]
+\draw[helper](0,0)--(5,0);\draw[main](0,0)arc(180:0:2.5);\draw[other](0,0)arc(180:360:0.75)arc(180:360:1)arc(180:360:0.75);\fill[mbblue](0,0)circle(1.6pt)(5,0)circle(1.6pt);\node[anchor=east]at(0,0){$A$};\node[anchor=west]at(5,0){$B$};
+\end{tikzpicture}\end{center}
+\begin{parts}\item Which way is shorter? \item With 1,000 tiny half circles the path looks like the segment $AB$. How long is it? Compare it with $AB$. \item In Section 5.2 polygons came closer and closer to the circle, and their lengths came close to its length. Here it doesn't work. What is different about the directions of the two paths?\end{parts}\end{problem}
+
+\begin{problem}Trap the \emph{area} of a circle with radius $r$ between polygons.
+\begin{parts}\item Show that the square inside the circle has the area $2r^2$ and the one outside has $4r^2$. \item A regular polygon with 12 sides inside the circle has an area of exactly $3r^2$. Explain it with 12 triangles. (A right triangle with an angle of $30\dg$ is half of an equilateral triangle, so the side opposite that angle is half of the longest side.) \item What do you learn about $\pi$?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}A coin rolls once around another coin of the same size that doesn't move. How many full turns does it make on the way? Try it with two coins, then explain it. How many turns does it make if the fixed coin has a radius three times as large?\end{starproblem}
+
+\Needspace{14\baselineskip}\begin{starproblem}Three equal pipes with a radius of 5 cm are tied together with a belt.
+\begin{center}\begin{tikzpicture}[fig,scale=0.13]
+\foreach\p in{(0,0),(10,0),(5,8.66)}\draw[shape fill]\p circle(5);
+\draw[other,line width=1pt](0,-5)--(10,-5)arc(-90:30:5)--($(5,8.66)+(30:5)$)arc(30:150:5)--(150:5)arc(150:270:5);
+\end{tikzpicture}\end{center}
+\begin{parts}\item How long is the belt? \item How long is it for four pipes, tied together as a square? \item Show that for any number of such pipes whose centers are the corners of a convex polygon (with neighbors touching or not), the curved parts of the belt together make exactly one full circle.\end{parts}\end{starproblem}
+
+\begin{starproblem}In a square with side 10 cm, a half circle is drawn inward on every side. They overlap in four petals. Find the area of the flower.
+\begin{center}\begin{tikzpicture}[fig,scale=0.25]
+\begin{scope}\clip(0,0)rectangle(10,10);
+\begin{scope}\clip(5,0)circle(5);\fill[mbmid!75](0,5)circle(5);\fill[mbmid!75](10,5)circle(5);\end{scope}
+\begin{scope}\clip(5,10)circle(5);\fill[mbmid!75](0,5)circle(5);\fill[mbmid!75](10,5)circle(5);\end{scope}
+\draw[main](5,0)circle(5)(5,10)circle(5)(0,5)circle(5)(10,5)circle(5);\end{scope}\draw[main](0,0)rectangle(10,10);
+\end{tikzpicture}\end{center}\end{starproblem}
+
+\begin{starproblem}A round cake has a radius of 10 cm. Three children want to share it equally with two circular cuts around its center, so that there are a round piece and two rings. Where must they cut? Which child gets the most crust along the outer edge? What do you notice about the radii if there are $n$ children?\end{starproblem}
+
+\begin{starproblem}Draw an equilateral triangle with side $a$. Around each corner draw the arc with radius $a$ that joins the other two corners. The three arcs bound a figure called the \emph{Reuleaux triangle}.
+\begin{parts}\item Show that its perimeter is $\pi a$, the same as for a circle of diameter $a$. \item Explain why it has the same width $a$ in every direction: two parallel lines that touch it on both sides are always $a$ apart. \item Would it work as a roller under a heavy box? Would it work as a wheel with an axle?\end{parts}\end{starproblem}
+\countproblems

@@ -1,0 +1,334 @@
+\chapter{Describing Data}
+
+\begin{opening}
+Ten people sit in a cafe, and each of them owns 50,000 dollars. A billionaire walks in. What happens to the average wealth in the cafe?
+\end{opening}
+
+\bigpicture
+
+It jumps from 50,000 dollars to about 91 million, and not one of the ten has become richer. The calculation is correct. Still, ``the average guest owns 91 million'' describes nobody in the room. The middle guest, when you line everybody up by wealth, still owns 50,000.
+
+Data are too many numbers to look at one by one, so we sum them up. A summary always throws something away, and the art is to keep what matters for your question. Three things usually do: where the \emph{center} of the data is, how far they \emph{spread}, and what \emph{shape} they have. This chapter gives you two or three tools for each, shows how pictures of data can help or mislead, and puts it together in a fair comparison of two groups.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm and 9mm,mapbox/.append style={text width=36mm,minimum height=12mm}]
+\node[mapbox](a){\textbf{Collect}\\whom do you ask, and how?};
+\node[mapbox,right=of a](b){\textbf{Center}\\mean, median, mode};
+\node[mapbox,right=of b](c){\textbf{Spread}\\range, quartiles};
+\node[mapbox,below=of a](d){\textbf{Compare}\\center, spread and shape};
+\node[mapbox,below=of b](e){\textbf{Beware}\\graphs that mislead};
+\node[mapbox,below=of c](f){\textbf{Shape}\\histogram, box plot};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);\draw[maparrow](c)--(f);\draw[maparrow](f)--(e);\draw[maparrow](e)--(d);
+\end{tikzpicture}
+\caption{From a question to an answer.}
+\end{figure}
+
+\section{Collecting data}
+
+\keyidea{You usually ask only a sample. It tells you about everybody only if everybody had the same chance to be in it.}
+
+Suppose you want to know how long the students of your school take to get there. The \term{population} is everyone your question is about, here all students. Asking everybody takes too long, so you ask some, and they are the \term{sample}.
+
+A sample of your own class may be misleading if your class lives nearby. A survey at the bus stop leaves out everyone who walks. Such a sample is \emph{biased}\index{bias}: some members of the population are more likely to be in it than others. The remedy is chance. Put all names in a hat, or number them and let a computer choose. In a \term{random sample} each member has the same chance.
+
+A famous failure shows that size is no cure for bias. Before the election of 1936 in the United States, the magazine \emph{Literary Digest} asked its readers and people from lists of telephone and car owners, and more than two million answered. It predicted a clear win for Alf Landon. He lost in 46 of 48 states. In that year people who had a car or a telephone were richer than most, and those who took the trouble to answer weren't typical either. George Gallup got the winner right with a sample of about 50,000.
+
+The wording matters too. ``Don't you agree that homework is a waste of time?'' pushes toward one answer. ``How many minutes did you spend on homework yesterday?'' asks for a fact.
+
+\begin{definition}{Two kinds of data}
+\term[numerical data]{Numerical data} are counts or measurements, such as heights or numbers of siblings. \term[categorical data]{Categorical data} are names of groups, such as colors or ways of getting to school.
+\end{definition}
+
+The difference decides what you may calculate. The average of two heights makes sense. The average of ``bus'' and ``bicycle'' doesn't, even if someone has coded them as 1 and 2.
+
+\quickq{A newspaper asks on its website, ``Do you use the internet every day?'' What is wrong with this survey?}
+
+\section{Mean, median and mode}
+
+\keyidea{The mean shares the total equally. The median is the middle value. A few extreme values pull the mean, and they hardly move the median.}
+
+\begin{definition}{Three averages}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item The \term{mean} is the sum of all values divided by their number.
+\item The \term{median} is the middle value when the values are put in order. With an even number of values it is the mean of the two in the middle.
+\item The \term{mode} is the value that occurs most often. There can be more than one.
+\end{itemize}
+\end{definition}
+
+For the values 4, 7, 7, 9, 13 the sum is 40, so the mean is 8. The median is 7, and so is the mode.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\draw[main](3,0)--(14,0);\foreach\x in{4,7,9,13}\draw[shape two](\x,0.25)circle(0.25);\draw[shape two](7,0.76)circle(0.25);
+\draw[shape fill](8,0)--(7.7,-0.5)--(8.3,-0.5)--cycle;\node[anchor=north]at(8,-0.5){mean 8};
+\foreach\x in{4,7,9,13}\node[anchor=north,font=\scriptsize]at(\x,-0.02){\x};
+\end{tikzpicture}
+\caption{Put equal weights on a ruler at the data values. It balances at the mean.}\label{fig:29bal}
+\end{figure}
+
+The mean is the balance point of the data. The distances to it on the left are $4+1+1=6$, and on the right $1+5=6$. A single value far out has a long lever, and it moves the balance point a lot. In the cafe,
+\[\text{mean}=\frac{10\cdot50{,}000+1{,}000{,}000{,}000}{11}\approx90{,}950{,}000,\]
+while the sixth of the eleven values, the median, is still 50,000.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}L{28mm}L{52mm}L{58mm}@{}}\toprule
+Average & Good for & Weakness\\\midrule
+mean & totals, and fair shares & extreme values pull it\\[2pt]
+median & what is typical when values are lopsided, such as incomes or house prices & ignores how far away the others are\\[2pt]
+mode & categories, or the most popular size & may be far from the center\\\bottomrule
+\end{tabular}
+\caption{Which average answers your question?}
+\end{table}
+
+\begin{example}{From a table}
+In a class of 20, 4 students have no siblings, 9 have one, 5 have two and 2 have three. Find the three averages.
+
+\solution
+\step{Mean} The total is $4\cdot0+9\cdot1+5\cdot2+2\cdot3=25$ siblings, so the mean is $\frac{25}{20}=1.25$.
+
+\step{Median} The 10th and 11th values in order are both 1, since the first 4 are 0 and the next 9 are 1. The median is 1.
+
+\step{Mode} The most common value is 1.
+\end{example}
+
+\begin{mistake}
+Don't average averages. If a class of 10 has a mean of 60 points and a class of 30 has a mean of 80, all 40 together have $\frac{10\cdot60+30\cdot80}{40}=75$, not 70. The larger group counts more.
+\end{mistake}
+
+\quickq{A company says that the mean salary of its workers is 57,000 dollars. Can it be that nearly all of them earn less than that?}
+
+\section{Range and quartiles}
+
+\keyidea{The center isn't enough. The range is the distance from the smallest to the largest value, and the interquartile range is the length of the middle half.}
+
+Two towns can both have a mean temperature of $15\dg$C, one with $13\dg$ to $17\dg$ all year and the other with $-10\dg$ in winter and $40\dg$ in summer. You would pack differently.
+
+\begin{definition}{Measures of spread}
+Put the data in order.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item The \term{range} is the largest value minus the smallest.
+\item The median cuts the data into a lower and an upper half. (With an odd number of values, leave the median itself out of both.) The median of the lower half is the \term{lower quartile} $Q_1$, and that of the upper half is the \term{upper quartile} $Q_3$.
+\item The \term{interquartile range} is $\text{IQR}=Q_3-Q_1$.
+\end{itemize}
+\end{definition}
+
+So about a quarter of the data lie below $Q_1$, a quarter above $Q_3$, and the middle half in between. (Computer programs use slightly different rules for quartiles, so they can differ a little from yours.)
+
+\begin{example}{The way to school}
+Twenty students wrote down how many minutes they need to get to school:
+\begin{center}5, 8, 10, 10, 12, 14, 15, 15, 16, 18, 20, 20, 22, 25, 25, 28, 30, 35, 45, 60.\end{center}
+Find the median, the quartiles, the range and the interquartile range.
+
+\solution
+\step{Median} The 10th and 11th values are 18 and 20, so the median is 19.
+
+\step{Quartiles} The lower ten values have 12 and 14 in the middle, so $Q_1=13$. The upper ten have 25 and 28, so $Q_3=26.5$.
+
+\step{Spread} The range is $60-5=55$, and $\text{IQR}=26.5-13=13.5$.
+\end{example}
+
+The range depends on just two values, the most extreme ones. If the student with 60 minutes moves closer, the range changes a lot and the IQR stays the same. A value far away from the rest is an \term{outlier}. A common rule of thumb calls a value an outlier if it lies more than $1.5\cdot\text{IQR}$ below $Q_1$ or above $Q_3$. Here that border is $26.5+20.25=46.75$, so the 60 is one.
+
+An outlier may be a typing error, or it may be the most interesting value of all. Look into it before you throw it away.
+
+\quickq{Every value in a data set is increased by 10. What happens to the mean, the median and the range?}
+
+\section{Histograms and box plots}
+
+\keyidea{A histogram shows the shape of the data. A box plot shows five numbers and is made for comparing.}
+
+To draw a \term{histogram}, divide the number line into intervals of equal width, count the values in each, and draw a bar over it with this height. The bars touch, because the intervals do. A \term{box plot} shows the smallest value, $Q_1$, the median, $Q_3$ and the largest value. The box is the middle half.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=1.35mm,y=4mm]
+\foreach\y in{2,4,6,8}{\draw[mbgrid](0,\y)--(72,\y);\node[anchor=east,font=\scriptsize]at(0,\y){\y};}
+\foreach\x/\h in{0/2,10/8,20/6,30/2,40/1,60/1}\draw[shape fill](\x,0)rectangle(\x+10,\h);
+\draw[-latex](0,0)--(74,0);\draw[-latex](0,0)--(0,9.4)node[anchor=south]{students};
+\foreach\x in{0,10,...,70}{\draw(\x,0)--(\x,-0.2);\node[anchor=north,font=\scriptsize]at(\x,-0.1){\x};}\node[anchor=west]at(74.5,0){min};
+\begin{scope}[yshift=-15mm]
+\draw[main](5,0)--(13,0)(26.5,0)--(60,0);\draw[main](5,-0.5)--(5,0.5)(60,-0.5)--(60,0.5);\draw[shape fill](13,-0.9)rectangle(26.5,0.9);\draw[main,line width=1.6pt](19,-0.9)--(19,0.9);
+\foreach\x/\t in{5/5,13/13,19/19,26.5/26.5,60/60}\node[anchor=north,font=\scriptsize]at(\x,-1){\t};
+\end{scope}
+\end{tikzpicture}
+\caption{The twenty travel times as a histogram and as a box plot on the same scale. A value on a border, such as 10 or 20, is counted in the interval to its right.}\label{fig:29hist}
+\end{figure}
+
+The histogram shows at a glance that most students need between 10 and 30 minutes and that a tail reaches far to the right. Such data are called \emph{skewed}. The mean, 21.65, is larger than the median, 19, because the tail pulls it.
+
+In the box plot, each of the four parts contains about a quarter of the students. A long part doesn't mean many values. It means that the same number of values is spread more thinly.
+
+\begin{mistake}
+``The right whisker is the longest, so most students are there.'' It's the reverse. Five students lie between 26.5 and 60 minutes, and just as many between 13 and 19.
+\end{mistake}
+
+The width of the intervals matters. With one interval from 0 to 70 you see nothing, and with intervals of one minute you see only a row of small spikes. Try two or three widths before you decide.
+
+\quickq{In a box plot the median lies very close to the left end of the box. What does that say about the data?}
+
+\section{Graphs that mislead}
+
+\keyidea{Read the axes before you read the picture. A graph can show true numbers and still give a false impression.}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[width=62mm,height=52mm,ybar,bar width=9mm,ymin=96,ymax=103,xmin=0.4,xmax=2.6,xtick={1,2},xticklabels={last year,this year},ytick={96,98,...,102},ticklabel style={font=\scriptsize},axis lines=left,title={\small Sales explode!},ylabel={thousand},ylabel style={font=\scriptsize}]
+\addplot[fill=mbmid!75,draw=mbblue,thick]coordinates{(1,98)(2,102)};
+\end{axis}
+\begin{axis}[xshift=74mm,width=62mm,height=52mm,ybar,bar width=9mm,ymin=0,ymax=120,xmin=0.4,xmax=2.6,xtick={1,2},xticklabels={last year,this year},ytick={0,20,...,100},ticklabel style={font=\scriptsize},axis lines=left,title={\small Sales up by 4\%},ylabel={thousand},ylabel style={font=\scriptsize}]
+\addplot[fill=mbmid!75,draw=mbblue,thick]coordinates{(1,98)(2,102)};
+\end{axis}
+\end{tikzpicture}
+\caption{The same two numbers, 98 and 102. On the left the axis starts at 96, and one bar looks three times as high as the other.}\label{fig:29mis}
+\end{figure}
+
+The usual tricks, whether on purpose or by accident, are these.
+
+\begin{itemize}
+\item \textbf{A cut axis.} The length of a bar stands for its value, so bars have to start at 0. A line graph may start elsewhere, since it shows change, but it should say so.
+\item \textbf{Pictures that grow in two directions.} To show twice as much money, someone draws a coin twice as wide. It covers four times the area (Chapter 7), and that is what the eye sees.
+\item \textbf{A chosen window.} A price that has fallen for ten years looks healthy if you show only the last three months.
+\item \textbf{Missing totals.} ``Most accidents happen near home'' says little if most driving is done near home.
+\item \textbf{A cause that isn't shown.} In summer, both ice cream sales and swimming accidents go up. Neither causes the other, since both follow the weather.
+\end{itemize}
+
+When a graph surprises you, ask four questions. Where does the axis start? What was counted? Out of how many? What has been left out?
+
+\quickq{A bar chart shows two values, 50 and 60, with an axis that starts at 40. How many times as high does the second bar look, and how many times as large is the second value?}
+
+\section{Comparing two groups}
+
+\keyidea{Compare the centers, then the spreads, then the shapes, and ask how large the difference is compared with the spread.}
+
+\begin{example}{Which battery?}
+Eight batteries of brand A and eight of brand B were tested in the same lamp. They lasted this many hours:
+\begin{center}
+A: 18, 19, 20, 20, 21, 21, 22, 23\qquad B: 12, 16, 19, 21, 22, 24, 26, 28
+\end{center}
+Which brand would you buy?
+
+\begin{center}
+\begin{tikzpicture}[fig,x=5mm,y=5mm]
+\draw[-latex](10,-1.2)--(30.5,-1.2)node[anchor=west]{hours};\foreach\x in{10,12,...,28}{\draw(\x,-1.2)--(\x,-1.4);\node[anchor=north,font=\scriptsize]at(\x,-1.35){\x};}
+\draw[main](18,2)--(19.5,2)(21.5,2)--(23,2)(18,1.7)--(18,2.3)(23,1.7)--(23,2.3);\draw[shape fill](19.5,1.4)rectangle(21.5,2.6);\draw[main,line width=1.6pt](20.5,1.4)--(20.5,2.6);\node at(9,2){A};
+\draw[main](12,0)--(17.5,0)(25,0)--(28,0)(12,-0.3)--(12,0.3)(28,-0.3)--(28,0.3);\draw[shape two](17.5,-0.6)rectangle(25,0.6);\draw[main,line width=1.6pt](21.5,-0.6)--(21.5,0.6);\node at(9,0){B};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Centers} The means are 20.5 for A and 21 for B, and the medians 20.5 and 21.5. B is slightly ahead.
+
+\step{Spreads} The interquartile ranges are $21.5-19.5=2$ for A and $25-17.5=7.5$ for B. A is far more predictable.
+
+\step{Decide} It depends on the use. For a radio, where only the total matters, B lasts a little longer on average. For a smoke alarm or a trip into a cave, the battery that never fails early is better, and that is A.
+\end{example}
+
+Would the result be the same with sixteen other batteries? A difference of half an hour between the means is small compared with the spread within brand B, so it could easily be luck. A difference as large as the boxes themselves would be hard to explain by luck. How to put a number on ``could be luck'' is the subject of Volume 6 and, later, of Volume 19.
+
+If the groups have different sizes, compare percentages and not counts. And check that the groups are alike in everything else. If the people who drink a certain tea live longer, they may also be richer, or smoke less.
+
+\quickq{Two classes have the same mean on a test. What else would you want to know before you say that they did equally well?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{44mm}L{100mm}@{}}\toprule
+Tool & What it tells you\\\midrule
+random sample & Lets a few speak for all. A large biased sample doesn't.\\[2pt]
+mean & Total divided by number, the balance point. Outliers pull it.\\[2pt]
+median & Middle value. Outliers hardly move it.\\[2pt]
+range, IQR & Full spread, and spread of the middle half.\\[2pt]
+histogram & Shape: peaks, tails, gaps.\\[2pt]
+box plot & Smallest value, $Q_1$, median, $Q_3$, largest value. Good for comparing.\\[2pt]
+reading a graph & Where does the axis start? What was counted, and out of how many?\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find the mean, the median, the mode and the range.
+\begin{rowparts}\item 6, 2, 9, 2, 11 \item 5, 8, 8, 3, 10, 2\end{rowparts}\end{problem}
+
+\begin{problem}Find the median, the quartiles and the interquartile range of 2, 3, 5, 6, 8, 9, 11, 16. Then draw the box plot.\end{problem}
+
+\begin{problem}To find out how often the people of a town exercise, somebody asks 50 visitors as they leave a gym. What are the population and the sample? Why is the result useless?\end{problem}
+
+\begin{problem}Which average is the most useful?
+\begin{parts}\item A shoe shop wants to know which size to order most of. \item You want to know what a normal house costs in a city with a few palaces. \item You know the average amount one guest eats and want to buy food for 200.\end{parts}\end{problem}
+
+\begin{problem}Five numbers have the mean 12. Four of them are 8, 10, 13 and 15. What is the fifth?\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item Half of all values always lie below the mean. \item If every value is doubled, the range doubles. \item The median is always one of the values. \item A sample of 10,000 people is always better than a sample of 100.\end{parts}\end{problem}
+
+\begin{problem}Numerical or categorical?
+\begin{rowparts}\item blood type \item body height \item postal code \item number of pets\end{rowparts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}After nine tests Yuna's mean is 78 points. How many points does she need on the tenth test to bring the mean up to 80?\end{problem}
+
+\begin{problem}A class of 20 students has a mean of 70 points, and a class of 30 has a mean of 80. What is the mean of all 50? Why is it closer to 80?\end{problem}
+
+\begin{problem}The box plot shows how many books the students of a school read in a year.
+\begin{center}\begin{tikzpicture}[fig,x=3.6mm,y=5mm]
+\draw[-latex](0,-1.2)--(28,-1.2)node[anchor=west]{books};\foreach\x in{0,5,...,25}{\draw(\x,-1.2)--(\x,-1.4);\node[anchor=north,font=\scriptsize]at(\x,-1.35){\x};}
+\draw[main](3,0)--(8,0)(14,0)--(25,0)(3,-0.3)--(3,0.3)(25,-0.3)--(25,0.3);\draw[shape fill](8,-0.6)rectangle(14,0.6);\draw[main,line width=1.6pt](12,-0.6)--(12,0.6);
+\foreach\x in{3,8,12,14,25}\node[anchor=south,font=\scriptsize]at(\x,0.6){\x};
+\end{tikzpicture}\end{center}
+\begin{parts}\item Which part of the students read more than 14 books? Fewer than 12? \item Is the student with 25 books an outlier by the rule of Section 9.3? \item Can you find the mean from this plot?\end{parts}\end{problem}
+
+\begin{problem}The histogram shows the ages of the people at a swimming pool.
+\begin{center}\begin{tikzpicture}[fig,x=1.2mm,y=1.6mm]
+\foreach\y in{5,10,15}{\draw[mbgrid](0,\y)--(60,\y);\node[anchor=east,font=\scriptsize]at(0,\y){\y};}
+\foreach\x/\h in{0/12,10/18,20/7,30/14,40/6,50/3}\draw[shape fill](\x,0)rectangle(\x+10,\h);
+\draw[-latex](0,0)--(64,0)node[anchor=west]{age};\draw[-latex](0,0)--(0,21)node[anchor=south]{people};\foreach\x in{0,10,...,60}\node[anchor=north,font=\scriptsize]at(\x,-0.1){\x};
+\end{tikzpicture}\end{center}
+\begin{parts}\item How many people are there? \item What percent are younger than 20? \item In which interval does the median lie? \item Why are there two peaks? Suggest a reason.\end{parts}\end{problem}
+
+\begin{problem}In a small company nine workers earn 30,000 dollars each a year, and the owner takes 300,000. Find the mean and the median. The owner writes in an advertisement, ``Our people earn 57,000 on average.'' Is that true? Is it honest?\end{problem}
+
+\begin{problem}A bar chart compares two products with 98 and 102 points, and its axis starts at 96. How many times as high does the second bar look? By how many percent is the second value really larger?\end{problem}
+
+\begin{problem}To show that twice as many houses were built this year, a newspaper draws a house twice as wide and twice as high next to the old one. What impression does it give? By what factor should the width and the height grow, so that the area is right?\end{problem}
+
+\begin{problem}Two bus lines had these delays, in minutes, on eight days.
+\begin{center}Line 1: 2, 3, 3, 4, 4, 5, 5, 6\qquad Line 2: 0, 0, 1, 1, 2, 3, 10, 15\end{center}
+\begin{parts}\item Find the mean, the median and the interquartile range of each. \item Which line would you take on the day of an important exam? Which one on normal days?\end{parts}\end{problem}
+
+\begin{problem}To estimate how many fish live in a lake, you catch 60, mark them and put them back. A week later you catch 80, and 12 of them carry the mark. About how many fish are there? What do you have to assume?\end{problem}
+
+\begin{problem}Find five whole numbers with the mean 6, the median 5, the mode 3 and the range 7. Is there more than one solution?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Take the data 1, 2, 3, 4 and a fifth number $x$ that you can choose.
+\begin{parts}\item How does the mean change as $x$ grows from 0 to 100? \item How does the median change? What are its smallest and its largest possible values? \item Explain with this example why the median is called \emph{robust}.\end{parts}\end{problem}
+
+\begin{problem}Make data that fool a summary.
+\begin{parts}\item Find two sets of five numbers with the same mean and the same median, one with a range of 2 and one with a range of 20. \item Find two sets of eight numbers with the same box plot, one with all inner values spread evenly and one with a big gap in the middle of the box. \item What do these examples tell you about summaries?\end{parts}\end{problem}
+
+\begin{problem}Plan and carry out a small survey in your school, for example on sleep, travel or screen time.
+\begin{parts}\item Write down the question, the population and how you choose the sample. Test your question on a friend. \item Show the data in a histogram and a box plot, and write two sentences about center, spread and shape. \item Name one way in which your sample might be biased.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Two hospitals treated easy and difficult cases of the same illness.
+\begin{center}\small\begin{tabular}{@{}lcc@{}}\toprule
+ & Hospital A & Hospital B\\\midrule
+easy cases, cured & 95 of 100 & 270 of 300\\
+difficult cases, cured & 210 of 300 & 60 of 100\\\bottomrule
+\end{tabular}\end{center}
+Which hospital has the better rate for easy cases, for difficult cases, and for all cases together? How is that possible, and where would you go?\end{starproblem}
+
+\begin{starproblem}Group A has a higher mean than group B. One member moves from A to B, and afterward \emph{both} means are higher than before.
+\begin{parts}\item Give an example with numbers. \item For which members of A does this happen? Prove it. \item A doctor finds a new, more sensitive test and moves some patients from the group ``healthy'' to the group ``ill''. Suddenly the average health in both groups is better. Has anyone been cured?\end{parts}\end{starproblem}
+
+\begin{starproblem}A school has three courses, with 10, 20 and 60 students. The principal says, ``Our average course has 30 students.'' You ask all 90 students how many are in their course and take the mean of the answers.
+\begin{parts}\item What do you get? \item Explain in words why it is larger. \item Show for two courses with $a$ and $b$ students that the students' mean is never smaller than $\frac{a+b}2$. When are they equal?\end{parts}\end{starproblem}
+
+\begin{starproblem}Ten whole numbers between 0 and 100 have the mean 50. What is the largest possible median?\end{starproblem}
+
+\begin{starproblem}The taxis of a city are numbered 1, 2, 3 and so on, up to an unknown number $N$. You happen to see the taxis 19, 40, 42, 60 and 68.
+\begin{parts}\item Why is 68 probably too small as an estimate for $N$? \item Twice the mean of the numbers is another estimate. Why is that reasonable, and what is strange about it here? \item The five numbers leave gaps: below 19, between 19 and 40, and so on. Use the average gap to estimate how far $N$ lies above 68. (In the Second World War, serial numbers on captured tanks were used in this way, with great success.)\end{parts}\end{starproblem}
+\countproblems

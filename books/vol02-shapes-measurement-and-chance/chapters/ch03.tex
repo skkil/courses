@@ -1,0 +1,360 @@
+\chapter{Quadrilaterals and Polygons}
+
+\begin{opening}
+Bees build their honeycombs from regular hexagons. Bathroom floors are covered with squares, sometimes with hexagons or triangles, and never with regular pentagons. What do the hexagon, the square and the triangle have that the pentagon doesn't?
+\end{opening}
+
+\bigpicture
+
+The answer is in the angles. Around any point of a floor the tiles must add up to a full turn, $360\dg$. Three hexagons do, since each brings $120\dg$, and so do four squares and six equilateral triangles. A regular pentagon has angles of $108\dg$. Three of them leave a gap, and four don't fit.
+
+So we need the angles of polygons, and there is one trick for that: cut the polygon into triangles. Almost everything about shapes with straight sides comes from this, because Chapter 2 told us all about triangles. The same trick proves the properties of parallelograms.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[shift={(0,0)}]\foreach\k in{0,...,5}\draw[shape fill](0,0)--(60*\k:1.05)--(60*\k+60:1.05)--cycle;\node at(0,-1.75){$6\cdot60\dg=360\dg$};\end{scope}
+\begin{scope}[shift={(3.6,0)}]\foreach\x in{-1,0}\foreach\y in{-1,0}\draw[shape fill](0.95*\x,0.95*\y)rectangle +(0.95,0.95);\node at(0,-1.75){$4\cdot90\dg=360\dg$};\end{scope}
+\begin{scope}[shift={(7.2,0)}]\foreach\k in{0,1,2}{\draw[shape fill,shift={(120*\k+90:0.7)}](30:0.7)--(90:0.7)--(150:0.7)--(210:0.7)--(270:0.7)--(330:0.7)--cycle;}\node at(0,-1.75){$3\cdot120\dg=360\dg$};\end{scope}
+\begin{scope}[shift={(10.9,0)}]
+\foreach\k in{0,1,2}{\begin{scope}[rotate=108*\k+18]\draw[shape fill](0,0)--(0:0.82)--($(0:0.82)+(72:0.82)$)--($(108:0.82)+(36:0.82)$)--(108:0.82)--cycle;\end{scope}}
+\node at(0,-1.75){$3\cdot108\dg=324\dg$};\end{scope}
+\end{tikzpicture}
+\caption{Triangles, squares and hexagons close up around a point. Three pentagons leave a gap of $36\dg$.}\label{fig:23tiles}
+\end{figure}
+
+\section{Families of quadrilaterals}
+
+\keyidea{Quadrilaterals are sorted by their parallel sides, equal sides and right angles. The families contain one another: every square is a rectangle, and every rectangle is a parallelogram.}
+
+A \term{polygon} is a flat closed figure whose boundary is made of segments, its \emph{sides}, that meet only at their ends. The points where they meet are the \emph{vertices}, or corners. A polygon with four sides is a \term{quadrilateral}. A \term{diagonal} joins two vertices that aren't neighbors.
+
+\begin{definition}{Special quadrilaterals}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \term[trapezoid]{Trapezoid}: at least one pair of parallel sides.
+\item \term[parallelogram]{Parallelogram}: two pairs of parallel sides.
+\item \term[rectangle]{Rectangle}: four right angles.
+\item \term[rhombus]{Rhombus}: four equal sides.
+\item \term[square]{Square}: four right angles and four equal sides.
+\item \term[kite]{Kite}: the four sides form two separate pairs of equal neighbors.
+\end{itemize}
+\end{definition}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.92]
+\newcommand{\lab}[3]{\node[align=center,font=\small]at(#1,#2){#3};}
+\draw[shape fill](0,3.4)--(1.7,3.4)--(1.3,4.3)--(0.4,4.3)--cycle;\lab{0.85}{3.1}{trapezoid}
+\draw[shape fill](4.3,3.4)--(5.8,3.4)--(6.25,4.3)--(4.75,4.3)--cycle;\lab{5.2}{3.1}{parallelogram}
+\draw[shape fill](9,4.45)--(9.65,4.0)--(9,3.3)--(8.35,4.0)--cycle;\lab{9}{3.0}{kite}
+\draw[shape fill](2.9,0.85)rectangle(4.5,1.7);\lab{3.7}{0.55}{rectangle}
+\draw[shape fill](7.1,0.7)--(7.85,1.25)--(7.1,1.8)--(6.35,1.25)--cycle;\lab{7.1}{0.4}{rhombus}
+\draw[shape fill](4.95,-1.75)rectangle(5.85,-0.85);\lab{5.4}{-2.05}{square}
+\draw[maparrow](3.9,3.85)--(2.1,3.85);\draw[maparrow](4.0,2.1)--(4.85,2.75);\draw[maparrow](6.75,2.15)--(5.6,2.75);\draw[maparrow](7.55,2.05)--(8.5,2.75);\draw[maparrow](4.95,-0.55)--(4.1,0.2);\draw[maparrow](5.85,-0.55)--(6.7,0.1);
+\end{tikzpicture}
+\caption{Each arrow means ``is a kind of''. Follow the arrows up from the square: it has every property of all the others.}\label{fig:23family}
+\end{figure}
+
+This is why families save work. Prove something for parallelograms, and it holds for rectangles, rhombuses and squares as well. (Some books say that a trapezoid has \emph{exactly} one pair of parallel sides. Then a parallelogram isn't a trapezoid. Check which rule a book uses.)
+
+\begin{mistake}
+``A square isn't a rectangle, because its sides are all equal.'' A rectangle needs four right angles, and a square has them. What it has in addition doesn't take it out of the family, just as a poodle is still a dog.
+\end{mistake}
+
+\quickq{Is every rhombus a kite? Is every kite a rhombus?}
+
+\section{Properties of parallelograms}
+
+\keyidea{In a parallelogram, opposite sides are equal, opposite angles are equal, and the diagonals cut each other in half. Each of these also works as a test.}
+
+\begin{theorem}{Parallelograms}\index{parallelogram!properties}
+In every parallelogram
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item opposite sides are equal,
+\item opposite angles are equal, and neighboring angles add up to $180\dg$,
+\item the diagonals bisect each other.
+\end{enumerate}
+The other way around, a quadrilateral is a parallelogram if its opposite sides are equal, or its opposite angles are equal, or its diagonals bisect each other, or if one pair of opposite sides is both parallel and equal.
+\end{theorem}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(B)at(3.2,0);\coordinate(C)at(4.1,1.7);\coordinate(D)at(0.9,1.7);
+\pic[ang,angle radius=9mm]{angle=B--A--C};\pic[ang,angle radius=9mm]{angle=D--C--A};\pic[ang,fill=white,angle radius=7mm]{angle=A--C--B};\pic[ang,fill=white,angle radius=7mm]{angle=C--A--D};
+\draw[main](A)--(B)--(C)--(D)--cycle;\draw[main](A)--(C);
+\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};\node[anchor=south west]at(C){$C$};\node[anchor=south east]at(D){$D$};
+\begin{scope}[xshift=68mm]
+\coordinate(A)at(0,0);\coordinate(B)at(3.2,0);\coordinate(C)at(4.1,1.7);\coordinate(D)at(0.9,1.7);\coordinate(M)at(2.05,0.85);
+\draw[main](A)--(B)--(C)--(D)--cycle;\draw[other](A)--(C)(B)--(D);\fill[mbblue](M)circle(1.4pt);
+\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};\node[anchor=south west]at(C){$C$};\node[anchor=south east]at(D){$D$};\node[anchor=north]at(M)[yshift=-1mm]{$M$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a diagonal makes two congruent triangles. Right: the diagonals halve each other.}
+\end{figure}
+
+\begin{proof}
+Draw the diagonal $AC$. The marked angles are equal in pairs, because they are alternate angles at two pairs of parallel lines, and $AC$ is shared. By ASA, $\triangle ABC\cong\triangle CDA$. So $AB=CD$, $BC=DA$ and $\angle B=\angle D$, and the angles at $A$ and $C$ are equal since both are the sum of the two marked angles. Extend $AB$ beyond $B$. The angle next to $\angle B$ corresponds to $\angle A$, because $AD\parallel BC$, so $\angle A+\angle B=180\dg$. For the diagonals, $\triangle ABM\cong\triangle CDM$ by ASA, with $AB=CD$ and two pairs of alternate angles. So $AM=CM$ and $BM=DM$.
+\end{proof}
+
+For the reverse statements about sides, use the same two triangles. If the diagonals bisect each other, Example~\ref{ex:22halve} gives a pair of opposite sides that are equal and parallel. If opposite angles are equal, neighboring angles add up to half of $360\dg$ (see the next section), and so opposite sides are parallel.
+
+The special members of the family can be recognized by their diagonals. A parallelogram whose diagonals are \emph{equally long} is a rectangle, and one whose diagonals are \emph{perpendicular} is a rhombus. Carpenters use the first test. To see whether a door frame is truly rectangular, they check that opposite sides are equal and then compare the two diagonals.
+
+\begin{example}{A desk lamp}
+The arm of a lamp is made of two equal parallel rods, joined at the ends by two equal short bars. The bar at the bottom is fixed to the desk and stands upright. Why does the bar at the top, which holds the lamp, stay upright however you move the arm?
+
+\solution
+\step{Name the figure} The four pieces make a quadrilateral. Its opposite sides are equal, since the rods have the same length and the bars have the same length.
+
+\step{Use the test} So it is a parallelogram in every position of the arm.
+
+\step{Conclude} The top bar is parallel to the bottom bar, and the bottom bar is always upright.
+\end{example}
+
+\quickq{One angle of a parallelogram is $65\dg$. What are the others?}
+
+\section{Angle sums in polygons}
+
+\keyidea{A polygon with $n$ sides splits into $n-2$ triangles, so its angles add up to $(n-2)\cdot180\dg$.}
+
+From one corner of a hexagon you can draw diagonals to three others, and they cut it into four triangles. All the corners of these triangles together make up the angles of the hexagon, so the sum is $4\cdot180\dg=720\dg$.
+
+\begin{property}{Angle sum of a polygon}\index{angle sum!of a polygon}
+The angles of a polygon with $n$ sides add up to $(n-2)\cdot180\dg$.
+\end{property}
+
+A polygon with $n$ sides is called an $n$-gon. A polygon is \term[convex polygon]{convex} if all its angles are less than $180\dg$, so that it has no dents. In a convex polygon the diagonals from any corner do the job. If there is a dent, some diagonals run outside, but it can still be cut into $n-2$ triangles, and the sum is the same.
+
+There is also a view from outside. Walk once around a convex polygon. At each corner you turn by the \emph{exterior angle}, which is what the inner angle lacks to $180\dg$. When you are back at the start and facing as you did at the beginning, you have turned through exactly one full turn.
+
+\begin{property}{Exterior angles}
+The exterior angles of a convex polygon, one at each corner, add up to $360\dg$, however many sides it has.
+\end{property}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\foreach\k/\a/\r in{1/10/1.35,2/75/1.5,3/130/1.35,4/185/1.5,5/245/1.35,6/315/1.5}\coordinate(P\k)at(\a:\r);
+\draw[shape fill](P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;\draw[main](P4)--(P1)(P4)--(P2)(P4)--(P6);
+\begin{scope}[xshift=62mm]
+\foreach\k/\a/\r in{1/-60/1.3,2/15/1.4,3/90/1.25,4/150/1.4,5/235/1.35}\coordinate(Q\k)at(\a:\r);
+\foreach\i/\j/\k in{1/2/3,2/3/4,3/4/5,4/5/1,5/1/2}{\coordinate(E)at($(Q\j)!-0.85cm!(Q\i)$);\pic[ang,angle radius=4.5mm]{angle=E--Q\j--Q\k};\draw[helper,-latex](Q\j)--(E);}
+\draw[main](Q1)--(Q2)--(Q3)--(Q4)--(Q5)--cycle;
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a hexagon is four triangles. Right: going around a pentagon, you turn through the marked angles.}
+\end{figure}
+
+\begin{example}{A missing angle}
+Four angles of a pentagon are $90\dg$, $90\dg$, $120\dg$ and $130\dg$. Find the fifth.
+
+\solution
+\step{Find the sum} A pentagon has $3\cdot180\dg=540\dg$.
+
+\step{Take away the known ones} $540\dg-430\dg=110\dg$.
+
+\checkit The exterior angles are $90$, $90$, 60, 50 and 70 degrees, and their sum is 360.
+\end{example}
+
+\quickq{How many sides does a polygon have if its angles add up to $1{,}260\dg$?}
+
+\section{Regular polygons}
+
+\keyidea{In a regular polygon all sides and all angles are equal. Each exterior angle is $\frac{360\dg}n$, and that is the quick way to the inner angle.}
+
+\begin{definition}{Regular polygon}
+A convex polygon is \term[regular polygon]{regular} if all its sides are equal and all its angles are equal.
+\end{definition}
+
+Both conditions are needed. A rhombus has equal sides but not always equal angles, and a rectangle the reverse. A regular polygon with three sides is an equilateral triangle, and one with four is a square.
+
+Since the $n$ equal exterior angles add up to $360\dg$, each inner angle is $180\dg-\frac{360\dg}n$.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+Sides $n$ & 3 & 4 & 5 & 6 & 8 & 9 & 10 & 12\\\midrule
+Exterior angle & $120\dg$ & $90\dg$ & $72\dg$ & $60\dg$ & $45\dg$ & $40\dg$ & $36\dg$ & $30\dg$\\
+Inner angle & $60\dg$ & $90\dg$ & $108\dg$ & $120\dg$ & $135\dg$ & $140\dg$ & $144\dg$ & $150\dg$\\\bottomrule
+\end{tabular}
+\caption{Angles of regular polygons. The more sides, the closer the inner angle comes to $180\dg$.}\label{tab:23reg}
+\end{table}
+
+Every regular polygon has a center that is equally far from all its corners, so it fits in a circle. That gives a way to draw it: divide the full turn at the center into $n$ equal angles. For the hexagon these are $60\dg$, and the triangles at the center are equilateral. So the side of a regular hexagon equals the radius of its circle, and you can step the compass around the circle exactly six times.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\draw[mbmid](0,0)circle(1.4);\draw[shape fill](0:1.4)foreach\k in{60,120,...,300}{--(\k:1.4)}--cycle;\foreach\k in{0,60,120}\draw[helper](\k:1.4)--(\k+180:1.4);
+\foreach\k in{0,60,...,300}\fill[mbblue](\k:1.4)circle(1.4pt);
+\draw[mbmid](0:1.4)++(105:1.4)arc(105:135:1.4);\draw[mbmid](60:1.4)++(165:1.4)arc(165:195:1.4);
+\begin{scope}[xshift=52mm]\draw[mbmid](0,0)circle(1.4);\draw[shape fill](90:1.4)foreach\k in{162,234,306,378}{--(\k:1.4)}--cycle;\coordinate(O)at(0,0);\coordinate(A)at(18:1.4);\coordinate(B)at(90:1.4);\pic[ang,"$72\dg$"]{angle=A--O--B};\draw[helper](A)--(O)--(B);\end{scope}
+\begin{scope}[xshift=104mm]\draw[mbmid](0,0)circle(1.4);\draw[shape fill](22.5:1.4)foreach\k in{67.5,112.5,...,337.5}{--(\k:1.4)}--cycle;\coordinate(O)at(0,0);\coordinate(A)at(22.5:1.4);\coordinate(B)at(67.5:1.4);\pic[ang,"$45\dg$"]{angle=A--O--B};\draw[helper](A)--(O)--(B);\end{scope}
+\end{tikzpicture}
+\caption{Regular polygons in a circle. For the hexagon, the compass keeps the opening of the radius.}
+\end{figure}
+
+\quickq{Each angle of a regular polygon is $156\dg$. How many sides does it have?}
+
+\section{Which shapes tile a floor}
+
+\keyidea{Tiles that meet at a point must fill exactly $360\dg$ there. Among regular polygons of one kind, only triangles, squares and hexagons can do that.}
+
+A \term{tiling} covers the plane with shapes, without gaps and without overlaps.
+
+\begin{theorem}{Tilings with one regular polygon}
+If a tiling uses copies of one regular polygon that meet corner to corner, the polygon is an equilateral triangle, a square or a regular hexagon.
+\end{theorem}
+\begin{proof}
+At least three tiles meet at each corner, so the inner angle can't be more than $120\dg$. The inner angle grows with the number of sides and is $120\dg$ for six, so that leaves 3, 4, 5 or 6 sides. The angle must also divide $360\dg$. For $60\dg$, $90\dg$ and $120\dg$ it does, but $360\div108$ isn't a whole number, so the pentagon is out.
+\end{proof}
+
+That answers the opening question. For the bees there is one more consideration, since squares or triangles would tile as well. Of all ways to divide a plane into cells of equal area, the hexagons need the least wall, and so the least wax. People believed this for some two thousand years before Thomas Hales proved it in 1999. In Chapter 4 you can compare the three shapes yourself.
+
+\begin{property}{Any triangle and any quadrilateral}
+Copies of one triangle, whatever its shape, always tile the plane, and so do copies of one quadrilateral.
+\end{property}
+
+For a triangle, put two copies together to make a parallelogram, and parallelograms can be lined up in strips. For a quadrilateral, turn a copy by half a turn around the middle of each side and go on. At each corner of the tiling the four different angles of the quadrilateral meet, and their sum is $360\dg$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.62]
+\begin{scope}
+\clip(-0.2,-0.1)rectangle(6.6,3.9);
+\foreach\i in{-3,...,4}\foreach\j in{0,...,2}{\begin{scope}[shift={($\i*(2,0)+\j*(0.7,1.3)$)}]\draw[shape fill,thin](0,0)--(2,0)--(0.7,1.3)--cycle;\draw[shape two,thin](2,0)--(2.7,1.3)--(0.7,1.3)--cycle;\end{scope}}
+\end{scope}
+\begin{scope}[xshift=88mm]
+\clip(-0.2,-0.1)rectangle(6.6,3.9);
+\foreach\i in{-5,...,6}\foreach\j in{-5,...,6}{\begin{scope}[shift={($\i*(2.1,1.6)+\j*(1.4,-0.7)$)}]
+\draw[shape fill,thin](0,0)--(1.6,0.2)--(2.1,1.6)--(0.2,0.9)--cycle;
+\draw[shape two,thin](2.1,1.6)--(1.6,0.2)--(3.5,0.9)--(3.7,1.8)--cycle;\end{scope}}
+\end{scope}
+\begin{scope}[xshift=176mm]
+\clip(-0.2,-0.1)rectangle(6.6,3.9);
+\pgfmathsetmacro{\s}{0.9}\pgfmathsetmacro{\d}{\s*2.41421}\pgfmathsetmacro{\q}{\s*0.70711}
+\foreach\i in{-1,...,3}\foreach\j in{-1,...,2}{\begin{scope}[shift={(\i*\d,\j*\d)}]
+\draw[shape fill,thin](\q,0)--(\q+\s,0)--(\d,\q)--(\d,\q+\s)--(\q+\s,\d)--(\q,\d)--(0,\q+\s)--(0,\q)--cycle;
+\draw[shape two,thin](-\q,0)--(0,-\q)--(\q,0)--(0,\q)--cycle;\end{scope}}
+\end{scope}
+\end{tikzpicture}
+\caption{Any triangle tiles, any quadrilateral tiles, and regular octagons tile with a little help from squares.}\label{fig:23til}
+\end{figure}
+
+In the last pattern, two octagons and a square meet at each corner: $135\dg+135\dg+90\dg=360\dg$.
+
+All these patterns repeat: slide the whole floor by the right amount, and it lands on itself. In 2023 a group that included a hobby mathematician, David Smith, found a single shape with 13 sides, called ``the hat'', whose copies (some of them turned over) tile the plane but \emph{never} in a repeating pattern. Nobody had known if such a shape existed.
+
+\quickq{Three regular polygons with 4, 6 and 12 sides meet at a point. Do they fit?}
+
+\section{Symmetry in polygons}
+
+\keyidea{A figure has symmetry if some motion makes it land on itself. A regular $n$-gon has $n$ mirror lines and $n$ rotations.}
+
+A figure has \term{line symmetry} if folding along a line makes the two halves match. It has \term{rotational symmetry} if a turn by less than a full turn around some point makes it land on itself. The number of positions in one full turn in which it matches is the \emph{order} of the rotational symmetry. For a turn by $180\dg$ we also say \term{point symmetry}.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Figure & Mirror lines & Order of rotation\\\midrule
+isosceles trapezoid (equal slanted sides, not a parallelogram) & 1 & 1\\
+parallelogram (not a rectangle or rhombus) & 0 & 2\\
+rectangle (not a square) & 2 & 2\\
+rhombus (not a square) & 2 & 2\\
+square & 4 & 4\\
+regular $n$-gon & $n$ & $n$\\\bottomrule
+\end{tabular}
+\caption{Order 1 means that only the full turn brings the figure back.}\label{tab:23sym}
+\end{table}
+
+The mirror lines of a rhombus are its diagonals. The mirror lines of a rectangle run through the middles of opposite sides, and a diagonal of a rectangle isn't one unless it is a square. (Try it with a sheet of paper.)
+
+\begin{example}{Mirror lines of regular polygons}
+Where are the mirror lines of a regular pentagon and of a regular hexagon?
+
+\solution
+\step{Pentagon} Each line goes through a corner and the middle of the opposite side. There are 5 corners, so 5 lines.
+
+\step{Hexagon} Opposite a corner there is another corner. So there are 3 lines through pairs of opposite corners, and 3 more through the middles of opposite sides, 6 in all.
+\end{example}
+
+Symmetry also saves work in proofs. If a mirror line carries one side onto another, the two are equal, and you don't need congruent triangles. We used this in Chapter 1, when we folded the paper to find the middle of a segment. How symmetries can be combined and counted leads to group theory, in Volume 23.
+
+\quickq{Which capital letters of the alphabet have point symmetry but no mirror line?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{48mm}L{96mm}@{}}\toprule
+Fact & What it says\\\midrule
+families & A square is a rectangle and a rhombus, and both are parallelograms.\\[2pt]
+parallelogram & Opposite sides and angles are equal, and the diagonals bisect each other. These are also tests.\\[2pt]
+diagonals & Equal in a rectangle, perpendicular in a rhombus, both in a square.\\[2pt]
+angle sum of an $n$-gon & $(n-2)\cdot180\dg$. The exterior angles add up to $360\dg$.\\[2pt]
+regular $n$-gon & Exterior angle $\frac{360\dg}n$, inner angle $180\dg-\frac{360\dg}n$, $n$ mirror lines, $n$ rotations.\\[2pt]
+tilings & The angles at each corner add up to $360\dg$. Triangle, square and hexagon are the regular ones.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Name every kind of quadrilateral from Section 3.1 that must have the property.
+\begin{parts}\item four right angles \item four equal sides \item diagonals that bisect each other\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item Every rectangle is a parallelogram. \item Every parallelogram has a mirror line. \item A quadrilateral with four equal sides is a square. \item The diagonals of a square are equal and perpendicular.\end{parts}\end{problem}
+
+\begin{problem}Find the angle sum of a polygon with
+\begin{rowparts}\item 5 \item 8 \item 20 sides.\end{rowparts}\end{problem}
+
+\begin{problem}Find the inner angle of a regular polygon with
+\begin{rowparts}\item 15 \item 18 \item 24 sides.\end{rowparts}\end{problem}
+
+\begin{problem}In parallelogram $ABCD$, $AB=9$ cm, $BC=5$ cm and $\angle A=72\dg$. Find the other sides and angles.\end{problem}
+
+\begin{problem}How many mirror lines does each figure have, and what is its order of rotation?
+\begin{parts}\item an equilateral triangle \item a rectangle that isn't a square \item a regular octagon \item a kite that isn't a rhombus\end{parts}\end{problem}
+
+\begin{problem}Three angles of a quadrilateral are $80\dg$, $95\dg$ and $110\dg$. What is the fourth?\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}The diagonals of a parallelogram $ABCD$ meet at $M$. $AC=14$ cm and $BM=5$ cm. How long are $AM$ and $BD$? Can the parallelogram be a rectangle?\end{problem}
+
+\begin{problem}The angles of a quadrilateral are in the ratio $2:3:3:4$. Find them.\end{problem}
+
+\begin{problem}A regular polygon has inner angles of
+\begin{rowparts}\item $150\dg$ \item $162\dg$ \item $179\dg$.\end{rowparts}\par How many sides does it have?\end{problem}
+
+\begin{problem}Can a regular polygon have inner angles of $100\dg$? Explain.\end{problem}
+
+\begin{problem}Do these fit around a point without a gap?
+\begin{parts}\item one hexagon and three triangles, all regular \item three triangles and two squares, all regular \item a square, a regular pentagon and a regular 20-gon \item two regular pentagons and a regular decagon (10 sides)\end{parts}\end{problem}
+
+\begin{problem}A toy robot drives 30 cm forward, turns left by $24\dg$, drives 30 cm forward, and so on. How far does it drive before it is back at its starting point?\end{problem}
+
+\begin{problem}A carpenter has made a frame whose opposite sides are equal. Its diagonals are 201.3 cm and 201.9 cm. Is it a parallelogram? Is it a rectangle? What should the carpenter do?\end{problem}
+
+\begin{problem}Prove that the diagonals of a rhombus are perpendicular. \emph{Hint}: they bisect each other.\end{problem}
+
+\begin{problem}How many diagonals does a hexagon have altogether? And a polygon with $n$ sides?\end{problem}
+
+\begin{problem}$ABCDE$ is a regular pentagon. Find the angles of the triangles $ABC$ and $ACD$.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Take any quadrilateral, as crooked as you like. Mark the midpoints of its four sides and join them in order.
+\begin{parts}\item What kind of quadrilateral do you get? Try several, also one with a dent. \item What do you get if you start with a rectangle, and with a rhombus? (A proof of (a) comes in Chapter 7.)\end{parts}\end{problem}
+
+\begin{problem}Cut a crooked quadrilateral out of cardboard and use it as a template to tile a sheet of paper.
+\begin{parts}\item How do you have to turn it from one tile to the next? \item Explain why there are never gaps. \item Would the same recipe work with a crooked pentagon? Find at least one pentagon (not a regular one) that does tile.\end{parts}\end{problem}
+
+\begin{problem}Someone sorts the 26 capital letters, printed in simple block form, by their symmetry.
+\begin{parts}\item Which have a vertical mirror line? Which have a horizontal one? \item Every letter that has both also has point symmetry. Explain why two perpendicular mirror lines always give a half turn.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Squares are built outward on the four sides of a parallelogram $ABCD$ with an acute angle at $B$. Show that the centers of the four squares are the corners of a square. \emph{Hint}: let $P$, $Q$ and $R$ be the centers of the squares on $AB$, $BC$ and $CD$. Compare the triangles $PBQ$ and $RCQ$.\end{starproblem}
+
+\begin{starproblem}Three regular polygons, not all the same, fit around a point without a gap. Show that their numbers of sides $a$, $b$ and $c$ must satisfy $\frac1a+\frac1b+\frac1c=\frac12$, and find all solutions with $a=4$.\end{starproblem}
+
+\begin{starproblem}The inner angles of a convex polygon are all different whole numbers of degrees. What is the largest number of sides it can have?\end{starproblem}
+
+\begin{starproblem}In a square $ABCD$, the point $E$ lies inside so that $\triangle ABE$ is equilateral. Find the angles of $\triangle CDE$.\end{starproblem}
+
+\begin{starproblem}Show that a convex polygon can't have more than three acute angles.\end{starproblem}
+\countproblems
