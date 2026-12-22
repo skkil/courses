@@ -1,0 +1,24 @@
+* Going further: a switching converter, 100 kHz
+Vbat bat 0 9
+S1 bat x drive 0 sw
+Vdrive drive 0 PULSE(0 5 0 10n 10n 5.68u 10u)
+D1 0 x schottky
+L1 x out 220u
+C1 out c 47u
+R1 c 0 0.05
+Rload out 0 50
+.model sw SW(vt=2.5 ron=0.2 roff=10meg)
+.model schottky D(is=1u rs=0.1)
+.ic v(out)=5
+.control
+tran 20n 12m 10m 20n uic
+meas tran vout AVG v(out) from=11m to=12m
+meas tran ripple PP v(out) from=11m to=12m
+meas tran swing PP i(L1) from=11m to=12m
+let pin = -v(bat)*i(Vbat)
+let pout = v(out)^2/50
+meas tran pinavg AVG pin from=11m to=12m
+meas tran poutavg AVG pout from=11m to=12m
+print poutavg/pinavg
+.endc
+.end

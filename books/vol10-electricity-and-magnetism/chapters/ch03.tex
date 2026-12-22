@@ -1,0 +1,512 @@
+\chapter{Electric Potential}
+
+\begin{opening}
+What does a battery really give to a charge?
+\end{opening}
+
+\bigpicture
+
+It gives energy. A battery of 1.5~V does 1.5~J of work on each coulomb that passes through it. It doesn't make the charge. The electrons are already in the wires, in the lamp and in the battery itself. A chemical reaction inside the battery pushes them against the electric field, and outside the field brings them back through the lamp, where they give this energy off again.
+
+To count energy per charge, you need to know that the work of the electric field between two places is the same on every path. For charges at rest this is true, and Volume~9 has done most of the proof. So each point of space gets a number, the \emph{potential} $V$, in volts. It works like the height on a map. Positive charges are pushed downhill, and the steepness of the landscape is the strength of the field: $\vc E=-\nabla V$.
+
+One number per point is easier to handle than a vector. The potentials of many charges add like ordinary numbers, a piece of metal in balance has one single potential, and a computer can find the potential between metal parts by taking averages again and again. At the end of the chapter these ideas say how large a ball you need for a million volts, and why sparks like sharp points.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=38mm](C)at(0,2.7){\textbf{Charges}\\$q_1,q_2,\dots$ or a density $\rho$};
+\node[mapbox,text width=36mm](E)at(-4.6,0){\textbf{Field} $\vc E$\\force per charge, V/m};
+\node[mapbox,text width=36mm,fill=mbtint](V)at(4.6,0){\textbf{Potential} $V$\\energy per charge, V};
+\node[mapbox,text width=36mm](S)at(-4.6,-2){\textbf{Sparks}\\air fails at 3~MV/m};
+\node[mapbox,text width=36mm](U)at(4.6,-2){\textbf{Energy} $qV$\\batteries, eV, speeds};
+\node[mapbox,text width=34mm](M)at(0,-2){\textbf{Metal in balance}\\$\vc E=\vc0$, $V$ constant};
+\draw[maparrow](C.west)--node[anchor=south east,inner sep=2pt,text=black]{Chapters 1 and 2}(E.north);
+\draw[maparrow](C.east)--node[anchor=south west,inner sep=2pt,text=black]{add up $\frac{kq}r$}([xshift=6mm]V.north);
+\draw[maparrow]([xshift=-8mm]V.north)--node[anchor=north east,inner sep=1pt,text=black]{$\rho=-\varepsilon_0\nabla^2V$}([xshift=12mm]C.south);
+\draw[maparrow]([yshift=1.6mm]E.east)--node[anchor=south,inner sep=2pt,text=black]{$-\int\vc E\cdot d\vc r$}([yshift=1.6mm]V.west);
+\draw[maparrow]([yshift=-1.6mm]V.west)--node[anchor=north,inner sep=2pt,text=black]{$-\nabla V$}([yshift=-1.6mm]E.east);
+\draw[maparrow](V)--(U);\draw[maparrow](E)--(S);\draw[maparrow](V.south west)--(M.north east);\draw[maparrow](M)--(S);
+\end{tikzpicture}
+\caption{Charges, field and potential. Each can be found from the others.}\label{fig:103map}
+\end{figure}
+
+\section{Potential energy}
+
+\keyidea{The work of the electric force between charges at rest doesn't depend on the path. So the charges have a potential energy, and for two point charges it is $\frac{kqQ}r$.}
+
+A charge $Q$ at the origin has the field $\vc E=kQ\,\frac{\vc r}{r^3}$ with $k=\frac1{4\pi\varepsilon_0}$ (Chapter~1). In Volume~9, Chapter~12 you met $\frac{\vc r}{r^3}=\nabla\left(-\frac1r\right)$. So this field is a gradient.
+
+\begin{theorem}{The field of charges at rest}\label{thm:103cons}\index{path independence!in electric fields}\index{curl!of an electric field}
+Let $\vc E$ be the field of finitely many point charges at rest, and let all curves avoid these charges.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item The work $q\int_C\vc E\cdot d\vc r$ on a charge $q$ depends only on the two ends of $C$.
+\item For every closed curve $\oint_C\vc E\cdot d\vc r=0$, and away from the charges $\nabla\times\vc E=\vc0$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+For one charge $\vc E=-\nabla\frac{kQ}r$, where $r$ is the distance from it. The fields of several charges add, and so do these functions. So $\vc E$ is a gradient, and Volume~9, Chapters~9 and 12, gives both statements.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=1.0]
+\foreach\r in{1.4,2.0,2.6,3.2,3.8}\draw[mbgrid,line width=0.7pt](-8:\r)arc(-8:68:\r);
+\foreach\a in{0,20,40,60}\draw[-{Latex[length=2mm]},mbmid,line width=0.8pt](\a:0.55)--(\a:1.15);
+\fill[mbblue](0,0)circle(3pt);\node[anchor=north]at(0,-0.12){$Q>0$};
+\draw[main]plot[smooth,tension=0.7]coordinates{(5:1.4)(10:2.2)(28:2.35)(38:2.9)(55:3.0)(60:3.8)};
+\draw[black,line width=1.1pt](5:1.4)arc(5:18:1.4)--(18:2.0)arc(18:27:2.0)--(27:2.6)arc(27:42:2.6)--(42:3.2)arc(42:60:3.2)--(60:3.8);
+\node[dot]at(5:1.4){};\node[dot]at(60:3.8){};\node[anchor=north west]at(4:1.42){$A$};\node[anchor=south]at(60:3.88){$B$};
+\end{scope}
+\begin{scope}[xshift=6.6cm,yshift=1.7cm,xscale=1.15,yscale=1.0]
+\draw[-latex](0,0)--(4.4,0)node[anchor=west]{$r$};\draw[-latex](0,-1.9)--(0,2.0)node[anchor=south]{$U$};
+\draw[main]plot[domain=0.42:4.2,samples=50](\x,{0.75/\x});\draw[other]plot[domain=0.42:4.2,samples=50](\x,{-0.75/\x});
+\node[anchor=west]at(0.75,1.25){same signs: a hill};\node[anchor=west]at(0.75,-1.25){opposite signs: a well};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: only the steps along a radius count, so both ways from $A$ to $B$ need the same work. Right: the energy of two charges.}\label{fig:103path}
+\end{figure}
+
+The same holds for charge that is spread out over a body. Figure~\ref{fig:103path} shows why. Replace any path by tiny steps along a radius and across it. Steps across are perpendicular to the field and cost nothing, and the radial steps add up to the same on every path. ``At rest'' is needed, because a changing magnetic field makes electric fields with $\oint\vc E\cdot d\vc r\ne0$ (Chapter~8).
+
+\begin{definition}{Electric potential energy}
+Let a charge $q$ move from $A$ to $B$ in the field $\vc E$ of charges that stay at rest. The change of its \term[potential energy!electric]{electric potential energy} is minus the work of the field:
+\[U(B)-U(A)=-q\int_A^B\vc E\cdot d\vc r.\]
+\end{definition}
+
+It is the work that \emph{you} must do to carry $q$ slowly from $A$ to $B$. Only differences count, so you may choose where $U=0$.
+
+\begin{property}{Energy of point charges}\label{prop:103pair}
+With $U=0$ for charges infinitely far from each other, two point charges at the distance $r$ have the potential energy
+\[U=\frac{kqQ}r.\]
+Several point charges have the sum of these energies over all pairs, each pair counted once.
+\end{property}
+\begin{proof}
+The first line is $-q\int_\infty^r\frac{kQ}{s^2}\,ds$. For more charges, bring them in one after the other. Each newcomer needs the work against all that are already there.
+\end{proof}
+
+For charges of the same sign $U>0$, and energy is set free when they fly apart. For opposite signs $U<0$. That is a well like the one of gravity, $-\frac{GMm}r$ (Volume~8, Chapter~8).
+
+
+\begin{example}{How close to the nucleus?}\label{ex:103gold}\index{Rutherford, Ernest}\index{nucleus!size}
+In 1909 Rutherford's coworkers Geiger and Marsden saw that a few alpha particles come straight back from a thin gold foil. An alpha particle has the charge $2e$ and the mass $6.64\cdot10^{-27}$~kg. Let it fly at $1.53\cdot10^7$~m/s straight toward a gold nucleus with the charge $79e$. How close does it come?
+
+\solution
+\step{Energy} Far away it has only kinetic energy. At the nearest point it stops for a moment, and all of it is potential energy: $\frac12mv^2=\frac{k\cdot2e\cdot79e}r$. The gold atom is heavy, so we let it rest.
+
+\step{Numbers} $\frac12mv^2\approx7.77\cdot10^{-13}$ J, and
+\[r=\frac{158\,ke^2}{\frac12mv^2}=\frac{158\cdot8.99\cdot10^9\cdot(1.60\cdot10^{-19})^2}{7.77\cdot10^{-13}}\approx4.7\cdot10^{-14}\text{ m}.\]
+The atom is about 3,000 times larger. So its positive charge must sit in a tiny nucleus. A cloud of charge as large as the atom could never turn the particle around.
+\end{example}
+
+\quickq{Three equal charges $q$ sit at the corners of an equilateral triangle with the side $a$. Find their potential energy. One of them is let go while the others are held. How much kinetic energy does it get in the end?}
+
+\section{Voltage}
+
+\keyidea{The potential $V$ is the potential energy per unit of charge. The difference of $V$ between two points is the voltage between them.}
+
+\begin{definition}{Potential and voltage}
+The \term[potential!electric]{electric potential} at a point is $V=\frac Uq$, where $U$ is the potential energy of a small charge $q$ there. Between two points
+\[V(B)-V(A)=-\int_A^B\vc E\cdot d\vc r.\]
+This difference is the \term{voltage} between $B$ and $A$. The unit is the \term[volt (unit)]{volt}, V~$=$~J/C.
+\end{definition}
+
+The charge $q$ has canceled, so $V$ belongs to the place and not to the charge that you put there. The zero is free. Electricians take the ground, and for single charges one takes the points far away. Volume~5 wrote $U$ for a voltage. From now on $U$ is an energy and $V$ a potential, and the upright V is the unit.
+
+\begin{property}{Energy from a voltage}\label{prop:103qV}\index{conservation of energy!in an electric field}
+On the way from $A$ to $B$ the field does the work $q\bigl(V(A)-V(B)\bigr)$. If no other force does work, $\frac12mv^2+qV$ stays constant.
+\end{property}
+
+A positive charge is pushed toward lower potential, and a negative one toward higher potential. An electron runs ``uphill'' in $V$, because its charge turns the landscape over.
+
+\begin{definition}{Electronvolt}
+One \term[electronvolt (unit)]{electronvolt} is the energy that the charge $e$ gains or loses between two points with a voltage of 1~V:
+\[1\text{ eV}=1.602\cdot10^{-19}\text{ J}.\]
+\end{definition}
+
+This is a handy size for atoms. An air molecule at room temperature has about 0.04~eV of kinetic energy, it takes 13.6~eV to pull the electron out of a hydrogen atom, and the fission of one uranium nucleus sets about 200~MeV free.
+
+\textbf{What the battery does.}\index{battery} Follow a positive charge around a circuit with a lamp. (Really the electrons go the other way around, with the same result.) Outside the battery the field pushes it from the plus pole to the minus pole. Inside, the field points from plus to minus as well, so there it pushes the wrong way. The field alone can't keep anything going around, because $\oint\vc E\cdot d\vc r=0$. In the battery a chemical reaction carries the charge from minus to plus against the field, and it does the work of 1.5~J on each coulomb. The lamp gets this energy. In an ideal battery the voltage doesn't depend on how much charge flows (for real ones see Chapter~5).
+
+\begin{example}{An AA battery}\label{ex:103aa}
+An AA cell has 1.5~V, a mass of 23~g, and can deliver about 2,500~mAh. How much charge and energy is that?
+
+\solution
+\step{Charge} $2.5\text{ A}\cdot3{,}600\text{ s}=9{,}000$ C, or $5.6\cdot10^{22}$ electrons.
+
+\step{Energy} $9{,}000\cdot1.5=13{,}500$ J. (In use the voltage drops slowly.)
+
+\step{Compare} That could lift the cell itself by $\frac{13{,}500}{0.023\cdot9.8}\approx60{,}000$~m.
+\end{example}
+
+\begin{example}{An electron gun}\label{ex:103gun}
+In the tube of an old oscilloscope electrons start almost at rest and pass a voltage of 2,000~V. How fast are they then?
+
+\solution
+\step{Energy} Each one gains 2,000~eV $=3.20\cdot10^{-16}$ J.
+
+\step{Speed} $v=\sqrt{\frac{2\cdot3.20\cdot10^{-16}}{9.11\cdot10^{-31}}}\approx2.65\cdot10^7$ m/s. The shape of the field between start and end isn't needed.
+
+This is 9\% of the speed of light, so $\frac12mv^2$ is still good to 1\%. At 50~kV relativity is needed (Volume~18).
+\end{example}
+
+\quickq{$A$ has the potential 20~V, and $B$ has $-30$~V. An electron and a proton each fly from $A$ to $B$. By how many electronvolts does the kinetic energy of each change?}
+
+\section{From field to potential}
+
+\keyidea{Integrate the field along any path, and you get the potential. Differentiate the potential, and you get the field back: $\vc E=-\nabla V$.}
+
+\begin{theorem}{Field and potential}\label{thm:103EV}\index{electric field!from the potential}
+For charges at rest, and at points where there is no point charge and no charged surface:
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item $\vc E=-\nabla V=-\left(\dfrac{\partial V}{\partial x},\ \dfrac{\partial V}{\partial y},\ \dfrac{\partial V}{\partial z}\right).$
+\item $\nabla^2V=-\dfrac\rho{\varepsilon_0}$, where $\rho$ is the charge density. This is \term{Poisson's equation}. Without charge it becomes \term[Laplace's equation!in electrostatics]{Laplace's equation} $\nabla^2V=0$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The first line is the definition of $V$, read with the fundamental theorem for line integrals. Put it into Gauss's law in its local form, $\nabla\cdot\vc E=\frac\rho{\varepsilon_0}$ (Chapter~2).
+\end{proof}
+
+So the unit of the field, N/C, is the same as V/m. In a uniform field, as between two large plates at the distance $d$, the potential falls evenly, and the voltage between the plates is $V=Ed$. With 9~V across 3~mm, $E=3{,}000$ V/m.
+
+Poisson's equation contains all of electrostatics in one line for one unknown function. Volume~9, Chapter~12 (Problem~24) showed what $\nabla^2V=0$ means: the value at a point is the \emph{average} of the values on every sphere around it, as long as no charge is inside. Therefore $V$ has no maximum and no minimum in empty space, except where it is constant. A charge can't be held in place by fixed charges alone, because the point would have to be a valley of its energy. This is \term{Earnshaw's theorem} from 1842.
+
+\begin{example}{A charged metal ball}\label{ex:103ball}\index{potential!of a charged ball}
+A metal ball of radius $R$ carries the charge $Q$, spread evenly on its surface. From Chapter~2, $E=\frac{kQ}{r^2}$ outside and $E=0$ inside. Find $V$ everywhere, with $V=0$ far away.
+
+\solution
+\step{Outside} Integrate along a radius: $V(r)=-\int_\infty^r\frac{kQ}{s^2}\,ds=\frac{kQ}r$, as for a point charge.
+
+\step{Inside} Go on inward. The field is 0, so nothing changes any more: $V=\frac{kQ}R$ everywhere inside.
+
+\step{At the surface} $E=\frac{kQ}{R^2}=\frac VR$. We need this in the last section.
+
+The field jumps at the surface, but the potential doesn't. It only gets a kink (Figure~\ref{fig:103ball}).
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,grid=none,width=7.2cm,height=4.1cm,xmin=0,xmax=4.4,ymin=0,ymax=1.35,xlabel={$r$},ylabel={$E$},xtick={1,2,3},xticklabels={$R$,$2R$,$3R$},ytick={1},yticklabels={$\frac{kQ}{R^2}$}]
+\addplot[main,domain=0:1,samples=2]{0.004};\addplot[main,domain=1:4.2]{1/x^2};\draw[helper](axis cs:1,0)--(axis cs:1,1);\draw[helper](axis cs:0,1)--(axis cs:1,1);
+\end{axis}
+\begin{axis}[xshift=7.8cm,mbaxis,grid=none,width=7.2cm,height=4.1cm,xmin=0,xmax=4.4,ymin=0,ymax=1.35,xlabel={$r$},ylabel={$V$},xtick={1,2,3},xticklabels={$R$,$2R$,$3R$},ytick={1},yticklabels={$\frac{kQ}{R}$}]
+\addplot[main,domain=0:1,samples=2]{1};\addplot[main,domain=1:4.2]{1/x};\draw[helper](axis cs:1,0)--(axis cs:1,1);
+\end{axis}
+\end{tikzpicture}
+\caption{Field and potential of a charged metal ball.}\label{fig:103ball}
+\end{figure}
+
+\begin{mistake}
+Thinking that $V=0$ means no field, or that no field means $V=0$. The field is the \emph{slope} of $V$. Halfway between the charges $q$ and $-q$ the potential is 0, and the field is strong. Inside the ball it is the other way around.
+\end{mistake}
+
+\quickq{In some region $V=3x^2-2yz$, in volts, with $x,y,z$ in meters. Find $\vc E$ at the point $(1,2,0)$.}
+
+\section{Equipotentials}
+
+\keyidea{Surfaces of equal potential are the contour lines of the electric landscape. The field is perpendicular to them, points downhill, and is strong where they are close together. A metal body in balance has the same potential everywhere.}
+
+An \term{equipotential} is a surface on which $V$ has one constant value. In a flat drawing it is a curve. From Volume~9, Chapter~4 you know that a gradient is perpendicular to the level surfaces. So field lines cross equipotentials at right angles, from high to low potential, and moving a charge along an equipotential takes no work. If you draw them at equal steps $\Delta V$, the field is about $\frac{\Delta V}{\Delta s}$, where $\Delta s$ is the distance to the next one.
+
+\begin{theorem}{Conductors are equipotentials}\label{thm:103cond}\index{conductor!potential of}
+If the charges in a conductor are at rest, the whole conductor has one potential, inside and on its surface. Conductors that are joined by a wire have the same potential, once everything is at rest.
+\end{theorem}
+\begin{proof}
+Inside $\vc E=\vc0$ (Chapter~2), so $\int\vc E\cdot d\vc r=0$ between any two of its points.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\foreach\s in{1,-1}{\draw[helper]plot[smooth,tension=0.6]coordinates{(\s*0.220,2.040)(\s*0.410,1.560)(\s*0.550,1.050)(\s*0.630,0.540)(\s*0.660,0.000)};\draw[mbgrey,-{Latex[length=1.9mm]}](\s*0.558,1.000)--(\s*0.577,0.881);}
+\foreach\s in{1,-1}{\draw[helper]plot[smooth,tension=0.6]coordinates{(\s*0.390,2.170)(\s*0.590,1.980)(\s*0.780,1.750)(\s*0.950,1.500)(\s*1.080,1.230)(\s*1.190,0.950)(\s*1.270,0.640)(\s*1.320,0.320)(\s*1.340,0.000)};\draw[mbgrey,-{Latex[length=1.9mm]}](\s*1.119,1.131)--(\s*1.163,1.019);}
+\foreach\s in{1,-1}{\draw[helper]plot[smooth,tension=0.6]coordinates{(\s*0.490,2.370)(\s*0.790,2.250)(\s*1.070,2.050)(\s*1.340,1.790)(\s*1.570,1.480)(\s*1.750,1.150)(\s*1.890,0.780)(\s*1.970,0.410)(\s*2.000,0.010)};\draw[mbgrey,-{Latex[length=1.9mm]}](\s*1.642,1.348)--(\s*1.700,1.243);}
+\draw[main]plot[smooth,tension=0.6]coordinates{(-4.60,3.61)(-3.95,2.94)(-3.32,2.36)(-2.72,1.88)(-2.13,1.48)(-1.57,1.18)(-1.04,0.98)(-0.52,0.85)(0.00,0.81)(0.52,0.85)(1.04,0.98)(1.57,1.18)(2.13,1.48)(2.72,1.88)(3.32,2.36)(3.95,2.94)(4.60,3.61)};
+\draw[main]plot[smooth,tension=0.6]coordinates{(-2.62,4.56)(-2.31,3.76)(-2.02,3.10)(-1.71,2.54)(-1.41,2.12)(-1.10,1.80)(-0.75,1.56)(-0.56,1.47)(-0.38,1.41)(0.00,1.37)(0.38,1.41)(0.56,1.47)(0.75,1.56)(1.10,1.80)(1.41,2.12)(1.71,2.54)(2.02,3.10)(2.31,3.76)(2.62,4.56)};
+\draw[main]plot[smooth,tension=0.6]coordinates{(-1.47,4.56)(-1.34,3.78)(-1.21,3.14)(-1.07,2.66)(-0.93,2.32)(-0.76,2.06)(-0.54,1.86)(-0.28,1.73)(0.00,1.69)(0.28,1.73)(0.54,1.86)(0.76,2.06)(0.93,2.32)(1.07,2.66)(1.21,3.14)(1.34,3.78)(1.47,4.56)};
+\draw[main]plot[smooth,tension=0.6]coordinates{(-0.85,4.56)(-0.77,3.10)(-0.72,2.66)(-0.66,2.40)(-0.56,2.18)(-0.41,2.02)(-0.22,1.92)(0.00,1.88)(0.22,1.92)(0.41,2.02)(0.56,2.18)(0.66,2.40)(0.72,2.66)(0.77,3.10)(0.85,4.56)};
+\draw[main,fill=mbmid!75](-0.5,4.6)--(-0.5,2.5)arc(180:360:0.5)--(0.5,4.6);
+\draw[draw=none,fill=mbmid!75](-4.7,-0.3)rectangle(4.7,0);\draw[main](-4.7,0)--(4.7,0);
+\node at(0,3.6){10};\node[anchor=south]at(0.87,4.56){8};\node[anchor=south]at(1.5,4.56){6};\node[anchor=south]at(2.65,4.56){4};\node[anchor=west]at(4.62,3.63){2};\node[anchor=west]at(4.72,-0.13){0};
+
+
+
+\draw[latex-latex,black!60](-4.95,0)--(-4.95,2)node[midway,anchor=east]{2 cm};\draw[helper](-5.05,2)--(-0.35,2);
+\end{tikzpicture}
+\caption{A metal rod with a round tip, held at 10~kV, 2~cm above a metal plate at 0~kV. Equipotentials with their values in kV, calculated numerically. Field lines are dashed.}\label{fig:103rod}
+\end{figure}
+
+In Figure~\ref{fig:103rod} the lines crowd at the tip. There the field is about 21~kV/cm, nine times as strong as at the plate below.
+
+Often you know the potentials of the metal parts, but not where their charges sit. Then solve Laplace's equation in the space between them.
+
+\begin{theorem}{Uniqueness}\label{thm:103uni}\index{uniqueness theorem}
+In a bounded region let the charge density be given, and let $V$ be given on the whole boundary (metal surfaces included). Then Poisson's equation has at most one solution.
+\end{theorem}
+
+The reason is short. The difference $f$ of two solutions has $\nabla^2f=0$ inside and $f=0$ on the boundary, and then $f=0$ everywhere, as in the proof of Theorem~\ref{thm:102cage} (and Volume~9, Chapter~12, Problem~21). The theorem lets you guess: a solution that fits the boundary is \emph{the} solution. For example, take an empty hole inside a piece of metal. On its wall $V$ has one value $V_0$. The constant function $V=V_0$ fits, so there is no other, and the field in the hole is $\vc0$. That is the Faraday cage of Chapter~2 in two lines.
+
+For most shapes nobody has a formula, but a computer can take averages.
+
+\begin{method}{Laplace's equation on a grid}\label{met:103grid}\index{Laplace's equation!on a grid}
+For a potential $V(x,y)$ that doesn't depend on $z$:
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Lay a square grid. Points on metal keep their value. Start the others anywhere.
+\item Go through the free points one by one, and replace each value by the average of its four neighbors. Use the new values at once.
+\item Repeat until the values stop changing. Then check with half the spacing $h$.
+\end{enumerate}
+\end{method}
+\begin{proof}[Why it works]
+By Taylor's formula $V(x\pm h,y)\approx V\pm hV_x+\frac{h^2}2V_{xx}$. With the same for $y$, the four neighbors minus $4V$ give about $h^2(V_{xx}+V_{yy})$. This is 0 if $V$ is their average.
+\end{proof}
+
+\begin{example}{A square channel}\label{ex:103box}
+A long channel with a square cross-section has three walls at 0~V. The top is a separate plate at 100~V. Find the potential inside with a grid of $4\times4$ cells.
+
+\solution
+\step{Sweep} Start the nine free points at 0 and go row by row from the top. The center gets 9.4~V in the first sweep and 25.0~V by the tenth. Then all nine values are within 0.1~V of those in Figure~\ref{fig:103box}.
+
+\step{Compare} The exact value one cell below the middle of the top is 54.1~V instead of 52.7~V. A finer grid comes closer.
+
+\checkit Turn the channel by $90\dg$ three times and add all four potentials. Now every wall has 100~V, so $V=100$ inside. At the center the four shares are equal: exactly 25~V.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.9]
+\begin{scope}
+\draw[mbgrid,line width=0.7pt](0,0)grid(4,4);\draw[main](0,3.94)--(0,0)--(4,0)--(4,3.94);\draw[mbblue,line width=2pt](0.06,4)--(3.94,4);
+\foreach\x/\y/\v in{1/3/42.9,2/3/52.7,3/3/42.9,1/2/18.8,2/2/25.0,3/2/18.8,1/1/7.1,2/1/9.8,3/1/7.1}\node[fill=white,inner sep=1.5pt]at(\x,\y){\v};
+\node[anchor=south]at(2,4.05){100 V};\node[anchor=north]at(2,-0.05){0 V};\node[anchor=east]at(-0.05,2){0 V};\node[anchor=west]at(4.05,2){0 V};
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.00,4.00)(0.10,2.92)(0.20,2.20)(0.34,1.64)(0.52,1.24)(0.63,1.08)(0.76,0.93)(0.91,0.82)(1.08,0.73)(1.28,0.65)(1.50,0.60)(2.00,0.56)(2.50,0.60)(2.72,0.65)(2.92,0.73)(3.09,0.82)(3.24,0.93)(3.37,1.08)(3.48,1.24)(3.66,1.64)(3.80,2.20)(3.90,2.92)(4.00,4.00)};
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.00,4.00)(0.14,3.18)(0.28,2.58)(0.45,2.10)(0.66,1.72)(0.78,1.56)(0.92,1.42)(1.22,1.22)(1.58,1.09)(2.00,1.04)(2.42,1.09)(2.78,1.22)(3.08,1.42)(3.22,1.56)(3.34,1.72)(3.55,2.10)(3.72,2.58)(3.86,3.18)(4.00,4.00)};
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.00,4.00)(0.20,3.41)(0.38,2.97)(0.58,2.60)(0.80,2.30)(1.06,2.06)(1.34,1.89)(1.66,1.78)(2.00,1.74)(2.34,1.78)(2.66,1.89)(2.94,2.06)(3.20,2.30)(3.42,2.60)(3.62,2.97)(3.80,3.41)(4.00,4.00)};
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.01,4.00)(0.24,3.68)(0.50,3.36)(0.72,3.13)(0.96,2.94)(1.20,2.79)(1.46,2.68)(1.72,2.61)(2.00,2.59)(2.28,2.61)(2.54,2.68)(2.80,2.79)(3.04,2.94)(3.28,3.13)(3.50,3.36)(3.76,3.68)(3.99,4.00)};
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.01,4.00)(0.56,3.61)(1.06,3.35)(1.52,3.20)(1.76,3.16)(2.00,3.15)(2.24,3.16)(2.48,3.20)(2.94,3.35)(3.44,3.61)(3.99,4.00)};
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.02,4.00)(0.60,3.81)(1.10,3.69)(1.56,3.62)(2.00,3.60)(2.44,3.62)(2.90,3.69)(3.40,3.81)(3.98,4.00)};
+\draw[main](0,3.94)--(0,0)--(4,0)--(4,3.94);\draw[mbblue,line width=2pt](0.06,4)--(3.94,4);
+\foreach\y/\v in{3.60/80,3.15/60,2.59/40,1.74/20,1.04/10,0.56/5}\node[fill=white,inner sep=1pt,font=\scriptsize]at(2,\y){\v};
+\node[anchor=south]at(2,4.05){100 V};\node[anchor=north]at(2,-0.05){0 V};
+\end{scope}
+\end{tikzpicture}
+\caption{The channel of Example~\ref{ex:103box}: grid values (left), exact equipotentials (right).}\label{fig:103box}
+\end{figure}
+
+\quickq{On a map of potentials the lines for 10~V and 20~V are 4~mm apart at some place. How strong is the field there, and in which direction does it point?}
+
+\section{Potential of charge patterns}
+
+\keyidea{Potentials add as numbers. Sum up $\frac{kq}r$ over all charges, without any components. One derivative then gives the field.}
+
+\begin{theorem}{Superposition}\label{thm:103sum}\index{superposition!of potentials}
+With $V=0$ far away, point charges $q_i$ at the distances $r_i$ from a point $P$ give there
+\[V(P)=k\sum_i\frac{q_i}{r_i},\qquad\text{and for charge spread over a body}\quad V(P)=k\int\frac{dq}r,\]
+where $r$ is the distance from $dq=\lambda\,ds$, $\sigma\,dS$ or $\rho\,d\tau$ to $P$. Here $d\tau$ is a piece of volume, and the body must be bounded.
+\end{theorem}
+
+\begin{example}{A charged ring}\label{ex:103ring}
+The charge $Q$ is spread evenly on a ring of radius $a$. Find $V$ and $E$ on its axis, at the distance $x$ from the center.
+
+\solution
+\step{Potential} All parts of the ring have the same distance $\sqrt{x^2+a^2}$, so $V=\frac{kQ}{\sqrt{x^2+a^2}}$.
+
+\step{Field} By symmetry it points along the axis, and
+\[E_x=-\frac{dV}{dx}=\frac{kQx}{(x^2+a^2)^{3/2}}.\]
+Chapter~1 needed components and an argument about cancellation for this.
+\end{example}
+
+A molecule or an antenna is neutral as a whole, but its plus and minus charges sit at different places. From far away it looks like a dipole. Let $\vc p=q\vc d$ be the dipole moment (Chapter~1), where $\vc d$ leads from $-q$ to $+q$.
+
+\begin{theorem}{Potential of a dipole}\label{thm:103dip}\index{dipole!potential of}\index{dipole!field of}
+Let $\theta$ be the angle between $\vc p$ and the direction from the dipole to a point at the distance $r$. If $r$ is much larger than $d$,
+\[V\approx\frac{kp\cos\theta}{r^2}=k\,\frac{\vc p\cdot\vc r}{r^3},\qquad E_r\approx\frac{2kp\cos\theta}{r^3},\qquad E_\theta\approx\frac{kp\sin\theta}{r^3}.\]
+$E_r$ is the component away from the dipole, $E_\theta$ the one toward growing $\theta$.
+\end{theorem}
+\begin{proof}
+From far away the lines to the two charges are nearly parallel, and $r_--r_+\approx d\cos\theta$ (Figure~\ref{fig:103dip}, left). So
+\[V=kq\left(\frac1{r_+}-\frac1{r_-}\right)=kq\,\frac{r_--r_+}{r_+r_-}\approx kq\,\frac{d\cos\theta}{r^2}.\]
+For the field take $E_r=-\frac{\partial V}{\partial r}$ and $E_\theta=-\frac1r\frac{\partial V}{\partial\theta}$, because a step $d\theta$ has the length $r\,d\theta$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[xshift=-1.6cm,yshift=-1.7cm]
+\coordinate(m)at(0,0);\coordinate(p)at(0,2.1);
+\draw[line width=0.8pt](m)--(p);
+\draw[main](m)--++(35:4.0)node[pos=0.72,anchor=north west,inner sep=3.5pt,text=black]{$r_-$};\draw[main](p)--++(35:2.8)node[pos=0.75,anchor=south east,inner sep=1pt,text=black]{$r_+$};
+\coordinate(f)at(35:1.2045);\draw[helper](p)--(f);
+\draw[line width=0.6pt]($(f)+(35:0.17)$)--++(125:0.17)--++(215:0.17);
+\draw[line width=0.7pt](0,0.68)arc(90:35:0.68);\node at(62:0.42){$\theta$};
+\fill[mbblue](p)circle(2.6pt);\draw[mbblue,fill=white,line width=0.9pt](m)circle(2.6pt);
+\node[anchor=south]at(0,2.2){$+q$};\node[anchor=north]at(-0.1,-0.1){$-q$};\node[anchor=east]at(-0.05,1.05){$d$};
+\draw[latex-latex,black!60]($(m)+(-55:0.2)$)--($(f)+(-55:0.2)$)node[midway,anchor=north west,inner sep=2pt,text=black]{$d\cos\theta$};
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+\begin{scope}\clip(-3.4,-2.3)rectangle(3.4,2.3);
+\foreach\s in{1,-1}{\draw[helper]plot[smooth,tension=0.6]coordinates{(0.660,\s*0.020)(1.380,\s*0.310)(2.070,\s*0.670)(2.750,\s*1.100)(3.410,\s*1.610)};\draw[mbgrey,-{Latex[length=1.9mm]}](2.190,\s*0.746)--(2.291,\s*0.810);}
+\foreach\s in{1,-1}{\draw[helper]plot[smooth,tension=0.6]coordinates{(-3.410,\s*1.610)(-2.750,\s*1.100)(-2.070,\s*0.670)(-1.380,\s*0.310)(-0.660,\s*0.020)};\draw[mbgrey,-{Latex[length=1.9mm]}](-2.019,\s*0.643)--(-1.913,\s*0.588);}
+\foreach\s in{1,-1}{\draw[helper]plot[smooth,tension=0.6]coordinates{(0.640,\s*0.050)(0.880,\s*0.360)(1.060,\s*0.650)(1.190,\s*0.960)(1.280,\s*1.270)(1.320,\s*1.590)(1.320,\s*1.910)(1.260,\s*2.220)(1.160,\s*2.510)};\draw[mbgrey,-{Latex[length=1.9mm]}](1.281,\s*1.279)--(1.296,\s*1.398);}
+\foreach\s in{1,-1}{\draw[helper]plot[smooth,tension=0.6]coordinates{(-1.160,\s*2.510)(-1.260,\s*2.220)(-1.320,\s*1.910)(-1.320,\s*1.590)(-1.280,\s*1.270)(-1.190,\s*0.960)(-1.060,\s*0.650)(-0.880,\s*0.360)(-0.640,\s*0.050)};\draw[mbgrey,-{Latex[length=1.9mm]}](-1.242,\s*1.139)--(-1.208,\s*1.024);}
+\foreach\s in{1,-1}{\draw[helper]plot[smooth,tension=0.6]coordinates{(0.610,\s*0.060)(0.650,\s*0.340)(0.650,\s*0.560)(0.620,\s*0.750)(0.550,\s*0.940)(0.460,\s*1.090)(0.330,\s*1.220)(0.170,\s*1.300)(0.010,\s*1.330)(-0.150,\s*1.300)(-0.310,\s*1.230)(-0.440,\s*1.110)(-0.550,\s*0.940)(-0.620,\s*0.750)(-0.650,\s*0.560)(-0.650,\s*0.340)(-0.610,\s*0.060)};\draw[mbgrey,-{Latex[length=1.9mm]}](-0.097,\s*1.310)--(-0.210,\s*1.274);}
+\foreach\s in{1,-1}{\draw[helper]plot[smooth,tension=0.6]coordinates{(0.580,\s*0.060)(0.460,\s*0.330)(0.330,\s*0.510)(0.170,\s*0.630)(-0.000,\s*0.660)(-0.180,\s*0.620)(-0.340,\s*0.510)(-0.460,\s*0.330)(-0.580,\s*0.050)};\draw[mbgrey,-{Latex[length=1.9mm]}](-0.033,\s*0.653)--(-0.151,\s*0.627);}
+\foreach\s in{1,-1}{\draw[helper]plot[smooth,tension=0.6]coordinates{(0.550,\s*0.040)(0.380,\s*0.170)(0.240,\s*0.260)(0.110,\s*0.310)(-0.010,\s*0.320)(-0.120,\s*0.300)(-0.250,\s*0.250)(-0.550,\s*0.040)};\draw[mbgrey,-{Latex[length=1.9mm]}](-0.001,\s*0.319)--(-0.120,\s*0.300);}
+\draw[helper](-3.4,0)--(3.4,0);\foreach\x in{-1.95,1.95}\draw[mbgrey,-{Latex[length=1.9mm]}](\x-0.06,0)--(\x+0.08,0);\draw[mbgrey,-{Latex[length=1.9mm]}](0.2,0)--(0.08,0);
+\foreach\s in{1,-1}\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(\s*2.27,-2.30)(\s*2.52,-2.21)(\s*2.76,-2.09)(\s*2.99,-1.93)(\s*3.20,-1.75)};
+\foreach\s in{1,-1}\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(\s*3.20,1.75)(\s*2.99,1.93)(\s*2.76,2.09)(\s*2.52,2.21)(\s*2.27,2.30)};
+\foreach\s in{1,-1}\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(\s*1.27,2.30)(\s*0.97,2.18)(\s*0.71,2.01)(\s*0.48,1.78)(\s*0.30,1.52)(\s*0.17,1.22)(\s*0.08,0.88)(\s*0.03,0.48)(\s*0.01,0.00)(\s*0.03,-0.48)(\s*0.08,-0.88)(\s*0.17,-1.22)(\s*0.30,-1.52)(\s*0.48,-1.78)(\s*0.71,-2.01)(\s*0.97,-2.18)(\s*1.27,-2.30)};
+\foreach\s in{1,-1}\draw[mbblue,line width=0.8pt]plot[smooth cycle,tension=0.6]coordinates{(\s*1.03,-1.46)(\s*1.29,-1.46)(\s*1.56,-1.40)(\s*1.81,-1.29)(\s*2.03,-1.13)(\s*2.22,-0.92)(\s*2.37,-0.67)(\s*2.47,-0.40)(\s*2.52,-0.12)(\s*2.51,0.17)(\s*2.46,0.45)(\s*2.35,0.71)(\s*2.19,0.95)(\s*2.00,1.15)(\s*1.77,1.31)(\s*1.52,1.42)(\s*1.26,1.46)(\s*1.02,1.46)(\s*0.80,1.41)(\s*0.59,1.31)(\s*0.41,1.16)(\s*0.27,0.99)(\s*0.16,0.78)(\s*0.09,0.53)(\s*0.04,0.24)(\s*0.04,-0.11)(\s*0.07,-0.44)(\s*0.14,-0.71)(\s*0.24,-0.94)(\s*0.39,-1.14)(\s*0.57,-1.29)(\s*0.79,-1.40)};
+\foreach\s in{1,-1}\draw[mbblue,line width=0.8pt]plot[smooth cycle,tension=0.6]coordinates{(\s*0.81,-1.00)(\s*1.00,-1.00)(\s*1.18,-0.95)(\s*1.35,-0.87)(\s*1.50,-0.76)(\s*1.63,-0.62)(\s*1.73,-0.45)(\s*1.80,-0.27)(\s*1.83,-0.07)(\s*1.82,0.13)(\s*1.78,0.32)(\s*1.71,0.50)(\s*1.60,0.66)(\s*1.46,0.80)(\s*1.30,0.90)(\s*1.13,0.97)(\s*0.95,1.00)(\s*0.78,1.00)(\s*0.62,0.96)(\s*0.47,0.88)(\s*0.34,0.78)(\s*0.24,0.65)(\s*0.16,0.50)(\s*0.10,0.32)(\s*0.08,0.12)(\s*0.07,-0.10)(\s*0.10,-0.31)(\s*0.16,-0.49)(\s*0.24,-0.65)(\s*0.35,-0.79)(\s*0.49,-0.89)(\s*0.64,-0.96)};
+\foreach\s in{1,-1}\draw[mbblue,line width=0.8pt]plot[smooth cycle,tension=0.6]coordinates{(\s*0.64,-0.66)(\s*0.77,-0.67)(\s*0.89,-0.64)(\s*1.01,-0.60)(\s*1.11,-0.53)(\s*1.20,-0.44)(\s*1.28,-0.33)(\s*1.33,-0.21)(\s*1.36,-0.08)(\s*1.36,0.05)(\s*1.34,0.18)(\s*1.29,0.30)(\s*1.23,0.41)(\s*1.14,0.51)(\s*1.04,0.58)(\s*0.92,0.63)(\s*0.80,0.66)(\s*0.57,0.65)(\s*0.46,0.60)(\s*0.36,0.53)(\s*0.22,0.35)(\s*0.14,0.10)(\s*0.15,-0.17)(\s*0.19,-0.30)(\s*0.25,-0.41)(\s*0.33,-0.51)(\s*0.42,-0.58)(\s*0.53,-0.63)};
+\foreach\s in{1,-1}\draw[mbblue,line width=0.8pt]plot[smooth cycle,tension=0.6]coordinates{(\s*0.62,-0.42)(\s*0.78,-0.40)(\s*0.92,-0.31)(\s*1.01,-0.18)(\s*1.05,-0.02)(\s*1.03,0.14)(\s*0.95,0.28)(\s*0.82,0.38)(\s*0.66,0.42)(\s*0.50,0.39)(\s*0.37,0.31)(\s*0.28,0.18)(\s*0.24,0.02)(\s*0.26,-0.14)(\s*0.34,-0.28)(\s*0.47,-0.38)};
+\draw[mbblue,line width=0.8pt](0,-2.3)--(0,2.3);
+\end{scope}
+\fill[mbblue](0.6,0)circle(3pt);\draw[mbblue,fill=white,line width=1pt](-0.6,0)circle(3pt);
+\node[anchor=north]at(0,-2.32){$V=0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the two charges are at slightly different distances from a far point. Right: equipotentials (blue) and field lines (dashed) of the charges $-q$ (white) and $+q$ (dark).}\label{fig:103dip}
+\end{figure}
+
+The field of a dipole falls like $\frac1{r^3}$, one power faster than for a single charge. So neutral matter seems to have no electric forces at a distance. Table~\ref{tab:103patterns} has more potentials.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}L{58mm}L{82mm}@{}}\toprule
+Pattern & Potential\\\midrule\addlinespace[4pt]
+hollow or metal ball, radius $R$ & $\dfrac{kQ}r$ outside, $\ \dfrac{kQ}R$ inside\\\addlinespace[7pt]
+disk of radius $a$, on the axis & $\dfrac\sigma{2\varepsilon_0}\left(\sqrt{x^2+a^2}-|x|\right)$\quad(Problem~22)\\\addlinespace[7pt]
+long straight line, at the distance $d$ & $-\dfrac\lambda{2\pi\varepsilon_0}\,\ln\dfrac d{d_0}$, with $V=0$ at a chosen distance $d_0$\\\addlinespace[7pt]
+large plane, at the distance $d$ & $-\dfrac{\sigma d}{2\varepsilon_0}$, with $V=0$ on the plane\\\addlinespace[4pt]\bottomrule
+\end{tabular}
+\caption{Potentials of common patterns. For an endless line or plane $V=0$ can't be placed far away.}\label{tab:103patterns}
+\end{table}
+
+\quickq{Four charges of 2~nC sit at the corners of a square with the side 10~cm. Find $V$ and $\vc E$ at the center.}
+
+\section{Sparks}
+
+\keyidea{Air fails in a field of about 3 million volts per meter. At the surface of a ball the field is $\frac VR$, so a small ball or a sharp point reaches this limit at a much lower voltage than a large one.}
+
+A few electrons are always free in air, and they bump into molecules all the time. In a strong field an electron gains so much energy between two bumps that it knocks another one out of a molecule. Then there are two, four, and so on. This \emph{avalanche} makes the air a conductor, and a spark jumps.
+
+\begin{property}{Breakdown of air}\label{prop:103air}\index{breakdown of air}\index{spark}
+Dry air at normal pressure breaks down at about $E_{\max}=3$~MV/m $=30$~kV/cm. A smooth ball of radius $R$ that stands alone in it can hold at most
+\[V_{\max}=E_{\max}R\qquad\text{and}\qquad Q_{\max}=4\pi\varepsilon_0R^2E_{\max}.\]
+\end{property}
+
+The formulas follow from $E=\frac VR$ in Example~\ref{ex:103ball}. The number is a rule of thumb for gaps of about a centimeter and more. Very short gaps leave no room for an avalanche. Below about 330~V no avalanche can cross a gap in air at normal pressure. (The small sparks at a switch start in another way, while the metal parts separate.)
+
+\begin{example}{The Van de Graaff generator}\label{ex:103vdg}\index{Van de Graaff generator}
+A belt carries charge into a hollow metal ball, where metal combs with fine points take it off. It goes at once to the \emph{outside} of the ball, so the belt can bring in more and more. How much can a school model with $R=15$~cm hold?
+
+\solution
+\step{Voltage} $V_{\max}=3\cdot10^6\cdot0.15=450{,}000$ V.
+
+\step{Charge} This is the ball of Example~\ref{ex:102max}, so $Q_{\max}\approx7.5\cdot10^{-6}$ C.
+
+For more volts you need a bigger ball. Robert Van de Graaff's machine of 1933 had balls 4.6~m wide and reached about 5~million volts.
+\end{example}
+
+\textbf{Points.} Join two metal balls of radius $R_1$ and $R_2$ by a long thin wire. They get the same potential, $V=\frac{kQ_1}{R_1}=\frac{kQ_2}{R_2}$. So the larger ball takes more charge. But the fields at the surfaces are $\frac V{R_1}$ and $\frac V{R_2}$, and the \emph{smaller} ball has the stronger one. A tip is like a small ball on a large body, and the field in front of it is strong (Figure~\ref{fig:103rod}). The air fails first in a tiny region there. It glows and lets charge leak away without a spark, a \term{corona discharge}. So high-voltage equipment is built round and smooth.
+
+\textbf{Lightning rods.}\index{lightning rod} Benjamin Franklin thought of the pointed rod in 1749. An old idea was that the point quietly drains the cloud. In fact the rod is struck, and a thick wire leads the current to the ground outside the house. The tip needn't be sharp. In field tests published in 2000 lightning struck rods with moderately blunt tips and none of the sharp ones, and new rods in the United States mostly have round tips.
+
+\textbf{Your own sparks.} Walking on a carpet can charge you to 10~kV. A spark then jumps over a few millimeters. It holds some millijoules, which hurts but does you no harm. Vapor of gasoline can catch fire from less than one millijoule, so touch bare metal \emph{before} you fill the tank. Don't build high-voltage devices yourself: with more charge behind it, the same voltage kills.
+
+\quickq{A metal ball at 20~kV stands alone in air. Does the air at its surface break down if the radius is 1~cm? And if it is 5~mm?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+charges at rest & $\oint_C\vc E\cdot d\vc r=0$, $\ \nabla\times\vc E=\vc0$. The work depends only on the ends.\\[3pt]
+potential energy & Two charges: $U=\frac{kqQ}r$. Several: add over all pairs.\\[3pt]
+potential & $V=\frac Uq$, $\ V(B)-V(A)=-\int_A^B\vc E\cdot d\vc r$. Volt $=$ joule per coulomb.\\[3pt]
+energy & $\frac12mv^2+qV$ is constant. 1~eV $=1.602\cdot10^{-19}$~J. A battery gives $qV$.\\[3pt]
+field & $\vc E=-\nabla V$. Uniform: $V=Ed$. Local: $\nabla^2V=-\frac\rho{\varepsilon_0}$, and 0 in empty space.\\[3pt]
+equipotentials & Perpendicular to $\vc E$, close together where it is strong. A conductor in balance has one potential.\\[3pt]
+solving & $V$ on the boundary fixes $V$ inside. On a grid: average over four neighbors.\\[3pt]
+patterns & $V=k\sum\frac{q_i}{r_i}$ or $k\int\frac{dq}r$. Dipole: $V\approx\frac{kp\cos\theta}{r^2}$, field like $\frac1{r^3}$.\\[3pt]
+sparks & Air fails at 3~MV/m. Ball: $E=\frac VR$, so $V_{\max}=E_{\max}R$. Points fail first.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}The potential is 50~V at $A$ and $-100$~V at $B$. A charge of $2$~\textmu C goes from $A$ to $B$.
+\begin{parts}\item How much work does the field do? \item How much work do you do if you carry the charge slowly? \item Answer both for a charge of $-2$~\textmu C.\end{parts}\end{problem}
+
+\begin{problem}Find $V$ and $E$ at 10~cm and at 30~cm from a point charge of 5~nC. How much energy does it take to bring a charge of 2~nC from 30~cm to 10~cm?\end{problem}
+
+\begin{problem}An electron and a proton each pass a voltage of 500~V from rest. Give the energy of each in eV and in joules, and the speed of each. Which one moves toward the higher potential? (Masses: $9.11\cdot10^{-31}$ and $1.67\cdot10^{-27}$~kg.)\end{problem}
+
+\begin{problem}Let $V=4x^2y-z^2$, in volts, with $x,y,z$ in meters. Find $\vc E$ and the charge density $\rho$ at the point $(1,2,3)$.\end{problem}
+
+\begin{problem}Use Figure~\ref{fig:103rod}. Along the axis, the 8-kV line is 0.12~cm from the tip, and the 2-kV line is 0.81~cm above the plate.
+\begin{parts}\item Estimate the field just below the tip and just above the plate. \item Would an electron that is let go just above the plate stay there? How much energy would it have at the rod if there were no air? \item At which voltage of the rod does the air at the tip begin to fail? Use the 21~kV/cm from the text.\end{parts}\end{problem}
+
+\begin{problem}A charge of 4~nC sits at $x=0$ and one of $-1$~nC at $x=30$~cm.
+\begin{parts}\item At which points of the $x$-axis is $V=0$? \item At which point of the $x$-axis is $\vc E=\vc0$, and what is $V$ there?\end{parts}\end{problem}
+
+\begin{problem}True or false, for charges at rest?
+\begin{parts}\item If $V$ is constant in a region, $\vc E=\vc0$ there. \item Two equipotentials with different values can touch. \item A field line can begin and end on the same piece of metal. \item An electron that starts from rest moves toward lower potential. \item If $\vc E=\vc0$ at a point, a charge put there doesn't have any potential energy.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A car battery has 12~V and 60~Ah.
+\begin{parts}\item How much energy does it hold, and how many electrons pass through it until it is empty? \item How long can it feed headlights with 110~W together? \item One liter of gasoline holds about 32~MJ. How many such batteries is that?\end{parts}\end{problem}
+
+\begin{problem}(Why is it hard to make a sun?) Two protons fly at each other with the same speed. The nuclear force can join them if they come as close as about 2~fm $=2\cdot10^{-15}$~m.
+\begin{parts}\item How much kinetic energy must each have, in keV? \item In the Sun's core, at 15~million kelvin, the average kinetic energy is $\frac32k_BT$ with $k_B=1.38\cdot10^{-23}$~J/K. Compare. What does the result tell you?\end{parts}\end{problem}
+
+\begin{problem}In an X-ray tube a voltage of 80~kV drives a beam of 200~mA against a metal target for 0.05~s.
+\begin{parts}\item What is the energy of one electron on arrival, in keV and in J? \item How many electrons arrive in this time? \item How much energy does the target get? Only about 1\% of it leaves as X-rays. \item Calculate the speed from $\frac12mv^2$. Why shouldn't you trust it?\end{parts}\end{problem}
+
+\begin{problem}The charge $Q$ is spread evenly through a ball of radius $R$. Inside, the field is $E=\frac{kQr}{R^3}$ (Chapter~2).
+\begin{parts}\item Show that $V(r)=\dfrac{kQ}{2R^3}\,(3R^2-r^2)$ for $r\le R$. \item Compare the potentials at the center and at the surface. \item Check Poisson's equation. \emph{Hint}: $r^2=x^2+y^2+z^2$.\end{parts}\end{problem}
+
+\begin{problem}A Geiger counter is a metal tube with the inner radius $b=1$~cm and a thin wire of the radius $a=0.05$~mm along its axis. Between them is a voltage of 500~V.
+\begin{parts}\item Show that the field at the distance $d$ from the axis is $E=\dfrac V{d\ln\frac ba}$. \emph{Hint}: use Table~\ref{tab:103patterns}. \item Find it at the wire and at the tube.\end{parts}\end{problem}
+
+\begin{problem}A ring of radius 5~cm carries 2~nC. A bead of 10~mg with the charge $-1$~nC can slide without friction on a straight thread along its axis. Leave out gravity.
+\begin{parts}\item It starts from rest 12~cm from the center. How fast is it at the center? \item It starts again from the center. Which speed does it need so that it never comes back?\end{parts}\end{problem}
+
+\begin{problem}After a walk on a dry carpet you have the charge 1~\textmu C and the potential 10~kV.
+\begin{parts}\item How close does your finger come to a doorknob before a spark jumps? \item Why is the energy of the discharge only $\frac12QV$, and how much is it? \item Vapor of gasoline can catch fire from 0.2~mJ. What do you conclude? \item The voltage is much higher than that of a wall socket. Why don't you die?\end{parts}\end{problem}
+
+\begin{problem}Two metal balls with the radii 10~cm and 2~cm are far apart and joined by a thin wire. Together they carry 60~nC.
+\begin{parts}\item Find the charge of each, their potential and the field at each surface. \item Take the wire away and bring both balls to the same, higher potential. At which potential does the first corona appear, and at which ball? Why take the wire away?\end{parts}\end{problem}
+
+\begin{problem}A water molecule has the dipole moment $6.19\cdot10^{-30}$~C\,m. A sodium ion with the charge $+e$ is 0.30~nm away, and the negative end of the molecule points to it. Find the energy in eV with the dipole formula, and compare it with $k_BT=0.025$~eV at room temperature. What does this have to do with salt in water? Why is the formula rough here?\end{problem}
+
+\begin{problem}A square channel has a grid of $3\times3$ cells, so there are four free points. Find the potential at each of them by solving the equations ``value $=$ average of the neighbors'' if
+\begin{parts}\item the top is at 100~V and the other walls are at 0, \item the top \emph{and} the left wall are at 100~V and the other two at 0. How can you get this from (a)?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(Python) Write a program for Method~\ref{met:103grid} on a square box with $N\times N$ cells.
+\begin{parts}\item Test it with Example~\ref{ex:103box}. Try $N=4$, 20 and 40. \item Now all four walls are at 0~V, and a thin metal blade at 100~V reaches from the middle of the top wall down to the center of the box. (At the top it is insulated from the wall.) Draw the equipotentials. \item Take the drop from the blade's tip to the next grid point below it and divide by the spacing. Do this for $N=20$, 40 and 80. What happens, and what does it say about ideal points and edges?\end{parts}\end{problem}
+
+\begin{problem}(Experiment, only with a battery of 9~V, never with a wall socket or an adapter.) Fill a flat plastic tray 1~cm deep with tap water. Lay two metal strips in it at opposite sides and connect them to the battery. Hold one tip of a voltmeter to the negative strip and dip the other one into the water.
+\begin{parts}\item Mark the points with 3, 4, 5 and 6~V on squared paper under the tray, and draw the equipotentials. \item Replace one strip by a coin, then lay a metal ring in the middle. What changes, and what do you measure inside the ring? \item Here a current flows, with the density $\vc J=\sigma_c\vc E$, where $\sigma_c$ is constant. Why does the potential still satisfy Laplace's equation?\end{parts}\end{problem}
+
+\begin{problem}On a clear day there is an electric field of about 100~V/m near the ground, pointing down.
+\begin{parts}\item What is the voltage between the ground and the height of 1.7~m over an empty field? \item You stand there barefoot. Why do you get no shock? Sketch the equipotentials around you. Is the field above your head weaker or stronger than 100~V/m? \item The current that flows down through the air is about 2~pA per square meter. Could you run a lamp with it?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Where fission gets its energy.) A ball of radius $R$ has the charge $Q$ spread evenly through it.
+\begin{parts}\item Build the ball from thin shells that come in from far away. Show that its potential energy is $U=\frac{3kQ^2}{5R}$. \item A nucleus with $A$ protons and neutrons has the radius $R\approx1.25\,A^{1/3}$~fm. A uranium nucleus with $A=236$ and 92 protons splits into two equal balls that move far apart. How much electric energy is set free, in MeV? Use $ke^2=1.44$~MeV\,fm. \item In reality about 200~MeV come out, for all products together. Where can the rest have gone? \item How much of the energy in (b) do the two fragments still have when they just touch?\end{parts}\end{starproblem}
+
+\begin{starproblem}A disk of radius $a$ carries the constant surface charge density $\sigma$.
+\begin{parts}\item Cut it into rings and show that on its axis $V=\frac\sigma{2\varepsilon_0}\left(\sqrt{x^2+a^2}-|x|\right)$. \item Find $E_x$ on the axis for $x\ne0$. By how much does it jump at $x=0$? \item Show that $V\approx\frac{kQ}{|x|}$ far away, where $Q$ is the charge of the disk. \item Keep $x$ and $\sigma$ fixed and let $a\to\infty$. What happens to $E_x$ and to $V$? Explain how both can be right.\end{parts}\end{starproblem}
+
+\begin{starproblem}Take the dipole field of Theorem~\ref{thm:103dip} with $\vc p$ along the $z$-axis.
+\begin{parts}\item Show that in a plane through the axis the equipotentials are $r^2=c\,|\cos\theta|$, and that the field lines satisfy $\frac{dr}{d\theta}=\frac{r\,E_r}{E_\theta}$. \item Solve this equation. \item Show that the field is perpendicular to $\vc p$ on two cones, and find their angle $\theta$. \item Find the strength of the field at a given $r$ for every $\theta$. How much stronger is it on the axis than at the side?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A crystal in one dimension.) Ions with the charges $+e$ and $-e$ take turns on an endless straight line, with the distance $a$ between neighbors.
+\begin{parts}\item Show that the potential at the place of a positive ion, made by all other ions, is $-\frac{2ke}a\ln2$. \emph{Hint}: Volume~7, Chapter~15 has the series. \item Conclude that the energy of a long chain with $N$ ions is about $-\frac{Nke^2}a\ln2$. Where does the factor $\frac12$ come in? \item In a crystal of table salt the number $2\ln2\approx1.386$ becomes 1.748, and $a=0.282$~nm. Find the electric energy per pair of ions in eV. \item By Earnshaw's theorem fixed charges can't hold another one in place. What else must act in the crystal?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A mirror made of metal.) A point charge $q$ is at the height $h$ above a large flat sheet of metal, which fills the plane $z=0$ and has the potential 0.
+\begin{parts}\item Imagine that the metal is gone and that a second charge $-q$ sits at the height $-h$. Show that the potential of the two charges is 0 on the plane, and that above it only the charge $q$ appears. Why is it the true potential above the metal? (Use the uniqueness theorem as if it held for the half-space, with $V\to0$ far away.) \item With which force does the metal pull on the charge? \item Find the surface charge density on the metal at the distance $s$ from the point below $q$, and show that the total is $-q$. \item How much energy in eV does it take to pull an electron from 1.0~nm in front of a metal to far away?\end{parts}\end{starproblem}
+\countproblems

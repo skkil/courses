@@ -1,0 +1,487 @@
+\chapter{Gauss's Law}
+
+\begin{opening}
+Why are you safe from lightning inside a car?
+\end{opening}
+
+\bigpicture
+
+Because the body of the car is a metal shell, and the current of the flash runs along the outside of it. The rubber tires don't matter. A spark that has jumped through kilometers of air isn't stopped by a few centimeters of rubber.
+
+Behind this is a law about counting. Field lines start at positive charges and end at negative ones. Put a closed surface of any shape around some charges and take the \emph{flux} of the electric field, which is the number of lines that come out minus the number that go in. It depends only on the charge inside. This is Gauss's law. It is Coulomb's inverse square in another form, and it often replaces a long integral by one line.
+
+By itself the law gives only one number for a whole surface. It becomes strong when you know something more about the field. If the charges form a ball, a long wire or a large plane, symmetry fixes the direction of the field, and the flux gives its strength. In a metal, charges can move, and they do so until the field in the metal is 0. Then Gauss's law says that all extra charge sits on the surface, and an empty space inside the metal has no field at all. That space can be a tin can, a room or a car.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=31mm](A)at(0,0){\textbf{Coulomb}\\$E\sim\frac1{r^2}$, and a sphere has the area $4\pi r^2$};
+\node[mapbox,text width=34mm,fill=mbtint](B)at(5.1,0){\textbf{Gauss's law}\\flux out of $S$\\$=\frac1{\varepsilon_0}\cdot$ charge inside};
+\node[mapbox,text width=43mm](C)at(10.7,1.45){\textbf{Add symmetry}\\field of a ball, a wire, a plane, in one line each};
+\node[mapbox,text width=43mm](D)at(10.7,-1.45){\textbf{Add charges that can move}\\no field in a metal, charge only on its surface};
+\node[mapbox,text width=34mm](F)at(5.1,-3.1){\textbf{Shielding}\\no field in an empty metal shell: a car};
+\draw[maparrow](A)--(B);\draw[maparrow](B.east)--++(0.5,0)|-(C.west);\draw[maparrow](B.east)--++(0.5,0)|-(D.west);\draw[maparrow](D.south)|-(F.east);
+\end{tikzpicture}
+\caption{One law, combined with symmetry or with charges that can move.}\label{fig:102map}
+\end{figure}
+
+\section{Flux}
+
+\keyidea{The flux of the field of a point charge through a sphere around it is $\frac q{\varepsilon_0}$, however large the sphere is. The field gets weaker exactly as fast as the area grows.}
+
+Volume~9, Chapter~11 defined the flux of any vector field. It adds up the part of the field that is perpendicular to the surface.
+
+\begin{definition}{Electric flux}\label{def:102flux}\index{flux!electric}
+The \term{electric flux} through a surface $S$ in the direction of its unit normal $\vc n$ is
+\[\Phi_E=\iint_S\vc E\cdot\vc n\,dS.\]
+Its unit is N\,m$^2$/C. On a closed surface $\vc n$ always points outward. For a flat surface of area $A$ in a uniform field, $\Phi_E=EA\cos\theta$ with the angle $\theta$ between $\vc E$ and $\vc n$.
+\end{definition}
+
+If you draw field lines so that their density shows the strength of the field (Chapter~1), the flux is proportional to the number of lines through $S$. Lines that go through against $\vc n$ count as negative.
+
+Now take a point charge $q$ in the center of a sphere of radius $r$. The field is perpendicular to the sphere and has the size $\frac1{4\pi\varepsilon_0}\frac q{r^2}$ everywhere on it, so
+\[\Phi_E=\frac1{4\pi\varepsilon_0}\,\frac q{r^2}\cdot4\pi r^2=\frac q{\varepsilon_0}.\]
+The radius cancels. The left side of Figure~\ref{fig:102cone} shows why the shape doesn't matter either. Follow a narrow cone from the charge outward. A patch twice as far away has four times the area, and the field there is four times weaker. If the patch is tilted by the angle $\alpha$, its area grows by the factor $\frac1{\cos\alpha}$, but $\vc E\cdot\vc n$ shrinks by $\cos\alpha$. So the same flux goes through every patch that fills the cone. It is the part $\frac\Omega{4\pi}$ of $\frac q{\varepsilon_0}$, where $\Omega$ is the solid angle of the cone, its area on a sphere of radius 1.\index{solid angle}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\coordinate(O)at(0,0);
+\fill[mbtint](0,0)--(14:5.0)--(30:4.35)--cycle;
+\draw[mbblue,line width=0.6pt](0,0)--(14:5.6)(0,0)--(30:5.6);
+\draw[main,line width=1.6pt](14:2.2)arc(14:30:2.2);
+\draw[main,line width=1.6pt](14:5.0)--(30:4.35);
+\draw[-latex,line width=1.1pt](22:2.2)--++(22:1.15)node[anchor=south,inner sep=3pt]{$\vc E$};
+\draw[-latex,line width=1.1pt](22:4.63)--++(22:0.5);
+\draw[-latex,line width=1.1pt,mbblue](22:4.63)--++(48:0.95)node[anchor=west,inner sep=2pt]{$\vc n$};
+\fill[mbblue](0,0)circle(2.6pt);\node[anchor=east]at(-0.1,0){$q$};
+\node[anchor=north west,inner sep=2pt]at(14:2.25){patch of a sphere};
+\node[anchor=north west,inner sep=2pt]at(4.65,1.05){tilted patch};
+\end{scope}
+\begin{scope}[xshift=8.3cm,yshift=0.9cm]
+\draw[main,fill=mbtint](1.2,0.1)to[out=90,in=170](2.6,1.45)to[out=-10,in=95](4.3,0.2)to[out=-85,in=0](3.0,-1.25)to[out=180,in=-90](1.2,0.1)--cycle;
+\foreach\a in{-14,-3,8,19}\draw[-latex,line width=0.7pt,black!65](\a:0.15)--(\a:5.3);
+\fill[mbblue](0,0)circle(2.6pt);\node[anchor=east]at(-0.1,0){$q$};
+\node[anchor=north]at(2.9,-1.45){in on one side, out on the other: flux 0};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the same flux goes through every patch that fills the cone. Right: a charge outside a closed surface.}\label{fig:102cone}
+\end{figure}
+
+\begin{example}{Through a round window}\label{ex:102disc}
+A charge of 5~nC is 3~cm above the center of a disk with the radius 4~cm. Find the flux of its field through the disk.
+
+\solution
+\step{A simpler surface} The edge of the disk is $\sqrt{3^2+4^2}=5$~cm away from the charge. Take the sphere of radius 5~cm around the charge. The edge cuts a cap out of it, and the disk and the cap fill the same cone. So they get the same flux.
+
+\step{Area of the cap} The cap has the height $5-3=2$~cm and the area $2\pi\cdot5\cdot2=20\pi$~cm$^2$ (Volume~7, Chapter~12). The whole sphere has $100\pi$~cm$^2$.
+
+\step{Flux} One fifth of the total: $\frac15\cdot\frac{5\cdot10^{-9}}{8.854\cdot10^{-12}}\approx113$~N\,m$^2$/C.
+\end{example}
+
+\quickq{A uniform field of 150~N/C points straight down. Find its flux through a tabletop of 2~m$^2$ with $\vc n$ pointing up, and out of a closed box.}
+
+\section{The law}
+
+\keyidea{The flux of $\vc E$ out of a closed surface is the charge inside, divided by $\varepsilon_0$. Charges outside add nothing. At one point this says $\nabla\cdot\vc E=\frac\rho{\varepsilon_0}$.}
+
+\begin{law}{Gauss's law}\label{law:102gauss}\index{Gauss's law}
+Let $S$ be a closed surface with the unit normal $\vc n$ outward, and let $Q_{\text{in}}$ be the total charge inside, with signs. Then
+\[\iint_S\vc E\cdot\vc n\,dS=\frac{Q_{\text{in}}}{\varepsilon_0},\qquad\varepsilon_0=8.854\cdot10^{-12}\ \frac{\text C^2}{\text{N\,m}^2}.\]
+Here $\vc E$ is the field of \emph{all} charges, inside and outside. No point charge may sit on $S$ itself.
+\end{law}
+\begin{proof}[Why it follows from Coulomb's law]
+Volume~9, Chapter~12 proved that the flux of $\frac{\vc r}{r^3}$ out of a closed surface is $4\pi$ if the origin is inside and 0 if it is outside. Multiply by $\frac q{4\pi\varepsilon_0}$. So one point charge gives $\frac q{\varepsilon_0}$ or 0. Fields add, and so do their fluxes. If charge is spread out, the sum over tiny pieces becomes an integral.
+\end{proof}
+
+A charge outside sends its lines in through one part of the surface and out through another (Figure~\ref{fig:102cone}, right). It changes $\vc E$ on $S$ but not the total flux.
+
+For charges at rest, Gauss's law and symmetry give Coulomb's law back. For moving charges Coulomb's law fails, because the field at a distant place can't follow at once. Gauss's law still agrees with every experiment. So it counts as the deeper of the two, and it is one of Maxwell's four equations (Chapter~10).
+
+If charge is spread through space with the density $\rho$ in C/m$^3$ (in this chapter $\rho$ is never a distance), you can shrink the surface to a point.
+
+\begin{theorem}{Gauss's law in local form}\label{thm:102local}\index{Gauss's law!in local form}\index{charge density}
+At every point near which $\rho$ has continuous partial derivatives,
+\[\nabla\cdot\vc E=\frac\rho{\varepsilon_0}.\]
+\end{theorem}
+\begin{proof}
+For every small ball $G$ around the point, with the surface $S$, the divergence theorem and Gauss's law give
+\[\iiint_G\nabla\cdot\vc E\,d\tau=\iint_S\vc E\cdot\vc n\,dS=\frac1{\varepsilon_0}\iiint_G\rho\,d\tau.\]
+Divide by the volume and let the ball shrink. Both sides become the values at the point.
+\end{proof}
+
+So charge is the \emph{source} of the field, in the sense of the hidden spring in Volume~9. Where there is no charge, $\nabla\cdot\vc E=0$, and the lines run on without beginning or end.
+
+\begin{example}{Charge in clear air}\label{ex:102air}\index{atmosphere!electric field}
+Even in good weather there is an electric field outdoors, and it points down. Suppose that its strength is 120~N/C at the ground and 40~N/C at a height of 1~km. How much charge is in the air between?
+
+\solution
+\step{Closed surface} Take a tall box with a base of 1~m$^2$, from just above the ground up to 1~km. The field is vertical, so only the top and the bottom count.
+
+\step{Flux out} At the top $\vc n$ points up and $\vc E$ down: $-40\cdot1$. At the bottom $\vc n$ and $\vc E$ both point down: $+120\cdot1$. Together 80~N\,m$^2$/C.
+
+\step{Charge} $Q_{\text{in}}=8.854\cdot10^{-12}\cdot80\approx7.1\cdot10^{-10}$~C in 1,000~m$^3$. The mean density is $7.1\cdot10^{-13}$~C/m$^3$, about 4.4 million more positive than negative elementary charges in each cubic meter.
+\end{example}
+
+
+\quickq{Charges of 3~nC, $-5$~nC and 4~nC are inside a box, and 6~nC is just outside. What is the flux out of the box?}
+
+\section{Symmetry}
+
+\keyidea{If a turn, a shift or a reflection leaves the charges as they are, it leaves the field as it is. This fixes the direction of $\vc E$ before you calculate anything.}
+
+Gauss's law gives one number for a whole surface. To get $\vc E$ at a point you must already know that $\vc E\cdot\vc n$ is the same all over the surface, or 0 on parts of it. Only symmetry can tell you that.
+
+\begin{property}{The field has the symmetry of its charges}\label{pr:102sym}\index{symmetry!of an electric field}
+Let a rotation, a shift or a reflection map a set of charges at rest onto itself, so that each charge or density lands on an equal one. Then it also maps the field $\vc E$ onto itself.
+\end{property}
+\begin{proof}
+Coulomb's law uses only distances and directions between charges. So if you move all charges, their field moves with them. Here the moved charges are the same as before, and the same charges have the same field.
+\end{proof}
+
+\textbf{A ball.}\index{electric field!of a ball} Let the charge density depend only on the distance from the center $M$. At a point $P$, turn everything around the line $MP$. The charges look the same, so $\vc E$ must stay the same, and only a vector \emph{along the line} does that. Any rotation about $M$ takes $P$ to another point of the same sphere. So $\vc E$ points straight away from $M$ or toward it, with one size on each sphere.
+
+\textbf{A long straight wire}\index{electric field!of a line} with the same charge on each meter. A reflection in the plane through $P$ perpendicular to the wire leaves the charges as they are, so $\vc E$ has no component along the wire. A reflection in the plane that contains the wire and $P$ shows that it has none around the wire. What is left points straight away from the wire. Turns and shifts say that its size depends only on the distance.
+
+\textbf{A large plane}\index{electric field!of a plane} with the same charge on each square meter. Turn around the perpendicular line through $P$: only a vector perpendicular to the plane survives. Shifts give the same size at all points of the same height, and the reflection in the plane itself gives opposite directions on the two sides.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\foreach\a in{0,45,...,315}\draw[-latex,line width=1pt,mbblue](\a:1.25)--(\a:1.95);
+\draw[helper,black,line width=0.9pt](0,0)circle(1.25);\shade[ball color=mbmid](0,0)circle(0.55);
+\node[anchor=north]at(0,-2.1){area $4\pi r^2$};
+\end{scope}
+\begin{scope}[xshift=5.0cm]
+\foreach\y in{-0.95,0,0.95}{\draw[-latex,line width=1pt,mbblue](0.85,\y)--(1.65,\y);\draw[-latex,line width=1pt,mbblue](-0.85,\y)--(-1.65,\y);}
+\draw[line width=2.4pt,mbmid](0,-1.95)--(0,1.95);\draw[helper,black,line width=0.9pt](0,1.3)ellipse(0.85 and 0.26);
+\draw[helper,black,line width=0.9pt](-0.85,1.3)--(-0.85,-1.3)arc(180:360:0.85 and 0.26)--(0.85,1.3);
+\draw[helper,black!50](0.85,-1.3)arc(0:180:0.85 and 0.26);
+\node[anchor=north]at(0,-2.1){area $2\pi rL$};
+\end{scope}
+\begin{scope}[xshift=10.2cm]
+\draw[-latex,line width=1pt,mbblue](0.15,-0.95)--(0.15,-1.75);\draw[-latex,line width=1pt,mbblue](-0.25,-0.95)--(-0.25,-1.75);
+\draw[helper,black,line width=0.9pt](-0.7,0)--(-0.7,-0.95)arc(180:360:0.7 and 0.2)--(0.7,0);
+\draw[draw=mbblue,fill=mbmid!80](-2.2,-0.5)--(1.3,-0.5)--(2.2,0.5)--(-1.3,0.5)--cycle;
+\draw[helper,black,line width=0.9pt](0,0)ellipse(0.7 and 0.2);
+\draw[helper,black,line width=0.9pt](-0.7,0)--(-0.7,0.95)(0.7,0)--(0.7,0.95);\draw[helper,black,line width=0.9pt](0,0.95)ellipse(0.7 and 0.2);
+\foreach\x in{-0.35,0,0.35}\draw[-latex,line width=1pt,mbblue](\x,0.95)--(\x,1.8);
+\node[anchor=north]at(0,-2.1){area $A$, twice};
+\end{scope}
+\end{tikzpicture}
+\caption{The three closed surfaces (dashed) that work. $\vc E$ crosses them at right angles or runs along them.}\label{fig:102sym}
+\end{figure}
+
+\begin{method}{Finding a field with Gauss's law}\label{met:102}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Use symmetry to find the direction of $\vc E$ and the places where it has the same size.
+\item Choose a closed surface through the point $P$. On each part of it $\vc E$ should be perpendicular with constant size, or parallel to the surface (then this part has no flux).
+\item Write the flux as size times area, set it equal to $\frac{Q_{\text{in}}}{\varepsilon_0}$ and solve for the size.
+\end{enumerate}
+\end{method}
+
+\begin{example}{A hollow charged ball}\label{ex:102shell}\index{shell theorem}
+The charge $Q$ is spread evenly over a thin sphere of radius $R$. Find the field outside and inside.
+
+\solution
+\step{Symmetry} On a sphere of radius $r$ around the center, $\vc E=E_r\,\vc e_r$ with the same number $E_r$ everywhere, where $\vc e_r$ is the unit vector pointing away from the center. The flux is $E_r\cdot4\pi r^2$.
+
+\step{Outside} For $r>R$ all of $Q$ is inside: $E_r=\frac1{4\pi\varepsilon_0}\frac Q{r^2}$, as if $Q$ were at the center.
+
+\step{Inside} For $r<R$ there is no charge inside, so $E_r=0$, at every place in the hollow.
+\end{example}
+
+For gravity, Volume~8, Chapter~8 needed an integral over many rings to get this.
+
+\begin{mistake}
+Concluding from ``no charge inside'' that there is no field on the surface. Only the total flux is 0. A cube next to a charge has a strong field on all its faces. And around a charged cube or a short rod Gauss's law is true too, but it doesn't tell you $\vc E$, because $\vc E\cdot\vc n$ changes from place to place on every surface that you could choose.
+\end{mistake}
+
+\quickq{A rod of 10~cm carries 2~nC, evenly spread. Around its middle lies a closed cylinder with the length 4~cm. Can you find the flux out of it? Can you find $\vc E$ on it with Gauss's law?}
+
+\section{Conductors}
+
+\keyidea{In a metal with its charges at rest there is no field. All extra charge sits on the surface, and right outside the field is $\frac\sigma{\varepsilon_0}$, perpendicular to the surface.}
+
+In a conductor some charges can move freely. As long as there is a field inside, it pushes them, and they pile up on the surface until their own field cancels the one inside. In a piece of metal this takes far less than a microsecond.
+
+\begin{theorem}{Conductors in balance}\label{thm:102cond}\index{conductor!in balance}\index{surface charge}
+Let the charges of a conductor be at rest under electric forces alone. Then
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $\vc E=\vc0$ everywhere inside the material,
+\item the net charge density inside the material is 0, so any extra charge sits on the surface,
+\item right outside a smooth part of the surface with $\sigma$ coulombs per square meter, $\vc E=\frac\sigma{\varepsilon_0}\,\vc n$, where $\vc n$ points out of the conductor.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+If $\vc E$ weren't $\vc0$ somewhere inside, the free charges there would move. This gives the first point, and then $\rho=\varepsilon_0\nabla\cdot\vc E=0$ gives the second.
+
+At the surface $\vc E$ must be perpendicular, since a component along the surface would move charges along it. Now put a very flat, small box through the surface, like a pill, with the base $A$ (Figure~\ref{fig:102pill}). Its lower side is in the metal, where $\vc E=\vc0$. Through its thin wall goes almost no flux. So the flux is $E_nA$ through the upper side alone, and the charge inside is $\sigma A$. Hence $E_n=\frac\sigma{\varepsilon_0}$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[main,fill=black!12](0,0.9)to[out=90,in=170](1.5,2.3)to[out=-10,in=170](3.0,1.9)to[out=-10,in=90](4.8,1.1)to[out=-90,in=10](3.4,0)to[out=190,in=10](1.7,0.2)to[out=190,in=-90](0,0.9)--cycle;
+\draw[helper,black,line width=0.9pt,shift={(2.3,1.12)},scale=0.86,shift={(-2.3,-1.12)}](0,0.9)to[out=90,in=170](1.5,2.3)to[out=-10,in=170](3.0,1.9)to[out=-10,in=90](4.8,1.1)to[out=-90,in=10](3.4,0)to[out=190,in=10](1.7,0.2)to[out=190,in=-90](0,0.9)--cycle;
+\node at(2.3,1.15){$\vc E=\vc0$ in the metal};
+\foreach\p in{(-0.2,0.9),(0.4,2.1),(1.5,2.5),(2.65,2.16),(3.9,1.98),(4.85,1.6),(4.95,0.75),(4.3,0.02),(3.35,-0.2),(2.3,-0.05),(1.2,-0.08),(0.02,0.17)}\node[mbblue,inner sep=0pt,font=\footnotesize\bfseries]at\p{$+$};
+\end{scope}
+\begin{scope}[xshift=7.6cm,yshift=1.05cm]
+\fill[black!12](-0.6,-1.2)rectangle(6.2,0);\draw[main](-0.6,0)--(6.2,0);
+\foreach\x in{-0.3,0.1,0.5,0.9,1.4,1.8,2.2,2.6,3.0,3.5,3.9,4.3,4.7,5.1,5.5,5.9}\node[mbblue,inner sep=0pt,font=\footnotesize\bfseries]at(\x,0.13){$+$};
+\foreach\x in{1.55,2.2,2.85}\draw[-latex,line width=1.1pt,mbblue](\x,0.55)--(\x,1.5);
+\foreach\x in{0.1,0.75,3.65,4.3,4.95,5.6}\draw[-latex,line width=1.1pt,mbmid](\x,0.55)--(\x,1.5);
+\draw[helper,black,line width=0.9pt](2.2,0.5)ellipse(1.05 and 0.17);\draw[helper,black,line width=0.9pt](1.15,0.5)--(1.15,-0.5)arc(180:360:1.05 and 0.17)--(3.25,0.5);
+\node[anchor=west]at(3.3,-0.32){box with base $A$};\node at(0.3,-0.75){$\vc E=\vc0$};\node[anchor=west]at(5.65,1.2){$\vc E$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: no flux goes through the dashed surface just under the skin, so no net charge is inside it. Right: a flat box through the surface.}\label{fig:102pill}
+\end{figure}
+
+The theorem holds for every shape, but it doesn't tell how the charge spreads over the surface. On a ball that stands alone it is even, by symmetry. On other bodies it is denser where the surface bends more, as at a tip (Chapter~3).
+
+\begin{example}{How much charge fits on a ball}\label{ex:102max}
+Air stops being an insulator in a field of about $3\cdot10^6$~N/C. How much charge can a metal ball with the radius 15~cm hold in air? How many electrons per square meter is that?
+
+\solution
+\step{Density} $\sigma=\varepsilon_0E=8.854\cdot10^{-12}\cdot3\cdot10^6\approx2.7\cdot10^{-5}$~C/m$^2$.
+
+\step{Charge} Outside, the ball acts like a point charge: $Q=4\pi\varepsilon_0R^2E=\frac{0.15^2\cdot3\cdot10^6}{8.99\cdot10^9}\approx7.5\cdot10^{-6}$~C.
+
+\step{Electrons} $\frac{2.66\cdot10^{-5}}{1.602\cdot10^{-19}}\approx1.7\cdot10^{14}$ per square meter. A metal surface has more than $10^{19}$ atoms on a square meter. So even at this limit fewer than one atom in 50,000 gains or loses an electron.
+\end{example}
+
+\quickq{In good weather the field at the ground is 120~N/C and points down. The ground conducts. Find the charge on each square meter of it.}
+
+\section{Planes, wires and balls}
+
+\keyidea{Around a ball the field falls like $\frac1{r^2}$, around a long wire like $\frac1r$, and in front of a large plane it doesn't fall at all. The areas $4\pi r^2$, $2\pi rL$ and $A$ are the reason.}
+
+\begin{theorem}{Fields of symmetric charges}\label{thm:102fields}\index{electric field!of a ball}\index{electric field!of a line}\index{electric field!of a plane}\index{electric field!of a slab}
+The field points away from positive charge and has these strengths.
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item \textbf{Ball} whose density depends only on $r$: $E=\dfrac1{4\pi\varepsilon_0}\,\dfrac{Q(r)}{r^2}$, where $Q(r)$ is the charge closer to the center than $r$. For a constant density $\rho$ this is $\dfrac{\rho r}{3\varepsilon_0}$ inside.
+\item \textbf{Long straight wire} with $\lambda$ coulombs per meter: $E=\dfrac\lambda{2\pi\varepsilon_0\,r}$ at the distance $r$ from its axis, outside the wire.
+\item \textbf{Large plane} with $\sigma$ coulombs per square meter: $E=\dfrac\sigma{2\varepsilon_0}$ on both sides, at every distance.
+\item \textbf{Large slab} with the thickness $2d$ and a constant density $\rho$: $E=\dfrac{\rho x}{\varepsilon_0}$ at the distance $x\le d$ from its middle plane, and $\dfrac{\rho d}{\varepsilon_0}$ outside.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The directions come from the section on symmetry, the surfaces from Figure~\ref{fig:102sym}. \emph{Ball}: $E\cdot4\pi r^2=\frac{Q(r)}{\varepsilon_0}$, and inside $Q(r)=\rho\cdot\frac43\pi r^3$. \emph{Wire}: a cylinder with the length $L$ has flux only through its curved side, $E\cdot2\pi rL=\frac{\lambda L}{\varepsilon_0}$. \emph{Plane}: a box that reaches equally far to both sides has the flux $2EA=\frac{\sigma A}{\varepsilon_0}$. \emph{Slab}: in the same way $2EA=\frac{\rho\cdot2xA}{\varepsilon_0}$ inside and $\frac{\rho\cdot2dA}{\varepsilon_0}$ outside.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7.6cm,height=5.0cm,xmin=0,xmax=3.4,ymin=0,ymax=1.25,xlabel=$r$,ylabel=$E$,xtick={1,2,3},xticklabels={$R$,$2R$,$3R$},ytick={1},yticklabels={$\frac{kQ}{R^2}$}]
+\addplot[main,domain=1:3.2]{1/x^2};\addplot[main]coordinates{(0,0)(1,1)};
+\addplot[black!75,line width=1.2pt,densely dashed]coordinates{(0,0.012)(1,0.012)};\addplot[black!75,line width=1.2pt,densely dashed]coordinates{(1,0.012)(1,1)};
+\node[anchor=south,font=\small,fill=white,inner sep=1pt]at(axis cs:0.36,0.62){ball};\node[anchor=west,font=\small,fill=white,inner sep=1pt]at(axis cs:1.08,0.1){hollow ball};
+\end{axis}
+\end{tikzpicture}\hspace{6mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7.6cm,height=5.0cm,xmin=-3.2,xmax=3.4,ymin=-1.35,ymax=1.5,xlabel=$x$,ylabel=$E_x$,xtick={-1,1},xticklabels={$-d$,$d$},ytick={-1,1},yticklabels={,}]
+\addplot[main]coordinates{(-3,-1)(-1,-1)(1,1)(3,1)};
+\addplot[black!75,line width=1.2pt,densely dashed]coordinates{(-3,-0.965)(-0.015,-0.965)(0.015,0.965)(3,0.965)};
+\node[anchor=south,font=\small,fill=white,inner sep=1pt]at(axis cs:2.1,1.08){$\frac{\rho d}{\varepsilon_0}$};
+\node[anchor=west,font=\small,fill=white,inner sep=1pt]at(axis cs:1.1,0.5){slab};\node[anchor=east,font=\small,fill=white,inner sep=1pt]at(axis cs:-0.55,0.55){thin sheet};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: a solid ball with a constant charge density and a hollow ball (dashed) with the same charge $Q$, where $k=\frac1{4\pi\varepsilon_0}$. Right: a slab and a thin sheet (dashed) with the same charge per area. Where charge is spread through space, $E$ has no jump.}\label{fig:102graphs}
+\end{figure}
+
+No real wire or plane is endless. The formulas are good near the middle, at distances that are small compared with the length or width. Far away, every charged body looks like a point. In Chapter~1 you found the field of a disk by integration, and its limit for a large radius is the $\frac\sigma{2\varepsilon_0}$ of the plane.
+
+Why does a conductor have $\frac\sigma{\varepsilon_0}$ at its surface and a thin sheet only $\frac\sigma{2\varepsilon_0}$? The sheet sends its lines to both sides, while at a conductor they can only go outward. If the $\sigma$ of a metal sheet is counted on each of its two faces, both rules agree.
+
+Two large parallel plates with $+\sigma$ and $-\sigma$ have the field $\frac\sigma{\varepsilon_0}$ between them and none outside (Chapter~1). Such a pair is a capacitor (Chapter~4).\index{parallel plates}
+
+\begin{example}{A wire that detects radiation}\label{ex:102geiger}\index{proportional counter}
+A detector is a metal tube with the inner radius 1~cm, filled with gas. Along its axis runs a wire with the radius 40~\textmu m and a charge of 12~nC per meter. How strong is the field at the wire and at the tube? Where is it above $3\cdot10^6$~N/C?
+
+\solution
+\step{Formula} $E=\frac\lambda{2\pi\varepsilon_0r}=\frac{2\cdot8.99\cdot10^9\cdot12\cdot10^{-9}}r=\frac{216}r$ in N/C with $r$ in m. The tube adds nothing, since a cylinder inside it doesn't enclose its charge.
+
+\step{At both ends} At the wire, $\frac{216}{4\cdot10^{-5}}\approx5.4\cdot10^6$~N/C. At the tube, $\frac{216}{0.01}\approx2.2\cdot10^4$~N/C, 250 times less.
+
+\step{Strong part} $r<\frac{216}{3\cdot10^6}\approx7.2\cdot10^{-5}$~m, so only within about 32~\textmu m from the surface of the wire.
+\end{example}
+
+When radiation sets an electron free anywhere in the tube, the electron drifts to the positive wire. Only close to it is the field strong enough for the electron to knock out others, and these knock out more. The avalanche gives a pulse that electronics can count.
+
+\quickq{Two large parallel sheets both carry $+\sigma$. Find the field between them and outside.}
+
+\section{Shielding}\label{sec:102shield}
+
+\keyidea{In an empty hollow inside a conductor there is no field, whatever happens outside. The charges on the outer surface arrange themselves so that they cancel every outside field.}
+
+\begin{theorem}{The empty hollow}\label{thm:102cage}\index{shielding}
+Let a conductor in one piece, with its charges at rest, completely surround a hollow without charges. Then $\vc E=\vc0$ in the hollow, and there is no charge on its wall.
+\end{theorem}
+\begin{proof}
+The field of a point charge is a gradient (Volume~9, Chapter~12), and so is a sum of such fields: $\vc E=\nabla f$. In the metal $\nabla f=\vc E=\vc0$, so $f$ has one value there, also on the wall of the hollow. Subtract this constant, so that $f=0$ on the wall. In the hollow $\nabla\cdot\vc E=0$, and the product rule gives
+\[\nabla\cdot(f\vc E)=\nabla f\cdot\vc E+f\,\nabla\cdot\vc E=|\vc E|^2.\]
+By the divergence theorem the integral of $|\vc E|^2$ over the hollow is the flux of $f\vc E$ through its wall. That is 0, since $f=0$ there. A continuous function that is never negative and has the integral 0 must be 0 everywhere, so $\vc E=\vc0$. By the third point of Theorem~\ref{thm:102cond}, $\sigma=0$ on the wall.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,fline/.style={mbblue,line width=0.8pt,postaction={decorate,decoration={markings,mark=at position #1 with{\arrow{Latex[length=1.8mm]}}}}}]
+\begin{scope}[scale=1.02]
+\draw[fline=0.45]plotcoordinates{(-2.900,0.313)(-2.759,0.310)(-2.618,0.306)(-2.477,0.302)(-2.336,0.297)(-2.195,0.291)(-2.055,0.284)(-1.914,0.276)(-1.773,0.267)(-1.632,0.256)(-1.491,0.243)(-1.350,0.228)(-1.300,0.222)(-1.271,0.219)(-1.243,0.215)(-1.214,0.211)(-1.185,0.207)(-1.157,0.203)(-1.128,0.199)(-1.099,0.194)(-1.071,0.190)(-1.042,0.185)(-1.013,0.180)(-0.985,0.175)};
+\draw[fline=0.65]plotcoordinates{(0.985,0.175)(1.013,0.180)(1.042,0.185)(1.071,0.190)(1.099,0.194)(1.128,0.199)(1.157,0.203)(1.185,0.207)(1.214,0.211)(1.243,0.215)(1.271,0.219)(1.300,0.222)(1.350,0.228)(1.491,0.243)(1.632,0.256)(1.773,0.267)(1.914,0.276)(2.055,0.284)(2.195,0.291)(2.336,0.297)(2.477,0.302)(2.618,0.306)(2.759,0.310)(2.900,0.313)};
+\draw[fline=0.45]plotcoordinates{(-2.900,-0.313)(-2.759,-0.310)(-2.618,-0.306)(-2.477,-0.302)(-2.336,-0.297)(-2.195,-0.291)(-2.055,-0.284)(-1.914,-0.276)(-1.773,-0.267)(-1.632,-0.256)(-1.491,-0.243)(-1.350,-0.228)(-1.300,-0.222)(-1.271,-0.219)(-1.243,-0.215)(-1.214,-0.211)(-1.185,-0.207)(-1.157,-0.203)(-1.128,-0.199)(-1.099,-0.194)(-1.071,-0.190)(-1.042,-0.185)(-1.013,-0.180)(-0.985,-0.175)};
+\draw[fline=0.65]plotcoordinates{(0.985,-0.175)(1.013,-0.180)(1.042,-0.185)(1.071,-0.190)(1.099,-0.194)(1.128,-0.199)(1.157,-0.203)(1.185,-0.207)(1.214,-0.211)(1.243,-0.215)(1.271,-0.219)(1.300,-0.222)(1.350,-0.228)(1.491,-0.243)(1.632,-0.256)(1.773,-0.267)(1.914,-0.276)(2.055,-0.284)(2.195,-0.291)(2.336,-0.297)(2.477,-0.302)(2.618,-0.306)(2.759,-0.310)(2.900,-0.313)};
+\draw[fline=0.45]plotcoordinates{(-2.900,0.948)(-2.759,0.939)(-2.618,0.930)(-2.477,0.918)(-2.336,0.906)(-2.195,0.891)(-2.055,0.875)(-1.914,0.855)(-1.773,0.833)(-1.632,0.807)(-1.491,0.775)(-1.350,0.738)(-1.300,0.723)(-1.259,0.710)(-1.218,0.696)(-1.178,0.682)(-1.137,0.666)(-1.096,0.650)(-1.055,0.632)(-1.014,0.613)(-0.974,0.593)(-0.933,0.572)(-0.892,0.549)(-0.851,0.525)};
+\draw[fline=0.65]plotcoordinates{(0.851,0.525)(0.892,0.549)(0.933,0.572)(0.974,0.593)(1.014,0.613)(1.055,0.632)(1.096,0.650)(1.137,0.666)(1.178,0.682)(1.218,0.696)(1.259,0.710)(1.300,0.723)(1.350,0.738)(1.491,0.775)(1.632,0.807)(1.773,0.833)(1.914,0.855)(2.055,0.875)(2.195,0.891)(2.336,0.906)(2.477,0.918)(2.618,0.930)(2.759,0.939)(2.900,0.948)};
+\draw[fline=0.45]plotcoordinates{(-2.900,-0.948)(-2.759,-0.939)(-2.618,-0.930)(-2.477,-0.918)(-2.336,-0.906)(-2.195,-0.891)(-2.055,-0.875)(-1.914,-0.855)(-1.773,-0.833)(-1.632,-0.807)(-1.491,-0.775)(-1.350,-0.738)(-1.300,-0.723)(-1.259,-0.710)(-1.218,-0.696)(-1.178,-0.682)(-1.137,-0.666)(-1.096,-0.650)(-1.055,-0.632)(-1.014,-0.613)(-0.974,-0.593)(-0.933,-0.572)(-0.892,-0.549)(-0.851,-0.525)};
+\draw[fline=0.65]plotcoordinates{(0.851,-0.525)(0.892,-0.549)(0.933,-0.572)(0.974,-0.593)(1.014,-0.613)(1.055,-0.632)(1.096,-0.650)(1.137,-0.666)(1.178,-0.682)(1.218,-0.696)(1.259,-0.710)(1.300,-0.723)(1.350,-0.738)(1.491,-0.775)(1.632,-0.807)(1.773,-0.833)(1.914,-0.855)(2.055,-0.875)(2.195,-0.891)(2.336,-0.906)(2.477,-0.918)(2.618,-0.930)(2.759,-0.939)(2.900,-0.948)};
+\draw[fline=0.45]plotcoordinates{(-2.900,1.604)(-2.759,1.593)(-2.618,1.581)(-2.477,1.568)(-2.336,1.553)(-2.195,1.536)(-2.055,1.517)(-1.914,1.496)(-1.773,1.473)(-1.632,1.446)(-1.491,1.415)(-1.350,1.380)(-1.300,1.366)(-1.226,1.344)(-1.152,1.320)(-1.077,1.294)(-1.003,1.265)(-0.929,1.233)(-0.855,1.197)(-0.781,1.156)(-0.707,1.109)(-0.632,1.052)(-0.558,0.979)(-0.484,0.875)};
+\draw[fline=0.65]plotcoordinates{(0.484,0.875)(0.558,0.979)(0.632,1.052)(0.707,1.109)(0.781,1.156)(0.855,1.197)(0.929,1.233)(1.003,1.265)(1.077,1.294)(1.152,1.320)(1.226,1.344)(1.300,1.366)(1.350,1.380)(1.491,1.415)(1.632,1.446)(1.773,1.473)(1.914,1.496)(2.055,1.517)(2.195,1.536)(2.336,1.553)(2.477,1.568)(2.618,1.581)(2.759,1.593)(2.900,1.604)};
+\draw[fline=0.45]plotcoordinates{(-2.900,-1.604)(-2.759,-1.593)(-2.618,-1.581)(-2.477,-1.568)(-2.336,-1.553)(-2.195,-1.536)(-2.055,-1.517)(-1.914,-1.496)(-1.773,-1.473)(-1.632,-1.446)(-1.491,-1.415)(-1.350,-1.380)(-1.300,-1.366)(-1.226,-1.344)(-1.152,-1.320)(-1.077,-1.294)(-1.003,-1.265)(-0.929,-1.233)(-0.855,-1.197)(-0.781,-1.156)(-0.707,-1.109)(-0.632,-1.052)(-0.558,-0.979)(-0.484,-0.875)};
+\draw[fline=0.65]plotcoordinates{(0.484,-0.875)(0.558,-0.979)(0.632,-1.052)(0.707,-1.109)(0.781,-1.156)(0.855,-1.197)(0.929,-1.233)(1.003,-1.265)(1.077,-1.294)(1.152,-1.320)(1.226,-1.344)(1.300,-1.366)(1.350,-1.380)(1.491,-1.415)(1.632,-1.446)(1.773,-1.473)(1.914,-1.496)(2.055,-1.517)(2.195,-1.536)(2.336,-1.553)(2.477,-1.568)(2.618,-1.581)(2.759,-1.593)(2.900,-1.604)};
+\draw[fline=0.52]plotcoordinates{(-2.900,2.282)(-2.774,2.273)(-2.648,2.263)(-2.522,2.253)(-2.396,2.242)(-2.270,2.230)(-2.143,2.217)(-2.017,2.203)(-1.891,2.188)(-1.765,2.173)(-1.639,2.156)(-1.513,2.138)(-1.387,2.120)(-1.261,2.100)(-1.135,2.079)(-1.009,2.058)(-0.883,2.037)(-0.757,2.015)(-0.630,1.994)(-0.504,1.975)(-0.378,1.958)(-0.252,1.944)(-0.126,1.936)(0.000,1.933)(0.126,1.936)(0.252,1.944)(0.378,1.958)(0.504,1.975)(0.630,1.994)(0.757,2.015)(0.883,2.037)(1.009,2.058)(1.135,2.079)(1.261,2.100)(1.387,2.120)(1.513,2.138)(1.639,2.156)(1.765,2.173)(1.891,2.188)(2.017,2.203)(2.143,2.217)(2.270,2.230)(2.396,2.242)(2.522,2.253)(2.648,2.263)(2.774,2.273)(2.900,2.282)};
+\draw[fline=0.52]plotcoordinates{(-2.900,-2.282)(-2.774,-2.273)(-2.648,-2.263)(-2.522,-2.253)(-2.396,-2.242)(-2.270,-2.230)(-2.143,-2.217)(-2.017,-2.203)(-1.891,-2.188)(-1.765,-2.173)(-1.639,-2.156)(-1.513,-2.138)(-1.387,-2.120)(-1.261,-2.100)(-1.135,-2.079)(-1.009,-2.058)(-0.883,-2.037)(-0.757,-2.015)(-0.630,-1.994)(-0.504,-1.975)(-0.378,-1.958)(-0.252,-1.944)(-0.126,-1.936)(0.000,-1.933)(0.126,-1.936)(0.252,-1.944)(0.378,-1.958)(0.504,-1.975)(0.630,-1.994)(0.757,-2.015)(0.883,-2.037)(1.009,-2.058)(1.135,-2.079)(1.261,-2.100)(1.387,-2.120)(1.513,-2.138)(1.639,-2.156)(1.765,-2.173)(1.891,-2.188)(2.017,-2.203)(2.143,-2.217)(2.270,-2.230)(2.396,-2.242)(2.522,-2.253)(2.648,-2.263)(2.774,-2.273)(2.900,-2.282)};
+\draw[fline=0.52]plotcoordinates{(-2.900,2.978)(-2.774,2.970)(-2.648,2.962)(-2.522,2.954)(-2.396,2.946)(-2.270,2.937)(-2.143,2.928)(-2.017,2.918)(-1.891,2.908)(-1.765,2.898)(-1.639,2.888)(-1.513,2.878)(-1.387,2.867)(-1.261,2.857)(-1.135,2.847)(-1.009,2.837)(-0.883,2.828)(-0.757,2.819)(-0.630,2.811)(-0.504,2.805)(-0.378,2.799)(-0.252,2.795)(-0.126,2.793)(0.000,2.792)(0.126,2.793)(0.252,2.795)(0.378,2.799)(0.504,2.805)(0.630,2.811)(0.757,2.819)(0.883,2.828)(1.009,2.837)(1.135,2.847)(1.261,2.857)(1.387,2.867)(1.513,2.878)(1.639,2.888)(1.765,2.898)(1.891,2.908)(2.017,2.918)(2.143,2.928)(2.270,2.937)(2.396,2.946)(2.522,2.954)(2.648,2.962)(2.774,2.970)(2.900,2.978)};
+\draw[fline=0.52]plotcoordinates{(-2.900,-2.978)(-2.774,-2.970)(-2.648,-2.962)(-2.522,-2.954)(-2.396,-2.946)(-2.270,-2.937)(-2.143,-2.928)(-2.017,-2.918)(-1.891,-2.908)(-1.765,-2.898)(-1.639,-2.888)(-1.513,-2.878)(-1.387,-2.867)(-1.261,-2.857)(-1.135,-2.847)(-1.009,-2.837)(-0.883,-2.828)(-0.757,-2.819)(-0.630,-2.811)(-0.504,-2.805)(-0.378,-2.799)(-0.252,-2.795)(-0.126,-2.793)(0.000,-2.792)(0.126,-2.793)(0.252,-2.795)(0.378,-2.799)(0.504,-2.805)(0.630,-2.811)(0.757,-2.819)(0.883,-2.828)(1.009,-2.837)(1.135,-2.847)(1.261,-2.857)(1.387,-2.867)(1.513,-2.878)(1.639,-2.888)(1.765,-2.898)(1.891,-2.908)(2.017,-2.918)(2.143,-2.928)(2.270,-2.937)(2.396,-2.946)(2.522,-2.954)(2.648,-2.962)(2.774,-2.970)(2.900,-2.978)};
+\draw[line width=0.9pt,fill=black!18,even odd rule](0,0)circle(1)(0,0)circle(0.74);
+\foreach\t in{-48,-24,0,24,48}{\node[mbblue,inner sep=0pt,font=\scriptsize]at(\t:0.87){$+$};\node[inner sep=0pt,font=\scriptsize]at(180+\t:0.87){$-$};}
+\node at(0,0){$\vc E=\vc0$};
+\end{scope}
+\begin{scope}[xshift=7.4cm,scale=1.3]
+\foreach\t in{0,30,...,330}\draw[fline=0.75](\t:1.32)--(\t:2.1);
+\draw[line width=0.9pt,fill=black!18,even odd rule](0,0)circle(1.32)(0,0)circle(0.9);
+\draw[fline=0.6]plotcoordinates{(0.436,0.028)(0.470,0.038)(0.505,0.048)(0.539,0.058)(0.574,0.067)(0.609,0.076)(0.644,0.084)(0.679,0.092)(0.714,0.100)(0.750,0.107)(0.785,0.114)(0.820,0.120)(0.856,0.126)(0.891,0.131)};
+\draw[fline=0.6]plotcoordinates{(0.403,0.073)(0.431,0.107)(0.460,0.140)(0.490,0.172)(0.521,0.203)(0.554,0.233)(0.587,0.261)(0.622,0.288)(0.657,0.314)(0.694,0.339)(0.731,0.362)(0.770,0.384)(0.809,0.404)};
+\draw[fline=0.6]plotcoordinates{(0.350,0.090)(0.354,0.142)(0.360,0.193)(0.369,0.245)(0.381,0.295)(0.395,0.345)(0.412,0.394)(0.431,0.443)(0.453,0.490)(0.478,0.536)(0.505,0.580)(0.534,0.623)(0.583,0.686)};
+\draw[fline=0.6]plotcoordinates{(0.297,0.073)(0.259,0.134)(0.223,0.196)(0.192,0.261)(0.164,0.328)(0.141,0.396)(0.121,0.465)(0.105,0.535)(0.093,0.606)(0.085,0.678)(0.082,0.750)(0.082,0.822)(0.087,0.897)};
+\draw[fline=0.6]plotcoordinates{(0.264,0.028)(0.178,0.059)(0.092,0.092)(0.007,0.127)(-0.077,0.165)(-0.160,0.205)(-0.241,0.247)(-0.322,0.292)(-0.401,0.339)(-0.479,0.388)(-0.556,0.439)(-0.631,0.492)(-0.714,0.554)};
+\draw[fline=0.6]plotcoordinates{(0.264,-0.028)(0.178,-0.059)(0.092,-0.092)(0.007,-0.127)(-0.077,-0.165)(-0.160,-0.205)(-0.241,-0.247)(-0.322,-0.292)(-0.401,-0.339)(-0.479,-0.388)(-0.556,-0.439)(-0.631,-0.492)(-0.714,-0.554)};
+\draw[fline=0.6]plotcoordinates{(0.297,-0.073)(0.259,-0.134)(0.223,-0.196)(0.192,-0.261)(0.164,-0.328)(0.141,-0.396)(0.121,-0.465)(0.105,-0.535)(0.093,-0.606)(0.085,-0.678)(0.082,-0.750)(0.082,-0.822)(0.087,-0.897)};
+\draw[fline=0.6]plotcoordinates{(0.350,-0.090)(0.354,-0.142)(0.360,-0.193)(0.369,-0.245)(0.381,-0.295)(0.395,-0.345)(0.412,-0.394)(0.431,-0.443)(0.453,-0.490)(0.478,-0.536)(0.505,-0.580)(0.534,-0.623)(0.583,-0.686)};
+\draw[fline=0.6]plotcoordinates{(0.403,-0.073)(0.431,-0.107)(0.460,-0.140)(0.490,-0.172)(0.521,-0.203)(0.554,-0.233)(0.587,-0.261)(0.622,-0.288)(0.657,-0.314)(0.694,-0.339)(0.731,-0.362)(0.770,-0.384)(0.809,-0.404)};
+\draw[fline=0.6]plotcoordinates{(0.436,-0.028)(0.470,-0.038)(0.505,-0.048)(0.539,-0.058)(0.574,-0.067)(0.609,-0.076)(0.644,-0.084)(0.679,-0.092)(0.714,-0.100)(0.750,-0.107)(0.785,-0.114)(0.820,-0.120)(0.856,-0.126)(0.891,-0.131)};
+\foreach\t in{15,45,...,345}\node[mbblue,inner sep=0pt,font=\scriptsize]at(\t:1.23){$+$};
+\foreach\t in{0,18,-18,38,-38,65,-65,105,-105,180}\node[inner sep=0pt,font=\scriptsize]at(\t:0.99){$-$};
+\fill[mbblue](0.35,0)circle(2.2pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a hollow metal tube in a field that was uniform, seen along its axis. Right: a charge (dot) in a hollow. The outer charge is spread evenly and doesn't show where the dot is.}\label{fig:102cage}
+\end{figure}
+
+\textbf{Lightning and cars.}\index{lightning}\index{car!and lightning} A flash carries about 30,000~A for some tens of microseconds. During this time the charges aren't at rest, so the theorem doesn't apply word for word. But metal conducts so much better than air or people that the current stays in the metal, and a current that changes fast even keeps to the outer skin of it (Chapter~8). It runs over the roof and the sides, and through or across the tires to the ground. The tires often burst. For this you need a hard metal roof and closed windows. A bicycle, a motorcycle or a car without a metal top gives no protection. Aircraft are struck too, and their metal skin does the same job. In 1836 Michael Faraday\index{Faraday, Michael} built a room covered with metal, let sparks from a large electric machine hit it from outside, and found no charge on the inside. Never try such a thing yourself.
+
+\textbf{Holes and nets.} A closed shell isn't always needed. Behind a wire net the field of charges at rest dies out within a few widths of the mesh. Shells and nets that keep fields out are called \term[Faraday cage]{Faraday cages}. Radio waves are stopped too if the mesh is much smaller than the wavelength (Chapter~11). Magnetic fields that don't change go through copper or aluminum as if it weren't there.
+
+\textbf{The other way around.} A shell doesn't hide a charge that is \emph{inside} it.
+
+\begin{example}{A charge in a metal box}\label{ex:102pail}\index{Faraday, Michael}
+A small metal ball with 5~nC hangs on a silk thread inside a closed metal box. The box has no net charge. (a) How much charge is on the inner and on the outer surface of the box? (b) The ball is let down until it touches the bottom. What happens?
+
+\solution
+\step{(a) Before} Take a closed surface that runs inside the metal of the box. There $\vc E=\vc0$, so the flux is 0 and the charge inside is 0. The inner surface must carry $-5$~nC. The box has no net charge, so $+5$~nC sits on the outer surface.
+
+\step{(b) After} Ball and box are now one conductor with an empty hollow. By Theorem~\ref{thm:102cage} no charge stays on its inner side. The 5~nC of the ball cancel the $-5$~nC of the inner surface, and the outer surface keeps its $+5$~nC. From outside, you notice nothing.
+\end{example}
+
+Faraday did this experiment in 1843 with an ice pail. While the ball moves around in the box, the outer charge doesn't move at all, since the charges inside and on the inner surface cancel each other everywhere outside. (This is plausible, and it follows from the uniqueness of the field, Chapter~3.) If you connect the box to the ground, the outer charge flows away, and the outside is shielded from the inside too.
+
+Theorem~\ref{thm:102cage} would fail if the force weren't exactly proportional to $\frac1{r^2}$. So a sensitive meter inside a charged metal shell tests Coulomb's law far better than two balls and a ruler. Henry Cavendish\index{Cavendish, Henry} did this in the early 1770s and found that the exponent differs from 2 by at most $\frac1{50}$. Three physicists, Williams, Faller and Hill, used the same idea in 1971 and still found no field.\index{Coulomb's law!test of}
+
+\quickq{A hollow metal ball with a charge of 10~nC stands near a strong positive charge. Nothing is in the hollow. How large is the field there? And how large is it if a charge of 2~nC hangs in the center?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+electric flux & $\Phi_E=\iint_S\vc E\cdot\vc n\,dS$. A charge $q$ sends $\frac q{\varepsilon_0}$ through every closed surface around it, and the part $\frac\Omega{4\pi}$ of it through the solid angle $\Omega$.\\[3pt]
+Gauss's law & Flux out of a closed surface $=\frac{Q_{\text{in}}}{\varepsilon_0}$. Locally $\nabla\cdot\vc E=\frac\rho{\varepsilon_0}$.\\[3pt]
+symmetry & Moves that keep the charges keep the field. Then flux $=$ size $\times$ area.\\[3pt]
+conductor & Charges at rest: $\vc E=\vc0$ inside, extra charge on the surface, $\vc E=\frac\sigma{\varepsilon_0}\vc n$ right outside.\\[3pt]
+ball, wire & Outside $\frac1{4\pi\varepsilon_0}\frac Q{r^2}$ and $\frac\lambda{2\pi\varepsilon_0r}$. Inside a ball with constant $\rho$: $\frac{\rho r}{3\varepsilon_0}$. Inside an even shell: 0.\\[3pt]
+plane, slab & $\frac\sigma{2\varepsilon_0}$ on both sides. In a slab $\frac{\rho x}{\varepsilon_0}$ from the middle. Between plates with $\pm\sigma$: $\frac\sigma{\varepsilon_0}$.\\[3pt]
+shielding & No field in an empty hollow of a conductor. A charge in the hollow does show outside, unless the shell is grounded.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A flat frame of 0.2~m$^2$ is held in a uniform field of 500~N/C. Find the flux through it if its normal makes the following angle with the field.
+\begin{rowparts}\item $0\dg$ \item $60\dg$ \item $90\dg$ \item $180\dg$\end{rowparts}\end{problem}
+
+\begin{problem}Three small balls carry $A$: 4~nC, $B$: $-7$~nC, $C$: 3~nC. Closed surfaces surround (a) $A$ alone, (b) $A$ and $B$, (c) $A$, $B$ and $C$, (d) none of them. Find the flux out of each surface. On which surfaces is $\vc E=\vc0$ everywhere?\end{problem}
+
+\begin{problem}A charge of 6~nC sits in the center of a cube with the side 10~cm.
+\begin{parts}\item Find the flux out of the cube, and through one face. \item What changes if the cube has the side 20~cm? \item The charge moves to another place inside. Which numbers in (a) change?\end{parts}\end{problem}
+
+\begin{problem}Find the field at 10~cm and at 20~cm from (a) a small ball with 2~nC, (b) a long wire with 2~nC per meter, (c) a large sheet with 2~nC per square meter.\end{problem}
+
+\begin{problem}The charge is spread evenly over the body. For which bodies does Gauss's law with symmetry give the field? Which closed surface do you take?
+\begin{rowparts}\item a long pipe \item a cube \item a ring \item a solid ball \item a wide sheet\end{rowparts}\end{problem}
+
+\begin{problem}A metal ball with the radius 5~cm stands alone and carries 40~nC. Find the field at 2~cm, just outside the surface, and at 10~cm from the center, and the charge density on the surface.\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $\vc E=\vc0$ everywhere on a closed surface, there is no net charge inside. \item If there is no net charge inside a closed surface, $\vc E=\vc0$ on it. \item If $\nabla\cdot\vc E=0$ at a point, $\vc E=\vc0$ there. \item A charge near an uncharged conductor leaves all of its surface uncharged. \item Doubling the distance from a large sheet halves its field.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Under a storm cloud the field at flat ground is $1.0\cdot10^4$~N/C and points \emph{up}.
+\begin{parts}\item Which sign has the charge of the ground there, and how much is on 1~km$^2$? \item In good weather the field is 120~N/C and points down. By which factor is the charge on 1~km$^2$ larger under the storm cloud, and what is different about its sign?\end{parts}\end{problem}
+
+\begin{problem}A charge of 3~nC is at the height $h$ above the center of a horizontal surface. Find the flux through this surface if it is (a) a square with the side $2h$ (put a cube around the charge), (b) an endless plane, (c) a disk with the radius $h$.\end{problem}
+
+\begin{problem}A \index{coaxial cable}coaxial cable has a core with the radius 0.5~mm and around it a metal tube with the inner radius 2.0~mm and the outer radius 2.3~mm. The core carries 4~nC/m.
+\begin{parts}\item The tube has $-4$~nC per meter in total. Find the field at 1~mm, 2.1~mm and 10~mm from the axis. Where does the charge of the tube sit? \item The same if the tube has no net charge. \item Why are weak signals sent through such cables?\end{parts}\end{problem}
+
+\begin{problem}Before 1911 many physicists thought that the positive charge of an atom fills its whole volume evenly.\index{Thomson's atom} A gold atom has the positive charge $79e$ and a radius of about 0.14~nm. Its nucleus has a radius of about 7~fm.
+\begin{parts}\item How strong is the field at the surface if the charge fills the atom, and how strong if it fills only the nucleus? (Leave out the electrons.) \item Find the largest force on an alpha particle (charge $2e$) in both cases. \item Where in and around an evenly charged ball is the field half of that at its surface?\end{parts}\end{problem}
+
+\begin{problem}Suppose that a wide flat layer in a thundercloud is 1~km thick and carries $-2$~nC in each cubic meter.
+\begin{parts}\item Find its field right above and below it, in its middle plane, and 200~m above that. \item A second layer above it carries the same amount of positive charge per area. What is the field between the layers, and what is it below both?\end{parts}\end{problem}
+
+\begin{problem}Two large metal plates face each other. Counted over both faces, one has 6~nC and the other 2~nC on each square meter.
+\begin{parts}\item Each of the four faces carries charge. Find the four densities. (In the metal of each plate $\vc E=\vc0$, and $\vc E$ is the sum of the fields of four sheets.) \item Find the field between the plates and outside.\end{parts}\end{problem}
+
+\begin{problem}Which charge density belongs to each field? $c$ is a constant and $r=\sqrt{x^2+y^2+z^2}$.
+\begin{rowparts}\item $c\,(x,\,y,\,z)$ \item $c\,(x,\,-y,\,0)$ \item $cr\,(x,\,y,\,z)$\end{rowparts}
+Check (c) with Gauss's law on a sphere of radius $R$. Why can no charges at rest have the field $c\,(-y,\,x,\,0)$?\end{problem}
+
+\begin{problem}A hollow metal ball has the inner radius 4~cm and the outer radius 5~cm. Its net charge is $-3$~nC. A small charge of $+5$~nC sits in the center.
+\begin{parts}\item Find the charge on both surfaces, and the field at $r=2$~cm, 4.5~cm and 10~cm. \item The small charge is moved 3~cm to the side. Which answers change?\end{parts}\end{problem}
+
+\begin{problem}The cable of a high-voltage line has the radius 1.5~cm. At $3\cdot10^6$~N/C at its surface the air begins to conduct, and the line loses energy.\index{power line}
+\begin{parts}\item How much charge per meter can it carry at most? \item How strong is the field 20~m away from a single such cable? (Leave out the ground.) \item Many lines use a bundle of two to four thinner cables side by side in place of one. Why does that help?\end{parts}\end{problem}
+
+\begin{problem}How large must a metal ball be to hold 1~C in air, with less than $3\cdot10^6$~N/C at its surface? And to hold the 15~C of a typical flash of lightning? What does this tell you about the charge in a cloud?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(A phone in a box.) Put a phone with a loud ring tone into a metal cookie tin with a tight lid, and call it from another phone. Then wrap it in one layer of kitchen foil, then use a tin with a gap at the lid, and a pot covered with a wire sieve. Never test shielding with a wall socket, a high voltage or a thunderstorm.
+\begin{parts}\item When does it ring? Phones use radio waves with wavelengths of roughly 10 to 40~cm. Explain your results. Why does the ring tone get out? \item Why does a phone often lose its signal in an elevator?\end{parts}\end{problem}
+
+\begin{problem}(Computer.) Put 100 equal point charges at random places inside a ball of radius 1. In each step move every charge by a small distance along the total force of the others, at most 0.02, and put a charge that leaves the ball back to the nearest point of its surface. Go on for a few thousand steps, with smaller and smaller moves. NumPy will do.
+\begin{parts}\item Where do the charges end up? What does the chapter say about it? \item Now do the same with a flat disk: all charges stay in a plane, and the force is still $\frac1{r^2}$. How many end up on the rim? \item Why doesn't Gauss's law push them all to the rim here? How would the result look if the force were $\frac1r$?\end{parts}\end{problem}
+
+\begin{problem}(A room without gravity?) A point mass $M$ has the gravitational field $\vc g=-GM\frac{\vc r}{r^3}$.
+\begin{parts}\item Write down Gauss's law for gravity in both forms. \item How strong is the gravity of a hollow planet in its hollow? Would you float there? \item In fiction there are plates that shield a room from the Earth's gravity. Copper shields a room from electric fields. Which property of electric charge does this need that mass doesn't have?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(No trap from charges at rest.)\index{Earnshaw's theorem} A positive point charge $q$ is in \emph{stable} balance at a point $P$ if the field of the other charges is $\vc0$ at $P$ and points back toward $P$ everywhere on some small sphere around $P$.
+\begin{parts}\item Use Gauss's law to show that this can't be if no other charge is near $P$. And for $q<0$? \item A marble lies in a bowl in stable balance. Why is this no contradiction? \item Let $P$ be the center of a ball filled evenly with positive charge $e$, with the radius $R$, and put an electron there. Show that it is in stable balance, and that after a push it swings with the angular frequency $\omega=\sqrt{\frac{e^2}{4\pi\varepsilon_0mR^3}}$ as long as it stays in the ball. \item This was a model of the hydrogen atom. Find the frequency for $R=0.053$~nm and $m=9.11\cdot10^{-31}$~kg.\end{parts}\end{starproblem}
+
+\begin{starproblem}(The pull on a surface.)\index{surface charge!force on} A small patch of a conductor's surface has the charge density $\sigma$. Right outside, the field is $\frac\sigma{\varepsilon_0}$, and inside it is 0.
+\begin{parts}\item Which part of the field on both sides comes from the patch itself, and which from all other charges? \item Show that the patch is pulled outward with the force $\frac{\sigma^2}{2\varepsilon_0}=\frac12\varepsilon_0E^2$ per area, whatever the sign of $\sigma$. \item A thin metal ball with the radius $R$ and the charge $Q$ is cut into two halves that touch. Show that they push each other apart with the force $\frac{Q^2}{32\pi\varepsilon_0R^2}$. \item Calculate the pull per area and this force for the ball of Example~\ref{ex:102max} at its limit. Compare the pull with the air pressure, about $10^5$~Pa.\end{parts}\end{starproblem}
+
+\begin{starproblem}(A bubble in a charged ball.) A solid ball of plastic has the constant charge density $\rho$. A smaller ball-shaped hole has been cut out of it. The vector from the center of the large ball to the center of the hole is $\vc a$.
+\begin{parts}\item Write the field inside a full ball with the center $\vc c$ as a vector. Show that the field in the hole is $\frac\rho{3\varepsilon_0}\,\vc a$, the same at every point of the hole. \emph{Hint}: the hole is a place where charge densities $\rho$ and $-\rho$ lie on top of each other. \item Why doesn't Theorem~\ref{thm:102cage} say that the field in \emph{every} hole is $\vc0$?\end{parts}\end{starproblem}
+
+\begin{starproblem}(How exact is the square?) Suppose that the force between two charges were $\frac{kq_1q_2}{r^{2+\delta}}$ with a small number $\delta$.
+\begin{parts}\item Charge is spread evenly over a sphere, and a test charge sits at a point $P$ inside. Take a narrow double cone with its tip at $P$. It cuts two small patches out of the sphere, at the distances $d_1<d_2$. Show that the patches push with forces in the ratio $d_1^{-\delta}:d_2^{-\delta}$, so that they cancel for $\delta=0$. In which direction does a positive test charge move if the shell is positive and $\delta>0$? \item The sphere has the radius 1 and the charge $Q$. Show that at the distance $r<1$ from the center
+\[E(r)=\frac{kQ}2\int_{-1}^1\frac{r-x}{(1+r^2-2rx)^{(3+\delta)/2}}\,dx,\]
+outward if positive. \emph{Hint}: zones with equal thickness have equal area. \item Calculate $E(0.5)$ with a computer for $\delta=0.02$ and $\delta=0.002$, in units of $kQ$. Suppose that a meter finds no field inside and would have noticed $10^{-9}\,kQ$. What do you know about $\delta$?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Two layers in a chip.)\index{semiconductor!charged layers} At the border between two kinds of silicon there are two thin charged layers. For $-d\le x<0$ the charge density is $-\rho_0$, for $0<x\le d$ it is $+\rho_0$, and there is no field outside. In silicon Gauss's law holds for these charges if you replace $\varepsilon_0$ by $\varepsilon=11.7\,\varepsilon_0$ (Chapter~4 says why).
+\begin{parts}\item Use $\frac{dE_x}{dx}=\frac\rho\varepsilon$ to find $E_x$ in both layers. Draw its graph. Where is the field strongest, and which way does it point? \item The voltage between the ends is the energy per charge that the field gives off along the way (Volume~5, Chapter~10). Show that it is $V=\frac{\rho_0d^2}\varepsilon$. (Volume~5 wrote $U$ for a voltage. Here $U$ is an energy.) \item Find $d$ and the largest field for $10^{22}$ elementary charges per m$^3$ and $V=0.7$~V. \item In real chips one side often has 100 times the charge density of the other. How do the thicknesses of the two layers compare, if there is still no field outside?\end{parts}\end{starproblem}
+\countproblems

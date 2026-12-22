@@ -1,0 +1,482 @@
+\chapter{Maxwell's Equations}
+
+\begin{opening}
+How did a calculation reveal that light is electricity and magnetism?
+\end{opening}
+
+\bigpicture
+
+By 1860 the laws of electric and magnetic fields were known, but they didn't fit together. Ampère's law fails while a capacitor is being charged. In 1861 James Clerk Maxwell added one more term, and with it the laws agree: a changing electric field has a magnetic field around it, just as a current does.
+
+With this term the two fields can keep each other going, far away from all charges and wires. A changing $\vc E$ makes a $\vc B$, and a changing $\vc B$ makes an $\vc E$. The equations say that such a pair travels as a wave, and they give its speed: $1/\sqrt{\mu_0\varepsilon_0}$. These two constants come from experiments with capacitors and with currents in wires. No light is involved in them. Maxwell put in the numbers of his time and got about 311,000 kilometers per second. Light had been measured at about 315,000. He concluded that light itself is such a wave.
+
+The chapter follows this path. First comes the missing term, then the four laws together, once for loops and surfaces and once for single points. Then we take away all charges and currents and see what remains. It is a wave, and at the end we ask what was gained by putting everything into one theory.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,mapbox/.append style={align=flush center,inner sep=1.6mm}]
+\node[mapbox,text width=35mm](a)at(0,1.95){Gauss: charges\\make $\vc E$};
+\node[mapbox,text width=35mm](b)at(0,0.75){no magnetic charges};
+\node[mapbox,text width=35mm](c)at(0,-0.45){Faraday: changing $\vc B$\\makes $\vc E$};
+\node[mapbox,text width=35mm](d)at(0,-1.95){Ampère: currents\\make $\vc B$};
+\node[mapbox,text width=31mm,fill=mbtint](m)at(5.6,0.6){\textbf{Maxwell's}\\\textbf{equations}};
+\node[mapbox,text width=34mm,fill=mbtint](t)at(5.6,-1.95){\textbf{the missing term:}\\changing $\vc E$ makes $\vc B$};
+\node[mapbox,text width=36mm](q)at(11.1,1.95){charge is conserved};
+\node[mapbox,text width=36mm](w)at(11.1,0.6){in empty space: waves\\with the speed $c$};
+\node[mapbox,text width=36mm](l)at(11.1,-0.95){light, radio waves,\\X-rays are the same};
+\foreach\p in{a,b,c,d}\draw[maparrow](\p.east)--(m);
+\draw[maparrow](t)--(m);\draw[maparrow](m)--(q);\draw[maparrow](m)--(w);\draw[maparrow](w)--(l);
+\end{tikzpicture}
+\caption{Four laws from experiments, one repair, and what follows.}\label{fig:1010map}
+\end{figure}
+
+\section{The missing term}
+
+\keyidea{A changing electric field has a magnetic field around it. In Ampère's law $\varepsilon_0$ times the rate of change of the electric flux counts like a current.}
+
+Ampère's law (Chapter~7) says that the circulation of $\vc B$ around a closed curve $C$ is $\mu_0$ times the current through $C$. But what does ``through $C$'' mean? Take any surface with the edge $C$, and count the current that crosses it. For steady currents every such surface gives the same number.
+
+Now charge a capacitor. The curve $C$ in Figure~\ref{fig:1010bag} runs around the wire. The current $I$ crosses the flat disk inside $C$. Another surface with the same edge is shaped like a bag and passes between the plates. No charge crosses it, so it says that the circulation is 0. They can't both be right.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[yshift=2.1cm]
+\draw[main,fill=mbtint](1.0,0.95)..controls(1.5,2.0)and(3.1,2.1)..(3.1,0)..controls(3.1,-2.1)and(1.5,-2.0)..(1.0,-0.95);
+\draw[main,fill=mbmid!75](1.0,0)ellipse(0.25 and 0.95);
+\draw[line width=1.8pt,black!70](-0.6,0)--(1.0,0);\draw[line width=1.8pt,black!40](1.0,0)--(1.25,0);\draw[line width=1.8pt,black!70](1.25,0)--(2.5,0)(3.7,0)--(5.4,0);
+\draw[line width=3pt,black!75](2.5,-1.15)--(2.5,1.15)(3.7,-1.15)--(3.7,1.15);
+\foreach\y in{-0.9,-0.54,-0.18,0.18,0.54,0.9}\draw[-latex,mbblue,line width=0.8pt](2.6,\y)--(3.62,\y);
+\draw[-latex,line width=1.4pt,black](-0.55,0.3)--(0.25,0.3)node[midway,above]{$I$};\draw[-latex,line width=1.4pt,black](4.2,0.3)--(5.0,0.3)node[midway,above]{$I$};
+\node[anchor=south]at(0.85,1.0){$C$};\node[anchor=north]at(0.6,-1.0){disk};\node[anchor=north]at(2.2,-1.62){bag};\node[anchor=west]at(3.75,-0.6){$\vc E$ grows};
+\end{scope}
+\end{tikzpicture}\hspace{4mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7.6cm,height=5.2cm,xmin=0,xmax=15.8,ymin=0,ymax=10.5,xlabel={$r$ in cm},ylabel={$B$ in \textmu T},xtick={5,10,15},ytick={2,4,6,8},every axis x label/.style={at={(axis description cs:1,-0.09)},anchor=north east,font=\small},every axis y label/.style={at={(axis description cs:0.01,1.0)},anchor=south west,font=\small}]
+\addplot[other,densely dashed,domain=4.05:5]{40/x};
+\addplot[main,domain=0:5]{1.6*x};\addplot[main,domain=5:15.4]{40/x};
+\addplot[helper]coordinates{(5,0)(5,8)};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:7.2,7.3){around the plates};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:5.4,1.05){$r>R$};
+\node[font=\small,anchor=east,fill=white,inner sep=1pt]at(axis cs:3.85,9.4){wire};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: two surfaces with the same edge $C$. The current crosses only one of them. Right: the magnetic field between and around the plates of Example~\ref{ex:1010cap}. Dashed: the field of the wire, which goes on rising.}\label{fig:1010bag}
+\end{figure}
+
+What does cross the bag is the electric field, and it is growing. If the plates carry $\pm Q$, the flux through the bag is $\Phi_E=\frac Q{\varepsilon_0}$ by Gauss's law. So
+\[\varepsilon_0\,\frac{d\Phi_E}{dt}=\frac{dQ}{dt}=I.\]
+This quantity has the unit of a current, and it is exactly as large as the current that seems to be lost.
+
+\begin{law}{Ampère-Maxwell law}\label{law:1010am}\index{Ampere-Maxwell law@Ampère-Maxwell law}\index{Ampere's law@Ampère's law!with Maxwell's term}
+Let $S$ be a surface at rest with the unit normal $\vc n$ and the edge $C$, walked in the positive direction. Let $I$ be the current of charges through $S$. Then at every moment
+\[\oint_C\vc B\cdot d\vc r=\mu_0\left(I+\varepsilon_0\,\frac d{dt}\iint_S\vc E\cdot\vc n\,dS\right).\]
+The second term in the bracket is called the \term{displacement current} $I_d$, and $\varepsilon_0\frac{\partial\vc E}{\partial t}$ is its density.
+\end{law}
+
+The name is old and misleading. In empty space nothing is displaced and no charge flows. Only the field changes.
+
+\begin{theorem}{Every surface gives the same result}\label{thm:1010same}
+If Gauss's law holds and charge is conserved, then $I+I_d$ is the same for all surfaces with the edge $C$.
+\end{theorem}
+\begin{proof}
+Two such surfaces together enclose a region with a charge $Q$. If the net current out of it is $I_{\text{out}}$, then $\frac{dQ}{dt}=-I_{\text{out}}$. The displacement current out of it is $\varepsilon_0\frac d{dt}\frac Q{\varepsilon_0}=\frac{dQ}{dt}$. The sum is 0. So what enters through one surface leaves through the other. (If the surfaces cut each other, compare both with a third one.)
+\end{proof}
+
+This doesn't prove the law, because one could add other terms whose flux through every closed surface is 0. Experiments decide, and the strongest evidence is the waves of this chapter.
+
+\begin{example}{The field between two plates}\label{ex:1010cap}
+Two round plates with the radius $R=5.0$~cm are charged with $I=2.0$~A. How fast does $E$ grow? Find $B$ at the distance $r$ from the axis, between the plates. Treat $\vc E$ as uniform between them and as 0 outside.
+
+\solution
+\step{Growth of the field} $E=\frac Q{\varepsilon_0\pi R^2}$, so $\frac{dE}{dt}=\frac I{\varepsilon_0\pi R^2}\approx2.9\cdot10^{13}$~V/m per second.
+
+\step{Inside} By symmetry $\vc B$ runs in circles around the axis. A circle with the radius $r\le R$ contains the fraction $\frac{r^2}{R^2}$ of the flux, so
+\[2\pi r\,B=\mu_0I\,\frac{r^2}{R^2},\qquad B=\frac{\mu_0I\,r}{2\pi R^2}.\]
+
+\step{Outside} For $r\ge R$ all the flux counts, and $B=\frac{\mu_0I}{2\pi r}$, as around the wire. The largest value is at $r=R$: $8.0$~\textmu T.
+
+At this rate air would break down (3~MV/m) after 0.1~\textmu s. A current like this must change its direction millions of times per second.
+\end{example}
+
+Why had nobody seen the missing term? In a copper wire with 60~Hz the displacement current is less than $10^{-16}$ of the ordinary one (Problem~8). It matters where charges can't flow, and where things change fast.
+
+\quickq{A capacitor is charged with 3.0~mA. How large is the displacement current through the whole space between its plates? And when it is full?}
+
+\section{Four equations}
+
+\keyidea{Four laws say how charges, currents and changing fields make $\vc E$ and $\vc B$. Together with the force $q(\vc E+\vc v\times\vc B)$ they contain all of classical electricity and magnetism.}
+
+\begin{law}{Maxwell's equations}\label{law:1010max}\index{Maxwell's equations!in integral form}\index{Maxwell, James Clerk}
+Let $\Sigma$ be a closed surface with $\vc n$ outward, and $Q_{\text{in}}$ the charge inside. Let $S$ be a surface at rest with the edge $C$, walked in the positive direction, and $I$ the current through $S$. Then
+\begin{alignat*}{2}
+&\text{(1) Gauss}&&\iint_\Sigma\vc E\cdot\vc n\,dS=\frac{Q_{\text{in}}}{\varepsilon_0}\\
+&\text{(2) no magnetic charges}\qquad&&\iint_\Sigma\vc B\cdot\vc n\,dS=0\\
+&\text{(3) Faraday}&&\oint_C\vc E\cdot d\vc r=-\frac d{dt}\iint_S\vc B\cdot\vc n\,dS\\
+&\text{(4) Ampère-Maxwell}&&\oint_C\vc B\cdot d\vc r=\mu_0I+\mu_0\varepsilon_0\,\frac d{dt}\iint_S\vc E\cdot\vc n\,dS.
+\end{alignat*}
+\end{law}
+
+$\vc E$ and $\vc B$ are the total fields, and $Q_{\text{in}}$ and $I$ include the charges and currents inside atoms. That is why these four lines also hold in glass or iron.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\begin{scope}
+\foreach\a in{0,45,...,315}\draw[-latex,mbblue,line width=0.8pt](\a:0.25)--(\a:1.25);
+\draw[helper,line width=0.9pt](0,0)circle(0.8);\draw[main,fill=white](0,0)circle(0.22);\node at(0,0){$+$};
+\node[anchor=north,align=center]at(0,-1.4){(1) Field lines start\\and end on charges.};
+\end{scope}
+\begin{scope}[xshift=40mm]
+\foreach\L in{0.75,1.25}\foreach\s in{1,-1}\draw[mbblue,line width=0.8pt,postaction={decorate,decoration={markings,mark=at position 0.52 with{\arrow{latex}}}}]plot[domain=6:174,samples=50]({\s*\L*sin(\x)^3},{\L*sin(\x)^2*cos(\x)*1.35});
+\draw[-latex,mbblue,line width=0.8pt](0,-1.0)--(0,1.25);
+\draw[main,fill=mbmid](-0.13,-0.3)rectangle(0.13,0.3);
+\draw[helper,line width=0.9pt](0.62,0.5)circle(0.42);
+\node[anchor=north,align=center]at(0,-1.4){(2) Magnetic lines\\have no ends.};
+\end{scope}
+\begin{scope}[xshift=80mm]
+\foreach\x in{-0.35,0,0.35}\draw[-latex,line width=1.2pt,black!65](\x,-0.95)--(\x,1.05);
+\draw[main,line width=1.2pt,postaction={decorate,decoration={markings,mark=at position 0.80 with{\arrow{Latex[reversed,length=2.6mm]}}}}](0,0)ellipse(1.15 and 0.36);
+\node[anchor=west]at(0.42,0.85){$\vc B$ grows};\node[anchor=west]at(1.15,-0.2){$\vc E$};
+\node[anchor=north,align=center]at(0,-1.4){(3) Changing $\vc B$:\\$\vc E$ around it.};
+\end{scope}
+\begin{scope}[xshift=120mm]
+\foreach\x in{-0.35,0,0.35}\draw[-latex,line width=1.2pt,mbblue](\x,-0.95)--(\x,1.05);
+\draw[line width=1.2pt,black!65,postaction={decorate,decoration={markings,mark=at position 0.80 with{\arrow{Latex[length=2.6mm]}}}}](0,0)ellipse(1.15 and 0.36);
+\node[anchor=west]at(0.42,0.85){$\vc E$ grows};\node[anchor=west]at(1.15,-0.2){$\vc B$};
+\node[anchor=north,align=center]at(0,-1.4){(4) Current or changing $\vc E$:\\$\vc B$ around it.};
+\end{scope}
+\end{tikzpicture}
+\caption{The four laws as pictures. Blue is $\vc E$ in (1), (3) and (4). Note the opposite directions in (3) and (4).}\label{fig:1010four}
+\end{figure}
+
+(1) and (3) come from experiments with charges and with induction (Chapters~2 and~8). (2) was found with magnets: every piece of a magnet has two poles. People have looked hard for a single pole, a \term{magnetic monopole}, in cosmic rays and in the largest accelerators, and there is no confirmed case. If one is found, (2) and (3) each get a new term (Problem~20).
+
+Maxwell himself wrote twenty equations for the components, published in 1865. Oliver Heaviside and others later gave them the short form with vectors that everybody uses.\index{Heaviside, Oliver}
+
+\begin{example}{A current without a magnetic field}\label{ex:1010leak}
+A charged metal ball stands in a weakly conducting medium that is the same in all directions. Its charge $Q$ leaks away evenly to all sides. Find $\vc B$ around it.
+
+\solution
+\step{Symmetry} Turn the system around any axis through the center, and it looks the same. So $\vc B$ can only point away from the center or toward it, with the same size all over a sphere.
+
+\step{Equation (2)} The flux through this sphere is $4\pi r^2B=0$. So $\vc B=\vc0$ everywhere, although currents flow.
+
+\checkit What does (4) say? Let the current $I=-\frac{dQ}{dt}$ leave the ball. The flux of $\vc E$ through the whole sphere is $\frac Q{\varepsilon_0}$, so the displacement current out of it is $\frac{dQ}{dt}=-I$. In every direction the two cancel. Ampère's old law would give a circulation of $\vc B$ around every cap of the sphere, and that is impossible here.
+\end{example}
+
+\quickq{Which of the four equations is behind each fact? (a) A pan gets hot on an induction stove. (b) If you cut a magnet in two, you get two magnets. (c) You can tell from outside that there is a charged ball in a closed cardboard box.}
+
+\section{Integral and local forms}
+
+\keyidea{The theorems of Gauss and Stokes turn the four laws into statements about single points: two for the divergence and two for the curl. Conservation of charge follows from them.}
+
+\begin{theorem}{Maxwell's equations at a point}\label{thm:1010local}\index{Maxwell's equations!in local form}
+In a region let $\vc E$ and $\vc B$ have continuous partial derivatives, and let $\rho$ and $\vc J$ be continuous. The four laws hold for all solids and surfaces in the region exactly if at every point
+\begin{alignat*}{2}
+&\text{(1)}\quad\nabla\cdot\vc E=\frac\rho{\varepsilon_0}\qquad\qquad&&\text{(3)}\quad\nabla\times\vc E=-\frac{\partial\vc B}{\partial t}\\
+&\text{(2)}\quad\nabla\cdot\vc B=0&&\text{(4)}\quad\nabla\times\vc B=\mu_0\vc J+\mu_0\varepsilon_0\,\frac{\partial\vc E}{\partial t}.
+\end{alignat*}
+\end{theorem}
+\begin{proof}
+By the divergence theorem (1) says $\iiint(\nabla\cdot\vc E-\frac\rho{\varepsilon_0})\,d\tau=0$ for every solid. ($d\tau$ is a piece of volume.) As with the continuity equation in Volume~9, Chapter~12, this holds for all small balls only if the bracket is 0 everywhere. (2) is alike. For (3), take $\frac d{dt}$ into the integral and use Stokes' theorem: $\iint_S\bigl(\nabla\times\vc E+\frac{\partial\vc B}{\partial t}\bigr)\cdot\vc n\,dS=0$ for every small disk facing in any direction. So the vector in the bracket is $\vc0$. (4) works in the same way, with $I=\iint_S\vc J\cdot\vc n\,dS$. All steps can be read backward.
+\end{proof}
+
+Use the integral form when symmetry gives you a good surface or loop, and also where a field jumps, as on a charged metal plate, because the derivatives don't exist there. Use the local form to test fields and to find out how they develop in time. Computer programs that design antennas work with it on millions of small cells (Problem~18).
+
+\begin{theorem}{What follows at once}\label{thm:1010cons}\index{charge (electric)!conservation}\index{superposition!of electromagnetic fields}
+Let the fields have continuous second partial derivatives.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \emph{Charge is conserved:} $\frac{\partial\rho}{\partial t}+\nabla\cdot\vc J=0$.
+\item If (3) and (4) hold at all times, charge is conserved, and (1) and (2) hold at one moment, then (1) and (2) hold at all times.
+\item \emph{Superposition:} If $\vc E_1,\vc B_1$ belong to $\rho_1,\vc J_1$ and $\vc E_2,\vc B_2$ to $\rho_2,\vc J_2$, then the sums of the fields belong to the sums of the charges and currents.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The divergence of a curl is 0. So the divergence of (4) gives, with (1),
+\[0=\mu_0\nabla\cdot\vc J+\mu_0\varepsilon_0\,\frac\partial{\partial t}\nabla\cdot\vc E=\mu_0\left(\nabla\cdot\vc J+\frac{\partial\rho}{\partial t}\right).\]
+If only (4) and the conservation of charge are known, the same line says that $\varepsilon_0\nabla\cdot\vc E-\rho$ doesn't change in time. And the divergence of (3) says $\frac\partial{\partial t}\nabla\cdot\vc B=0$. The last point holds because every term in the four equations is linear.
+\end{proof}
+
+Without the missing term the first line would say $\nabla\cdot\vc J=0$, and no charge could ever collect anywhere. That is the contradiction again, at a point. The second statement tells you how to read the equations. (1) and (2) are a condition for the start, and (3) and (4) tell how $\vc B$ and $\vc E$ change from each moment to the next.
+
+\begin{example}{Which charges and currents are needed?}\label{ex:1010det}
+Here $a$ and $b$ are positive constants. Can the fields exist, and what must be there?
+
+(a)~$\vc E=(ax,0,0)$, $\vc B=\vc0$. (b)~$\vc B=(0,bx,0)$, $\vc E=\vc0$. (c)~$\vc B=(0,0,bz)$. (d)~$\vc E=(0,ax,0)$ at all times.
+
+\solution
+\step{(a) Charges} $\nabla\cdot\vc E=a$ and $\nabla\times\vc E=\vc0$. So there is a uniform charge density $\rho=\varepsilon_0a$.
+
+\step{(b) Currents} $\nabla\cdot\vc B=0$ and $\nabla\times\vc B=(0,0,b)$. Nothing changes, so a uniform current density $J=\frac b{\mu_0}$ flows in the $z$-direction. For $b=0.5$~T/m that is $4.0\cdot10^5$~A/m$^2$.
+
+\step{(c) Nothing helps} $\nabla\cdot\vc B=b\ne0$. No charges and currents can make this field.
+
+\step{(d) A changing field} $\nabla\cdot\vc E=0$ and $\nabla\times\vc E=(0,0,a)$, so $\frac{\partial\vc B}{\partial t}=(0,0,-a)$. Charges at rest can't make this field. A magnetic field must change evenly at the same time, for instance $\vc B=(0,0,-at)$. Then (2) holds, and (4) holds with $\vc J=\vc0$, since $\nabla\times\vc B=\vc0$ and $\vc E$ is constant in time.
+\end{example}
+
+\quickq{In empty space the field at a point grows by 1.0~V/m in every nanosecond, in the $z$-direction. Find $\nabla\times\vc B$ there. ($\mu_0\varepsilon_0\approx1.11\cdot10^{-17}$~s$^2$/m$^2$)}
+
+\section{Waves in empty space}
+
+\keyidea{Where there are no charges and currents, Maxwell's equations become the wave equation with the speed $c=1/\sqrt{\mu_0\varepsilon_0}$. In a plane wave $\vc E$, $\vc B$ and the direction of travel are perpendicular to each other, and $E=cB$.}
+
+Take $\rho=0$ and $\vc J=\vc0$. Then (3) and (4) look almost alike. Each field changes where the other one has a curl. To get one equation for $\vc E$ alone, take the curl once more. We need
+\begin{equation}\label{eq:1010curl}\nabla\times(\nabla\times\vc F)=\nabla(\nabla\cdot\vc F)-\nabla^2\vc F,\end{equation}
+where $\nabla^2\vc F=\vc F_{xx}+\vc F_{yy}+\vc F_{zz}$. For $\vc F=(P,Q,R)$ the first component on the left is $(Q_x-P_y)_y-(P_z-R_x)_z=Q_{xy}+R_{xz}-P_{yy}-P_{zz}$. Add and subtract $P_{xx}$, and you have the first component on the right. The others are alike.
+
+\begin{theorem}{The fields obey the wave equation}\label{thm:1010wave}\index{wave equation!from Maxwell's equations}\index{electromagnetic wave}
+In a region without charges and currents, let $\vc E$ and $\vc B$ have continuous second partial derivatives. Then
+\[\frac{\partial^2\vc E}{\partial t^2}=c^2\,\nabla^2\vc E,\qquad\frac{\partial^2\vc B}{\partial t^2}=c^2\,\nabla^2\vc B,\qquad c=\frac1{\sqrt{\mu_0\varepsilon_0}}.\]
+\end{theorem}
+\begin{proof}
+Take the curl of (3) and use (4): $\nabla\times(\nabla\times\vc E)=-\frac\partial{\partial t}(\nabla\times\vc B)=-\mu_0\varepsilon_0\,\frac{\partial^2\vc E}{\partial t^2}$. By (\ref{eq:1010curl}) and (1) the left side is $-\nabla^2\vc E$. For $\vc B$ start with (4) and use (3) and (2).
+\end{proof}
+
+This is the equation of the vibrating string from Volume~9, Chapter~3, now in space and for each component. Without the missing term the right side of (4) would be $\vc0$, and there would be no wave.
+
+The simplest waves depend on $x$ and $t$ only. At each moment the fields are then the same all over every plane $x=$ constant.
+
+\begin{theorem}{Plane waves}\label{thm:1010plane}\index{plane wave}
+Let $f$ and $h$ be any functions of one variable with continuous second derivatives. Then
+\[\vc E=\bigl(0,\ f(x-ct),\ h(x-ct)\bigr),\qquad\vc B=\frac1c\,\vc e\times\vc E,\qquad\vc e=(1,0,0),\]
+satisfy Maxwell's equations in empty space. The pattern moves in the direction $\vc e$ with the speed $c$, and its shape doesn't change. No other speed is possible for such a pattern. At every place and time
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $\vc E$ and $\vc B$ are perpendicular to $\vc e$ and to each other, so the wave is transverse,
+\item $|\vc E|=c\,|\vc B|$,
+\item $\vc E\times\vc B$ points in the direction of travel $\vc e$, if the fields aren't $\vc0$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+If the fields depend only on $x$ and $t$, (1) and the $x$-component of (4) say that $E_x$ changes neither in space nor in time. The same holds for $B_x$. These two take no part in a wave. For $E_y$ and $B_z$ the third component of (3) and the second of (4) are
+\[\frac{\partial E_y}{\partial x}=-\frac{\partial B_z}{\partial t},\qquad-\frac{\partial B_z}{\partial x}=\mu_0\varepsilon_0\,\frac{\partial E_y}{\partial t}.\]
+Try $E_y=f(x-vt)$, $B_z=g(x-vt)$. The first says $f'=vg'$, the second $g'=\mu_0\varepsilon_0v\,f'$. Together $f'=\mu_0\varepsilon_0v^2f'$. So either $f$ is constant or $v^2=\frac1{\mu_0\varepsilon_0}=c^2$. For $v=c$ and $g=\frac fc$ both hold. The pair $E_z,B_y$ gives $B_y=-\frac{E_z}c$ in the same way. Finally $\vc e\times(0,E_y,E_z)=(0,-E_z,E_y)$, and $\vc E\times\vc B=\frac1c|\vc E|^2\,\vc e$.
+\end{proof}
+
+A wave to the left has $\vc e=(-1,0,0)$ and functions of $x+ct$. For any other direction, turn the whole picture. Far from a lamp or an antenna every small part of a wave is nearly plane.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.5cm,-0.36cm)}]
+\draw[-latex](-0.4,0,0)--(11.3,0,0)node[anchor=west]{$x$};\draw[-latex](0,-1.6,0)--(0,2.0,0)node[anchor=south]{$y$};\draw[-latex](0,0,-1.5)--(0,0,2.3)node[anchor=north east]{$z$};
+\foreach\k in{1,...,20}{\pgfmathsetmacro\X{\k*0.5}\pgfmathsetmacro\A{1.4*cos(\k*36)}
+\ifdim\A pt>0.05pt\draw[-{Latex[length=1.6mm]},black!55,line width=0.7pt](\X,0,0)--(\X,0,\A*1.2);\draw[-{Latex[length=1.6mm]},mbblue,line width=0.8pt](\X,0,0)--(\X,\A,0);\fi
+\ifdim\A pt<-0.05pt\draw[-{Latex[length=1.6mm]},black!55,line width=0.7pt](\X,0,0)--(\X,0,\A*1.2);\draw[-{Latex[length=1.6mm]},mbblue,line width=0.8pt](\X,0,0)--(\X,\A,0);\fi}
+\draw[black!55,line width=1.1pt]plot[domain=0:10.4,samples=120,variable=\t]({\t},{0},{1.68*cos(\t*72)});
+\draw[main,line width=1.3pt]plot[domain=0:10.4,samples=120,variable=\t]({\t},{1.4*cos(\t*72)},{0});
+\node[mbblue,anchor=south west]at(5.2,1.35,0){$\vc E$};\node[black!70,anchor=north]at(4.6,0,1.75){$\vc B$};
+\draw[latex-latex](5,1.95,0)--(10,1.95,0)node[midway,above]{$\lambda$};\draw[helper](5,1.45,0)--(5,2.05,0)(10,1.45,0)--(10,2.05,0);
+\draw[-latex,line width=1.6pt,black](8.6,-1.55,0)--(10.4,-1.55,0)node[anchor=west]{$c$};
+\end{tikzpicture}
+\caption{A plane wave with the wavelength $\lambda$, at one moment. The arrows show the fields at points of the $x$-axis. At all points of a plane across this axis they are the same.}\label{fig:1010wave}
+\end{figure}
+
+\begin{example}{A radio station}\label{ex:1010radio}
+A station sends with 100~MHz. Far away its wave travels in the $x$-direction, and $\vc E$ vibrates along the $y$-axis with the amplitude 20~mV/m. Write down $\vc E$ and $\vc B$.
+
+\solution
+\step{Wavelength} $\lambda=\frac cf=3.0$~m.
+
+\step{Electric field} $E_y=0.020\,\cos\left(\frac{2\pi}{3.0}(x-ct)\right)$ in V/m, with $x$ in meters.
+
+\step{Magnetic field} It has the same cosine, along the $z$-axis, with the amplitude $\frac{0.020}{3.0\cdot10^8}\approx6.7\cdot10^{-11}$~T. That is about a millionth of the Earth's field.
+\end{example}
+
+The number for $B$ looks tiny because the units are made for slow things. On a charge with the speed $v$ the magnetic force of the wave is at most the fraction $\frac vc$ of the electric one.
+
+\begin{mistake}
+Thinking that $\vc E$ is largest where $\vc B$ is zero, as in an oscillating circuit. In a plane wave that travels in one direction both are largest at the same places and zero at the same places. (Two waves that run against each other can add up to a different pattern, see Problem~12.)
+\end{mistake}
+
+\textbf{Waves along wires.}\index{transmission line} In the cord of a lamp $\vc E$ runs across from one wire to the other, and $\vc B$ runs around the wires. Both are perpendicular to the cord, and as a pair they move along it. This is the traveling field of Chapter~5, which reaches the lamp long before any electron does. With air between the wires its speed is $c$, with plastic it is less (Problem~24).
+
+\quickq{A plane wave travels in the $z$-direction. At some point and moment $\vc E$ points along the $x$-axis and has 6.0~V/m. Find $\vc B$ there.}
+
+\section{The speed of light}
+
+\keyidea{Two constants from electric and magnetic experiments give 299,792~km/s. That is the speed of light, because light is an electromagnetic wave.}
+
+Put in the numbers:
+\[\frac1{\sqrt{\mu_0\varepsilon_0}}=\frac1{\sqrt{1.25664\cdot10^{-6}\cdot8.85419\cdot10^{-12}}}\approx2.9979\cdot10^8\text{ m/s}.\]
+
+The constant $\varepsilon_0$ tells how strongly charges attract, and $\mu_0$ how strongly currents do. You can find both in a school laboratory.
+
+\begin{example}{The speed of light without light}\label{ex:1010table}
+Two square metal sheets with sides of 30~cm hang 1.0~mm apart in air. A meter shows a capacitance of 0.80~nF. A coil of 400 turns and 50~cm length carries 1.5~A, and in its middle a magnetic sensor shows 1.50~mT. What speed follows?
+
+\solution
+\step{Electric constant} $C=\frac{\varepsilon_0A}d$ gives $\varepsilon_0=\frac{0.80\cdot10^{-9}\cdot0.0010}{0.090}\approx8.9\cdot10^{-12}$ in SI units.
+
+\step{Magnetic constant} $B=\mu_0\frac N\ell I$ gives $\mu_0=\frac{0.00150\cdot0.50}{400\cdot1.5}=1.25\cdot10^{-6}$.
+
+\step{Speed} $\frac1{\sqrt{8.9\cdot10^{-12}\cdot1.25\cdot10^{-6}}}\approx3.0\cdot10^8$~m/s.
+
+Because of the root, an error of 2\% in one of the constants changes the speed by only 1\%.
+\end{example}
+
+In 1856 Wilhelm Weber and Rudolf Kohlrausch did such a measurement for another reason. They compared the charge of a jar covered with metal, an early capacitor, measured once by its electric force and once by the magnetic effect of its discharge. The ratio is a speed. In this number Maxwell recognized the speed of light.\index{Weber, Wilhelm}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lllr@{}}\toprule
+Year & Who & What was measured & Result in km/s\\\midrule
+1849 & Fizeau\index{Fizeau, Hippolyte}\index{speed of light!measured} & light through a turning toothed wheel & 315,000\\
+1856 & Weber and Kohlrausch & charge in two ways, no light & 311,000\\
+1862 & Foucault & light on a rotating mirror & $298{,}000$\\
+1907 & Rosa and Dorsey & electric constants, no light & $299{,}710$\\
+1926 & Michelson & light on a rotating mirror & $299{,}796$\\
+since 1983 & & by the definition of the meter & $299{,}792.458$\\\bottomrule
+\end{tabular}
+\caption{The same speed, found with light and without it.}\label{tab:1010c}
+\end{table}
+
+Today the reasoning runs the other way. The value of $c$ is fixed, and it defines the meter. Since 2019 $\mu_0$ is measured, and $\varepsilon_0$ follows as $\frac1{\mu_0c^2}$.
+
+\textbf{Making the waves.} A close number isn't yet a proof. In Theorem~\ref{thm:1010plane} the functions $f$ and $h$ can be anything, so there should be waves of every wavelength, and one should be able to make them with electric circuits. Heinrich Hertz did this in Germany between 1886 and 1889.\index{Hertz, Heinrich} He let sparks jump across a gap in a straight wire. The charge swung back and forth in the wire many million times a second. Some meters away a wire loop with a very small gap also gave sparks. Hertz reflected the waves from a sheet of metal, bent them with a large prism of pitch, and showed with a grid of wires that they are transverse. From the standing waves in front of the metal sheet (Problem~12) he found their length, a few meters at first and later 66~cm. The speed was that of light.
+
+Hertz saw no practical use in this. A few years later the first wireless messages were sent. Radio waves, microwaves, infrared, light, ultraviolet, X-rays and gamma rays differ only in their wavelength. Chapter~11 looks at them, and at the energy and the push that they carry.
+
+\quickq{In some experiment you find a value for $\varepsilon_0$ that is 4\% too large, and the right $\mu_0$. How wrong is your value for the speed of light?}
+
+\section{What unified means}
+
+\keyidea{Electricity, magnetism and light used to be three subjects. Now they are one: the same four equations explain them all. How a force is divided into an electric and a magnetic part depends on the observer.}
+
+A unified theory also predicts new things. From Maxwell's equations came the magnetic field of a changing $\vc E$, electromagnetic waves, and a formula for the speed of light. Optics became a part of electricity. How light is reflected, bent or absorbed can now be calculated from the way in which its fields push the electrons of a material.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,yscale=0.88,mapbox/.append style={align=flush center,inner sep=1.4mm}]
+\node[mapbox,text width=20mm](e)at(0,2.6){electricity};\node[mapbox,text width=20mm](m)at(0,1.4){magnetism};\node[mapbox,text width=20mm](l)at(0,0.2){light};\node[mapbox,text width=20mm](w)at(0,-1.0){weak force};\node[mapbox,text width=20mm](s)at(0,-2.2){strong force};\node[mapbox,text width=20mm](g)at(0,-3.4){gravity};
+\node[mapbox,text width=25mm](em)at(4.6,2.0){one subject\\\footnotesize Ørsted 1820,\\\footnotesize Faraday 1831};
+\node[mapbox,text width=27mm,fill=mbtint](mx)at(8.4,1.1){electromagnetism\\\footnotesize Maxwell 1865,\\\footnotesize Hertz 1886 to 1889};
+\node[mapbox,text width=30mm](ew)at(12.6,0.1){electroweak theory\\\footnotesize 1960s, confirmed\\\footnotesize 1973 and 1983};
+\node[mapbox,text width=30mm,dashed](q)at(12.6,-2.8){all in one?\\\footnotesize not known};
+\draw[maparrow](e.east)--(em);\draw[maparrow](m.east)--(em);\draw[maparrow](em)--(mx);\draw[maparrow](l.east)--(mx);\draw[maparrow](mx)--(ew);\draw[maparrow](w.east)--(ew);
+\draw[helper,-latex](ew)--(q);\draw[helper,-latex](s.east)--(q);\draw[helper,-latex](g.east)--(q);
+\end{tikzpicture}
+\caption{How separate forces became one, so far.}\label{fig:1010unify}
+\end{figure}
+
+\textbf{Two sides of one thing.} A charge $q$ moves with the velocity $\vc v$ through a magnetic field $\vc B$, with $\vc E=\vc0$. You see the force $q\,\vc v\times\vc B$. An observer who moves along with the charge sees a charge at rest, and a magnetic field does nothing to a charge at rest. But it is the same charge, and it is pushed. So for this observer there must be an electric field.
+
+\begin{property}{Fields for a moving observer}\label{pr:1010move}\index{electric field!for a moving observer}\index{magnetic field!for a moving observer}
+You measure the fields $\vc E$ and $\vc B$. An observer who moves with a constant velocity $\vc v$, slow compared with light, finds at the same place and moment nearly
+\[\vc E'=\vc E+\vc v\times\vc B.\]
+\end{property}
+\begin{proof}
+At speeds far below $c$ both agree on the force $\vc F$. For a charge at rest for the moving observer, you say $\vc F=q(\vc E+\vc v\times\vc B)$. The observer says $\vc F=q\vc E'$.
+\end{proof}
+
+This explains the coincidence from Chapter~8 with which Einstein began his paper of 1905:\index{Einstein, Albert} the current is the same whether the loop moves or the magnet. Only the relative motion counts, and how you divide the force into an electric and a magnetic part depends on who is looking. Volume~18, Chapter~4 shows that the magnetism of a wire can be calculated from Coulomb's law and relativity.
+
+\begin{example}{In a moving train}\label{ex:1010train}
+A train runs north at 84~m/s. A part of the Earth's field, $45$~\textmu T, points down. Which electric field does a passenger find because of it?
+
+\solution
+$\vc v\times\vc B$ has the size $84\cdot4.5\cdot10^{-5}\approx3.8$~mV/m. With $x$ to the east, $y$ to the north and $z$ up, its direction is $(0,1,0)\times(0,0,-1)=(-1,0,0)$, west. On the ground nobody finds this field.
+\end{example}
+
+\textbf{A speed relative to what?}\index{ether} Sound has the speed 343~m/s relative to the air. The equations give $c$, and they don't mention any medium. Physicists of the time believed in one, called the ether, that fills all space. Nobody ever found it. Einstein took the equations at their word: light has the speed $c$ for \emph{every} observer. Then time and length can't be the same for all, and Newton's mechanics had to be changed. Maxwell's equations stayed as they are (Volume~18, Chapters~1 to~4).
+
+\textbf{Where the equations end.} They describe radio, motors, chips and lenses with great accuracy. When light is very weak or meets single atoms, it arrives in lumps of energy, and Maxwell's equations don't know that. Quantum physics keeps them as the limit for large numbers of such lumps (Volume~18, Chapter~5). In the 1960s Glashow, Weinberg and Salam joined electromagnetism with the weak force, which causes a kind of radioactivity. Whether the strong force and gravity belong to the same theory, nobody knows.
+
+\quickq{A charged bead lies at rest on a table. A bar magnet is moved past it. Is there a force on the bead? Describe it from the table and from the magnet.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+missing term & $I_d=\varepsilon_0\frac d{dt}\iint_S\vc E\cdot\vc n\,dS$ counts like a current in Ampère's law.\\[2pt]
+Gauss & $\nabla\cdot\vc E=\frac\rho{\varepsilon_0}$. Charges are the sources of $\vc E$.\\[2pt]
+no magnetic charge & $\nabla\cdot\vc B=0$. The flux of $\vc B$ out of a closed surface is 0.\\[2pt]
+Faraday & $\nabla\times\vc E=-\frac{\partial\vc B}{\partial t}$. A changing $\vc B$ has an $\vc E$ around it.\\[2pt]
+Ampère-Maxwell & $\nabla\times\vc B=\mu_0\vc J+\mu_0\varepsilon_0\frac{\partial\vc E}{\partial t}$.\\[2pt]
+consequence & $\rho_t+\nabla\cdot\vc J=0$. (1) and (2) hold forever if they hold once.\\[2pt]
+waves & Empty space: $\vc E_{tt}=c^2\nabla^2\vc E$, $\ c=\frac1{\sqrt{\mu_0\varepsilon_0}}\approx3.00\cdot10^8$~m/s.\\[2pt]
+plane wave & $\vc B=\frac1c\,\vc e\times\vc E$: transverse, perpendicular, $E=cB$, in step.\\[2pt]
+unified & Light is an electromagnetic wave. Moving observer: $\vc E'\approx\vc E+\vc v\times\vc B$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Round capacitor plates with the radius 4.0~cm are charged with 1.2~A. The field between them is uniform.
+\begin{parts}\item How large is the displacement current through the whole gap, and through a disk of radius 2.0~cm around the axis? \item Find $B$ at the distances 2.0, 4.0 and 8.0~cm from the axis.\end{parts}\end{problem}
+
+\begin{problem}Name the equation that is mainly responsible.
+\begin{parts}\item A guitar pickup gives a voltage when the string vibrates. \item A compass needle turns next to a wire with a direct current. \item The same amount of $\vc B$ enters a closed box as leaves it. \item On a charged metal ball the field outside is that of a point charge. \item There is a magnetic field between the plates of a capacitor while it discharges.\end{parts}\end{problem}
+
+\begin{problem}Let $a,b>0$ be constants. Which charge density, current density or change of the other field must be there? One field is impossible.
+\begin{parts}\item $\vc E=a\,(x,y,z)$, constant in time, $\vc B=\vc0$ \item $\vc B=b\,(-y,x,0)$, constant in time, $\vc E=\vc0$ \item $\vc E=a\,(-y,x,0)$, constant in time \item $\vc B=b\,(x,y,0)$ \item $\vc B=b\,(x,-y,0)$, constant in time, $\vc E=\vc0$\end{parts}\end{problem}
+
+\begin{problem}A wave has $E_y=45\,\cos\bigl(1.26\cdot10^7\,(x-ct)\bigr)$ in V/m with $x$ in meters, $E_x=E_z=0$. Find its wavelength, its frequency, the direction of travel, and $\vc B$. What kind of wave is it?\end{problem}
+
+\begin{problem}Find the missing direction for a plane wave.
+\begin{parts}\item It travels upward, and at one moment $\vc E$ points east. Where does $\vc B$ point? \item It travels north, and $\vc B$ points up. Where does $\vc E$ point? \item $\vc E$ points north and $\vc B$ west. Where does it travel? \item Half a period later both fields are reversed. Where does it travel now?\end{parts}\end{problem}
+
+\begin{problem}A navigation satellite sends with 1,575.42~MHz from a distance of 20,200~km.
+\begin{parts}\item Find the wavelength and the travel time. \item The clock in the receiver is wrong by 10~ns. How large is the error of the distance? \item The wave has $E=1.5$~\textmu V/m on the ground. Find $B$.\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item A displacement current in empty space consists of moving charges. \item If $\vc E=\vc0$ at some point, then $\frac{\partial\vc E}{\partial t}=\vc0$ there too. \item In empty space an electric field can have closed field lines. \item In empty space radio waves and light have the same speed. \item If you double the amplitude of a wave, it travels faster.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}In a material with the resistivity $\varrho$ and the relative permittivity $\varepsilon_r$ the field $E_0\cos\omega t$ drives the current density $\frac E\varrho$ and the displacement current density $\varepsilon_0\varepsilon_r\frac{\partial E}{\partial t}$.
+\begin{parts}\item Show that the ratio of their amplitudes is $\omega\varepsilon_0\varepsilon_r\varrho$, displacement current to current. \item Find it for copper at 60~Hz ($\varrho=1.68\cdot10^{-8}~\Omega\,$m, $\varepsilon_r=1$). \item At which frequency are both equal in sea water ($\varrho=0.21~\Omega\,$m, $\varepsilon_r=80$)?\end{parts}\end{problem}
+
+\begin{problem}The voltage $V=100\cos\omega t$ (in volts) with 10~MHz lies across two round plates with the radius 10~cm, 5.0~mm apart in air.
+\begin{parts}\item Find the amplitude of the current in the wires. \item How strong is $\vc B$ at most, and where? Compare with the Earth's field, about $50$~\textmu T. \item What is the phase between $\vc E$ and $\vc B$ in the gap?\end{parts}\end{problem}
+
+\begin{problem}A capacitor of 100~pF has square plates with sides of 10~cm. It is charged through 10~k$\Omega$ from a battery of 12~V.
+\begin{parts}\item Find the displacement current between the plates at the start and after $1.0$~\textmu s. \item How much of it passes at the start through a square with sides of 4.0~cm in the middle of the gap, parallel to the plates? \item Integrate the displacement current over all time. What do you get, and why?\end{parts}\end{problem}
+
+\begin{problem}A class measures the speed of light without light. Two sheets of $30.0\times30.0$~cm have these capacitances at the distance $d$ in air.
+\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule $d$ in mm&1.00&2.00&4.00&8.00\\$C$ in pF&815&420&217&121\\\bottomrule\end{tabular}\end{center}
+Two parallel wires, 50.0~cm long and 5.0~mm apart, carry 20.0~A each, and push on each other with 7.9~mN.
+\begin{parts}\item The cables add an unknown constant to every $C$. Draw $C$ against $\frac1d$ and find $\varepsilon_0$ from the slope. \item Find $\mu_0$ from $F=\frac{\mu_0I^2\ell}{2\pi d}$, and then $c$. \item The error of $\varepsilon_0$ is about 2\%, that of $\mu_0$ about 3\%, independently. How accurate is $c$?\end{parts}\end{problem}
+
+\begin{problem}(Hertz's standing waves.)\index{standing wave!electromagnetic} The wave $E_y=E_0\cos\frac{2\pi}\lambda(x-ct)$ is reflected by a metal wall at $x=0$, so that on the side $x<0$ the wave $-E_0\cos\frac{2\pi}\lambda(x+ct)$ runs back.
+\begin{parts}\item Show that the sum is $2E_0\sin\frac{2\pi x}\lambda\sin\frac{2\pi ct}\lambda$. At which places is $\vc E$ always 0? \item Find $B_z$. Where is it largest? \item In front of a metal sheet the places without sparks are 33~cm apart. Which frequency had the source?\end{parts}\end{problem}
+
+\begin{problem}At $t=0$ there is a field $E_y=50$~V/m between $x=0$ and $x=3.0$~m, and 0 for other $x$. It is the same for all $y$ and $z$. (At the two ends it falls to 0 very quickly but smoothly.)
+\begin{parts}\item Suppose $B_z=\frac{E_y}c$ at $t=0$. Where is the pulse after 20~ns, and how large are $E$ and $B$ in it? \item What happens if $B_z=-\frac{E_y}c$ at $t=0$? \item What happens if $\vc B=\vc0$ at $t=0$? \emph{Hint}: add half of (a) and half of (b).\end{parts}\end{problem}
+
+\begin{problem}Let $\varphi=\frac{2\pi}\lambda(x-ct)$ and $\vc E=E_0\,(0,\cos\varphi,\sin\varphi)$.
+\begin{parts}\item Find $\vc B$ with Theorem~\ref{thm:1010plane}, and check equation (3). \item Show that $|\vc E|$ is the same everywhere and at all times. What does the tip of $\vc E$ do at a fixed point? And at a fixed time, along the $x$-axis?\end{parts}\end{problem}
+
+\begin{problem}The space between two large plates is filled with a poor insulator with the resistivity $\varrho$ and the relative permittivity $\varepsilon_r$. The charged capacitor is cut off from its battery and slowly discharges itself.
+\begin{parts}\item Show that the current density and the displacement current density $\varepsilon_0\varepsilon_r\frac{\partial\vc E}{\partial t}$ cancel at every point. \item What does this mean for $\vc B$ in the gap? \item What changes if the capacitor is discharged through a wire outside?\end{parts}\end{problem}
+
+\begin{problem}Which of Maxwell's equations forbids each of these waves in empty space? If it can be repaired, repair it.
+\begin{parts}\item $\vc E=\bigl(E_0\cos\frac{2\pi}\lambda(x-ct),0,0\bigr)$ with any $\vc B$ \item $E_y=E_0\cos\frac{2\pi}\lambda(x-vt)$ and $B_z=\frac{E_y}v$ with $v=2.0\cdot10^8$~m/s \item $E_y=E_0\cos\frac{2\pi}\lambda(x-ct)$ and $B_z=\frac{E_0}c\sin\frac{2\pi}\lambda(x-ct)$\end{parts}\end{problem}
+
+\begin{problem}An airplane flies north at 250~m/s, where the vertical part of the Earth's field is $50$~\textmu T, pointing down.
+\begin{parts}\item Which electric field does the pilot find from this part, and which voltage between the wing tips, 60~m apart? Which wing tip becomes positive? \item Describe the same thing as seen from the ground. \item Can the voltage light a lamp inside the plane, with wires from tip to tip? Explain with Faraday's law.\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(Python: Maxwell's equations on a line.)\index{finite differences!for waves} Let $b=cB_z$. Then $E_t=-c\,b_x$ and $b_t=-c\,E_x$. Put $E_i$ at the points $i=0,1,\dots,400$ and $b_i$ halfway between $i$ and $i+1$. With $s=\frac{c\,\Delta t}{\Delta x}$ repeat
+\[E_i\leftarrow E_i-s\,(b_i-b_{i-1})\ \ (0<i<400),\qquad\text{then}\qquad b_i\leftarrow b_i-s\,(E_{i+1}-E_i).\]
+\begin{parts}\item Start with $E_i=e^{-(i-100)^2/100}$ and $b_i=0$, $s=0.5$. Plot $E$ after 0, 50, 100 and 300 steps. How fast do the pulses run? \item $E_0=E_{400}=0$ is a metal wall. What happens to a pulse there? \item Which $b_i$ at the start gives a single pulse to the right? \item Try $s=1$ and $s=1.05$. Describe what you see.\end{parts}\end{problem}
+
+\begin{problem}(Experiment: Hertz in the kitchen.) You need an old radio with AM and a small toy with a brushed motor that runs on a battery.
+\begin{parts}\item Set the radio between two stations and let the toy run next to it. What do you hear at the distances 5~cm, 50~cm and 2~m? Turn the radio, too. \item Put the toy into a closed metal tin, or wrap it completely in aluminum foil. Explain the result with Chapters~2 and~8. \item In the motor, brushes switch the current on and off many hundred times a second. What does this have to do with Hertz's sparks? \item Why don't you hear anything from a flashlight with the same battery?\end{parts}\end{problem}
+
+\begin{problem}Suppose somebody finds magnetic charges.\index{magnetic monopole!in Maxwell's equations} Let their density be $\rho_m$, their current density $\vc J_m$, with $\nabla\cdot\vc B=\mu_0\rho_m$.
+\begin{parts}\item Take the divergence of (3) as it stands. Why is it now wrong? \item Which term must be added on the right side of (3), and with which sign, if magnetic charge is conserved? \item A magnetic charge flies through a closed ring of wire without resistance. How does the current in the ring behave? How would a bar magnet that flies through differ? \item Explain to a friend how one could search for such charges with this ring.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(The magnetic field of one moving charge.) A charge $q$ moves with a constant speed $v\ll c$ straight toward the center of a circle with the radius $a$, perpendicular to its plane. Now it is at the distance $x$ from the center. Its electric field is that of Coulomb's law.
+\begin{parts}\item Show that the flux of $\vc E$ through the flat disk is $\frac q{2\varepsilon_0}\left(1-\frac x{\sqrt{x^2+a^2}}\right)$. \item Use equation (4) to find $B$ on the circle. Write the result with the distance $r$ from the charge and the angle $\theta$ between $\vc v$ and the direction to the circle, and compare it with Biot-Savart (Chapter~7). \item How strong is the field of an electron with $3.0\cdot10^6$~m/s, 1.0~nm to its side?\end{parts}\end{starproblem}
+
+\begin{starproblem}(When a capacitor stops being one.) Between two round plates lies the field $E=E_0\cos\omega t$ at the axis.
+\begin{parts}\item Take $\vc E$ as uniform at first. Find $B$ at the distance $r$. \item This $B$ changes too, and by Faraday's law it makes $E$ depend on $r$. Show that the correction is $-\left(\frac{\omega r}{2c}\right)^2E_0\cos\omega t$. \item The correction makes a correction of $B$, and so on. With $u=\left(\frac{\omega r}{2c}\right)^2$ show that the next term is $+\frac{u^2}4E_0\cos\omega t$, and guess the whole series. \item From which frequency on is the field at the edge of plates with $R=5.0$~cm more than 1\% weaker than in the middle? At which frequency is it 0 there? (Find the first zero of the series with a calculator.)\end{parts}\end{starproblem}
+
+\begin{starproblem}(A sheet that sends and stops waves.) A current with $K(t)$ amperes per meter of width flows in the $y$-direction in the whole plane $x=0$.
+\begin{parts}\item Use narrow loops across the plane to show that $E_y$ doesn't jump there, and that $B_z$ jumps by $-\mu_0K$ from left to right. \item The sheet sends out plane waves to both sides. Show that its own field at $x=0$ is $E_y=-\frac{\mu_0c}2K$. \item A plane wave with the amplitude $E_0$ hits a very thin metal film. A square piece of it has the resistance $R_s$ from one side to the opposite one, so $K=\frac{E_y}{R_s}$ with the total field. Find the amplitudes of the wave that goes through and of the one that comes back. What happens for $R_s\to0$? \item The power of a wave is proportional to $E^2$ (Chapter~11). What fraction can the film absorb at most, and for which $R_s$?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Waves in a cable.)\index{coaxial cable}\index{characteristic impedance} A long cable with two conductors has the capacitance $C'$ per meter. If the current $I$ flows out in one and back in the other, the magnetic flux between them is $L'I$ per meter. Now $V(x,t)$ and $I(x,t)$ depend on the place. Leave out resistance.
+\begin{parts}\item Use the conservation of charge and Faraday's law on a short piece to show that $I_x=-C'V_t$ and $V_x=-L'I_t$. \item Show that waves run along the cable with $v=\frac1{\sqrt{L'C'}}$, and that $V=ZI$ with $Z=\sqrt{\frac{L'}{C'}}$ in a wave to the right. \item Take $L'$ and $C'$ of a coaxial cable from Chapter~9, Problem~8. Find $v$ and $Z$ for the cable there with $\varepsilon_r=2.25$. What is $v$ if there is empty space between the conductors, and why doesn't it depend on the radii?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Riding after a wave.) For an observer with a constant velocity $\vc v$, slow compared with $c$, the fields are nearly $\vc E'=\vc E+\vc v\times\vc B$ and $\vc B'=\vc B-\frac1{c^2}\,\vc v\times\vc E$.
+\begin{parts}\item The observer moves in the same direction as a plane wave. Find $\vc E'$ and $\vc B'$. Is it still a possible plane wave, and with which speed? \item With $x'=x-vt$ and the same time for both, how fast should the pattern pass the observer? What is wrong? \item The exact factor for the fields is $\sqrt{\frac{1-v/c}{1+v/c}}$. Show that it agrees with (a) for small $\frac vc$. What does the observer see at half the speed of light, and close to $c$?\end{parts}\end{starproblem}
+\countproblems

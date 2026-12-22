@@ -1,0 +1,538 @@
+\chapter{Currents Make Magnetism}
+
+\begin{opening}
+Why do two wires pull on each other?
+\end{opening}
+
+\bigpicture
+
+Every current is surrounded by a magnetic field. The field of the first wire reaches the second one, and there it acts on a wire with a current. By Chapter~6 this means a force. If the two currents run in the same direction, the force points to the first wire. The same holds with the roles exchanged, so the wires pull each other together. Opposite currents push each other apart. In the cord of a lamp you never notice this. During a short circuit in a power station, the push on each meter of a copper bar can be the weight of half a ton.
+
+So the new question is which field a given current makes. There are two ways to the answer. The law of Biot and Savart adds up the fields of all small pieces of the wire. This always works, but it needs an integral. Ampère's law looks at a closed loop: the circulation of $\vc B$ along it counts the current that flows through. With enough symmetry this gives the field in one line, as Gauss's law did for charges. For steady currents both say the same thing.
+
+A coil turns a current into a strong, uniform field. The atoms of iron act like tiny coils that can line up, so they multiply this field, and some materials keep it. The Earth has a field because currents flow in its liquid core.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[yshift=-0.1cm]
+\fill[mbtint](0,-1.7)rectangle(2.6,1.7);
+\foreach\x in{0.35,0.85,1.75,2.25}\foreach\y in{-1.35,-0.7,0.7,1.35}{\draw[black!50,line width=0.5pt](\x,\y)circle(2.3pt);\draw[black!50,line width=0.5pt](\x-0.058,\y-0.058)--(\x+0.058,\y+0.058)(\x-0.058,\y+0.058)--(\x+0.058,\y-0.058);}
+\foreach\x in{-0.35,-0.85}\foreach\y in{-1.35,-0.7,0.7,1.35}{\draw[black!50,line width=0.5pt](\x,\y)circle(2.3pt);\fill[black!50](\x,\y)circle(0.7pt);}
+\draw[line width=2pt,mbblue,-latex](0,-1.9)--(0,2.0)node[anchor=south]{$I_1$};
+\draw[line width=2pt,mbblue,-latex](1.3,-1.9)--(1.3,2.0)node[anchor=south]{$I_2$};
+\draw[-latex,line width=1.6pt,black!70](1.3,0)--(0.5,0)node[midway,anchor=south]{$\vc F$};
+\node[anchor=north]at(0.65,-1.95){\small field of wire 1};
+\end{scope}
+\begin{scope}[xshift=4.9cm,mapbox/.append style={inner sep=1.5mm}]
+\node[mapbox,fill=mbtint,text width=27mm](a)at(0,0.95){\textbf{Biot-Savart}\\add up the pieces};
+\node[mapbox,fill=mbtint,text width=27mm](b)at(0,-0.95){\textbf{Ampère's law}\\count the current};
+\node[mapbox,text width=23mm](c)at(3.75,0.95){\textbf{wire, loop}};
+\node[mapbox,text width=23mm](d)at(3.75,-0.95){\textbf{long coil, ring coil}};
+\node[mapbox,text width=25mm](e)at(7.6,1.5){forces between wires};
+\node[mapbox,text width=25mm](g)at(7.6,0){the Earth's field};
+\node[mapbox,text width=25mm](f)at(7.6,-1.5){electromagnets, iron, magnets};
+\draw[maparrow,latex-latex](a)--(b);\draw[maparrow](a)--(c);\draw[maparrow](b)--(d);
+\draw[maparrow](c)--(e.west);\draw[maparrow](c)--(g.west);\draw[maparrow](d)--(f.west);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: wire 1 makes a field that points away from you at the place of wire 2. There the force $I_2\,\vc L\times\vc B$ points to wire 1. Right: how the chapter hangs together.}\label{fig:107map}
+\end{figure}
+
+\section{Biot-Savart}
+
+\keyidea{Each piece $I\,d\vc r$ of a current makes a small field that falls with the square of the distance and points sideways, around the line of the piece. Add the pieces to get the whole field.}
+
+In 1820 Hans Christian \O rsted found that a current turns a compass needle. In the same year Jean-Baptiste Biot and Félix Savart studied how the field depends on the distance. In vectors the result reads:
+
+\begin{law}{Law of Biot and Savart}\label{law:107bs}\index{Biot-Savart law}\index{magnetic field!of a current}
+A thin wire along the curve $C$ carries the steady current $I$. At a point $\vc r$ that isn't on the wire, it makes the field
+\[\vc B(\vc r)=\frac{\mu_0I}{4\pi}\int_C\frac{d\vc r'\times\vc R}{R^3},\qquad\vc R=\vc r-\vc r'.\]
+Here $\vc r'$ runs along the wire in the direction of the current, and $\vc R$ points from the piece $d\vc r'$ to the point. The \term{magnetic constant} is $\mu_0=1.2566\cdot10^{-6}$~T\,m/A, very nearly $4\pi\cdot10^{-7}$. The fields of several currents add as vectors.
+\end{law}
+
+As in Coulomb's law, the distance enters as $\frac1{R^2}$. But the source is now a small arrow, and the cross product turns its field sideways. The lines of one piece are circles around the line on which it lies. On this line itself the piece makes no field.
+
+A steady current runs around a closed circuit (Chapter~5), so nobody can test the formula for one piece alone. Only the integral over the whole circuit counts. If the current fills a solid, put $\vc J\,d\tau$ in the place of $I\,d\vc r'$.
+
+\begin{theorem}{Fields of simple wires}\label{thm:107three}\index{magnetic field!of a straight wire}\index{magnetic field!of a loop}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item \textbf{Straight piece}, seen from a point at the distance $d>0$ from its line. Its ends lie at the angles $\alpha_1<\alpha_2$ from the perpendicular, counted in the direction of the current: $B=\frac{\mu_0I}{4\pi d}\,(\sin\alpha_2-\sin\alpha_1)$. For an infinitely long wire this is $B=\frac{\mu_0I}{2\pi d}$.
+\item \textbf{Loop} of radius $a$, on its axis at the distance $z$ from the center: $B=\frac{\mu_0Ia^2}{2(z^2+a^2)^{3/2}}$, along the axis. In the center $B=\frac{\mu_0I}{2a}$.
+\end{itemize}
+The directions follow the right hand: the thumb along the wire and the fingers along $\vc B$, or the fingers along the loop and the thumb along $\vc B$.
+\end{theorem}
+\begin{proof}
+Straight piece: let $x=d\tan\alpha$ be the place on the wire. All pieces make fields in the same direction, with $|d\vc r'\times\vc R|=d\,dx$. With $R=\frac d{\cos\alpha}$ and $dx=\frac{d\,d\alpha}{\cos^2\alpha}$,
+\[\int\frac{d\,dx}{R^3}=\frac1d\int_{\alpha_1}^{\alpha_2}\cos\alpha\,d\alpha=\frac1d\,(\sin\alpha_2-\sin\alpha_1).\]
+For the infinite wire the angles are $\pm90\dg$.
+
+Loop: here $d\vc r'\perp\vc R$, so each piece makes a field of the size $\frac{\mu_0I\,|d\vc r'|}{4\pi R^2}$ with $R^2=z^2+a^2$. In a full turn the parts perpendicular to the axis cancel. The part along the axis has the factor $\frac aR$ (Figure~\ref{fig:107bs}), and $\int|d\vc r'|=2\pi a$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[line width=1.6pt,mbblue,-latex](-2.5,0)--(2.6,0)node[anchor=west]{$I$};
+\coordinate(P)at(0,2.2);\coordinate(Q)at(-1.6,0);
+\draw[helper](0,0)--(P);\node[anchor=west]at(0.02,1.0){$d$};
+\draw[black!70,-latex,line width=0.9pt](Q)--(-0.06,2.12);\node[anchor=south east]at(-0.8,1.1){$\vc R$};
+\draw[line width=3.4pt,black!75](-1.85,0)--(-1.35,0);\node[anchor=north]at(-1.6,-0.1){$d\vc r'$};
+\draw[mbblue](0,1.45)arc(-90:-126:0.75);\node at(-0.24,1.22){$\alpha$};
+\draw[main,fill=white](P)circle(0.13);\fill[mbblue](P)circle(1.4pt);\node[anchor=west]at(0.15,2.2){$d\vc B$ toward you};
+\node[anchor=north]at(-0.8,-0.05){$x$};\draw[black!60](0,-0.08)--(0,0.08);
+\end{scope}
+\begin{scope}[xshift=7.4cm,yshift=0.95cm]
+\draw[helper,-latex](-1.0,0)--(4.4,0);
+\draw[main,line width=1.4pt](0,0)ellipse(0.42 and 1.35);
+\draw[main,-latex,line width=1.4pt](0.42,0.05)--(0.419,-0.08);
+\fill[black!75](0,1.35)circle(2.2pt);\node[anchor=south]at(0,1.4){$d\vc r'$ toward you};
+\coordinate(P)at(2.7,0);
+\draw[black!70,-latex,line width=0.9pt](0,1.35)--(2.62,0.04);\node[anchor=south west]at(1.35,0.7){$\vc R$};
+\draw[helper](0,0)--(0,1.35);\node[fill=white,inner sep=1pt]at(-0.02,0.62){$a$};
+\node[anchor=north]at(1.55,-0.02){$z$};
+\draw[-latex,line width=1.5pt,mbblue](P)--(3.13,0.86)node[anchor=west]{$d\vc B$};
+\draw[-latex,line width=1.8pt,mbblue](P)--(3.75,0)node[anchor=north]{$\vc B$};
+\fill[mbblue](P)circle(1.8pt);
+\draw[mbblue](3.05,0)arc(0:63.4:0.35);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: one piece of a straight wire and its field at a point. Here $\alpha$ is negative. Right: a loop. On the axis only the parts of $d\vc B$ along the axis survive, with the factor $\frac aR$.}\label{fig:107bs}
+\end{figure}
+
+With $N$ turns close together, multiply by $N$. Far out on the axis, $z\gg a$, the loop gives $B\approx\frac{\mu_0Ia^2}{2z^3}=\frac{\mu_0}{4\pi}\,\frac{2|\vc m|}{z^3}$ with the magnetic moment $|\vc m|=I\pi a^2$ of Chapter~6. An electric dipole has exactly this field on its axis, with $k\vc p$ in the place of $\frac{\mu_0}{4\pi}\vc m$ (Chapter~1). The same is true in every direction.
+
+\begin{theorem}{Field of a magnetic dipole}\label{thm:107dip}\index{magnetic dipole}\index{magnetic moment!field of}\index{magnetic field!of a dipole}
+A small flat loop with the moment $\vc m$ at the origin makes, at distances $r$ much larger than its size, the field
+\[\vc B(\vc r)\approx\frac{\mu_0}{4\pi r^3}\,\bigl(3(\vc m\cdot\vc e_r)\,\vc e_r-\vc m\bigr).\]
+\end{theorem}
+
+Only the moment matters, and not the shape of the loop. We have checked this on the axis. Volume~27, Chapter~4 has the proof.
+
+\begin{example}{A hairpin}\label{ex:107hair}
+A long wire comes in straight, makes a half circle of radius 3.0~cm, and runs back parallel to itself. It carries 5.0~A. Find the field in the center $P$ of the half circle.
+
+\solution
+\step{Half circle} All its pieces have the distance $a$ from $P$, and their fields add. Half a loop gives half the field, $\frac{\mu_0I}{4a}=52.4$~\textmu T.
+
+\step{Straight parts} Each starts beside $P$ at the distance $a$ and runs very far. So its angles go from $0\dg$ to $90\dg$, and it gives $\frac{\mu_0I}{4\pi a}=16.7$~\textmu T.
+
+\step{Directions} With the right hand, all three fields point the same way, perpendicular to the plane of the wire. The sum is $52.4+2\cdot16.7=85.7$~\textmu T, almost twice the field of the Earth.
+\end{example}
+
+\quickq{A wire runs straight toward a point $P$, goes around it on a quarter circle of radius $a$, and runs straight away from it. Find the field at $P$.}
+
+\section{Ampère's law}
+
+\keyidea{Magnetic field lines have no beginning and no end. Along any closed loop, the circulation of $\vc B$ is $\mu_0$ times the current through the loop.}
+
+Two facts follow from the law of Biot and Savart. The first is about flux.
+
+\begin{theorem}{No magnetic charges}\label{thm:107div}\index{magnetic flux!through a closed surface}\index{magnetic monopole}
+Through every closed surface $S$ the magnetic flux is zero, $\iint_S\vc B\cdot\vc n\,dS=0$. At one point this says $\nabla\cdot\vc B=0$.
+\end{theorem}
+\begin{proof}
+Look at the field of one piece $d\vc r'$. Its lines are circles around the line of the piece, and along each circle the strength is constant. So whatever enters a small box on one side leaves it on the other. The total field is a sum of such fields.
+\end{proof}
+
+The law holds for magnets too. Nobody has found a magnetic charge, a north pole without a south pole. The second fact is about circulation. For a long straight wire, Volume~9, Chapter~12 has shown that $\oint_C\vc B\cdot d\vc r=\mu_0I$ for each turn of $C$ around the wire, whatever shape $C$ has. This is true for every steady current.
+
+\begin{law}{Ampère's law}\label{law:107amp}\index{Ampere's law@Ampère's law}
+Let all currents be steady, and let the closed curve $C$ be the edge of the surface $S$, with $\vc n$ along the thumb when the fingers follow $C$. Then
+\[\oint_C\vc B\cdot d\vc r=\mu_0\iint_S\vc J\cdot\vc n\,dS=\mu_0I_{\text{in}}.\]
+$I_{\text{in}}$ is the total current through $S$, positive in the direction of $\vc n$. At one point the law says $\nabla\times\vc B=\mu_0\vc J$.
+\end{law}
+\begin{proof}[Why it follows from Biot-Savart]
+For parallel straight wires, add the results for the single wires. For a closed wire of any shape, Problem~25 gives a proof with solid angles. The local form is Stokes' theorem, applied to small surfaces.
+\end{proof}
+
+The currents outside the loop do make a field on $C$, but their part in the circulation is zero. For which surface $S$ you count the current doesn't matter, because a steady current that flows in through one surface flows out through the other.
+
+If charge piles up somewhere, this fails. Take the divergence of the local law: the left side is $\nabla\cdot(\nabla\times\vc B)=0$, so $\nabla\cdot\vc J$ must be 0. A current that charges a capacitor breaks this rule, and Chapter~10 repairs the law with one more term.
+
+\begin{method}{Finding a field with Ampère's law, if there is enough symmetry}\label{met:107amp}\index{Ampere's law@Ampère's law!how to use it}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Use the symmetry to find the direction of $\vc B$ and on what its size depends.
+\item Choose a loop along which $\vc B$ is constant and parallel, or perpendicular.
+\item Count the current through the loop, with signs. Then solve for $B$.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Inside a thick wire}\label{ex:107thick}
+A long round wire of radius $R$ carries the current $I$, spread evenly over its cross section. Find $B$ inside and outside. How large is it at the surface for $R=4.0$~mm and 100~A?
+
+\solution
+\step{Direction} Cut the wire into thin straight threads. They come in mirror pairs, and only the parts of the field around the axis remain. So $\vc B$ runs in circles, and its size depends only on the distance $r$ from the axis.
+
+\step{Outside} On a circle with $r\ge R$ we have $2\pi rB=\mu_0I$. So $B=\frac{\mu_0I}{2\pi r}$.
+
+\step{Inside} A circle with $r<R$ encloses the part $\frac{r^2}{R^2}$ of the current, so $2\pi rB=\mu_0I\frac{r^2}{R^2}$ and $B=\frac{\mu_0I}{2\pi R^2}\,r$.
+
+\step{Number} At the surface $B=\frac{2\cdot10^{-7}\cdot100}{0.0040}=5.0$~mT, 100 times the Earth's field.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[yshift=0.35cm]
+\draw[main,line width=1.1pt,postaction={decorate,decoration={markings,mark=at position 0.12 with{\arrow{latex}},mark=at position 0.62 with{\arrow{latex}}}}]plot[smooth cycle,tension=0.8]coordinates{(-0.9,-1.15)(0.7,-1.1)(1.55,0.2)(0.6,0.95)(-1.0,1.25)(-1.9,-0.2)};
+\node at(1.6,0.95){$C$};
+\foreach\x/\y/\t in{-0.95/0.35/2 A,0.45/-0.25/3 A}{\draw[main,fill=white](\x,\y)circle(0.17);\fill[mbblue](\x,\y)circle(1.6pt);\node[anchor=west]at(\x+0.15,\y){\scriptsize\t};}
+\foreach\x/\y/\t in{-0.55/-0.6/1 A,2.3/-0.6/4 A}{\draw[main,fill=white](\x,\y)circle(0.17);\draw[mbblue](\x-0.11,\y-0.11)--(\x+0.11,\y+0.11)(\x-0.11,\y+0.11)--(\x+0.11,\y-0.11);\node[anchor=west]at(\x+0.15,\y){\scriptsize\t};}
+\node[anchor=north]at(0.3,-1.45){$\oint_C\vc B\cdot d\vc r=\mu_0\,(2+3-1)$ A};
+\end{scope}
+\begin{axis}[xshift=5.0cm,yshift=-1.75cm,width=8.9cm,height=4.6cm,axis lines=left,xmin=0,xmax=4.3,ymin=0,ymax=1.18,xtick={1,2,2.5},xticklabels={$R$,$2R$,$2.5R$},ytick={0.5,1},yticklabels={$\frac12$,$1$},ticklabel style={font=\scriptsize},xlabel={$r$},ylabel={\small $B\,/\,\frac{\mu_0I}{2\pi R}$},every axis y label/.style={at={(ticklabel* cs:1.0)},anchor=south west},every axis x label/.style={at={(ticklabel* cs:1.01)},anchor=west},axis line style={-latex},samples=60]
+\fill[mbtint](axis cs:0,0)rectangle(axis cs:1,1.1);\node at(axis cs:0.72,0.2){\scriptsize wire};
+\addplot[main,line width=1.2pt,domain=0:1,samples=2]{x};
+\addplot[main,line width=1.2pt,domain=1:4.1]{1/x};
+\addplot[other,dashed,domain=2:2.5]{(2.5^2-x^2)/(2.5^2-4)/x};
+\addplot[other,dashed,domain=2.5:4.1,samples=2]{0.008};
+\node[anchor=west]at(axis cs:2.75,0.45){\scriptsize single wire};\node[anchor=south west]at(axis cs:2.5,0.02){\scriptsize coaxial cable};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: only the currents through the loop count, here positive toward you. The 4~A outside add nothing. Right: the field of a thick wire. In a coaxial cable a tube around it carries the current back. A circle around both encloses $I-I=0$.}\label{fig:107amp}
+\end{figure}
+
+\begin{mistake}
+Reading $\oint_C\vc B\cdot d\vc r=0$ as $\vc B=\vc0$. The circulation is a sum, and it can be zero while the field is strong. Next to a wire, every loop that doesn't go around it has the circulation 0. The step to $\vc B=\vc0$ needs symmetry.
+\end{mistake}
+
+\quickq{A loop of 1.0~m length lies around a bundle of wires. The circulation along it is $6.3$~\textmu T\,m. Which net current runs through it? What does the loop show if a cord with both of its wires passes through it?}
+
+\section{Solenoids}
+
+\keyidea{Inside a long coil the field is uniform and has the size $\mu_0nI$, where $n$ is the number of turns per meter. Bent into a ring, the coil keeps all of its field inside.}
+
+\begin{theorem}{Long coil and ring coil}\label{thm:107sol}\index{magnetic field!of a coil}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item A \term{solenoid} is a coil wound along a straight tube. If it is infinitely long, with $n$ turns per length, close together, then everywhere inside $B=\mu_0nI$ along the axis, and outside $B=0$.
+\item A \term{toroid} is a coil wound around a ring, evenly and close together, with $N$ turns in all. Inside the winding, at the distance $r$ from the axis of the ring, $B=\frac{\mu_0NI}{2\pi r}$, in circles around this axis. Outside $B=0$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Solenoid: the turns on the left and on the right of a point form pairs. In each pair the parts across the axis cancel, so $\vc B$ is parallel to the axis everywhere. Take a round coil and a point on its axis. A slice $dz$ holds $n\,dz$ loops, and
+\[B=\int_{-\infty}^\infty\frac{\mu_0Ia^2}{2(z^2+a^2)^{3/2}}\,n\,dz=\frac{\mu_0nI}2\left[\frac z{\sqrt{z^2+a^2}}\right]_{-\infty}^\infty=\mu_0nI.\]
+Now use Ampère's law on a rectangle with two sides of the length $\ell$ parallel to the axis. If both are inside, no current passes through the rectangle, so $B$ is the same on both. If one is outside, the current $n\ell I$ passes, so $B$ is smaller there by $\mu_0nI$, which leaves zero.
+
+Toroid: each turn lies in a plane through the axis of the ring. By symmetry the field runs in circles around this axis. A circle of radius $r$ inside the winding encloses the current $NI$. One outside encloses 0, or $NI$ in and $NI$ out.
+\end{proof}
+
+The theorem holds for tubes of any cross section. On the axis of a round coil of the radius $a$ and finite length, at the distances $x_1$ and $x_2$ from its ends, the same integral gives
+\[B=\frac{\mu_0nI}2\left(\frac{x_1}{\sqrt{x_1^2+a^2}}+\frac{x_2}{\sqrt{x_2^2+a^2}}\right).\]
+In the opening of a long coil only half of the field is left. Outside, the lines spread and return like those of a bar magnet (Figure~\ref{fig:107sol}).
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.87,yshift=0.15cm]
+\begin{scope}\clip(-3.75,-1.95)rectangle(3.75,1.95);
+\draw[line width=0.8pt,mbblue!80](-3.75,0)--(3.75,0);
+\foreach\s in{1,-1}{\begin{scope}[yscale=\s,line width=0.8pt,mbblue!80]
+\draw plot[smooth]coordinates{(-3.96,0.92)(-3.53,0.73)(-3.10,0.56)(-2.66,0.40)(-2.21,0.28)(-1.75,0.22)(-1.28,0.19)(-0.35,0.18)(0.35,0.18)(1.28,0.19)(1.75,0.22)(2.21,0.28)(2.66,0.40)(3.10,0.56)(3.53,0.73)(3.96,0.92)};
+\draw plot[smooth]coordinates{(-3.63,2.25)(-3.30,1.74)(-2.92,1.26)(-2.50,0.82)(-2.25,0.64)(-1.98,0.51)(-1.68,0.44)(-1.07,0.39)(-0.46,0.38)(0.46,0.38)(1.07,0.39)(1.68,0.44)(1.98,0.51)(2.25,0.64)(2.50,0.82)(2.92,1.26)(3.30,1.74)(3.63,2.25)};
+\draw plot[smooth]coordinates{(-2.27,2.10)(-2.25,1.56)(-2.13,1.03)(-1.99,0.80)(-1.76,0.68)(-1.22,0.61)(-0.41,0.58)(0.41,0.58)(1.22,0.61)(1.76,0.68)(1.99,0.80)(2.13,1.03)(2.25,1.56)(2.27,2.10)};
+\end{scope}}
+\end{scope}
+\foreach\x in{-1.8,-1.4,...,1.9}{\draw[main,fill=white](\x,0.9)circle(0.145);\fill[mbblue](\x,0.9)circle(1.5pt);\draw[main,fill=white](\x,-0.9)circle(0.145);\draw[mbblue](\x-0.09,-0.99)--(\x+0.09,-0.81)(\x-0.09,-0.81)--(\x+0.09,-0.99);}
+\draw[-latex,line width=1.2pt,mbblue](-0.2,0)--(0.3,0);\draw[-latex,line width=1.2pt,mbblue](-0.2,0.38)--(0.3,0.38);\draw[-latex,line width=1.2pt,mbblue](-0.2,-0.38)--(0.3,-0.38);
+\draw[line width=1.1pt,black!70,densely dashed](-1.0,0.2)rectangle(1.0,1.4);\node[anchor=south]at(0,1.4){\scriptsize $\ell$};
+\end{scope}
+\begin{axis}[xshift=4.75cm,yshift=-1.6cm,width=8.0cm,height=4.7cm,axis lines=left,xmin=-6,xmax=6.4,ymin=0,ymax=1.16,xtick={-5,-2,0,2,5},ytick={0.5,1},ticklabel style={font=\scriptsize},xlabel={$\frac xa$},ylabel={\small $B/(\mu_0nI)$},ylabel style={yshift=-1mm},every axis x label/.style={at={(ticklabel* cs:1.01)},anchor=west},axis line style={-latex},samples=161]
+\addplot[main,line width=1.2pt,domain=-6:6]{0.5*((x+5)/sqrt((x+5)^2+1)-(x-5)/sqrt((x-5)^2+1))};
+\addplot[other,dashed,domain=-6:6]{0.5*((x+1)/sqrt((x+1)^2+1)-(x-1)/sqrt((x-1)^2+1))};
+\node[anchor=south]at(axis cs:0,0.99){\scriptsize length $10a$};\node[anchor=west]at(axis cs:1.15,0.52){\scriptsize length $2a$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: a short solenoid, cut open, with the rectangle of the proof. Right: the field on the axis for two coils with the same $n$ and $I$. The ends lie at $\pm5a$ and $\pm a$.}\label{fig:107sol}
+\end{figure}
+
+\begin{example}{A magnet for a particle detector}\label{ex:107cms}
+The coil of the CMS detector near Geneva is 13~m long and 6~m wide. It was designed for 4~T with 19,500~A. About how many turns does it need? How good is the formula for an infinitely long coil here?
+
+\solution
+\step{Turns} $N=n\ell=\frac{B\ell}{\mu_0I}=\frac{4\cdot13}{1.257\cdot10^{-6}\cdot19{,}500}\approx2{,}120$.
+
+\step{The ends} In the center $x_1=x_2=6.5$~m and $a=3$~m, so the factor is $\frac{6.5}{\sqrt{6.5^2+3^2}}\approx0.91$. About 10\% more turns are needed.
+\end{example}
+
+\quickq{You stretch a long coil to twice its length and keep the current. What happens to the field inside? What if the tube were twice as thick instead?}
+
+\section{Forces between wires}
+
+\keyidea{Parallel currents attract each other and opposite currents repel, with $\frac{\mu_0I_1I_2}{2\pi d}$ on each meter. In a coil these forces press the winding outward.}
+
+\begin{theorem}{Force between parallel wires}\label{thm:107force}\index{magnetic force!between two wires}
+Two long thin parallel wires at the distance $d$ carry the currents $I_1$ and $I_2$. On each piece of the length $\ell$ of either wire acts the force
+\[F=\frac{\mu_0I_1I_2}{2\pi d}\,\ell.\]
+Currents in the same direction attract each other, and opposite currents repel.
+\end{theorem}
+\begin{proof}
+At wire 2 the field of wire 1 is $B=\frac{\mu_0I_1}{2\pi d}$, perpendicular to the wire. The force is $I_2\ell B$. Figure~\ref{fig:107map} shows its direction. Exchange the wires, and the size stays the same.
+\end{proof}
+
+\begin{example}{A short circuit}\label{ex:107short}
+Two parallel copper bars, 6.0~cm apart, carry 800~A there and back. Find the force on each meter in normal use and in a short circuit with 40~kA.
+
+\solution
+\step{Normal use} $\frac F\ell=\frac{2\cdot10^{-7}\cdot800^2}{0.060}\approx2.1$~N/m, a repulsion.
+
+\step{Short circuit} The current is 50 times as large, so the force is $50^2=2{,}500$ times as large. The bars repel with 5.3~kN/m, the weight of 540~kg on each meter.
+\end{example}
+
+Ampère studied these forces in the 1820s. From 1948 to 2019 the formula even defined the ampere\index{ampere!old definition}, as the current that gives $2\cdot10^{-7}$~N on each meter of two thin, infinitely long wires at a distance of 1~m. This made $\mu_0$ exactly $4\pi\cdot10^{-7}$. Today the elementary charge has a fixed value instead, and $\mu_0$ is measured.
+
+In one turn of a coil, opposite sides carry opposite currents and repel. Neighboring turns carry parallel currents and attract each other.
+
+\begin{property}{Magnetic pressure}\label{prop:107press}\index{magnetic pressure}
+The field $B$ inside a long solenoid presses its winding outward with the force per area $p=\frac{B^2}{2\mu_0}$.
+\end{property}
+\begin{proof}
+A piece of the winding with the length $\ell$ along the axis and the width $w$ around it carries the current $n\ell I$ over the width $w$. Inside the winding the field falls from $B$ to 0, so on average it is $\frac B2$. (The turns can't push themselves, and the rest of the coil makes this half.) The force is $n\ell I\cdot w\cdot\frac B2$. Divide by $\ell w$ and use $nI=\frac B{\mu_0}$.
+\end{proof}
+
+At 4~T this is 6.4~MPa, as much as 600~m deep in the sea. Chapter~9 finds $\frac{B^2}{2\mu_0}$ again, as energy per volume.
+
+\quickq{A soft metal spring hangs from the ceiling, and you send a strong current through it. Does it get longer or shorter?}
+
+\section{Magnetic materials}
+
+\keyidea{Atoms can act as tiny current loops. In most materials they hardly answer to a field. In iron, whole regions of them line up, make the field thousands of times stronger, and may stay in line afterward.}
+
+\begin{definition}{Magnetization}\label{def:107M}
+The \term{magnetization} $\vc M$ is the magnetic moment per volume, summed over the atoms. The \term{magnetic field strength} is $\vc H=\frac{\vc B}{\mu_0}-\vc M$. Both are measured in A/m.
+\end{definition}
+
+A long rod with a uniform $\vc M$ along its axis is full of small loops, all in the same direction. The currents of neighbors cancel inside, as in the proof about torques in Chapter~6. Only a current around the surface is left, $M$ amperes on each meter of length. So the rod has the field of a solenoid with $nI=M$, and in the middle of a long rod $B=\mu_0M$. A strong neodymium magnet has $\mu_0M\approx1.3$~T, so $M\approx10^6$~A/m, and each centimeter of it acts like a coil with 10,000~A. These currents live inside the atoms and need no battery. In iron they come mostly from the \emph{spin} of the electrons, their own magnetic moment (Volume~25, Chapter~6).
+
+\begin{theorem}{Ampère's law with materials}\label{thm:107H}\index{Ampere's law@Ampère's law!in materials}
+For steady currents $\oint_C\vc H\cdot d\vc r=I_{\text{free}}$. This is the current through $C$ that flows in wires, without the currents of the atoms.
+\end{theorem}
+\begin{proof}[Why it is plausible]
+Take a rectangle with one side $\ell$ inside the rod and the opposite side outside. The current on the surface sends $M\ell$ through it, and $\oint\vc M\cdot d\vc r$ is $M\ell$ as well. So subtracting $\vc M$ takes the currents of the atoms away. Volume~27, Chapter~4 has a proof.
+\end{proof}
+
+In most materials $\vc M$ is proportional to the field, $\vc M=\chi\vc H$, with the \term{magnetic susceptibility} $\chi$. Then $\vc B=\mu_r\mu_0\vc H$ with the \term[permeability (relative)]{relative permeability} $\mu_r=1+\chi$. A solenoid or toroid that is \emph{completely} filled with the material has the field $\mu_r\mu_0nI$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{24mm}L{66mm}L{58mm}@{}}\toprule
+Kind & What happens in a field & Examples\\\midrule
+\term[diamagnetism]{diamagnetic} & All materials answer with a weak moment \emph{against} the field. & $\chi=-9.0\cdot10^{-6}$ (water), $-9.6\cdot10^{-6}$ (copper), $-1.7\cdot10^{-4}$ (bismuth)\\\addlinespace[3pt]
+\term[paramagnetism]{paramagnetic} & The atoms have moments, and the field lines them up a little. & $\chi=2.2\cdot10^{-5}$ (aluminum), $3.7\cdot10^{-7}$ (air)\\\addlinespace[3pt]
+\term[ferromagnetism]{ferromagnetic} & Neighbors hold each other in line, so whole regions act together. & $\mu_r\approx5{,}000$ (iron), up to about 50,000 (nickel-iron alloys)\\\bottomrule
+\end{tabular}
+\caption{Three kinds of magnetic materials. The values for ferromagnets hold only for weak fields and depend on the treatment.}\label{tab:107mat}
+\end{table}
+
+A moment along $\vc B$ is pulled to where the field is stronger, because its energy is $U=-\vc m\cdot\vc B$ (Chapter~6). So a magnet attracts paramagnetic and ferromagnetic materials and weakly repels diamagnetic ones. In a coil with about 16~T this weak push has carried a living frog, which is mostly water. Superconductors push the field out completely, with $\mu_r=0$.
+
+\textbf{Iron.} In iron, cobalt, nickel and some alloys a quantum effect makes neighboring moments parallel (Volume~40, Chapter~8). A piece of iron is divided into \term[domain (magnetic)]{domains}, regions of about 1~to 100~\textmu m in which all atoms agree. In a fresh piece they point in all directions and cancel. In a field the domains with the right direction grow. At about 2~T all moments are parallel. The iron is \emph{saturated}\index{saturation (magnetic)}, and more current brings almost nothing. Above the \term{Curie temperature}, $770\dg$C for iron, the domains disappear and iron is only paramagnetic.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[yshift=0.05cm,scale=0.85]
+\begin{scope}
+\draw[main,fill=mbtint](0,0)rectangle(1.7,1.7);\draw[main](0,0)--(1.7,1.7)(0,1.7)--(1.7,0);
+\draw[-latex,line width=1.1pt,black!70](0.5,1.42)--(1.2,1.42);\draw[-latex,line width=1.1pt,black!70](1.42,1.2)--(1.42,0.5);\draw[-latex,line width=1.1pt,black!70](1.2,0.28)--(0.5,0.28);\draw[-latex,line width=1.1pt,black!70](0.28,0.5)--(0.28,1.2);
+\node[anchor=north]at(0.85,-0.08){\scriptsize no field};
+\end{scope}
+\begin{scope}[xshift=2.15cm]
+\draw[main,fill=mbtint](0,0)rectangle(1.7,1.7);\draw[main](0,0)--(0.42,0.38)--(1.28,0.38)--(1.7,0)(0,1.7)--(0.42,0.38)(1.7,1.7)--(1.28,0.38);
+\draw[-latex,line width=1.1pt,black!70](0.42,1.05)--(1.32,1.05);\draw[-latex,line width=1.1pt,black!70](1.53,0.85)--(1.53,0.4);\draw[-latex,line width=1.1pt,black!70](1.1,0.18)--(0.6,0.18);\draw[-latex,line width=1.1pt,black!70](0.17,0.4)--(0.17,0.85);
+\node[anchor=north]at(0.85,-0.08){\scriptsize weak field $\rightarrow$};
+\end{scope}
+\begin{scope}[xshift=1.07cm,yshift=-2.45cm]
+\draw[main,fill=mbtint](0,0)rectangle(1.7,1.7);
+\foreach\y in{0.35,0.85,1.35}\draw[-latex,line width=1.1pt,black!70](0.35,\y)--(1.35,\y);
+\node[anchor=north]at(0.85,-0.08){\scriptsize strong field $\rightarrow$};
+\end{scope}
+\end{scope}
+\begin{axis}[xshift=5.0cm,yshift=-2.25cm,width=9.0cm,height=5.3cm,axis lines=middle,xmin=-4.4,xmax=4.8,ymin=-1.3,ymax=1.42,xtick=\empty,ytick=\empty,xlabel={$H$},ylabel={$B$},every axis x label/.style={at={(ticklabel* cs:1.01)},anchor=west},every axis y label/.style={at={(ticklabel* cs:1.0)},anchor=south},axis line style={-latex},samples=161,clip=false]
+\addplot[main,line width=1.3pt,domain=-4:4]{tanh((x+2)/0.75)+0.0025*(4-x)/8};
+\addplot[main,line width=1.3pt,domain=-4:4]{tanh((x-2)/0.75)-0.0025*(4+x)/8};
+\addplot[main,densely dashed,domain=0:3.2]{1/(1+exp(-(x-1.55)*3.4))-0.0051*(3.2-x)/3.2};
+\addplot[other,domain=-4:4]{0.8*tanh((x+0.13)/0.45)};
+\addplot[other,domain=-4:4]{0.8*tanh((x-0.13)/0.45)};
+\draw[-latex,line width=1.2pt,mbblue](axis cs:-1.42,0.649)--(axis cs:-1.52,0.565);\draw[-latex,line width=1.2pt,mbblue](axis cs:1.42,-0.649)--(axis cs:1.52,-0.565);
+\fill[mbblue](axis cs:0,0.99)circle(2pt);\node[anchor=south west]at(axis cs:0.05,1.0){\small $B_r$};
+\fill[mbblue](axis cs:-2,0)circle(2pt);\node[anchor=north west,inner sep=2pt]at(axis cs:-1.98,-0.02){\small $-H_c$};
+\node[anchor=east]at(axis cs:-2.4,0.5){\small hard};\node[anchor=west,fill=white,inner sep=1pt]at(axis cs:-1.75,-0.62){\small soft};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: domains. Without a field their moments close in a ring and cancel. Right: hysteresis loops of a hard and of a soft material, not to scale. The real hard loop can be 10,000 times as wide. Dashed: a fresh piece.}\label{fig:107hyst}
+\end{figure}
+
+The walls get stuck at faults in the crystal, so the iron remembers. If you raise $H$ and lower it again, $B$ comes back along another path. This is \term{hysteresis}. The field $B_r$ that remains at $H=0$ is the \term{remanence}. The opposite field strength $H_c$ that brings $B$ to 0 is the \term{coercivity}. The area of the loop is the heat that each cubic meter takes in one cycle, in J/m$^3$ (Chapter~8 gives the reason). For the core of a transformer you want a narrow loop, and electrical steel has $H_c\approx50$~A/m. A permanent magnet should resist all outside fields, and neodymium magnets reach 800,000~A/m and more.
+
+\begin{example}{An electromagnet with a gap}\label{ex:107gap}
+An iron ring with $\mu_r=5{,}000$ has the length $\ell=40$~cm along its middle and a gap of $g=2.0$~mm. How many turns with 2.0~A give 1.0~T in the gap?
+
+\solution
+\step{Same $B$} Since $\nabla\cdot\vc B=0$, the flux and $B$ are the same in the iron and in the narrow gap.
+
+\step{Law for $\vc H$} In the iron $H=\frac B{\mu_r\mu_0}$, in the gap $H=\frac B{\mu_0}$. Along the ring
+\[NI=\frac B{\mu_0}\left(\frac\ell{\mu_r}+g\right)=\frac{1.0}{1.257\cdot10^{-6}}\,(0.08+2.0)\cdot10^{-3}\approx1{,}655\text{ A}.\]
+
+\step{Turns} $N\approx830$. The gap needs 25 times the current of the iron.
+\end{example}
+
+\quickq{An iron nail that hangs from a magnet attracts other nails, but no longer after you take the magnet away. A steel sewing needle keeps some magnetism. What is the difference between the two materials?}
+
+\section{The Earth's field}
+
+\keyidea{Outside the Earth, the field is nearly that of a dipole, tilted by about $10\dg$ from the axis of rotation. Currents in the liquid core make it, and it has often reversed itself.}
+
+\index{Earth's magnetic field}The best single dipole for the Earth had the moment $7.71\cdot10^{22}$~A\,m$^2$ in 2020. Its south pole lies under the Arctic, so the lines leave the ground in the south and enter it in the north. The \term{magnetic latitude} $\beta$ counts from the plane through the center perpendicular to the dipole.
+
+\begin{theorem}{Dipole field on a sphere}\label{thm:107earth}
+Let $B_0=\frac{\mu_0|\vc m|}{4\pi r^3}$. At the distance $r$ from the center and the magnetic latitude $\beta$, the field has the horizontal part $B_0\cos\beta$ toward the north and the part $2B_0\sin\beta$ downward. So its size and its \term[dip (magnetic)]{dip} $\iota$, the angle to the horizontal, are given by
+\[B=B_0\sqrt{1+3\sin^2\beta},\qquad\tan\iota=2\tan\beta.\]
+\end{theorem}
+\begin{proof}
+The moment $\vc m$ points to the south. So $\vc m\cdot\vc e_r=-|\vc m|\sin\beta$, and the northward part of $\vc m$ is $-|\vc m|\cos\beta$. By Theorem~\ref{thm:107dip} the outward part of $\vc B$ is $\frac{\mu_0}{4\pi r^3}(3-1)\,\vc m\cdot\vc e_r=-2B_0\sin\beta$, and the northward part is $B_0\cos\beta$. For $B$ use Pythagoras.
+\end{proof}
+
+At the Earth's surface, with $r=6{,}371$~km, $B_0\approx29.8$~\textmu T. So a pure dipole gives 30~\textmu T at the magnetic equator and 60~\textmu T at the poles, about the range that maps show. At most places the dipole makes up 80 to 90\% of the field. Because of the rest, the place where a needle points straight down isn't the end of the dipole's axis. In 2024 it lay in the Arctic Ocean at $86\dg$ north, and it moves by some tens of kilometers a year.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.85]
+\begin{scope}[rotate=9.6]
+\begin{scope}\clip(0,0)circle(2.75);
+\foreach\L/\s in{1.35/0.0,1.9/0,2.7/0}{\foreach\k in{1,-1}{
+\draw[line width=0.9pt,mbblue,domain={asin(sqrt(0.85/\L))}:{180-asin(sqrt(0.85/\L))},samples=60]plot({\k*\L*sin(\x)^3},{\L*sin(\x)^2*cos(\x)});
+\draw[-latex,line width=0.9pt,mbblue]({\k*\L},-0.05)--({\k*\L},0.09);}}
+\foreach\k in{1,-1}{\draw[line width=0.9pt,mbblue,domain=23:42,samples=30]plot({\k*5*sin(\x)^3},{5*sin(\x)^2*cos(\x)});\draw[line width=0.9pt,mbblue,domain=23:42,samples=30]plot({\k*5*sin(\x)^3},{-5*sin(\x)^2*cos(\x)});}
+\end{scope}
+\end{scope}
+\draw[main,fill=mbtint](0,0)circle(0.85);\draw[black!60,fill=mbmid!70](0,0)circle(0.465);
+\draw[helper](0,-2.75)--(0,2.75);\node[anchor=south]at(0,2.72){\scriptsize rotation};
+\begin{scope}[rotate=9.6]\draw[-latex,line width=2pt,black!75](0,0.42)--(0,-0.42);\draw[black!60,line width=0.6pt](0,0.85)--(0,2.3);\node[anchor=south east,inner sep=1pt]at(-0.02,2.3){\scriptsize dipole};\draw[black!60,line width=0.6pt](0,-0.85)--(0,-2.3);\end{scope}
+\node[inner sep=0pt]at(0.23,0.17){\scriptsize $\vc m$};
+\end{scope}
+\begin{axis}[xshift=5.0cm,yshift=-1.75cm,width=8.9cm,height=5.0cm,axis lines=left,xmin=0,xmax=96,ymin=0,ymax=98,xtick={0,30,60,90},ytick={0,30,60,90},grid=major,grid style={mbgrid},ticklabel style={font=\scriptsize},xlabel={\small magnetic latitude $\beta$ (degrees)},ylabel={\small dip $\iota$ (degrees)},ylabel style={yshift=-1mm},xlabel style={yshift=1mm},axis line style={-latex},samples=91,trig format plots=deg]
+\addplot[main,line width=1.2pt,domain=0:89.9]{atan(2*tan(x))};
+\addplot[helper,domain=0:90,samples=2]{x};
+\draw[black!70,densely dotted,line width=0.9pt](axis cs:0,40)-|(axis cs:22.76,0);
+\fill[mbblue](axis cs:22.76,40)circle(2pt);\node[anchor=west]at(axis cs:35,33){\scriptsize $\iota=\beta$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the Earth as a dipole, with its core. The lines enter the ground in the north. Right: the dip tells the magnetic latitude. The dotted lines belong to Example~\ref{ex:107lava}.}\label{fig:107earth}
+\end{figure}
+
+\begin{example}{A compass in stone}\label{ex:107lava}
+When lava cools, grains of magnetite keep the direction of the field. In a flat old lava flow the dip is $40\dg$. Today the magnetic latitude of the place is $55\dg$. How far has it moved?
+
+\solution
+\step{Old latitude} $\tan\beta=\frac12\tan40\dg\approx0.420$, so $\beta\approx22.8\dg$.
+
+\step{Distance} The change is $32.2\dg$ of latitude. One degree is $\frac{2\pi\cdot6{,}371}{360}\approx111$~km, so the place moved about 3,600~km toward the pole. (The Earth's field itself wanders by some degrees within centuries, so geologists take the average of many flows.) Such rocks gave early evidence that continents move.
+\end{example}
+
+\textbf{Where does it come from?} The Earth's core is far hotter than the Curie temperature of iron, so it can't be a permanent magnet. Heat keeps the liquid metal of the outer core in motion, and the motion of a conductor through a field drives currents (Chapter~8), which make the field again. This is called a \term{dynamo}.
+
+A dynamo works equally well with the opposite direction of the field, and the Earth's field has reversed many times. The sea floor keeps a record. Its rock rises at ridges in the oceans, cools, and moves away to both sides, so there are stripes of the two directions. At least 183 reversals\index{reversal of the Earth's field} happened in the last 83 million years, and the latest one was about 780,000 years ago. Most took some thousand years. In the 37 million years before those there was none.
+
+\quickq{Where on the Earth does a freely hanging magnetic needle stand level, and where is the field stronger, there or at the magnetic poles? By which factor?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{32mm}L{112mm}@{}}\toprule
+Idea & What it says\\\midrule
+Biot-Savart & $\vc B=\frac{\mu_0I}{4\pi}\int_C\frac{d\vc r'\times\vc R}{R^3}$, where $\vc R$ points from the wire to the point.\\\addlinespace[3pt]
+wire and loop & $\frac{\mu_0I}{2\pi d}$ around a long wire. $\frac{\mu_0Ia^2}{2(z^2+a^2)^{3/2}}$ on the axis of a loop.\\\addlinespace[3pt]
+dipole & Far away $\vc B\approx\frac{\mu_0}{4\pi r^3}\bigl(3(\vc m\cdot\vc e_r)\,\vc e_r-\vc m\bigr)$.\\\addlinespace[3pt]
+two laws & $\nabla\cdot\vc B=0$ always. $\oint_C\vc B\cdot d\vc r=\mu_0I_{\text{in}}$ and $\nabla\times\vc B=\mu_0\vc J$ for steady currents.\\\addlinespace[3pt]
+coils & Long coil $\mu_0nI$, at its end half of that. Ring coil $\frac{\mu_0NI}{2\pi r}$.\\\addlinespace[3pt]
+forces & $\frac F\ell=\frac{\mu_0I_1I_2}{2\pi d}$. Parallel currents attract. Pressure $\frac{B^2}{2\mu_0}$ on a winding.\\\addlinespace[3pt]
+materials & $\vc H=\frac{\vc B}{\mu_0}-\vc M$ and $\oint_C\vc H\cdot d\vc r=I_{\text{free}}$. In simple materials $\vc B=\mu_r\mu_0\vc H$. Iron saturates and has hysteresis.\\\addlinespace[3pt]
+Earth & Dipole field with $B_0\sqrt{1+3\sin^2\beta}$ and $\tan\iota=2\tan\beta$. $B_0\approx30$~\textmu T.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+Use $\mu_0=1.257\cdot10^{-6}$~T\,m/A and $\frac{\mu_0}{2\pi}=2.00\cdot10^{-7}$~T\,m/A.
+
+\problemgroup{Check the ideas}
+
+\begin{problem}Find the size of the magnetic field
+\begin{parts}\item 3.0~cm from a long wire with 15~A, \item in the center of a single loop with the radius 5.0~cm and 2.0~A, \item inside a coil of 25~cm length with 500 turns and 3.0~A, \item inside a ring coil with 300 turns and 2.0~A, 8.0~cm from the axis of the ring.\end{parts}\end{problem}
+
+\begin{problem}Find the direction of $\vc B$.
+\begin{parts}\item A current runs from south to north in a cable in the ground. You stand above it. \item A current runs clockwise in a loop on your paper. Look inside and outside the loop. \item Two long wires are perpendicular to your paper. One carries 5~A toward you, and the other, on its right, 5~A away from you. Look at the point in the middle between them.\end{parts}\end{problem}
+
+\begin{problem}Three long wires are perpendicular to the page. They carry 2~A and 5~A toward you and 3~A away from you. Find $\oint_C\vc B\cdot d\vc r$, in units of $\mu_0$ times 1~A, for a loop that goes
+\begin{parts}\item once around all three, counterclockwise, \item once around the 5~A and the 3~A, clockwise, \item twice around the 2~A only, counterclockwise, \item once around none of them. Is $\vc B$ zero on this loop?\end{parts}\end{problem}
+
+\begin{problem}Two long parallel wires are 10~cm apart. They carry 20~A in opposite directions.
+\begin{parts}\item Which force acts on each meter? Do the wires attract or repel each other? \item How strong is the field in the middle between them? \item How strong is it in the plane of the wires, 1.0~m from the nearer wire? Compare with a single wire.\end{parts}\end{problem}
+
+\begin{problem}A flat coil with 200 turns and the radius 2.0~cm carries 0.50~A.
+\begin{parts}\item Find its magnetic moment. \item Find the field on the axis, 30~cm from the coil, with the dipole formula. \item What is its field in its own plane, at the same distance? Compare the directions.\end{parts}\end{problem}
+
+\begin{problem}Are these materials diamagnetic, paramagnetic or ferromagnetic?
+\begin{parts}\item A rod is weakly drawn into a strong coil. Without the current it isn't magnetic. \item A drop of it is pushed away weakly by the pole of a strong magnet. \item A bar makes the field in a coil 800 times as strong. \item The bar of (c) is heated to $900\dg$C, and it hardly has an effect now.\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item Every line of $\vc B$ that enters a closed surface leaves it again. \item A long solenoid with twice the radius and the same $n$ and $I$ has a weaker field. \item A piece of a wire makes no field at points on its own straight extension. \item If a loop encloses no current, $\vc B=\vc0$ on the loop. \item A compass needle's north pole points to a place where the Earth's field lines enter the ground.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A square loop with the side $s$ carries the current $I$.
+\begin{parts}\item Show that the field in the center is $B=\frac{2\sqrt2\,\mu_0I}{\pi s}$. \item Bend the same wire into a circle. Is the field in the center now stronger or weaker, and by which factor?\end{parts}\end{problem}
+
+\begin{problem}A long copper tube has the inner radius 8.0~mm and the outer radius 10~mm. It carries 300~A, spread evenly over its cross section.
+\begin{parts}\item Find $B$ at the distances 5.0~mm, 9.0~mm and 20~mm from the axis. \item Now a thin wire on the axis carries 300~A back. Find $B$ at the same three places. \item Why do computer and antenna cables often have this form?\end{parts}\end{problem}
+
+\begin{problem}You wind one layer of copper wire (diameter 0.50~mm with its thin coating, copper alone 0.45~mm) tightly on a tube with the radius 1.0~cm and the length 10~cm.
+\begin{parts}\item How many turns fit, and how long is the wire? \item Find its resistance ($\varrho=1.68\cdot10^{-8}~\Omega$\,m) and the current from a 1.5~V battery with the internal resistance 0.50~$\Omega$. \item Find the field in the center and at one end, with the formula for a coil of finite length. \item Does wire with half of both diameters give a stronger field?\end{parts}\end{problem}
+
+\begin{problem}Two small magnets with the moments $|\vc m_1|$ and $|\vc m_2|$ lie on one line. Both moments point along this line in the same direction.
+\begin{parts}\item Use the energy $U=-\vc m_2\cdot\vc B$ to show that they attract each other with $F=\frac{3\mu_0|\vc m_1||\vc m_2|}{2\pi z^4}$ at a distance $z$ much larger than their size. \item Two disk magnets have the diameter 10~mm, the thickness 5.0~mm, the magnetization $1.0\cdot10^6$~A/m and the density 7.5~g/cm$^3$. Find the moment of each and the force at 10~cm. \item At which distance is the force as large as the weight of one disk?\end{parts}\end{problem}
+
+\begin{problem}In a design for a large fusion machine, 18 equal coils stand in a ring around the hot gas and form a toroid. On the circle with the radius 6.2~m, the middle of the gas, the field is to be 5.3~T.
+\begin{parts}\item Which current must all the turns together carry through the hole of the ring? \item The conductor takes 68~kA. How many turns does each coil need? \item The gas fills the space from 4.2~m to 8.2~m. How strong is the field at its inner and outer edge? (Leave the current in the gas itself aside.)\end{parts}\end{problem}
+
+\begin{problem}Three long parallel cables run along the edges of a prism. Seen from the end, they form a triangle with equal sides of 5.0~cm. At one moment cable 1 carries 300~A toward you, and cables 2 and 3 carry 150~A each away from you.
+\begin{parts}\item Find the size and the direction of the force on each meter of cable 1. \item Do the same for cable 2, and check that the three forces add up to $\vc0$.\end{parts}\end{problem}
+
+\begin{problem}At the face of an iron pole with the field $B$, the iron on the other side of a narrow gap is pulled with $\frac{B^2}{2\mu_0}$ per area, the magnetic pressure of this chapter. A U-shaped electromagnet has two poles of 50~cm$^2$ each.
+\begin{parts}\item Which mass can it hold with 1.2~T at both poles? \item Rust and paint leave a gap of 0.50~mm at each pole. The way through the iron is 60~cm with $\mu_r=2{,}000$. Find the necessary $NI$. \item By which factor does the force fall if the same current must bridge two gaps of 2.0~mm? Assume that $\mu_r$ stays the same.\end{parts}\end{problem}
+
+\begin{problem}Take the hysteresis loop of a core as roughly a parallelogram with the area $4B_rH_c$.
+\begin{parts}\item Check that T$\cdot$A/m is the same as J/m$^3$. \item A transformer core of 10~kg electrical steel (7,650~kg/m$^3$) has $B_r=1.2$~T and $H_c=50$~A/m. How much heat does the hysteresis make at 60~Hz? \item What if somebody made the core from a magnet material with $H_c=8\cdot10^5$~A/m and the same $B_r$? Answer with the heat in one cubic centimeter in one cycle.\end{parts}\end{problem}
+
+\begin{problem}Treat the Earth as a dipole with $B_0=29.8$~\textmu T at the surface.
+\begin{parts}\item Find the size and the dip of the field at the magnetic latitudes $0\dg$, $45\dg$ and $70\dg$. \item At which latitude is the dip exactly $45\dg$? \item Red-hot bricks cooled in an old kiln and keep a dip of $60\dg$. Archaeologists know that the magnetic latitude of the kiln is $45\dg$ today. What have they learned?\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item A long wire runs from south to north, 2.0~cm above a compass. The horizontal part of the Earth's field is 25~\textmu T. You switch on 1.5~A toward the north. By which angle does the needle turn, and in which direction? \item Suppose that the Earth's moment, $7.71\cdot10^{22}$~A\,m$^2$, came from one ring of current with the radius 3,000~km in the outer core. How large would the current be? \item At which height above the magnetic equator has the dipole field fallen to one tenth of $B_0$?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(With a phone.) The app phyphox shows the magnetic field at the sensor of your phone. Find the sensor as in Chapter~6. Use a weak refrigerator magnet, never a strong one, and keep it at least 5~cm away from the phone.
+\begin{parts}\item Lay the phone on a wooden table and set the reading without the magnet as zero. Move the magnet away along one line, with its axis along this line, and note the change of the field at 5, 6, 8, 10, 12 and 15~cm. \item Plot $\log B$ against $\log z$ and find the slope. What does the dipole formula predict? \item Why does the slope come out less steep if you measure $z$ from the wrong point? \item Find the magnetic moment of your magnet.\end{parts}\end{problem}
+
+\begin{problem}(With Python.) Write a function that computes the field of a closed polygon by Biot-Savart: for each side take the middle point as $\vc r'$ and the side as $d\vc r'$.
+\begin{parts}\item Test it with a polygon of $N$ corners on a circle, at the center. How large is the error against $\frac{\mu_0I}{2a}$ for $N=10$, 100 and 1,000? How does it depend on $N$? \item Find the field in the plane of the loop at the distances $0.5a$ and $2a$ from the center, in units of $\frac{\mu_0I}{2a}$. Where is it stronger than in the center, and where does it have the opposite sign? \item Check Ampère's law: sum $\vc B\cdot d\vc r$ along a square loop that passes through one of your current loops.\end{parts}\end{problem}
+
+\begin{problem}Two very long parallel beams of electrons fly side by side in a vacuum with the same speed $v$, at the distance $d$. Each carries the charge $-\lambda$ per length.
+\begin{parts}\item Find the electric repulsion and the magnetic attraction on each meter. Show that their ratio is $\frac{F_{\text{mag}}}{F_{\text{el}}}=\varepsilon_0\mu_0v^2$. \item Compute $\frac1{\sqrt{\varepsilon_0\mu_0}}$. Which speed is this? (Chapter~10 explains it.) Can the attraction win? \item In a copper wire the electrons drift with about 0.1~mm/s. How small is the ratio there? Why do two wires attract each other all the same? \item In which kind of machine do the two forces nearly cancel, and why is this welcome?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(A uniform field in the open.) Two equal flat coils with $N$ turns, the radius $a$ and the same current $I$ stand on one axis at $z=\pm\frac s2$. The currents run in the same direction.
+\begin{parts}\item Write down $B(z)$ on the axis and explain why $B'(0)=0$ for every $s$. \item For which $s$ is $B''(0)=0$ too? These are called Helmholtz coils. \item Show that then $B(0)=\left(\frac45\right)^{3/2}\frac{\mu_0NI}a$. \item You want to cancel the Earth's field of 50~\textmu T in a laboratory, with coils of radius 60~cm and 20 turns each. Which current do you need? By how much, in percent, does the field differ from $B(0)$ at $z=\pm\frac a4$?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A spinning disk.) A thin disk of an insulator with the radius $a$ carries the charge $\sigma$ per area, spread evenly. It turns about its axis with the angular speed $\omega$.
+\begin{parts}\item Show that the ring between $r$ and $r+dr$ is a loop with the current $dI=\sigma\omega r\,dr$. \item Find the field in the center and the magnetic moment. \item Show that on the axis at the height $z$
+\[B=\frac{\mu_0\sigma\omega}2\left(\frac{a^2+2z^2}{\sqrt{a^2+z^2}}-2|z|\right).\]
+\item Compute $B$ in the center for $a=10$~cm, $\sigma=10$~\textmu C/m$^2$ and 100 turns per second. Why was it hard to show in the laboratory that moving charges make a magnetic field?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A current that squeezes itself.) A long column of hot, charged gas with the radius $a$ carries the current $I$ along its axis, spread evenly.
+\begin{parts}\item Show that at the distance $r<a$ the magnetic force on each cubic meter points to the axis and has the size $\frac{\mu_0I^2r}{2\pi^2a^4}$. \item The gas is at rest if its pressure $p(r)$ balances this force: $\frac{dp}{dr}$ equals minus the size of the force in (a). Outside there is a vacuum. Find $p(r)$ and the pressure on the axis. \item The gas has $\mathcal N$ electrons and $\mathcal N$ ions with the charge $e$ on each meter of its length and the same temperature $T$ everywhere, so that $p=2nk_BT$, where $n(r)$ is the number of electrons per volume. Show that $I^2=\frac{16\pi\mathcal Nk_BT}{\mu_0}$, whatever $a$ is. Which current holds $\mathcal N=10^{19}$~m$^{-1}$ at $10^7$~K? ($k_B=1.381\cdot10^{-23}$~J/K.) \item By accident the column gets a little thinner at one place. What happens to the field at its surface there, and why is such a column unstable?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A cable with a hole.) A long round bar has a round hole along its whole length. The axis of the hole is parallel to the axis of the bar, at the distance $s$ from it. The current density $\vc J$ is the same everywhere in the metal.
+\begin{parts}\item Write the field inside a full bar with the axis through the origin as $\vc B=\frac{\mu_0}2\,\vc J\times\vc r$, for $\vc r$ perpendicular to $\vc J$. \item A bar with a hole is a full bar plus a thin bar with the opposite current. Show that in the hole the field is the same everywhere: $\vc B=\frac{\mu_0}2\,\vc J\times\vc s$, where $\vc s$ points from the axis of the bar to the axis of the hole. \item The bar has the radius 20~mm, the hole the radius 8.0~mm, $s=10$~mm, and the total current is 500~A. Find the field in the hole. \item Where is the field zero if $s=0$? Which result of this chapter is this?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Ampère's law from Biot-Savart.) A closed wire $C$ carries the current $I$. Let $S$ be a surface with the edge $C$, with $\vc n$ along the thumb. For a point $\vc r$ that isn't on $S$, let
+\[\Omega(\vc r)=\iint_S\frac{(\vc r'-\vc r)\cdot\vc n}{|\vc r'-\vc r|^3}\,dS\]
+be the solid angle under which $S$ is seen from $\vc r$, positive on the side from which $\vc n$ points away.
+\begin{parts}\item Find $\Omega$ on the axis of a round loop (a flat disk $S$) and check that there $\vc B=\frac{\mu_0I}{4\pi}\nabla\Omega$. \item Move the point by a tiny step $\boldsymbol\delta$. Then $\Omega$ changes as if the wire and $S$ had moved by $-\boldsymbol\delta$ instead. The old surface, the new one, and the narrow strip between their edges enclose a thin solid that doesn't contain the point. Use Volume~9's result on the flux of $\frac{\vc r}{r^3}$ to show that $d\Omega=\frac{4\pi}{\mu_0I}\,\vc B\cdot\boldsymbol\delta$, so that $\vc B=\frac{\mu_0I}{4\pi}\nabla\Omega$ everywhere outside $S$. \item What happens to $\Omega$ when the point passes through $S$? \item Conclude that $\oint\vc B\cdot d\vc r=\mu_0I$ for a closed path that passes through $S$ once in the direction of $\vc n$, and 0 for a path that doesn't meet $S$.\end{parts}\end{starproblem}
+\countproblems

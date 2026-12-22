@@ -1,0 +1,523 @@
+\chapter{Charge and Electric Field}
+
+\begin{opening}
+How does one charge know that another is there?
+\end{opening}
+
+\bigpicture
+
+It doesn't. A charge feels only what is at its own place. The other charge has changed the space around it, up to very far away: at every point there is an \emph{electric field}, an arrow that tells which force a charge at this point would feel. The first charge makes the field, and the second one is pushed by the field where it is.
+
+This would be only another way to write Coulomb's law if all charges stayed at rest forever. But shake one charge, and the other notices it a little later. The change of the field travels with the speed of light, 30~cm in a nanosecond. Radio, light and the signal of your phone are such traveling changes. During the delay the force can't come from ``the other charge as it is now''. It comes from the field that is here now.
+
+So most problems of this subject have two halves: which field do these charges make, and what does this field do to a charge? For the first half you add up arrows, or integrate when the charge is spread out. For the second you need only $\vc F=q\vc E$ and Newton's laws. In the next two chapters flux and potential make the first half much shorter.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\fill[mbblue](-4.9,2.0)circle(3pt);\node[anchor=east]at(-5.75,2.0){$Q$};
+\foreach\a in{0,45,...,315}\draw[-latex,line width=0.9pt,mbblue]($(-4.9,2.0)+(\a:0.25)$)--++(\a:0.55);
+\foreach\x/\l in{-3.4/0.62,-2.1/0.5,-0.8/0.42,0.5/0.36,1.8/0.31,3.1/0.27}\draw[-latex,line width=0.9pt,mbblue](\x,2.0)--++(\l,0);
+\node[anchor=south,mbblue]at(-0.6,2.1){$\vc E$ fills the space between them and beyond};
+\draw[line width=0.9pt,fill=white](4.6,2.0)circle(3pt);\node[anchor=south]at(4.6,2.1){$q$};\draw[-latex,line width=1.7pt,black!65](4.75,2.0)--(5.9,2.0)node[anchor=west,black]{$\vc F=q\vc E$};
+\node[mapbox,text width=33mm](A)at(-5.1,0){\textbf{Charges}\\points, wires, plates};
+\node[mapbox,text width=35mm,fill=mbtint](B)at(0,0){\textbf{Field} $\vc E(\vc r)$\\an arrow at every point};
+\node[mapbox,text width=33mm](C)at(5.1,0){\textbf{Force} $q\vc E$\\on a charge that is there};
+\draw[maparrow](A)--node[anchor=south,black,font=\footnotesize]{make}(B);\draw[maparrow](B)--node[anchor=south,black,font=\footnotesize]{acts}(C);
+\node[mapbox,text width=33mm](D)at(-5.1,-1.75){\textbf{Add or integrate}\\$k\int\frac{dq}{s^2}\,\vc e_s$};
+\node[mapbox,text width=35mm](F)at(0,-1.75){\textbf{Field lines}\\a picture of the field};
+\node[mapbox,text width=33mm](G)at(5.1,-1.75){\textbf{Motion} $\vc a=\frac{q\vc E}m$\\curves, turning};
+\draw[maparrow](D.north)--(A.south);\draw[maparrow](B)--(F);\draw[maparrow](C)--(G);
+\end{tikzpicture}
+\caption{From charges to motion. The field stands in the middle.}\label{fig:101map}
+\end{figure}
+
+\section{Coulomb's law}
+
+\keyidea{Two charges at rest push or pull each other along the line between them, with a force that falls with the square of the distance.}
+
+You know the size of this force from Volume~5, Chapter~10. As a vector it carries its direction with it, and the signs of the charges decide between push and pull. Let $\vc r$ be the vector \emph{from} $q_1$ \emph{to} $q_2$. Its length is $r$, and $\vc e_r=\frac{\vc r}r$ is the unit vector along it.
+
+\begin{law}{Coulomb's law as a vector}\label{law:101coulomb}\index{Coulomb's law!as a vector}
+Two point charges $q_1$ and $q_2$ are at rest in empty space. The force of $q_1$ on $q_2$ is
+\[\vc F=k\,\frac{q_1q_2}{r^2}\,\vc e_r=k\,q_1q_2\,\frac{\vc r}{r^3},\qquad k=\frac1{4\pi\varepsilon_0}=8.99\cdot10^9\ \frac{\text{N\,m}^2}{\text C^2}.\]
+The force of $q_2$ on $q_1$ is $-\vc F$. The number $\varepsilon_0=8.854\cdot10^{-12}~\text C^2/(\text{N\,m}^2)$ is the \term{electric constant}.
+\end{law}
+
+If $q_1q_2>0$, the force on $q_2$ points along $\vc r$, away from $q_1$. If $q_1q_2<0$, it points back. In air the force is smaller by less than 0.1\%. For moving charges, magnetic forces come in as well (Chapter~6).
+
+Why write $k$ as $\frac1{4\pi\varepsilon_0}$? The $4\pi$ belongs to the sphere $4\pi r^2$ over which the influence of a point spreads. Put here, it disappears from the laws of Chapters~2 and~10. We use $k$ for points and $\varepsilon_0$ for surfaces, whichever is shorter.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\begin{scope}
+\coordinate(O)at(0,0);\coordinate(A)at(1.0,1.9);\coordinate(B)at(4.0,1.3);
+\draw[-latex,other](O)--(A)node[midway,anchor=east]{$\vc r_1$};\draw[-latex,other](O)--(B)node[midway,anchor=north west,inner sep=2pt]{$\vc r_2$};
+\draw[-latex,line width=1.2pt,mbblue]($(A)!0.04!(B)$)--($(A)!0.96!(B)$)node[midway,anchor=south,black]{$\vc r=\vc r_2-\vc r_1$};
+\draw[-latex,line width=1.7pt,black!65](B)--($(A)!1.38!(B)$)node[anchor=west,black]{$\vc F$};\draw[-latex,line width=1.7pt,black!65](A)--($(A)!-0.38!(B)$)node[anchor=south,black]{$-\vc F$};
+\fill[mbblue](A)circle(2.8pt)(B)circle(2.8pt);\fill(O)circle(1.5pt);\node[anchor=north]at(O){$O$};\node[anchor=south west]at(A){$q_1$};\node[anchor=north]at(4.05,1.2){$q_2$};
+\end{scope}
+\begin{scope}[xshift=8.6cm,yshift=1.15cm]
+\coordinate(P)at(-1.3,0);\coordinate(N)at(1.3,0);\coordinate(M)at(0,1.5);
+\draw[helper](P)--(M)--(N);\draw[helper](0,0)--(M);\draw[-latex,line width=1.2pt](N)--(-1.12,0);\node[anchor=north]at(0,-0.05){$\vc p=q\vc d$};
+\draw[-latex,line width=1.1pt,mbblue](M)--++(-49.1:1.15)node[anchor=south west,inner sep=1.5pt]{$\vc E_-$};\draw[-latex,line width=1.1pt,mbblue](M)--++(49.1:1.15)node[anchor=west]{$\vc E_+$};
+\draw[-latex,line width=1.8pt,mbblue](M)--++(1.506,0)node[anchor=west]{$\vc E$};
+\fill[mbblue](P)circle(2.8pt);\draw[line width=0.9pt,fill=white](N)circle(2.8pt);\node[anchor=east]at(-1.4,0){$+q$};\node[anchor=west]at(1.4,0){$-q$};\node[anchor=east]at(0.02,1.62){$P$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the vectors of Coulomb's law for two charges of equal sign. Right: the fields of two opposite charges add at $P$ (Section~3).}\label{fig:101vec}
+\end{figure}
+
+Charles-Augustin de Coulomb measured the law in 1785 with a thin thread that is twisted by the force. It has the form of Newton's law of gravitation, with charges in place of masses. So what you proved about gravitation from the inverse square alone holds here too. The most useful piece is the shell theorem (Volume~8, Chapter~8): a ball or shell with its charge spread evenly acts on everything outside like a point charge at its center, and an even shell exerts no force inside.
+
+There are two differences. Charge has two signs, and the electric force is enormously stronger. Between a proton and an electron it is $2.3\cdot10^{39}$ times their gravity, at every distance.
+
+\begin{example}{One electron in a billion}\label{ex:101coins}
+Two copper coins of 5.0~g lie 1.0~m apart. Copper has 63.55~g per mole and 29 electrons per atom. Suppose you could move one of every billion electrons from one coin to the other. How strongly would the coins attract each other?
+
+\solution
+\step{Electrons in a coin} $\frac{5.0}{63.55}\cdot6.02\cdot10^{23}\cdot29\approx1.37\cdot10^{24}$.
+
+\step{Charge moved} $1.37\cdot10^{15}\cdot1.602\cdot10^{-19}\approx2.2\cdot10^{-4}$ C.
+
+\step{Force} $8.99\cdot10^9\cdot\frac{(2.2\cdot10^{-4})^2}{1.0^2}\approx435$ N, the weight of about 44~kg.
+
+No real pair of coins does this. The field near such a coin would be thousands of times stronger than air can bear, and a spark would bring the electrons back. This is why matter around us is so nearly neutral.
+\end{example}
+
+\quickq{The charge $q_1=2$~nC sits at the origin and $q_2=-4$~nC at $(0,\,0.30,\,0)$~m. Find the force on $q_2$ and on $q_1$ as vectors.}
+
+\section{Fields}
+
+\keyidea{The electric field at a point is the force per charge there. A charge $q$ feels $\vc F=q\vc E$, whatever made the field.}
+
+Put a small charge $q$ at a point and measure the force on it. Coulomb's law says that twice the charge feels twice the force. So the quotient $\frac{\vc F}q$ no longer depends on $q$. It belongs to the point.
+
+\begin{definition}{Electric field}\label{def:101field}\index{test charge}
+The \term{electric field} at the point $\vc r$ is
+\[\vc E(\vc r)=\frac{\vc F}q,\]
+where $\vc F$ is the electric force on a charge $q$ at rest at $\vc r$. This \emph{test charge} must be so small that it doesn't move the charges that make the field. The unit is N/C.
+\end{definition}
+
+$\vc E$ is a vector field as in Volume~9, Chapter~9. It has a value also at points where no charge is. Positive charges are pushed along $\vc E$, negative ones against it. In Chapter~3 the same unit gets its more usual name, volts per meter.
+
+\begin{property}{Field of a point charge}\label{prop:101point}\index{electric field!of a point charge}
+A charge $Q$ at the origin makes the field
+\[\vc E(\vc r)=\frac{kQ}{r^2}\,\vc e_r=\frac Q{4\pi\varepsilon_0}\,\frac{\vc r}{r^3}\qquad(r>0).\]
+The field has no value at the charge itself. If $\vc E$ acts on a point charge, it is the field of all \emph{other} charges.
+\end{property}
+
+In fine weather there is a field of about 100~N/C outdoors, and you don't notice it. At $3\cdot10^6$~N/C air breaks down and a spark jumps. The electron of a hydrogen atom sits in a field of $5\cdot10^{11}$~N/C.
+
+\begin{example}{The charge of the Earth}\label{ex:101earth}\index{Earth!charge of}
+In fine weather the field over flat ground is about 120~N/C and points down. How large is the charge of the Earth? How does a free electron near the ground respond?
+
+\solution
+\step{Which model} The field is nearly the same everywhere at the surface, so take a charged ball. Outside, it acts like a point charge at the center.
+
+\step{Charge} The field points in, so $Q<0$. From $E=\frac{k|Q|}{R^2}$ we get $|Q|=\frac{120\cdot(6.37\cdot10^6)^2}{8.99\cdot10^9}$ and $Q\approx-5.4\cdot10^5$~C.
+
+\step{Electron} The force is $eE=1.9\cdot10^{-17}$~N, upward. That is $2\cdot10^{12}$ times its weight. Without air the electron would start with the acceleration $\frac{eE}{m_e}\approx2.1\cdot10^{13}$~m/s$^2$.
+\end{example}
+
+For electrons, protons and ions we leave out gravity from now on. For drops and dust we can't.
+
+\textbf{Is the field real?} You could call it a trick of bookkeeping. Its delay speaks against that. If $Q$ is moved now, a charge 3~m away feels the old field for another 10~ns. In between, energy and momentum are neither at $Q$ nor at $q$. They are in the field, and Chapters~4 and~11 calculate how much. This idea of Michael Faraday and James Clerk Maxwell replaced forces that act at a distance, and all later theories of forces follow it.
+
+\quickq{A dust grain with the charge $-3.2\cdot10^{-16}$~C floats at rest in the air. Its mass is $4.0\cdot10^{-15}$~kg. Which field holds it?}
+
+\section{Superposition}
+
+\keyidea{The fields of several charges add as vectors. Each charge makes its field as if the others weren't there.}
+
+\begin{law}{Superposition}\label{law:101sup}\index{superposition!of electric fields}\index{electric field!of several charges}
+Charges $q_1,\dots,q_n$ at rest at the points $\vc r_1,\dots,\vc r_n$ make the field
+\[\vc E(\vc r)=\sum_{i=1}^nk\,q_i\,\frac{\vc r-\vc r_i}{|\vc r-\vc r_i|^3}\qquad(\vc r\ne\vc r_i).\]
+\end{law}
+
+This doesn't follow from Coulomb's law. It is a second fact from experiments. Always add components and not sizes, and use symmetry first: components that must cancel needn't be calculated.
+
+The most important example has the total charge zero. A pair of charges $+q$ and $-q$ at a small distance is called an \term[dipole!electric]{electric dipole}. Let $\vc d$ be the vector from the negative to the positive charge. The \term{dipole moment} is $\vc p=q\,\vc d$, in C\,m. (Momentum and pressure use the letter $p$ too. In this chapter it is always the dipole moment.)
+
+\begin{example}{Two opposite charges}\label{ex:101dip}
+Find the field of a dipole at the distance $r$ from its middle, (a) on the plane halfway between the charges, and (b) on the line through both charges, outside of them.
+
+\solution
+\step{(a) Halfway} Both charges are at the distance $s=\sqrt{r^2+\frac{d^2}4}$ from $P$ (Figure~\ref{fig:101vec}, right). Across the axis the fields cancel. Along it each gives $\frac{kq}{s^2}\cdot\frac{d/2}s$, from $+$ toward $-$. Together
+\[\vc E=-\frac{k\vc p}{\bigl(r^2+\frac{d^2}4\bigr)^{3/2}}\approx-\frac{k\vc p}{r^3}\qquad\text{for }r\gg d.\]
+
+\step{(b) On the line} The two fields point in opposite directions. On the side of $+q$
+\[E=\frac{kq}{(r-\frac d2)^2}-\frac{kq}{(r+\frac d2)^2}=\frac{2kq\,rd}{\bigl(r^2-\frac{d^2}4\bigr)^2}\approx\frac{2kp}{r^3}\quad\text{in the direction of }\vc p.\]
+\end{example}
+
+The two charges nearly cancel far away, so the field falls faster than that of a single charge. At twice the distance it is eight times weaker.
+
+\begin{theorem}{Field of a dipole far away}\label{thm:101dip}\index{electric field!of a dipole}
+For $r\gg d$ the field of a dipole at the origin is, in every direction,
+\[\vc E(\vc r)\approx\frac k{r^3}\bigl(3(\vc p\cdot\vc e_r)\,\vc e_r-\vc p\bigr).\]
+\end{theorem}
+\begin{proof}
+Put the $z$-axis along $\vc p$ and write $\vc f(\vc r)=\frac{\vc r}{r^3}$. The charges sit at $\pm\frac12\vc d$, so
+\[\vc E=kq\left[\vc f\bigl(\vc r-\tfrac12\vc d\bigr)-\vc f\bigl(\vc r+\tfrac12\vc d\bigr)\right]\approx-kqd\,\frac{\partial\vc f}{\partial z}\]
+by linear approximation (Volume~9, Chapter~3). With $\frac{\partial r}{\partial z}=\frac zr$ the product rule gives $\frac{\partial\vc f}{\partial z}=\frac{\vc e_z}{r^3}-\frac{3z\,\vc r}{r^5}$. Insert $qd\,\vc e_z=\vc p$ and $qd\,z=\vc p\cdot\vc r$. The error is smaller than the result by a factor of about $\frac{d^2}{r^2}$.
+\end{proof}
+
+Many molecules are dipoles. In a water molecule the electrons are pulled toward the oxygen, and $p=6.2\cdot10^{-30}$~C\,m. One nanometer away on its axis the field is $\frac{2kp}{r^3}\approx1.1\cdot10^8$~N/C. Fields like this help water to pull salt crystals apart. The molecule as a whole is neutral, but its neighbors feel it strongly.
+
+\quickq{Four equal charges sit at the corners of a square. What is the field at the center? What is it if one of the charges is taken away?}
+
+\section{Field lines}
+
+\keyidea{Field lines follow the arrows. They start on positive charges and end on negative ones, and where they are dense the field is strong.}
+
+A field line has the direction of $\vc E$ at each of its points (Volume~9, Chapter~9). For electric fields one can draw a fixed number of lines for each unit of charge, and then the picture shows the size of the field as well.
+
+\begin{property}{Reading field lines of charges at rest}\label{prop:101lines}\index{field line!of electric charges}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item Lines begin on positive charges or come from very far away. They end on negative charges or go off very far. In empty space no line begins or ends, except at single points where $\vc E=\vc0$.
+\item The number of lines at a charge is proportional to its size.
+\item The number of lines per area, on a small surface perpendicular to them, is proportional to $|\vc E|$.
+\item Two lines don't cross, because the field has only one direction at a point.
+\end{itemize}
+\end{property}
+
+For one charge the third rule is the inverse-square law itself. If $N$ lines leave it evenly, a sphere of radius $r$ catches $\frac N{4\pi r^2}$ lines per area, and this falls exactly like the field. For several charges the rule holds because the divergence of $\vc E$ is 0 in empty space (Volume~9, Chapter~12): what enters a thin tube of lines on one side leaves it on the other. Chapter~2 makes a law of this.
+
+\begin{figure}[!ht]\centering
+\tikzset{fl/.style={mbblue,line width=0.75pt},fa/.style={-{Latex[length=2mm,width=1.5mm]},mbblue,line width=0.75pt}}
+\begin{tikzpicture}[fig]
+\begin{scope}
+\begin{scope}\clip(-2.9,-2.35)rectangle(2.9,2.35);
+\draw[fl]plot[smooth]coordinates{(-1.080,0.060)(-1.186,0.140)(-1.292,0.222)(-1.396,0.305)(-1.499,0.389)(-1.601,0.475)(-1.701,0.563)(-1.799,0.653)(-1.896,0.745)(-1.990,0.838)(-2.083,0.934)(-2.174,1.031)(-2.263,1.130)(-2.350,1.231)(-2.435,1.334)(-2.518,1.438)(-2.599,1.544)(-2.678,1.651)(-2.754,1.761)(-2.828,1.871)(-2.900,1.983)};\draw[fa](-1.920,0.769)--(-2.005,0.853);
+\draw[fl]plot[smooth]coordinates{(-1.080,-0.060)(-1.186,-0.140)(-1.292,-0.222)(-1.396,-0.305)(-1.499,-0.389)(-1.601,-0.475)(-1.701,-0.563)(-1.799,-0.653)(-1.896,-0.745)(-1.990,-0.838)(-2.083,-0.934)(-2.174,-1.031)(-2.263,-1.130)(-2.350,-1.231)(-2.435,-1.334)(-2.518,-1.438)(-2.599,-1.544)(-2.678,-1.651)(-2.754,-1.761)(-2.828,-1.871)(-2.900,-1.983)};\draw[fa](-1.920,-0.769)--(-2.005,-0.853);
+\draw[fl]plot[smooth]coordinates{(2.900,1.983)(2.828,1.871)(2.754,1.761)(2.678,1.651)(2.599,1.544)(2.518,1.438)(2.435,1.334)(2.350,1.231)(2.263,1.130)(2.174,1.031)(2.083,0.934)(1.990,0.838)(1.896,0.745)(1.799,0.653)(1.701,0.563)(1.601,0.475)(1.499,0.389)(1.396,0.305)(1.292,0.222)(1.186,0.140)(1.080,0.060)};\draw[fa](1.991,0.839)--(1.906,0.755);
+\draw[fl]plot[smooth]coordinates{(2.900,-1.983)(2.828,-1.871)(2.754,-1.761)(2.678,-1.651)(2.599,-1.544)(2.518,-1.438)(2.435,-1.334)(2.350,-1.231)(2.263,-1.130)(2.174,-1.031)(2.083,-0.934)(1.990,-0.838)(1.896,-0.745)(1.799,-0.653)(1.701,-0.563)(1.601,-0.475)(1.499,-0.389)(1.396,-0.305)(1.292,-0.222)(1.186,-0.140)(1.080,-0.060)};\draw[fa](1.991,-0.839)--(1.906,-0.755);
+\draw[fl]plot[smooth]coordinates{(-1.040,0.092)(-1.094,0.218)(-1.146,0.346)(-1.194,0.474)(-1.238,0.604)(-1.277,0.736)(-1.311,0.869)(-1.339,1.004)(-1.360,1.140)(-1.375,1.277)(-1.382,1.414)(-1.382,1.551)(-1.373,1.689)(-1.356,1.825)(-1.331,1.960)(-1.296,2.093)(-1.252,2.223)(-1.199,2.350)};\draw[fa](-1.360,1.140)--(-1.373,1.259);
+\draw[fl]plot[smooth]coordinates{(-1.040,-0.092)(-1.094,-0.218)(-1.146,-0.346)(-1.194,-0.474)(-1.238,-0.604)(-1.277,-0.736)(-1.311,-0.869)(-1.339,-1.004)(-1.360,-1.140)(-1.375,-1.277)(-1.382,-1.414)(-1.382,-1.551)(-1.373,-1.689)(-1.356,-1.825)(-1.331,-1.960)(-1.296,-2.093)(-1.252,-2.223)(-1.199,-2.350)};\draw[fa](-1.360,-1.140)--(-1.373,-1.259);
+\draw[fl]plot[smooth]coordinates{(1.199,2.350)(1.252,2.223)(1.296,2.093)(1.331,1.960)(1.356,1.825)(1.373,1.689)(1.382,1.551)(1.382,1.414)(1.375,1.277)(1.360,1.140)(1.339,1.004)(1.311,0.869)(1.277,0.736)(1.238,0.604)(1.194,0.474)(1.146,0.346)(1.094,0.218)(1.040,0.092)};\draw[fa](1.368,1.208)--(1.352,1.089);
+\draw[fl]plot[smooth]coordinates{(1.199,-2.350)(1.252,-2.223)(1.296,-2.093)(1.331,-1.960)(1.356,-1.825)(1.373,-1.689)(1.382,-1.551)(1.382,-1.414)(1.375,-1.277)(1.360,-1.140)(1.339,-1.004)(1.311,-0.869)(1.277,-0.736)(1.238,-0.604)(1.194,-0.474)(1.146,-0.346)(1.094,-0.218)(1.040,-0.092)};\draw[fa](1.368,-1.208)--(1.352,-1.089);
+\draw[fl]plot[smooth]coordinates{(-1.000,0.100)(-0.999,0.234)(-0.994,0.367)(-0.985,0.501)(-0.970,0.634)(-0.948,0.765)(-0.916,0.895)(-0.876,1.022)(-0.824,1.146)(-0.760,1.263)(-0.685,1.373)(-0.597,1.474)(-0.496,1.562)(-0.384,1.634)(-0.262,1.689)(-0.133,1.723)(-0.000,1.735)(0.133,1.723)(0.262,1.689)(0.384,1.634)(0.496,1.562)(0.596,1.474)(0.685,1.373)(0.760,1.263)(0.824,1.146)(0.875,1.022)(0.917,0.895)(0.948,0.765)(0.970,0.634)(0.985,0.501)(0.994,0.367)(0.999,0.234)(1.000,0.100)};\draw[fa](-0.059,1.730)--(0.061,1.729);
+\draw[fl]plot[smooth]coordinates{(-1.000,-0.100)(-0.999,-0.234)(-0.994,-0.367)(-0.985,-0.501)(-0.970,-0.634)(-0.948,-0.765)(-0.916,-0.895)(-0.876,-1.022)(-0.824,-1.146)(-0.760,-1.263)(-0.685,-1.373)(-0.597,-1.474)(-0.496,-1.562)(-0.384,-1.634)(-0.262,-1.689)(-0.133,-1.723)(-0.000,-1.735)(0.133,-1.723)(0.262,-1.689)(0.384,-1.634)(0.496,-1.562)(0.596,-1.474)(0.685,-1.373)(0.760,-1.263)(0.824,-1.146)(0.875,-1.022)(0.917,-0.895)(0.948,-0.765)(0.970,-0.634)(0.985,-0.501)(0.994,-0.367)(0.999,-0.234)(1.000,-0.100)};\draw[fa](-0.059,-1.730)--(0.061,-1.729);
+\draw[fl]plot[smooth]coordinates{(-0.960,0.092)(-0.905,0.215)(-0.846,0.337)(-0.783,0.456)(-0.712,0.571)(-0.632,0.680)(-0.541,0.780)(-0.439,0.868)(-0.325,0.940)(-0.200,0.991)(-0.067,1.018)(0.067,1.018)(0.200,0.991)(0.324,0.940)(0.439,0.868)(0.541,0.780)(0.632,0.680)(0.712,0.571)(0.783,0.456)(0.846,0.337)(0.905,0.215)(0.960,0.092)};\draw[fa](-0.059,1.018)--(0.061,1.018);
+\draw[fl]plot[smooth]coordinates{(-0.960,-0.092)(-0.905,-0.215)(-0.846,-0.337)(-0.783,-0.456)(-0.712,-0.571)(-0.632,-0.680)(-0.541,-0.780)(-0.439,-0.868)(-0.325,-0.940)(-0.200,-0.991)(-0.067,-1.018)(0.067,-1.018)(0.200,-0.991)(0.324,-0.940)(0.439,-0.868)(0.541,-0.780)(0.632,-0.680)(0.712,-0.571)(0.783,-0.456)(0.846,-0.337)(0.905,-0.215)(0.960,-0.092)};\draw[fa](-0.059,-1.018)--(0.061,-1.018);
+\draw[fl]plot[smooth]coordinates{(-0.920,0.060)(-0.809,0.142)(-0.697,0.221)(-0.581,0.296)(-0.461,0.363)(-0.336,0.419)(-0.205,0.460)(-0.069,0.482)(0.069,0.482)(0.204,0.460)(0.336,0.420)(0.461,0.363)(0.581,0.296)(0.697,0.221)(0.809,0.142)(0.920,0.060)};\draw[fa](-0.060,0.482)--(0.060,0.482);
+\draw[fl]plot[smooth]coordinates{(-0.920,-0.060)(-0.809,-0.142)(-0.697,-0.221)(-0.581,-0.296)(-0.461,-0.363)(-0.336,-0.419)(-0.205,-0.460)(-0.069,-0.482)(0.069,-0.482)(0.204,-0.460)(0.336,-0.420)(0.461,-0.363)(0.581,-0.296)(0.697,-0.221)(0.809,-0.142)(0.920,-0.060)};\draw[fa](-0.060,-0.482)--(0.060,-0.482);
+\end{scope}
+\fill[mbblue](-1,0)circle(4pt);\draw[line width=1pt,fill=white](1,0)circle(4pt);
+\node[anchor=north]at(0,-2.5){(a) $+q$ and $-q$};
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+\begin{scope}\clip(-3.3,-2.35)rectangle(3.9,2.35);
+\draw[fl]plot[smooth]coordinates{(-1.387,0.048)(-1.502,0.112)(-1.616,0.175)(-1.729,0.239)(-1.843,0.304)(-1.956,0.369)(-2.069,0.434)(-2.182,0.499)(-2.294,0.565)(-2.407,0.632)(-2.519,0.698)(-2.631,0.765)(-2.743,0.832)(-2.855,0.900)(-2.966,0.967)(-3.078,1.035)(-3.189,1.103)(-3.300,1.172)};\draw[fa](-2.213,0.518)--(-2.317,0.579);
+\draw[fl]plot[smooth]coordinates{(-1.387,-0.048)(-1.502,-0.112)(-1.616,-0.175)(-1.729,-0.239)(-1.843,-0.304)(-1.956,-0.369)(-2.069,-0.434)(-2.182,-0.499)(-2.294,-0.565)(-2.407,-0.632)(-2.519,-0.698)(-2.631,-0.765)(-2.743,-0.832)(-2.855,-0.900)(-2.966,-0.967)(-3.078,-1.035)(-3.189,-1.103)(-3.300,-1.172)};\draw[fa](-2.213,-0.518)--(-2.317,-0.579);
+\draw[fl]plot[smooth]coordinates{(-1.363,0.078)(-1.445,0.182)(-1.527,0.286)(-1.608,0.390)(-1.689,0.495)(-1.769,0.601)(-1.848,0.707)(-1.927,0.814)(-2.004,0.921)(-2.081,1.029)(-2.158,1.137)(-2.233,1.246)(-2.309,1.355)(-2.383,1.464)(-2.457,1.574)(-2.531,1.684)(-2.604,1.795)(-2.677,1.905)(-2.750,2.016)(-2.822,2.127)(-2.894,2.239)(-2.965,2.350)};\draw[fa](-1.940,0.832)--(-2.010,0.930);
+\draw[fl]plot[smooth]coordinates{(-1.363,-0.078)(-1.445,-0.182)(-1.527,-0.286)(-1.608,-0.390)(-1.689,-0.495)(-1.769,-0.601)(-1.848,-0.707)(-1.927,-0.814)(-2.004,-0.921)(-2.081,-1.029)(-2.158,-1.137)(-2.233,-1.246)(-2.309,-1.355)(-2.383,-1.464)(-2.457,-1.574)(-2.531,-1.684)(-2.604,-1.795)(-2.677,-1.905)(-2.750,-2.016)(-2.822,-2.127)(-2.894,-2.239)(-2.965,-2.350)};\draw[fa](-1.940,-0.832)--(-2.010,-0.930);
+\draw[fl]plot[smooth]coordinates{(-1.338,0.093)(-1.386,0.215)(-1.435,0.337)(-1.482,0.460)(-1.528,0.583)(-1.572,0.707)(-1.615,0.831)(-1.657,0.956)(-1.698,1.081)(-1.737,1.207)(-1.775,1.333)(-1.812,1.459)(-1.848,1.586)(-1.883,1.712)(-1.917,1.840)(-1.950,1.967)(-1.982,2.094)(-2.013,2.222)(-2.044,2.350)};\draw[fa](-1.666,0.984)--(-1.703,1.098);
+\draw[fl]plot[smooth]coordinates{(-1.338,-0.093)(-1.386,-0.215)(-1.435,-0.337)(-1.482,-0.460)(-1.528,-0.583)(-1.572,-0.707)(-1.615,-0.831)(-1.657,-0.956)(-1.698,-1.081)(-1.737,-1.207)(-1.775,-1.333)(-1.812,-1.459)(-1.848,-1.586)(-1.883,-1.712)(-1.917,-1.840)(-1.950,-1.967)(-1.982,-2.094)(-2.013,-2.222)(-2.044,-2.350)};\draw[fa](-1.666,-0.984)--(-1.703,-1.098);
+\draw[fl]plot[smooth]coordinates{(-1.312,0.099)(-1.329,0.231)(-1.344,0.363)(-1.357,0.495)(-1.369,0.627)(-1.379,0.759)(-1.386,0.892)(-1.392,1.024)(-1.395,1.157)(-1.396,1.290)(-1.396,1.423)(-1.393,1.555)(-1.388,1.688)(-1.382,1.821)(-1.375,1.953)(-1.366,2.085)(-1.355,2.218)(-1.344,2.350)};\draw[fa](-1.392,1.045)--(-1.395,1.165);
+\draw[fl]plot[smooth]coordinates{(-1.312,-0.099)(-1.329,-0.231)(-1.344,-0.363)(-1.357,-0.495)(-1.369,-0.627)(-1.379,-0.759)(-1.386,-0.892)(-1.392,-1.024)(-1.395,-1.157)(-1.396,-1.290)(-1.396,-1.423)(-1.393,-1.555)(-1.388,-1.688)(-1.382,-1.821)(-1.375,-1.953)(-1.366,-2.085)(-1.355,-2.218)(-1.344,-2.350)};\draw[fa](-1.392,-1.045)--(-1.395,-1.165);
+\draw[fl]plot[smooth]coordinates{(-1.288,0.099)(-1.271,0.230)(-1.252,0.360)(-1.233,0.490)(-1.210,0.620)(-1.185,0.749)(-1.157,0.877)(-1.126,1.005)(-1.092,1.132)(-1.055,1.258)(-1.014,1.383)(-0.971,1.507)(-0.925,1.630)(-0.876,1.753)(-0.825,1.874)(-0.772,1.994)(-0.716,2.113)(-0.660,2.232)(-0.601,2.350)};\draw[fa](-1.119,1.033)--(-1.087,1.149);
+\draw[fl]plot[smooth]coordinates{(-1.288,-0.099)(-1.271,-0.230)(-1.252,-0.360)(-1.233,-0.490)(-1.210,-0.620)(-1.185,-0.749)(-1.157,-0.877)(-1.126,-1.005)(-1.092,-1.132)(-1.055,-1.258)(-1.014,-1.383)(-0.971,-1.507)(-0.925,-1.630)(-0.876,-1.753)(-0.825,-1.874)(-0.772,-1.994)(-0.716,-2.113)(-0.660,-2.232)(-0.601,-2.350)};\draw[fa](-1.119,-1.033)--(-1.087,-1.149);
+\draw[fl]plot[smooth]coordinates{(-1.262,0.093)(-1.213,0.213)(-1.163,0.333)(-1.110,0.453)(-1.055,0.571)(-0.997,0.687)(-0.934,0.802)(-0.868,0.913)(-0.796,1.023)(-0.720,1.128)(-0.640,1.230)(-0.554,1.329)(-0.464,1.423)(-0.370,1.514)(-0.273,1.600)(-0.172,1.682)(-0.068,1.760)(0.039,1.835)(0.148,1.907)(0.258,1.976)(0.371,2.042)(0.484,2.106)(0.598,2.169)(0.713,2.230)(0.829,2.290)(0.944,2.350)};\draw[fa](-0.847,0.945)--(-0.780,1.045);
+\draw[fl]plot[smooth]coordinates{(-1.262,-0.093)(-1.213,-0.213)(-1.163,-0.333)(-1.110,-0.453)(-1.055,-0.571)(-0.997,-0.687)(-0.934,-0.802)(-0.868,-0.913)(-0.796,-1.023)(-0.720,-1.128)(-0.640,-1.230)(-0.554,-1.329)(-0.464,-1.423)(-0.370,-1.514)(-0.273,-1.600)(-0.172,-1.682)(-0.068,-1.760)(0.039,-1.835)(0.148,-1.907)(0.258,-1.976)(0.371,-2.042)(0.484,-2.106)(0.598,-2.169)(0.713,-2.230)(0.829,-2.290)(0.944,-2.350)};\draw[fa](-0.847,-0.945)--(-0.780,-1.045);
+\draw[fl]plot[smooth]coordinates{(-1.238,0.078)(-1.154,0.181)(-1.070,0.284)(-0.984,0.385)(-0.895,0.483)(-0.802,0.578)(-0.704,0.667)(-0.600,0.750)(-0.489,0.823)(-0.372,0.885)(-0.249,0.933)(-0.119,0.963)(0.013,0.971)(0.144,0.954)(0.267,0.906)(0.372,0.826)(0.448,0.717)(0.484,0.590)(0.485,0.458)(0.458,0.329)(0.410,0.205)(0.350,0.087)};\draw[fa](-0.582,0.761)--(-0.482,0.827);
+\draw[fl]plot[smooth]coordinates{(-1.238,-0.078)(-1.154,-0.181)(-1.070,-0.284)(-0.984,-0.385)(-0.895,-0.483)(-0.802,-0.578)(-0.704,-0.667)(-0.600,-0.750)(-0.489,-0.823)(-0.372,-0.885)(-0.249,-0.933)(-0.119,-0.963)(0.013,-0.971)(0.144,-0.954)(0.267,-0.906)(0.372,-0.826)(0.448,-0.717)(0.484,-0.590)(0.485,-0.458)(0.458,-0.329)(0.410,-0.205)(0.350,-0.087)};\draw[fa](-0.582,-0.761)--(-0.482,-0.827);
+\draw[fl]plot[smooth]coordinates{(-1.213,0.048)(-1.090,0.116)(-0.967,0.182)(-0.842,0.246)(-0.716,0.306)(-0.587,0.359)(-0.453,0.400)(-0.315,0.423)(-0.176,0.418)(-0.042,0.379)(0.075,0.304)(0.171,0.202)(0.249,0.086)};\draw[fa](-0.453,0.400)--(-0.334,0.420);
+\draw[fl]plot[smooth]coordinates{(-1.213,-0.048)(-1.090,-0.116)(-0.967,-0.182)(-0.842,-0.246)(-0.716,-0.306)(-0.587,-0.359)(-0.453,-0.400)(-0.315,-0.423)(-0.176,-0.418)(-0.042,-0.379)(0.075,-0.304)(0.171,-0.202)(0.249,-0.086)};\draw[fa](-0.453,-0.400)--(-0.334,-0.420);
+\draw[helper]plot[smooth]coordinates{(-1.250,0.087)(-1.183,0.202)(-1.114,0.316)(-1.044,0.429)(-0.971,0.541)(-0.893,0.650)(-0.812,0.755)(-0.724,0.856)(-0.631,0.951)(-0.532,1.040)(-0.427,1.122)(-0.316,1.195)(-0.199,1.260)(-0.077,1.315)(0.048,1.358)(0.178,1.391)(0.309,1.412)(0.442,1.421)(0.576,1.418)(0.708,1.402)(0.838,1.375)(0.966,1.335)(1.089,1.284)(1.206,1.221)(1.317,1.147)(1.421,1.064)(1.517,0.971)(1.603,0.869)(1.680,0.760)(1.745,0.644)(1.800,0.523)(1.843,0.397)(1.874,0.267)(1.893,0.135)(1.900,0.002)};
+\draw[helper]plot[smooth]coordinates{(-1.250,-0.087)(-1.183,-0.202)(-1.114,-0.316)(-1.044,-0.429)(-0.971,-0.541)(-0.893,-0.650)(-0.812,-0.755)(-0.724,-0.856)(-0.631,-0.951)(-0.532,-1.040)(-0.427,-1.122)(-0.316,-1.195)(-0.199,-1.260)(-0.077,-1.315)(0.048,-1.358)(0.178,-1.391)(0.309,-1.412)(0.442,-1.421)(0.576,-1.418)(0.708,-1.402)(0.838,-1.375)(0.966,-1.335)(1.089,-1.284)(1.206,-1.221)(1.317,-1.147)(1.421,-1.064)(1.517,-0.971)(1.603,-0.869)(1.680,-0.760)(1.745,-0.644)(1.800,-0.523)(1.843,-0.397)(1.874,-0.267)(1.893,-0.135)(1.900,-0.002)};
+\end{scope}
+\fill[mbblue](-1.3,0)circle(6pt);\draw[line width=1pt,fill=white](0.3,0)circle(4pt);\fill(1.9,0)circle(1.7pt);\node[anchor=west]at(1.95,0){$\vc E=\vc0$};
+\node[anchor=north]at(0.3,-2.5){(b) $+4q$ and $-q$};
+\end{scope}
+\end{tikzpicture}
+\caption{Field lines in a plane through two charges (dark: positive). Turned around the axis, each line stands for the same amount of charge. The dashed curve in (b) separates the lines that end on $-q$ from those that leave.}\label{fig:101lines}
+\end{figure}
+
+\begin{example}{Four to one}\label{ex:101four}
+A charge $+4q$ and a charge $-q$ are at the distance $d$. Where is the field zero? Which of the lines from $+4q$ end on $-q$?
+
+\solution
+\step{Zero} The two fields must have opposite directions and equal size. So the point is on the line through the charges, outside of them, and closer to the smaller charge. At the distance $x$ behind $-q$ we need $\frac{4}{(d+x)^2}=\frac1{x^2}$, so $d+x=2x$ and $x=d$.
+
+\step{How many} A quarter of the lines, because $-q$ takes as many as belong to $q$. Three quarters go off. Seen from far away, the pair looks like one charge $+3q$.
+
+\step{Which ones} Very close to $+4q$ its own field wins and the lines leave evenly in all directions. The lines that leave within the angle $\alpha$ of the axis go through a cap, which is the fraction $\frac{1-\cos\alpha}2$ of a small sphere (Volume~7, Chapter~12). This is $\frac14$ for $\cos\alpha=\frac12$. So $-q$ catches exactly the lines that leave within $60\dg$ of the direction toward it.
+\end{example}
+
+\begin{mistake}
+A field line isn't the path of a charge. It shows the direction of the \emph{force}, so of the acceleration and not of the velocity. Released from rest, a charge stays on its line if the line is straight. On a curved line it is carried off to the outside, like a car that is too fast in a bend.
+\end{mistake}
+
+\quickq{In a picture of two charges 18 lines leave $A$. Six of them end on $B$, and the others go off to the edge. What do you know about the charges?}
+
+\section{Continuous charges}
+
+\keyidea{Cut a charged body into small pieces $dq$, take the field of a point charge for each and integrate. Lines, rings, disks and planes are enough for most problems.}
+
+A charged wire has so many extra electrons that we treat the charge as spread out smoothly. The \term[charge density]{charge density} tells how much there is per length, area or volume:
+\[dq=\lambda\,dx\ \text{ (line, C/m)},\qquad dq=\sigma\,dS\ \text{ (surface, C/m$^2$)},\qquad dq=\rho\,d\tau\ \text{ (volume, C/m$^3$)}.\]
+($\rho$ was the density of mass and, in Volume~9, a distance. In this volume it is the density of charge. A piece of volume is written $d\tau$, because $V$ will be the potential in Chapter~3.) Superposition turns into an integral over the charge. With the vector $\vc s=\vc r-\vc r'$ from the piece at $\vc r'$ to the point $\vc r$,
+\[\vc E(\vc r)=k\int\frac{dq}{s^2}\,\vc e_s=k\int\frac{\vc s}{s^3}\,dq.\]
+
+\begin{method}{Field of a spread-out charge}\label{met:101int}\index{electric field!by integration}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Draw one piece $dq$ and its field at the point. Write $dq$ with $\lambda$, $\sigma$ or $\rho$.
+\item Find by symmetry which components cancel. Multiply $\frac{k\,dq}{s^2}$ by the cosine that gives the remaining one.
+\item Express everything with one variable and integrate.
+\item Test the result: very far away it must become $\frac{kQ}{r^2}$, if the total charge $Q$ isn't 0.
+\end{enumerate}
+\end{method}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\begin{scope}
+\draw[line width=2.6pt,mbmid](-2.4,0)--(2.4,0);\draw[line width=3.6pt,mbblue](-1.65,0)--(-1.35,0);
+\coordinate(P)at(0,2.0);\draw[helper](0,0)--(P);\draw[helper](-1.5,0)--(P);
+\draw[-latex,line width=1.2pt,mbblue](P)--++(53.13:1.3)node[anchor=west]{$d\vc E$};\draw[-latex,line width=1pt,black!65](P)--++(0,1.04);
+\node[anchor=east]at(0.02,2.75){$dE\cos\theta$};\fill(P)circle(2pt);\node[anchor=west]at(0.05,1.95){$P$};\node[anchor=west]at(0,1.0){$d$};\node[anchor=south east,inner sep=1pt]at(-0.85,0.95){$s$};
+\node at(-0.17,1.33){$\theta$};\node[anchor=north]at(-1.5,-0.08){$dq=\lambda\,dx$};\draw[latex-latex](0,-0.25)--(2.4,-0.25)node[midway,anchor=north]{$\frac L2$};
+\end{scope}
+\begin{scope}[xshift=7.2cm,yshift=1.1cm]
+\draw[-latex](0,0)--(5.0,0)node[anchor=north]{$z$};
+\draw[line width=2.4pt,mbmid](0,0)ellipse(0.5 and 1.5);\draw[line width=3.4pt,mbblue](-0.07,1.49)arc(98:82:0.5 and 1.5);
+\draw[helper](0,0)--(0,1.42);\node[anchor=east,inner sep=2pt]at(0,0.75){$a$};\draw[helper](0,1.5)--(3.2,0);\node[anchor=south west,inner sep=1pt]at(1.6,0.8){$s$};
+\draw[-latex,line width=1.2pt,mbblue](3.2,0)--++(-25.1:1.3)node[anchor=north]{$d\vc E$};\draw[-latex,line width=1.6pt,black!65](3.2,0)--++(1.18,0)node[anchor=south,black]{$dE\cos\theta$};
+\fill(3.2,0)circle(2pt);\node[anchor=north]at(3.15,-0.05){$P$};\node[anchor=south]at(0,1.55){$dq$};\node at(2.35,0.18){$\theta$};
+\end{scope}
+\end{tikzpicture}
+\caption{One piece $dq$ of a rod and of a ring. In both cases only $dE\cos\theta$ is left after adding.}\label{fig:101geo}
+\end{figure}
+
+\begin{example}{A charged wire}\label{ex:101rod}
+A straight wire of length $L$ carries the charge $Q=\lambda L$ evenly. Find the field at the distance $d$ from its middle.
+
+\solution
+\step{One piece} At the place $x$ on the wire $dq=\lambda\,dx$ and $s=\sqrt{x^2+d^2}$.
+
+\step{Symmetry} The pieces at $x$ and $-x$ cancel along the wire. Across it each gives the part $\cos\theta=\frac ds$.
+
+\step{Integrate} With the integral from Volume~7, Chapter~11,
+\[E=k\lambda d\int_{-L/2}^{L/2}\frac{dx}{(x^2+d^2)^{3/2}}=\frac{k\lambda}d\left[\frac x{\sqrt{x^2+d^2}}\right]_{-L/2}^{L/2}=\frac{kQ}{d\sqrt{d^2+\frac{L^2}4}}.\]
+
+\step{Test} For $d\gg L$ this is $\frac{kQ}{d^2}$. For $d\ll L$ the root is nearly $\frac L2$, and $E\approx\frac{2k\lambda}d$. For a wire of 2~m with 4~nC the short formula gives 719~N/C at 5~cm, and the exact one 718~N/C.
+\end{example}
+
+\begin{theorem}{Four fields to remember}\label{thm:101four}\index{electric field!of a line}\index{electric field!of a ring}\index{electric field!of a disk}\index{electric field!of a plane}
+The charge is spread evenly. $E$ is the component away from the charge.
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item \textbf{Infinite line}, at the distance $d$: $\ E=\dfrac{2k\lambda}d=\dfrac\lambda{2\pi\varepsilon_0d}$.
+\item \textbf{Ring} of radius $a$ with the charge $Q$, on its axis at the distance $z$ from the center: $\ E=\dfrac{kQz}{(z^2+a^2)^{3/2}}$.
+\item \textbf{Disk} of radius $a$, on its axis at the distance $z>0$: $\ E=\dfrac\sigma{2\varepsilon_0}\left(1-\dfrac z{\sqrt{z^2+a^2}}\right)$.
+\item \textbf{Infinite plane}: $\ E=\dfrac\sigma{2\varepsilon_0}$ on both sides, at every distance.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The line is Example~\ref{ex:101rod} with $L\to\infty$. On the ring every piece has the same distance $s=\sqrt{z^2+a^2}$ and the same $\cos\theta=\frac zs$, so $E=\frac{kQ}{s^2}\cdot\frac zs$. Cut the disk into rings with the radius $x$ and the width $dx$. Each has the charge $\sigma\cdot2\pi x\,dx$, and
+\[E=2\pi k\sigma z\int_0^a\frac{x\,dx}{(z^2+x^2)^{3/2}}=2\pi k\sigma z\left[-\frac1{\sqrt{z^2+x^2}}\right]_0^a=2\pi k\sigma\left(1-\frac z{\sqrt{z^2+a^2}}\right),\]
+with $2\pi k=\frac1{2\varepsilon_0}$. The plane is the limit $a\to\infty$.
+\end{proof}
+
+Why does the field of a plane not fall? If you go twice as far away, each piece acts four times more weakly. But the pieces that push nearly straight at you now cover four times the area. No real plate is infinite. The formula is good as long as you are much closer to the plate than to its edge.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=12.2cm,height=5.4cm,xmin=0,xmax=3.15,ymin=0,ymax=1.22,xtick={1,2,3},ytick={0.5,1},xlabel={$\frac za$},ylabel={$E$ in units of $\frac\sigma{2\varepsilon_0}$},every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south west,xshift=-6mm}]
+\addplot[helper,domain=0:3.05,samples=2]{1};
+\addplot[helper,domain=0.655:3.05,samples=80]{1/(2*x^2)};
+\addplot[main,line width=1.3pt,domain=0:3.05,samples=120]{1-x/sqrt(1+x^2)};
+\node[anchor=north east,font=\small,fill=white,inner sep=1.5pt]at(axis cs:3.0,0.95){infinite plane};
+\node[anchor=west,font=\small,fill=white,inner sep=1.5pt]at(axis cs:1.0,0.68){point charge $\frac{kQ}{z^2}$};
+\node[anchor=west,font=\small,fill=white,inner sep=1.5pt]at(axis cs:0.36,0.14){disk};
+\end{axis}
+\end{tikzpicture}
+\caption{The field on the axis of a disk. Close to it the disk looks like a plane, and beyond $z=3a$ it differs from a point charge by less than 10\%.}\label{fig:101disc}
+\end{figure}
+
+Now take two large parallel plates with $+\sigma$ and $-\sigma$. Between them the two fields point the same way, and outside they cancel. So away from the edges\index{electric field!between two plates}
+\[E=\frac\sigma{\varepsilon_0}\ \text{ between the plates},\qquad E=0\ \text{ outside}.\]
+This is the simplest way to make a \emph{uniform} field, one with the same size and direction everywhere.
+
+\quickq{A large plate has 5.0~nC on each square meter. Find the field 1~cm and 2~cm in front of it. What changes if a parallel plate with $-5.0$~nC/m$^2$ is put 3~cm away, so that the point is between them?}
+
+\section{Motion of a charge}
+
+\keyidea{In a uniform field a charge moves like a stone in gravity, on a parabola. A dipole is turned until it points along the field, and it is pulled toward where the field is stronger.}
+
+With $\vc F=q\vc E$ Newton's law reads
+\[\vc a=\frac qm\,\vc E.\]
+In a uniform field $\vc a$ is constant, and everything you know about projectiles applies. But $\frac qm$ differs from particle to particle, so different particles take different paths. A charge that enters a field $E$ at a right angle with the speed $v$ and stays in it over the length $\ell$ needs the time $\frac\ell v$. It leaves with the shift $y$ and the slope $\tan\alpha$,
+\[y=\frac{qE\ell^2}{2mv^2},\qquad\tan\alpha=\frac{v_y}v=\frac{qE\ell}{mv^2}.\]
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.95]
+\fill[mbblue](1.0,-1.12)rectangle(3.6,-0.97);\draw[line width=0.9pt,fill=white](1.0,0.97)rectangle(3.6,1.12);
+\foreach\x in{1.3,1.8,...,3.4}\draw[-latex,line width=0.6pt,black!45](\x,-0.92)--(\x,0.9);
+\draw[helper](-0.2,0)--(6.9,0);\draw[main,line width=1.3pt](-0.2,0)--(1.0,0)plot[domain=1:3.6,samples=30](\x,{0.071*(\x-1)^2})--(6.6,1.587);
+\draw[line width=1.6pt,black!70](6.6,-1.1)--(6.6,2.0);\node[anchor=south]at(6.6,2.0){package};
+\fill[mbblue](0.3,0)circle(2.2pt)(2.4,0.139)circle(2.2pt)(5.0,0.997)circle(2.2pt);\draw[-latex,line width=1.2pt,mbblue](0.3,0)--(0.95,0);\node[anchor=south]at(0.45,0.05){$q,\ \vc v$};
+\draw[latex-latex](1.0,-1.35)--(3.6,-1.35)node[midway,anchor=north]{$\ell$};\draw[latex-latex](3.6,-1.35)--(6.6,-1.35)node[midway,anchor=north]{$D$};\node[anchor=west]at(3.65,-0.75){$\vc E$ points up};
+\draw[latex-latex](6.85,0)--(6.85,1.587)node[midway,anchor=west]{$Y$};
+\end{scope}
+\begin{scope}[xshift=10.3cm]
+\foreach\y in{-1.0,-0.7,0.2,1.1,1.4}\draw[-latex,line width=0.6pt,black!40](-1.9,\y)--(1.9,\y);\node[anchor=west]at(1.9,1.4){$\vc E$};
+\coordinate(p)at($(0,0.2)+(40:0.95)$);\coordinate(n)at($(0,0.2)+(220:0.95)$);\draw[line width=1.2pt](n)--(p);
+\draw[-latex,line width=1.7pt,mbblue](p)--++(0.95,0)node[anchor=west,inner sep=2pt]{$q\vc E$};\draw[-latex,line width=1.7pt,mbblue](n)--++(-0.95,0)node[anchor=east,inner sep=2pt]{$-q\vc E$};
+\fill[mbblue](p)circle(3pt);\draw[line width=0.9pt,fill=white](n)circle(3pt);
+\draw(0.42,0.2)arc(0:40:0.42);\node[fill=white,inner sep=0.8pt]at($(0,0.2)+(20:0.66)$){$\theta$};\node[anchor=south east,inner sep=1pt]at($(0,0.2)+(48:0.5)$){$\vc p$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a drop of ink between two charged plates. Right: two opposite forces turn a dipole.}\label{fig:101move}
+\end{figure}
+
+\begin{example}{Writing with charged drops}\label{ex:101ink}\index{ink-jet printer}
+The printers that put dates on packages charge tiny drops of ink and steer them with a field. A drop with the diameter $40$~\textmu m (density 1{,}000~kg/m$^3$) has the speed 20~m/s and the charge $6.0\cdot10^{-14}$~C. The plates are $\ell=1.0$~cm long with $E=1.0\cdot10^6$~N/C. How far from the straight line does it hit the package $D=2.5$~cm behind them?
+
+\solution
+\step{Mass} $\frac43\pi(20\cdot10^{-6})^3\cdot1{,}000\approx3.35\cdot10^{-11}$ kg.
+
+\step{In the field} $a=\frac{qE}m\approx1{,}790$~m/s$^2$ during $\frac\ell v=0.50$~ms. So $y\approx0.22$~mm and $\tan\alpha\approx\frac{0.895}{20}\approx0.045$.
+
+\step{After it} The drop flies straight on: $Y=y+D\tan\alpha\approx0.22+1.12\approx1.3$~mm.
+
+Each drop gets its own charge, and $Y$ is proportional to it. Gravity adds only 0.015~mm.
+\end{example}
+
+\begin{theorem}{Forces on a dipole}\label{thm:101dipforce}\index{dipole!torque and force on}\index{torque!on a dipole}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item In a uniform field the total force on a dipole is $\vc0$, and the torque is $\ \boldsymbol\tau=\vc p\times\vc E$, with the size $pE\sin\theta$. It turns $\vc p$ toward $\vc E$. The energy of the dipole is $U=-\vc p\cdot\vc E$, counted from $\theta=90\dg$.
+\item In a field that changes from place to place the force on a small dipole is $\ \vc F\approx p\,\dfrac{\partial\vc E}{\partial x}$, where the $x$-axis points along $\vc p$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The forces are $\pm q\vc E$ at $\pm\frac12\vc d$. Their sum is $\vc0$ and their torque is $2\cdot\frac12\vc d\times q\vc E=\vc p\times\vc E$. When the dipole turns, $+q$ moves by $\frac d2(\cos\theta-\cos90\dg)$ along the field and $-q$ by the opposite, so the field does the work $qEd\cos\theta=\vc p\cdot\vc E$. In a changing field the sum is $q\bigl[\vc E(\vc r+\frac12\vc d)-\vc E(\vc r-\frac12\vc d)\bigr]\approx qd\,\frac{\partial\vc E}{\partial x}$.
+\end{proof}
+
+A dipole that has turned along the field has its positive end where the field pulls it forward. If the field grows in that direction, the forward pull wins. So dipoles are drawn to the stronger field, near any charge of \emph{either} sign. This explains the balloon on the wall. Its field shifts the charges in the neutral wall a little and makes dipoles, and these are attracted.
+
+\textbf{Counting electrons.} In 1909 Robert Millikan and Harvey Fletcher used the balance of Quick question~1.2 to find the smallest charge.\index{Millikan's experiment}\index{elementary charge} They watched drops of oil between two plates. The speed of a slow fall gives the radius (Volume~8, Chapter~3), so the weight $mg$ is known. Then a field holds the drop still:
+\[qE=mg,\qquad q=\frac{mg}E.\]
+Every charge was a whole multiple of one number. After better measurements with moving drops, published in 1913, Millikan found $1.592\cdot10^{-19}$~C, only 0.6\% below today's $e$. The value he used for the viscosity of air was a little wrong. Problem~\ref{pr:101mill} lets you do it with drops.
+
+\quickq{An electron and a proton are released from rest in the same uniform field. Compare their forces, their accelerations and the times they need for 1~cm.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{114mm}@{}}\toprule
+Idea & What it says\\\midrule
+Coulomb's law & $\vc F=\frac{kq_1q_2}{r^2}\,\vc e_r$ with $\vc r$ from $q_1$ to $q_2$, and $k=\frac1{4\pi\varepsilon_0}=8.99\cdot10^9$~N\,m$^2$/C$^2$.\\[3pt]
+field & $\vc F=q\vc E$. A point charge makes $\vc E=\frac{kQ}{r^2}\,\vc e_r$. Changes travel at the speed of light.\\[3pt]
+superposition & Fields add as vectors.\\[3pt]
+dipole & $\vc p=q\vc d$ from $-$ to $+$. Far away $\vc E\approx\frac k{r^3}\bigl(3(\vc p\cdot\vc e_r)\vc e_r-\vc p\bigr)$.\\[3pt]
+field lines & From $+$ to $-$. As many as there is charge, dense where the field is strong. Not the paths of charges.\\[3pt]
+spread-out charge & $\vc E=k\int\frac{dq}{s^2}\,\vc e_s$ with $dq=\lambda\,dx$, $\sigma\,dS$ or $\rho\,d\tau$. Use symmetry first.\\[3pt]
+four fields & Line $\frac{2k\lambda}d$, ring $\frac{kQz}{(z^2+a^2)^{3/2}}$, disk $\frac\sigma{2\varepsilon_0}\Bigl(1-\frac z{\sqrt{z^2+a^2}}\Bigr)$, plane $\frac\sigma{2\varepsilon_0}$. Between two plates $\frac\sigma{\varepsilon_0}$.\\[3pt]
+motion & $\vc a=\frac qm\vc E$, a parabola in a uniform field. On a dipole $\boldsymbol\tau=\vc p\times\vc E$, and a pull toward the stronger field.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+Use $k=8.99\cdot10^9$~N\,m$^2$/C$^2$, $\varepsilon_0=8.854\cdot10^{-12}$~C$^2$/(N\,m$^2$), $e=1.602\cdot10^{-19}$~C, $m_e=9.109\cdot10^{-31}$~kg, $m_p=1.673\cdot10^{-27}$~kg, $G=6.674\cdot10^{-11}$~N\,m$^2$/kg$^2$ and $g=9.8$~m/s$^2$.
+
+\problemgroup{Check the ideas}
+
+\begin{problem}A charge of 3.0~nC sits at the origin and one of $-5.0$~nC at $(3.0,\ 4.0)$~cm. Find the force on each of them as a vector.\end{problem}
+
+\begin{problem}At some point $\vc E=(0,\,-200,\,0)$~N/C. Find the force and the acceleration of (a) an electron, (b) a proton, and (c) a dust grain with the charge $4.0$~nC and the mass 1.0~mg, without gravity. For which of the three may you really leave out gravity?\end{problem}
+
+\begin{problem}(a) Find the size and direction of the field 30~cm from a charge of $-2.0$~nC. (b) At which distance is it 1~N/C? (c) How far must you go so that the field is 100 times weaker than at some first point?\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If you double the test charge, the field at its place doubles. \item If the total charge of a body is 0, there is no field around it. \item Where the field is zero, a charge at rest stays at rest, if no other force acts. \item Released from rest, a positive charge always follows a field line. \item Between two charges of opposite sign there is a point with $\vc E=\vc0$.\end{parts}\end{problem}
+
+\begin{problem}The figure shows field lines in a plane through two charges. Turned around the axis, each line stands for the same amount of charge.
+\begin{center}
+\tikzset{fl/.style={mbblue,line width=0.75pt},fa/.style={-{Latex[length=2mm,width=1.5mm]},mbblue,line width=0.75pt}}
+\begin{tikzpicture}[fig,scale=0.72]
+\begin{scope}\clip(-3.2,-2.3)rectangle(3.6,2.3);
+\draw[fl]plot[smooth]coordinates{(-1.050,0.087)(-1.120,0.202)(-1.195,0.314)(-1.276,0.422)(-1.363,0.525)(-1.455,0.623)(-1.551,0.717)(-1.651,0.808)(-1.754,0.895)(-1.859,0.980)(-1.966,1.062)(-2.074,1.142)(-2.184,1.221)(-2.294,1.298)(-2.406,1.374)(-2.518,1.449)(-2.630,1.523)(-2.743,1.596)(-2.857,1.668)(-2.971,1.740)(-3.085,1.812)(-3.200,1.883)};\draw[fa](-1.545,0.711)--(-1.634,0.792);
+\draw[fl]plot[smooth]coordinates{(-1.050,-0.087)(-1.120,-0.202)(-1.195,-0.314)(-1.276,-0.422)(-1.363,-0.525)(-1.455,-0.623)(-1.551,-0.717)(-1.651,-0.808)(-1.754,-0.895)(-1.859,-0.980)(-1.966,-1.062)(-2.074,-1.142)(-2.184,-1.221)(-2.294,-1.298)(-2.406,-1.374)(-2.518,-1.449)(-2.630,-1.523)(-2.743,-1.596)(-2.857,-1.668)(-2.971,-1.740)(-3.085,-1.812)(-3.200,-1.883)};\draw[fa](-1.545,-0.711)--(-1.634,-0.792);
+\draw[fl]plot[smooth]coordinates{(-0.950,0.087)(-0.885,0.207)(-0.831,0.332)(-0.794,0.463)(-0.779,0.599)(-0.788,0.735)(-0.815,0.868)(-0.855,0.999)(-0.904,1.126)(-0.960,1.251)(-1.021,1.373)(-1.086,1.493)(-1.154,1.611)(-1.224,1.729)(-1.296,1.844)(-1.369,1.960)(-1.444,2.074)(-1.520,2.187)(-1.597,2.300)};\draw[fa](-0.811,0.850)--(-0.844,0.966);
+\draw[fl]plot[smooth]coordinates{(-0.950,-0.087)(-0.885,-0.207)(-0.831,-0.332)(-0.794,-0.463)(-0.779,-0.599)(-0.788,-0.735)(-0.815,-0.868)(-0.855,-0.999)(-0.904,-1.126)(-0.960,-1.251)(-1.021,-1.373)(-1.086,-1.493)(-1.154,-1.611)(-1.224,-1.729)(-1.296,-1.844)(-1.369,-1.960)(-1.444,-2.074)(-1.520,-2.187)(-1.597,-2.300)};\draw[fa](-0.811,-0.850)--(-0.844,-0.966);
+\draw[fl]plot[smooth]coordinates{(0.917,0.055)(0.807,0.129)(0.697,0.203)(0.589,0.278)(0.482,0.356)(0.378,0.438)(0.279,0.525)(0.187,0.619)(0.103,0.722)(0.030,0.831)(-0.035,0.947)(-0.093,1.065)(-0.146,1.186)(-0.196,1.309)(-0.244,1.432)(-0.290,1.556)(-0.336,1.680)(-0.382,1.804)(-0.427,1.928)(-0.473,2.052)(-0.518,2.176)(-0.564,2.300)};\draw[fa](0.274,0.530)--(0.190,0.616);
+\draw[fl]plot[smooth]coordinates{(0.917,-0.055)(0.807,-0.129)(0.697,-0.203)(0.589,-0.278)(0.482,-0.356)(0.378,-0.438)(0.279,-0.525)(0.187,-0.619)(0.103,-0.722)(0.030,-0.831)(-0.035,-0.947)(-0.093,-1.065)(-0.146,-1.186)(-0.196,-1.309)(-0.244,-1.432)(-0.290,-1.556)(-0.336,-1.680)(-0.382,-1.804)(-0.427,-1.928)(-0.473,-2.052)(-0.518,-2.176)(-0.564,-2.300)};\draw[fa](0.274,-0.530)--(0.190,-0.616);
+\draw[fl]plot[smooth]coordinates{(0.950,0.087)(0.885,0.200)(0.821,0.314)(0.759,0.429)(0.698,0.545)(0.642,0.662)(0.588,0.781)(0.539,0.903)(0.495,1.025)(0.455,1.150)(0.419,1.275)(0.386,1.402)(0.356,1.529)(0.329,1.657)(0.303,1.785)(0.280,1.913)(0.257,2.042)(0.236,2.171)(0.216,2.300)};\draw[fa](0.582,0.796)--(0.538,0.908);
+\draw[fl]plot[smooth]coordinates{(0.950,-0.087)(0.885,-0.200)(0.821,-0.314)(0.759,-0.429)(0.698,-0.545)(0.642,-0.662)(0.588,-0.781)(0.539,-0.903)(0.495,-1.025)(0.455,-1.150)(0.419,-1.275)(0.386,-1.402)(0.356,-1.529)(0.329,-1.657)(0.303,-1.785)(0.280,-1.913)(0.257,-2.042)(0.236,-2.171)(0.216,-2.300)};\draw[fa](0.582,-0.796)--(0.538,-0.908);
+\draw[fl]plot[smooth]coordinates{(0.983,0.099)(0.961,0.235)(0.939,0.371)(0.920,0.508)(0.903,0.645)(0.888,0.782)(0.877,0.920)(0.868,1.058)(0.863,1.196)(0.860,1.334)(0.859,1.472)(0.861,1.610)(0.865,1.748)(0.871,1.886)(0.877,2.024)(0.886,2.162)(0.895,2.300)};\draw[fa](0.879,0.891)--(0.871,1.011);
+\draw[fl]plot[smooth]coordinates{(0.983,-0.099)(0.961,-0.235)(0.939,-0.371)(0.920,-0.508)(0.903,-0.645)(0.888,-0.782)(0.877,-0.920)(0.868,-1.058)(0.863,-1.196)(0.860,-1.334)(0.859,-1.472)(0.861,-1.610)(0.865,-1.748)(0.871,-1.886)(0.877,-2.024)(0.886,-2.162)(0.895,-2.300)};\draw[fa](0.879,-0.891)--(0.871,-1.011);
+\draw[fl]plot[smooth]coordinates{(1.017,0.099)(1.039,0.231)(1.063,0.363)(1.088,0.494)(1.115,0.626)(1.143,0.757)(1.173,0.888)(1.204,1.018)(1.238,1.148)(1.273,1.277)(1.309,1.406)(1.347,1.535)(1.386,1.663)(1.426,1.791)(1.467,1.919)(1.509,2.046)(1.551,2.173)(1.594,2.300)};\draw[fa](1.172,0.883)--(1.200,1.000);
+\draw[fl]plot[smooth]coordinates{(1.017,-0.099)(1.039,-0.231)(1.063,-0.363)(1.088,-0.494)(1.115,-0.626)(1.143,-0.757)(1.173,-0.888)(1.204,-1.018)(1.238,-1.148)(1.273,-1.277)(1.309,-1.406)(1.347,-1.535)(1.386,-1.663)(1.426,-1.791)(1.467,-1.919)(1.509,-2.046)(1.551,-2.173)(1.594,-2.300)};\draw[fa](1.172,-0.883)--(1.200,-1.000);
+\draw[fl]plot[smooth]coordinates{(1.050,0.087)(1.117,0.202)(1.184,0.317)(1.253,0.431)(1.322,0.545)(1.392,0.658)(1.463,0.771)(1.535,0.883)(1.608,0.994)(1.682,1.105)(1.756,1.216)(1.831,1.326)(1.907,1.435)(1.983,1.544)(2.060,1.653)(2.137,1.762)(2.215,1.870)(2.293,1.978)(2.372,2.085)(2.451,2.193)(2.530,2.300)};\draw[fa](1.463,0.771)--(1.528,0.872);
+\draw[fl]plot[smooth]coordinates{(1.050,-0.087)(1.117,-0.202)(1.184,-0.317)(1.253,-0.431)(1.322,-0.545)(1.392,-0.658)(1.463,-0.771)(1.535,-0.883)(1.608,-0.994)(1.682,-1.105)(1.756,-1.216)(1.831,-1.326)(1.907,-1.435)(1.983,-1.544)(2.060,-1.653)(2.137,-1.762)(2.215,-1.870)(2.293,-1.978)(2.372,-2.085)(2.451,-2.193)(2.530,-2.300)};\draw[fa](1.463,-0.771)--(1.528,-0.872);
+\draw[fl]plot[smooth]coordinates{(1.083,0.055)(1.195,0.129)(1.307,0.203)(1.420,0.276)(1.533,0.349)(1.646,0.422)(1.759,0.493)(1.873,0.565)(1.987,0.636)(2.101,0.707)(2.215,0.777)(2.330,0.847)(2.445,0.916)(2.560,0.986)(2.675,1.055)(2.790,1.124)(2.905,1.192)(3.021,1.260)(3.136,1.329)(3.252,1.397)(3.368,1.464)(3.484,1.532)(3.600,1.600)};\draw[fa](1.755,0.491)--(1.856,0.554);
+\draw[fl]plot[smooth]coordinates{(1.083,-0.055)(1.195,-0.129)(1.307,-0.203)(1.420,-0.276)(1.533,-0.349)(1.646,-0.422)(1.759,-0.493)(1.873,-0.565)(1.987,-0.636)(2.101,-0.707)(2.215,-0.777)(2.330,-0.847)(2.445,-0.916)(2.560,-0.986)(2.675,-1.055)(2.790,-1.124)(2.905,-1.192)(3.021,-1.260)(3.136,-1.329)(3.252,-1.397)(3.368,-1.464)(3.484,-1.532)(3.600,-1.600)};\draw[fa](1.755,-0.491)--(1.856,-0.554);
+\end{scope}
+\fill[mbblue](-1,0)circle(4pt);\fill[mbblue](1,0)circle(5.5pt);\node[anchor=east]at(-1.25,0){$A$};\node[anchor=west]at(1.3,0){$B$};
+\end{tikzpicture}
+\end{center}
+(a) What are the signs of the charges, and what is their ratio? (b) The charges are 10~cm apart. At which point is the field zero? (c) What would the picture look like from very far away?\end{problem}
+
+\begin{problem}\begin{parts}\item Find the field of a large plate with $\sigma=2.0$~\textmu C/m$^2$, and the field between two such plates with opposite charges. \item A dipole of charges $\pm2.0$~nC, 4.0~cm apart, is held between the two plates at $30\dg$ to the field. Find its dipole moment, the torque and the total force.\end{parts}\end{problem}
+
+\begin{problem}Find the total charge of
+\begin{parts}\item a rod of 1.5~m with $\lambda(x)=cx$, where $c=4.0$~nC/m$^2$ and $x$ is the distance from one end, \item a disk of radius $a$ with $\sigma(s)=\sigma_0\frac sa$ at the distance $s$ from the center, \item a ball of radius $R$ with $\rho(r)=\rho_0\left(1-\frac rR\right)$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}(Why the stars are neutral.) Two bodies have the mass $m$ and the surplus charge $q$ each.
+\begin{parts}\item At which charge per kilogram does the repulsion exactly cancel their gravity? \item How many surplus electrons per kilogram is that? One kilogram of matter holds about $3\cdot10^{26}$ electrons. What fraction is it? \item What does this say about the charge of the Sun and the planets?\end{parts}\end{problem}
+
+\begin{problem}Three charges of 5.0~nC sit at three corners of a square with the side 10~cm. (a) Find the field at the fourth corner. (b) Which charge at the center of the square makes it zero?\end{problem}
+
+\begin{problem}Charges of 4.0~nC and 9.0~nC are held 50~cm apart.
+\begin{parts}\item Where on the line between them is $\vc E=\vc0$? \item A small positive charge is put there. What happens after a tiny push along the line, and after a tiny push across it? \item Answer the same for a negative charge. Can one of them stay there for long?\end{parts}\end{problem}
+
+\begin{problem}(How far is far away?) A dipole has $q=2.0$~nC and $d=1.0$~cm. Compare the exact field on its axis with $\frac{2kp}{r^3}$ at $r=5.0$~cm and 10~cm. By which percentage is the approximation wrong? Show that the relative error is about $-\frac{d^2}{2r^2}$ for $r\gg d$.\end{problem}
+
+\begin{problem}(Bent wires.) A wire with the line density $\lambda$ is bent into an arc of a circle with the radius $R$ and the total angle $2\alpha$.
+(a) Show that the field at the center of the circle has the size $\frac{2k\lambda\sin\alpha}R$. (b) Find it for a half circle with 6.0~nC in total and $R=5.0$~cm. (c) What do you get for a full circle, and for a tiny arc with the charge $Q$?\end{problem}
+
+\begin{problem}A rod of length $L$ carries the charge $Q$ evenly. Show that the field on the line of the rod, at the distance $d$ from its near end, is $\frac{kQ}{d(d+L)}$. What becomes of it for $d\gg L$ and for $d\ll L$?\end{problem}
+
+\begin{problem}(A bead on an axis.) A ring with the radius 10~cm carries 50~nC.
+\begin{parts}\item Where on its axis is the field strongest, and how strong is it? \item A bead of 1.0~g with the charge $-5.0$~nC slides without friction on a horizontal thread along the axis. Show that it oscillates around the center for small displacements, and find the period.\end{parts}\end{problem}
+
+\begin{problem}A disk of radius $a$ is charged evenly. Up to which distance on its axis does the formula for the infinite plane give the field within 1\%? From which distance on is the formula for a point charge good within 1\%?\end{problem}
+
+\begin{problem}(An old oscilloscope.)\index{oscilloscope} Electrons with $2.5\cdot10^7$~m/s fly between two plates that are 3.0~cm long, with $E=2.0\cdot10^4$~N/C. The screen is 20~cm behind the plates.
+\begin{parts}\item Find the shift $y$ at the end of the plates and the shift $Y$ on the screen. \item Show that $Y=\frac{qE\ell}{mv^2}\left(D+\frac\ell2\right)$. The electrons seem to come from one point. Which one? \item How does this turn a changing voltage into a picture?\end{parts}\end{problem}
+
+\begin{problem}\label{pr:101mill}(Millikan's idea.) A drop of oil (900~kg/m$^3$) falls through air ($\eta=1.8\cdot10^{-5}$~N\,s/m$^2$) at a steady speed, 1.0~mm in 9.2~s.
+\begin{parts}\item Use Stokes' law $F=6\pi\eta rv$ to find its radius and its weight. (Leave out the buoyancy of the air.) \item Its charge changes now and then, because it picks up ions from the air. It hovers in the fields 4.60, 5.75, 3.83 and $7.67\cdot10^4$~N/C, one after the other. Find the four charges. \item Which is the largest $e$ that fits all four? Why could it still be smaller?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(When does a row become a line?) Point charges $q$ sit on a long straight line with the spacing $b$. Write a short Python program that adds up their fields at the distance $d$ from the line, once opposite a charge and once opposite a gap.
+\begin{parts}\item Compare with $\frac{2k\lambda}d$, where $\lambda=\frac qb$, for $\frac db=0.25,\ 0.5,\ 1,\ 2$. How many charges do you need for four digits? \item From which distance on may you forget that the charge comes in points? What follows for a wire, where the atoms are about 0.3~nm apart?\end{parts}\end{problem}
+
+\begin{problem}(Charge from sticky tape.) This is safe, and it works best in dry air. Stick two strips of plastic tape, 15~cm long, on a table. Pull both off quickly and let them hang near each other. Then stick two new strips together, pull them apart, and compare.
+\begin{parts}\item What do you see in the two cases, and what does it say about the charges? \item Hold a finger near each strip. Why are \emph{both} attracted? \item Two strips of 0.10~g each hang from one point and spread until each makes $20\dg$ with the vertical. Treat each as a point charge at its center, 7.5~cm from the top. Estimate the charge. How many elementary charges is it?\end{parts}\end{problem}
+
+\begin{problem}(Is the field real?) Two charges at rest are 3.0~m apart. At the time 0 one of them is pushed 10~cm closer, very quickly.
+(a) What does each of them feel during the next 9~ns? Are the two forces still equal and opposite? (b) Which law of Volume~8 seems to be broken, and what must the field carry to save it? (c) Someone says: ``The field is only a way to calculate.'' Give one reason for this view and one against it.\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Field lines without a computer.) Charges $q_1,\dots,q_n$ sit on the $z$-axis at $z_1,\dots,z_n$. Let $s$ be the distance of a point $P$ from the axis, $r_i$ its distance from $q_i$, and $\theta_i$ the angle at $q_i$ between the positive $z$-direction and the direction to $P$.
+\begin{parts}\item Show that $d(\cos\theta_i)=\frac s{r_i^3}\bigl(s\,dz-(z-z_i)\,ds\bigr)$ for a small step $(ds,dz)$. Conclude that $\sum q_i\cos\theta_i$ is constant along each field line. \item A line leaves the charge $+q$ of a dipole at a right angle to the axis. How far from the axis does it cross the middle plane? \item Use this rule to find the $60\dg$ of Example~\ref{ex:101four} again.\end{parts}\end{starproblem}
+
+\begin{starproblem}(One arc for every rod.) A rod with the line density $\lambda$ is seen from a point $P$ under the angle $\alpha$. The distance of $P$ from the line of the rod is $d>0$.
+\begin{parts}\item Show that the piece of the rod that is seen under the small angle $d\varphi$ makes a field of the size $\frac{k\lambda}d\,d\varphi$ at $P$, wherever it is. \item Conclude that $\vc E$ at $P$ bisects the angle under which the rod is seen, and that $E=\frac{2k\lambda}d\sin\frac\alpha2$. \item Apply this to an infinite wire, and to a wire that begins opposite $P$ and is infinite on one side only. \item What kind of curves are the field lines of a rod? (Volume~4, Chapter~7)\end{parts}\end{starproblem}
+
+\begin{starproblem}(Charge seen as solid angle.) A flat plate of any shape has the surface density $\sigma$. A point $P$ in front of it sees it under the solid angle $\Omega$ (Volume~9, Chapter~12).
+\begin{parts}\item Show that the component of $\vc E$ perpendicular to the plate is $E_\perp=k\sigma\Omega$. \item Get the fields of the infinite plane and of the disk from this. \item A square plate has the side $a$. Find the field at the distance $\frac a2$ in front of its center, without an integral. What fraction of the infinite plane is it? \item By how much does $E_\perp$ jump when you pass through a charged surface, whatever its shape?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Why a comb lifts paper.) A small neutral body in a field gets a dipole moment $\vc p=\beta\vc E$ with a constant $\beta>0$.
+\begin{parts}\item A point charge $Q$ is at the distance $r$. Show that it attracts the body with the force $F=\frac{2\beta k^2Q^2}{r^5}$, for both signs of $Q$. \item For a small metal ball of radius $R$ one has $\beta=\frac{R^3}k$ (given here without proof). From which distance does a charge of $0.10$~\textmu C above it lift a ball of foil with $R=1.0$~mm and the mass 4.0~mg? \item After touching the charged body, such pieces often jump away. Explain.\end{parts}\end{starproblem}
+
+\begin{starproblem}(How Rutherford found the nucleus.)\index{Rutherford scattering}\index{nucleus} A particle of mass $m$ and charge $q$ comes from far away with the speed $v$ toward a fixed charge $Q$ of the same sign. Without the force it would pass at the distance $b$. It leaves in a direction turned by the angle $\theta$.
+\begin{parts}\item Its speed far away is the same before and after. Show that its momentum changes by $2mv\sin\frac\theta2$, along the symmetry axis of the path. \item Let $\varphi$ be the angle between this axis and the direction from $Q$ to the particle. Use the constant angular momentum to turn $\int F\cos\varphi\,dt$ into an integral over $\varphi$, and show that
+\[\tan\frac\theta2=\frac{kqQ}{mv^2\,b}.\]
+\item Alpha particles ($q=2e$, $m=6.64\cdot10^{-27}$~kg, $v=1.5\cdot10^7$~m/s) hit gold ($Q=79e$). Find $b$ for $\theta=90\dg$ and $1\dg$, and compare with an atom's radius, about $10^{-10}$~m. \item A gold foil is $0.40$~\textmu m thick, with $5.9\cdot10^{28}$ atoms per cubic meter. What fraction of the particles is turned by more than $90\dg$? What did it mean that Geiger and Marsden saw such particles in 1909?\end{parts}\end{starproblem}
+\countproblems

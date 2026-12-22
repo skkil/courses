@@ -1,0 +1,275 @@
+\chapter*{Project: A Power Supply\\That Works}
+\addcontentsline{toc}{chapter}{Project: A Power Supply That Works}
+\markboth{Project: a power supply that works}{}
+
+\begingroup\AtBeginEnvironment{verbatim}{\par\topsep=0.5mm\partopsep=0pt\linespread{1}\small}% code a little smaller
+\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}
+
+\textbf{What you will make.} The design of a small board that turns about 9~V from a battery or an adapter into a steady 5~V for a small device. You try three circuits, let a simulator test them, and draw the schematic and the board of the best one. Whether you also build it is up to you. The project is complete without that.
+
+\textbf{Safety.} \emph{Nothing here connects to mains voltage.} Use a 9~V battery or a certified adapter with an output of 9~V direct current, and never open the adapter. Don't short a battery, because it can get hot enough to start a fire. Reverse an electrolytic capacitor, and it may burst. The regulator chip gets warm at the 100~mA of this project, to about $50\dg$C in a warm room. With 0.5~A from a 12~V adapter it would be hotter than boiling water and would burn your fingers. So stay below 100~mA, and disconnect the supply before you touch or change anything. A soldering iron is much hotter still. If you haven't used one, have somebody show you.
+
+\textbf{Tools.} \emph{ngspice} calculates circuits, and \emph{KiCad} draws schematics and boards. Both are free. \textbf{Chapters used.} 4 (capacitors), 5 (dividers, node equations, $RC$), 9 (coils, ripple).
+
+\textbf{The goal.} Think of a sensor with a radio. Most of the time it draws 10~mA. When it sends, the current jumps to 100~mA within a tenth of a microsecond. Many chips for 5~V want a voltage between 4.75 and 5.25~V, at \emph{every} moment. The 9~V aren't steady either: an old battery gives less, and it has an internal resistance.
+
+\section*{Step 1: first try, a voltage divider}
+
+\begin{minipage}[t]{42mm}\vspace{0pt}
+\begin{verbatim}
+* A voltage divider
+V1 bat 0 9
+R1 bat out 82
+R2 out 0 100
+Iload out 0 0
+.control
+dc Iload 0 100m 10m
+print v(out)
+.endc
+.end
+\end{verbatim}
+\end{minipage}\hfill\begin{minipage}[t]{109mm}\setlength{\parskip}{0.5em}\vspace{0pt}
+Two resistors of 82 and $100~\Omega$ make about 5~V out of 9~V. In a \emph{netlist} each line is one part: its name, the two nodes that it connects, its value. Node 0 is ground. The first letter says what it is, such as \texttt{R}, \texttt{C}, \texttt{V} or \texttt{I} for a source of current. The first line is always a title. The line \texttt{dc} changes the current of the load from 0 to 100~mA in steps of 10~mA.
+
+Save this as \texttt{divider.cir} and run \texttt{ngspice divider.cir}. Look at the table, type \texttt{plot v(out)}, and leave with \texttt{quit}.
+\end{minipage}
+
+\smallskip
+The simulator solves the node equations of Chapter~5. (Letters behind a number are prefixes: \texttt{p}, \texttt{n}, \texttt{u} for \textmu, \texttt{m}, \texttt{k}. A million is \texttt{meg}, since \texttt{M} also means a thousandth.)
+
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt,series=psu]
+\item Which voltages do you get at 0, 10 and 100~mA? Check them by hand with Thévenin's theorem.
+\item Design a divider that stays between 5.25 and 4.75~V for all currents from 0 to 100~mA. Which current does it take from the battery when the load draws nothing, and how long does a battery of 550~mAh last?
+\end{enumerate}
+
+\section*{Step 2: second try, a reference and a helper}
+
+The divider has two jobs, to choose the voltage and to deliver the current. Separate them. A \term{Zener diode}, connected backward, lets current through only above a certain voltage, here 5.6~V, and then the voltage hardly changes with the current. This is the \emph{reference}. The current comes through a \term{transistor}. Its thin middle layer, the \emph{base}, needs only about a hundredth of the current that the transistor delivers at the \emph{emitter}. The emitter stays about 0.7~V below the base, so we get about 4.9~V. (How they work: Volume~20, Chapter~4.)
+
+\begin{minipage}[t]{88mm}\vspace{0pt}
+\begin{verbatim}
+R1 bat ref 680
+D1 0 ref zener
+Q1 bat ref out npn
+.model zener D(bv=5.6 ibv=5m rs=10)
+.model npn NPN(bf=100 is=1e-14)
+\end{verbatim}
+Replace \texttt{R1} and \texttt{R2} by these lines. \texttt{D} is a diode and \texttt{Q} a transistor, with the nodes collector, base, emitter. The \texttt{.model} lines describe the parts.
+\end{minipage}\hfill\begin{minipage}[t]{62mm}\vspace{0pt}\centering
+\begin{tikzpicture}[fig]
+\draw[main](0,2.3)--(2.1,2.3)--(2.4,1.92)(2.9,1.92)--(3.2,2.3)--(4.3,2.3)(0,0)--(4.3,0)(1.0,2.3)--(1.0,1.2)--(1.0,0.85)(1.0,0.5)--(1.0,0)(1.0,1.2)--(2.65,1.2)--(2.65,1.9);
+\draw[line width=2.2pt,mbblue](2.25,1.9)--(3.05,1.9);\draw[main,-latex](2.9,1.92)--(3.17,2.26);
+\draw[main,fill=white](0.85,1.36)rectangle(1.15,2.12);\node[anchor=east]at(0.75,1.74){$680~\Omega$};
+\fill[mbblue](0.8,0.5)--(1.2,0.5)--(1.0,0.85)--cycle;\draw[main](0.72,0.76)--(0.8,0.85)--(1.2,0.85)--(1.28,0.94);\node[anchor=east]at(0.7,0.62){5.6 V};
+\fill(1.0,1.2)circle(1.6pt)(1.0,2.3)circle(1.6pt)(1.0,0)circle(1.6pt);
+\node[anchor=east]at(0,2.3){9 V};\node[anchor=west,inner sep=3pt]at(4.3,2.3){out};\node[anchor=north]at(2.0,1.2){base};\node[anchor=south west,inner sep=2pt]at(3.15,2.3){emitter};
+\end{tikzpicture}
+
+{\small The transistor carries the current, the Zener diode sets the voltage.}
+\end{minipage}
+\begin{enumerate}[resume*=psu]
+\item Let the current go from 10 to 100~mA. By how much does the output fall now? Then set \texttt{Iload} to 100~mA and let the battery fall with \texttt{dc V1 9 7 -1}. Is the goal reached?
+\item Zener diodes are commonly sold with a tolerance of 5\%. Try 5.32 and 5.88~V. And what does the transistor do if somebody shorts the output? Replace the load by \mbox{\texttt{Rload out 0 1m}} and the commands by \texttt{op} and \texttt{print i(V1)}. Each volt and ampere in the transistor becomes heat.
+\end{enumerate}
+
+\section*{Step 3: a regulator chip}
+
+A \term{voltage regulator} such as the 7805 contains both parts and one more idea. It \emph{compares} its own output with the reference all the time, and opens or closes its transistor until they agree. This is called \emph{feedback}. We use the chip as a block with three pins: input, ground, output. The data sheet (Texas Instruments LM340 and LM7805) gives these values:
+
+\begin{center}\small
+\begin{tabular}{@{}L{78mm}L{70mm}@{}}\toprule
+Output & 4.75 to 5.25 V, from 5 mA to 1 A\\
+Input must be higher than the output by & 2 V (the \emph{dropout voltage})\\
+Current that the chip itself uses & 8 mA\\
+Change of the input that arrives at the output & a ten-thousandth, at 120 Hz\\
+Output resistance at 1 kHz & 8 m$\Omega$\\
+Capacitors & 0.22 \textmu F at the input, 0.1 \textmu F at the output\\
+Heating without a heat sink & $54\dg$C for each watt\\
+Protection & limits the current, switches off at $150\dg$C\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{minipage}[t]{96mm}\vspace{0pt}
+\begin{verbatim}
+* A rough model of a 5 V regulator chip
+.subckt reg5 in gnd out
+B1 want gnd V = min(5 + 1e-4*(V(in,gnd) - 9),
++                   V(in,gnd) - 2)
+Vm want a 0
+R1 a b 5m
+L1 b out 1u
+F1 in gnd Vm 1
+I1 in gnd 8m
+.ends
+\end{verbatim}
+\end{minipage}\hfill\begin{minipage}[t]{56mm}\setlength{\parskip}{0.5em}\vspace{0pt}
+This goes into the file \texttt{reg5.lib}. A \texttt{.subckt} is a circuit that you can use as a part. \texttt{B1} is a source with a formula. \texttt{F1} takes from the input the current that \texttt{Vm} sees on its way to the output, and \texttt{I1} is the chip's own need. (\texttt{+} continues a line.)
+\end{minipage}
+
+\medskip
+Why a coil? The feedback needs time. After a jump of the current, the output is wrong for a moment until the chip has reacted. A coil of 1~\textmu H behaves in the same way, and with 5~m$\Omega$ in series it gives the 8~m$\Omega$ at 1~kHz of the data sheet. How a real chip answers a jump, the graphs in its data sheet show.
+
+\section*{Step 4: jumps and ripple}
+
+Now the whole board, as in the next figure. The diode \texttt{D1} protects it if somebody connects the battery the wrong way round. It is a \emph{Schottky diode}, because that kind takes only about 0.3~V. \texttt{Rbat} is the internal resistance of the battery, and \texttt{R4} that of the electrolytic capacitor.
+
+\begin{minipage}[t]{84mm}\vspace{0pt}
+\begin{verbatim}
+* The board, the load jumps for 1 ms
+.include reg5.lib
+Vbat e 0 9
+Rbat e bat 2
+D1 bat in schottky
+C1 in 0 100u
+C2 in 0 0.22u
+X1 in 0 out reg5
+C3 out 0 0.1u
+C4 out c4 10u
+R4 c4 0 0.5
+\end{verbatim}
+\end{minipage}\hfill\begin{minipage}[t]{70mm}\vspace{0pt}
+\begin{verbatim}
+Iload out 0 PULSE(10m 100m 1m
++                 0.1u 0.1u 1m)
+.model schottky D(is=1u rs=0.1)
+.control
+tran 0.05u 4m 0 0.05u
+meas tran lowest MIN v(out)
++    from=0.5m to=1.9m
+plot v(out)
+.endc
+.end
+\end{verbatim}
+\end{minipage}
+
+\smallskip
+\texttt{PULSE} jumps from 10 to 100~mA at 1~ms, needs 0.1~\textmu s for it, and stays there for 1~ms. \texttt{tran} follows the voltages in time, up to 4~ms.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\draw[main](0.3,2.2)--(1.3,2.2)(1.7,2.2)--(6.3,2.2)(8.5,2.2)--(13.4,2.2)(0.3,0)--(13.4,0)(7.4,1.75)--(7.4,0);
+\fill[mbblue](1.3,2.0)--(1.3,2.4)--(1.68,2.2)--cycle;\draw[main](1.72,1.98)--(1.72,2.42);\node[anchor=south]at(1.5,2.45){D1};
+\draw[main,fill=mbtint](6.3,1.75)rectangle(8.5,2.7);\node at(7.4,2.42){U1};\node[font=\footnotesize]at(7.4,2.05){in\enspace gnd\enspace out};
+\foreach\x/\n/\v/\pol in{2.6/C1/{1,000 \textmu F}/1,4.8/C2/0.22 \textmu F/0,9.3/C3/0.1 \textmu F/0,11.4/C4/10 \textmu F/1}{
+\draw[main](\x,2.2)--(\x,1.22)(\x,0.98)--(\x,0);\draw[line width=1.6pt,mbblue](\x-0.32,1.22)--(\x+0.32,1.22)(\x-0.32,0.98)--(\x+0.32,0.98);
+\fill(\x,2.2)circle(1.6pt)(\x,0)circle(1.6pt);\node[anchor=west]at(\x+0.36,1.32){\n};\node[anchor=west,font=\footnotesize]at(\x+0.36,0.9){\v};
+\ifnum\pol=1\node[font=\footnotesize]at(\x-0.24,1.46){$+$};\fi}
+\fill(7.4,0)circle(1.6pt);
+\foreach\x in{0.3,13.4}\foreach\y in{0,2.2}\draw[main,fill=white](\x,\y)circle(0.075);
+\node[anchor=east]at(0.15,2.2){9 V};\node[anchor=west]at(13.55,2.2){5 V};\node[anchor=east]at(0.15,1.1){J1};\node[anchor=west]at(13.55,1.1){J2};\node[anchor=east]at(0.15,0){0};\node[anchor=west]at(13.55,0){0};
+\end{tikzpicture}
+\caption*{The finished circuit. C1 has grown on the way from 100 to 1,000~\textmu F, see (h) and (i).}
+\end{figure}
+
+\begin{enumerate}[resume*=psu]
+\item What is the lowest output voltage? Then put a \texttt{*} in front of \texttt{C4} and \texttt{R4}, and then also in front of \texttt{C3}. Draw the first microseconds after the jump with \texttt{plot v(out) xlimit 0.999m 1.008m}. Which version reaches the goal?
+\item Check the simulator. Without capacitors, estimate the fall with $L\frac{\Delta I}{\Delta t}$. With \texttt{C3} alone the output rings. Find its period and its size from $L$ and $C$ (Chapter~9). With both, compare the fall with $R_4\,\Delta I$.
+\item An old adapter delivers a rectified voltage with a frequency of 60~Hz and has no capacitor worth speaking of. Take \texttt{Vbat} and \texttt{Rbat} out and put in their place
+
+\smallskip
+\begin{minipage}[t]{72mm}\vspace{0pt}
+\begin{verbatim}
+Bad e 0 V = abs(9.9*sin(2*pi*60*time))
+Rad e a 1
+\end{verbatim}
+\end{minipage}\hfill\begin{minipage}[t]{70mm}\vspace{0pt}
+\begin{verbatim}
+Dad a bat silicon
+.model silicon D(is=1n n=1.6 rs=0.05)
+\end{verbatim}
+\end{minipage}
+
+\smallskip
+Let the load draw a steady 100~mA, and use \texttt{tran 2u 100m 0 2u uic}. (\texttt{uic} starts with empty capacitors.) What do you see at the input and at the output?
+\item Which \texttt{C1} does the formula for the ripple in Chapter~9 (Property~\ref{prop:109smooth}) ask for, if the input must not fall by more than 1.4~V? Try 330, 470 and 1,000~\textmu F. How much of the ripple is left at the output?
+\item An old battery has only 8~V and an internal resistance of $10~\Omega$. The load now sends for 10~ms. Compare 100 and 1,000~\textmu F. Why does the larger one help, though the battery is too weak to feed 100~mA all the time?
+\end{enumerate}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=82mm,height=50mm,xmin=-1,xmax=8.4,ymin=4,ymax=5.45,xtick={0,2,4,6,8},ytick={4,4.25,4.5,4.75,5,5.25},yticklabels={4,4.25,4.5,4.75,5,5.25},ylabel={V},xlabel={\textmu s after the jump},xlabel style={at={(axis description cs:1,0)},anchor=north east,yshift=-4mm}]
+\addplot[helper]coordinates{(-1,4.75)(8.3,4.75)};\addplot[helper]coordinates{(-1,5.25)(8.3,5.25)};
+\addplot[black!55,line width=1pt]coordinates{(-1.00,5.000)(0.00,5.000)(0.02,4.100)(0.09,4.100)(0.10,4.099)(0.12,4.999)(0.14,4.999)(8.00,4.999)};
+\addplot[black,line width=0.7pt,smooth]coordinates{(0.00,5.000)(0.10,4.955)(0.20,4.871)(0.30,4.799)(0.40,4.748)(0.50,4.721)(0.60,4.721)(0.70,4.749)(0.80,4.802)(0.90,4.874)(1.00,4.959)(1.10,5.047)(1.20,5.131)(1.30,5.202)(1.40,5.252)(1.50,5.278)(1.60,5.276)(1.70,5.247)(1.80,5.193)(1.90,5.121)(2.00,5.036)(2.10,4.948)(2.20,4.865)(2.30,4.795)(2.40,4.745)(2.50,4.721)(2.60,4.724)(2.70,4.754)(2.80,4.809)(2.90,4.882)(3.00,4.967)(3.20,5.137)(3.40,5.255)(3.60,5.273)(3.80,5.187)(4.00,5.028)(4.20,4.858)(4.40,4.743)(4.60,4.727)(4.80,4.816)(5.00,4.975)(5.20,5.144)(5.40,5.256)(5.60,5.270)(5.80,5.180)(6.00,5.020)(6.20,4.852)(6.40,4.742)(6.60,4.730)(6.80,4.823)(7.00,4.983)(7.20,5.149)(7.40,5.258)(7.60,5.267)(7.80,5.173)(8.00,5.012)};
+\addplot[main,line width=1.6pt]coordinates{(-1.00,5.000)(0.00,5.000)(0.05,4.991)(0.10,4.975)(0.20,4.959)(0.40,4.958)(0.60,4.961)(1.00,4.966)(1.50,4.971)(2.00,4.976)(3.00,4.984)(4.00,4.990)(5.00,4.995)(6.00,4.998)(7.00,5.000)(8.00,5.001)};
+\node[font=\small,anchor=west,inner sep=1pt]at(axis cs:0.35,4.2){no capacitors};
+\node[font=\small,anchor=west,inner sep=1pt]at(axis cs:3.2,4.56){C3 alone};
+\node[font=\small,anchor=south west,mbblue,inner sep=1pt]at(axis cs:3.2,5.3){C3 and C4};
+\draw[mbblue,line width=0.5pt](axis cs:3.15,5.33)--(axis cs:1.98,5.0);
+\end{axis}
+\begin{scope}[xshift=84mm]
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=74mm,height=50mm,xmin=0,xmax=34,ymin=0,ymax=9.6,xtick={0,10,20,30},ytick={0,5,7},ylabel={V},xlabel={ms},xlabel style={at={(axis description cs:1,0)},anchor=north east,yshift=-4mm}]
+\addplot[black!55,line width=0.8pt]coordinates{(0.0,5.07)(0.5,4.58)(1.0,4.09)(1.5,3.85)(2.0,5.14)(2.5,6.44)(3.0,7.50)(3.5,8.22)(4.0,8.62)(4.5,8.67)(5.0,8.41)(5.5,7.92)(6.0,7.39)(6.5,6.86)(7.0,6.37)(7.5,5.88)(8.0,5.39)(8.5,4.90)(9.0,4.41)(9.5,3.92)(10.0,4.21)(10.5,5.60)(11.0,6.82)(11.5,7.77)(12.0,8.39)(12.5,8.67)(13.0,8.62)(13.5,8.26)(14.0,7.74)(14.5,7.21)(15.0,6.70)(15.5,6.21)(16.0,5.72)(16.5,5.23)(17.0,4.74)(17.5,4.25)(18.0,3.77)(18.5,4.67)(19.0,6.03)(19.5,7.17)(20.0,8.02)(20.5,8.52)(21.0,8.69)(21.5,8.53)(22.0,8.10)(22.5,7.57)(23.0,7.03)(23.5,6.53)(24.0,6.04)(24.5,5.56)(25.0,5.07)(25.5,4.58)(26.0,4.09)(26.5,3.85)(27.0,5.14)(27.5,6.44)(28.0,7.50)(28.5,8.22)(29.0,8.62)(29.5,8.67)(30.0,8.41)(30.5,7.92)(31.0,7.39)(31.5,6.86)(32.0,6.37)(32.5,5.88)(33.0,5.39)};
+\addplot[main,line width=1.6pt]coordinates{(0.0,3.07)(1.0,2.09)(1.5,1.85)(2.0,3.14)(2.5,4.44)(2.72,5.00)(6.35,5.00)(7.0,4.37)(8.0,3.39)(9.0,2.41)(9.5,1.92)(10.0,2.21)(10.5,3.60)(11.0,4.82)(11.07,5.00)(14.7,5.00)(15.0,4.70)(16.0,3.72)(17.0,2.74)(18.0,1.76)(18.5,2.67)(19.0,4.03)(19.4,5.00)(23.02,5.00)(24.0,4.04)(25.0,3.07)(26.0,2.09)(26.5,1.85)(27.0,3.14)(27.5,4.44)(27.72,5.00)(31.35,5.00)(32.0,4.37)(33.0,3.39)};
+\node[font=\small,anchor=south west,inner sep=0.8pt,fill=white]at(axis cs:5.9,8.2){input};
+\node[font=\small,anchor=north,mbblue,inner sep=1pt]at(axis cs:13,1.75){output};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption*{Left: the output after the jump from 10 to 100~mA. The dashed lines are our limits. Right: the old adapter with 100~\textmu F. Below 7~V at the input, the output falls with it.}
+\end{figure}
+
+\section*{Step 5: heat and battery life}
+
+The chip carries the current of the load and takes the extra voltage. Together with its own current $I_q=8$~mA, it turns the power $P=(V_{\text{in}}-5\text{ V})\,I+V_{\text{in}}I_q$ into heat. Behind the diode and the resistance of the battery, $V_{\text{in}}$ is about 8.5~V.
+
+\begin{enumerate}[resume*=psu]
+\item Find $P$ and the temperature inside the chip at 100~mA, in a room with $25\dg$C. Do the same for 0.5~A and $V_{\text{in}}=11.7$~V. What does the chip do then?
+\item What fraction of the battery's energy reaches the load at 100~mA? Show that no circuit of this kind can do better than $\frac59$ with 9~V, however good the chip is.
+\item How long does a battery of 550~mAh last at 100~mA, at 10~mA, and if the load draws nothing? At which battery voltage does the output begin to fall? Another chip, the LP2950, uses only 75~\textmu A of its own and needs 0.4~V between input and output. What would you gain?
+\end{enumerate}
+
+\section*{Step 6: draw it in KiCad}
+
+(Menu names as in KiCad~9.) Choose \emph{File}, \emph{New Project} and open the \emph{Schematic Editor}.
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item Place the symbols with the key \texttt{A} and the ground symbol with \texttt{P}. Connect them with \texttt{W}. Press \texttt{E} on a symbol to give it its value. The file \texttt{parts.csv} in the folder \texttt{project} lists the names of all symbols and \emph{footprints}, the patterns of holes and copper. Assign a footprint to every symbol, with the button in the upper toolbar.
+\item Run the \emph{electrical rules check} (ERC). It will complain that a power input isn't driven by any power output, because it doesn't know that your terminals deliver power. Put the symbol \texttt{PWR\_FLAG} on ground and on the wire behind D1, and run it again.
+\item In the \emph{PCB Editor} choose \emph{Tools}, \emph{Update PCB from Schematic}. Draw a rectangle of $60\times28$~mm on the layer \texttt{Edge.Cuts}. Move the parts with \texttt{M} and turn them with \texttt{R}. C2 and C3 belong close to the chip, because every centimeter of track adds inductance.
+\item Draw the tracks on the upper side with \texttt{X}, 1.5~mm wide. Make the whole lower side a \emph{filled zone} that belongs to ground, and fill it with \texttt{B}.
+\item Run the \emph{design rules check} (DRC) from the menu \emph{Inspect}. It finds missing connections and tracks that are too close together. Then open the \emph{3D Viewer}.
+\end{enumerate}
+
+\begin{figure}[H]\centering
+\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\scriptsize]
+\draw[line width=0.8pt](0,0)rectangle(60,28);
+\begin{scope}[mbmid,line width=1.5mm,line cap=round,line join=round]
+\draw(5,12.5)--(5,6)--(6,5)--(11.84,5);\draw(22,5)--(27,5)--(30,8)--(27,11)--(27,14.5)--(18,14.5);
+\draw(35.08,8)--(37,9.92)--(37,14.5)--(44,14.5)--(46,12.5)--(55,12.5);
+\end{scope}
+\begin{scope}[black!65,line width=0.5pt]
+\draw(1.25,10)rectangle(8.75,20)(51.25,10)rectangle(58.75,20);
+\draw(14.3,3.7)rectangle(19.5,6.3);\draw[line width=1.2pt](18.7,3.7)--(18.7,6.3);
+\draw(18,17)circle(5)(44,15.5)circle(2.5);\draw(25.75,13.6)rectangle(28.25,20.4)(35.75,13.6)rectangle(38.25,20.4);\draw(27.5,4.85)rectangle(37.6,9.3);
+\end{scope}
+\foreach\x/\y/\r in{5/12.5/1.5,5/17.58/1.5,22/5/1.1,11.84/5/1.1,18/14.5/1,18/19.5/1,27/14.5/0.8,27/19.5/0.8,30/8/1,32.54/8/1,35.08/8/1,37/14.5/0.8,37/19.5/0.8,44/14.5/0.8,44/16.5/0.8,55/17.6/1.5,55/12.52/1.5}{\fill[mbblue](\x,\y)circle(\r);\fill[white](\x,\y)circle(\r*0.5);}
+\node at(5,22.2){J1};\node at(55,22.2){J2};\node at(17,2){D1};\node at(32.5,3){U1};\node at(12.2,22){C1};\node at(27,22.4){C2};\node at(37,22.4){C3};\node at(44,19.9){C4};
+\node[anchor=west]at(6.4,8){9 V};\node[anchor=east]at(59,8){5 V};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{91mm}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lL{40mm}l@{}}\toprule
+D1 & 1N5819, 40~V, 1~A & wrong polarity\\
+C1 & electrolytic 1,000~\textmu F, 25~V & ripple, weak battery\\
+C2 & ceramic 0.22~\textmu F & jumps at the input\\
+U1 & LM7805, TO-220 & regulates\\
+C3 & ceramic 0.1~\textmu F & first tenths of a \textmu s\\
+C4 & electrolytic 10~\textmu F, 25~V & quiets the output\\
+J1, J2 & screw terminals & input, output\\\bottomrule
+\end{tabular}
+\end{minipage}
+\caption*{The upper side of our board in its real size, and the list of parts. This layout passed KiCad's design rules check. All other pads belong to ground and are joined on the lower side.}
+\end{figure}
+
+\begin{enumerate}[resume*=psu]
+\item Why do we take electrolytic capacitors for 25~V, if the input is 9~V? Think of an old adapter with a transformer for 9~V (rms), as in Problem~14 of Chapter~9, and no load.
+\end{enumerate}
+
+\textbf{If you build it.} Check the polarity of D1, C1 and C4 twice, and that of the adapter with a multimeter. Switch on without a load first and measure the output. Then take a resistor of $56~\Omega$ for 1~W or more as the load (it draws about 90~mA and gets hot, too) and measure again. If a part smells or the output isn't between 4.75 and 5.25~V, disconnect at once and look for the mistake.
+
+\textbf{How to know that it is right.} The simulator agrees with your calculations by hand, ERC and DRC end without errors, and the output stays between the limits at every jump.
+
+\textbf{Going further: a switching converter.}\index{switching converter} Connect a coil of 220~\textmu H to the 9~V and to ground in turn, 100,000 times a second, with a capacitor of 47~\textmu F behind it. On average the voltage across the coil must be 0. What fraction $D$ of the time must the switch be on for 5~V if nothing were lost? By how much does the current swing? Why does the battery now deliver less current than the load gets? Simulate \texttt{buck.cir} and find the efficiency.
+
+Our netlists are in the folder \texttt{project}. Look at them when yours work.
+\endgroup

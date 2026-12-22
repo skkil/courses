@@ -1,0 +1,24 @@
+* An old adapter: rectified 60 Hz with a small capacitor, then the board
+.include reg5.lib
+Bad e 0 V = abs(9.9*sin(2*pi*60*time))
+Rad e a 1
+Dad a bat silicon
+D1 bat in schottky
+C1 in 0 100u
+C2 in 0 0.22u
+X1 in 0 out reg5
+C3 out 0 0.1u
+C4 out c4 10u
+R4 c4 0 0.5
+Iload out 0 100m
+.model silicon D(is=1n n=1.6 rs=0.05)
+.model schottky D(is=1u rs=0.1)
+.control
+tran 2u 100m 0 2u uic
+meas tran inhigh MAX v(in) from=50m to=100m
+meas tran inlow MIN v(in) from=50m to=100m
+meas tran lowest MIN v(out) from=50m to=100m
+meas tran highest MAX v(out) from=50m to=100m
+plot v(in) v(out)
+.endc
+.end

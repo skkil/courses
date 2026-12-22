@@ -1,0 +1,509 @@
+\chapter{Inductors and Alternating Current}
+
+\begin{opening}
+Why does electricity travel across the country at such high voltage?
+\end{opening}
+
+\bigpicture
+
+A long wire wastes energy. A line with the resistance $R$ turns the power $RI^2$ into heat, whatever the current is used for. But the power that the line delivers is voltage times current. So send the same power with a hundred times the voltage: the current is a hundred times smaller, and the loss ten thousand times. Or keep the loss the same, and the wire needs only a ten-thousandth of the metal. Without high voltage a line across a country would need wires as thick as tree trunks.
+
+Nobody wants 500,000~V in a kitchen, so the voltage must be raised at the power plant and lowered again in town. Two coils on an iron core do this, with almost no loss and without moving parts. They work by induction, and induction needs a \emph{changing} current. That is why the grid runs on alternating current.
+
+The chapter begins with a single coil. It resists every change of its current, as a heavy body resists a change of its velocity, and it stores energy in its magnetic field. Together with a capacitor, which acts like a spring, it can oscillate. All of Volume~8, Chapter~9 can be used again, word for word. The complex numbers from there turn alternating current into Ohm's law with a complex resistance. Then two topics remain: how much power a circuit really takes, and how a transformer changes the voltage.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,mapbox/.append style={align=flush center,minimum height=17.5mm}]
+\node[mapbox,text width=37mm](A)at(0,0){\textbf{Coil}\\$V=L\,\frac{dI}{dt}$\\the current has inertia};
+\node[mapbox,text width=37mm](B)at(5.4,0){\textbf{Energy}\\$\frac12LI^2$, in the field\\with $\frac{B^2}{2\mu_0}$ per volume};
+\node[mapbox,text width=37mm](C)at(10.8,0){\textbf{Coil and capacitor}\\oscillate with\\$\omega_0=1/\sqrt{LC}$};
+\node[mapbox,text width=37mm](D)at(10.8,-2.5){\textbf{Phasors}\\$\hat V=Z\hat I$ with\\complex $Z$: filters};
+\node[mapbox,text width=37mm](E)at(5.4,-2.5){\textbf{Power}\\$V_{\text{rms}}I_{\text{rms}}\cos\varphi$\\on average};
+\node[mapbox,text width=37mm,fill=mbtint](F)at(0,-2.5){\textbf{Transformer}\\high voltage, small\\current, small loss};
+\draw[maparrow](A)--(B);\draw[maparrow](B)--(C);\draw[maparrow](C)--(D);\draw[maparrow](D)--(E);\draw[maparrow](E)--(F);\draw[maparrow](A)--(F);
+\end{tikzpicture}
+\caption{From one coil to the power grid.}\label{fig:109map}
+\end{figure}
+
+\section{Inductance}
+
+\keyidea{A current sends magnetic flux through its own circuit. If the current changes, this flux induces a voltage $L\,\frac{dI}{dt}$ that works against the change. So the current through a coil can't jump.}
+
+A coil with a current $I$ makes a magnetic field, and the field lines pass through the turns of the same coil. By the law of Biot and Savart (Chapter~7) twice the current makes twice the field everywhere, and so twice the flux.
+
+\begin{definition}{Inductance}\label{def:109L}
+Let $\Phi$ be the flux of a circuit's own field through this circuit, counted once for every turn, and positive in the direction that the right-hand rule gives for $I$. Without iron it is proportional to the current, $\Phi=LI$. The constant $L>0$ is the \term{inductance} of the circuit. Its unit is the henry, as for the mutual inductance $M$ of two coils in Chapter~8.
+\end{definition}
+
+The unit is named after Joseph Henry, who found induction independently of Faraday. A part that is made to have a certain inductance, usually a coil, is called an \term{inductor}.
+
+A \emph{long solenoid}\index{solenoid!inductance of} with $N$ turns, the cross section $A$ and the length $\ell$ has the field $B=\mu_0\frac N\ell I$ inside (Chapter~7). Each turn has the flux $BA$. So
+\[L\approx N\cdot\frac{\mu_0NA}\ell=\frac{\mu_0N^2A}\ell,\]
+and with a second coil of $N_2$ turns, wound directly over it, $M\approx\mu_0NN_2A/\ell$. With iron inside, both are much larger, but they are constant only as long as the iron isn't saturated (Chapter~7).
+
+\begin{theorem}{Voltage of a coil}\label{thm:109VL}\index{back emf}
+In a coil whose wire has no resistance, the potential falls in the direction of the current by $V_L=L\,\frac{dI}{dt}$. If a current $I_2$ in a second coil sends flux through it, the term $M\frac{dI_2}{dt}$ is added.
+\end{theorem}
+\begin{proof}
+Let the current enter at $a$ and leave at $b$. Walk through the wire from $a$ to $b$ and back to $a$ through the air outside. By Faraday's law (Chapter~8) the circulation of $\vc E$ on this closed path is $-\frac{d\Phi}{dt}=-L\frac{dI}{dt}$. Inside a perfect wire $\vc E=\vc0$. So all of it comes from the way outside, $\int_b^a\vc E\cdot d\vc r=-L\frac{dI}{dt}$, and the voltage from $a$ to $b$ that a voltmeter shows is $+L\frac{dI}{dt}$.
+\end{proof}
+
+If the current grows, the coil takes voltage away, like a resistor. If the current falls, $V_L$ is negative, and the coil pushes the current on like a battery. Kirchhoff's loop rule stays usable if you walk past the coils on the outside: the drops $RI$, $L\frac{dI}{dt}$ and $\frac QC$ add to the emf of the sources. The resistance of the coil's own wire is drawn as a separate resistor in series.
+
+\begin{theorem}{Switching a coil on and off}\label{thm:109RL}\index{RL circuit}\index{time constant!of a coil}
+A coil $L$ and a resistor $R$ in series are connected to a constant $\mathcal E$. With $I=I_0$ at $t=0$ and the time constant $\tau=\frac LR$,
+\[I(t)=\frac{\mathcal E}R+\left(I_0-\frac{\mathcal E}R\right)e^{-t/\tau}\qquad(t\ge0).\]
+From rest: $I=\frac{\mathcal E}R(1-e^{-t/\tau})$. With the source replaced by a wire: $I=I_0e^{-t/\tau}$.
+\end{theorem}
+\begin{proof}
+The loop rule $RI+L\frac{dI}{dt}=\mathcal E$ becomes $\tau\frac{dI}{dt}=\frac{\mathcal E}R-I$. This is the equation of the charging capacitor in Chapter~5, with $I$ in place of $V$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,baseline=(b.base),coil/.style={mbblue,line width=1pt,decorate,decoration={coil,aspect=0.55,segment length=2.6mm,amplitude=1.7mm}}]
+\node(b)at(0,-0.6){};
+\draw[main](0,0)--(0,2.5)--(3.6,2.5)--(3.6,2.05)(3.6,0.45)--(3.6,0)--(0,0);
+\draw[coil](3.6,2.1)--(3.6,0.4);
+\fill[white](-0.3,1.1)rectangle(0.3,1.4);\draw[main](-0.35,1.4)--(0.35,1.4);\draw[line width=2.4pt,mbblue](-0.18,1.1)--(0.18,1.1);\node[anchor=east]at(-0.4,1.25){$\mathcal E$};
+\draw[main,fill=white](1.2,2.34)rectangle(2.2,2.66);\node[anchor=south]at(1.7,2.7){$R$};
+\draw[-latex,line width=1.3pt,black!65](2.45,2.5)--(3.15,2.5);\node[anchor=south]at(2.8,2.55){$I$};
+\node[anchor=west]at(3.95,1.25){$L\frac{dI}{dt}$};\node[anchor=west]at(3.7,2.3){$a$};\node[anchor=west]at(3.7,0.2){$b$};
+\end{tikzpicture}\hspace{5mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,width=8.6cm,height=4.3cm,xmin=0,xmax=9.6,ymin=0,ymax=1.18,xlabel={$t$},ylabel={$I$},xtick={1,2,3,4,5,6,7,8},xticklabels={$\tau$,$2\tau$,$3\tau$,$4\tau$,$5\tau$,,,},ytick={0.368,0.632,1},yticklabels={37\%,63\%,$\mathcal E/R$}]
+\addplot[main,line width=1.2pt,domain=0:5]{1-exp(-x)};\addplot[main,line width=1.2pt,domain=5:9.3]{0.9933*exp(-(x-5))};
+\addplot[other,densely dashed]coordinates{(5,0.993)(5,0)};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:1.75,0.72){connected};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:6.35,0.62){source replaced};\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:6.35,0.47){by a wire};
+\end{axis}
+\end{tikzpicture}
+\caption{The current through a coil needs time to grow, and time to die out.}\label{fig:109RL}
+\end{figure}
+
+For a coil, then, the current changes smoothly while the voltage may jump. For a capacitor it is the other way round. Tear a current down quickly, and $L\frac{dI}{dt}$ becomes huge.
+
+\begin{example}{Five volts make a spark}\label{ex:109spark}\index{spark!of a coil}
+A coil has 500 turns of copper wire, 0.18~mm thick, on a tube of 3.0~cm width and 10~cm length. It hangs on 5.0~V. Find $L$, $R$ and $\tau$. What happens when you pull the wire off and the current stops within about 1~\textmu s?
+
+\solution
+\step{Inductance} $L=\frac{4\pi\cdot10^{-7}\cdot500^2\cdot7.07\cdot10^{-4}}{0.10}\approx2.2$~mH.
+
+\step{Resistance} The wire is $500\cdot\pi\cdot0.030\approx47$~m long, so $R=\frac{1.68\cdot10^{-8}\cdot47.1}{2.54\cdot10^{-8}}\approx31~\Omega$. The current reaches $\frac{5.0}{31}\approx0.16$~A with $\tau=\frac LR\approx71$~\textmu s.
+
+\step{Switching off} $L\frac{\Delta I}{\Delta t}\approx2.2\cdot10^{-3}\cdot\frac{0.16}{10^{-6}}\approx360$~V. That is enough for a small spark at the contact.
+\end{example}
+
+The ignition coil of a car uses this effect on purpose, with a second coil of very many turns on the same core that gives 15 to 40~kV. In most circuits the pulse only destroys the switch. So a \term{diode}, a part that lets current through in one direction only (Volume~40, Chapter~6), is put across the coil. There the current can go round and die out slowly.
+
+\quickq{A coil has 0.20~H and $50~\Omega$. It is connected to 10~V. Find the current at first, after a long time and after 4~ms, and the slope $\frac{dI}{dt}$ at the start.}
+
+\section{Energy in magnetism}
+
+\keyidea{Building up a current takes the work $\frac12LI^2$. It is stored in the magnetic field, with the density $\frac{B^2}{2\mu_0}$.}
+
+\begin{theorem}{Energy of coils}\label{thm:109U}\index{energy!of a coil}
+A coil with the current $I$ stores the energy $U=\frac12LI^2$. Two coils store $U=\frac12L_1I_1^2+\frac12L_2I_2^2+MI_1I_2$. The mutual inductance is the same in both directions, and $M^2\le L_1L_2$.
+\end{theorem}
+\begin{proof}
+A current $I$ through a coil with the voltage $L\frac{dI}{dt}$ delivers the power $LI\frac{dI}{dt}=\frac d{dt}\left(\frac12LI^2\right)$ to the coil. For two coils switch on $I_1$ first and then $I_2$. In the second step $I_2$ sends the flux $M_{12}I_2$ through coil~1, and the source there does the extra work $M_{12}I_1I_2$. In the other order it is $M_{21}I_1I_2$. The final fields are the same, so $M_{12}=M_{21}$. Since $U$ is never negative, $L_1I_1^2+2MI_1I_2+L_2I_2^2\ge0$ for all currents, and this needs $M^2\le L_1L_2$.
+\end{proof}
+
+The number $\kappa=|M|/\sqrt{L_1L_2}\le1$ is the \term{coupling coefficient}. In a good transformer it is almost 1.
+
+\begin{theorem}{Energy density of the magnetic field}\label{thm:109u}\index{energy density!of the magnetic field}
+In empty space (and nearly so in air) a magnetic field of the strength $B$ holds the energy $\displaystyle u=\frac{B^2}{2\mu_0}$ per volume.
+\end{theorem}
+\begin{proof}[Why it is plausible]
+In a long solenoid $I=\frac{B\ell}{\mu_0N}$, so $\frac12LI^2=\frac12\cdot\frac{\mu_0N^2A}\ell\cdot\frac{B^2\ell^2}{\mu_0^2N^2}=\frac{B^2}{2\mu_0}\cdot A\ell$, and $A\ell$ is the volume with the field. Volume~27 shows it for every field.
+\end{proof}
+
+Compare this with $\frac12\varepsilon_0E^2$ from Chapter~4. An electric field in air can't pass 3~MV/m, which is 40~J/m$^3$. A field of 1~T is easy to make with iron, and it holds 400,000~J/m$^3$. That is why motors work with magnetic and not with electric fields. The density is also a force per area, as you saw at the winding of a coil in Chapter~7. Problem~9 shows why.
+
+\begin{example}{A magnet as large as a house}\label{ex:109cms}\index{CMS detector}
+The superconducting coil of the CMS detector (Chapter~7) is 13~m long and 6~m wide and has $L=14$~H. It was designed for 4~T, but it runs at 3.8~T with 18,160~A. Find the energy in two ways. How fast does the current die out through leads of 0.1~m$\Omega$ if the source is replaced by a wire?
+
+\solution
+\step{From the current} $U=\frac12\cdot14\cdot18{,}160^2\approx2.3\cdot10^9$~J.
+
+\step{From the field} $u=\frac{3.8^2}{2\mu_0}\approx5.7\cdot10^6$~J/m$^3$ in $\pi\cdot3^2\cdot13\approx370$~m$^3$ make $2.1\cdot10^9$~J. The rest is beyond the ends and in the iron around the coil.
+
+\step{Time constant} $\tau=\frac LR=\frac{14}{10^{-4}}=1.4\cdot10^5$~s, or 39 hours.
+\end{example}
+
+\quickq{A coil stores 0.5~J at 2~A. What does it store at 6~A, and what is its inductance?}
+
+\section{Oscillating circuits}
+
+\keyidea{A coil and a capacitor exchange their energy like a mass and a spring. The charge obeys the same equation as the displacement, so every result for oscillations can be translated.}
+
+Connect a charged capacitor to a coil. The charge starts to flow, but the coil lets the current grow only slowly. When the capacitor is empty, the current is at its largest, and the coil keeps it going until the capacitor is charged the other way round (Figure~\ref{fig:109LC}). Then everything runs backward. With the resistance $R$ of the wire, the loop rule is $L\frac{dI}{dt}+RI+\frac QC=0$ with $I=\frac{dQ}{dt}$, or
+\[L\,\ddot Q+R\,\dot Q+\frac1C\,Q=0.\]
+This is $m\ddot x+b\dot x+kx=0$ with other letters, so Volume~8, Chapter~9 and Table~\ref{tab:109dict} give the solutions.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}L{25mm}L{24mm}@{\hspace{7mm}}L{40mm}L{40mm}@{}}\toprule
+Spring & Circuit & Spring & Circuit\\\midrule
+displacement $x$ & charge $Q$ & kinetic energy $\frac12mv^2$ & magnetic energy $\frac12LI^2$\\[2pt]
+velocity $v$ & current $I$ & potential energy $\frac12kx^2$ & electric energy $\frac{Q^2}{2C}$\\[2pt]
+mass $m$ & inductance $L$ & friction loss $bv^2$ & heat $RI^2$\\[2pt]
+spring $k$ & $1/C$ & $\omega_0=\sqrt{k/m}$ & $\omega_0=1/\sqrt{LC}$\\[2pt]
+friction $b$ & resistance $R$ & $\gamma=b/(2m)$ & $\gamma=R/(2L)$\\[2pt]
+force $F$ & source $\mathcal E$ & quality $\sqrt{km}/b$ & $\mathcal Q=\frac1R\sqrt{L/C}$\\\bottomrule
+\end{tabular}
+\caption{A dictionary between mechanics and circuits. (We write $\mathcal Q$ for the quality factor, because $Q$ is the charge.)}\label{tab:109dict}
+\end{table}
+
+\begin{theorem}{Oscillating circuit}\label{thm:109LC}\index{oscillating circuit}\index{LC circuit}
+Let $L$, $C>0$ and $R\ge0$ be in series, $\omega_0=\frac1{\sqrt{LC}}$ and $\gamma=\frac R{2L}$. For $R<2\sqrt{L/C}$ the circuit oscillates, $Q(t)=Q_0\,e^{-\gamma t}\cos(\omega_dt+\varphi)$ with $\omega_d=\sqrt{\omega_0^2-\gamma^2}$. For $R\ge2\sqrt{L/C}$ the charge dies out without swinging. With $R=0$ the energy $\frac{Q^2}{2C}+\frac12LI^2$ is constant.
+\end{theorem}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,baseline=(b.base),coil/.style={mbblue,line width=1pt,decorate,decoration={coil,aspect=0.55,segment length=2.6mm,amplitude=1.7mm}}]
+\node(b)at(0,-0.5){};
+\draw[main](0,1.12)--(0,0)--(3.0,0)--(3.0,0.4)(3.0,2.1)--(3.0,2.5)--(0,2.5)--(0,1.38);
+\draw[coil](3.0,2.1)--(3.0,0.4);
+\draw[line width=1.6pt,mbblue](-0.4,1.38)--(0.4,1.38)(-0.4,1.12)--(0.4,1.12);\node[anchor=east]at(-0.45,1.25){$C$};\node[anchor=west]at(3.3,1.25){$L$};
+\draw[main,fill=white](1.0,2.34)rectangle(2.0,2.66);\node[anchor=south]at(1.5,2.7){$R$};
+\node[anchor=west]at(0.1,1.68){$Q$};\node[anchor=west]at(0.1,0.84){$-Q$};
+\draw[-latex,line width=1.3pt,black!65](1.1,0)--(1.9,0);\node[anchor=north]at(1.5,-0.05){$I$};
+\end{tikzpicture}\hspace{5mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=9.6cm,height=3.9cm,xmin=0,xmax=3.35,ymin=-1.15,ymax=1.35,xlabel={$t/T_0$},ylabel={},xtick={1,2,3},ytick={-1,1},samples=200,xticklabel style={fill=white,inner sep=1pt}]
+\addplot[helper]coordinates{(0,0)(3.2,0)};\addplot[main,line width=1.2pt,domain=0:3.15]{exp(-0.22*x)*cos(360*x)};
+\addplot[other,densely dashed,domain=0:3.15]{-exp(-0.22*x)*sin(360*x)};
+\node[font=\small,anchor=west,mbblue]at(axis cs:0.07,1.12){voltage at $C$};
+\node[font=\small,anchor=west]at(axis cs:1.62,1.12){current (dashed)};\draw[black!60](axis cs:1.85,0.98)--(axis cs:1.76,0.7);
+\end{axis}
+\end{tikzpicture}
+\caption{When the capacitor is empty, the current is strongest. A small resistance makes the swing die out.}\label{fig:109LC}
+\end{figure}
+
+\begin{example}{A car at the traffic light}\label{ex:109loop}\index{traffic light sensor}
+A few turns of wire lie under the road in front of a traffic light. With the cable they have 100~\textmu H, and they form an oscillating circuit with a capacitor of 22~nF. A car stops above, and eddy currents in its metal lower the inductance by 3\%. How does the frequency change? Find the quality factor for a resistance of $0.50~\Omega$.
+
+\solution
+\step{Empty road} $f_0=\frac1{2\pi\sqrt{100\cdot10^{-6}\cdot22\cdot10^{-9}}}\approx107.3$~kHz.
+
+\step{With a car} $f_0$ is proportional to $\frac1{\sqrt L}$, and $\frac1{\sqrt{0.97}}\approx1.0153$. The frequency goes up to 108.9~kHz. A counter notices this difference of 1.6~kHz within milliseconds.
+
+\step{Quality} $\mathcal Q=\frac1{0.50}\sqrt{\frac{100\cdot10^{-6}}{22\cdot10^{-9}}}\approx135$. Left alone, the swing falls to 37\% after $\frac{\mathcal Q}\pi\approx43$ periods.
+\end{example}
+
+An amplifier gives back in each period what the resistance takes, so the swing goes on. Metal detectors work like the loop in the road.
+
+\quickq{You want to halve the frequency of an oscillating circuit by changing only the capacitor. What do you do? What happens to $\mathcal Q$, with the same $L$ and $R$?}
+
+\section{Phasors}
+
+\keyidea{Describe each alternating voltage and current by one complex number, its amplitude and phase. Then coils and capacitors obey Ohm's law with imaginary resistances, and the methods of Chapter~5 still work.}
+
+Now a source with $V_0\cos\omega t$ drives a circuit. By Volume~8, Chapter~9 all currents and voltages oscillate with the same $\omega$ once the start has died out. What is left to find is how large they are and by how much they are shifted.
+
+\begin{definition}{Phasor and impedance}\label{def:109Z}
+The \term{phasor} of $V(t)=V_0\cos(\omega t+\alpha)$ is the complex number $\hat V=V_0e^{i\alpha}$, so that $V(t)$ is the real part of $\hat Ve^{i\omega t}$. The \term{impedance} of a part (or of a network with two ends and no sources) is the ratio $Z=\hat V/\hat I$ of the phasors of its voltage and its current, in ohms. $|Z|$ is the ratio of the amplitudes. The angle $\varphi$ of $Z$ says by how much the voltage is ahead of the current.
+\end{definition}
+
+(Engineers write $j$ for $i$.) Think of an arrow that turns with $\omega$, photographed at $t=0$.
+
+\begin{theorem}{Impedances}\label{thm:109Z}\index{impedance!of coil and capacitor}\index{Kirchhoff's rules!for phasors}
+A resistor, a coil and a capacitor have the impedances
+\[Z_R=R,\qquad Z_L=i\omega L,\qquad Z_C=\frac1{i\omega C}=-\frac i{\omega C}.\]
+In the steady state Kirchhoff's rules hold for the phasors. So impedances in series are added, in parallel $\frac1Z=\frac1{Z_1}+\frac1{Z_2}$, and the node equations and Thévenin's theorem of Chapter~5 hold with $Z$ in place of $R$.
+\end{theorem}
+\begin{proof}
+A derivative of $\hat Ie^{i\omega t}$ brings the factor $i\omega$. From $V=L\frac{dI}{dt}$ we get $\hat V=i\omega L\hat I$, and from $I=C\frac{dV}{dt}$ we get $\hat I=i\omega C\hat V$. A sum of voltages or currents is 0 at all times exactly when the sum of their phasors is 0, because $\hat Se^{i\omega t}$ has a real part of 0 at all times only for $\hat S=0$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\foreach\x/\t/\dx/\dy in{0/{resistor: in step}/1.55/0,3.5/{coil: $V$ is $90\dg$ ahead}/0/1.45,7.2/{capacitor: $90\dg$ behind}/0/-1.05}{\begin{scope}[xshift=\x cm]
+\draw[black!40](-0.4,0)--(1.9,0)(0,-1.1)--(0,1.6);
+\draw[-{Latex[length=2.4mm]},line width=1.5pt,mbblue](0,0)--(\dx,\dy);
+\draw[-{Latex[length=2.4mm]},line width=1.5pt,black!60](0,0)--(1.0,0);
+\node[anchor=south]at(0.75,0.03){$\hat I$};\node at(0.75,-1.55){\t};\end{scope}}
+\node[anchor=north,mbblue]at(1.45,-0.05){$\hat V$};\node[anchor=west,mbblue]at(3.6,1.3){$\hat V$};\node[anchor=west,mbblue]at(7.3,-0.85){$\hat V$};
+\begin{scope}[xshift=11.0cm]
+\draw[black!40](-0.3,0)--(2.4,0);
+\draw[-{Latex[length=2.2mm]},line width=1.2pt,black](0,0)--(1.8,0)node[pos=0.5,below]{$R$};
+\draw[-{Latex[length=2.2mm]},line width=1.2pt,black](1.8,0)--(1.8,1.35);\node[anchor=west,align=left]at(1.85,0.75){$\omega L-\frac1{\omega C}$};
+\draw[-{Latex[length=2.4mm]},line width=1.5pt,mbblue](0,0)--(1.8,1.35);\node[mbblue,anchor=south east]at(0.95,0.72){$|Z|$};
+\draw[mbblue](0.55,0)arc(0:36.87:0.55);\node at(0.78,0.24){$\varphi$};
+\node at(1.1,-1.55){all three in series};
+\end{scope}
+\end{tikzpicture}
+\caption{The phasors of current and voltage for the three parts, and the impedance of a series circuit.}\label{fig:109phasor}
+\end{figure}
+
+A coil lets slow currents pass and blocks fast ones. A capacitor blocks steady current and lets fast currents pass.
+
+\begin{mistake}
+Adding amplitudes. With 30~V across a resistor and 40~V across a coil in series, the source has 50~V and not 70~V, because the two peaks come at different moments. Add the phasors, $30+40i$, and take the absolute value at the end.
+\end{mistake}
+
+\textbf{Filters.} A voltage divider from impedances treats each frequency differently. Put $R$ and $C$ in series and take the output across $C$:
+\[\frac{\hat V_{\text{out}}}{\hat V_{\text{in}}}=\frac{Z_C}{R+Z_C}=\frac1{1+i\omega RC},\qquad\text{with the absolute value }\frac1{\sqrt{1+(\omega RC)^2}}.\]
+This is a \term[filter!low-pass]{low-pass filter}. Below the \term{cutoff frequency} $f_c=\frac1{2\pi RC}$ almost everything passes, and far above it the output falls like $\frac{f_c}f$. At $f_c$ itself it is $\frac1{\sqrt2}\approx71\%$. Take the output across $R$ in its place, and you have a \term[filter!high-pass]{high-pass filter}.
+
+\begin{example}{Hum in a sensor}\label{ex:109hum}\index{hum}
+A thermometer sends a voltage that changes slowly, at most like 0.5~Hz. The cable picks up a hum of 60~Hz from the wires in the walls. You add a low-pass filter with 10~k$\Omega$ and 4.7~\textmu F. What is left of the signal and of the hum?
+
+\solution
+\step{Cutoff} $f_c=\frac1{2\pi\cdot10^4\cdot4.7\cdot10^{-6}}\approx3.4$~Hz.
+
+\step{Output} At 0.5~Hz: $\frac1{\sqrt{1+(0.5/3.39)^2}}\approx0.99$. At 60~Hz: $\frac1{\sqrt{1+(60/3.39)^2}}\approx0.056$, so only 6\% of the hum is left. The price is that the display is late by about $RC\approx0.05$~s.
+\end{example}
+
+\begin{theorem}{Series resonance}\label{thm:109res}\index{resonance!in a circuit}\index{radio!tuning}
+A resistor $R>0$, a coil $L$ and a capacitor $C$ are in series with a source of the amplitude $V_0$. The amplitude of the current is
+\[I_0=\frac{V_0}{|Z|}=\frac{V_0}{\sqrt{R^2+\left(\omega L-\dfrac1{\omega C}\right)^2}}.\]
+It is greatest at $\omega_0=\frac1{\sqrt{LC}}$, with the value $\frac{V_0}R$. It is $\frac1{\sqrt2}$ of this at two values of $\omega$ that lie $\frac RL=\frac{\omega_0}{\mathcal Q}$ apart. At $\omega_0$ the voltages across $L$ and across $C$ have the amplitude $\mathcal QV_0$ each, and they cancel.
+\end{theorem}
+\begin{proof}
+At $\omega_0$ the bracket is 0. The width is that of the power resonance in Volume~8, Chapter~9, since the power is proportional to $I_0^2$, and $2\gamma=\frac RL$. The coil has $\omega_0L\cdot\frac{V_0}R=\frac1R\sqrt{\frac LC}\,V_0$, and so has the capacitor, with the opposite sign.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,xmode=log,grid=major,width=6.9cm,height=4.4cm,xmin=0.01,xmax=150,ymin=0,ymax=1.12,xlabel={$f/f_c$},ylabel={output},xtick={0.01,0.1,1,10,100},xticklabels={0.01,0.1,1,10,100},ytick={0.5,0.707,1},yticklabels={0.5,0.71,1},samples=120]
+\addplot[main,line width=1.2pt,domain=0.01:100]{1/sqrt(1+x^2)};\addplot[other,densely dashed,domain=0.01:100]{x/sqrt(1+x^2)};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:0.013,0.86){low-pass};\node[font=\small,anchor=east,fill=white,inner sep=1pt]at(axis cs:95,0.86){high-pass};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=6.9cm,height=4.4cm,xmin=0,xmax=2.3,ymin=0,ymax=1.15,xlabel={$\omega/\omega_0$},ylabel={$RI_0/V_0$},xtick={0.5,1,1.5,2},ytick={0.5,1},samples=220]
+\addplot[main,line width=1.2pt,domain=0.02:2.2]{1/sqrt(1+400*(x-1/x)^2)};
+\addplot[black,semithick,domain=0.02:2.2]{1/sqrt(1+9*(x-1/x)^2)};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:1.12,0.96){$\mathcal Q=20$};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:1.45,0.55){$\mathcal Q=3$};\draw[black!60](axis cs:1.45,0.52)--(axis cs:1.3,0.55);
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the two simplest filters, with a logarithmic scale for the frequency. Right: the current in a series circuit near its resonance.}\label{fig:109filter}
+\end{figure}
+
+So a circuit with a high $\mathcal Q$ picks one frequency out of many. AM radio stations in the Americas lie 10~kHz apart. For a station at 1,000~kHz a receiver needs $\mathcal Q\approx100$, for example 200~\textmu H with 127~pF and $12.6~\Omega$.
+
+\quickq{$R=30~\Omega$, a coil with $\omega L=70~\Omega$ and a capacitor with $\frac1{\omega C}=30~\Omega$ are in series on a source with the amplitude 100~V. Find $Z$, the amplitude of the current and the phase angle.}
+
+\section{Power}
+
+\keyidea{Only the part of the current that is in step with the voltage brings energy. The average power is $V_{\text{rms}}I_{\text{rms}}\cos\varphi$. Coils and capacitors borrow energy and give it back.}
+
+A resistor turns $\frac{V^2}R$ into heat, so on average the mean of $V^2$ counts. The \term{rms value}\index{effective value|see{rms value}} of a voltage with the period $T$ is the root of this mean, $V_{\text{rms}}=\sqrt{\frac1T\int_0^TV^2\,dt}$. For a cosine the mean of the square is $\frac12$, so $V_{\text{rms}}=\frac{V_0}{\sqrt2}$, and the same holds for currents. The ``120~V'' of a socket and the values on a multimeter are rms values.
+
+\begin{theorem}{Average power}\label{thm:109P}\index{power!of alternating current}\index{power factor}
+A network has the voltage $V_0\cos\omega t$ and the current $I_0\cos(\omega t-\varphi)$. On average over a period it takes the power $\overline P=\frac12V_0I_0\cos\varphi=V_{\text{rms}}I_{\text{rms}}\cos\varphi$. The number $\cos\varphi$ is called the \emph{power factor}. An ideal coil or capacitor has $\varphi=\pm90\dg$ and takes no power on average.
+\end{theorem}
+\begin{proof}
+$\cos\omega t\cos(\omega t-\varphi)=\frac12\cos\varphi+\frac12\cos(2\omega t-\varphi)$. The last term averages to 0.
+\end{proof}
+
+The power swings around its average with \emph{twice} the frequency of the voltage. For $\varphi\ne0$ it is negative during a part of each period, and energy flows back to the source.
+
+\begin{example}{A motor with a poor power factor}\label{ex:109motor}\index{power factor!correction}
+A motor works on 120~V at 60~Hz and takes 1.20~kW with $\cos\varphi=0.70$. Its coils make the current lag behind. Which capacitor in parallel brings the power factor to 1, and how does this change the heat in the wires of the building?
+
+\solution
+\step{Current} $I_{\text{rms}}=\frac{1{,}200}{120\cdot0.70}\approx14.3$~A. In step with the voltage are $14.3\cdot0.70=10.0$~A. The other part, $14.3\sin\varphi=10.2$~A, is $90\dg$ behind.
+
+\step{Capacitor} Its current is $90\dg$ ahead and must cancel this part: $\omega C\cdot120=10.2$, so $C=\frac{10.2}{2\pi\cdot60\cdot120}\approx225$~\textmu F.
+
+\step{Wires} The current falls from 14.3 to 10.0~A, so the loss $RI^2$ falls to 49\%. That is why power companies charge large customers extra for a small power factor.
+\end{example}
+
+\textbf{From alternating to steady.} Phones need a steady voltage. Four diodes in a \term{rectifier} turn every second half of the wave over, but the voltage still falls to 0 twice in each period. Chapter~5 has the cure: a capacitor feeds the load until the next peak.
+
+\begin{property}{Smoothing}\label{prop:109smooth}\index{capacitor!smoothing}\index{ripple}
+A rectified voltage of the frequency $f$ charges a capacitor $C$, and a load draws the steady current $I$ from it. If $C$ is large enough, the voltage falls between two peaks by a little less than $\Delta V=\frac I{2fC}$. This variation is called the \emph{ripple}.
+\end{property}
+\begin{proof}
+Two peaks are $\frac1{2f}$ apart. Shortly after a peak the source falls faster than the capacitor. Then the diodes block, and the capacitor alone delivers $I\,\Delta t=C\,\Delta V$ until the source has come up again, shortly before the next peak.
+\end{proof}
+
+\begin{minipage}[t]{0.50\textwidth}\setlength{\parskip}{0.6em}With $1{,}000$~\textmu F, 60~Hz and a load of 100~mA the ripple is at most $\frac{0.1}{120\cdot10^{-3}}\approx0.83$~V. A regulator, such as the one in this volume's project, removes the rest. A modern charger first rectifies the voltage of the socket and then chops it up again about 100,000 times a second. There 0.6~\textmu F do the work of 1,000~\textmu F at 60~Hz, and the transformer shrinks as well.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering\vspace{-3mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=7.2cm,height=4.0cm,xmin=0,xmax=1.75,ymin=0,ymax=1.35,xtick={0.5,1,1.5},xticklabels={$\frac T2$,$T$,$\frac{3T}2$},ytick={1},yticklabels={$V_0$},xlabel={$t$},ylabel={voltage},samples=240]
+\addplot[black!55,semithick,domain=0:1.65]{abs(cos(360*x))};
+\foreach\a in{0,0.5,1}{\edef\tmp{\noexpand\addplot[main,line width=1.3pt,domain=\a:\a+0.5]{max(abs(cos(360*x)),1-0.36*(x-\a-0.0087))};}\tmp}
+\addplot[main,line width=1.3pt,domain=1.5:1.65]{max(abs(cos(360*x)),1-0.36*(x-1.5087))};
+\node[font=\small,mbblue]at(axis cs:0.76,1.12){with capacitor};\node[font=\small,fill=white,inner sep=1pt]at(axis cs:0.5,0.3){without};
+\end{axis}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{Smoothing a rectified voltage.}\label{fig:109smooth}
+\end{minipage}
+
+\textbf{Safety.}\index{safety!with mains voltage} Mains voltage kills. Do experiments with alternating current only behind a certified adapter with a low output voltage, and never open the adapter. Its capacitor can stay charged after you have pulled the plug.
+
+\quickq{A coil without resistance and a heater both draw 5~A (rms) from 120~V. What does each take on average? What flows in the supply wire if both run in parallel?}
+
+\section{Transformers}
+
+\keyidea{Two coils around the same flux have voltages in the ratio of their turns and currents in the opposite ratio. A line with a hundred times the voltage loses a ten-thousandth of the power.}
+
+\begin{theorem}{Ideal transformer}\label{thm:109trafo}\index{transformer!ideal}
+Two coils with $N_1$ and $N_2$ turns sit on an iron core that leads the whole flux through every turn of both. Their wires have no resistance. The first is on an alternating voltage, the second feeds a load $Z$. Then
+\[\frac{V_2}{V_1}=\frac{N_2}{N_1}\quad\text{at all times,}\qquad\frac{I_2}{I_1}\approx\frac{N_1}{N_2},\qquad\frac{\hat V_1}{\hat I_1}\approx\left(\frac{N_1}{N_2}\right)^2Z.\]
+The last two become exact as $\omega L_1$ grows large compared with $(N_1/N_2)^2|Z|$.
+\end{theorem}
+\begin{proof}
+Let $\Phi$ be the flux through one turn. Every turn has the voltage $\dot\Phi$, so $V_1=N_1\dot\Phi$ and $V_2=N_2\dot\Phi$. The current $I_1$ and the current $-I_2$, which leaves the second coil, make the flux together: $\Phi=a(N_1I_1-N_2I_2)$ with a constant $a$, and $L_1=aN_1^2$. So $N_1\hat I_1-N_2\hat I_2=\frac{\hat V_1}{i\omega aN_1}$. Divide by $N_1$: besides $\frac{N_2}{N_1}\hat I_2$ the first coil draws only the small current $\frac{\hat V_1}{i\omega L_1}$, which magnetizes the core. The last formula follows from $\hat V_2=Z\hat I_2$.
+\end{proof}
+
+By the third rule a loudspeaker of $8~\Omega$ behind a transformer with $N_1:N_2=20:1$ looks like $3{,}200~\Omega$ to an amplifier (Problem~22). Real transformers lose energy in the wires and in the iron (Problem~17). Transformers for a street reach an efficiency of 98 to 99\%. With a steady voltage the iron saturates, and the coil burns out.
+
+\begin{minipage}[t]{0.55\textwidth}\setlength{\parskip}{0.6em}\textbf{Three phases.}\index{three-phase current} A power plant sends three voltages, $V_0\cos\left(\omega t-\frac{2\pi k}3\right)$ with $k=0,1,2$. Their phasors are $V_0$ times the cube roots of 1, and these add to 0 (Volume~4, Chapter~11). So with three equal loads the currents add to 0, and three wires without a return do the work of six.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\centering\vspace{-2mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=6.6cm,axis x line=bottom,axis y line=left,height=3.9cm,xmin=0,xmax=1.35,ymin=-1.1,ymax=1.35,xtick={0.3333,0.6667,1},xticklabels={$\frac T3$,$\frac{2T}3$,$T$},xticklabel style={fill=white,inner sep=0.6pt},ytick={-1,1},yticklabels={$-V_0$,$V_0$},xlabel={$t$},ylabel={},samples=140]
+\addplot[main,line width=1.2pt,domain=0:1.25]{cos(360*x)};\addplot[other,domain=0:1.25]{cos(360*x-120)};\addplot[black!60,semithick,densely dashed,domain=0:1.25]{cos(360*x-240)};
+\node[font=\small,mbblue]at(axis cs:1.0,1.2){$k=0$};\node[font=\small]at(axis cs:0.36,1.2){$k=1$};\node[font=\small]at(axis cs:0.69,1.2){$k=2$};
+\end{axis}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{A three-phase voltage.}\label{fig:109three}
+\end{minipage}
+
+With three resistors $R$ the total power is constant, $\frac{3V_0^2}{2R}$, because the terms with $2\omega t$ cancel in the same way. Two of the roots have the distance $\sqrt3$, so 230~V for each phase means $\sqrt3\cdot230\approx400$~V between two wires. Three phases also make a field that turns and drags the rotor of an induction motor along (Problem~24 and Chapter~8).
+
+\begin{theorem}{Loss on a line}\label{thm:109line}\index{power line!loss}
+Three wires with the resistance $R$ each carry the power $\overline P$ to a load with the power factor $\cos\varphi$. The voltage between two wires at the load has the rms value $V$. Then the wires lose $P_{\text{loss}}=R\left(\frac{\overline P}{V\cos\varphi}\right)^2$.
+\end{theorem}
+\begin{proof}
+Put $I_{\text{rms}}$ from $\overline P=3\cdot\frac V{\sqrt3}\cdot I_{\text{rms}}\cos\varphi$ into $3RI_{\text{rms}}^2$.
+\end{proof}
+
+\begin{example}{How much aluminum?}\label{ex:109line}\index{power line!metal needed}
+A power plant sends 1,000~MW over 300~km, and 3\% may be lost. How thick and how heavy must the three aluminum wires be at 500~kV, and at the 20~kV of the generator? ($\cos\varphi=1$, $\varrho=2.82\cdot10^{-8}~\Omega\,$m, 2,700~kg/m$^3$.)
+
+\solution
+\step{At 500 kV} $R=0.03\,\frac{V^2}{\overline P}=\frac{0.03\cdot(5\cdot10^5)^2}{10^9}=7.5~\Omega$ for each wire. That means $A=\frac{\varrho\ell}R=\frac{2.82\cdot10^{-8}\cdot3\cdot10^5}{7.5}\approx1.13\cdot10^{-3}$~m$^2$, or 1,130~mm$^2$. All three weigh $3A\ell\cdot2{,}700\approx2.7\cdot10^6$~kg. The current is $\frac{10^9}{\sqrt3\cdot5\cdot10^5}\approx1{,}150$~A.
+
+\step{At 20 kV} The voltage is 25 times smaller, so $R$ must be 625 times smaller and $A$ 625 times larger: 0.71~m$^2$, a rod 95~cm thick. The mass would be 1.7~million tons.
+\end{example}
+
+Why not a million volts everywhere? The field at a wire must stay below the 3~MV/m that air can stand, and insulators, towers and transformers grow with the voltage. Alternating current must also charge and discharge the line itself, a long capacitor (Problem~20). So steady current is better for sea cables and very long lines, such as one of 3,300~km in China.
+
+\quickq{20~MW flow at 110~kV through wires of $5~\Omega$. Find the loss for $\cos\varphi=1$ and 0.8.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+inductance & $\Phi=LI$, $\ V_L=L\frac{dI}{dt}$. Solenoid: $L\approx\mu_0N^2A/\ell$. The current of a coil can't jump. $\tau=L/R$.\\[4pt]
+energy & $\frac12LI^2$ in a coil, $\frac{B^2}{2\mu_0}$ per volume in the field. $M^2\le L_1L_2$.\\[4pt]
+oscillating circuit & Like a spring with $m\to L$, $b\to R$, $k\to\frac1C$. $\omega_0=\frac1{\sqrt{LC}}$, $\mathcal Q=\frac1R\sqrt{L/C}$.\\[4pt]
+phasors & $\hat V=Z\hat I$ with $Z_R=R$, $Z_L=i\omega L$, $Z_C=\frac1{i\omega C}$. All rules of Chapter~5 hold.\\[4pt]
+filters, resonance & Low-pass: $\frac1{1+i\omega RC}$, $f_c=\frac1{2\pi RC}$. Series circuit: greatest current at $\omega_0$, width $R/L$.\\[4pt]
+power & $\overline P=V_{\text{rms}}I_{\text{rms}}\cos\varphi$. For a cosine $V_{\text{rms}}=V_0/\sqrt2$. Ripple of a rectifier: at most $I/(2fC)$.\\[4pt]
+transformer & $\frac{V_2}{V_1}=\frac{N_2}{N_1}$, $\frac{I_2}{I_1}\approx\frac{N_1}{N_2}$. A load $Z$ looks like $\left(\frac{N_1}{N_2}\right)^2Z$.\\[4pt]
+power lines & Loss $R\left(\frac{\overline P}{V\cos\varphi}\right)^2$. Three phases: the sum is 0, the power is constant, $\sqrt3$ between wires.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+Values for sockets, adapters and lines are rms values. Problems about mains voltage are for paper only.
+
+\problemgroup{Check the ideas}
+
+\begin{problem}A solenoid has 1,200 turns, a radius of 2.0~cm and a length of 20~cm. Find (a) $L$, (b) the voltage that it makes and the energy that it gives off when the current falls evenly from 2.0~A to 0 in 5.0~ms, (c) $L$ with half as many turns on the same length.\end{problem}
+
+\begin{problem}The coil of a relay has 0.80~H and $160~\Omega$ and is connected to 12~V. The relay closes its contact when the current reaches 50~mA. Find (a) the final current, $\tau$ and the slope $\frac{dI}{dt}$ at the start, (b) the time when the contact closes, (c) the energy stored at the end.\end{problem}
+
+\begin{problem}A capacitor of 470~nF is charged to 12~V and connected to a coil of 2.2~mH without resistance. Find the frequency, the energy, the greatest current, and the time when the current is greatest for the first time.\end{problem}
+
+\begin{problem}A resistor of $100~\Omega$, a coil of 10~mH and a capacitor of 1.0~\textmu F are in series. (a) Find $Z$, $|Z|$ and $\varphi$ at 60~Hz and at 6.0~kHz. Which part decides in each case? (b) At which frequency is $|Z|$ smallest, and how small?\end{problem}
+
+\Needspace{12\baselineskip}\begin{problem}The graph shows the voltage of a device in V (solid) and 10 times its current in A (dashed).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=11.5cm,height=3.7cm,xmin=0,xmax=33,ymin=-46,ymax=50,axis x line=bottom,axis y line=left,xtick={5,10,15,20,25,30},ytick={-40,-20,0,20,40},xlabel={$t$ (ms)},ylabel={},samples=160]
+\addplot[main,line width=1.2pt,domain=0:32]{40*cos(18*x)};\addplot[other,densely dashed,domain=0:32]{20*cos(18*x-45)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{parts}\item Find the frequency, both amplitudes and the phase angle. Which one is ahead? \item Find $|Z|$, $Z$ and the average power. \item Which two parts in series would act like this device?\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item At a steady current an ideal coil has no voltage. \item Twice as many turns on the same length and width double the inductance. \item In a series circuit at resonance the source notices only the resistance. \item An alternating voltage of 12~V never gets above 12~V. \item A transformer that raises the voltage also raises the power.\end{parts}\end{problem}
+
+\begin{problem}A transformer in an adapter turns 120~V into 9.0~V. Its first coil has 800 turns, and the load is a resistor of $6.0~\Omega$. (a) How many turns has the second coil? Find both currents. (b) Which resistance does the socket ``see''?\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}(The antenna cable.)\index{coaxial cable} In a coaxial cable the current runs out on the surface of the core with the radius $a$ and back on the inside of the shield with the radius $b$.
+\begin{parts}\item Show that a piece of the length $\ell$ has $L=\frac{\mu_0\ell}{2\pi}\ln\frac ba$. Calculate it once with the flux between core and shield, and once with the energy density. \item Use the capacitance from Chapter~4, with a plastic of $\varepsilon_r$ in between, and calculate $\frac{\ell}{\sqrt{LC}}$. What do you notice for $\varepsilon_r=1$? \item Find $\frac L\ell$, $\frac C\ell$ and $\sqrt{\frac LC}$ for $a=0.50$~mm, $b=1.75$~mm and $\varepsilon_r=2.25$.\end{parts}\end{problem}
+
+\begin{problem}In Chapter~7 an iron pole with the field $B$ pulls a piece of iron with $\frac{B^2}{2\mu_0}$ per area.
+\begin{parts}\item Derive this from the energy: pull an iron plate away from a pole of the area $A$ by a tiny distance $dx$, with $B$ unchanged. How much new field energy arises in the gap? \item Charged plates in air pull each other with at most about 40~Pa (Chapter~4). Compare this with a pole at 1.2~T. What force does each give on 20~cm$^2$?\end{parts}\end{problem}
+
+\begin{problem}A circuit with $L=5.0$~mH, $C=10$~nF and $R=20~\Omega$ is excited by a short pulse. (a) Find $f_0$ and $\mathcal Q$. After how many swings and after what time has the amplitude fallen to 37\%? (b) Which $R$ would just prevent any swinging? (c) Which $L$ and $C$ make the swing last twice as long, with the same frequency and the same $R$?\end{problem}
+
+\begin{problem}(Two loudspeakers in one box.)\index{loudspeaker} A woofer with a coil $L$ in series and a tweeter with a capacitor $C$ in series are connected in parallel to an amplifier. Both act like resistors of $8.0~\Omega$.
+\begin{parts}\item Choose $L$ and $C$ so that both branches have their cutoff at 2.5~kHz. \item What fraction of the voltage do both get at 0.25, 2.5 and 25~kHz? \item Show that the amplifier sees $8.0~\Omega$ at \emph{every} frequency.\end{parts}\end{problem}
+
+\begin{problem}A motor takes 8.0~A from 230~V at 50~Hz, with an average power of 1.30~kW.
+\begin{parts}\item Find the power factor. Which $R$ and which $L$ in series would act like the motor? \item Which capacitor in parallel raises the power factor to 0.95? Which current flows in the supply wire then, and to what fraction does the loss in this wire fall?\end{parts}\end{problem}
+
+\begin{problem}A supply feeds a load of $50~\Omega$ through a coil of 1.0~mH. A capacitor of 100~\textmu F is parallel to the load.
+\begin{parts}\item Show that $\frac{\hat V_{\text{out}}}{\hat V_{\text{in}}}=\frac1{1-\omega^2LC+i\omega L/R}$. What happens to a steady voltage? \item What does the filter do to a ripple of 120~Hz, and to one of 100~kHz? \item At which frequency would a ripple be made much larger? By which factor?\end{parts}\end{problem}
+
+\begin{problem}An adapter contains a transformer that gives 9.0~V at 60~Hz, a rectifier with four diodes, and a smoothing capacitor. The current always passes two diodes, and each takes 0.7~V. The load draws 250~mA.
+\begin{parts}\item To what voltage is the capacitor charged? Which $C$ keeps it above 9.5~V? \item You take 1,500~\textmu F. How low does the voltage fall at most? And if half of the rectifier fails, so that only every second peak arrives? \item A regulator behind it gives 5.0~V and passes the whole current. About how much power does it turn into heat?\end{parts}\end{problem}
+
+\begin{problem}A village needs 400~kW, with $\cos\varphi=1$. The line from the next town has three aluminum wires with 50~mm$^2$ each and is 5.0~km long.
+\begin{parts}\item Find the resistance of a wire, and the current and the loss at 22.9~kV. \item To save the transformers, somebody wants to feed the line with 400~V. What is the largest power that could arrive at all? (Use the real source of Chapter~5 for each phase.)\end{parts}\end{problem}
+
+\begin{problem}The three phases of a building have 120~V each against the middle point.
+\begin{parts}\item An oven has three heating elements of $24~\Omega$. Find its power if each hangs between a phase and the middle, and if each hangs between two phases. \item Three groups of lamps, one on each phase, take 10~A, 10~A and 4~A, all in step with their voltages. Which current flows in the middle wire?\end{parts}\end{problem}
+
+\begin{problem}(A real transformer.)\index{transformer!losses} A transformer for a street can deliver 50~kW. Its iron core turns 120~W into heat all day and night, whether anybody uses power or not. At full load its windings lose another 600~W. Let all loads have $\cos\varphi=1$.
+\begin{parts}\item Why does the loss in the windings grow with the square of the delivered power? Find the efficiency at 50~kW and at 5~kW. \item At which power is the efficiency greatest, and how large is it? \item What causes the loss in the iron, and how do builders keep it small? How much energy does it cost in a year?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(Python.) Simulate a rectifier with ideal diodes, a capacitor $C$ and a load $R=120~\Omega$. The source has the amplitude 12~V at 60~Hz.
+\begin{parts}\item In small time steps $\Delta t$: if $|V_0\cos\omega t|$ is above the voltage $v$ of the capacitor, set $v$ to it. If not, let $v$ fall by $\frac v{RC}\,\Delta t$. Plot $v$ for 100, 470, 1,000 and 4,700~\textmu F. \item Compare the ripple with $\frac I{2fC}$. When is the formula good? \item The source delivers $C\dot v+\frac vR$ while the diodes conduct. How large is the peak of this current for 1,000~\textmu F, compared with the current of the load? What is the price of a very large capacitor?\end{parts}\end{problem}
+
+\begin{problem}(Observation.) Film some lamps in slow motion with a phone, at 240 pictures a second: LED lamps, an old filament lamp if you have one, a lamp that runs on a battery, and a screen. Never open a lamp or an adapter.
+\begin{parts}\item Which of them flicker? Why does the light of a lamp without a good smoothing capacitor change 120 times a second on a grid with 60~Hz? \item On a grid with 50~Hz, after how many pictures does the pattern repeat? \item Why does a filament flicker less than an LED without a capacitor?\end{parts}\end{problem}
+
+\begin{problem}Explain in a few sentences, with a calculation where it helps.
+\begin{parts}\item A sea cable for alternating current with 220~kV between two wires (50~Hz) has 0.20~\textmu F per kilometer from each wire to the ground. How large is the current that does nothing but charge the cable, for each kilometer? At which length does it use up the 1,000~A that the wires can carry? Why doesn't a steady voltage have this problem? \item A steady voltage and an alternating one have the same rms value. Which one is easier for the insulation of a line, and why? \item So why isn't the whole grid run with steady current?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Power without a wire.)\index{wireless charging} Two equal circuits, each with $L$ and $C$ and no resistance, stand close to each other. Their coils have the coupling coefficient $\kappa$, so $M=\kappa L$. Let $Q_1$ and $Q_2$ be the charges.
+\begin{parts}\item Write down both loop equations. Add and subtract them, and show that there are two normal modes with $\omega_{1,2}=\frac{\omega_0}{\sqrt{1\pm\kappa}}$. \item At first only circuit~1 has energy. When has circuit~2 all of it? Calculate this for $f_0=100$~kHz and $\kappa=0.10$. \item Now each coil has a small resistance. About what fraction of the energy is lost on the way for $\mathcal Q=200$ and for $\mathcal Q=20$? What does a wireless charger need?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Matching.)\index{impedance matching} A source has the amplitude $V_0$ and the inner impedance $Z_s=R_s+iX_s$ with $R_s>0$. It feeds a load $Z=R+iX$.
+\begin{parts}\item Find the average power in the load, and show that it is greatest for $R=R_s$ and $X=-X_s$. How large is it? \item An amplifier has $V_0=80$~V and $R_s=3{,}200~\Omega$, and a loudspeaker has $8.0~\Omega$. Find the power without a transformer. Which transformer is best, and what does it bring? \item Why does no power company match its power plants to the customers in this way?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A circuit that only delays.)\index{phase shifter} A source $\hat V$ feeds two branches: $R$ and then $C$ in one, $C$ and then $R$ in the other. The output is the voltage between the two middle points.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.85]
+\draw[main](0,0)--(0,3)--(5.4,3)(0,0)--(5.4,0)(2.4,3)--(2.4,0)(5.4,3)--(5.4,0);
+\draw[main,fill=white](0,1.5)circle(0.38);\draw[main](-0.2,1.5)sin(-0.1,1.62)cos(0,1.5)sin(0.1,1.38)cos(0.2,1.5);\node[anchor=east]at(-0.45,1.5){$\hat V$};
+\draw[main,fill=white](2.24,1.95)rectangle(2.56,2.75);\node[anchor=east]at(2.15,2.35){$R$};
+\fill[white](2.1,0.68)rectangle(2.7,0.88);\draw[line width=1.5pt,mbblue](2.05,0.88)--(2.75,0.88)(2.05,0.68)--(2.75,0.68);\node[anchor=east]at(2.0,0.78){$C$};
+\fill[white](5.1,2.2)rectangle(5.7,2.4);\draw[line width=1.5pt,mbblue](5.05,2.4)--(5.75,2.4)(5.05,2.2)--(5.75,2.2);\node[anchor=west]at(5.8,2.3){$C$};
+\draw[main,fill=white](5.24,0.35)rectangle(5.56,1.15);\node[anchor=west]at(5.65,0.75){$R$};
+\draw[main](2.4,1.5)--(3.1,1.5)(5.4,1.5)--(4.7,1.5);\fill(2.4,1.5)circle(2pt)(5.4,1.5)circle(2pt);\draw[main,fill=white](3.1,1.5)circle(2pt)(4.7,1.5)circle(2pt);\node at(3.9,1.5){$\hat V_{\text{out}}$};
+\end{tikzpicture}
+\end{center}
+\begin{parts}\item Show that $\hat V_{\text{out}}=\frac{1-ix}{1+ix}\hat V$ with $x=\omega RC$, from the left middle point to the right one. \item Conclude that the output has the same amplitude as the input at every frequency, and is behind by $2\arctan x$. \item Choose $C$ for 60~Hz and $R=10~\text{k}\Omega$ so that the delay is $90\dg$, and so that it is $120\dg$. What could the second one be used for? \item Show that the phasor of the left middle point moves on a half circle when $R$ grows from 0 to $\infty$.\end{parts}\end{starproblem}
+
+\begin{starproblem}(A field that turns.)\index{rotating magnetic field}\index{motor!three-phase} Three coils stand around a point in a plane, turned by $120\dg$ from one to the next. Coil $k$ (with $k=0,1,2$) makes the field $B_0\cos\left(\omega t-\frac{2\pi k}3\right)$ there, in the direction with the angle $\frac{2\pi k}3$. Describe a vector in the plane by the complex number $B_x+iB_y$.
+\begin{parts}\item Show that the total field is $\frac32B_0e^{i\omega t}$. What does this mean? \item What happens if two of the three wires are exchanged? \item A magnet follows the field. How many turns a minute does it make at 50 and at 60~Hz? \item Show that the field of a \emph{single} coil is the sum of two fields that turn in opposite directions. A motor on one phase therefore doesn't start by itself. How can a second coil and a capacitor help?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A resistance without a resistor.)\index{ladder of coils and capacitors} An endless ladder consists of equal steps. Each is a coil $L$ in the upper wire and then a capacitor $C$ across to the lower wire. $Z$ is the impedance between the two wires at the start.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.85,coil/.style={mbblue,line width=1pt,decorate,decoration={coil,aspect=0.55,segment length=2.2mm,amplitude=1.5mm}}]
+\foreach\x in{0,2.6,5.2}{\draw[main](\x,1.8)--(\x+0.5,1.8)(\x+1.7,1.8)--(\x+2.6,1.8)(\x,0)--(\x+2.6,0)(\x+2.2,1.8)--(\x+2.2,1.0)(\x+2.2,0.8)--(\x+2.2,0);\draw[coil](\x+0.5,1.8)--(\x+1.7,1.8);
+\draw[line width=1.5pt,mbblue](\x+1.87,1.0)--(\x+2.53,1.0)(\x+1.87,0.8)--(\x+2.53,0.8);\node[anchor=south]at(\x+1.1,2.05){$L$};\node[anchor=east]at(\x+1.82,0.9){$C$};\fill(\x+2.2,1.8)circle(1.8pt)(\x+2.2,0)circle(1.8pt);}
+\draw[main,fill=white](0,1.8)circle(2pt)(0,0)circle(2pt);\node at(8.4,1.8){$\dots$};\node at(8.4,0){$\dots$};\node[anchor=east]at(-0.15,0.9){$Z$};
+\end{tikzpicture}
+\end{center}
+\begin{parts}\item The ladder looks the same after you cut off the first step. Show that $Z^2-i\omega LZ-\frac LC=0$, and solve for $Z$. (Take the solution whose real part isn't negative.) \item For which $\omega$ does the ladder take up power? How is that possible without any resistor? \item Let $\omega<\frac2{\sqrt{LC}}$. Show that the voltage has the same amplitude at every step, and that for $\omega\ll\frac1{\sqrt{LC}}$ each step delays it by the time $\sqrt{LC}$. \item Cut a cable with 0.25~\textmu H and 100~pF per meter into very short steps. Which $Z$ and which speed do you find? What do you connect at the end of a cable of finite length, if the source is to notice no end?\end{parts}\end{starproblem}
+\countproblems

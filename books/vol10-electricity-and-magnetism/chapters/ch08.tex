@@ -1,0 +1,507 @@
+\chapter{Induction}
+
+\begin{opening}
+Why does a magnet fall slowly through a copper pipe?
+\end{opening}
+
+\bigpicture
+
+Copper isn't magnetic. A magnet at rest in a copper pipe feels nothing. But when it falls, the field changes at every place that it passes, and a changing magnetic field makes an electric field that runs in circles. In the copper this field drives currents around the pipe. They are strong, because copper resists so little. The currents ahead of the magnet repel it, and those behind it pull it back. The faster the magnet, the stronger the currents. So after a few hundredths of a second the push balances the weight, and from then on the magnet sinks at a constant speed, perhaps a few centimeters a second. The energy of the fall becomes heat in the pipe.
+
+One rule covers all of this: the voltage around a closed loop is minus the rate at which the magnetic flux through it changes. There are two quite different reasons for it. If the wire moves, the force $q\,\vc v\times\vc B$ of Chapter~6 pushes its charges along. If the field changes, there is a new kind of electric field, which no charge has made and which has no potential.
+
+Most electric power is made with this rule. It also explains the back voltage of a motor, the brakes of roller coasters, and how a phone is charged without a plug.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[yshift=0.1cm]
+\fill[mbmid!45](-0.95,-2.3)rectangle(0.95,2.3);\fill[white](-0.7,-2.3)rectangle(0.7,2.3);
+\draw[main](-0.95,-2.3)--(-0.95,2.3)(0.95,-2.3)--(0.95,2.3)(-0.7,-2.3)--(-0.7,2.3)(0.7,-2.3)--(0.7,2.3);
+\draw[main,fill=black!12](-0.42,0)rectangle(0.42,0.5);\draw[main,fill=mbblue!25](-0.42,-0.5)rectangle(0.42,0);\node at(0,0.25){\scriptsize S};\node at(0,-0.25){\scriptsize N};
+\foreach\y in{-1.0,-1.45}{\draw[helper](0.82,\y)arc(0:180:0.82 and 0.2);\draw[main,line width=1.2pt,postaction={decorate,decoration={markings,mark=at position 0.62 with{\arrow{latex}}}}](-0.82,\y)arc(180:360:0.82 and 0.2);}
+\foreach\y in{1.0,1.45}{\draw[helper](0.82,\y)arc(0:180:0.82 and 0.2);\draw[main,line width=1.2pt,postaction={decorate,decoration={markings,mark=at position 0.62 with{\arrow{latex}}}}](0.82,\y)arc(0:-180:0.82 and 0.2);}
+\draw[-latex,line width=1.4pt,black!65](-1.3,0.35)--(-1.3,-0.45)node[midway,anchor=east]{$\vc v$};
+\node[anchor=west]at(1.05,1.25){pulls back};\node[anchor=west]at(1.05,-1.2){repels};
+\end{scope}
+\begin{scope}[xshift=4.75cm,mapbox/.append style={inner sep=1.5mm}]
+\node[mapbox,fill=mbtint,text width=21mm](a)at(0,0){\textbf{Flux rule}\\[4pt]$\mathcal E=-\dfrac{d\Phi_B}{dt}$};
+\node[mapbox,text width=31mm](b)at(3.55,1.2){\textbf{The wire moves}\\force $q\,\vc v\times\vc B$};
+\node[mapbox,text width=31mm](c)at(3.55,-1.2){\textbf{The field changes}\\$\nabla\times\vc E=-\frac{\partial\vc B}{\partial t}$};
+\node[mapbox,text width=25mm](d)at(7.4,1.2){generator, brake, microphone};
+\node[mapbox,text width=25mm](e)at(7.4,-1.2){wireless charger, stove, transformer};
+\draw[maparrow](a)--(b.west);\draw[maparrow](a)--(c.west);\draw[maparrow](b)--(d);\draw[maparrow](c)--(e);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a magnet falling through a pipe that is cut open, with the currents on the near side of the wall. Right: one rule with two causes.}\label{fig:108map}
+\end{figure}
+
+\section{Faraday's law}
+
+\keyidea{Where a magnetic field changes, an electric field runs in circles around the change. Its circulation around a loop is minus the rate of change of the flux.}
+
+\begin{definition}{Magnetic flux}\label{def:108flux}
+The \term{magnetic flux} through a closed curve $C$, the edge of a surface $S$, is
+\[\Phi_B=\iint_S\vc B\cdot\vc n\,dS.\]
+The direction of $C$ and the normal $\vc n$ belong together by the right hand: the fingers follow $C$, and the thumb shows $\vc n$. The unit is the \term[weber (unit)]{weber}, Wb~$=$~T\,m$^2$~$=$~V\,s.
+\end{definition}
+
+Any surface with the edge $C$ will do. Two of them enclose a solid, and since $\nabla\cdot\vc B=0$ (Chapter~7), as much flux goes in through one as comes out through the other.
+
+\begin{law}{Faraday's law}\label{law:108far}\index{induction (electromagnetic)}
+For every closed curve $C$ at rest, and at every point where the fields have continuous partial derivatives,
+\[\oint_C\vc E\cdot d\vc r=-\frac{d\Phi_B}{dt}\qquad\text{and}\qquad\nabla\times\vc E=-\frac{\partial\vc B}{\partial t}.\]
+A coil at rest with $N$ turns, each with the flux $\Phi_B$, has the emf $\mathcal E=-N\,\dfrac{d\Phi_B}{dt}$.
+\end{law}
+\begin{proof}[Why the two forms agree]
+By Stokes' theorem the first equation is $\iint_S\left(\nabla\times\vc E+\frac{\partial\vc B}{\partial t}\right)\cdot\vc n\,dS=0$. It holds also for tiny surfaces with any normal, so the continuous vector in the bracket is zero. To go back, integrate the second equation over $S$.
+\end{proof}
+
+The \term{emf} of a loop is the work per charge on one trip around it. It is spread over the whole wire, and in a loop with the resistance $R$ it drives the current $I=\frac{\mathcal E}R$.
+
+This electric field is new. For charges at rest $\oint_C\vc E\cdot d\vc r=0$, and the field has a potential (Chapter~3). An \term{induced electric field} has none. Its lines don't begin or end at charges, but close. Kirchhoff's loop rule then needs an extra term, $-\frac{d\Phi_B}{dt}$, and ``the voltage between two points'' depends on the path (Problem~23). The field is there with or without a wire.
+
+\begin{example}{Around a long coil}\label{ex:108sol}
+The field inside a long solenoid with the radius $a=2.0$~cm falls evenly from 0.50~T to 0 in 10~ms. Outside it is practically zero. Find the electric field, and the emf in a ring of wire around the coil.
+
+\solution
+\step{Symmetry} The induced field runs in circles around the axis and has the same size $E(r)$ all along each circle, so its circulation is $2\pi rE$. (There are no charges, so there is no other field.)
+
+\step{Inside} For $r\le a$ the flux is $\pi r^2B$. So $E=\frac r2\left|\frac{dB}{dt}\right|$. At the edge this is $\frac{0.020}2\cdot50=0.50$~V/m.
+
+\step{Outside} For $r\ge a$ the flux stays $\pi a^2B$, so $E=\frac{a^2}{2r}\left|\frac{dB}{dt}\right|$.
+
+\step{Ring} The emf is $\pi a^2\left|\frac{dB}{dt}\right|\approx63$~mV, for every ring that goes once around the coil, whatever its size or shape.
+\end{example}
+
+The ring lies where $\vc B$ is always zero. Its electrons are pushed by $\vc E$ alone.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\fill[mbtint](0,0)circle(0.95);\draw[main,line width=2pt](0,0)circle(0.95);
+\foreach\x/\y in{0/0,0.62/0,-0.62/0,0/0.62,0/-0.62}{\draw[black!60,line width=0.5pt](\x,\y)circle(2pt);\fill[black!60](\x,\y)circle(0.6pt);}
+\draw[mbblue,line width=0.9pt,postaction={decorate,decoration={markings,mark=at position 0.15 with{\arrowreversed{latex}},mark=at position 0.65 with{\arrowreversed{latex}}}}](0,0)circle(0.36);
+\foreach\r in{1.35,1.8}\draw[mbblue,line width=0.9pt,postaction={decorate,decoration={markings,mark=at position 0.15 with{\arrowreversed{latex}},mark=at position 0.65 with{\arrowreversed{latex}}}}](0,0)circle(\r);
+\node[anchor=west]at(1.8,0.9){$\vc E$};
+\node[anchor=north,align=center]at(0,-1.9){$\vc B$ toward you and growing};
+\end{scope}
+\begin{axis}[xshift=4.9cm,yshift=-1.75cm,width=8.4cm,height=4.6cm,axis lines=left,xmin=0,xmax=4.3,ymin=0,ymax=1.2,xtick={1,2,3,4},xticklabels={$a$,$2a$,$3a$,$4a$},ytick={0.5,1},yticklabels={$\frac12E_a$,$E_a$},ticklabel style={font=\small},xlabel={\small distance $r$ from the axis},ylabel={\small $E$},ylabel style={rotate=-90,at={(axis description cs:-0.1,1.0)}},axis line style={-latex}]
+\addplot[main,line width=1.2pt,domain=0:1]{x};\addplot[main,line width=1.2pt,domain=1:4.1]{1/x};
+\draw[helper](axis cs:1,0)--(axis cs:1,1);
+\node[anchor=west]at(axis cs:1.75,0.86){$E_a=\frac a2\left|\frac{dB}{dt}\right|$};
+\end{axis}
+\end{tikzpicture}
+\caption{The electric field in and around a long coil, seen along its axis, and its size. If $\vc B$ falls, as in Example~\ref{ex:108sol}, the arrows turn around.}\label{fig:108sol}
+\end{figure}
+
+\quickq{The flux through each turn of a coil with 200 turns grows evenly from 0 to 0.60~mWb in 30~ms and then stays constant. How large is the emf during and after this time?}
+
+\section{Lenz's rule}
+
+\keyidea{The induced current works against the change that causes it. This is the meaning of the minus sign, and it follows from the conservation of energy.}
+
+The sign in Faraday's law and the right hand give the direction. It is quicker to ask what the current is trying to prevent, a rule that Emil Lenz stated in 1834.
+
+\begin{method}{Direction of an induced current}\label{met:108lenz}\index{Lenz's law}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item In which direction does $\vc B$ go through the loop, and is its flux growing or shrinking?
+\item The induced current makes a field of its own. Inside the loop this points \emph{against} $\vc B$ if the flux grows, and \emph{along} $\vc B$ if it shrinks.
+\item Point the thumb of your right hand along this own field. The fingers show the current.
+\end{enumerate}
+\end{method}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\foreach\x/\p/\q/\ra/\rb/\s/\t in{0/S/N/0.95/0.45/1/{it repels},4.7/S/N/0.45/0.95/-1/{it attracts},9.4/N/S/0.95/0.45/-1/{it repels}}{\begin{scope}[xshift=\x cm]
+\draw[main,fill=\if\p N mbblue!25\else black!12\fi](-0.3,1.75)rectangle(0.3,2.3);\draw[main,fill=\if\q N mbblue!25\else black!12\fi](-0.3,1.2)rectangle(0.3,1.75);\node at(0,2.02){\p};\node at(0,1.47){\q};
+\draw[-latex,line width=1.6pt,black!65](0.65,\ifdim\ra pt>\rb pt 2.15\else 1.4\fi)--(0.65,\ifdim\ra pt>\rb pt 1.4\else 2.15\fi);
+\draw[main,line width=1.5pt](0,0)ellipse(1.15 and 0.32);
+\ifnum\s>0\draw[main,line width=1.5pt,-latex](-0.12,-0.32)--(0.16,-0.32);\draw[-latex,line width=1.3pt,mbblue](0,0)--(0,0.85);\else\draw[main,line width=1.5pt,-latex](-0.42,-0.298)--(-0.70,-0.254);\draw[line width=1.3pt,mbblue](0,0)--(0,-0.31);\draw[-latex,line width=1.3pt,mbblue](0,-0.36)--(0,-0.95);\fi
+\fill[mbblue](0,0)circle(1.2pt);
+\node[anchor=west]at(1.2,0){$I$};\node[anchor=north]at(0,-1.0){\t};
+\end{scope}}
+\end{tikzpicture}
+\caption{A magnet moves along the axis of a ring. The blue arrow is the ring's own field, and the arrow on the ring shows the current on the near side.}\label{fig:108lenz}
+\end{figure}
+
+If the current helped the change, the smallest push on the magnet would grow by itself, and you would gain motion and heat from nothing. So a magnet that comes near is repelled, and one that leaves is held back. Your work pays for the heat in the ring.
+
+\begin{mistake}
+Thinking that the induced current works against the \emph{field}. It works against the \emph{change}. If the outer field gets weaker, the ring's own field points the same way and helps it.
+\end{mistake}
+
+A fast change gives a large current for a short time, a slow one a small current for a long time.
+
+\begin{theorem}{Charge through a loop}\label{thm:108charge}\index{flux!and charge}
+A closed coil with $N$ turns has the total resistance $R>0$. If the flux through each turn changes from $\Phi_1$ to $\Phi_2$, the charge
+\[Q=-\frac{N(\Phi_2-\Phi_1)}R\]
+passes through every cross section of the wire, however fast or unevenly the flux changes.
+\end{theorem}
+\begin{proof}
+$Q=\int I\,dt=\frac1R\int\mathcal E\,dt=-\frac NR\int\frac{d\Phi_B}{dt}\,dt$. The flux includes that of the coil's own field. If no current flows before and after, only the outer field counts.
+\end{proof}
+
+\begin{example}{Measuring a strong field}\label{ex:108search}
+A tiny flat coil with 50 turns of 2.0~cm$^2$ sits between the poles of a magnet, perpendicular to the field. It is connected to a meter that measures charge, and the whole circuit has 20~$\Omega$. When you pull the coil out, 0.60~mC flow. How strong is the field?
+
+\solution
+\step{Flux} $\Phi_1=BA$ and $\Phi_2=0$, so $Q=\frac{NBA}R$.
+
+\step{Field} $B=\frac{QR}{NA}=\frac{0.60\cdot10^{-3}\cdot20}{50\cdot2.0\cdot10^{-4}}=1.2$~T.
+\end{example}
+
+\quickq{A copper ring lies flat on a table. A magnet above it, with its north pole down, is turned over quickly, so that the south pole points down. In which direction does the current flow, seen from above?}
+
+\section{Moving loops}
+
+\keyidea{If the wire moves, the magnetic force on its charges drives them along it. The flux rule holds for this case too, and for any mixture of motion and changing field.}
+
+Let a piece $d\vc r$ of wire move with the velocity $\vc v$ through a field $\vc B$. Each charge in it feels $q\,\vc v\times\vc B$, and the work per charge along the piece is $(\vc v\times\vc B)\cdot d\vc r$. For a straight rod of the length $\ell$ in a uniform field, with rod, velocity and field perpendicular to each other, this gives the emf $B\ell v$.
+
+\begin{theorem}{Flux rule}\label{thm:108rule}\index{motional emf}\index{emf!of a moving loop}
+A closed loop $C$ of thin wire moves, turns or changes its shape smoothly, at speeds far below that of light, and the field may change as well. Let $\vc v$ be the velocity of each point of the wire. Then
+\[\mathcal E=\oint_C(\vc E+\vc v\times\vc B)\cdot d\vc r=-\frac{d\Phi_B}{dt}.\]
+\end{theorem}
+\begin{proof}
+In the short time $dt$ the flux changes for two reasons. The field changes at each point, which adds $-\oint_C\vc E\cdot d\vc r\,dt$ by Faraday's law. And each piece $d\vc r$ sweeps over the small parallelogram $\vc v\,dt\times d\vc r$ (Figure~\ref{fig:108strip}, left). Together these form a strip between the old and the new loop. The flux doesn't depend on the surface, so the new flux is the old one plus that of the strip:
+\[\oint_C\vc B\cdot(\vc v\,dt\times d\vc r)=-\oint_C(\vc v\times\vc B)\cdot d\vc r\,dt.\]
+Add the two parts and divide by $dt$.
+\end{proof}
+
+Push a magnet into a coil, or the coil over the magnet: the current is the same. Yet the cause is an electric field in the first case and a magnetic force in the second. Albert Einstein began his paper on relativity in 1905 with this puzzle (Problem~25, Chapter~10, and Volume~18).
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\fill[mbtint]plot[smooth cycle,tension=0.8]coordinates{(0.1,0.25)(1.5,-0.15)(2.9,0.35)(3.0,1.7)(1.6,2.3)(0.1,1.65)};
+\draw[helper]plot[smooth cycle,tension=0.8]coordinates{(0.1,0.25)(1.5,-0.15)(2.9,0.35)(3.0,1.7)(1.6,2.3)(0.1,1.65)};
+\draw[main,fill=white,line width=1.2pt,postaction={decorate,decoration={markings,mark=at position 0.62 with{\arrow{latex}}}}]plot[smooth cycle,tension=0.8]coordinates{(0.5,0.55)(1.5,0.25)(2.35,0.6)(2.4,1.45)(1.5,1.75)(0.55,1.4)};
+\fill[mbmid](2.47,0.87)--(3.20,0.83)--(3.21,1.15)--(2.51,1.13)--cycle;
+\draw[-latex,line width=1.5pt,mbblue](2.47,0.85)--(2.51,1.18);\draw[-latex,line width=1.5pt,black!65](2.47,0.85)--(3.22,0.81);
+\node[anchor=south west,inner sep=1pt]at(2.56,1.2){$d\vc r$};\node[anchor=west]at(3.3,0.85){$\vc v\,dt$};
+\node at(1.25,1.0){old loop};\node[anchor=west]at(2.8,2.15){new loop};
+\end{scope}
+\begin{scope}[xshift=8.6cm,yshift=1.0cm]
+\fill[mbtint](0,0)circle(1.5);\draw[main](0,0)circle(1.5);
+\foreach\x/\y in{-0.95/0.65,-0.95/-0.65,0.35/-1.1,0.95/-0.65,0/1.1,-0.3/0.5}{\draw[black!55,line width=0.5pt](\x,\y)circle(2pt);\fill[black!55](\x,\y)circle(0.6pt);}
+\draw[line width=1.6pt,mbblue,-latex](0,0)--(1.0,0);\draw[line width=1.6pt,mbblue](0.9,0)--(1.5,0);\node[anchor=south]at(0.75,0.02){$I$};
+\fill(0,0)circle(2.4pt);
+\draw[main](0,0)--(0,-0.12)(1.5,0)--(2.6,0)--(2.6,-0.65)(2.6,-1.35)--(2.6,-2.05)--(0,-2.05)--(0,-1.62);\draw[helper](0,-1.5)--(0,-0.1);\draw[main,fill=white](2.42,-1.35)rectangle(2.78,-0.65);\node[anchor=west]at(2.8,-1.0){$R$};
+\draw[-latex,line width=1.3pt,black!65](125:1.75)arc(125:165:1.75);\node[anchor=south east]at(-1.38,1.0){$\omega$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a moving loop sweeps over a strip. Right: Faraday's disk, turning counterclockwise in a field toward you. Sliding contacts touch the axle and the rim.}\label{fig:108strip}
+\end{figure}
+
+\begin{example}{A wire in orbit}\label{ex:108tether}
+In 1996 a Space Shuttle let out a satellite on an insulated wire. With about 19~km of wire out, there were 3,500~V between its ends. The wire moved at about 7.5~km/s across the Earth's field. How strong was the field? What would a current of 1.0~A do?
+
+\solution
+\step{Field} $\frac{\mathcal E}\ell=\frac{3{,}500}{19{,}000}\approx0.18$~V/m, and $B=\frac{\mathcal E}{\ell v}\approx25$~\textmu T. Only the part of $\vc B$ perpendicular to wire and velocity counts.
+
+\step{Current} A current can close through the thin charged gas at that height. With 1.0~A the moving wire works as a source of 3.5~kW, and the field pulls it back with $I\ell B\approx0.47$~N.
+
+\checkit $0.47\text{ N}\cdot7{,}500\text{ m/s}\approx3.5$~kW. The energy comes from the motion, and the spacecraft slowly sinks. (In the end the insulation failed, and the current melted the wire.)
+\end{example}
+
+\textbf{Faraday's disk.}\index{Faraday's disk}\index{homopolar generator|see{Faraday's disk}} In 1831 Faraday also turned a copper disk between the poles of a magnet and drew a steady current from it. At the radius $r$ the metal moves at $\omega r$, so between the axle and the rim, at the radius $a$, there is
+\[\mathcal E=\int_0^aB\,\omega r\,dr=\tfrac12B\omega a^2.\]
+In a solid disk it isn't clear which loop to take for the flux. So here it is safer to use the force $q\,\vc v\times\vc B$, as we did.
+
+\quickq{A square wire loop with the side 10~cm flies at 5~m/s into a region with a uniform field of 0.8~T perpendicular to it. How large is the emf while it enters, when it is completely inside, and while it leaves?}
+
+\section{Generators}
+
+\keyidea{A coil that turns in a magnetic field gives a voltage $NBA\omega\sin\omega t$. Turning it takes a torque when a current flows, and your power is exactly the electric power.}
+
+\begin{theorem}{Turning coil}\label{thm:108gen}\index{generator}
+A flat coil with $N$ turns of the area $A$ turns with the constant angular speed $\omega$ in a uniform field $B$, about an axis perpendicular to $\vc B$. If $\vc n$ points along $\vc B$ at $t=0$, then
+\[\Phi_B=BA\cos\omega t,\qquad\mathcal E=NBA\omega\sin\omega t.\]
+If the coil and its load have the total resistance $R$, turning it needs the torque $\tau=\frac{(NBA)^2\omega}R\sin^2\omega t$. The power $\tau\omega$ is $\mathcal EI$ at each moment, and its average is $\frac{(NBA\omega)^2}{2R}$.
+\end{theorem}
+\begin{proof}
+Differentiate the flux. The current $I=\frac{\mathcal E}R$ gives the coil the moment $NIA\,\vc n$, and the field turns it back with the torque $NIAB\sin\omega t$ (Chapter~6). You must supply the same torque. The average of $\sin^2$ is $\frac12$. (Chapter~9 adds the coil's own field.)
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[main,fill=mbblue!25](-2.75,-1.1)rectangle(-1.85,1.1);\draw[main,fill=black!12](1.85,-1.1)rectangle(2.75,1.1);\node at(-2.3,0){N};\node at(2.3,0){S};
+\foreach\y in{-0.95,-0.55,0.55,0.95}\draw[-latex,line width=0.6pt,black!35](-1.85,\y)--(1.85,\y);
+\draw[line width=1.8pt,mbblue](140:1.35)--(-40:1.35);\foreach\a in{140,-40}\draw[main,fill=white](\a:1.35)circle(0.16);\fill[mbblue](140:1.35)circle(1.8pt);\draw[mbblue]($(-40:1.35)+(-0.1,-0.1)$)--++(0.2,0.2)($(-40:1.35)+(-0.1,0.1)$)--++(0.2,-0.2);
+\draw[helper](0,0)--(1.5,0);\draw[-latex,line width=1.6pt,black!65](0,0)--(50:1.15)node[anchor=south,black]{$\vc n$};\draw(0.42,0)arc(0:50:0.42);\node at(24:0.72){$\omega t$};\fill(0,0)circle(2pt);
+\draw[-latex,line width=1.2pt,black!65](95:1.65)arc(95:130:1.65);\node[anchor=south]at(112:1.68){$\omega$};
+\end{scope}
+\begin{axis}[xshift=4.5cm,yshift=-1.5cm,width=8.9cm,height=4.7cm,axis lines=left,xmin=0,xmax=1.62,ymin=-1.25,ymax=1.45,xtick={0.25,0.5,1,1.5},xticklabels={$\frac T4$,$\frac T2$,$T$,$\frac{3T}2$},ytick={-1,0,1},ticklabel style={font=\small},xlabel={$t$},every axis x label/.style={at={(ticklabel* cs:1.0)},anchor=west},axis line style={-latex},samples=121]
+\draw[black!50](axis cs:0,0)--(axis cs:1.57,0);\addplot[main,line width=1.2pt,domain=0:1.55]{sin(360*x)};\addplot[other,dashed,domain=0:1.55]{cos(360*x)};
+\node[anchor=south]at(axis cs:0.33,1.0){$\mathcal E/(NBA\omega)$};\node[anchor=south]at(axis cs:1.05,1.0){$\Phi_B/(BA)$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: a generator seen along its axle, with the current that flows when the circuit is closed. Right: the voltage is largest when the flux passes through zero.}\label{fig:108gen}
+\end{figure}
+
+\begin{example}{A radio with a crank}\label{ex:108crank}
+The generator of an emergency radio has 300 turns of 8.0~cm$^2$ in a field of 0.30~T. Gears turn it 25 times a second when you crank twice a second. The whole circuit has 20~$\Omega$. How hard must you push a crank of 8.0~cm?
+
+\solution
+\step{Voltage} $\omega=2\pi\cdot25\approx157$~rad/s. The amplitude $NBA\omega$ is 11.3~V.
+
+\step{Power} The average is $\frac{11.3^2}{2\cdot20}\approx3.2$~W.
+
+\step{Your hand} It moves at $2\pi\cdot2\cdot0.080\approx1.0$~m/s, so the force is about 3.2~N on average, and more in a real machine with friction.
+\end{example}
+
+In a power plant the magnet turns inside, and the coils stand still around it, so no large current has to pass through sliding contacts. Iron leads the flux from one to the other. A magnet with $p$ pairs of poles that turns $n$ times a second gives the frequency $pn$. A steam turbine turns fast and needs one or two pairs. Water turbines turn slowly and have many.
+
+\textbf{Sound into voltage.}\index{microphone}\index{guitar pickup} A loudspeaker works backward too: move its coil with the speed $v$, and it gives the voltage $B\ell v$. A dynamic microphone is such a tiny coil on a membrane. In the pickup of an electric guitar a magnet magnetizes the steel string above it. The string swings, and the flux through the coil around the magnet changes with it.
+
+Now the back voltage of the motor in Chapter~6 can be found directly.
+
+\begin{theorem}{A motor is a generator}\label{thm:108back}\index{back voltage}\index{motor!as a generator}
+Let a direct-current motor have the average torque $kI$. When it turns with the angular speed $\omega$, induction gives an emf with the average $k\omega$, with the same $k$. It works against the current that drives the motor. So $V=RI+k\omega$.
+\end{theorem}
+\begin{proof}
+One coil with a commutator has the torque $NBIA\,|\sin\theta|$, so $k$ is the average of $NBA\,|\sin\theta|$, which is $\frac2\pi NBA$. By the last theorem the turning coil has the emf $NBA\omega\,|\sin\theta|$. The commutator reverses its connection each time the sign changes. So the average is $k\omega$. For several coils in series, torques and voltages add in the same way. By Lenz's rule the emf opposes the current that makes the motion.
+\end{proof}
+
+\begin{example}{Downhill}\label{ex:108regen}
+The motor of Chapter~6 has $R=2.0~\Omega$ and $k=0.050$~V\,s (the same unit as N\,m/A), and is connected to a 12~V battery. A load that rolls downhill now drives it at 300~rad/s. What happens?
+
+\solution
+\step{Back voltage} $k\omega=15$~V, more than the battery has.
+
+\step{Current} $I=\frac{12-15}{2.0}=-1.5$~A. It flows \emph{into} the battery.
+
+\step{Balance} The torque $kI=-0.075$~N\,m brakes, and takes $0.075\cdot300=22.5$~W from the motion. The battery gets $12\cdot1.5=18$~W, and the coil $2.0\cdot1.5^2=4.5$~W as heat.
+\end{example}
+
+Electric cars and trains slow down in this way. Below 240~rad/s the back voltage would be too small, and electronics must raise it. This is called \term{regenerative braking}.
+
+\quickq{You turn a generator with a constant load resistance twice as fast. By which factors do the voltage, the torque and the power change?}
+
+\section{Eddy currents}
+
+\keyidea{In solid metal the induced currents close in whirls. They turn motion into heat and brake it with a force that is proportional to the speed, as long as the speed isn't too large.}
+
+Induction doesn't need a wire. When a plate of metal enters a field, or a magnet passes it, currents flow in loops inside the metal. They are called \term[eddy current]{eddy currents}. Léon Foucault found in 1855 that a copper disk became harder to turn between the poles of a magnet, and that it got warm. The pipe is the simplest case to calculate.
+
+\begin{theorem}{A magnet in a pipe}\label{thm:108pipe}\index{magnet in a pipe}\index{terminal speed!of a magnet in a pipe}
+A small magnet with the moment $\vc m$ moves with the speed $v$ along the axis of a long pipe, with $\vc m$ along the axis. The pipe isn't magnetic. It has the radius $a$, a thin wall of the thickness $w\ll a$, and the resistivity $\varrho$. If $v\ll\frac\varrho{\mu_0w}$, the eddy currents hold the magnet back with the force
+\[F=cv,\qquad c=\frac{45}{1024}\cdot\frac{\mu_0^2|\vc m|^2w}{\varrho\,a^4}.\]
+A magnet with the mass $M$ in an upright pipe approaches the terminal speed $v_t=\dfrac{Mg}c$.
+\end{theorem}
+\begin{proof}
+Cut the pipe into rings of the height $dz$. At the distance $z$ from the magnet the flux through a ring is $\Phi=\frac{\mu_0|\vc m|a^2}{2(a^2+z^2)^{3/2}}$ (Problem~24). The distance changes at the rate $v$, so the emf has the size
+\[\mathcal E=v\left|\frac{d\Phi}{dz}\right|=\frac{3\mu_0|\vc m|a^2v\,|z|}{2(a^2+z^2)^{5/2}}.\]
+The ring has the resistance $\frac{2\pi a\varrho}{w\,dz}$. Add the heat of all rings and use $\int_{-\infty}^\infty\frac{z^2\,dz}{(a^2+z^2)^5}=\frac{5\pi}{128\,a^7}$:
+\[P=\int_{-\infty}^\infty\frac{\mathcal E^2w}{2\pi a\varrho}\,dz=\frac{9\mu_0^2|\vc m|^2a^3wv^2}{8\pi\varrho}\cdot\frac{5\pi}{128\,a^7}=cv^2.\]
+This power comes from the motion, so $Fv=cv^2$. The force $Mg-cv$ is zero at $v_t$. For slower motion it is positive, for faster motion negative, so $v$ always moves toward $v_t$. (The condition on $v$ keeps the field of the eddy currents weak, so we left it out.)
+\end{proof}
+
+\begin{example}{One meter of copper pipe}\label{ex:108pipe}
+A neodymium magnet, 12~mm wide and 10~mm high, has $|\vc m|=1.08$~A\,m$^2$ and the mass 8.5~g. It falls through a copper pipe with $a=8.0$~mm and $w=1.0$~mm. How long does it take for 1~m?
+
+\solution
+\step{Constant} $c=\frac{45}{1024}\cdot\frac{(1.257\cdot10^{-6}\cdot1.08)^2\cdot1.0\cdot10^{-3}}{1.68\cdot10^{-8}\cdot(8.0\cdot10^{-3})^4}\approx1.2$~N\,s/m.
+
+\step{Speed} $v_t=\frac{0.0085\cdot9.8}{1.18}\approx0.071$~m/s, so 1~m takes 14~s, against 0.45~s in free fall.
+
+\step{How soon} $M\dot v=Mg-cv$ has the time constant $\frac Mc\approx7$~ms, as in Chapter~5.
+
+\step{Condition} $\frac\varrho{\mu_0w}\approx13$~m/s is far more than $v_t$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[rotate=-90,yshift=0cm]
+\fill[mbmid!45](-1.05,-3.3)rectangle(-0.8,3.3)(0.8,-3.3)rectangle(1.05,3.3);\draw[main](-1.05,-3.3)--(-1.05,3.3)(-0.8,-3.3)--(-0.8,3.3)(0.8,-3.3)--(0.8,3.3)(1.05,-3.3)--(1.05,3.3);
+\draw[main,fill=black!12](-0.5,-0.42)rectangle(0.5,0);\draw[main,fill=mbblue!25](-0.5,0)rectangle(0.5,0.42);
+\foreach\s in{-1,1}{\fill[mbblue](\s*1.05,1.6)rectangle(\s*0.8,1.85);\draw[black!45,line width=0.7pt](\s*0.12,0.42)..controls(\s*0.15,1.6)and(\s*0.7,2.6)..(\s*1.5,2.7);\draw[black!45,line width=0.7pt](\s*0.34,0.42)..controls(\s*0.55,1.3)and(\s*0.95,1.5)..(\s*1.5,1.25);
+\draw[black!45,line width=0.7pt](\s*0.12,-0.42)..controls(\s*0.15,-1.6)and(\s*0.7,-2.6)..(\s*1.5,-2.7);\draw[black!45,line width=0.7pt](\s*0.34,-0.42)..controls(\s*0.55,-1.3)and(\s*0.95,-1.5)..(\s*1.5,-1.25);}
+\end{scope}
+\node at(-0.21,0){\scriptsize S};\node at(0.21,0){\scriptsize N};
+\draw[-latex,line width=1.4pt,black!65](-0.35,1.35)--(0.35,1.35);\node[anchor=south]at(0,1.38){$\vc v$};
+\draw[latex-latex](0,-1.45)--(1.72,-1.45)node[midway,anchor=north]{$z$};\draw[helper](1.72,-1.1)--(1.72,-1.6)(0,-0.55)--(0,-1.6);
+\draw[latex-latex](-2.95,0)--(-2.95,0.92)node[midway,anchor=west]{$a$};\draw[helper](-3.3,0)--(-0.45,0);
+\begin{axis}[xshift=4.75cm,yshift=-1.4cm,width=7.6cm,height=4.4cm,axis lines=left,xmin=-3.3,xmax=3.5,ymin=-1.3,ymax=1.35,xtick={-3,-2,-1,0,1,2,3},xticklabels={$-3a$,$-2a$,$-a$,0,$a$,$2a$,$3a$},ytick={0},ticklabel style={font=\small},xlabel={$z$},every axis x label/.style={at={(ticklabel* cs:1.0)},anchor=west},ylabel={\small current in the ring},axis line style={-latex},samples=161]
+\draw[black!50](axis cs:-3.3,0)--(axis cs:3.3,0);\addplot[main,line width=1.2pt,domain=-3.3:3.2]{x/(1+x^2)^2.5/0.28622};
+\node[anchor=west]at(axis cs:0.95,0.8){ahead};\node[anchor=east]at(axis cs:-0.95,-0.8){behind};
+\end{axis}
+\end{tikzpicture}
+\caption{The pipe lies on its side here. Left: one ring of the wall. Right: the current around the pipe at the distance $z$. Ahead of the magnet and behind it, the directions are opposite.}\label{fig:108pipe}
+\end{figure}
+
+Less than a thousandth of a volt acts around each ring, and still about 7~A flow on each side of the magnet. Because of the factor $a^{-4}$, a loose fit costs most of the effect.
+
+\textbf{Brakes.}\index{eddy current brake} Magnets that pass close to a metal rail or disk slow down trains and roller coasters without touching anything. With permanent magnets this works even if the power fails. But $F=cv$ is zero at rest, so a friction brake must finish the job. At high speed the eddy currents push the magnet's field out of the metal, and the force falls again. The other way around, a magnet that moves drags free metal along. A field that turns drives the rotor of an \term{induction motor} in this way, without touching it (Chapter~9, Problem~24).
+
+\textbf{Unwanted heat.}\index{lamination} The iron core of a motor or transformer is a stack of thin insulated sheets, parallel to the field, so that the whirls find no room. Half the thickness means a quarter of the heat (Problem~14).
+
+Iron also takes energy without eddy currents.\index{hysteresis!heat} Take a ring core with the length $\ell$, the cross section $A$ and $N$ turns. To change its field you push the current $I=\frac{H\ell}N$ (Chapter~7) against the emf $NA\frac{dB}{dt}$. Your power is $A\ell\,H\frac{dB}{dt}$, so each cubic meter receives $\int H\,dB$. After a full cycle this is the area of the hysteresis loop, and it has become heat.
+
+\quickq{A copper pipe is sawn open along its whole length. Does the magnet still fall slowly? What if the pipe is cut into many short rings instead, stacked with paper between them?}
+
+\pagebreak
+\section{Wireless charging}
+
+\keyidea{A changing current in one coil induces a voltage in a coil nearby that shares its flux. The mutual inductance $M$ says how much, and it falls quickly with the distance.}
+
+\begin{definition}{Mutual inductance}\label{def:108M}
+Two coils are at rest, without iron nearby. The current $I_1$ in coil 1 makes a field that is proportional to $I_1$ (Chapter~7), and so is the total flux $N_2\Phi_{21}$ through all turns of coil 2. The number
+\[M=\frac{N_2\Phi_{21}}{I_1}\qquad\text{gives}\qquad\mathcal E_2=-M\,\frac{dI_1}{dt}.\]
+It is the \term{mutual inductance}. The unit is the \term[henry (unit)]{henry}, H~$=$~V\,s/A. The sign of $M$ depends on the directions that you choose for the two coils.
+\end{definition}
+
+Coil 2 acts on coil 1 with the same $M$, even if one is large and the other small. Chapter~9 proves this with the energy. $M$ depends only on the shapes, the numbers of turns and the positions.
+
+\begin{example}{A phone on its charger}\label{ex:108phone}
+The charger has a flat coil with $N_1=10$ turns and the radius $a=22$~mm. The phone's coil has $N_2=15$ turns with $b=15$~mm and lies parallel above it on the same axis, at the distance $d$. The current has the amplitude 2.0~A and the frequency 130~kHz. Estimate the voltage at $d=5$~mm and at 30~mm.
+
+\solution
+\step{Flux} On the axis of a coil $B=\frac{\mu_0N_1I_1a^2}{2(a^2+d^2)^{3/2}}$ (Chapter~7). Use this value for the whole area $\pi b^2$:
+\[M\approx\frac{\mu_0\pi N_1N_2\,a^2b^2}{2(a^2+d^2)^{3/2}}.\]
+
+\step{Close} At 5~mm this gives $M\approx2.8$~\textmu H. With $\omega=8.17\cdot10^5$~s$^{-1}$ the amplitude $\omega MI$ is 4.6~V.
+
+\step{Farther away} At 30~mm $M\approx0.63$~\textmu H, and only 1.0~V is left. (An exact integral gives $M=3.2$ and 0.54~\textmu H.)
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[main,fill=mbtint](-2.5,0.75)rectangle(2.5,1.35);\draw[main,fill=mbtint](-2.2,-0.65)rectangle(2.2,-0.05);
+\fill[black!55](-1.7,1.13)rectangle(1.7,1.22);\fill[black!55](-1.8,-0.53)rectangle(1.8,-0.44);
+\foreach\x in{0.75,0.95,1.15,1.35}\foreach\s in{-1,1}\fill[mbblue](\s*\x,0.95)circle(2pt);
+\foreach\x in{1.05,1.25,1.45,1.65}\foreach\s in{-1,1}\draw[main,fill=white](\s*\x,-0.22)circle(2.1pt);
+\foreach\x in{-0.4,0,0.4}\draw[-latex,line width=0.9pt,black!60](\x,-0.42)--(\x,1.1);
+\node at(-0.95,1.62){phone};\node at(0,-0.95){charger};\node[anchor=west]at(2.55,1.55){ferrite sheet};\draw[line width=0.4pt](2.6,1.5)--(1.72,1.18);
+\draw[latex-latex](2.8,-0.22)--(2.8,0.95)node[midway,anchor=west]{$d$};\draw[helper](1.75,-0.22)--(2.9,-0.22)(1.45,0.95)--(2.9,0.95);
+\end{scope}
+\begin{axis}[xshift=5.6cm,yshift=-1.05cm,width=7.6cm,height=4.3cm,axis lines=left,xmin=0,xmax=88,ymin=0,ymax=3.5,xtick={0,20,40,60,80},ytick={0,1,2,3},ticklabel style={font=\small},xlabel={\small distance $d$ (mm)},ylabel={\small $M$ (\textmu H)},axis line style={-latex},samples=80]
+\addplot[main,line width=1.2pt,domain=0:85]{3.0279/(1+(x/22)^2)^1.5};
+\draw[helper](axis cs:22,0)--(axis cs:22,1.07);\node[anchor=west]at(axis cs:24,1.35){$d=a$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the two coils cut open. Sheets of ferrite, a magnetic ceramic, lead the flux back and keep it out of the battery. Right: the estimate of $M$ in Example~\ref{ex:108phone}.}\label{fig:108phone}
+\end{figure}
+
+Two things follow. At the 60~Hz of a wall socket the same coils would give 2~mV, so the charger first makes an alternating current of a much higher frequency. The common standard for phones, called Qi, uses 105 to 205~kHz. And for $d\gg a$ the voltage falls like $\frac1{d^3}$. Charging works at some millimeters and not across a room.
+
+Through the same coils the phone tells the charger how much power it wants. It switches a small extra load on and off, and the charger notices this in its own current. A contactless bank card gets its power from the reader in this way, and answers like the phone.
+
+\textbf{Induction stoves.}\index{induction stove} Here the second ``coil'' is the bottom of the pot, a single short-circuited turn that gets hot. An alternating field enters a metal only to about the \term{skin depth}
+\[\delta=\sqrt{\frac{2\varrho}{\mu_r\mu_0\omega}}\]
+(Problem~22), because the eddy currents shield the inside. In a magnetic steel with $\mu_r=100$ and $\varrho=1.6\cdot10^{-7}~\Omega\,$m this is 0.13~mm at 24~kHz. In aluminum it is 0.55~mm. In the steel the current is squeezed into a thinner layer of a worse conductor, and the same current meets over 20 times more resistance. This is why stoves ask for pots to which a magnet sticks.
+
+\quickq{The current in one coil rises by 40~A per second, and a second coil shows 0.20~V. What is $M$? What does the \emph{first} coil show if the current in the second one rises by 10~A per second?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+Faraday's law & $\oint_C\vc E\cdot d\vc r=-\frac{d\Phi_B}{dt}$ and $\nabla\times\vc E=-\frac{\partial\vc B}{\partial t}$. The induced field has no potential.\\\addlinespace[3pt]
+Lenz's rule & The induced current opposes the change of the flux. The charge that flows is $\frac{N|\Delta\Phi_B|}R$.\\\addlinespace[3pt]
+moving loop & $\mathcal E=\oint_C(\vc E+\vc v\times\vc B)\cdot d\vc r=-\frac{d\Phi_B}{dt}$. A rod has $B\ell v$, a disk $\frac12B\omega a^2$.\\\addlinespace[3pt]
+generator & $\mathcal E=NBA\omega\sin\omega t$, and $\tau\omega=\mathcal EI$.\\\addlinespace[3pt]
+motor & Its back voltage is $k\omega$. If $k\omega>V$, it charges the battery and brakes.\\\addlinespace[3pt]
+eddy currents & Heat, and a braking force $F=cv$ at low speed. In a pipe $c\propto\frac{|\vc m|^2w}{\varrho a^4}$ and $v_t=\frac{Mg}c$.\\\addlinespace[3pt]
+two coils & $\mathcal E_2=-M\frac{dI_1}{dt}$. $M$ is the same both ways and falls like $\frac1{d^3}$ far away.\\\addlinespace[3pt]
+skin depth & $\delta=\sqrt{\frac{2\varrho}{\mu_r\mu_0\omega}}$: how deep an alternating field enters a metal.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+Take $\mu_0=1.257\cdot10^{-6}$~T\,m/A and $\varrho=1.68\cdot10^{-8}~\Omega\,$m for copper, $2.82\cdot10^{-8}~\Omega\,$m for aluminum.
+
+\problemgroup{Check the ideas}
+
+\begin{problem}A flat coil with 80 turns of 25~cm$^2$ lies perpendicular to a uniform field that dies out as $B(t)=B_0e^{-t/t_0}$, with $B_0=0.30$~T and $t_0=0.20$~s.
+\begin{parts}\item Find the flux through one turn at $t=0$, and the emf at $t=0$ and at $t=t_0$. \item The coil is closed and has 5.0~$\Omega$ in total. Find the current at the start and the charge that flows in all. Leave out the coil's own field.\end{parts}\end{problem}
+
+\begin{problem}A wire ring lies flat on a table. How does the current flow, seen from above, in each case?
+\begin{parts}\item The south pole of a magnet comes down toward it. Is the ring attracted or repelled? \item This magnet is lifted again. \item The ring is squeezed to a smaller area in a field that points down. \item The ring slides sideways through a uniform field.\end{parts}\end{problem}
+
+\begin{problem}A metal rod of 0.50~m moves at 4.0~m/s through a field of 0.20~T. Find the emf.
+\begin{parts}\item Rod, velocity and field are perpendicular to each other. \item As in (a), but with an angle of $30\dg$ between velocity and field. \item The rod moves along its own length, or it is parallel to the field.\end{parts}\end{problem}
+
+\Needspace{6\baselineskip}\begin{problem}Let $c>0$ be a constant. Which of these electric fields can charges at rest have made? For the others, find $\frac{\partial\vc B}{\partial t}$.
+\begin{rowparts}\item $(cx,\,cy,\,cz)$ \item $(-cy,\,cx,\,0)$ \item $(0,\,cx,\,0)$ \item $(cy,\,cx,\,0)$\end{rowparts}\end{problem}
+
+\begin{problem}A coil with 150 turns of 40~cm$^2$ turns 3,000 times a minute in a field of 0.25~T.
+\begin{parts}\item Find the frequency and the amplitude of the voltage. How does the coil stand when it is zero? \item Coil and load have 10~$\Omega$ together. Find the average power and the average torque.\end{parts}\end{problem}
+
+\begin{problem}Two coils have the mutual inductance 3.0~mH. How large is the voltage in the second coil if the current in the first
+\begin{parts}\item rises evenly from 0 to 2.0~A in 5.0~ms, \item is $0.50\sin\omega t$ (in A) with 1.0~kHz? \item The second coil has 200 turns. How large is the average flux through one of them when 2.0~A flow in the first coil?\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If the flux through a loop is zero at some moment, its emf is zero at that moment. \item A changing field can drive a current in a wire although $\vc B=\vc0$ all along the wire. \item The field of an induced current always points against the outer field. \item A generator that turns twice as fast gives twice the voltage at twice the frequency. \item An eddy current brake can keep a train from rolling away on a slope.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A \term{ground-fault interrupter}\index{residual-current device|see{ground-fault interrupter}} protects people in bathrooms. The two wires to the hair dryer pass together through a ring-shaped core. A coil with 1,000 turns is wound on the core and feeds a switch. The core has the mean radius 8.0~mm, the cross section 20~mm$^2$ and $\mu_r=50{,}000$.
+\begin{parts}\item Why does the coil give no voltage in normal use, even at 10~A? \item A current with the amplitude 7.1~mA (60~Hz) flows through a person into the ground instead of back through the second wire. Find the field in the core, $B=\frac{\mu_0\mu_rI}{2\pi r}$ (Chapter~7), and the amplitude of the voltage. \item Does the device help somebody who touches both wires at once? (Never try such things. Use only the test button.)\end{parts}\end{problem}
+
+\begin{problem}A long solenoid has the diameter 3.0~cm and 2,000 turns per meter. Its current falls evenly from 5.0~A to 0 in 20~ms. A wire ring with the radius 5.0~cm goes around it, with the same axis.
+\begin{parts}\item Find the emf in the ring and the electric field at the wire. \item What changes if the ring has twice the radius, or if it isn't centered? \item What is the emf if the ring lies next to the solenoid? Is the electric field zero there?\end{parts}\end{problem}
+
+\begin{problem}A rod of 40~g slides without friction on two rails, 20~cm apart, in a field of 0.50~T perpendicular to the rails. A 1.5~V battery connects the rails. The circuit has 0.30~$\Omega$ in total.
+\begin{parts}\item Find the force on the rod at the start. \item The rod gets faster, and the current falls. Why? Find the final speed. \item Show that the time constant of this approach is $\frac{mR}{B^2\ell^2}$, and calculate it. \item You pull the rod at 20~m/s. Which current flows, and what does the battery do?\end{parts}\end{problem}
+
+\begin{problem}A square frame of thin wire with the side $\ell$ and the wire's cross section $A$ hangs upright in a uniform horizontal field $B$ perpendicular to it, with its lower part sticking out below the edge of the field. You let it go.
+\begin{parts}\item Show that it approaches the speed $\frac{16\varrho\rho_mg}{B^2}$, where $\rho_m$ is the mass density of the metal. It depends neither on $\ell$ nor on $A$. \item Find it for copper ($8{,}960$~kg/m$^3$) and for aluminum ($2{,}700$~kg/m$^3$) in 1.5~T. \item How does it fall if its wire is cut at one place? And while it is completely inside the field?\end{parts}\end{problem}
+
+\begin{problem}A water turbine turns 92.3 times a minute and drives a generator with 78 poles.
+\begin{parts}\item Find the frequency. \item With how many poles would the same turbine, at about the same speed, make 50~Hz? How fast must it turn exactly? \item The generator delivers 700~MW. Find the torque on the axle, without losses. \item In the evening more lamps are switched on. How does the turbine ``feel'' this?\end{parts}\end{problem}
+
+\begin{problem}The motor in the wheel of an electric bicycle has $k=1.5$~V\,s and $R=0.30~\Omega$. The battery has 36~V, and the wheel has the radius 34~cm. Bicycle and rider have the mass 100~kg.
+\begin{parts}\item At which speed does no current flow? \item On a long descent the bicycle runs at a steady 10~m/s with the motor connected to the battery. Find the current and the powers that reach the battery and heat the motor. \item How steep is the road, if you leave out the air and all friction? \item Why can't this simple circuit brake to a stop?\end{parts}\end{problem}
+
+\begin{problem}A metal sheet of the thickness $d$ lies in a field $B_0\sin\omega t$ that is parallel to the sheet. The eddy currents run up one side of the sheet and down the other.
+\begin{parts}\item Show that the electric field at the distance $x$ from the middle plane is $x\left|\frac{dB}{dt}\right|$, and that the average heat per volume is $\frac{B_0^2\omega^2d^2}{24\varrho}$. (Leave out the field of the eddy currents.) \item Transformer steel has $\varrho=4.7\cdot10^{-7}~\Omega\,$m and 7,650~kg/m$^3$. Find the heat per kilogram for sheets of 0.35~mm and for plates of 5.0~mm, with $B_0=1.5$~T and 60~Hz. \item Phone chargers work at 100~kHz and more. Why do they use cores of ferrite, a ceramic?\end{parts}\end{problem}
+
+\begin{problem}A magnet with $|\vc m|=0.75$~A\,m$^2$ and 5.9~g falls through an upright aluminum pipe, 1.5~m long, with $a=9.0$~mm and $w=1.5$~mm.
+\begin{parts}\item Find the terminal speed and the time in the pipe. \item You glue 5.9~g of plastic to the magnet. How long does it take now? \item Two such magnets stick together, north to south. Treat them as one small magnet. How long do they take? \item What would a pipe of the same wall with $a=13.5$~mm change?\end{parts}\end{problem}
+
+\begin{problem}A contactless card has a coil of 4 turns with 24~cm$^2$. Its chip needs a voltage with the amplitude 3.0~V. The reader works at 13.56~MHz, with a coil of 3 turns and the radius 4.0~cm.
+\begin{parts}\item Which amplitude must the field at the card have? Leave out the current in the card. \item Which current in the reader does this take at 4.0~cm, on the axis? \item And at 40~cm? Can a thief read the card in your pocket from afar? \item A sheet of metal lies right behind the card. Why does the card stop working?\end{parts}\end{problem}
+
+\begin{problem}A dynamic microphone has a coil of 40 turns with the diameter 1.5~cm in a ring-shaped gap with 1.0~T.
+\begin{parts}\item At 1.0~kHz the membrane moves with the amplitude 10~nm. Find that of the voltage. \item The loudspeaker of Chapter~6 has $B\ell=4.2$~T\,m. You press its cone in by 3~mm within 0.05~s. Estimate the voltage. \item Join its two contacts by a wire, and it is harder to move by hand. Why?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Hang a strong small magnet on a thread of about 50~cm, so that it swings 1~cm above a table. Slide a thick plate of aluminum or copper under it (a pan without a steel base will do). Put a phone with the app phyphox at least 30~cm to the side, and let it record the magnetic field. (Strong magnets pinch fingers and are dangerous if swallowed. Keep them away from phones, cards and pacemakers.)
+\begin{parts}\item Record the swings with and without the plate. Which law do the peaks follow? \item A swing with the braking force $cv$ dies out as $e^{-ct/(2m)}$ (Volume~8, Chapter~9). Find $c$ from your data, with the plate and without. \item Vary the distance, and replace the plate by one layer of aluminum foil, then by ten. Compare with the theory of the pipe: what is $c$ proportional to?\end{parts}\end{problem}
+
+\begin{problem}Let a computer drop a magnet, $|\vc m|=0.75$~A\,m$^2$ and pointing up, through a flat coil with 500 turns and the radius $a=12$~mm. It starts from rest 10~cm above the coil. The coil is open, so nothing brakes the fall. Use the flux $\Phi(z)=\frac{\mu_0|\vc m|a^2}{2(a^2+z^2)^{3/2}}$ through each turn.
+\begin{parts}\item Plot the emf against the time. \item Why are there two peaks with opposite signs, the second one higher? Read off both heights. \item Calculate the area under each peak. Why are they equal, except for the sign? \item Could this light an LED that needs 1.8~V?\end{parts}\end{problem}
+
+\begin{problem}An inventor sends you four ideas. Which could work, and what is wrong with the others? Follow the energy.
+\begin{parts}\item While the motor drives an electric bicycle, a generator charges its battery. \item Magnets under a road charge the batteries of cars with coils, for free. \item A coil under a power line lights a lamp without touching the line. \item In a watch a small magnet swings through a coil when you move your arm.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(The betatron.) In a \term{betatron} electrons run on a circle of the fixed radius $R$ in a vacuum ring between the poles of a magnet. The field grows, bends them, and makes them faster by induction. It depends only on the distance from the center.
+\begin{parts}\item Let $\Phi$ be the flux through the circle. Show that the momentum grows as $\frac{dp}{dt}=\frac e{2\pi R}\,\frac{d\Phi}{dt}$. \item At any speed $p=eB_RR$, where $B_R$ is the field at the circle (Chapter~6). Everything starts from zero. Show that the average field inside the circle must be $2B_R$. \item $R=25$~cm, and $B_R$ rises evenly from 0 to 0.40~T in 1.4~ms. Find the final momentum and the kinetic energy $K\approx pc$ in MeV. \item How many volts does an electron gain in one turn? How many turns and how many kilometers does it run?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Skin depth.) Metal fills the space $x>0$. The field has only a $z$-component $B(x,t)$, and at the surface $B(0,t)=B_0\cos\omega t$. In the metal $\nabla\times\vc B=\mu_0\vc J$ (Chapter~7) and $\vc E=\varrho\vc J$.
+\begin{parts}\item Show with Faraday's law that $\frac{\partial B}{\partial t}=\frac\varrho{\mu_0}\cdot\frac{\partial^2B}{\partial x^2}$. Which equation of Volume~9 is this? \item Check that $B=B_0e^{-x/\delta}\cos\left(\omega t-\frac x\delta\right)$ solves it for one value of $\delta$, and find it. \item Find $\delta$ in copper at 60~Hz and at 130~kHz. Why do chargers have coils of many thin insulated strands? \item At which depth in aluminum has a field with 130~kHz fallen to 1\%? And with 60~Hz?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Two voltmeters at the same two points.) A ring made of two resistors, $R_1=100~\Omega$ and $R_2=900~\Omega$, goes around a long solenoid. The solenoid's field points toward you, and its flux grows at the constant rate of 1.0~Wb per second. Two ideal voltmeters are connected to $P$ and $Q$, one on each side. A meter reads $\int_P^Q\vc E\cdot d\vc r$ along its own leads.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\fill[mbtint](0,0)circle(0.6);\draw[main](0,0)circle(0.6);\draw[black!60,line width=0.6pt](0,0)circle(3pt);\fill[black!60](0,0)circle(1pt);
+\draw[main](-1.3,-1.3)rectangle(1.3,1.3);\draw[main](0,1.3)--(0,1.9)(0,-1.3)--(0,-1.9);
+\foreach\x/\n/\s in{-1.3/1/-1,1.3/2/1}{\draw[main,fill=white](\x-0.17,-0.45)rectangle(\x+0.17,0.45);\node at({\x+0.5*\s},0){$R_\n$};\draw[main](0,{1.9})--({3.0*\s},1.9)--({3.0*\s},-1.9)--(0,-1.9);\node[circle,draw=mbblue,thick,fill=white,inner sep=2pt]at({3.0*\s},0){$V_\n$};}
+\fill(0,1.3)circle(2pt)(0,-1.3)circle(2pt);\node[anchor=north]at(0,1.25){$P$};\node[anchor=south]at(0,-1.25){$Q$};
+\end{tikzpicture}
+\end{center}
+\begin{parts}\item Find the size and the direction of the current in the ring. What do the meters read? \item Why don't they agree? Which statement of Chapter~3 fails here? \item You lead the wires of the left meter around the right side. What does it read now?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The pipe, more exactly.) At the distance $r$ from a small magnet, at the angle $\theta$ to $\vc m$, the part of the field that points away from it is $B_r=\frac{\mu_0|\vc m|}{2\pi}\cdot\frac{\cos\theta}{r^3}$ (Chapter~7).
+\begin{parts}\item A ring of radius $a$ lies on the axis at the distance $z$. Use a piece of a sphere around the magnet with this ring as its edge, and show that the flux is $\Phi=\frac{\mu_0|\vc m|a^2}{2(a^2+z^2)^{3/2}}$. \item Now let the wall be thick, from $a_1$ to $a_2$. Show that $c=\frac{15\mu_0^2|\vc m|^2}{1024\,\varrho}\left(\frac1{a_1^3}-\frac1{a_2^3}\right)$. \item Check Example~\ref{ex:108pipe} with $a_1=7.5$~mm and $a_2=8.5$~mm. How slow could the same magnet get in a hole of this size in a huge copper block? \item The magnet starts from rest. Find $v(t)$. When and where does it reach 99\% of $v_t$ in Example~\ref{ex:108pipe}?\end{parts}\end{starproblem}
+
+\begin{starproblem}(One current, two explanations.) A magnet at rest has the field $\vc B_0(\vc r)$. When it moves with the constant velocity $\vc v$, much slower than light, its field is $\vc B(\vc r,t)=\vc B_0(\vc r-\vc vt)$.
+\begin{parts}\item Show that $\frac{\partial\vc B}{\partial t}=-(v_1\vc B_x+v_2\vc B_y+v_3\vc B_z)$, where $\vc B_x$ is the partial derivative of $\vc B$ with respect to $x$, and so on. \item Show for constant $\vc v$ that $\nabla\times(\vc v\times\vc B)=\vc v\,(\nabla\cdot\vc B)-(v_1\vc B_x+v_2\vc B_y+v_3\vc B_z)$. \item Conclude that $\vc E=-\vc v\times\vc B$ satisfies Faraday's law around the moving magnet. \item Compare the emf in a ring at rest with the case that the magnet rests and the ring moves with $-\vc v$. What causes the current in each case?\end{parts}\end{starproblem}
+\countproblems

@@ -1,0 +1,498 @@
+\chapter{Currents and Circuits}
+
+\begin{opening}
+Why does the light come on at once when electrons crawl?
+\end{opening}
+
+\bigpicture
+
+In the cord of a lamp the free electrons drift by about a tenth of a meter per hour. None of them travels from the switch to the lamp while you wait. But the wire is full of free electrons everywhere, also inside the lamp, and they all start to drift as soon as there is an electric field where they are. It is the \emph{field} that has to travel, and it runs along the wires at half the speed of light or more. For a cord of 10~m that takes less than a tenth of a microsecond.
+
+So a current is best described like a field, by a small arrow at every point of the conductor: the \emph{current density}. In most materials it is proportional to the electric field at the same point, and that is Ohm's law in its local form. Add up over a whole wire, and you get its resistance.
+
+In a circuit the details inside the wires disappear. Charge doesn't pile up at a junction, and the electric field of a steady circuit has a potential (Chapter~3). These two facts are Kirchhoff's rules. They turn any network of resistors and batteries into a system of linear equations, which a computer solves in a moment. With a capacitor in the circuit, voltages take time to change, and the equations become differential equations. At the end we ask how to measure all this without changing it.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,mapbox/.append style={align=flush center,minimum height=17.5mm}]
+\node[mapbox,text width=36mm](A)at(0,0){\textbf{At a point}\\field $\vc E$ drives\\$\vc J=\vc E/\varrho$};
+\node[mapbox,text width=36mm](B)at(5.4,0){\textbf{In one part}\\add up over the wire:\\$V=RI$};
+\node[mapbox,text width=36mm,fill=mbtint](C)at(10.8,0){\textbf{In a network}\\node rule, loop rule:\\a matrix equation};
+\node[mapbox,text width=36mm](D)at(5.4,-2.2){\textbf{With a capacitor}\\$V$ follows with the\\delay $\tau=RC$};
+\node[mapbox,text width=36mm](E)at(10.8,-2.2){\textbf{With a meter}\\it becomes a part\\of the network};
+\draw[maparrow](A)--(B);\draw[maparrow](B)--(C);\draw[maparrow](B)--(D);\draw[maparrow](C)--(E);
+\end{tikzpicture}
+\caption{From the field at one point to a whole circuit.}\label{fig:105map}
+\end{figure}
+
+\section{Current density}
+
+\keyidea{The current density $\vc J$ is the current per area, as an arrow at every point. It is charge density times drift velocity, and its flux through a surface is the current.}
+
+The free electrons in copper race about in all directions at about 1,600~km/s, and on average they get nowhere. An electric field adds a tiny common velocity, the \term{drift velocity} $\vc v_d$. In the time $\Delta t$ all carriers in a piece of the length $v_d\,\Delta t$ pass the cross section $A$ (Figure~\ref{fig:105drift}). With $n$ carriers per volume, each with the charge $q$, that is the charge $nqAv_d\,\Delta t$, so $I=nqAv_d$.
+
+\begin{definition}{Current density}
+Let a material contain $n$ mobile charges $q$ per volume with the average velocity $\vc v_d$. The \term{current density} is
+\[\vc J=nq\,\vc v_d,\qquad\text{in A/m}^2.\]
+If there are several kinds of carriers, add their terms. The \term{current} through a surface $S$ with the unit normal $\vc n$ is the flux $I=\displaystyle\iint_S\vc J\cdot\vc n\,dS$.
+\end{definition}
+
+For electrons $q=-e$, so $\vc J$ points against their motion. In salt water positive and negative ions move in opposite directions, and both contribute to $\vc J$ in the \emph{same} direction.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\fill[mbtint](0,0)rectangle(4.6,1.3);\fill[mbmid!60](1.0,0)rectangle(2.9,1.3);\draw[main](0,0)--(4.6,0)(0,1.3)--(4.6,1.3);\draw[helper](1.0,0)--(1.0,1.3);\draw[main](2.9,0)--(2.9,1.3);
+\foreach\x/\y in{0.35/0.3,0.6/0.95,1.4/0.35,1.75/0.95,2.35/0.4,3.4/0.9,3.75/0.35,4.2/0.8}{\fill[mbblue](\x,\y)circle(1.7pt);\draw[-latex,mbblue](\x,\y)--++(0.38,0);}
+\draw[latex-latex](1.0,-0.22)--(2.9,-0.22)node[midway,below]{$v_d\,\Delta t$};\node[anchor=south]at(2.9,1.35){$A$};
+\node at(2.3,-1.15){all charges in the dark piece};\node at(2.3,-1.6){pass $A$ in the time $\Delta t$};
+\end{scope}
+\begin{scope}[xshift=6.5cm]
+\fill[mbtint](0,0)--(3.3,0)--(3.3,2.3)--(2.3,2.3)--(2.3,1.0)--(0,1.0)--cycle;
+\draw[main](0,0)--(3.3,0)--(3.3,2.3)(0,1.0)--(2.3,1.0)--(2.3,2.3);
+\foreach\x in{0.25,1.15}\draw[-latex,black,line width=0.9pt](\x,0.5)--++(0.65,0);
+\draw[-latex,black,line width=0.9pt](2.05,0.5)to[out=0,in=-90](2.8,1.2);\draw[-latex,black,line width=0.9pt](2.8,1.5)--++(0,0.6);
+\foreach\p in{(3.12,0.18),(2.85,0.18),(3.12,0.45)}\node[font=\scriptsize,mbblue]at\p{$+$};
+\foreach\p in{(2.42,1.22),(2.18,0.86)}\node[font=\scriptsize,mbblue]at\p{$-$};
+\node[anchor=east]at(2.2,1.75){$\vc E$ and $\vc J$};
+\node[align=center]at(1.65,-1.15){charges on the surface};\node at(1.65,-1.6){lead the field round the bend};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: counting the charge that passes. Right: a bend in a wire.}\label{fig:105drift}
+\end{figure}
+
+\begin{example}{How slow is slow}\label{ex:105drift}
+A lamp cord has copper wires of 1.5~mm$^2$ and carries 0.5~A. Copper has $n=8.5\cdot10^{28}$ free electrons per m$^3$. How fast do they drift, and how long would one need for 10~m? How far does it swing in a household socket with 60~Hz?
+
+\solution
+\step{Current density} $J=\frac{0.5}{1.5\cdot10^{-6}}\approx3.3\cdot10^5$ A/m$^2$.
+
+\step{Drift speed} $v_d=\frac J{ne}=\frac{3.3\cdot10^5}{8.5\cdot10^{28}\cdot1.602\cdot10^{-19}}\approx2.4\cdot10^{-5}$ m/s, or 9~cm per hour. That makes almost 5 days for 10~m.
+
+\step{In the socket} Now 0.5~A is the effective value, and the peak is $\sqrt2$ times as large (Chapter~9). The drift velocity is $v_0\cos\omega t$ with $v_0=\sqrt2\cdot2.4\cdot10^{-5}$~m/s, so the electron swings by $\frac{v_0}{2\pi\cdot60}\approx10^{-7}$~m to each side.
+\end{example}
+
+\textbf{What tells the electrons where to go.} When you close the switch, charge gathers on the surface of the wires. It needs very little. These surface charges make the field, and wherever the field doesn't yet point along the wire, charge flows to the surface and corrects it (Figure~\ref{fig:105drift}, right). The change spreads along the cord as an electromagnetic wave, guided by the two wires, at 50 to 99\% of the speed of light. Chapter~10 explains such waves.
+
+\begin{theorem}{Conservation of charge}\index{continuity equation!for charge}\index{charge (electric)!conservation}
+Let $\rho$ be the charge density and $\vc J$ the current density, both with continuous partial derivatives. Then
+\[\frac{\partial\rho}{\partial t}+\nabla\cdot\vc J=0.\]
+In a \term{steady current}, where $\rho$ doesn't change, $\nabla\cdot\vc J=0$. Then as much current enters every closed surface as leaves it, and the same current flows through every cross section of a wire.
+\end{theorem}
+\begin{proof}
+Charge is never created or lost, so the charge in a region falls exactly by what flows out. This is the continuity equation of Volume~9, Chapter~12, without sources. If $\nabla\cdot\vc J=0$, the divergence theorem gives the flux 0 through every closed surface, also around a piece of wire between two cross sections.
+\end{proof}
+
+\quickq{A copper wire narrows from 3~mm$^2$ to 1~mm$^2$. How do $I$, $J$ and $v_d$ in the thin part compare with those in the thick part?}
+
+\section{Resistance}
+
+\keyidea{In many materials $\vc J=\vc E/\varrho$ at every point. The resistance of a body follows from the resistivity $\varrho$ and the shape by an integral.}
+
+\begin{law}{Ohm's law at a point}\index{Ohm's law!local form}
+In many materials, such as metals at a constant temperature, the current density is proportional to the field:
+\[\vc E=\varrho\,\vc J.\]
+The \term{resistivity} $\varrho$, in $\Omega\,$m, depends on the material and its temperature, and not on $\vc E$. The current turns electric energy into heat at the rate $\vc J\cdot\vc E=\varrho J^2$ per volume.
+\end{law}
+
+(We write $\varrho$ here, because $\rho$ is the charge density. Volume~5 used $\rho$ for the resistivity.) The law comes from experiments. A rough reason is this. The force $eE$ pushes an electron of mass $m_e$, and collisions take the extra velocity away after a time $t_c$ on average. Push and drag balance, $eE=\frac{m_ev_d}{t_c}$, so $J=nev_d=\frac{ne^2t_c}{m_e}E$ is proportional to $E$. For copper $t_c\approx2.5\cdot10^{-14}$~s. In this time an electron flies past more than a hundred atoms, and only quantum physics explains why they don't stop it (Volume~40, Chapter~4).
+
+If the current is spread evenly over the cross section $A$ of a wire of the length $\ell$, then $V=E\ell=\varrho\frac IA\ell$. So $R=\frac VI=\varrho\frac\ell A$, as in Volume~5. For other shapes, cut the body into thin layers that the current crosses one after another, and add their resistances.
+
+\begin{method}{Resistance by an integral}\index{resistance!as an integral}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Use the symmetry to find layers that are perpendicular to $\vc J$, with $\vc J$ equally strong all over each layer.
+\item A layer with the thickness $dx$ and the area $A(x)$ has the resistance $dR=\varrho\,\frac{dx}{A(x)}$.
+\item Add: $R=\int\frac{\varrho\,dx}{A(x)}$. For the potential inside, integrate $E=\varrho\frac I{A(x)}$.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Why you stay away from a fallen power line}\label{ex:105step}\index{step voltage}
+A line touches the ground, and 20~A flow into the soil with $\varrho=100~\Omega\,$m. Treat the contact as a half ball with the radius $a=10$~cm. Find its resistance to the distant ground. Which voltage lies between the feet of a person, 0.8~m apart, at the distance 1~m and at 10~m?
+
+\solution
+\step{Layers} The current spreads in all directions of the lower half. The layers are half spheres with $A(r)=2\pi r^2$, so $\displaystyle R=\int_a^\infty\frac{\varrho\,dr}{2\pi r^2}=\frac\varrho{2\pi a}\approx160~\Omega$.
+
+\step{Potential} In the same way $\displaystyle V(r)=\int_r^\infty\frac{\varrho I}{2\pi s^2}\,ds=\frac{\varrho I}{2\pi r}\approx\frac{318\text{ V\,m}}r$.
+
+\step{Step voltage} At 1~m, $318\left(\frac11-\frac1{1.8}\right)\approx141$~V, which can kill. At 10~m, $318\left(\frac1{10}-\frac1{10.8}\right)\approx2.4$~V.
+
+Real lines can feed much larger currents. That is the reason for the 10~m in Volume~5, and for keeping the feet together.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\clip(-3.6,-2.1)rectangle(9.2,0.02);\fill[mbtint](-3.6,-2.1)rectangle(9.2,0);
+\foreach\r in{0.60,0.75,1.0,1.5,3.0}\draw[mbblue,densely dashed](0,0)circle(\r);
+\foreach\a in{-20,-55,-90,-125,-160}\draw[-latex,black,line width=0.8pt](\a:0.55)--(\a:1.95);
+\draw[main,fill=mbmid](0,0)circle(0.5);
+\end{scope}
+\draw[main](-3.6,0)--(9.2,0);\draw[line width=1.6pt,black!65](0,0)to[out=100,in=-20](-1.6,1.5)node[anchor=east,black]{fallen line};
+\foreach\x in{1.0,6.2}{\begin{scope}[xshift=\x cm]\draw[line width=1.3pt,black!70](0,0)--(0.5,0.75)--(1.0,0)(0.5,0.75)--(0.5,1.3)(0.2,1.05)--(0.5,1.2)--(0.8,1.05);\fill[black!70](0.5,1.48)circle(0.17);\end{scope}}
+\node[anchor=west]at(2.05,0.5){large step voltage};\node[anchor=north]at(6.7,-0.1){almost none};\node[anchor=west]at(3.6,-1.6){dashed: equal steps of potential};
+\end{tikzpicture}
+\caption{Current spreading in the ground. Near the contact one step crosses several equipotentials.}\label{fig:105step}
+\end{figure}
+
+\textbf{Temperature.} When a metal gets hotter, its vibrating atoms scatter the electrons more. Near $20\dg$C it has the resistivity $\varrho\approx\varrho_{20}\bigl(1+\alpha(T-20\dg\text C)\bigr)$ with a \term{temperature coefficient} $\alpha$ (see the table). In pure semiconductors such as silicon $\varrho$ \emph{falls}, because heat sets more carriers free.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lccl@{}}\toprule
+Material & $\varrho$ at $20\dg$C in $\Omega\,$m & $\alpha$ per degree & Used for\\\midrule
+copper & $1.68\cdot10^{-8}$ & $0.0040$ & wires\\
+aluminum & $2.82\cdot10^{-8}$ & $0.0039$ & power lines\\
+tungsten & $5.60\cdot10^{-8}$ & $0.0045$ & filaments\\
+nichrome & $1.10\cdot10^{-6}$ & $0.0004$ & heating wires\\
+sea water & $0.21$ & & \\
+silicon, pure & $2.3\cdot10^3$ & $-0.075$ & chips (with impurities)\\
+glass & $10^{11}$ to $10^{15}$ & & insulators\\\bottomrule
+\end{tabular}
+\end{table}
+
+\quickq{A copper wire is pulled until it is twice as long. Its volume stays the same. By which factor does its resistance change?}
+
+\section{Kirchhoff's rules}
+
+\keyidea{Charge doesn't pile up, so the currents at a node add to 0. The steady electric field has a potential, so the voltages around a loop add to 0.}
+
+A resistor alone can't keep a current going, because the electric field does no net work on a closed loop. Somewhere another force must carry the charges back uphill, such as the chemistry in a battery, light in a solar cell or a moving magnet (Chapter~8).
+
+\begin{definition}{Electromotive force}
+The \term{electromotive force} (emf) $\mathcal E$ of a source is the work per charge that its own, non-electrostatic forces do on the charges that pass from its minus to its plus pole. It is measured in volts and isn't a force.
+\end{definition}
+
+\begin{theorem}{Real sources}\label{thm:105source}\index{terminal voltage}\index{maximum power}
+The inside of a source resists the current too. A source with the emf $\mathcal E$ and the \term{internal resistance} $r>0$ that delivers the current $I$ has the terminal voltage $V=\mathcal E-rI$. A load $R$ gets
+\[I=\frac{\mathcal E}{R+r},\qquad P=RI^2=\frac{\mathcal E^2R}{(R+r)^2}.\]
+The power is largest for $R=r$. Then $P=\frac{\mathcal E^2}{4r}$, and half of the energy is lost inside the source.
+\end{theorem}
+\begin{proof}
+The source gives each coulomb the energy $\mathcal E$, and $rI$ of it turns into heat inside. For the maximum write $P=\mathcal E^2\big/\bigl(\sqrt R+\frac r{\sqrt R}\bigr)^2$. The bracket is smallest for $\sqrt R=\frac r{\sqrt R}$.
+\end{proof}
+
+You use $R=r$ when a weak source must give all it can, and $R\gg r$ when little may be wasted.
+
+\begin{theorem}{Kirchhoff's rules}\label{thm:105kirch}\index{Kirchhoff's rules}\index{node rule}\index{loop rule}
+In a circuit with steady currents:
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \emph{Node rule.} At every node, as much current flows in as out.
+\item \emph{Loop rule.} Around every closed loop, the changes of the potential add to 0.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Put a small closed surface around the node. For a steady current the flux of $\vc J$ through it is 0, and $\vc J$ is only in the wires. For the loop, $V$ has one value at each point (Chapter~3), so when you are back at the start, the changes add to 0.
+\end{proof}
+
+Kirchhoff announced the rules in 1845, when he was still a student in Königsberg. They stay good approximations if the currents change slowly compared with the travel time of the field, and if no changing magnetic flux passes through the loop (Chapter~8).
+
+Choose a direction for every current. If a guess was wrong, the result is negative. Then walk around the loop. Along the current through a resistor the potential changes by $-RI$, against it by $+RI$. Through a source from minus to plus it changes by $+\mathcal E$, the other way by $-\mathcal E$.
+
+\begin{example}{Jump-starting a car}\label{ex:105jump}\index{jump start}
+The weak battery of a car has $\mathcal E_2=10.8$~V and $r_2=0.06~\Omega$. The starter motor acts like $R=0.08~\Omega$. A good battery, $\mathcal E_1=12.8$~V, is added in parallel, with $r_1=0.04~\Omega$ including the cables. Find the currents with and without help (Figure~\ref{fig:105jump}).
+
+\solution
+\step{Alone} $I=\frac{10.8}{0.14}\approx77$~A, and the starter gets $0.08\cdot77\approx6.2$~V.
+
+\step{Loops} With $V=0.08I$ this is $12.8-0.04I_1-V=0$, $\ 10.8-0.06I_2-V=0$.
+
+\step{Node} Solve these for $I_1$ and $I_2$, and use $I_1+I_2=I$:
+\[\frac{12.8-V}{0.04}+\frac{10.8-V}{0.06}=\frac V{0.08},\qquad\text{so }V\approx9.23\text{ V}.\]
+
+\step{Currents} $I_1\approx89$~A, $I_2\approx26$~A, $I\approx115$~A. The starter gets 1,065~W, not 480. (If you ever do this, follow the manual of the car. The order of the clamps matters, because a spark near the battery can be dangerous.)
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\draw[main](0,0)rectangle(7.2,2.8);\draw[main](3.6,0)--(3.6,2.8);\fill(3.6,0)circle(2pt)(3.6,2.8)circle(2pt);
+\foreach\x/\n in{0/1,3.6/2}{\fill[white](\x-0.3,0.62)rectangle(\x+0.3,0.88);\draw[main](\x-0.35,0.88)--(\x+0.35,0.88);\draw[line width=2.4pt,mbblue](\x-0.18,0.62)--(\x+0.18,0.62);
+\draw[main,fill=white](\x-0.16,1.4)rectangle(\x+0.16,2.2);\node[anchor=west]at(\x+0.22,1.8){$r_\n$};\node[anchor=west]at(\x+0.4,0.75){$\mathcal E_\n$};}
+\draw[main,fill=white](7.04,0.9)rectangle(7.36,1.9);\node[anchor=west]at(7.45,1.4){$R$ (starter)};
+\draw[-latex,line width=1.4pt,black!65](1.2,2.8)--(2.0,2.8);\node[anchor=south]at(1.6,2.85){$I_1$};
+\draw[-latex,line width=1.4pt,black!65](5.0,2.8)--(5.8,2.8);\node[anchor=south]at(5.4,2.85){$I$};
+\draw[-latex,line width=1.4pt,black!65](3.6,2.25)--(3.6,2.7);\node[anchor=east]at(3.5,2.45){$I_2$};
+\node[anchor=north]at(0.2,-0.1){good battery};\node[anchor=north]at(3.6,-0.1){weak battery};
+\end{tikzpicture}
+\caption{Two batteries feed a starter motor. The upper pole of each battery is plus.}\label{fig:105jump}
+\end{figure}
+
+\quickq{A car battery has $\mathcal E=12.6$~V and $r=0.05~\Omega$. What is its terminal voltage at 100~A? What is the largest power it can give to a load?}
+
+\section{Networks as matrices}
+
+\keyidea{Take the potentials of the nodes as unknowns. The node rule gives one linear equation for each, $GV=I$, and the matrix can be read from the drawing.}
+
+With many loops, currents and signs become confusing. It is easier to choose one node as \term[ground (circuit)]{ground}, with the potential 0, and to look for the potentials $V_1,\dots,V_m$ of the others. A resistor between the nodes $k$ and $j$ carries the current $\frac{V_k-V_j}{R_{kj}}$ from $k$ to $j$. A battery with its resistance $r$ between ground and the node $k$, plus pole at $k$, sends in the current $\frac{\mathcal E-V_k}r$.
+
+\begin{theorem}{Node equations}\label{thm:105node}\index{conductance matrix}
+Take a connected network of finitely many resistors, and batteries that each have a resistance in series. Let $V$ be the column of the unknown potentials. It satisfies $GV=I$ with a matrix $G$ and a column $I$. Here
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $G_{kk}$ is the sum of $\frac1R$ over all resistors at the node $k$, also those of batteries,
+\item $G_{kj}$ for $j\ne k$ is minus the sum of $\frac1R$ over the resistors between $k$ and $j$,
+\item $I_k$ is the sum of $\pm\frac{\mathcal E}r$ over the batteries at $k$, with $+$ if the plus pole faces $k$.
+\end{itemize}
+This system has exactly one solution.
+\end{theorem}
+\begin{proof}
+The equation in row $k$ is the node rule at the node $k$. Suppose there were two solutions. Their difference $D$ satisfies $GD=0$, which describes the network with all $\mathcal E=0$. There every value is a weighted average of the values at the neighbors, with the weights $\frac1R$. Such an average equals the largest value of all only if all neighbors have it as well, then their neighbors, and so on until ground. So the largest value is 0, and in the same way the smallest. Hence $D=0$, and elimination (Volume~3, Chapter~9) finds every unknown.
+\end{proof}
+
+The averaging is the same as for the potential on a grid in Chapter~3. If a battery has no resistance, the potential of its node is known, and that equation isn't needed.
+
+\begin{example}{A bridge}\label{ex:105bridge}
+Find all currents in Figure~\ref{fig:105bridge}. Series and parallel don't help here.
+
+\solution
+\step{Conductances} With $R$ in k$\Omega$ and currents in mA, $\frac1R$ is 1 or $\frac12$. Three resistors end at every node, always with $1+1+\frac12=\frac52$ in total.
+
+\step{System} The battery feeds in $\frac{12}1=12$~mA at the node 1. Multiplied by 2, the equations are
+\[\begin{bmatrix}5&-1&-2\\-1&5&-2\\-2&-2&5\end{bmatrix}\begin{bmatrix}V_1\\V_2\\V_3\end{bmatrix}=\begin{bmatrix}24\\0\\0\end{bmatrix}.\]
+
+\step{Eliminate} The second row says $V_1=5V_2-2V_3$. In the third row this gives $-12V_2+9V_3=0$, so $V_3=\frac43V_2$ and $V_1=\frac73V_2$. In the first row $\left(\frac{35}3-1-\frac83\right)V_2=24$. So $V_2=3$, $V_3=4$ and $V_1=7$~V.
+
+\step{Currents} The battery gives $\frac{12-7}1=5$~mA, which splits into $\frac{7-3}2=2$ and $\frac{7-4}1=3$~mA. Through the middle $\frac{4-3}1=1$~mA flows from 3 to 2. Down to ground flow $\frac31=3$ and $\frac42=2$~mA.
+
+\checkit At ground $3+2=5$~mA arrive. Seen from the battery, the five resistors act like $\frac{7\text{ V}}{5\text{ mA}}=1.4~\text{k}\Omega$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,res/.style={main,fill=white,minimum width=9mm,minimum height=3.2mm,inner sep=0pt,draw,sloped}]
+\coordinate(N1)at(5,3.4);\coordinate(N2)at(3.2,1.7);\coordinate(N3)at(6.8,1.7);\coordinate(N0)at(5,0);
+\draw[main](N1)--node[res]{}(N2)--node[res]{}(N0)--node[res]{}(N3)--node[res]{}(N1);\draw[main](N2)--node[res]{}(N3);
+\draw[main](N0)--(0,0)--(0,3.4)--node[res]{}(N1);\fill[white](-0.3,1.55)rectangle(0.3,1.82);\draw[main](-0.35,1.82)--(0.35,1.82);\draw[line width=2.4pt,mbblue](-0.18,1.55)--(0.18,1.55);
+\node[anchor=west]at(0.42,1.7){12 V};\node[anchor=south]at(2.5,3.6){1};
+\node[anchor=south east]at(3.95,2.6){2};\node[anchor=south west]at(6.05,2.6){1};\node[anchor=north east]at(3.95,0.8){1};\node[anchor=north west]at(6.05,0.8){2};\node[anchor=south]at(5,1.9){1};
+\foreach\p/\a/\t in{N1/south/{node 1},N2/east/{node 2},N3/west/{node 3}}{\fill(\p)circle(2.2pt);\node[anchor=\a,inner sep=4pt]at(\p){\t};}
+\fill(N0)circle(2.2pt);\node[anchor=north,inner sep=5pt]at(N0){ground, $V=0$};
+\node[anchor=west,align=left]at(9.0,1.7){All resistances\\are in k$\Omega$.};
+\end{tikzpicture}
+\caption{A network with three unknown potentials.}\label{fig:105bridge}
+\end{figure}
+
+A computer does this for thousands of nodes, also in the simulator of this volume's project. Since the equations are linear, two useful facts follow.
+
+\begin{theorem}{Linear networks}\label{thm:105thev}\index{superposition!in circuits}\index{Thevenin's theorem@Thévenin's theorem}
+In a network as in Theorem~\ref{thm:105node}:
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \emph{Superposition.} All potentials and currents are the sums of those that each battery would cause alone, with the others replaced by their internal resistances.
+\item \emph{Thévenin's theorem.} Seen from any two of its points, the network acts like one source with the emf $V_0$ and the internal resistance $R_T$. $V_0$ is the voltage between the two points when nothing is connected there. $R_T$ is the resistance between them when every $\mathcal E$ is replaced by 0.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+If $GV=I$ and $GV'=I'$, then $G(V+V')=I+I'$. For the second part make one of the points ground, and draw the current $i$ out at the other. The $\mathcal E$ alone give $V_0$ there, and the current alone gives $-R_Ti$. Together $V=V_0-R_Ti$, the formula of a real source.
+\end{proof}
+
+The most common case is the \term{voltage divider}: $R_1$ and $R_2$ in series across an ideal source $\mathcal E$, and the output taken across $R_2$. It acts like a source with $V_0=\frac{R_2}{R_1+R_2}\,\mathcal E$ and $R_T=\frac{R_1R_2}{R_1+R_2}$. (Replace $\mathcal E$ by a wire, and $R_1$ and $R_2$ are in parallel.)
+
+\quickq{The battery in Example~\ref{ex:105bridge} is replaced by one with 18~V. Find the three potentials without solving the system again.}
+
+\section{Charging a capacitor}
+
+\keyidea{Through a resistor a capacitor approaches its final voltage exponentially, with the time constant $\tau=RC$. After $5\tau$ less than 1\% is missing.}
+
+Connect an empty capacitor $C$ through a resistor $R$ to a source $\mathcal E$ (Figure~\ref{fig:105rc}). The current begins with $\frac{\mathcal E}R$. The more charge has arrived, the less voltage is left for the resistor, and the current gets weaker.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,baseline=(b.base)]
+\node(b)at(0,-1.0){};
+\draw[main](0,0)rectangle(3.4,2.4);\fill[white](-0.3,1.05)rectangle(0.3,1.35);\draw[main](-0.35,1.35)--(0.35,1.35);\draw[line width=2.4pt,mbblue](-0.18,1.05)--(0.18,1.05);\node[anchor=east]at(-0.4,1.2){$\mathcal E$};
+\draw[main,fill=white](1.6,2.24)rectangle(2.6,2.56);\node[anchor=south]at(2.1,2.6){$R$};
+\fill[white](0.42,2.3)rectangle(0.98,2.5);\draw[main](0.42,2.4)--(0.92,2.72);\fill[mbblue](0.42,2.4)circle(1.6pt)(0.98,2.4)circle(1.6pt);
+\fill[white](3.1,1.08)rectangle(3.7,1.32);\draw[line width=1.6pt,mbblue](3.0,1.32)--(3.8,1.32)(3.0,1.08)--(3.8,1.08);\node[anchor=west]at(3.85,1.2){$C$};
+\node[anchor=east]at(3.0,1.5){$Q$};\node[anchor=east]at(3.0,0.9){$-Q$};
+\end{tikzpicture}\hspace{8mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,width=8.4cm,height=5.2cm,xmin=0,xmax=5.3,ymin=0,ymax=1.15,xlabel={$t$},ylabel={},xtick={1,2,3,4,5},xticklabels={$\tau$,$2\tau$,$3\tau$,$4\tau$,$5\tau$},ytick={0.5,1},yticklabels={50\%,100\%}]
+\addplot[main,domain=0:5.1]{1-exp(-x)};\addplot[other,domain=0:5.1]{exp(-x)};\addplot[helper,domain=0:1.0]{x};\addplot[helper]coordinates{(1,0)(1,1)};\addplot[only marks,mark=*,mark size=1.6pt,mbblue]coordinates{(1,0.632)};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:2.1,0.72){$V/\mathcal E$};\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:2.1,0.26){$RI/\mathcal E$};
+\end{axis}
+\end{tikzpicture}
+\caption{Charging a capacitor. With its first slope $V$ would reach $\mathcal E$ after $\tau$.}\label{fig:105rc}
+\end{figure}
+
+The two plates always carry $Q$ and $-Q$, so as much current leaves the capacitor on one side as enters on the other. The loop rule says $\mathcal E-RI-\frac QC=0$ with $I=\frac{dQ}{dt}$. Divide by $C$ and use $V=\frac QC$ for the voltage of the capacitor:
+\[RC\,\frac{dV}{dt}=\mathcal E-V.\]
+
+\begin{theorem}{Charging and discharging}\label{thm:105rc}\index{RC circuit}\index{capacitor!charging}
+Let $\tau=RC$, the \term{time constant}. If $V=V_0$ at $t=0$, then for $t\ge0$
+\[V(t)=\mathcal E+(V_0-\mathcal E)\,e^{-t/\tau}.\]
+Charging from 0: $V=\mathcal E\,(1-e^{-t/\tau})$ and $I=\frac{\mathcal E}R\,e^{-t/\tau}$. Discharging through $R$ without a source: $V=V_0\,e^{-t/\tau}$.
+\end{theorem}
+\begin{proof}
+The distance $w=V-\mathcal E$ from the final value satisfies $\frac{dw}{dt}=-\frac w\tau$. This is the law of growth and decay from Volume~7, Chapter~6, with the only solution $w=w_0e^{-t/\tau}$. The current is $I=C\frac{dV}{dt}$.
+\end{proof}
+
+A body in syrup approaches its terminal speed in the same way (Volume~8, Chapter~3). After $\tau$, $2\tau$, $3\tau$, $5\tau$ the capacitor has 63\%, 86\%, 95\%, 99.3\% of its final voltage.
+
+\begin{example}{A short delay}\label{ex:105reset}
+A chip must stay switched off until its supply of 5.0~V has settled. A capacitor of $10$~\textmu F is charged through a resistor $R$ from the supply, and the chip starts when the capacitor has 3.0~V. Choose $R$ for a delay of 0.10~s.
+
+\solution
+$5.0\,(1-e^{-t/\tau})=3.0$ gives $e^{-t/\tau}=0.4$, so $t=\tau\ln2.5\approx0.916\,\tau$. Then $\tau=\frac{0.10}{0.916}\approx0.109$~s and $R=\frac{0.109}{10^{-5}}\approx10.9~\text{k}\Omega$. The nearest common value is 11~k$\Omega$.
+\end{example}
+
+\begin{property}{Half of the energy is lost}\index{capacitor!energy loss}
+If a constant source $\mathcal E$ charges an empty capacitor completely through a resistor, it gives the energy $C\mathcal E^2$. Half is stored, and half becomes heat, for \emph{every} $R>0$.
+\end{property}
+\begin{proof}
+The charge $Q=C\mathcal E$ passes the source, which does the work $\mathcal EQ$. The capacitor holds $\frac12C\mathcal E^2$ (Chapter~4). The heat is $\int_0^\infty RI^2\,dt=\frac{\mathcal E^2}R\int_0^\infty e^{-2t/\tau}\,dt=\frac{\mathcal E^2}R\cdot\frac{RC}2=\frac12C\mathcal E^2$.
+\end{proof}
+
+Problem~24 shows how to lose less. A capacitor can also bridge gaps in a supply. If it feeds the current $I$ for a time $\Delta t$ that is short compared with $\tau$, its voltage falls by about $\Delta V=\frac{I\,\Delta t}C$. With $1{,}000$~\textmu F and 100~mA, a gap of 8~ms costs only 0.8~V. (See Chapter~9.)
+
+\quickq{A capacitor of $47$~\textmu F is discharged through 22~k$\Omega$. Find $\tau$, and the time until less than 1\% of the voltage is left.}
+
+\section{Measuring without disturbing}
+
+\keyidea{A meter becomes part of the circuit. A good voltmeter has a very large resistance, a good ammeter a very small one, and the best methods let no current flow where it matters.}
+
+An \term{ammeter} is put \emph{into} the wire, so that the current flows through it. A \term{voltmeter} is connected \emph{across} a part, at its two ends. How much do they disturb a circuit with $V_0$ and $R_T$ (Theorem~\ref{thm:105thev})? A voltmeter with the resistance $R_M$ shows\index{loading (of a circuit)} $V_0\,R_M/(R_M+R_T)$ instead of $V_0$, so it needs $R_M\gg R_T$. An ammeter with the resistance $R_A$ shows $V_0/(R_T+R_A)$ instead of $V_0/R_T$, so it needs $R_A\ll R_T$. A digital multimeter often has $R_M=10~\text{M}\Omega$. Between points with $R_T=10~\text{k}\Omega$ it shows 0.1\% too little, and with $R_T=1~\text{M}\Omega$ already 9\%.
+
+\begin{mistake}
+Putting an ammeter across a battery, as if it were a voltmeter. Its resistance is close to 0, so this is a short circuit. At best the fuse of the meter blows. Check its switch and the sockets of the leads before you measure.
+\end{mistake}
+
+\textbf{Comparing.} In a \term[Wheatstone bridge]{Wheatstone bridge} two voltage dividers hang on the same source, and a voltmeter compares their outputs (Figure~\ref{fig:105meas}, left). Christie described it in 1833, and Wheatstone made it popular ten years later. At balance no current flows through the voltmeter, so neither its resistance nor the exact $\mathcal E$ matters.
+
+\begin{theorem}{Wheatstone bridge}\label{thm:105wheat}
+With an ideal voltmeter, the voltage between the two middle points is
+\[V_b=\left(\frac{R_4}{R_3+R_4}-\frac{R_2}{R_1+R_2}\right)\mathcal E.\]
+It is 0 exactly if $R_1/R_2=R_3/R_4$. If the four resistances are equal and $R_4$ grows by a small fraction $\delta$, then $V_b\approx\frac\delta4\,\mathcal E$.
+\end{theorem}
+\begin{proof}
+Each half is a voltage divider. The fractions are $\frac1{1+R_3/R_4}$ and $\frac1{1+R_1/R_2}$, equal exactly if the ratios are. With $R_4=(1+\delta)R$ the bracket is $\frac{1+\delta}{2+\delta}-\frac12=\frac\delta{4+2\delta}$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.82,res/.style={main,fill=white,minimum width=9mm,minimum height=3.2mm,inner sep=0pt,draw,sloped}]
+\begin{scope}
+\coordinate(T)at(3.4,3.2);\coordinate(L)at(1.8,1.6);\coordinate(R)at(5.0,1.6);\coordinate(B)at(3.4,0);
+\draw[main](T)--node[res]{}(L)--node[res]{}(B)--node[res]{}(R)--node[res]{}(T);\draw[other](L)--(R);\draw[other,fill=white](3.4,1.6)circle(0.33);\node at(3.4,1.6){V};
+\draw[main](T)--(0,3.2)--(0,0)--(B);\fill[white](-0.3,1.45)rectangle(0.3,1.72);\draw[main](-0.35,1.72)--(0.35,1.72);\draw[line width=2.4pt,mbblue](-0.18,1.45)--(0.18,1.45);\node[anchor=west]at(0.4,1.6){$\mathcal E$};
+\node[anchor=south east]at(2.5,2.45){$R_1$};\node[anchor=north east]at(2.5,0.75){$R_2$};\node[anchor=south west]at(4.3,2.45){$R_3$};\node[anchor=north west]at(4.3,0.75){$R_4$};
+\foreach\p in{T,L,R,B}\fill(\p)circle(2pt);
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\draw[main](0.2,0)--(0.2,3.2)--(5.2,3.2)--(5.2,0)--(0.2,0);\draw[main,fill=white](2.7,3.2)circle(0.36);\node at(2.7,3.2){$I$};
+\draw[main,fill=white](1.9,-0.17)rectangle(3.5,0.17);\node[anchor=north]at(2.7,-0.25){$R$, very small};
+\draw[main,fill=black!12](0.6,-0.13)rectangle(1.2,0.13);\draw[main,fill=black!12](4.2,-0.13)rectangle(4.8,0.13);\node[anchor=north]at(0.75,-0.2){lead};\node[anchor=north]at(4.65,-0.2){lead};
+\draw[other](1.6,0)--(1.6,1.5)--(3.8,1.5)--(3.8,0);\draw[other,fill=white](2.7,1.5)circle(0.33);\node at(2.7,1.5){V};\fill(1.6,0)circle(1.8pt)(3.8,0)circle(1.8pt);
+\draw[main,fill=black!12](1.47,0.5)rectangle(1.73,1.1);\draw[main,fill=black!12](3.67,0.5)rectangle(3.93,1.1);\node at(2.7,0.75){$I\approx0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the Wheatstone bridge. Right: four wires for a very small resistance.}\label{fig:105meas}
+\end{figure}
+
+\begin{example}{Feeling a bridge bend}\label{ex:105strain}\index{strain gauge}
+A \emph{strain gauge} is a thin metal foil glued onto a beam. If the beam is stretched by the fraction $\varepsilon$, the resistance grows by the fraction $2\varepsilon$. It is one arm of a Wheatstone bridge with four equal resistors at 5.0~V. What is $V_b$ for $\varepsilon=0.0005$?
+
+\solution
+With $\delta=0.0010$, $V_b\approx\frac{0.0010}4\cdot5.0=1.25$~mV. Without the bridge you would have to see that 2.5000~V has become 2.5012~V. Here it is 1.25~mV instead of 0, easy to amplify.
+\end{example}
+
+\textbf{Four wires.}\index{four-wire measurement} The leads of a meter have perhaps $0.2~\Omega$. For $0.01~\Omega$ you need two pairs of them. One pair carries a known current $I$, and the other goes to a voltmeter (Figure~\ref{fig:105meas}, right). Almost no current flows in the second pair, so $R=\frac VI$ is right.
+
+\textbf{Safety.} Use only batteries of up to 9~V for your own experiments. Never measure in a wall socket or inside a device that has been plugged in. A capacitor there, or in a camera flash, can hold several hundred volts long after you switched it off (Problem~14).
+
+\quickq{Two resistors of 1~M$\Omega$ are in series on 9~V. What does an old voltmeter with 1~M$\Omega$ show across one of them, and what would be right?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+current density & $\vc J=nq\vc v_d$, $\ I=\iint_S\vc J\cdot\vc n\,dS$. The drift is slow, the field spreads fast.\\[2pt]
+conservation & $\rho_t+\nabla\cdot\vc J=0$. Steady: what flows in flows out.\\[2pt]
+Ohm's law & $\vc E=\varrho\vc J$. Layers: $R=\int\frac{\varrho\,dx}{A(x)}$. Metals: $\varrho$ grows with $T$.\\[2pt]
+real source & $V=\mathcal E-rI$. Largest power at $R=r$, with half of it lost.\\[2pt]
+Kirchhoff & Node: currents add to 0. Loop: changes of $V$ add to 0.\\[2pt]
+node equations & $GV=I$, one solution. Superposition and Thévenin: $V=V_0-R_Ti$.\\[2pt]
+RC circuit & $V=\mathcal E+(V_0-\mathcal E)e^{-t/\tau}$ with $\tau=RC$.\\[2pt]
+meters & Voltmeter across, $R_M\gg R_T$. Ammeter in line, $R_A\ll R_T$. Bridge: compare with 0. Four wires for small $R$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A charging cable has copper cores of 0.35~mm$^2$ and carries 3.0~A. Find $J$ and the drift speed. How long does an electron need for 1~m? (Use $n$ from Example~\ref{ex:105drift}.)\end{problem}
+
+\begin{problem}A heating wire of nichrome with the diameter 0.50~mm shall take 60~W at 12~V.
+\begin{parts}\item Which resistance and which length does it need? \item Find $E$ and $J$ in the wire, and check $E=\varrho J$.\end{parts}\end{problem}
+
+\begin{problem}A battery has $\mathcal E=1.5$~V and $r=0.25~\Omega$.
+\begin{parts}\item Find the current, the terminal voltage, the power in the load and the efficiency for $R=1.25~\Omega$. \item How large is the current in a short circuit? \item What is the largest power for a load?\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item At a node 0.8~A and 1.5~A flow in and 1.1~A flow out. What flows in the fourth wire? \item A loop in a network contains a battery of 9.0~V and three resistors. In the direction in which the battery pushes, the potential falls by 2.5~V at the first and by 3.2~V at the second. What happens at the third? \item Another loop has the same battery of 9.0~V and a second one of 4.5~V that faces the other way. Its first two resistors have the same voltages as before. What happens at the third one, and which way does its current flow?\end{parts}\end{problem}
+
+\begin{problem}A capacitor of $220$~\textmu F is charged through 47~k$\Omega$ from 9.0~V. Find $\tau$ and the times at which it has 50\%, 90\% and 99\% of its final voltage. When does it have 6.0~V?\end{problem}
+
+\begin{problem}A voltage divider has 10~k$\Omega$ (top) and 5~k$\Omega$ (bottom) on 9.0~V.
+\begin{parts}\item Find the output voltage and $R_T$. \item What is the output with a load of 10~k$\Omega$? Calculate it in two ways.\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item Where a wire is thinner, the electrons drift faster. \item Inside a wire with a steady current the electric field is $\vc0$, as in every conductor. \item If you charge a capacitor through a larger resistor, less energy is lost. \item A good ammeter has a small resistance. \item With $I=0$, the terminal voltage of a battery is its emf.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}\begin{parts}\item The copper winding of a motor has $4.00~\Omega$ at $20\dg$C. After an hour of work it has $4.75~\Omega$. How hot is it? \item The tungsten filament of a halogen lamp has $0.55~\Omega$ at $20\dg$C, and it takes 20~W at 12~V. Estimate its temperature with the linear formula. Which current flows at the moment of switching on?\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item A slightly tapered rod has the length $L$ and round ends with the radii $a$ and $b$. Show that $R=\frac{\varrho L}{\pi ab}$ if the current runs nearly parallel to the axis. Compare with a cylinder of the radius $\frac{a+b}2$ for $a=1$~mm and $b=3$~mm. \item In a cable of 100~m, the copper core with the radius 0.7~mm is covered with plastic up to 1.5~mm, with $\varrho=10^{13}~\Omega\,$m. Find the resistance from the core through the plastic to water outside. What happens to it for a cable of 200~m?\end{parts}\end{problem}
+
+\begin{problem}The membrane of a nerve cell acts like a capacitor with a leak: about $1$~\textmu F for each cm$^2$, in parallel with a resistance of 20~k$\Omega$ for 1~cm$^2$.
+\begin{parts}\item Find the time constant, and show that it doesn't depend on the area. \item A steady current starts that would finally change the voltage by 20~mV. How large is the change after 5~ms, and when is it 18~mV? \item Two such inputs arrive 2~ms apart, and two others 200~ms apart. Which pair can add up?\end{parts}\end{problem}
+
+\begin{problem}A solar panel ($\mathcal E_1=6.0$~V, $4.0~\Omega$), a rechargeable battery ($\mathcal E_2=3.7$~V, $0.20~\Omega$) and a lamp of $8.0~\Omega$ are connected in parallel, plus to plus.
+\begin{parts}\item Find the voltage at the lamp and all currents. Is the battery being charged? \item At night the panel is disconnected. Which current does the lamp get now?\end{parts}\end{problem}
+
+\begin{problem}A network has the nodes 1, 2, 3 and ground. The resistors are 1~k$\Omega$ between 1 and 2, 1~k$\Omega$ between 2 and 3, and 2~k$\Omega$ between 2 and ground. A battery of 10~V with 1~k$\Omega$ in series feeds the node 1, and a battery of 2~V with 1~k$\Omega$ in series feeds the node 3, both with the minus pole at ground. Write the matrix equation and solve it. Which currents do the batteries give?\end{problem}
+
+\begin{problem}A closed box has two sockets. A good voltmeter shows 8.0~V between them. With a resistor of $100~\Omega$ connected, it shows 5.0~V. (The box contains only resistors and batteries.)
+\begin{parts}\item Find $V_0$ and $R_T$. \item Predict the voltage with $40~\Omega$, and the current in a short circuit. \item Can you find out from outside how many batteries are in the box?\end{parts}\end{problem}
+
+\begin{problem}The camera flash of Chapter~4 has a capacitor of $120$~\textmu F at 330~V.
+\begin{parts}\item What fraction of its energy is left when the voltage has fallen to 50~V? \item For safety a resistor is always connected in parallel, so that the voltage falls below 50~V within 60~s after switching off. How large may it be at most? \item Which power does it take while the flash is charged? \item Why must you still not open such a device? \end{parts}\end{problem}
+
+\begin{problem}On a battery of 9.0~V hang 30~k$\Omega$ and 15~k$\Omega$ in series, and a capacitor of $100$~\textmu F is parallel to the 15~k$\Omega$. It is empty when the battery is connected.
+\begin{parts}\item Use Thévenin's theorem to find the final voltage and the time constant. \item When does the capacitor have 2.0~V? \item Later the battery is cut off. How fast does the capacitor discharge now?\end{parts}\end{problem}
+
+\begin{problem}You find a resistance $R$ from $\frac VI$ with a voltmeter of 10~M$\Omega$ and an ammeter of $2~\Omega$. In circuit A the voltmeter is connected across the resistor alone. In circuit B it is connected across the resistor and the ammeter together.
+\begin{parts}\item Which value do you get in each circuit for $R=10~\Omega$ and for $R=1~\text{M}\Omega$? \item For which $R$ are the two errors about equally large?\end{parts}\end{problem}
+
+\begin{problem}A Pt100 thermometer is a platinum wire with $R=100\,(1+0.00385\,T)$ in ohms, with $T$ in $\dg$C.
+\begin{parts}\item What is its resistance at $37\dg$C? \item It is connected with two leads of $0.50~\Omega$ each. By how many degrees is the reading wrong? \item How large is the error with four wires and a voltmeter of 10~M$\Omega$?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(Experiment.) You need a 9-V battery, an electrolytic capacitor of $1{,}000$~\textmu F for at least 16~V, a resistor of 100~k$\Omega$ and a multimeter. Connect the minus stripe of the capacitor to the minus pole, because the wrong way round it can burst.
+\begin{parts}\item Charge the capacitor through the resistor, and write down its voltage every 10~s for 5~minutes. \item Plot $\ln(V_\infty-V)$ against $t$, with the final voltage $V_\infty$. What should you see? Find $\tau$ from the slope, and then $C$. \item The multimeter has 10~M$\Omega$. Which $V_\infty$ and which $\tau$ do you expect with it, and without it?\end{parts}\end{problem}
+
+\begin{problem}(Python.) Write a function that takes a list of resistors $(k,j,R)$, sets up $G$, sends 1~A in at one node and out at another (ground), and returns the resistance between them.
+\begin{parts}\item Test it on the bridge of Example~\ref{ex:105bridge}, without the battery. \item Twelve resistors of $1~\Omega$ are the edges of a cube. Find the resistance between neighboring corners, across a face, and between opposite corners. \item Make a square grid of $n\times n$ nodes with $1~\Omega$ between neighbors, $n$ even. Find the resistance between two neighbors in the middle for $n=4,\,10,\,20,\,40$. Which value does it approach? (Problem~23)\end{parts}\end{problem}
+
+\begin{problem}Explain in a few sentences each, as if to a friend.
+\begin{parts}\item The electrons that heat the filament of a lamp first were never near the switch. How do they ``know'' that it was closed? \item The lamp comes on just as quickly whether the switch sits in the wire to the lamp or in the wire back. Why? \item A cable for data across an ocean is 10,000~km long, and its signals have two thirds of the speed of light. How long does a signal take? How long would an electron take at the speed in Example~\ref{ex:105drift}? \item If the electrons are so slow, how can they bring 110~W to a lamp at 0.5~A?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Turning bits into a voltage.) In the ladder below every switch connects its resistor $2R$ either to the reference voltage $V_r$ ($b_k=1$) or to ground ($b_k=0$).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.9]
+\foreach\x/\k in{2/1,5/2,8/3}{\draw[main](\x,1.8)--(\x,0);\draw[main,fill=white](\x-0.16,0.55)rectangle(\x+0.16,1.35);\node[anchor=west]at(\x+0.2,0.95){$2R$};\node[anchor=north]at(\x,-0.02){$b_\k V_r$};\fill(\x,1.8)circle(2pt);\node[anchor=south]at(\x,1.85){\k};}
+\draw[main](0.2,-0.0)--(0.2,1.8)--(9.6,1.8);\draw[main,fill=white](0.04,0.55)rectangle(0.36,1.35);\node[anchor=west]at(0.4,0.95){$2R$};\draw[main](-0.1,0)--(0.5,0)(0.0,-0.09)--(0.4,-0.09)(0.1,-0.18)--(0.3,-0.18);
+\foreach\x in{3.5,6.5}{\draw[main,fill=white](\x-0.4,1.64)rectangle(\x+0.4,1.96);\node[anchor=south]at(\x,2.0){$R$};}
+\draw[main,fill=white](9.6,1.8)circle(2pt);\node[anchor=west]at(9.7,1.8){output};
+\end{tikzpicture}
+\end{center}
+\begin{parts}\item Write the node equations. \item Show that the output is $V_3=\frac{V_r}8(b_1+2b_2+4b_3)$. What does the circuit do? \item Which internal resistance does the output have?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Where charge goes, and how fast.) A uniform material has the resistivity $\varrho$ and the relative permittivity $\varepsilon_r$, so $\nabla\cdot\vc E=\frac\rho{\varepsilon_0\varepsilon_r}$ for its free charge density $\rho$.
+\begin{parts}\item Show that a charge density inside dies out as $\rho(t)=\rho_0e^{-t/\tau}$ with $\tau=\varepsilon_0\varepsilon_r\varrho$. Where does the charge go? \item Find $\tau$ for sea water ($\varepsilon_r=80$) and for a glass with $\varrho=10^{12}~\Omega\,$m and $\varepsilon_r=5$. \item The formula gives $1.5\cdot10^{-19}$~s for copper. Why shouldn't you believe it? \item The space between two metal bodies of any shape is filled with the material. Show that $RC=\varepsilon_0\varepsilon_r\varrho$. So how long a charged capacitor holds its charge depends only on the material inside.\end{parts}\end{starproblem}
+
+\begin{starproblem}An endless square grid is made of equal resistors $R$ between neighboring nodes.
+\begin{parts}\item Send 1~A in at one node $P$ and let it leave at the far edge. How much flows through each resistor at $P$? \item Now add a second current pattern, and show that the resistance between two neighboring nodes is $\frac R2$. \item What do you get for a grid of equilateral triangles, for a honeycomb, and for the cubic grid in space?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Losing less.) An empty capacitor $C$ is charged to the voltage $\mathcal E$.
+\begin{parts}\item It is charged in $N$ steps: first completely with $\frac{\mathcal E}N$, then with $\frac{2\mathcal E}N$, and so on up to $\mathcal E$. Show that the heat is only $\frac{C\mathcal E^2}{2N}$. \item Now the source rises evenly from 0 to $\mathcal E$ in a time $T$ much longer than $\tau=RC$. Show that the heat is about $\frac\tau TC\mathcal E^2$. \item A chip charges and discharges tiny capacitors, together $2~\text{nF}$, from 1.0~V about $10^9$ times a second. How much power is that? What would half the voltage bring?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Nature is economical.) In a connected network of resistors, fixed currents are fed in and taken out at some nodes. There are many ways to split them so that the node rule holds everywhere. Show that among all of these, the real currents, those that also obey the loop rule, make the least total heat $\sum RI^2$. \emph{Hint}: write any other choice as $I+i$. The $i$ alone obey the node rule with nothing fed in. Show that $\sum RI\,i=0$ by using $RI=V_k-V_j$.\end{starproblem}
+\countproblems

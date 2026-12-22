@@ -1,0 +1,30 @@
+\section*{Project: a power supply that works}\addcontentsline{toc}{section}{Project}
+(From ngspice~42. Other versions may differ in the last digit.)
+
+\textbf{(a)} 4.95, 4.49 and 0.44~V. By Thévenin the divider acts like a source with $V_0=\frac{100}{182}\cdot9\approx4.945$~V and $R_T=\frac{82\cdot100}{182}\approx45~\Omega$. At 100~mA this gives $4.945-4.505=0.44$~V. The load gets almost nothing.
+
+\textbf{(b)} The voltage may fall by 0.5~V at 0.1~A, so $R_T\le5~\Omega$, with $V_0=5.25$~V. From $\frac{R_2}{R_1+R_2}=\frac{5.25}9$ and $R_T=\frac{5.25}9R_1$ we get $R_1\approx8.6~\Omega$ and $R_2=12~\Omega$. Without any load it takes $\frac9{20.6}\approx0.44$~A, almost 4~W. The battery would be empty after 1.3~hours at most.
+
+\textbf{(c)} From 4.93 to 4.86~V, only 0.07~V. With 7~V at the input it is still 4.80~V. So this circuit reaches the goal, if the parts are exactly as in the model.
+
+\textbf{(d)} With 5.32~V the output lies between 4.66 and 4.59~V, too low. With 5.88~V it lies between 5.21 and 5.13~V. A few percent in one part decide. In a short circuit 1.2~A flow. That makes about 11~W in a small transistor, which burns out.
+
+\textbf{(e)} With all capacitors 4.957~V. With C3 alone 4.72~V, just below the limit, and without both 4.10~V. Only the full version reaches the goal.
+
+\textbf{(f)} Without capacitors: $L\frac{\Delta I}{\Delta t}=10^{-6}\cdot\frac{0.09}{10^{-7}}=0.9$~V during the jump, so 4.10~V. With C3: the period is $2\pi\sqrt{10^{-6}\cdot10^{-7}}\approx2.0$~\textmu s, and the size is $\Delta I\sqrt{L/C}=0.09\cdot3.16\approx0.28$~V (the energy $\frac12L\,\Delta I^2$ moves into the capacitor). In our model hardly anything stops this ringing. A real chip has losses of its own. With both: $0.5\cdot0.09=0.045$~V, so about 4.955~V. For the first moment C4 delivers the extra current, and its internal resistance decides.
+
+\textbf{(g)} The input swings between 8.7 and 3.7~V. Whenever it is below 7~V, the output is 2~V lower than the input. It falls to 1.7~V, 120~times a second. The 100~\textmu F are far too small.
+
+\textbf{(h)} With 108~mA, $C\ge\frac I{2f\,\Delta V}=\frac{0.108}{120\cdot1.4}\approx640$~\textmu F. In the simulation 330~\textmu F aren't enough (the output falls to 4.64~V), and with 470~\textmu F the input stays just above 7~V. The formula asks for more, because it leaves out that the adapter feeds the load during a part of each period. But a real electrolytic capacitor can easily have 20\% less than what is printed on it, so we take 1,000~\textmu F. Then the ripple at the input is 0.66~V (the formula gives at most 0.90~V), and at the output only about 0.07~mV, a ten-thousandth.
+
+\textbf{(i)} With 100~\textmu F the output falls to 4.61~V, and with 1,000~\textmu F it is still 4.98~V at the end of the 10~ms. (The lowest value, 4.957~V, belongs to the jump itself.) With 100~mA for a long time, the input would go down to $8-10\cdot0.108-0.31\approx6.6$~V, less than the 7~V that the chip needs. But it gets there with $\tau=RC\approx10$~ms, so at the end of the burst it is only at 6.98~V. With 100~\textmu F, $\tau$ is 1~ms. Between two bursts the battery fills the capacitor again.
+
+\textbf{(j)} $3.5\cdot0.1+8.5\cdot0.008\approx0.42$~W, so $54\cdot0.42\approx23\dg$C more than the room, about $48\dg$C. For 0.5~A: $6.7\cdot0.5+11.7\cdot0.008\approx3.4$~W, and the chip would reach about $210\dg$C. It switches off at $150\dg$C, cools down, switches on again, and so on. For such a load it needs a heat sink.
+
+\textbf{(k)} $\frac{5\cdot0.1}{9\cdot0.108}\approx51\%$. The whole current of the load flows through the transistor of the chip. So the battery delivers at least $9\text{ V}\cdot I$, and the load gets $5\text{ V}\cdot I$.
+
+\textbf{(l)} $\frac{550}{108}\approx5$~hours, $\frac{550}{18}\approx31$~hours, and 69~hours if the load draws nothing. In truth it is less, since at 100~mA the output begins to fall when the battery is down to $5+2+0.3+0.2=7.5$~V, long before it is empty. The LP2950 alone would take 305~days for 550~mAh, and it works down to about 5.9~V. For a device that sleeps most of the time, the choice of the chip matters more than anything else on the board.
+
+\textbf{(m)} The peak is $9\sqrt2\approx12.7$~V, and after two diodes about 11.3~V are left. A transformer without a load gives somewhat more than its nominal voltage. A capacitor for 10~V would be in danger, and one for 25~V has a reserve.
+
+\textbf{Going further.} The coil has $9-5=4$~V while the switch is on and $-5$~V while it is off. The average is 0 for $4D=5(1-D)$, so $D=\frac59$. (With the losses in switch and diode, \texttt{buck.cir} uses 0.57.) In $5.6$~\textmu s the current grows by $\frac{4\cdot5.6\cdot10^{-6}}{220\cdot10^{-6}}\approx0.10$~A. The battery delivers current only while the switch is on, so on average $\frac59\cdot100\approx56$~mA. The simulation gives an efficiency of 97\% and a ripple of 5~mV. A real converter reaches somewhat less, because the chip that controls it needs current, too.

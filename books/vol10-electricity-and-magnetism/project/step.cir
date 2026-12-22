@@ -1,0 +1,21 @@
+* The board, the load jumps for 1 ms
+.include reg5.lib
+Vbat e 0 9
+Rbat e bat 2
+D1 bat in schottky
+C1 in 0 100u
+C2 in 0 0.22u
+X1 in 0 out reg5
+C3 out 0 0.1u
+C4 out c4 10u
+R4 c4 0 0.5
+Iload out 0 PULSE(10m 100m 1m
++                 0.1u 0.1u 1m)
+.model schottky D(is=1u rs=0.1)
+.control
+tran 0.05u 4m 0 0.05u
+meas tran lowest MIN v(out)
++    from=0.5m to=1.9m
+plot v(out)
+.endc
+.end
