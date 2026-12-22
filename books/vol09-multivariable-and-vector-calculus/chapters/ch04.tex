@@ -1,0 +1,454 @@
+\chapter{The Gradient and the Chain Rule}
+
+\begin{opening}
+Lost in fog on a hill, which way is straight down?
+\end{opening}
+
+\bigpicture
+
+Two measurements tell you. Suppose that the ground rises by 0.3~m for every meter you walk east, and by 0.4~m for every meter you walk north. Write the two slopes as a vector, $(0.3,0.4)$. This vector points in the direction in which the hill rises fastest, and its length 0.5 is the slope in that direction. Straight down is the opposite direction, $(-0.3,-0.4)$, about $37\dg$ west of south.
+
+The vector of the partial derivatives is called the \emph{gradient}, written $\nabla f$. It answers every question about slopes at a point. The slope in some other direction is the dot product of the gradient with a unit vector in that direction. Along a contour line the height doesn't change, so the slope is 0, and the gradient must be perpendicular to the contour.
+
+If you \emph{move}, the height under your feet changes at the rate $\nabla f\cdot\vc v$, where $\vc v$ is your velocity. That is the chain rule for several variables. All of this comes from one fact of Chapter~3: a differentiable function is linear up to an error that is small compared with the step.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=36mm](P)at(-4.9,0){\textbf{Two partials}\\slopes east and north};
+\node[mapbox,text width=46mm,fill=mbtint](G)at(1.8,0){\textbf{Gradient}\\[3pt]\mbox{$\nabla f=\left(\dfrac{\partial f}{\partial x},\dfrac{\partial f}{\partial y}\right)$}};
+\draw[maparrow](P)--node[above,black]{as a vector}(G);
+\node[mapbox,text width=38mm](A)at(-4.9,-2.9){\textbf{In a direction} $\vc u$\\slope $\nabla f\cdot\vc u$, largest along $\nabla f$};
+\node[mapbox,text width=38mm](B)at(0,-2.9){\textbf{Along a path} $\vc r(t)$\\rate $\nabla f\cdot\vc r'$,\\the chain rule};
+\node[mapbox,text width=38mm](C)at(4.9,-2.9){\textbf{On a level set}\\rate 0, so $\nabla f$ is perpendicular};
+\draw[maparrow]([xshift=-14mm]G.south)--(A.north);\draw[maparrow]([xshift=-6mm]G.south)--(B.north);\draw[maparrow]([xshift=10mm]G.south)--(C.north);
+\end{tikzpicture}
+\caption{One vector and its three main uses.}\label{fig:94map}
+\end{figure}
+
+\section{Slope in any direction}
+
+\keyidea{For a differentiable function the slopes to the east and to the north give you the slope in every direction. For the unit vector $\vc u=(u_1,u_2)$ it is $f_xu_1+f_yu_2$.}
+
+Stand at a point $(a,b)$ of the map and choose a direction. We describe the direction by a \emph{unit} vector $\vc u$. Then a step $s\,\vc u$ really has the length $s$ (for $s>0$), and ``change of height divided by $s$'' is the slope that your feet feel.
+
+\begin{definition}{Directional derivative}
+Let $\vc u=(u_1,u_2)$ be a vector of length 1. The \term{directional derivative} of $f$ at $(a,b)$ in the direction $\vc u$ is
+\[D_{\vc u}f(a,b)=\lim_{s\to0}\frac{f(a+su_1,\,b+su_2)-f(a,b)}s,\]
+if this limit exists. For functions of three or more variables the definition is the same.
+\end{definition}
+
+The direction $\vc u=\vc i=(1,0)$ gives $f_x$, and $\vc j=(0,1)$ gives $f_y$. The opposite direction $-\vc u$ gives the opposite sign. In the picture, a vertical plane through the point cuts the graph in a curve, and $D_{\vc u}f$ is the slope of this curve.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[view={30}{24},width=11cm,height=7.6cm,axis lines=none,xmin=-1.6,xmax=1.6,ymin=-1.6,ymax=1.6,zmin=0,zmax=3.4,clip=false]
+\draw[black!45,fill=black!3](axis cs:-1.5,-1.5,0)--(axis cs:1.5,-1.5,0)--(axis cs:1.5,1.5,0)--(axis cs:-1.5,1.5,0)--cycle;
+\addplot3[surf,shader=faceted interp,opacity=0.8,faceted color=mbmid!80,domain=-1.5:1.5,y domain=-1.5:1.5,samples=16,samples y=16,colormap={t}{color=(mbtint)color=(mbtint)}]{3.1-0.4*x^2-0.5*y^2};
+\addplot3[main,line width=1.5pt,domain=-1.097:2.367,samples y=0,samples=50]({0.55-0.866*x},{-0.75+0.5*x},{3.1-0.4*(0.55-0.866*x)^2-0.5*(-0.75+0.5*x)^2});
+\addplot3[other,line width=1pt,domain=-1.1:1.3,samples y=0,samples=2]({0.55-0.866*x},{-0.75+0.5*x},{2.6978+0.756*x});
+\draw[helper](axis cs:0.55,-0.75,0)--(axis cs:0.55,-0.75,2.6978);
+\draw[-latex,line width=1.4pt,mbblue](axis cs:0.55,-0.75,0)--(axis cs:-0.316,-0.25,0)node[anchor=south]{$\vc u$};
+\node[dot]at(axis cs:0.55,-0.75,2.6978){};\node[dot]at(axis cs:0.55,-0.75,0){};\node[anchor=south west,inner sep=2pt]at(axis cs:0.58,-0.75,0){$(a,b)$};
+\node[anchor=west,xshift=2mm]at(axis cs:-0.576,-0.1,3.72){tangent with the slope $D_{\vc u}f(a,b)$};
+\end{axis}
+\end{tikzpicture}
+\caption{The vertical plane above the direction $\vc u$ cuts the graph in a curve. Its tangent has the slope $D_{\vc u}f$.}\label{fig:94slice}
+\end{figure}
+
+\begin{theorem}{Slope in any direction}\label{thm:94dir}
+If $f$ is differentiable at $(a,b)$, then all directional derivatives exist there, and
+\[D_{\vc u}f(a,b)=f_x(a,b)\,u_1+f_y(a,b)\,u_2.\]
+\end{theorem}
+\begin{proof}
+Take the step $(h,k)=(su_1,su_2)$ in the definition of differentiability (Chapter~3):
+\[f(a+su_1,b+su_2)-f(a,b)=f_x\,su_1+f_y\,su_2+E,\]
+where the error $E$ is small compared with the length $|s|$ of the step, that is, $\frac E{|s|}\to0$ as $s\to0$. Divide by $s$ and let $s\to0$.
+\end{proof}
+
+\begin{example}{A hill in fog}\label{ex:94hill}
+A hill has the height $f(x,y)=800-0.001x^2-0.002y^2$, where $x$ points east and $y$ north (all in m). You stand at $P=(-150,-100)$. How steep is the way (a) northwest, (b) toward the summit?
+
+\solution
+\step{Partial derivatives} $f_x=-0.002x$ and $f_y=-0.004y$. At $P$ they are $0.3$ and $0.4$, the numbers from the beginning of the chapter. The height at $P$ is 757.5~m.
+
+\step{(a) Northwest} $\vc u=\frac1{\sqrt2}(-1,1)$, so $D_{\vc u}f=\frac{-0.3+0.4}{\sqrt2}\approx0.07$. It goes up gently, by 7~cm per meter, at an angle of $4\dg$.
+
+\step{(b) To the summit} The summit is at $(0,0)$. The direction from $P$ is $(150,100)$, or $\vc u=\frac1{\sqrt{13}}(3,2)$. So $D_{\vc u}f=\frac{0.9+0.8}{\sqrt{13}}\approx0.47$.
+\end{example}
+
+\begin{mistake}
+Putting in a direction that doesn't have the length 1. With $(-1,1)$ instead of $\frac1{\sqrt2}(-1,1)$ you would get $0.1$ in part (a), the change of height for a step of 1.41~m. Divide the direction by its length first.
+\end{mistake}
+
+\quickq{Find the slope of $f(x,y)=x^2y$ at the point $(1,2)$ in the direction of the vector $(3,4)$.}
+
+\section{The gradient}
+
+\keyidea{The gradient $\nabla f$ collects the partial derivatives in one vector. It does for several variables what $f'$ does for one: $f(\vc a+\vc h)\approx f(\vc a)+\nabla f(\vc a)\cdot\vc h$.}
+
+\begin{definition}{Gradient}
+Where the partial derivatives of $f$ exist, the \term{gradient} of $f$ is the vector
+\[\nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right),\qquad\text{in space}\qquad\nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y},\frac{\partial f}{\partial z}\right),\]
+and in the same way for more variables. It is also written $\operatorname{grad}f$.
+\end{definition}
+
+The symbol $\nabla$ is read ``nabla'' or ``del''. The first name comes from the Greek word for a harp of this shape.
+
+The gradient takes a function, which gives a number at each point, and makes a vector at each point out of it. For a function of $x$ and $y$ these vectors lie in the $xy$-plane, the plane of the map. They don't stick out of the hill. The theorem of the last section now says
+\[D_{\vc u}f=\nabla f\cdot\vc u,\]
+and differentiability at a point $\vc a$ means that $f(\vc a+\vc h)=f(\vc a)+\nabla f(\vc a)\cdot\vc h+E$, with an error $E$ that is small compared with $|\vc h|$. In this form nothing depends on the number of variables.
+
+\begin{property}{Rules for gradients}\index{gradient!rules}
+Let $f$ and $g$ be differentiable functions of several variables, $c$ a number, and $\varphi$ a differentiable function of one variable. Then
+\[\nabla(f+g)=\nabla f+\nabla g,\quad\nabla(cf)=c\,\nabla f,\quad\nabla(fg)=f\,\nabla g+g\,\nabla f,\quad\nabla\bigl(\varphi(f)\bigr)=\varphi'(f)\,\nabla f.\]
+\end{property}
+
+Each of them is a rule from Volume~7, used for one variable at a time.
+
+\begin{example}{Distance and gravity}\label{ex:94gravity}
+Let $r=|\vc r|=\sqrt{x^2+y^2+z^2}$ be the distance from the origin. Find $\nabla r$ and $\nabla\frac1r$ for $r>0$.
+
+\solution
+\step{Distance} $\dfrac{\partial r}{\partial x}=\dfrac{2x}{2\sqrt{x^2+y^2+z^2}}=\dfrac xr$, and the same with $y$ and $z$. So $\nabla r=\dfrac{\vc r}r$, the unit vector that points straight away from the origin.
+
+\step{One over the distance} With $\varphi(r)=\frac1r$ the last rule gives $\nabla\frac1r=-\frac1{r^2}\nabla r=-\dfrac{\vc r}{r^3}$.
+\end{example}
+
+The first result is what you'd expect. To get away from a point, walk directly away from it, and one step of 1~m gains 1~m. The second result contains the law of gravity. A body of mass $m$ at the distance $r$ from a mass $M$ has the potential energy $U=-\frac{GMm}r$ (Volume~8, Chapter~8), and
+\[-\nabla U=GMm\,\nabla\frac1r=-\frac{GMm}{r^3}\,\vc r\]
+is the force: size $\frac{GMm}{r^2}$, pointing to the center. In one dimension you had $F=-\frac{dU}{dx}$ (Volume~8, Chapter~4). In space it becomes $\vc F=-\nabla U$, and Chapter~9 builds on it.
+
+\quickq{Find $\nabla f$ for $f(x,y,z)=xe^y+z^2$ at $(2,0,3)$, and use it to estimate $f(2.1,\,0,\,2.9)$.}
+
+\section{Steepest ascent}
+
+\keyidea{The gradient points where $f$ grows fastest, and its length is the slope in that direction. Steepest down is the opposite direction. At right angles to the gradient the slope is 0.}
+
+\begin{theorem}{Steepest ascent}\index{steepest ascent}
+Let $f$ be differentiable at a point where $\nabla f\ne\vc0$, and let $\theta$ be the angle between $\vc u$ and $\nabla f$. Then
+\[D_{\vc u}f=|\nabla f|\cos\theta.\]
+The largest value is $|\nabla f|$, only for $\vc u=\frac{\nabla f}{|\nabla f|}$. The smallest is $-|\nabla f|$, only for the opposite direction. The value is 0 exactly if $\vc u$ is perpendicular to $\nabla f$. If $\nabla f=\vc0$, the slope is 0 in every direction.
+\end{theorem}
+\begin{proof}
+$D_{\vc u}f=\nabla f\cdot\vc u=|\nabla f||\vc u|\cos\theta$ with $|\vc u|=1$, and $-1\le\cos\theta\le1$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=1.12]
+\foreach\k in{2,4,6,8,10}\draw[mbmid,line width=0.8pt](0,0)ellipse({sqrt(\k)} and {sqrt(\k/2)});
+\fill[black](0,0)circle(1.5pt);\node[anchor=south,font=\scriptsize]at(0,0.03){summit};
+\foreach\a/\b in{2.0/0.75,-0.6/1.45,1.3/-1.3,-2.4/0.7}\draw[-latex,line width=0.9pt,mbblue](\a,\b)--++({-0.32*\a},{-0.64*\b});
+\coordinate(P)at(-1.5,-1);\draw[helper](P)--(-0.12,-0.08);
+\draw[-latex,line width=1.6pt,mbblue](P)--++(0.48,0.64);\draw[-latex,line width=1.6pt,black!65](P)--++(-0.48,-0.64);
+\node[dot]at(P){};\node[anchor=west,fill=white,inner sep=1pt]at(-1.38,-1.12){$P$};\node[anchor=east,fill=white,inner sep=1pt]at(-1.32,-0.42){$\nabla f$};\node[anchor=north]at(-1.75,-2.3){steepest descent};\draw[helper](-1.95,-2.32)--(-1.97,-1.72);
+\end{scope}
+\begin{scope}[xshift=5.2cm,yshift=-2.15cm]
+\begin{axis}[mbaxis,width=6.7cm,height=5.6cm,xmin=0,xmax=370,ymin=-0.6,ymax=0.65,xtick={90,180,270,360},xticklabels={N,W,S,E},ytick={-0.5,0.5},xlabel={},ylabel={slope},every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},ticklabel style={font=\scriptsize,fill=white,inner sep=1pt}]
+\addplot[main,domain=0:360,samples=100]{0.3*cos(x)+0.4*sin(x)};
+\draw[helper](axis cs:53.13,0)--(axis cs:53.13,0.5)(axis cs:233.13,0)--(axis cs:233.13,-0.5);
+\node[dot]at(axis cs:53.13,0.5){};\node[dot]at(axis cs:233.13,-0.5){};\node[dot,fill=white,draw=mbblue]at(axis cs:143.13,0){};\node[dot,fill=white,draw=mbblue]at(axis cs:323.13,0){};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{The hill of Example~\ref{ex:94hill}. Left: contours every 20~m with gradients. The dashed line leads to the summit. Right: the slope at $P$ in all directions, a cosine wave.}\label{fig:94hill}
+\end{figure}
+
+So in the fog you go against the gradient, in the direction $\frac15(-3,-4)$, and the ground falls by 0.5~m per meter, at an angle of $27\dg$. After some steps you must measure again. At $(-210,-180)$, 100~m farther on, the gradient is $(0.42,0.72)$, and straight down has turned toward the south.
+
+The gradient is \emph{local}. At $P$ it doesn't point to the summit, and the way it shows isn't the shortest way up. It only wins for the next step.
+
+\begin{example}{An ant on a hot plate}\label{ex:94ant}
+A plate is $T(x,y)=\frac{80}{1+x^2+2y^2}$ degrees Celsius warmer than the room, with $x$ and $y$ in cm. An ant sits at $(1,1)$. In which direction does it cool down fastest?
+
+\solution
+\step{Gradient} $T_x=-\dfrac{160x}{(1+x^2+2y^2)^2}$ and $T_y=-\dfrac{320y}{(1+x^2+2y^2)^2}$. At $(1,1)$ the bracket is 4, so $\nabla T=(-10,-20)$.
+
+\step{Direction} $-\nabla T=(10,20)$, or $\vc u=\frac1{\sqrt5}(1,2)$. There the temperature falls by $|\nabla T|=\sqrt{500}\approx22\dg$C per cm.
+\end{example}
+
+\subsection*{Walking downhill by computer}
+
+Many problems ask for the lowest point of a function: the smallest cost, or the smallest error of a model. If you can't solve for it, walk.
+
+\begin{method}{Gradient descent}
+Choose a start $\vc x_0$ and a \emph{step size} $\eta>0$. Repeat
+\[\vc x_{n+1}=\vc x_n-\eta\,\nabla f(\vc x_n)\]
+until $|\nabla f|$ is as small as you want.
+\end{method}\index{gradient descent}
+
+Try it on the long valley $f(x,y)=x^2+4y^2$ with $\nabla f=(2x,8y)$. Each step multiplies $x$ by $1-2\eta$ and $y$ by $1-8\eta$. With $\eta=0.1$ the factors are 0.8 and 0.2, and the path from $(4,1)$ goes $(3.2,\,0.2)$, $(2.56,\,0.04)$, \dots\ to the minimum $(0,0)$. With $\eta=0.25$ the factor for $y$ is $-1$, and the path jumps from one side of the valley to the other for ever. For $\eta>0.25$ it flies away.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\foreach\sx/\t/\pts in{0/{$\eta=0.1$}/{(4,1)(3.2,0.2)(2.56,0.04)(2.048,0.008)(1.638,0.002)(1.311,0)(1.049,0)(0.839,0)(0.671,0)},9.4/{$\eta=0.22$}/{(4,1)(2.24,-0.76)(1.254,0.578)(0.702,-0.439)(0.393,0.334)(0.22,-0.254)(0.123,0.193)(0.069,-0.146)}}{
+\begin{scope}[xshift=\sx cm]
+\foreach\k in{0.8,3.2,7.2,12.8,20}\draw[mbmid,line width=0.7pt](0,0)ellipse({sqrt(\k)} and {sqrt(\k)/2});
+\draw[main]plot[mark=*,mark size=1.6pt]coordinates{\pts};
+\node[anchor=south west,inner sep=1pt]at(4.02,1.05){start};\node[anchor=north]at(0,-2.35){\t};
+\end{scope}}
+\end{tikzpicture}
+\caption{Gradient descent for $f=x^2+4y^2$. A larger step isn't always better.}\label{fig:94descent}
+\end{figure}
+
+The idea is usually credited to Augustin-Louis Cauchy, in 1847.\index{Cauchy, Augustin-Louis} In machine learning the same rule adjusts millions or billions of numbers at once, and $\eta$ is called the \emph{learning rate}. How to choose the step is the subject of Volume~38, Chapter~5. The method finds \emph{a} low place. Whether it is the lowest one is another question (Chapter~5 and Problem~19).
+
+\quickq{At a point of a lawn $\nabla f=(-0.06,\,0.08)$. How steep is the lawn there, and in which two directions can you walk on the level?}
+
+\section{The chain rule along a path}
+
+\keyidea{If you move through a landscape with the velocity $\vc r'(t)$, the value of $f$ at your place changes at the rate $\nabla f\cdot\vc r'(t)$. Each variable adds its share: partial derivative times its own rate.}
+
+\begin{theorem}{Chain rule along a path}\index{chain rule!along a path}\label{thm:94path}
+Let $\vc r(t)=(x(t),y(t))$ be differentiable at $t$, and let $f$ be differentiable at the point $\vc r(t)$. Then
+\[\frac d{dt}f(\vc r(t))=\nabla f(\vc r(t))\cdot\vc r'(t)=\frac{\partial f}{\partial x}\frac{dx}{dt}+\frac{\partial f}{\partial y}\frac{dy}{dt}.\]
+In space there is a third term, $\frac{\partial f}{\partial z}\frac{dz}{dt}$, and so on for more variables.
+\end{theorem}
+\begin{proof}
+Let $\vc q=\vc r(t+h)-\vc r(t)$ be the step during the time $h$. Since $f$ is differentiable,
+\[f(\vc r(t+h))-f(\vc r(t))=\nabla f\cdot\vc q+\rho(\vc q)\,|\vc q|,\]
+with $\rho(\vc q)\to0$ as $\vc q\to\vc0$ and $\rho(\vc0)=0$. Divide by $h$ and let $h\to0$. Then $\frac1h\vc q\to\vc r'(t)$, so the first term tends to $\nabla f\cdot\vc r'(t)$. In the second term $\frac{|\vc q|}{|h|}\to|\vc r'(t)|$ stays bounded, and $\rho(\vc q)\to0$. So it disappears.
+\end{proof}
+
+This is the proof from Volume~7, Chapter~5, with vectors instead of numbers. The product rule is a special case: for $f(x,y)=xy$ the theorem says $\frac d{dt}(xy)=y\frac{dx}{dt}+x\frac{dy}{dt}$.
+
+\begin{example}{A thermometer on a boat}\label{ex:94boat}
+The water of a lake has the temperature $T(x,y,t)$, which depends on the place (in km) and on the time (in hours). At some moment $\frac{\partial T}{\partial x}=0.3$ and $\frac{\partial T}{\partial y}=-0.2\dg$C per km at the place of a boat, and the Sun warms the water by $\frac{\partial T}{\partial t}=0.5\dg$C per hour. The boat has the velocity $(6,8)$ km/h. What does its thermometer show?
+
+\solution
+\step{Three inputs} The boat moves through $x$, $y$ and $t$, and $t$ itself has the rate 1.
+
+\step{Chain rule} $\dfrac{dT}{dt}=\dfrac{\partial T}{\partial x}\dfrac{dx}{dt}+\dfrac{\partial T}{\partial y}\dfrac{dy}{dt}+\dfrac{\partial T}{\partial t}=0.3\cdot6-0.2\cdot8+0.5=0.7\dg$C per hour.
+\end{example}
+
+Here $\frac{\partial T}{\partial t}$ is the rate for a thermometer fixed at one place, and $\frac{dT}{dt}$ the rate for the one that travels.
+
+Now move along a contour line. The height stays the same, so its rate is 0.
+
+\begin{theorem}{Gradient and level sets}\label{thm:94level}\index{gradient!perpendicular to level sets}
+Let the path $\vc r(t)$ stay on a level set $f=c$. If $\vc r$ is differentiable at $t$ and $f$ at $\vc r(t)$, then
+\[\nabla f(\vc r(t))\cdot\vc r'(t)=0.\]
+So the gradient, where it isn't $\vc0$, is perpendicular to the level curve or the level surface through its point.
+\end{theorem}
+\begin{proof}
+$f(\vc r(t))=c$ for all $t$. The derivative of a constant is 0, and by the chain rule it is $\nabla f\cdot\vc r'(t)$.
+\end{proof}
+
+This lets you read gradients from a hiking map. The direction is perpendicular to the contour, toward the higher side. If neighboring contours differ by the height $\Delta h$ and are $d$ apart on the ground, then $|\nabla f|\approx\frac{\Delta h}d$. Where the lines crowd together, the gradient is long.
+
+\quickq{At a point $\nabla f=(3,-1)$. A bug passes this point with the velocity $(2,5)$. At which rate does $f$ change for the bug? And for one with the velocity $(1,3)$?}
+
+\section{The general chain rule}
+
+\keyidea{If the inputs of $f$ depend on several variables themselves, draw the tree of dependences. Multiply along each route from top to bottom, and add over all routes.}
+
+Let $z$ depend on $x$ and $y$, and let both of these depend on $u$ and $v$. If you change $u$ alone, $x$ and $y$ both move, and each of them moves $z$. Figure~\ref{fig:94tree} shows the two routes.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\tikzset{tn/.style={circle,draw=mbblue,fill=white,inner sep=0pt,minimum size=7mm}}
+\node[tn,fill=mbtint](z)at(0,0){$z$};\node[tn](x)at(-1.7,-1.6){$x$};\node[tn](y)at(1.7,-1.6){$y$};
+\node[tn](u1)at(-2.6,-3.3){$u$};\node[tn](v1)at(-0.8,-3.3){$v$};\node[tn](u2)at(0.8,-3.3){$u$};\node[tn](v2)at(2.6,-3.3){$v$};
+\begin{scope}[font=\footnotesize]
+\draw[line width=1.6pt,mbblue](z)--node[anchor=south east,black]{$\frac{\partial f}{\partial x}$}(x)--node[anchor=east,black]{$\frac{\partial x}{\partial u}$}(u1);
+\draw[line width=1.6pt,mbblue](z)--node[anchor=south west,black]{$\frac{\partial f}{\partial y}$}(y)--node[anchor=east,black]{$\frac{\partial y}{\partial u}$}(u2);
+\draw(x)--node[anchor=west]{$\frac{\partial x}{\partial v}$}(v1);\draw(y)--node[anchor=west]{$\frac{\partial y}{\partial v}$}(v2);
+\end{scope}
+\node[anchor=west,align=left,text width=60mm]at(4.1,-1.65){Two routes lead from $z$ down to $u$ (thick), so $\frac{\partial z}{\partial u}$ has two terms.\\[2mm]Each route gives a product of the derivatives along it.};
+\end{tikzpicture}
+\caption{The tree of $z=f(x,y)$ with $x=x(u,v)$ and $y=y(u,v)$.}\label{fig:94tree}
+\end{figure}
+
+\begin{theorem}{Chain rule, general form}\index{chain rule!for several variables}
+Let $z=f(x,y)$ with $x=x(u,v)$ and $y=y(u,v)$. If $x$ and $y$ have partial derivatives at $(u,v)$ and $f$ is differentiable at the point $(x(u,v),y(u,v))$, then
+\[\frac{\partial z}{\partial u}=\frac{\partial f}{\partial x}\frac{\partial x}{\partial u}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial u},\qquad
+\frac{\partial z}{\partial v}=\frac{\partial f}{\partial x}\frac{\partial x}{\partial v}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial v}.\]
+With more variables there is one term for each input of $f$.
+\end{theorem}
+\begin{proof}
+For $\frac{\partial z}{\partial u}$ hold $v$ fixed. Then only $u$ changes, $(x,y)$ runs along a path with the parameter $u$, and the theorem of the last section applies.
+\end{proof}
+
+If you know how to multiply matrices, you can write both formulas at once:
+\[\left(\frac{\partial z}{\partial u}\ \ \frac{\partial z}{\partial v}\right)=\left(\frac{\partial f}{\partial x}\ \ \frac{\partial f}{\partial y}\right)\begin{pmatrix}\frac{\partial x}{\partial u}&\frac{\partial x}{\partial v}\\[4pt]\frac{\partial y}{\partial u}&\frac{\partial y}{\partial v}\end{pmatrix}.\]
+The square table is the derivative of the map $(u,v)\mapsto(x,y)$. Its determinant plays the main part in Chapter~8, and Volume~21, Chapter~12 treats all derivatives as such matrices. A neural network is a long chain of functions with very many inputs, and training one means going through its tree in an efficient order (Volume~46, Chapter~6).
+
+The most useful change of variables is $x=r\cos\theta$, $y=r\sin\theta$. In Volume~8, Chapter~1 you met the unit vectors $\vc e_r=(\cos\theta,\sin\theta)$, away from the origin, and $\vc e_\theta=(-\sin\theta,\cos\theta)$, around it.
+
+\begin{property}{The gradient in polar coordinates}\index{gradient!in polar coordinates}\index{polar coordinates!gradient}
+Let $f$ be differentiable at a point with $r>0$. Then there
+\[\nabla f=\frac{\partial f}{\partial r}\,\vc e_r+\frac1r\,\frac{\partial f}{\partial\theta}\,\vc e_\theta.\]
+\end{property}
+\begin{proof}
+The chain rule gives
+\[\frac{\partial f}{\partial r}=f_x\cos\theta+f_y\sin\theta=\nabla f\cdot\vc e_r,\qquad\frac{\partial f}{\partial\theta}=-f_x\,r\sin\theta+f_y\,r\cos\theta=r\,\nabla f\cdot\vc e_\theta.\]
+Since $\vc e_r$ and $\vc e_\theta$ are perpendicular unit vectors, the components of $\nabla f$ along them are these dot products.
+\end{proof}
+
+The factor $\frac1r$ has a simple reason. If $\theta$ grows by $\Delta\theta$, you walk the distance $r\,\Delta\theta$, and a slope is a change divided by a distance.
+
+\begin{example}{Good coordinates save work}\label{ex:94polar}
+Find the gradient of $f(x,y)=\frac{xy}{x^2+y^2}$ for $(x,y)\ne(0,0)$.
+
+\solution
+\step{Polar form} $f=\dfrac{r^2\cos\theta\sin\theta}{r^2}=\dfrac12\sin2\theta$. It doesn't depend on $r$.
+
+\step{Gradient} $\dfrac{\partial f}{\partial r}=0$ and $\dfrac{\partial f}{\partial\theta}=\cos2\theta$, so $\nabla f=\dfrac{\cos2\theta}r\,\vc e_\theta$.
+
+\checkit At $(0,2)$ we have $r=2$, $\theta=\frac\pi2$ and $\vc e_\theta=(-1,0)$. So $\nabla f=-\frac12(-1,0)=\left(\frac12,0\right)$. Directly, $f(x,2)=\frac{2x}{x^2+4}$ has the slope $\frac12$ at $x=0$, and $f(0,y)=0$.
+\end{example}
+
+The level curves are the rays from the origin, and all of them run into it. The gradient grows like $\frac1r$ on the way. This is another view of the function without a limit at $(0,0)$ from Chapter~2.
+
+\quickq{Let $w=f(x,y)$ with $x=st$ and $y=\frac st$. Write down $\frac{\partial w}{\partial t}$ with the help of a tree.}
+
+\section{Implicit surfaces}
+
+\keyidea{A surface given by an equation $F(x,y,z)=c$ has the normal vector $\nabla F$. So you get its tangent plane without solving the equation for $z$.}
+
+A sphere, an ellipsoid or the surface of a planet is a level surface of a function of three variables. By the theorem on level sets, every path on the surface has its velocity perpendicular to $\nabla F$. All these velocities at one point lie in one plane.
+
+\begin{theorem}{Tangent plane of a level surface}\index{tangent plane!of a level surface}\index{normal vector!of a surface}
+Let $F$ have continuous partial derivatives near the point $P=(x_0,y_0,z_0)$, let $F(P)=c$ and $\nabla F(P)\ne\vc0$. Then the surface $F(x,y,z)=c$ has at $P$ the tangent plane
+\[F_x(P)(x-x_0)+F_y(P)(y-y_0)+F_z(P)(z-z_0)=0.\]
+\end{theorem}
+
+That the velocities fill the \emph{whole} plane needs one more fact. If $F_z(P)\ne0$, then near $P$ the surface is the graph of a differentiable function $z=g(x,y)$, even if you can't write it down. This is the implicit function theorem (Volume~21, Chapter~13).\index{implicit function theorem} If $F_z(P)=0$, solve for another variable. If $\nabla F(P)=\vc0$, there may be no tangent plane, as at the tip $(0,0,0)$ of the double cone $x^2+y^2-z^2=0$.
+
+A graph $z=f(x,y)$ is the level surface $f(x,y)-z=0$. Its normal vector is $(f_x,f_y,-1)$, and the theorem gives the tangent plane of Chapter~3 again. Keep the two gradients apart: $\nabla f$ has two components and lies in the map, while $(f_x,f_y,-1)$ stands perpendicular to the hill.
+
+\begin{example}{A tangent plane of an ellipsoid}\label{ex:94ellipsoid}
+Find the tangent plane of $x^2+2y^2+3z^2=9$ at $(2,1,1)$.
+
+\solution
+\step{Test the point} $4+2+3=9$, so it is on the surface.
+
+\step{Normal vector} $\nabla F=(2x,4y,6z)=(4,4,6)$. Use half of it, $(2,2,3)$.
+
+\step{Plane} $2(x-2)+2(y-1)+3(z-1)=0$, or $2x+2y+3z=9$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[view={60}{20},unit vector ratio=1 1 1,width=9.6cm,axis lines=none,xmin=-3.1,xmax=3.6,ymin=-2.2,ymax=2.4,zmin=-1.8,zmax=2.5,clip=false]
+\addplot3[surf,shader=faceted interp,z buffer=sort,opacity=0.95,faceted color=mbmid!80,domain=0:360,y domain=-90:90,samples=33,samples y=17,colormap={t}{color=(mbtint)color=(mbtint)}]({3*cos(x)*cos(y)},{2.1213*sin(x)*cos(y)},{1.7321*sin(y)});
+\draw[main,fill=mbblue!25,fill opacity=0.6](axis cs:0.351,1.260,1.926)--(axis cs:2.260,-0.649,1.926)--(axis cs:3.649,0.740,0.074)--(axis cs:1.740,2.649,0.074)--cycle;
+\draw[-latex,line width=1.6pt,mbblue](axis cs:2,1,1)--(axis cs:2.970,1.970,2.455)node[anchor=west]{$\nabla F$};
+\node[dot]at(axis cs:2,1,1){};\node[anchor=north]at(axis cs:1.95,1,0.95){$P$};
+\end{axis}
+\end{tikzpicture}
+\caption{The ellipsoid of Example~\ref{ex:94ellipsoid} with a piece of its tangent plane and the normal vector.}\label{fig:94ell}
+\end{figure}
+
+In a computer game or a film the brightness of a surface depends on the angle between the light and the normal vector, so a program needs a normal vector for every point that you see.
+
+\begin{property}{Implicit differentiation with partials}\index{implicit differentiation!with partial derivatives}
+Let $F$ be as in the theorem, with $F_z(P)\ne0$, and let $z=g(x,y)$ be the function that $F(x,y,z)=c$ defines near $P$. Then
+\[\frac{\partial z}{\partial x}=-\frac{F_x}{F_z},\qquad\frac{\partial z}{\partial y}=-\frac{F_y}{F_z}.\]
+For a curve $F(x,y)=c$ with $F_y\ne0$ the slope is $\frac{dy}{dx}=-\frac{F_x}{F_y}$.
+\end{property}
+\begin{proof}
+Differentiate $F(x,y,g(x,y))=c$ with respect to $x$. The routes in the tree lead over the first and the third input: $F_x+F_z\frac{\partial z}{\partial x}=0$. The others work in the same way.
+\end{proof}
+
+For the circle $x^2+y^2=25$ this is $-\frac{2x}{2y}=-\frac xy$, as in Volume~7, Chapter~5. You no longer have to collect terms. In the example above $\frac{\partial z}{\partial x}=-\frac46=-\frac23$ at $(2,1,1)$. Don't forget the minus sign. You would lose it if you ``cancelled'' the $\partial F$.
+
+\quickq{Find the tangent plane of the surface $xyz=6$ at the point $(1,2,3)$.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+gradient & $\nabla f=(f_x,f_y)$ or $(f_x,f_y,f_z)$. $\ f(\vc a+\vc h)\approx f(\vc a)+\nabla f(\vc a)\cdot\vc h$.\\[3pt]
+slope in a direction & $D_{\vc u}f=\nabla f\cdot\vc u$ for a \emph{unit} vector $\vc u$, if $f$ is differentiable.\\[3pt]
+steepest ascent & Along $\nabla f$, with the slope $|\nabla f|$. Steepest descent along $-\nabla f$.\\[3pt]
+gradient descent & $\vc x_{n+1}=\vc x_n-\eta\,\nabla f(\vc x_n)$ with a step size that isn't too large.\\[3pt]
+chain rule, path & $\frac d{dt}f(\vc r(t))=\nabla f\cdot\vc r'(t)$. On a level set it is 0, so $\nabla f$ is perpendicular.\\[3pt]
+chain rule, general & Multiply along each route of the tree, add over the routes.\\[3pt]
+polar coordinates & $\nabla f=f_r\,\vc e_r+\frac1rf_\theta\,\vc e_\theta$ for $r>0$.\\[3pt]
+surface $F=c$ & Normal vector $\nabla F\ne\vc0$. $\ \frac{\partial z}{\partial x}=-\frac{F_x}{F_z}$ if $F_z\ne0$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find the gradient.
+\begin{rowparts}\item $x^3y-2y^2$ \item $\ln(x^2+y^2)$ \item $e^{xy}$ \item $xyz^2$\end{rowparts}\end{problem}
+
+\begin{problem}Find the slope of $f(x,y)=x^2-3xy$ at the point $(2,1)$
+\begin{parts}\item in the direction $\vc i$, \item in the direction $-\vc j$, \item in the direction of the vector $(4,3)$, \item in the direction that makes an angle of $30\dg$ with the $x$-axis (counterclockwise).\end{parts}\end{problem}
+
+\begin{problem}Let $f(x,y)=10\ln(1+x^2+y)$. In which direction does $f$ grow fastest at $(1,2)$, and how large is the slope there? In which directions is the slope 0?\end{problem}
+
+\begin{problem}Let $f(x,y)=xy^2$ and $x=t^2$, $y=3t-1$. Find $\frac{df}{dt}$ at $t=1$ with the chain rule. Then put $x$ and $y$ into $f$ and check.\end{problem}
+
+\begin{problem}Let $z=f(x,y)$ with $x=2u-v$ and $y=uv$. At the point that belongs to $u=1$, $v=2$ it is known that $f_x=3$ and $f_y=-2$. Find $\frac{\partial z}{\partial u}$ and $\frac{\partial z}{\partial v}$ there.\end{problem}
+
+\begin{problem}Find
+\begin{parts}\item the tangent line of the curve $x^2+xy+2y^2=8$ at $(2,1)$, \item the tangent plane of the surface $x^2y+yz^2=4$ at $(1,2,-1)$.\end{parts}\end{problem}
+
+\begin{problem}True or false? Let $f(x,y)$ be differentiable.
+\begin{parts}\item $\nabla f(a,b)$ is perpendicular to the graph of $f$ at the point above $(a,b)$. \item If the slope in the direction $\vc u$ is 3, it is $-3$ in the direction $-\vc u$. \item If the slope is 2 to the east and 1 to the north, there is a direction with the slope 2.5. \item If $\nabla f(a,b)=\vc0$, then $f(a,b)$ is the highest or the lowest value of $f$ near $(a,b)$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}On a hiking map the contours are drawn every 20~m of height. You stand on the 640~m line, and the nearest point of the 660~m line is 80~m away, exactly to the northeast.
+\begin{parts}\item Estimate the gradient at your place. \item How steep is it if you walk east? \item A path for wheelchairs may have at most the slope 0.06. Which angle must it make at least with the steepest direction?\end{parts}\end{problem}
+
+\begin{problem}A robot looks for a gas leak. Its three sensors show 52.0~ppm at its center, 53.5~ppm at a point 0.5~m ahead, and 51.0~ppm at a point 0.5~m to the left.
+\begin{parts}\item Estimate the gradient, with the first axis pointing ahead and the second to the left. \item By which angle, and to which side, should the robot turn to follow the gradient? \item Which value do you expect 1~m farther on in this direction? \item Give two reasons why the true value may differ.\end{parts}\end{problem}
+
+\begin{problem}The ant of Example~\ref{ex:94ant} walks along $\vc r(t)=(t,\,2-t)$, with $t$ in s and the coordinates in cm. How fast does the temperature under it change at $t=1$? When is it hottest, and how hot is it then?\end{problem}
+
+\begin{problem}A cylinder of ice has the radius 5~cm and the height 12~cm. While it melts, the radius shrinks by 0.1~cm and the height by 0.2~cm per minute. How fast does the volume shrink at this moment? Which of the two changes adds more?\end{problem}
+
+\begin{problem}The speed of sound in ordinary sea water, not too deep, is about
+\[c=1449+4.59\,T-0.053\,T^2+0.00024\,T^3+0.0163\,z\]
+in m/s, with the temperature $T$ in $\dg$C and the depth $z$ in m. A diving robot sinks at 2~m/s. At its place $T=10\dg$C, and the water gets colder by $0.05\dg$C for each meter of depth.
+\begin{parts}\item How fast does the speed of sound around the robot change? \item How fast would the temperature have to fall with the depth for $c$ to stay the same?\end{parts}\end{problem}
+
+\begin{problem}The equation $z^3+xz-y=1$ defines $z$ as a function of $x$ and $y$ near $(2,2,1)$.
+\begin{parts}\item Find $\frac{\partial z}{\partial x}$ and $\frac{\partial z}{\partial y}$ at this point. \item Estimate $z$ for $x=2.1$ and $y=2.2$. Check with a calculator how well your value satisfies the equation.\end{parts}\end{problem}
+
+\begin{problem}The temperature on a round metal disk is $T=r^2\cos2\theta$ in polar coordinates.
+\begin{parts}\item Find $\nabla T$ in polar form and show that $|\nabla T|=2r$. \item Write $T$ with $x$ and $y$, find the gradient again, and compare the lengths. \item Heat flows in the direction $-\nabla T$. In which direction does it flow at the points $(1,0)$ and $(0,1)$?\end{parts}\end{problem}
+
+\begin{problem}The sphere $x^2+y^2+z^2=9$ and the surface $z=xy$ meet in a curve through $(1,2,2)$. Find the angle between the two surfaces there (the angle between their normal vectors), and a vector along the tangent of the curve.\end{problem}
+
+\begin{problem}A factory with $L$ workers and machines worth $K$ produces $Q=cL^{0.6}K^{0.4}$ units a month, with a constant $c$. The number of workers grows by 3\% a year and the value of the machines by 5\%. Use the chain rule to find by how many percent per year $Q$ grows. \emph{Hint}: calculate $\frac1Q\frac{dQ}{dt}$.\end{problem}
+
+\begin{problem}Program gradient descent for $f(x,y)=x^2+10y^2$ from the start $(10,1)$, in Python or in a spreadsheet.
+\begin{parts}\item How many steps does it need until the point is less than 0.01 away from the minimum, for $\eta=0.02$, $\eta=0.08$ and $\eta=0.09$? \item What happens for $\eta=0.11$? Find the largest $\eta$ below which the method always works. \item Why is a long narrow valley hard for this method?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Lay a stiff board on a table and put books of different heights under it, so that it slopes. The level tool of a phone shows angles.
+\begin{parts}\item Measure the angle $\alpha$ along one edge and $\beta$ along the perpendicular edge. Why must you use $\tan\alpha$ and $\tan\beta$, and not the angles, as components of the gradient? \item Calculate the steepest direction and its angle for your board. Check with the phone, and with a marble or a drop of water. \item What do you get for $\alpha=3\dg$ and $\beta=4\dg$?\end{parts}\end{problem}
+
+\begin{problem}A drone in fog follows $-\nabla f$ until the ground is level.
+\begin{parts}\item Sketch contours of a landscape in which it doesn't reach the lowest point. \item How could the drone improve its chances? Think of at least two ways. \item A river is said to follow the steepest descent. Why is this only roughly true for a fast river?\end{parts}\end{problem}
+
+\begin{problem}Let $f(x,y)=(x^2-1)^2+y^2$. Use Python with Matplotlib (\texttt{contour} and \texttt{quiver}) or GeoGebra.
+\begin{parts}\item Draw contours and gradient arrows for $-2\le x\le2$, $-1.5\le y\le1.5$. Do the arrows stand perpendicular to the contours in your picture? What must you set so that they do? \item Where is $\nabla f=\vc0$? What does the landscape look like there? \item Start gradient descent with $\eta=0.05$ at $(0.1,1)$, at $(-0.1,1)$ and at $(0,1)$. Explain the three results.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Let $f(x,y)=\frac{x^2y}{x^2+y^2}$ for $(x,y)\ne(0,0)$, and $f(0,0)=0$.
+\begin{parts}\item Find $D_{\vc u}f(0,0)$ for every unit vector $\vc u=(u_1,u_2)$ from the definition. \item Find $\nabla f(0,0)$ and compare with the formula $\nabla f\cdot\vc u$. \item What follows about $f$ at the origin? Describe the shape of the graph there.\end{parts}\end{starproblem}
+
+\begin{starproblem}Water runs down the hill of Example~\ref{ex:94hill} from $P=(-150,-100)$, at every point in the direction of $-\nabla f$.
+\begin{parts}\item Show that its path $y(x)$ satisfies $\frac{dy}{dx}=\frac{2y}x$. \item Check that the curves $y=Cx^2$ satisfy this equation, and find the path. \item In which compass direction does the water run in the end? \item Check that the path crosses the ellipse $x^2+2y^2=c$ at a right angle at every point.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Laplace's equation in polar coordinates.) Let $f$ have continuous second partial derivatives, and $r>0$.
+\begin{parts}\item Use the chain rule twice to show that
+\[f_{xx}+f_{yy}=f_{rr}+\frac1r\,f_r+\frac1{r^2}\,f_{\theta\theta}.\]
+\emph{Hint}: calculate $f_{rr}$ and $f_{\theta\theta}$. \item Find all functions $f=g(r)$ that depend only on the distance from the origin and satisfy $f_{xx}+f_{yy}=0$. \item The steady temperature in the wall of a long pipe is such a function. The inner radius is 2~cm at $90\dg$C, the outer one 4~cm at $30\dg$C. What is the temperature at $r=3$~cm?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Euler's theorem on homogeneous functions.)\index{Euler's theorem!homogeneous functions} Let $f$ be differentiable for $x,y>0$, and let $f(tx,ty)=t^nf(x,y)$ for all $t>0$, with a fixed number $n$.
+\begin{parts}\item Show that $x\,f_x+y\,f_y=n\,f$. \emph{Hint}: differentiate with respect to $t$. \item Show that $Q=cL^{0.6}K^{0.4}$ from Problem~16 has this property, and find $n$. So (a) explains what you found in Chapter~3, Problem~10(c). \item Suppose that every worker is paid $\frac{\partial Q}{\partial L}$ units of the product and every unit of $K$ earns $\frac{\partial Q}{\partial K}$. How much of the production is left? \item Show that $f_x(tx,ty)=t^{n-1}f_x(x,y)$. What does this say about the pay of a worker if $L$ and $K$ both double?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The mirror of the ellipse, again.) Let $F_1$ and $F_2$ be two points of the plane. For a point $\vc r$ let $f(\vc r)$ be the sum of its distances from $F_1$ and $F_2$.
+\begin{parts}\item Show that $\nabla f=\vc u_1+\vc u_2$, where $\vc u_1$ and $\vc u_2$ are the unit vectors that point from $F_1$ and from $F_2$ to $\vc r$. \item Explain why a normal to an ellipse bisects the angle between the lines to the two foci, so that light from one focus is reflected to the other. \item Which curves are the level curves of the \emph{difference} of the two distances? Show that they cross the ellipses with the same foci at right angles.\end{parts}\end{starproblem}
+\countproblems

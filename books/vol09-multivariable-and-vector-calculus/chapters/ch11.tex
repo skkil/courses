@@ -1,0 +1,465 @@
+\chapter{Surfaces and Flux}
+
+\begin{opening}
+How much sunlight does a dome collect?
+\end{opening}
+
+\bigpicture
+
+As much as its shadow. Imagine the dome without the ground, and behind it a flat board perpendicular to the Sun's rays. Measure the shadow of the dome on the board. The rays that are missing there have hit the dome. When the Sun stands straight above a hemisphere of radius $R$, the shadow is a disk with the area $\pi R^2$. The glass is twice as large, $2\pi R^2$, but most of it is tilted, and a tilted piece of glass catches less light than one that faces the Sun.
+
+To calculate this without a trick, cut the dome into pieces that are so small that they are nearly flat. Each piece $dS$ has a unit vector $\vc n$ perpendicular to it. Let the vector $\vc F$ point along the rays, with the strength of the light as its length, and let $\vc n$ point to the side to which the light goes. Then the piece gets $\vc F\cdot\vc n\,dS$. Add all pieces. This sum is the \emph{flux} of $\vc F$ through the surface. It works for light, water, heat and electric fields, and also when $\vc F$ changes from place to place.
+
+So we need a way to describe a curved surface, a normal vector at each point, and the area of a small piece. One idea supplies all three. A surface is a flat region of the $uv$-plane, bent and stretched by a map $\vc r(u,v)$. The two partial derivatives of $\vc r$ are the sides of a small parallelogram on the surface. Their cross product is perpendicular to it, and its length is the area.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=27mm](A)at(0,0){\textbf{Surface}\\$\vc r(u,v)$, two parameters};
+\node[mapbox,text width=30mm](B)at(4.4,0){\textbf{Cross product}\\$\vc r_u\times\vc r_v$};
+\node[mapbox,text width=43mm](C)at(9.6,1.5){\textbf{Its length: area}\\$\iint_Sf\,dS$: area, mass, average};
+\node[mapbox,text width=43mm](D)at(9.6,-1.5){\textbf{Its direction: a side}\\$\iint_S\vc F\cdot\vc n\,dS$: flux of light, water, heat};
+\draw[maparrow](A)--(B);\draw[maparrow](B.east)--++(0.5,0)|-(C.west);\draw[maparrow](B.east)--++(0.5,0)|-(D.west);
+\node[mapbox,text width=30mm](E)at(4.4,-2.6){\textbf{M\"obius strip}\\area, but no two sides, so no flux};
+\draw[maparrow](B)--(E);
+\end{tikzpicture}
+\caption{What the cross product is used for in this chapter.}\label{fig:911map}
+\end{figure}
+
+\section{Describing a surface}
+
+\keyidea{A curve needs one parameter, a surface two. The map $\vc r(u,v)$ takes a flat region $D$ and bends it into space.}
+
+\begin{definition}{Parametrized surface}\label{def:911par}\index{parametrization!of a surface}\index{surface!parametrized}
+Let $D$ be an ordinary region of the $uv$-plane, as in Chapter~6. A \term{parametrized surface} is a function that gives a vector
+\[\vc r(u,v)=(x(u,v),\ y(u,v),\ z(u,v)),\qquad(u,v)\text{ in }D,\]
+whose components have continuous partial derivatives, also at the edge of $D$. Its points form the surface $S$. We also ask that $\vc r$ covers $S$ only once: different points of $D$ give different points of $S$, except perhaps on the edge of $D$.
+\end{definition}
+
+If you hold $v$ fixed and let $u$ run, $\vc r$ draws a curve on the surface. Fixing $u$ gives a second family. Together these \term[grid curve]{grid curves} cover $S$ like the circles of latitude and the meridians on a globe (Figure~\ref{fig:911sph}).
+
+
+\begin{method}{Finding a parametrization}\label{met:911par}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item \textbf{Graph} $z=f(x,y)$: use $x$ and $y$ themselves, $\vc r(x,y)=(x,\ y,\ f(x,y))$.
+\item \textbf{Parallelogram} at $\vc p$ with the sides $\vc a$ and $\vc b$: $\vc r(u,v)=\vc p+u\vc a+v\vc b$ with $0\le u,v\le1$.
+\item \textbf{Cylinder} $x^2+y^2=a^2$: $\vc r(\theta,z)=(a\cos\theta,\ a\sin\theta,\ z)$.
+\item \textbf{Sphere} of radius $a$: $\vc r(\varphi,\theta)=(a\sin\varphi\cos\theta,\ a\sin\varphi\sin\theta,\ a\cos\varphi)$, with $\varphi$ measured from the positive $z$-axis (Chapter~7).
+\item \textbf{Surface of revolution}: if the curve with the distance $R(t)\ge0$ from the axis and the height $z(t)$ turns around the $z$-axis, $\vc r(\theta,t)=(R(t)\cos\theta,\ R(t)\sin\theta,\ z(t))$.\index{surface of revolution}
+\end{itemize}
+Restrict the parameters to the part that you need. Describe a surface with corners, such as a cube, piece by piece.
+\end{method}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[x=0.80cm,y=0.80cm,yshift=8mm]
+\fill[mbtint](0,0)rectangle(6.283,3.1416);\fill[mbblue!75](0.7854,0.7854)rectangle(1.0472,1.0472);
+\foreach\k in{1,...,23}\draw[mbmid,line width=0.25pt](\k*0.2618,0)--(\k*0.2618,3.1416);\foreach\k in{1,...,11}\draw[mbmid,line width=0.25pt](0,\k*0.2618)--(6.283,\k*0.2618);
+\draw[main](0,0)rectangle(6.283,3.1416);\draw[-latex](0,0)--(6.9,0)node[anchor=west]{$\theta$};\draw[-latex](0,0)--(0,3.7)node[anchor=south]{$\varphi$};
+\node[anchor=north]at(6.283,-0.05){$2\pi$};\node[anchor=east]at(-0.1,3.1416){$\pi$};\node[anchor=north east]at(0,0){0};\node[anchor=south]at(3.14,3.2){$D$};
+\end{scope}
+\draw[maparrow](6.2,2.05)--(7.7,2.05)node[midway,above]{$\vc r(\varphi,\theta)$};
+\begin{scope}[xshift=8.0cm,yshift=-0.15cm]
+\begin{axis}[view={125}{24},x={(-0.819cm*2.1,-0.233cm*2.1)},y={(0.574cm*2.1,-0.333cm*2.1)},z={(0cm,0.914cm*2.1)},hide axis,xmin=-1,xmax=1,ymin=-1,ymax=1,zmin=-1,zmax=1]
+\addplot3[surf,shader=faceted,z buffer=sort,faceted color=mbmid,line width=0.25pt,domain=0:360,y domain=0:180,samples=25,samples y=13,colormap={t}{color=(mbtint)color=(mbtint)}]({sin(y)*cos(x)},{sin(y)*sin(x)},{cos(y)});
+\addplot3[draw=mbblue,fill=mbblue!75]coordinates{(0.5025,0.5025,0.7106)(0.6154,0.6154,0.5025)(0.4352,0.7537,0.5025)(0.3553,0.6154,0.7106)}--cycle;
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{The two angles of spherical coordinates bend a rectangle into a sphere. The dark cell of $D$ becomes the dark patch. The left and right sides of $D$ meet in one meridian, and the whole lower side becomes the north pole.}\label{fig:911sph}
+\end{figure}
+
+\begin{example}{A ramp in a parking garage}\label{ex:911ramp}
+A spiral ramp winds around a vertical axis. Its inner edge is 6~m and its outer edge 12~m from the axis, and it climbs 3~m in each full turn. Straight lines from the inner to the outer edge are level. Find a parametrization of one turn.
+
+\solution
+\step{Choose two parameters} The distance $u$ from the axis and the angle $v$ around it say where you are, seen from above.
+
+\step{Height} It grows with the angle: $z=bv$ with $b=\frac3{2\pi}\approx0.477$~m.
+
+\step{Write it} $\vc r(u,v)=(u\cos v,\ u\sin v,\ bv)$ with $6\le u\le12$ and $0\le v\le2\pi$.
+
+The grid curves with a fixed $u$ are helices (Chapter~1). Those with a fixed $v$ are the level lines across the ramp. This surface is called a \term{helicoid}.
+\end{example}
+
+\quickq{Which surface is $\vc r(u,v)=(3\cos u,\ v,\ 3\sin u)$ with $0\le u\le\pi$ and $0\le v\le10$?}
+
+\section{Tangent planes and normals}
+
+\keyidea{The partial derivatives $\vc r_u$ and $\vc r_v$ are tangent to the surface. Their cross product is perpendicular to it.}
+
+Differentiate $\vc r$ component by component. $\vc r_u=\left(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u},\frac{\partial z}{\partial u}\right)$ is the velocity along a grid curve with fixed $v$, and $\vc r_v$ is the velocity along the other one.
+
+\begin{theorem}{Tangent plane and normal vector}\label{thm:911normal}\index{tangent plane!of a parametrized surface}\index{normal vector!of a parametrized surface}
+Let $\vc r_u\times\vc r_v\ne\vc0$ at a point of the surface. Then every smooth path in $D$ through this point leads to a path on the surface whose velocity is
+\[\vc r_u\,\frac{du}{dt}+\vc r_v\,\frac{dv}{dt}.\]
+These vectors fill a plane, the tangent plane of the surface. The vector $\vc r_u\times\vc r_v$ is perpendicular to it.
+\end{theorem}
+\begin{proof}
+The formula is the chain rule of Chapter~4, used for each component of $\vc r(u(t),v(t))$. Since $\vc r_u$ and $\vc r_v$ aren't parallel, their combinations fill a plane, and a cross product is perpendicular to both factors.
+\end{proof}
+
+A parametrization with $\vc r_u\times\vc r_v\ne\vc0$ at every point, except perhaps on the edge of $D$, is called \term[smooth surface]{smooth}. From now on $\vc n$ is always a \emph{unit} normal vector:
+\[\vc n=\pm\frac{\vc r_u\times\vc r_v}{|\vc r_u\times\vc r_v|}.\]
+The two signs belong to the two sides of the surface. If you exchange $u$ and $v$, the cross product changes its sign.
+
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{45mm}L{58mm}L{42mm}@{}}\toprule
+Surface & Cross product & Its length\\\midrule
+graph, $\vc r_x\times\vc r_y$ & $(-f_x,\ -f_y,\ 1)$, upward & $\sqrt{1+f_x^2+f_y^2}$\\
+cylinder, $\vc r_\theta\times\vc r_z$ & $(a\cos\theta,\ a\sin\theta,\ 0)$, outward & $a$\\
+sphere, $\vc r_\varphi\times\vc r_\theta$ & $a\sin\varphi\;\vc r$, outward & $a^2\sin\varphi$\\
+revolution, $\vc r_\theta\times\vc r_t$ & $R\,(z'\cos\theta,\ z'\sin\theta,\ -R')$ & $R\sqrt{R'^2+z'^2}$\\\bottomrule
+\end{tabular}
+\caption{Four cross products that you will need often.}\label{tab:911cross}
+\end{table}
+
+The first line is the upward normal vector of Chapter~3. For a level surface $F=c$ the vector $\nabla F$ of Chapter~4 has the same or the opposite direction as $\vc r_u\times\vc r_v$, but in general another length. For directions and tangent planes you can use either. For areas you need the cross product.
+
+\begin{example}{How steep is the ramp?}\label{ex:911steep}
+Find a normal vector of the ramp of Example~\ref{ex:911ramp}, and the angle between the ramp and the horizontal at both edges.
+
+\solution
+\step{Tangent vectors} $\vc r_u=(\cos v,\ \sin v,\ 0)$ and $\vc r_v=(-u\sin v,\ u\cos v,\ b)$.
+
+\step{Cross product} $\vc r_u\times\vc r_v=(b\sin v,\ -b\cos v,\ u)$, with the length $\sqrt{u^2+b^2}$.
+
+\step{Angle} The normal vector makes the same angle with the vertical as the ramp with the horizontal. So $\tan\alpha=\frac bu$. This is $4.5\dg$ at the inner edge and $2.3\dg$ at the outer edge.
+\end{example}
+
+At the poles of the sphere $\sin\varphi=0$, and the cross product is $\vc0$. This comes from the coordinates. The sphere itself has a normal vector at the poles too, $\frac1a\vc r$. At the tip of a cone the surface itself has no tangent plane.
+
+\quickq{Find the tangent plane of $\vc r(u,v)=(u+v,\ u-v,\ uv)$ at the point with $u=2$, $v=1$.}
+
+\section{Surface area}
+
+\keyidea{A small cell $\Delta u\,\Delta v$ becomes nearly a parallelogram with the sides $\vc r_u\Delta u$ and $\vc r_v\Delta v$. Its area is $|\vc r_u\times\vc r_v|\,\Delta u\,\Delta v$. Add these areas.}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[step=0.62cm,mbgrid](-0.1,-0.1)grid(3.2,2.6);\draw[-latex](-0.1,0)--(3.5,0)node[anchor=west]{$u$};\draw[-latex](0,-0.1)--(0,2.9)node[anchor=south]{$v$};
+\draw[main,fill=mbmid](1.24,1.24)rectangle(1.86,1.86);\node[anchor=north]at(1.55,1.22){$\Delta u$};\node[anchor=west]at(1.88,1.55){$\Delta v$};
+\end{scope}
+\draw[maparrow](4.1,1.3)--(5.3,1.3)node[midway,above]{$\vc r$};
+\begin{scope}[xshift=68mm,yshift=2mm]
+\draw[mbmid,fill=mbtint](-0.9,0.35)..controls(0.6,-0.65)and(3.0,-0.9)..(5.2,-0.45)..controls(5.7,0.6)and(5.9,1.7)..(5.9,2.6)..controls(3.8,2.3)and(1.9,2.7)..(0.4,3.1)..controls(0.2,2.2)and(-0.3,1.2)..cycle;
+\coordinate(P)at(1.2,0.55);
+\path[fill=mbmid](P)..controls(2.1,0.30)and(3.0,0.25)..(3.75,0.45)..controls(4.0,1.0)and(4.1,1.55)..(4.15,2.0)..controls(3.3,1.85)and(2.6,1.92)..(1.75,2.15)..controls(1.6,1.55)and(1.45,1.05)..(P);
+\draw[main](P)..controls(2.1,0.30)and(3.0,0.25)..(3.75,0.45)..controls(4.0,1.0)and(4.1,1.55)..(4.15,2.0)..controls(3.3,1.85)and(2.6,1.92)..(1.75,2.15)..controls(1.6,1.55)and(1.45,1.05)..(P);
+\coordinate(U)at($(P)+(2.6,-0.72)$);\coordinate(V)at($(P)+(0.52,1.62)$);\coordinate(W)at($(U)+(0.52,1.62)$);
+\draw[helper,black!70](U)--(W)--(V);
+\draw[-latex,line width=1.4pt](P)--(U)node[anchor=west,inner sep=3pt]{$\vc r_u\,\Delta u$};\draw[-latex,line width=1.4pt](P)--(V)node[anchor=south,inner sep=2pt]{$\vc r_v\,\Delta v$};\fill(P)circle(1.8pt);
+\end{scope}
+\end{tikzpicture}
+\caption{A cell of $D$, its image on the surface, and the parallelogram in the tangent plane (dashed) that replaces it. In reality both are tiny, and the difference is much smaller than the areas themselves.}\label{fig:911cell}
+\end{figure}
+
+\begin{definition}{Surface area}\label{def:911area}\index{surface area!of a parametrized surface}
+A smooth surface $S$, parametrized by $\vc r(u,v)$ on $D$, has the area
+\[A(S)=\iint_D|\vc r_u\times\vc r_v|\,du\,dv.\]
+A short way to write the piece of area is $dS=|\vc r_u\times\vc r_v|\,du\,dv$.
+\end{definition}
+
+This is a definition, because until now we had an area only for special bent surfaces, those of revolution. Every parametrization gives the same number. If you change to other parameters $s,t$, the chain rule gives
+\[\vc r_s\times\vc r_t=\frac{\partial(u,v)}{\partial(s,t)}\;\vc r_u\times\vc r_v,\]
+and the change of variables formula of Chapter~8 turns one integral into the other.
+
+For a graph, $dS=\sqrt{1+f_x^2+f_y^2}\;dA$, where $dA$ is the shadow of the piece on the floor. By Chapter~3 this root is $\frac1{\cos\theta}$ with the angle $\theta$ of the slope. So a roof with a slope of $60\dg$ needs twice as many tiles as a flat one over the same house. For a surface of revolution the last line of Table~\ref{tab:911cross} gives $\int2\pi R\sqrt{R'^2+z'^2}\,dt$, which is the formula of Volume~7, Chapter~12. There it came from cone bands.
+
+\begin{example}{A sphere and a dish}\label{ex:911area}
+Find the area of (a) a sphere of radius $a$, (b) the satellite dish $z=\frac14(x^2+y^2)$ of Chapter~3 with $x^2+y^2\le4$, in meters.
+
+\solution
+\step{(a) Sphere} $dS=a^2\sin\varphi\,d\varphi\,d\theta$, so
+\[\int_0^{2\pi}\int_0^\pi a^2\sin\varphi\,d\varphi\,d\theta=2\pi a^2\cdot2=4\pi a^2.\]
+
+\step{(b) Dish} $f_x^2+f_y^2=\frac{x^2+y^2}4$. Use polar coordinates over the disk $r\le2$:
+\[\int_0^{2\pi}\int_0^2\sqrt{1+\tfrac{r^2}4}\;r\,dr\,d\theta=2\pi\Bigl[\tfrac43\bigl(1+\tfrac{r^2}4\bigr)^{3/2}\Bigr]_0^2=\tfrac{8\pi}3\bigl(2\sqrt2-1\bigr)\approx15.3\text{ m}^2.\]
+
+\checkit The flat disk under the dish has $4\pi\approx12.6$~m$^2$. The slope grows from $0\dg$ to $45\dg$, so the factor must lie between 1 and $\sqrt2$. It is 1.22.
+\end{example}
+
+On a sphere $z=a\cos\varphi$ and $dz=-a\sin\varphi\,d\varphi$. So you can also use the height as a parameter, and then
+\[dS=a\,dz\,d\theta.\]
+This is Archimedes' result about zones in one line. It makes many integrals over a sphere easy.
+
+\quickq{What is the area of the part of the plane $z=2x+2y+7$ above a region of 5~m$^2$ in the $xy$-plane?}
+
+\section{Integrals over a surface}
+
+\keyidea{Multiply each piece of area by the value of $f$ there and add. This gives the mass of a shell, a center of mass or an average over a surface.}
+
+\begin{definition}{Surface integral of a function}\label{def:911int}\index{surface integral!of a function}
+Let $f$ be continuous on the smooth surface $S$. Its \term{surface integral} is
+\[\iint_Sf\,dS=\iint_Df\bigl(\vc r(u,v)\bigr)\,|\vc r_u\times\vc r_v|\,du\,dv.\]
+If $S$ consists of several smooth pieces, add their integrals. The average of $f$ on $S$ is $\frac1{A(S)}\iint_Sf\,dS$.\index{average value!on a surface}
+\end{definition}
+
+As with area, the parametrization doesn't matter, and neither does the side of the surface. If $\sigma$ is the mass per area of a thin shell, its mass is $m=\iint_S\sigma\,dS$, and its center of mass has the height $\overline z=\frac1m\iint_Sz\,\sigma\,dS$.\index{center of mass!of a shell}
+
+\begin{example}{A concrete dome}\label{ex:911shell}
+A thin dome is a hemisphere of radius $a=10$~m. The concrete is 30~cm thick at the rim and gets thinner in proportion to the height, down to 15~cm at the top. One cubic meter has a mass of 2,400~kg. Find the mass and the height of the center of mass.
+
+\solution
+\step{Density per area} At the rim $\sigma_0=0.30\cdot2{,}400=720$~kg/m$^2$. At the height $z$ it is $\sigma=\sigma_0\left(1-\frac z{2a}\right)$.
+
+\step{Mass} Use $dS=a\,dz\,d\theta$ with $0\le z\le a$:
+\[m=\int_0^{2\pi}\int_0^a\sigma_0\left(1-\frac z{2a}\right)a\,dz\,d\theta=2\pi a\,\sigma_0\cdot\frac{3a}4=\tfrac32\pi a^2\sigma_0\approx339{,}000\text{ kg}.\]
+
+\step{Center of mass} $\iint_Sz\,\sigma\,dS=2\pi a\,\sigma_0\int_0^a\left(z-\frac{z^2}{2a}\right)dz=2\pi a\,\sigma_0\cdot\frac{a^2}3$. Divide by $m$: $\overline z=\frac{a^2/3}{3a/4}=\frac49a\approx4.4$~m.
+
+\checkit With the same thickness everywhere it would be $\frac a2=5$~m, since all heights have equal shares of the area. The thin top moves it down a little.
+\end{example}
+
+Look for symmetry before you integrate. On the sphere $x^2+y^2+z^2=a^2$ the integrals of $x^2$, $y^2$ and $z^2$ must be equal, and together they give $\iint_Sa^2\,dS=4\pi a^4$. So each of them is $\frac43\pi a^4$. The integral of $x$, or of $xy$, is 0, because each point has a partner with the opposite value.
+
+\quickq{Find the average of $z^2$ on a sphere of radius 6 around the origin.}
+
+\section{Flux}
+
+\keyidea{The flux of a field through a surface counts how much passes through it per second. Only the part of $\vc F$ perpendicular to the surface counts: $\vc F\cdot\vc n\,dS$.}
+
+Water flows with the constant velocity $\vc v$ through a flat frame of area $A$ with the unit normal $\vc n$. The water that passes in one second fills a slanted box with the base $A$ and the edge $\vc v$ (Figure~\ref{fig:911flux}). Its height is $\vc v\cdot\vc n$, so its volume is $\vc v\cdot\vc n\,A$. If the water comes from the other side, the number is negative. For a curved net in a river that isn't equally fast everywhere, do this for each small piece.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=1.15]
+\coordinate(a)at(0,0);\coordinate(b)at(0.75,0.95);\coordinate(c)at(0.75,2.95);\coordinate(d)at(0,2.0);\coordinate(v)at(2.6,0.75);
+\draw[black!45,fill=mbtint](a)--(b)--($(b)+(v)$)--($(c)+(v)$)--(c)--(d)--cycle;\draw[black!45,fill=mbtint](a)--($(a)+(v)$)--($(b)+(v)$)--($(c)+(v)$)--(c)--(d)--cycle;\draw[black!45,dashed]($(d)+(v)$)--(d)($(a)+(v)$)--($(d)+(v)$)--($(c)+(v)$);
+\draw[main,fill=mbmid](a)--(b)--(c)--(d)--cycle;\coordinate(m)at(0.375,1.475);
+\draw[-latex,line width=1.5pt](m)--++(v)node[anchor=west,inner sep=3pt]{$\vc v$};\draw[-latex,line width=1.5pt,mbblue](m)--++(1.5,0)node[anchor=north,inner sep=4pt]{$\vc n$};
+\node[anchor=east]at(-0.1,1.0){$A$};
+\end{scope}
+\begin{scope}[xshift=70mm,yshift=4mm]
+\draw[main,line width=1.4pt](0,0)..controls(0.6,1.5)and(2.2,0.6)..(3.0,1.7)..controls(3.4,2.3)and(4.3,2.4)..(5.0,1.9);
+\foreach\x/\y/\n/\l in{0.35/0.6/135/0.45,1.5/0.98/97/0.95,2.75/1.42/132/1.25,4.25/2.18/88/0.7}{\draw[-latex,line width=1.1pt](\x,\y)--++(62:\l);\draw[-latex,line width=1.1pt,mbblue](\x,\y)--++(\n:0.75);\fill(\x,\y)circle(1.4pt);}
+\node[anchor=west,align=left]at(3.35,0.75){net in a river:\\black $\vc v$, blue $\vc n$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the water that crosses a flat frame in one second fills a slanted box. Right: a curved net, seen from the side. The velocity and the normal vector change from piece to piece.}\label{fig:911flux}
+\end{figure}
+
+\begin{definition}{Flux}\label{def:911flux}\index{surface integral!of a vector field}
+Let $S$ be a smooth surface with a unit normal $\vc n$ that changes continuously over $S$, and let $\vc F$ be a continuous vector field. The \term{flux} of $\vc F$ through $S$ in the direction $\vc n$ is
+\[\iint_S\vc F\cdot\vc n\,dS=\iint_D\vc F\bigl(\vc r(u,v)\bigr)\cdot(\vc r_u\times\vc r_v)\,du\,dv.\]
+On the right $\vc r_u\times\vc r_v$ must have the direction of $\vc n$. If it has the opposite direction, change the sign. If $S$ has several pieces, choose $\vc n$ on each and add.
+\end{definition}
+
+The two sides agree because the length of the cross product cancels: $\vc n\,dS=\frac{\vc r_u\times\vc r_v}{|\vc r_u\times\vc r_v|}\,|\vc r_u\times\vc r_v|\,du\,dv$. For the graph of $f$ over $D$ and a field $\vc F=(P,Q,R)$, the \emph{upward} flux is
+\[\iint_S\vc F\cdot\vc n\,dS=\iint_D(-P\,f_x-Q\,f_y+R)\,dA.\]
+
+\begin{mistake}
+In a flux integral the factor $|\vc r_u\times\vc r_v|$ doesn't appear any more. If you use $\vc r_u\times\vc r_v$ as the normal vector \emph{and} multiply by its length, you count the area twice. Either take the unit vector $\vc n$ with $dS$, or $\vc r_u\times\vc r_v$ with $du\,dv$.
+\end{mistake}
+
+What the flux means depends on the field. For the velocity of water in m/s it is a volume per second. For light or a flow of heat in W/m$^2$ it is a power in watts. The flux of the electric field tells how much charge is behind it (Volume~10, Chapter~2).
+
+\begin{property}{Parallel rays: the shadow rule}\label{pr:911shadow}\index{shadow rule}
+Parallel rays carry the power $I$ through each square meter perpendicular to them. If each ray meets a surface at most once, the surface receives the power $I$ times the area of its shadow on a plane perpendicular to the rays.
+\end{property}
+\begin{proof}
+Let the $z$-axis point toward the source of the rays, so $\vc F=(0,0,-I)$. Since each ray meets $S$ at most once, $S$ is a graph over its shadow $D$. The formula for graphs gives $\iint_D(-I)\,dA$, so the power $I\cdot A(D)$ goes down through $S$. (Parts of $S$ parallel to the rays receive nothing.)
+\end{proof}
+
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=1.55]
+\fill[mbtint]($(40:2.55)+(130:1)$)--($(40:2.55)+(-50:0.643)$)--(1,0)arc(0:130:1)--cycle;
+\foreach\q in{0.8,0.45,0.1,-0.25,-0.5}\draw[-latex,black!60]($(40:2.45)+(130:\q)$)--($({asin(\q)+40}:1)$);
+\draw[black!50](-1.5,0)--(2.4,0);\draw[main,line width=0.9pt](180:1)arc(180:130:1);\draw[main,line width=2.4pt](1,0)arc(0:130:1);
+\draw[helper](0,0)--(130:1);\draw[helper](0,0)--(40:1);\fill(0,0)circle(1pt);\draw[mbblue](0.38,0)arc(0:40:0.38);\node at(20:0.52){$h$};
+\node[anchor=south east]at(130:1.03){edge of the light};
+\draw[latex-latex,line width=0.9pt]($(40:2.55)+(130:1)$)--($(40:2.55)+(-50:0.643)$);\node[anchor=west,align=left]at($(40:2.85)+(130:0.2)$){width of the\\shadow:\\$R+R\sin h$};
+\end{scope}
+\begin{scope}[xshift=88mm,yshift=11mm,scale=1.6]
+\draw[main,fill=mbmid!70](1,0)arc(0:180:1)arc(180:360:1 and 0.643);\draw[helper](-1,0)--(1,0);
+\draw[latex-latex](0,0)--(0,1);\node[anchor=west]at(0,0.5){$R$};\draw[latex-latex](0,0)--(0,-0.643);\node[anchor=west]at(0,-0.3){$R\sin h$};
+\node[anchor=north]at(0,-0.72){seen from the Sun};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a dome from the side, with the Sun at the height $h=40\dg$. Only the thick part is lit. Right: the outline of the same dome for somebody who looks along the rays.}\label{fig:911dome}
+\end{figure}
+
+\begin{example}{The dome in the sun}\label{ex:911dome}
+A glass dome is a hemisphere of radius $R=10$~m on level ground. The Sun stands at the height $h=40\dg$ above the horizon, and its direct light brings $I=800$~W per square meter perpendicular to the rays. How much power does the dome receive?
+
+\solution
+\step{Which part is lit} The rays touch the dome along a half circle that is perpendicular to them. In front of it the light comes from outside, and each ray hits once (Figure~\ref{fig:911dome}). So the shadow rule applies.
+
+\step{Outline} Seen from the Sun, the upper edge is this half circle in full size. The lower edge is the front half of the rim, which looks like half an ellipse with the half axes $R$ and $R\sin h$.
+
+\step{Area of the shadow} Half a disk and half an ellipse: $\frac12\pi R^2+\frac12\pi R\cdot R\sin h=\frac12\pi R^2(1+\sin h)\approx258$~m$^2$.
+
+\step{Power} $800\cdot258\approx206{,}000$~W, or 206~kW.
+
+\checkit For $h=90\dg$ the formula gives the full disk $\pi R^2$. For $h=0$ it gives the half disk that you would see from the horizon. The floor alone, without a dome, would get $I\pi R^2\sin h\approx162$~kW.
+\end{example}
+
+Some light also comes from the blue sky and from the ground, and not all light passes through the glass. The formula counts only the direct light that arrives. A dome does best compared with a flat roof when the Sun is low.
+
+\begin{example}{Dough that rises}\label{ex:911dough}
+A loaf fills the space between the $xy$-plane and the surface $z=1-x^2-y^2$, in dm. As it rises, each bit of dough moves away from the origin with the velocity $\vc v=0.2\,(x,y,z)$ in dm per hour. How much volume per hour passes through this surface?
+
+\solution
+\step{Top} The surface is a graph over the disk $x^2+y^2\le1$, with $f_x=-2x$ and $f_y=-2y$. The upward flux has the integrand
+\[0.2\,(2x^2+2y^2+z)=0.2\,(1+x^2+y^2).\]
+
+\step{Integrate} $0.2\displaystyle\int_0^{2\pi}\int_0^1(1+r^2)\,r\,dr\,d\theta=0.2\cdot2\pi\cdot\frac34=0.3\pi\approx0.94$~dm$^3$ per hour.
+
+\checkit On the bottom $z=0$ and $\vc v$ is horizontal, so nothing passes there. The volume of the loaf is $V=\int_0^{2\pi}\int_0^1(1-r^2)\,r\,dr\,d\theta=\frac\pi2$. All lengths grow at the rate 0.2 per hour, so the volume should grow at the rate $3\cdot0.2\,V=0.3\pi$. It does.
+\end{example}
+
+In the check the flux through the skin told us how fast the inside swells. Chapter~12 turns this into a theorem for every field.
+
+A lamp sends its light equally in all directions. At the distance $r$ the field is $\vc F=k\,\frac{\vc r}{r^3}$, with the length $\frac k{r^2}$ and the direction of $\vc n$. So the outward flux through a sphere of radius $a$ around the lamp is $\frac k{a^2}\cdot4\pi a^2=4\pi k$, the same for every radius. The area grows like $a^2$, and the light gets weaker like $\frac1{a^2}$.\index{inverse-square field!flux of}
+
+\quickq{Rain falls straight down with 8~m/s. What is the downward flux of its velocity through a hemispherical umbrella with the radius 0.5~m?}
+
+\section{Orientation and the M\"obius strip}
+
+\keyidea{For flux you must choose one side of the surface, everywhere and without a jump. On a M\"obius strip this is impossible.}
+
+\begin{definition}{Orientation}\label{def:911orient}\index{orientable surface}
+An \term[orientation!of a surface]{orientation} of a smooth surface $S$ is a choice of a unit normal $\vc n$ at each point of $S$ that changes continuously over the whole surface. A surface that has one is called \emph{orientable}. If it is in one piece, it has exactly two, $\vc n$ and $-\vc n$.
+\end{definition}
+
+A graph has the upward and the downward orientation. A sphere, a box or any other closed surface around a solid has the \term{outward normal}. If nothing else is said, the flux through a \term{closed surface} is the outward flux. It says how much more leaves than enters.\index{flux!through a closed surface}
+
+A surface with an edge passes its orientation on to the edge. The rule is needed in Chapter~12.
+
+\begin{method}{Direction of the edge}\label{met:911edge}\index{boundary curve!direction of}\index{right-hand rule!for the edge of a surface}
+Walk along the edge with your head in the direction of $\vc n$. The direction in which the surface is on your \emph{left} is the positive one. The right hand gives the same: the thumb points along $\vc n$, and the curled fingers show the way around.
+\end{method}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[at={(0cm,0cm)},view={30}{34},unit vector ratio=1 1 1,width=8.4cm,hide axis,xmin=-1.35,xmax=1.35,ymin=-1.35,ymax=1.35,zmin=-0.45,zmax=0.6,clip=false]
+\addplot3[surf,shader=faceted,z buffer=sort,faceted color=mbblue!55,line width=0.25pt,domain=0:360,y domain=-0.35:0.35,samples=61,samples y=6,colormap={t}{color=(mbtint)color=(mbtint)}]({(1+y*cos(x/2))*cos(x)},{(1+y*cos(x/2))*sin(x)},{y*sin(x/2)});
+\end{axis}
+\begin{scope}[xshift=108mm,yshift=11mm]
+\draw[main,fill=mbtint](-1.9,0)..controls(-1.6,1.9)and(1.6,1.9)..(1.9,0)arc(0:-180:1.9 and 0.6);
+\draw[helper](1.9,0)arc(0:180:1.9 and 0.6);
+\draw[main,line width=1.8pt](-1.9,0)arc(-180:0:1.9 and 0.6);\draw[-{Latex[length=3.4mm]},mbblue,line width=1.8pt](-0.1,-0.6)--(0.25,-0.6);
+\draw[-latex,line width=1.4pt](0,1.42)--(0,2.45)node[anchor=west]{$\vc n$};\draw[-latex,line width=1.4pt](1.25,1.05)--(1.95,1.85)node[anchor=west]{$\vc n$};
+\node[anchor=north]at(0,-0.75){positive direction of the edge};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a M\"obius strip. Follow it once around with a finger, and you arrive on the other side. Right: a surface with the upward orientation, and the direction that this gives to its edge.}\label{fig:911mob}
+\end{figure}
+
+Take a strip of paper, turn one end by half a turn and glue the ends together. This is the \term[Mobius strip@M\"obius strip]{M\"obius strip}. The sides that seemed to be two are now connected. A parametrization is
+\[\vc r(u,v)=\Bigl(\bigl(1+v\cos\tfrac u2\bigr)\cos u,\ \ \bigl(1+v\cos\tfrac u2\bigr)\sin u,\ \ v\sin\tfrac u2\Bigr),\qquad0\le u\le2\pi,\ |v|\le0.35.\]
+
+\begin{theorem}{The M\"obius strip has no orientation}\label{thm:911mob}
+There is no way to choose a continuous unit normal on the whole M\"obius strip.
+\end{theorem}
+\begin{proof}
+Go once around the center line $v=0$. There $\vc r_u=(-\sin u,\ \cos u,\ 0)$ and $\vc r_v=\left(\cos\frac u2\cos u,\ \cos\frac u2\sin u,\ \sin\frac u2\right)$, and the cross product is a unit vector:
+\[\vc m(u)=\vc r_u\times\vc r_v=\left(\sin\tfrac u2\cos u,\ \ \sin\tfrac u2\sin u,\ \ -\cos\tfrac u2\right).\]
+Suppose that $\vc n$ is a continuous unit normal on the strip. Along the center line it is $\vc m(u)$ or $-\vc m(u)$, so $\vc n\cdot\vc m(u)$ is always 1 or $-1$. It is continuous, so it can't jump, and it has the same value for $u=0$ and $u=2\pi$. But these are the same point of the strip, with the same $\vc n$, while $\vc m(0)=(0,0,-1)$ and $\vc m(2\pi)=(0,0,1)$. This is a contradiction.
+\end{proof}
+
+A small piece of the strip has two sides, like every small piece of a surface. You notice the difference only when you go all the way around. The strip has an area, and you can paint it, but the flux of a field through it has no meaning. Orientation returns in Volume~30, Chapter~10, which uses it to sort all closed surfaces, and in Volume~32, Chapter~4.
+
+\quickq{A hemispherical dome has the outward orientation. In which direction does its rim run, seen from above?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{112mm}@{}}\toprule
+Idea & What it says\\\midrule
+parametrized surface & $\vc r(u,v)$ on a flat region $D$. $\vc r_u$ and $\vc r_v$ span the tangent plane.\\[3pt]
+normal & $\vc r_u\times\vc r_v$, for a graph $(-f_x,-f_y,1)$, for a sphere $a\sin\varphi\;\vc r$. $\vc n$ is the unit vector.\\[3pt]
+area & $dS=|\vc r_u\times\vc r_v|\,du\,dv$. Graph: $\sqrt{1+f_x^2+f_y^2}\,dA$. Sphere: $a^2\sin\varphi\,d\varphi\,d\theta=a\,dz\,d\theta$.\\[3pt]
+surface integral & $\iint_Sf\,dS$: mass, center of mass, average. Independent of the parametrization and the side.\\[3pt]
+flux & $\iint_S\vc F\cdot\vc n\,dS=\iint_D\vc F\cdot(\vc r_u\times\vc r_v)\,du\,dv$. Changing the side changes the sign.\\[3pt]
+shadow rule & Parallel rays: power $=I\times$ area of the shadow perpendicular to the rays. Dome: $\frac12\pi R^2(1+\sin h)\,I$.\\[3pt]
+orientation & A continuous $\vc n$ on all of $S$. The M\"obius strip has none.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Which surface is it? Give an equation in $x,y,z$ and say which part is covered.
+\begin{parts}\item $(u,\ v,\ 4-u-2v)$, $\ 0\le u\le1$, $0\le v\le1$ \item $(v\cos u,\ v\sin u,\ v^2)$, $\ 0\le u\le2\pi$, $0\le v\le2$ \item $(2\cos u,\ 3\sin u,\ v)$, $\ 0\le u\le2\pi$, $0\le v\le1$ \item $(3\sin u\cos v,\ 3\sin u\sin v,\ 3\cos u)$, $\ 0\le u\le\frac\pi3$, $0\le v\le2\pi$\end{parts}\end{problem}
+
+\begin{problem}Find a parametrization, with the limits.
+\begin{parts}\item the part of the plane $z=2x+1$ above the disk $x^2+y^2\le9$ \item the cone $z=2\sqrt{x^2+y^2}$ up to $z=6$ \item the parallelogram with the corners $(1,0,0)$, $(3,1,0)$, $(1,2,5)$ and $(3,3,5)$ \item the surface that the circle with the radius 1 around $(3,0)$ in the $xz$-plane sweeps out when it turns around the $z$-axis\end{parts}\end{problem}
+
+\begin{problem}Let $\vc r(u,v)=(u\cos v,\ u\sin v,\ u^2)$ for $u>0$. Find $\vc r_u\times\vc r_v$, and the tangent plane at $(1,0,1)$. Compare with the upward normal vector from Chapter~3.\end{problem}
+
+\begin{problem}Find the area.
+\begin{parts}\item the parallelogram with the sides $(1,2,2)$ and $(2,0,1)$ \item the part of the plane $z=5+3x-4y$ above the rectangle $0\le x\le2$, $0\le y\le3$ \item the part of the sphere $x^2+y^2+z^2=9$ with $1\le z\le2$\end{parts}\end{problem}
+
+\begin{problem}Let $S$ be the sphere of radius 2 around the origin. Find the integrals without integrating.
+\begin{rowparts}\item $\iint_S3\,dS$ \item $\iint_S(x+5)\,dS$ \item $\iint_S(x^2+y^2)\,dS$ \item $\iint_Sxz\,dS$\end{rowparts}\end{problem}
+
+\begin{problem}Find the flux of the constant field $\vc F=(0,0,-5)$ through
+\begin{parts}\item the disk $x^2+y^2\le4$, $z=1$, upward, \item the upper half of the sphere $x^2+y^2+z^2=4$, upward, \item the whole sphere, outward, \item a vertical wall.\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item Two parametrizations of the same surface give the same area. \item If you exchange the two sides of a surface, $\iint_Sf\,dS$ changes its sign. \item If the flux of $\vc F$ through $S$ is 0, then $\vc F$ is tangent to $S$ everywhere. \item $\nabla F$ of a level surface always has the length $|\vc r_u\times\vc r_v|$. \item The M\"obius strip has an area.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Calculate the area of one turn of the ramp in Example~\ref{ex:911ramp}. Use a formula or a numerical integral. How much larger is it than its shadow on the ground? Why so little? How much concrete does a layer of 25~cm need?\end{problem}
+
+\begin{problem}The surface of a bagel is a \term{torus}:
+\[\vc r(u,v)=\bigl((c+b\cos v)\cos u,\ (c+b\cos v)\sin u,\ b\sin v\bigr),\qquad0\le u,v\le2\pi,\quad c>b>0.\]
+\begin{parts}\item Show that $|\vc r_u\times\vc r_v|=b\,(c+b\cos v)$, and that the area is $4\pi^2bc$. \item Compare it with a straight tube of the radius $b$ and the length $2\pi c$. \item A bagel has $c=4$~cm and $b=2$~cm. How large are the area of its surface and the area of the inner half, with $\frac\pi2\le v\le\frac{3\pi}2$?\end{parts}\end{problem}
+
+\begin{problem}An architect offers three roofs over a round hall $x^2+y^2\le100$ (in m): the saddle $z=8+\frac{xy}{10}$, the saddle $z=8+\frac{x^2-y^2}{20}$ and the bowl $z=8+\frac{x^2+y^2}{20}$. Show that all three have the same area, and find it. Which two are the same surface, turned?\end{problem}
+
+\begin{problem}On a planet the average temperature at the angle $\varphi$ from the north pole is $T=28-48\cos^2\varphi$, in $\dg$C.
+\begin{parts}\item Find $T$ at the equator and at the poles. \item Find the average over the whole surface. \item A student takes the average of $T$ over the angle $\varphi$ from 0 to $\pi$. What is the result, and what is wrong?\end{parts}\end{problem}
+
+\begin{problem}A solar panel of 1.6~m$^2$ faces south and is tilted at $35\dg$ to the horizontal. The $x$-axis points east and the $y$-axis north. The Sun is in the southwest, $40\dg$ above the horizon, and its light brings 800~W/m$^2$ perpendicular to the rays.
+\begin{parts}\item Find the unit normal of the panel and the unit vector toward the Sun. \item How much light falls on the panel? \item The panel turns 20\% of it into electric power. How much is that, and how much would it be if the panel followed the Sun?\end{parts}\end{problem}
+
+\begin{problem}In a slow flow through a pipe with the radius $a$ around the $z$-axis, the velocity is $\vc v=\left(0,\ 0,\ v_0\left(1-\frac{x^2+y^2}{a^2}\right)\right)$.
+\begin{parts}\item Find the flux through a cross section. \item Someone cuts the pipe along the slanted plane $z=x$. Find the flux through this cut, upward. \item An artery has a radius of 2~mm, and the blood in the middle flows at $v_0=0.4$~m/s. How many milliliters pass per second in this model?\end{parts}\end{problem}
+
+\begin{problem}A long porous hose lies on the $z$-axis. Water seeps out evenly, and at the point $(x,y,z)$ it moves with $\vc v=\frac c{x^2+y^2}\,(x,y,0)$.
+\begin{parts}\item Find the outward flux through the cylinder $x^2+y^2=a^2$, $0\le z\le H$ (the curved side). \item Find the outward flux through a sphere of radius $a$ around the origin. The hose passes through it, so leave out the two poles. \item Explain both results with the length of the hose inside.\end{parts}\end{problem}
+
+\begin{problem}A hot pipe with the radius 2~cm is wrapped in 2~cm of insulation. In the insulation the temperature at the distance $r$ from the axis (in cm) is $T=80-60\,\frac{\ln(r/2)}{\ln2}$, in $\dg$C. The flow of heat in W/m$^2$ is $\vc J=-\lambda\,\nabla T$ with the thermal conductivity $\lambda=0.04$~W/(m\,K) (Volume~5, Chapter~9).
+\begin{parts}\item Find the temperature on both sides of the insulation. \item How much heat passes per second outward through a cylinder of radius $r$ and 1~m length around the axis? \item Why must the result not depend on $r$ if the temperatures stay the same?\end{parts}\end{problem}
+
+\begin{problem}Find the outward flux of $\vc F=(x^2,\ yz,\ -z)$ through the surface of the cube $0\le x,y,z\le1$, face by face.\end{problem}
+
+\begin{problem}A paper cup is the cone $z=\frac Ha\sqrt{x^2+y^2}$ with $0\le z\le H$, open at the top.
+\begin{parts}\item Find its area by a surface integral. \item Find the height of the center of mass of the paper above the tip. \item For a cup \emph{full} of water the center is at $\frac34H$. Why is it lower for the paper?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Cut long strips of paper and glue them to closed bands.
+\begin{parts}\item Make a M\"obius strip. How many edges does it have? \item Cut it along the center line. What do you get, and does the result have two sides? \item Cut another M\"obius strip along a line that stays one third of the width away from the edge. \item Make a band with a full turn instead of half a turn. Is it orientable? What happens if you cut it along the center line? \item Which numbers of half turns give an orientable band? Give a reason with the normal vector.\end{parts}\end{problem}
+
+\begin{problem}Follow a dome of radius $R$ through a day with Python and NumPy. On a day with 12 hours of sunlight, at the latitude $40\dg$, the height $h$ of the Sun satisfies $\sin h=\cos40\dg\cos\frac{\pi t}{12}$, where $t$ is the time in hours from noon, $-6\le t\le6$.
+\begin{parts}\item Divide the dome into cells in $\varphi$ and $\theta$. For a unit vector $\vc s$ toward the Sun add up $\max(0,\ \vc n\cdot\vc s)\,\Delta S$ for all cells, and compare with $\frac12\pi R^2(1+\sin h)$ for a few values of $h$. Why the maximum with 0? \item Suppose that $I$ is the same all day. Compare the energy that the dome and its floor alone receive in a day. \item Draw both powers as functions of $t$. At which times does the dome help most? \item Name two things that make a real day different.\end{parts}\end{problem}
+
+\begin{problem}Should you run in the rain? Treat a person as a box: the top has 0.15~m$^2$, the front 0.7~m$^2$. The rain falls straight down with 8~m/s, and each cubic meter of air holds 0.2~g of drops. You walk 100~m with the speed $v$.
+\begin{parts}\item What is the velocity of the rain relative to you? Find the flux of water, in g/s, through the top and through the front. \item How much water hits you on the whole way? Compare 1.5~m/s with 5~m/s. \item Which part can't you avoid, however fast you are? Describe it as a volume of air. \item The wind now blows from behind with 3~m/s. Which speed is best?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(The average shadow.) A solid turns in all directions in parallel light. How large is its shadow on a plane perpendicular to the light, on average over all directions?
+\begin{parts}\item Let $\vc k$ be fixed, and let $\vc s$ run over the unit sphere. Show that the average of $|\vc s\cdot\vc k|$ over the sphere is $\frac12$. So a flat piece of the area $A$ has the average shadow $\frac A2$. \item A \emph{convex} solid with flat faces has the total surface $S$. Show that its average shadow is $\frac S4$. \emph{Hint}: how many faces does a ray meet that passes through the solid? \item Check this for a ball. Find the average shadow of a cube with the edge 1. What are its smallest and its largest shadow? \item Above the air, sunlight brings about 1,360~W/m$^2$ perpendicular to the rays. How much is this per square meter of the Earth's surface, on average over day and night?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A lantern of triangles.)\index{lantern of triangles} The length of a curve is the limit of the lengths of inscribed chains. Is the area of a surface the limit of the areas of inscribed triangles? Take a cylinder with the radius 1 and the height 1. Draw $m+1$ circles on it that divide the height into $m$ equal parts. Put $n$ points on each circle, equally spaced, and turn every second circle by half a step. Join neighboring points to $2mn$ equal triangles.
+\begin{parts}\item Show that the triangles have together the area
+\[A(m,n)=2n\sin\frac\pi n\,\sqrt{1+m^2\left(1-\cos\frac\pi n\right)^2}.\]
+\item Find the limit as $n\to\infty$ for $m=n$, for $m=n^2$ and for $m=n^3$. \item All corners lie on the cylinder, and the triangles become as small as you like. What goes wrong? Compare with the parallelograms in Figure~\ref{fig:911cell}.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Windows in a dome.) In 1692 Viviani found two windows in a hemisphere such that the rest has exactly the area of a square that you can construct with ruler and compass. Take the upper half of the sphere $x^2+y^2+z^2=a^2$.
+\begin{parts}\item Show that the part above the disk $x^2+y^2\le ax$ has the area $(\pi-2)a^2$. \item Cut out this part and also the one above $x^2+y^2\le-ax$. How large is the rest? Which square has this area? \item The cylinder $x^2+y^2=ax$ also has an area inside the whole ball. Show that it is $4a^2$.\end{parts}\end{starproblem}
+
+\begin{starproblem}(A lamp over a table.) A small lamp at the origin has the field $\vc F=k\,\frac{\vc r}{r^3}$.
+\begin{parts}\item Find the flux through the disk $x^2+y^2\le b^2$ in the plane $z=h$ with $h>0$, upward. \item The sphere around the lamp that passes through the edge of the disk has a cap above the disk. Find the flux through this cap with its area. What do you notice, and why should it be so? \item What happens as $b\to\infty$? \item A lamp hangs 0.8~m above the middle of a round table with a radius of 0.6~m and shines equally in all directions. What fraction of its light falls on the table?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Flat maps of a round Earth.) Let $\lambda$ be the latitude and $\theta$ the longitude, both in radians, on a sphere of radius $a$.
+\begin{parts}\item Show that $\vc r_\theta$ and $\vc r_\lambda$ are perpendicular and have the lengths $a\cos\lambda$ and $a$. So $dS=a^2\cos\lambda\,d\lambda\,d\theta$. \item Mercator's map of 1569 has $X=a\theta$, and it stretches the north-south direction by the same factor as the east-west direction at each place. Find $Y(\lambda)$ with $Y(0)=0$. (Problem~12 of Chapter~8 looks at its areas.) \item Two curves on the Earth cross at an angle. Show that their images on the map cross at the same angle.\end{parts}
+Volume~32, Chapter~7 shows that no flat map can be right about all distances.\end{starproblem}
+\countproblems

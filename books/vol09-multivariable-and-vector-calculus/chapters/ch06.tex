@@ -1,0 +1,519 @@
+\chapter{Double Integrals}
+
+\begin{opening}
+How much rain fell on a county, given a map of rainfall?
+\end{opening}
+
+\bigpicture
+
+Lay a grid of squares over the map. In each square read the depth of the rain and multiply it by the area of the square. This is the water that fell there. Add all squares, and you have the rain of the whole county. The units work out well: 1~mm of rain on 1~km$^2$ is 1,000~m$^3$ of water, a cube with a side of 10~m.
+
+With smaller squares the sum gets better, and it approaches a number that is called the \emph{double integral} of the rainfall over the county. If you draw the rainfall as a landscape above the map, the double integral is the volume under this landscape. The same sum gives the number of people in a city from a map of the population density, or the mass of a plate whose thickness changes.
+
+Nobody wants to add thousands of squares by hand. If there is a formula for the function, you can add in a clever order. Add up one strip of squares first, then the strips. This makes one double integral into two ordinary integrals, one after the other, and Volume~7 tells you how to calculate each of them. The rest of the chapter is about choosing well. You can take the strips in the $x$-direction or in the $y$-direction, and one of them may be much easier. Around a center it is better to cut with circles and rays. This last choice also finds the area under the bell curve $e^{-x^2}$, which no antiderivative could give us.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\begin{scope}\clip(0,0)--(2.3,0)arc[start angle=0,end angle=90,radius=2.3]--cycle;\fill[mbtint](0,0)rectangle(2.4,2.4);\fill[mbblue!55](1.15,0.92)rectangle(1.38,1.15);\foreach\k in{0,...,10}{\draw[mbmid](0.23*\k,0)--(0.23*\k,2.3)(0,0.23*\k)--(2.3,0.23*\k);}\end{scope}
+\draw[main](0,0)--(2.3,0)arc[start angle=0,end angle=90,radius=2.3]--cycle;
+\end{scope}
+\begin{scope}[xshift=51mm]
+\draw[main,fill=mbtint](0,0)--(2.3,0)arc[start angle=0,end angle=90,radius=2.3]--cycle;
+\fill[mbblue!30](1.15,0)rectangle(1.38,1.84);\draw[mbblue](1.15,0)--(1.15,1.99)(1.38,0)--(1.38,1.84);\fill[mbblue!55](1.15,0.92)rectangle(1.38,1.15);
+\draw[-latex,black](1.265,0.2)--(1.265,0.8);\draw[-latex,black](1.265,1.25)--(1.265,1.75);
+\draw[maparrow](1.55,0.6)--(2.0,0.6);\draw[maparrow](0.45,0.6)--(0.95,0.6);
+\end{scope}
+\begin{scope}[xshift=102mm]
+\begin{scope}\clip(0,0)--(2.3,0)arc[start angle=0,end angle=90,radius=2.3]--cycle;\fill[mbtint](0,0)rectangle(2.4,2.4);\fill[mbblue!55](36:1.38)--(36:1.84)arc[start angle=36,end angle=54,radius=1.84]--(54:1.38)arc[start angle=54,end angle=36,radius=1.38];\foreach\k in{1,...,4}{\draw[mbmid](0:0.46*\k)arc[start angle=0,end angle=90,radius=0.46*\k];\draw[mbmid](0,0)--(18*\k:2.3);}\end{scope}
+\draw[main](0,0)--(2.3,0)arc[start angle=0,end angle=90,radius=2.3]--cycle;
+\end{scope}
+\node[mapbox,text width=37mm](a)at(1.15,-1.0){tiny tiles\\add all $f\,\Delta A$};
+\node[mapbox,text width=37mm](b)at(6.25,-1.0){strips, one by one\\$dA=dx\,dy$};
+\node[mapbox,text width=37mm](c)at(11.35,-1.0){circles and rays\\$dA=r\,dr\,d\theta$};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);
+\end{tikzpicture}
+\caption{Three cuts of one region. The first defines the integral, the others calculate it.}\label{fig:96map}
+\end{figure}
+
+\section{Volume under a surface}
+
+\keyidea{Cut the region into small rectangles, multiply each area by a height of the surface above it, and add. The limit is the double integral, the volume under the surface.}
+
+A county is a rectangle of 40~km by 30~km. Figure~\ref{fig:96rain} shows how much rain fell in one night, in mm, read in the middle of each square of $10\times10$~km. The numbers add up to 444, and each square has 100~km$^2$. So about $444\cdot100=44{,}400$~mm$\,\cdot\,$km$^2$ fell, or 44.4 million cubic meters of water. On the right it is the volume of twelve columns.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=1.05]
+\foreach\i/\j/\v/\s in{0/0/49/62,1/0/47/57,2/0/42/45,3/0/34/28,0/1/45/52,1/1/42/45,2/1/37/34,3/1/30/20,0/2/36/32,1/2/33/26,2/2/28/16,3/2/21/5}{\draw[mbblue,fill=mbmid!\s](\i,\j)rectangle++(1,1);\node at(\i+0.5,\j+0.5){\v};}
+\draw[-latex](0,-0.0)--(4.5,0)node[anchor=west]{$x$};\draw[-latex](0,0)--(0,3.4)node[anchor=south]{$y$};
+\foreach\k in{10,20,30,40}\node[anchor=north,font=\scriptsize]at(\k/10,-0.05){\k};\foreach\k in{10,20,30}\node[anchor=east,font=\scriptsize]at(-0.05,\k/10){\k};
+\node[anchor=north]at(2,-0.45){rain in mm, axes in km};
+\end{scope}
+\begin{scope}[xshift=95mm,yshift=11mm,x={(-0.62cm,-0.36cm)},y={(0.95cm,-0.24cm)},z={(0cm,0.058cm)}]
+\foreach\i/\j/\v in{0/0/49,0/1/45,0/2/36,1/0/47,1/1/42,1/2/33,2/0/42,2/1/37,2/2/28,3/0/34,3/1/30,3/2/21}{
+\draw[mbblue,fill=mbtint](\i,\j,\v)--(\i+1,\j,\v)--(\i+1,\j+1,\v)--(\i,\j+1,\v)--cycle;
+\draw[mbblue,fill=mbmid!75](\i+1,\j,0)--(\i+1,\j+1,0)--(\i+1,\j+1,\v)--(\i+1,\j,\v)--cycle;
+\draw[mbblue,fill=mbmid!40](\i,\j+1,0)--(\i+1,\j+1,0)--(\i+1,\j+1,\v)--(\i,\j+1,\v)--cycle;}
+\draw[-latex](4,0,0)--(5.0,0,0)node[anchor=north east,inner sep=1pt]{$x$};\draw[-latex](0,3,0)--(0,3.8,0)node[anchor=west]{$y$};
+\end{scope}
+\end{tikzpicture}
+\caption{Rain on a county, as numbers on a map and as columns.}\label{fig:96rain}
+\end{figure}
+
+\begin{definition}{Double integral over a rectangle}\label{def:96dbl}\index{double integral}\index{Riemann sum!in two variables}
+Let $f$ be defined on the rectangle $R$ with $a\le x\le b$ and $c\le y\le d$. Cut $[a,b]$ into $m$ equal parts of the width $\Delta x$ and $[c,d]$ into $n$ equal parts of the width $\Delta y$. This gives $mn$ cells with the area $\Delta A=\Delta x\,\Delta y$. Choose a point $P_{ij}$ in each cell. If the sums
+\[\sum_{i=1}^m\sum_{j=1}^nf(P_{ij})\,\Delta A\]
+approach one number as $m$ and $n$ both go to infinity, however the points are chosen, then $f$ is \emph{integrable} on $R$. The number is the \term{double integral} $\displaystyle\iint_Rf(x,y)\,dA$.
+\end{definition}
+
+\begin{definition}{Double integral over a region}\label{def:96reg}
+Let $D$ be a bounded region, such as a county with a crooked border. Put a rectangle $R$ around it. For a function $f$ on $D$ let $F=f$ on $D$ and $F=0$ on the rest of $R$. If $F$ is integrable, $\iint_Df\,dA=\iint_RF\,dA$. (Every rectangle around $D$ gives the same number.) The \emph{area} of $D$ is $\iint_D1\,dA$.
+\end{definition}
+
+\begin{theorem}{When the double integral exists}\label{thm:96exist}
+Let $D$ be a bounded region that contains its edge, and let the edge consist of finitely many graphs $y=g(x)$ or $x=h(y)$ of continuous functions on closed intervals. Then every continuous function on $D$ is integrable on $D$.
+\end{theorem}
+
+We call such regions \emph{ordinary}. Rectangles, polygons and disks are ordinary. The proof is in Volume~21, Chapter~14. In a small cell a continuous function varies only a little, and the cells on the edge have a total area that goes to 0.
+
+Where $f\ge0$, the double integral is the volume between $D$ and the graph of $f$. Where $f<0$, the volume counts as negative. The rules are those of Volume~7, because they hold for the sums.
+
+\begin{property}{Rules and average}\label{pr:96rules}\index{average value!over a region}
+Let $f$ and $g$ be continuous on an ordinary region $D$ with the area $A>0$, and let $k$ be a number.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $\iint_D(f+g)\,dA=\iint_Df\,dA+\iint_Dg\,dA$ and $\iint_Dkf\,dA=k\iint_Df\,dA$.
+\item If a curve cuts $D$ into two ordinary regions, the integrals over both parts add up to $\iint_Df\,dA$.
+\item If $m\le f\le M$ on $D$, then $mA\le\iint_Df\,dA\le MA$.
+\end{itemize}
+The \term{average value} of $f$ on $D$ is $\displaystyle\overline f=\frac1A\iint_Df\,dA$.
+\end{property}
+
+The average rainfall of our county was about $\frac{44{,}400}{1{,}200}=37$~mm. If all the water had stayed in the county and spread out evenly, it would stand 37~mm deep.
+
+\quickq{All values of $f$ on a rectangle $R$ with the sides 6 and 4 lie between 2 and 5. What can you say about $\iint_Rf\,dA$? And if the average of $f$ is 3?}
+
+\section{One slice at a time}
+
+\keyidea{First hold $x$ fixed and integrate over $y$. This gives the area $A(x)$ of one slice. Then integrate $A(x)$ over $x$. The other order gives the same result.}
+
+A table of numbers can be added row by row or column by column. The total is the same. So for the double integral you can add all cells of one strip first and the strips afterward. This also answers a question that Volume~7, Chapter~12 left open. There the volume of a solid was \emph{defined} by its slices. Would slices in another direction give another volume?
+
+\begin{theorem}{Integrals one after the other}\label{thm:96fub}\index{Fubini's theorem}
+Let $f$ be continuous on the rectangle $R$ with $a\le x\le b$ and $c\le y\le d$. Then
+\[\iint_Rf\,dA=\int_a^b\left(\int_c^df(x,y)\,dy\right)dx=\int_c^d\left(\int_a^bf(x,y)\,dx\right)dy.\]
+These are \term[iterated integral]{iterated integrals}. The inner one treats the other variable as a constant.
+\end{theorem}
+\begin{proof}
+Let $A(x)=\int_c^df(x,y)\,dy$. It is a continuous function of $x$, because $f$ changes little when $x$ does. In the cell with the numbers $i$ and $j$ let $m_{ij}$ be the smallest and $M_{ij}$ the largest value of $f$. For every $x$ in the $i$-th strip, compare on each of the $n$ pieces of the slice:
+\[\sum_jm_{ij}\,\Delta y\le A(x)\le\sum_jM_{ij}\,\Delta y.\]
+Now integrate over the $i$-th strip, which has the width $\Delta x$, and add all strips:
+\[\sum_i\sum_jm_{ij}\,\Delta A\le\int_a^bA(x)\,dx\le\sum_i\sum_jM_{ij}\,\Delta A.\]
+$m_{ij}$ and $M_{ij}$ are values of $f$ in the cell, so both sides are sums as in Definition~\ref{def:96dbl}. Both approach $\iint_Rf\,dA$ as the grid gets finer, and the number between them doesn't depend on the grid. So it equals the double integral. For the other order exchange $x$ and $y$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x={(-0.62cm,-0.36cm)},y={(1.02cm,-0.25cm)},z={(0cm,0.05cm)},declare function={h(\a,\b)=50-1.25*\a*\a-2.2222*\b*\b;}]
+\newcommand{\surf}{%
+\draw[mbmid](0,0,0)--(4,0,0)--(4,3,0)--(0,3,0)--cycle;
+\draw[mbmid](0,0,0)--(0,0,50)(4,0,0)--(4,0,30)(0,3,0)--(0,3,30)(4,3,0)--(4,3,10);}
+\begin{scope}
+\surf
+\foreach\q in{0,1}\draw[mbblue!60]plot[domain=0:3,samples=25,variable=\t](\q,\t,{h(\q,\t)});\foreach\q in{1,2}\draw[mbblue!60]plot[domain=0:2,samples=15,variable=\t](\t,\q,{h(\t,\q)});
+\fill[mbmid!70](2,0,0)--plot[domain=0:3,samples=25,variable=\t](2,\t,{h(2,\t)})--(2,3,0)--cycle;\draw[main](2,0,0)--plot[domain=0:3,samples=25,variable=\t](2,\t,{h(2,\t)})--(2,3,0)--cycle;
+\draw[mbblue]plot[domain=0:3,samples=25,variable=\t](4,\t,{h(4,\t)});\foreach\q in{0,3}\draw[mbblue]plot[domain=0:4,samples=25,variable=\t](\t,\q,{h(\t,\q)});
+\draw[-latex](4,0,0)--(4.8,0,0)node[anchor=north east,inner sep=1pt]{$x$};\draw[-latex](0,3,0)--(0,3.6,0)node[anchor=west]{$y$};
+\node at(2,1.55,20){$A(x)$};
+\end{scope}
+\begin{scope}[xshift=70mm]
+\surf
+\foreach\q in{1,2,3}\draw[mbblue!60]plot[domain=0:1.5,samples=15,variable=\t](\q,\t,{h(\q,\t)});\draw[mbblue!60]plot[domain=0:4,samples=25,variable=\t](\t,0.75,{h(\t,0.75)});
+\fill[mbmid!70](0,1.5,0)--plot[domain=0:4,samples=25,variable=\t](\t,1.5,{h(\t,1.5)})--(4,1.5,0)--cycle;\draw[main](0,1.5,0)--plot[domain=0:4,samples=25,variable=\t](\t,1.5,{h(\t,1.5)})--(4,1.5,0)--cycle;
+\foreach\q in{0,4}\draw[mbblue]plot[domain=0:3,samples=25,variable=\t](\q,\t,{h(\q,\t)});
+\foreach\q in{0,3}\draw[mbblue]plot[domain=0:4,samples=25,variable=\t](\t,\q,{h(\t,\q)});
+\draw[-latex](4,0,0)--(4.8,0,0)node[anchor=north east,inner sep=1pt]{$x$};\draw[-latex](0,3,0)--(0,3.6,0)node[anchor=west]{$y$};
+\node at(2,1.5,19){$B(y)$};
+\end{scope}
+\end{tikzpicture}
+\caption{The solid under the rain, cut in both directions: $\int A(x)\,dx=\int B(y)\,dy$.}\label{fig:96slice}
+\end{figure}
+
+So slices perpendicular to the $x$-axis and to the $y$-axis give the same volume, the double integral. For a solid between a lower and an upper surface, use the difference of the two heights for $f$. The theorem carries the name of Guido Fubini, who proved a far more general version in 1907 (Volume~50, Chapter~6).
+
+\begin{example}{The rain once more}\label{ex:96rain}
+The rainfall in Figure~\ref{fig:96rain} follows the formula $f(x,y)=50-\frac{x^2}{80}-\frac{y^2}{45}$ (in mm, with $x$ and $y$ in km). How much water fell exactly?
+
+\solution
+\step{One slice} $\displaystyle A(x)=\int_0^{30}\Bigl(50-\frac{x^2}{80}-\frac{y^2}{45}\Bigr)dy=1{,}500-\frac{30x^2}{80}-\frac{30^3}{135}=1{,}300-\frac{3x^2}8$.
+
+\step{All slices} $\displaystyle\int_0^{40}\Bigl(1{,}300-\frac{3x^2}8\Bigr)dx=52{,}000-8{,}000=44{,}000$~mm$\,\cdot\,$km$^2$.
+
+This is 44 million m$^3$. The twelve squares were off by less than 1\%.
+
+\checkit In the other order $B(y)=\int_0^{40}f\,dx=\frac{5{,}200}3-\frac{8y^2}9$, and $\int_0^{30}B(y)\,dy=52{,}000-8{,}000$ again.
+\end{example}
+
+If the function is a product $g(x)h(y)$, each integral treats the other factor as a constant. So on the rectangle $R$
+\[\iint_Rg(x)\,h(y)\,dA=\int_a^bg(x)\,dx\cdot\int_c^dh(y)\,dy.\]
+Don't use it for other regions, or for functions that aren't products.
+
+\quickq{Calculate $\iint_R6x^2y\,dA$ for $0\le x\le2$, $0\le y\le1$.}
+
+\section{General regions}
+
+\keyidea{In a region between two curves the inner limits are the curves, and they depend on the outer variable. The outer limits are always numbers.}
+
+Draw the region and one strip in it. If every vertical strip starts on one curve and ends on another, integrate over $y$ first, from curve to curve. If every horizontal strip does so, integrate over $x$ first.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[-latex](-0.3,0)--(5.2,0)node[anchor=west]{$x$};\draw[-latex](0,-0.3)--(0,3.3)node[anchor=south]{$y$};
+\fill[mbtint]plot[domain=0.8:4.2,samples=40](\x,{0.9-0.16*(\x-2.5)*(\x-2.5)*(\x-2.5)*0.6})--plot[domain=4.2:0.8,samples=40](\x,{2.7-0.17*(\x-2.2)*(\x-2.2)})--cycle;
+\fill[mbblue!30](2.6,0.9)rectangle(2.85,2.65);\draw[-latex,line width=0.8pt](2.725,1.1)--(2.725,2.5);
+\draw[main]plot[domain=0.8:4.2,samples=40](\x,{0.9-0.16*(\x-2.5)*(\x-2.5)*(\x-2.5)*0.6});\draw[main]plot[domain=0.8:4.2,samples=40](\x,{2.7-0.17*(\x-2.2)*(\x-2.2)});
+\draw[main](0.8,1.372)--(0.8,2.367)(4.2,0.428)--(4.2,2.02);
+\draw[helper](0.8,1.3)--(0.8,0)(4.2,0.4)--(4.2,0);\node[anchor=north]at(0.8,0){$a$};\node[anchor=north]at(4.2,0){$b$};\node[anchor=north]at(2.725,0){$x$};\draw[helper](2.725,0.85)--(2.725,0);
+\node[anchor=south]at(1.7,2.72){$y=g_2(x)$};\node[anchor=north]at(1.65,0.86){$y=g_1(x)$};
+\end{scope}
+\begin{scope}[xshift=74mm]
+\draw[-latex](-0.3,0)--(5.6,0)node[anchor=west]{$x$};\draw[-latex](0,-0.3)--(0,3.3)node[anchor=south]{$y$};
+\fill[mbtint]plot[domain=0.5:2.8,samples=40,variable=\t]({2.2+0.35*(\t-1.6)*(\t-1.6)},\t)--plot[domain=2.8:0.5,samples=40,variable=\t]({4.5-0.35*(\t-1.4)*(\t-1.4)},\t)--cycle;
+\fill[mbblue!30](2.2,1.5)rectangle(4.47,1.75);\draw[-latex,line width=0.8pt](2.35,1.625)--(4.35,1.625);
+\draw[main]plot[domain=0.5:2.8,samples=40,variable=\t]({2.2+0.35*(\t-1.6)*(\t-1.6)},\t);\draw[main]plot[domain=0.5:2.8,samples=40,variable=\t]({4.5-0.35*(\t-1.4)*(\t-1.4)},\t);
+\draw[main](2.6235,0.5)--(4.2165,0.5)(2.704,2.8)--(3.814,2.8);
+\draw[helper](2.6,0.5)--(0,0.5)(2.7,2.8)--(0,2.8)(2.15,1.625)--(0,1.625);\node[anchor=east]at(0,0.5){$c$};\node[anchor=east]at(0,2.8){$d$};\node[anchor=east]at(0,1.625){$y$};
+\node[anchor=south]at(1.2,1.95){$x=h_1(y)$};\node[anchor=west]at(4.4,2.2){$x=h_2(y)$};
+\end{scope}
+\end{tikzpicture}
+\caption{A strip runs from the lower to the upper limit of the inner integral.}\label{fig:96types}
+\end{figure}
+
+\begin{theorem}{Integral over the region between two graphs}\label{thm:96gen}
+Let $f$ be continuous on $D$, and let $g_1\le g_2$ and $h_1\le h_2$ be continuous.
+\begin{align*}
+\text{If }D\text{ is }\ a\le x\le b,\ g_1(x)\le y\le g_2(x):&\qquad\iint_Df\,dA=\int_a^b\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\,dx.\\
+\text{If }D\text{ is }\ c\le y\le d,\ h_1(y)\le x\le h_2(y):&\qquad\iint_Df\,dA=\int_c^d\int_{h_1(y)}^{h_2(y)}f(x,y)\,dx\,dy.
+\end{align*}
+Calculate the inner integral first. Cut other regions into parts of these two kinds.
+\end{theorem}
+
+To see this, extend $f$ by 0 to a rectangle. On a vertical slice only the part from $g_1(x)$ to $g_2(x)$ isn't 0, and the proof of Theorem~\ref{thm:96fub} goes through. (For the jumps at the edge see Volume~21, Chapter~14.)
+
+\begin{example}{Soil for a flower bed}\label{ex:96bed}
+A flower bed lies between the curves $y=x^2$ and $y=2x$ (in m). It is filled with soil to the depth $0.2+0.1y$, also in m. How much soil is needed?
+
+\solution
+\step{Region} The curves meet at $(0,0)$ and $(2,4)$. In between the line is above the parabola. A vertical strip goes from $y=x^2$ up to $y=2x$.
+
+\step{Inner integral} $\displaystyle\int_{x^2}^{2x}(0.2+0.1y)\,dy=0.2(2x-x^2)+0.05(4x^2-x^4)=0.4x-0.05x^4$.
+
+\step{Outer integral} $\displaystyle\int_0^2(0.4x-0.05x^4)\,dx=0.8-0.32=0.48$~m$^3$.
+
+\checkit Horizontal strips go from the line $x=\frac y2$ to the parabola $x=\sqrt y$. And $\int_0^4(0.2+0.1y)\bigl(\sqrt y-\frac y2\bigr)dy=0.48$ too.
+\end{example}
+
+Volume~7 found the center of mass of a plate of one material. Now the plate may be thicker in some places than in others. The tile at $(x,y)$ with the area $dA$ has the mass $\sigma(x,y)\,dA$, and the center is the average position, weighted by mass.
+
+\begin{property}{Mass and center of mass of a plate}\label{pr:96mass}\index{center of mass!of a plate with changing density}\index{density!per area}
+A thin plate covers an ordinary region $D$ and has the continuous density $\sigma(x,y)\ge0$ (mass per area, not 0 everywhere). Its mass and its center of mass $(\overline x,\overline y)$ are
+\[m=\iint_D\sigma\,dA,\qquad\overline x=\frac1m\iint_Dx\,\sigma\,dA,\qquad\overline y=\frac1m\iint_Dy\,\sigma\,dA.\]
+For a constant $\sigma$ it cancels, and the center is the \term{centroid} of the region: $\overline x$ and $\overline y$ are the averages of $x$ and $y$ on $D$.
+\end{property}
+
+\begin{example}{A wedge of steel}\label{ex:96wedge}
+A plate has the corners $(0,0)$, $(6,0)$ and $(6,3)$ (in cm). It gets thicker to the right, with $\sigma=1+\frac x3$ in g/cm$^2$. Find its mass and its center.
+
+\solution
+\step{Limits} $0\le x\le6$ and $0\le y\le\frac x2$.
+
+\step{Mass} $\displaystyle m=\int_0^6\int_0^{x/2}\Bigl(1+\frac x3\Bigr)dy\,dx=\int_0^6\Bigl(\frac x2+\frac{x^2}6\Bigr)dx=9+12=21$~g.
+
+\step{Center} $\iint_Dx\sigma\,dA=\int_0^6\bigl(\frac{x^2}2+\frac{x^3}6\bigr)dx=90$ and $\iint_Dy\sigma\,dA=\int_0^6\frac{x^2}8\bigl(1+\frac x3\bigr)dx=22.5$, so the center is $\left(\frac{90}{21},\frac{22.5}{21}\right)\approx(4.29,\ 1.07)$.
+
+\checkit The centroid of the triangle is $(4,1)$. The center moved to the right, where the steel is thicker.
+\end{example}
+
+\quickq{The region $D$ lies between the parabola $x=y^2$ and the line $x=4$. Write $\iint_Df\,dA$ as an iterated integral in both orders, and find the area of $D$.}
+
+\section{Changing the order}
+
+\keyidea{If the inner integral is impossible or ugly, draw the region and cut it in the other direction. The limits change, the value doesn't.}
+
+\begin{method}{Changing the order of integration}\label{me:96order}\index{order of integration}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Read the region from the limits: the outer variable between two numbers, the inner one between two curves. Sketch it.
+\item Draw a strip in the other direction. Solve the equations of the curves for the other variable. If the strip begins or ends on different curves in different places, cut the region there.
+\item Write the new limits. The outer ones must be numbers.
+\end{enumerate}
+\end{method}
+
+You can't just swap the two integral signs. In $\int_0^2\int_x^2f\,dy\,dx$ this would put $x$ in the outer limit, and the result would still contain $x$. A double integral is a number.
+
+\begin{example}{An impossible inner integral}\label{ex:96order}
+Find $\displaystyle\int_0^2\int_x^2e^{-y^2}\,dy\,dx$.
+
+\solution
+\step{Region} $x$ runs from 0 to 2, and $y$ from the line $y=x$ up to 2. This is the triangle in Figure~\ref{fig:96order}. The function $e^{-y^2}$ has no antiderivative made of known functions, so this order leads nowhere.
+
+\step{Other strips} At the height $y$ a horizontal strip goes from $x=0$ to $x=y$, and $y$ runs from 0 to 2.
+
+\step{Integrate} $\displaystyle\int_0^2\int_0^ye^{-y^2}\,dx\,dy=\int_0^2y\,e^{-y^2}\,dy=\Bigl[-\tfrac12e^{-y^2}\Bigr]_0^2=\tfrac12\bigl(1-e^{-4}\bigr)\approx0.491$.
+
+The inner integral has produced the factor $y$ that was missing.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.9]
+\begin{scope}
+\draw[main,fill=mbtint](0,0)--(2.4,2.4)--(0,2.4)--cycle;\fill[mbblue!30](0.8,0.8)--(1.0,1.0)--(1.0,2.4)--(0.8,2.4)--cycle;\draw[-latex,line width=0.8pt](0.9,1.1)--(0.9,2.3);
+\draw[-latex](-0.3,0)--(3.1,0)node[anchor=west]{$x$};\draw[-latex](0,-0.3)--(0,3.0)node[anchor=south]{$y$};\draw[helper](2.4,2.4)--(2.4,0)node[anchor=north,black]{2};\node[anchor=east]at(0,2.4){2};
+\node[anchor=north west]at(0.85,0.95){$y=x$};
+\end{scope}
+\begin{scope}[xshift=66mm]
+\draw[main,fill=mbtint](0,0)--(2.4,2.4)--(0,2.4)--cycle;\fill[mbblue!30](0,1.4)--(1.4,1.4)--(1.6,1.6)--(0,1.6)--cycle;\draw[-latex,line width=0.8pt](0.1,1.5)--(1.38,1.5);
+\draw[-latex](-0.3,0)--(3.1,0)node[anchor=west]{$x$};\draw[-latex](0,-0.3)--(0,3.0)node[anchor=south]{$y$};\node[anchor=east]at(0,2.4){2};
+\node[anchor=north west]at(1.0,1.1){$x=y$};\node[anchor=north]at(2.4,0){\phantom{2}};
+\end{scope}
+\end{tikzpicture}
+\caption{The same triangle for $\int_0^2\int_x^2\cdots\,dy\,dx$ and for $\int_0^2\int_0^y\cdots\,dx\,dy$.}\label{fig:96order}
+\end{figure}
+
+A second question from Volume~7 was why shells and washers always give the same volume. They are the two orders of one double integral.
+
+\begin{theorem}{Shells and washers agree}\label{thm:96shell}\index{shell method!and washers}\index{volume!of a solid of revolution}
+Let the region $D$ in the half plane $x\ge0$ be given both by $a\le x\le b$, $g_1(x)\le y\le g_2(x)$ and by $c\le y\le d$, $h_1(y)\le x\le h_2(y)$, with continuous functions. If $D$ turns around the $y$-axis, shells and washers both give the volume
+\[V=\iint_D2\pi x\,dA.\]
+\end{theorem}
+\begin{proof}
+With vertical strips the integral is $\int_a^b2\pi x\bigl(g_2(x)-g_1(x)\bigr)dx$, the formula for shells. With horizontal strips the inner integral is
+\[\int_{h_1(y)}^{h_2(y)}2\pi x\,dx=\pi\bigl(h_2(y)^2-h_1(y)^2\bigr),\]
+the area of a washer, and the outer integral adds the washers.
+\end{proof}
+
+Cut other regions into such parts. In words, each tile $dA$ travels the way $2\pi x$ around the axis and sweeps out a thin ring. The average of $x$ on $D$ is $\overline x$, so $V=2\pi\overline x\cdot A$. This is Pappus's theorem again.
+
+\quickq{Change the order in $\displaystyle\int_0^3\int_0^{2x}f(x,y)\,dy\,dx$.}
+
+\section{Polar coordinates}
+
+\keyidea{Cut with circles and rays. A small cell has the sides $dr$ and $r\,d\theta$, so $dA=r\,dr\,d\theta$. The farther from the center, the larger the cell.}
+
+For disks and rings the limits in $x$ and $y$ contain square roots. In polar coordinates $x=r\cos\theta$, $y=r\sin\theta$ a disk is as simple as a rectangle: $0\le r\le a$ and $0\le\theta\le2\pi$. But equal steps in $r$ and $\theta$ don't give equal areas.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\foreach\k in{0,...,5}\draw[mbmid](0.55*\k,0)--(0.55*\k,2.7);\foreach\k in{0,...,5}\draw[mbmid](0,0.54*\k)--(2.75,0.54*\k);
+\draw[mbblue,fill=mbblue!40](0.55,1.08)rectangle(1.1,1.62);\draw[mbblue,fill=mbblue!40](2.2,1.08)rectangle(2.75,1.62);
+\draw[-latex](0,0)--(3.3,0)node[anchor=west]{$r$};\draw[-latex](0,0)--(0,3.1)node[anchor=south]{$\theta$};
+\node[anchor=north]at(1.5,-0.25){equal steps in $r$ and $\theta$};
+\end{scope}
+\begin{scope}[xshift=66mm,scale=1.08]
+\foreach\k in{1,...,5}\draw[mbmid](0:0.55*\k)arc[start angle=0,end angle=90,radius=0.55*\k];\foreach\k in{0,...,5}\draw[mbmid](0,0)--(18*\k:2.75);
+\draw[mbblue,fill=mbblue!40](36:0.55)--(36:1.1)arc[start angle=36,end angle=54,radius=1.1]--(54:0.55)arc[start angle=54,end angle=36,radius=0.55]--cycle;
+\draw[mbblue,fill=mbblue!40](36:2.2)--(36:2.75)arc[start angle=36,end angle=54,radius=2.75]--(54:2.2)arc[start angle=54,end angle=36,radius=2.2]--cycle;
+\draw[-latex](0,0)--(3.2,0)node[anchor=west]{$x$};\draw[-latex](0,0)--(0,3.1)node[anchor=south]{$y$};
+\draw[main,latex-latex](30:2.2)--(30:2.75);\draw[black!60](30:2.475)--(24:3.05);\node[anchor=west,inner sep=2pt]at(24:3.05){$dr$};
+\draw[main,latex-latex](36:2.87)arc[start angle=36,end angle=54,radius=2.87];\node[anchor=south west,inner sep=2pt]at(45:2.9){$r\,d\theta$};
+\node[anchor=north]at(1.5,-0.2){the same cells in the plane};
+\end{scope}
+\end{tikzpicture}
+\caption{Two cells that are equal in the $(r,\theta)$-plane. The outer one covers more land.}\label{fig:96polar}
+\end{figure}
+
+\begin{theorem}{Double integral in polar coordinates}\label{thm:96polar}\index{double integral!in polar coordinates}\index{polar coordinates!in double integrals}
+Let $D$ be the region $\alpha\le\theta\le\beta$, $g_1(\theta)\le r\le g_2(\theta)$, where $0<\beta-\alpha\le2\pi$, and $g_1$, $g_2$ are continuous with $0\le g_1\le g_2$. If $f$ is continuous on $D$, then
+\[\iint_Df\,dA=\int_\alpha^\beta\int_{g_1(\theta)}^{g_2(\theta)}f(r\cos\theta,\,r\sin\theta)\;r\,dr\,d\theta.\]
+\end{theorem}
+\begin{proof}
+A cell between the radii $r_1$ and $r_2=r_1+\Delta r$ and between two rays with the angle $\Delta\theta$ is the difference of two sectors. Its area is
+\[\tfrac12r_2^2\,\Delta\theta-\tfrac12r_1^2\,\Delta\theta=\frac{r_1+r_2}2\,(r_2-r_1)\,\Delta\theta=\overline r\,\Delta r\,\Delta\theta,\]
+where $\overline r$ is the radius in the middle of the cell. So the sum of $f$ times area over all cells is the sum of $f\cdot\overline r\;\Delta r\,\Delta\theta$. This is a Riemann sum for the function $f\cdot r$ over a region in the $(r,\theta)$-plane, and Theorem~\ref{thm:96gen} applies there. In each small cell $f$ is nearly constant, so the same sum also approaches $\iint_Df\,dA$. (Chapter~8 repeats this for other coordinates, and Volume~21, Chapter~14 proves it in full.)
+\end{proof}
+
+If $f$ depends only on $r$ and $D$ is the disk of the radius $a$, the integral over $\theta$ gives $2\pi$, and $\iint_Df\,dA=\int_0^a2\pi r\,f(r)\,dr$. This is the method of shells again.
+
+\begin{example}{People in a city}\label{ex:96city}
+In a model of a city, $8{,}000\,e^{-r/5}$ people live on a square kilometer at the distance $r$ (in km) from the center. How many people live within 10~km?
+
+\solution
+\step{Set up} $\displaystyle\int_0^{2\pi}\int_0^{10}8{,}000\,e^{-r/5}\,r\,dr\,d\theta=16{,}000\pi\int_0^{10}r\,e^{-r/5}\,dr$.
+
+\step{By parts} $\displaystyle\int_0^{10}r\,e^{-r/5}\,dr=\Bigl[-5(r+5)\,e^{-r/5}\Bigr]_0^{10}=25-75e^{-2}\approx14.85$.
+
+\step{Result} About $746{,}000$ people.
+
+\checkit This is an average of $\frac{746{,}000}{100\pi}\approx2{,}400$ per km$^2$. It lies between the density at the edge, $8{,}000\,e^{-2}\approx1{,}080$, and that in the center.
+\end{example}
+
+\begin{mistake}
+Don't forget the factor $r$. Without it $\int_0^{2\pi}\int_0^adr\,d\theta=2\pi a$, which is a length and not the area of the disk. With the factor you get $\int_0^{2\pi}\int_0^ar\,dr\,d\theta=\pi a^2$.
+\end{mistake}
+
+\quickq{Find the volume between the surface $z=9-x^2-y^2$ and the plane $z=0$.}
+
+\section{The Gaussian integral}
+
+\keyidea{The area under the bell curve $e^{-x^2}$ is $\sqrt\pi$. Its square is a volume, and polar coordinates find that volume easily.}
+
+Volume~7, Chapter~13 showed that the area under $e^{-x^2}$ is finite and gave the value $\sqrt\pi$ without a reason. The trick is to look at \emph{two} such integrals, one for $x$ and one for $y$. Their product is the volume of a round hill, because $e^{-x^2}e^{-y^2}=e^{-(x^2+y^2)}=e^{-r^2}$. And in polar coordinates $r\,e^{-r^2}$ does have an antiderivative. The idea is credited to Poisson.
+
+\begin{theorem}{Gaussian integral}\label{thm:96gauss}\index{Gaussian integral}\index{bell curve!area under}
+Over the whole line, the bell curve has the area
+\[\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt\pi.\]
+\end{theorem}
+\begin{proof}
+Let $I_R=\int_{-R}^Re^{-x^2}\,dx$, and let $S$ be the square $-R\le x\le R$, $-R\le y\le R$. The product rule for rectangles gives
+\[I_R^2=\int_{-R}^Re^{-x^2}\,dx\cdot\int_{-R}^Re^{-y^2}\,dy=\iint_Se^{-(x^2+y^2)}\,dA.\]
+Over a disk with the radius $a$ the same function has the integral
+\[\int_0^{2\pi}\int_0^ae^{-r^2}\,r\,dr\,d\theta=2\pi\Bigl[-\tfrac12e^{-r^2}\Bigr]_0^a=\pi\bigl(1-e^{-a^2}\bigr).\]
+The square $S$ contains the disk with the radius $R$ and lies in the disk with the radius $R\sqrt2$ (Figure~\ref{fig:96gauss}). The function is positive, so
+\[\pi\bigl(1-e^{-R^2}\bigr)\le I_R^2\le\pi\bigl(1-e^{-2R^2}\bigr).\]
+For $R\to\infty$ both sides go to $\pi$. So $I_R^2\to\pi$, and since $I_R>0$, $I_R\to\sqrt\pi$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[-latex](-3.1,0)--(3.3,0);
+\foreach\r in{2.2,2.05,1.9,1.75,1.6,1.5,1.4,1.3,1.2,1.1,1.0,0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2,0.1}\draw[mbblue,line width=0.35pt,fill=mbtint](0,{2.7*exp(-\r*\r)})ellipse[x radius=1.25*\r,y radius=0.36*\r];
+\draw[-latex](0,2.7)--(0,3.35);\node[anchor=west]at(0.95,2.0){height $e^{-r^2}$};
+\node[anchor=north]at(0,-0.95){the hill has the volume $\pi$};
+\end{scope}
+\begin{scope}[xshift=72mm,yshift=9mm,scale=0.85]
+\draw[main,fill=mbtint](0,0)circle[radius=1.98];\draw[main,fill=mbmid!55](-1.4,-1.4)rectangle(1.4,1.4);\draw[main,fill=mbmid](0,0)circle[radius=1.4];
+\draw[-latex,line width=0.8pt](0,0)--(1.4,0)node[midway,anchor=south]{$R$};\draw[-latex,line width=0.8pt](0,0)--(-1.4,-1.4);\node[anchor=north west,inner sep=1pt]at(-0.6,-0.62){$R\sqrt2$};\fill(0,0)circle(1.5pt);
+\node[anchor=north]at(0,-2.05){disk, square, disk};
+\end{scope}
+\end{tikzpicture}
+\caption{The volume over the square lies between the volumes over the two disks.}\label{fig:96gauss}
+\end{figure}
+
+The $\pi$ comes from circles in the plane. By symmetry the area from 0 to $\infty$ is $\frac{\sqrt\pi}2$, as a problem in Volume~7, Chapter~10 suggested.
+
+\begin{property}{All bell curves}\label{pr:96bell}\index{normal distribution!total area}
+For $a>0$ and every number $b$, $\displaystyle\ \int_{-\infty}^\infty e^{-a(x-b)^2}\,dx=\sqrt{\frac\pi a}$.
+
+So the total area is 1 under the normal density $\dfrac1{\sigma\sqrt{2\pi}}\,e^{-\frac12\left(\frac{x-\mu}\sigma\right)^2}$.
+\end{property}
+\begin{proof}
+Substitute $t=\sqrt a\,(x-b)$, $dt=\sqrt a\,dx$. For the normal distribution $a=\frac1{2\sigma^2}$, and $\sqrt{2\sigma^2\pi}=\sigma\sqrt{2\pi}$.
+\end{proof}
+
+\begin{example}{Arrows on a target}\label{ex:96arrows}
+The horizontal and the vertical error of an arrow are independent and normal, both with the mean 0 and $\sigma=4$~cm. How likely is it that the arrow lands within 8~cm of the center?
+
+\solution
+\step{Chance for a tile} Independent probabilities multiply. A tile $dx$ by $dy$ at $(x,y)$ is hit with the probability
+\[\frac1{\sigma\sqrt{2\pi}}e^{-\frac{x^2}{2\sigma^2}}dx\cdot\frac1{\sigma\sqrt{2\pi}}e^{-\frac{y^2}{2\sigma^2}}dy=\frac1{2\pi\sigma^2}\,e^{-\frac{r^2}{2\sigma^2}}\,dA.\]
+
+\step{Add the tiles of the disk} $\displaystyle\int_0^{2\pi}\int_0^a\frac1{2\pi\sigma^2}\,e^{-\frac{r^2}{2\sigma^2}}\,r\,dr\,d\theta=\Bigl[-e^{-\frac{r^2}{2\sigma^2}}\Bigr]_0^a=1-e^{-\frac{a^2}{2\sigma^2}}$. With $a=8$ and $\sigma=4$ this is $1-e^{-2}\approx0.865$.
+
+\checkit In the \emph{square} from $-8$ to 8~cm both errors are at most $2\sigma$. This has the probability $0.9545^2\approx0.911$, a little more, since the square is larger.
+\end{example}
+
+\quickq{Find $\displaystyle\int_{-\infty}^\infty e^{-4x^2}\,dx$ and $\displaystyle\int_0^\infty e^{-x^2/2}\,dx$.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+double integral & $\iint_Df\,dA$ is the limit of $\sum f(P)\,\Delta A$: signed volume, total rain, mass. Average: divide by the area.\\[3pt]
+one after the other & $\iint_Rf\,dA=\int_a^b\int_c^df\,dy\,dx=\int_c^d\int_a^bf\,dx\,dy$ for continuous $f$ on a rectangle.\\[3pt]
+general region & Inner limits are curves, outer limits are numbers. Sketch one strip.\\[3pt]
+other order & Sketch the region again with strips in the other direction. Shells and washers are two orders of $\iint_D2\pi x\,dA$.\\[3pt]
+plate & $m=\iint_D\sigma\,dA$, $\ \overline x=\frac1m\iint_Dx\,\sigma\,dA$, $\ \overline y=\frac1m\iint_Dy\,\sigma\,dA$.\\[3pt]
+polar & $dA=r\,dr\,d\theta$, good for disks, rings, sectors and $x^2+y^2$.\\[3pt]
+Gaussian integral & $\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt\pi$, $\ \int_{-\infty}^\infty e^{-a(x-b)^2}\,dx=\sqrt{\pi/a}$ for $a>0$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $R$ be the rectangle $0\le x\le4$, $0\le y\le2$. Cut it into four cells of $2\times1$ and estimate $\iint_Rxy^2\,dA$ with the midpoints of the cells. Then find the exact value.\end{problem}
+
+\begin{problem}Calculate. Choose a good order.
+\begin{parts}\item $\displaystyle\int_0^2\int_0^3(x+2y)\,dy\,dx$ \item $\displaystyle\iint_Ry\,e^{xy}\,dA$ for $0\le x\le1$, $0\le y\le2$ \item $\displaystyle\iint_Ry^2\sin x\,dA$ for $0\le x\le\pi$, $0\le y\le3$\end{parts}\end{problem}
+
+\begin{problem}Let $D$ be the disk $x^2+y^2\le4$. Find these integrals without integrating, by volume and symmetry.
+\begin{rowparts}\item $\iint_D3\,dA$ \item $\iint_Dx^3y^2\,dA$ \item $\iint_D\sqrt{4-x^2-y^2}\,dA$ \item $\iint_D(5-y)\,dA$\end{rowparts}\end{problem}
+
+\begin{problem}$D$ is the triangle with the corners $(0,0)$, $(4,0)$ and $(4,2)$. Write $\iint_Dxy\,dA$ in both orders and calculate it twice.\end{problem}
+
+\begin{problem}Sketch the region and change the order of integration.
+\begin{parts}\item $\displaystyle\int_0^1\int_{x^2}^1f\,dy\,dx$ \item $\displaystyle\int_1^e\int_0^{\ln x}f\,dy\,dx$ \item $\displaystyle\int_0^1\int_{-\sqrt{1-y^2}}^{\sqrt{1-y^2}}f\,dx\,dy$\end{parts}\end{problem}
+
+\begin{problem}Use polar coordinates.
+\begin{parts}\item $\iint_D(x^2+y^2)\,dA$ for the upper half of the ring $1\le x^2+y^2\le4$ \item $\iint_Dxy\,dA$ for the part of the disk $x^2+y^2\le4$ with $x\ge0$, $y\ge0$ \item the average distance of the points of a disk with the radius $a$ from its center\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $\iint_Df\,dA=0$, then $f=0$ on $D$. \item $\int_0^1\int_0^xf(x,y)\,dy\,dx=\int_0^1\int_0^yf(x,y)\,dx\,dy$ for every continuous $f$. \item If $f$ is continuous on a rectangle, both iterated integrals have the same value. \item For all continuous $f$ and $g$ on a rectangle, $\iint_Rf\,g\,dA=\iint_Rf\,dA\cdot\iint_Rg\,dA$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A county with a crooked border is covered by twelve squares of $10\times10$~km. The first number is the rainfall in the square in mm, and the number in parentheses is the fraction of the square that belongs to the county.
+\begin{center}\small\begin{tabular}{cccc}\toprule
+12 (0.3)&18 (0.8)&25 (0.9)&30 (0.2)\\
+15 (0.9)&24 (1.0)&33 (1.0)&38 (0.6)\\
+20 (0.5)&28 (1.0)&41 (0.7)&45 (0.1)\\\bottomrule\end{tabular}\end{center}
+\begin{parts}\item Estimate the area of the county and the amount of water. \item Find the average rainfall. Why isn't it the average of the twelve numbers?\end{parts}\end{problem}
+
+\begin{problem}A log is a cylinder with the radius 15~cm. It stands upright. A horizontal saw cut goes in from the side and stops in the middle, along a diameter. A second cut comes down at $45\dg$ and meets the first one in this diameter. A wedge falls out. Put its flat bottom on the half disk $x^2+y^2\le225$, $y\ge0$. Then its height is $y$. Find its volume with polar coordinates and again with $x$ and $y$.\end{problem}
+
+\begin{problem}A plate has the shape of a quarter disk $x^2+y^2\le a^2$, $x\ge0$, $y\ge0$.
+\begin{parts}\item Its density grows with the distance from the corner: $\sigma=kr$ with $k>0$. Find the mass and the center of mass. \item Compare with the centroid of the quarter disk. Which is farther from the corner, and why?\end{parts}\end{problem}
+
+\begin{problem}A swimming pool is 25~m long and 10~m wide. Its depth is $1.2+0.04x+0.02y$ (in m) for $0\le x\le25$, $0\le y\le10$.
+\begin{parts}\item How many cubic meters of water does it hold? Compare the average depth with the depth in the middle. \item Show that on every region $D$ the average of $f(x,y)=p+qx+sy$ is the value of $f$ at the centroid of $D$.\end{parts}\end{problem}
+
+\begin{problem}Two friends agree to meet between 12:00 and 13:00. Each arrives at a random time, independently, with all times equally likely. So the point $(x,y)$ of the two arrival times in minutes is equally likely everywhere in a square with the side 60.
+\begin{parts}\item Each waits 20 minutes for the other and then leaves. How likely is it that they meet? \item Suppose that each waits until the other comes. How long does the first one wait on average? This is the average of $|x-y|$ on the square. \item Check both results with 100,000 random pairs in Python.\end{parts}\end{problem}
+
+\begin{problem}Find the value by changing the order.
+\begin{rowparts}\item $\displaystyle\int_0^{\sqrt\pi}\int_x^{\sqrt\pi}\sin(y^2)\,dy\,dx$ \item $\displaystyle\int_0^4\int_{\sqrt x}^2\frac1{1+y^3}\,dy\,dx$\end{rowparts}\end{problem}
+
+\begin{problem}The region under $y=\sqrt x$ for $0\le x\le4$ turns around the $y$-axis.
+\begin{parts}\item Find the volume as $\iint_D2\pi x\,dA$ with vertical and with horizontal strips. Which one is the method of shells? \item Use Pappus's theorem to find $\overline x$ of the region.\end{parts}\end{problem}
+
+\begin{problem}A thunderstorm leaves $60\,e^{-r^2/50}$~mm of rain at the distance $r$ (in km) from its center.
+\begin{parts}\item How much rain falls within the distance $a$? What does this approach as $a\to\infty$? Give the total in m$^3$. \item What fraction of the rain falls within 5~km of the center? \item Within which distance does 90\% of it fall?\end{parts}\end{problem}
+
+\begin{problem}A bowl has the shape $z=x^2+y^2$ (in dm). It is tilted, and in the coordinates of the bowl the surface of the water is the plane $z=2y$.
+\begin{parts}\item Show that the water stands above the disk $r\le2\sin\theta$, $0\le\theta\le\pi$. \item How many liters are in the bowl? \emph{Hint}: $\int_0^\pi\sin^4\theta\,d\theta=\frac{3\pi}8$.\end{parts}\end{problem}
+
+\begin{problem}The position that a phone shows is wrong by a normal error with $\sigma=3$~m to the east, and by another one with the same $\sigma$ to the north, independently. Both have the mean 0.
+\begin{parts}\item Within which distance of the true position are half of all measurements? \item Within which distance are 95\% of them? \item In one direction 95\% of the errors are at most $1.96\sigma\approx5.9$~m. Why is the radius in (b) larger?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}A county is a rectangle, 30~km from west to east and 20~km from south to north. It has only three rain gauges, at $(4,10)$, $(10,10)$ and $(24,10)$. They show 40, 34 and 16~mm.
+\begin{parts}\item Find the plain average of the three numbers. \item In 1911 the meteorologist Alfred Thiessen suggested giving each gauge the area of all points that are nearer to it than to the other gauges. Find these three areas and the weighted average. \item Describe this method as a double integral of a function that is constant on three regions. When could it be badly wrong?\index{Thiessen polygon} \item Look up the readings of a few stations around your home for one rainy day. Estimate how much water fell on your town.\end{parts}\end{problem}
+
+\begin{problem}Calculate $V=\iint_Se^{-(x^2+y^2)}\,dA$ over the square $S$ with $|x|\le3$, $|y|\le3$ in two ways with Python and NumPy.
+\begin{parts}\item Use the midpoints of an $n\times n$ grid for $n=5,10,20$. \item Choose $N$ random points in $S$ and multiply the average of the function by the area 36, for $N=100$, $10{,}000$ and $1{,}000{,}000$. \item Compare with $\pi$. Roughly how does the error of the second method depend on $N$? \item Which method would you use for a crooked region, and which for an integral over ten variables? How many grid points would 10 steps in each variable need there?\end{parts}\end{problem}
+
+\begin{problem}Write 1 in every cell on the diagonal of a table with infinitely many rows and columns, and $-1$ in the cell to the right of each of these. All other cells hold 0.
+\begin{parts}\item Add each row, and then add the results. \item Add each column, and then add the results. What do you notice? \item Why can't this happen in a finite table? \item Add up the absolute values of all numbers. What do you think is needed so that the order of adding doesn't matter?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(When the order matters.) Let $\displaystyle f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}$ on the square $0\le x\le1$, $0\le y\le1$, without the origin.
+\begin{parts}\item Show that $\displaystyle\frac{\partial}{\partial y}\,\frac y{x^2+y^2}=f(x,y)$. \item Find $\displaystyle\int_0^1\int_0^1f\,dy\,dx$ and $\displaystyle\int_0^1\int_0^1f\,dx\,dy$. \item Why isn't this a contradiction to Theorem~\ref{thm:96fub}? Calculate the integral of $|f|$ over the part of the ring $\varepsilon\le r\le1$ in the first quadrant to see what goes wrong at the origin.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Mixed derivatives once more.) Let $f_{xy}$ and $f_{yx}$ both be continuous.
+\begin{parts}\item Show for every rectangle $R$ with $a\le x\le b$, $c\le y\le d$ that
+\[\iint_Rf_{xy}\,dA=f(b,d)-f(a,d)-f(b,c)+f(a,c),\]
+and that $\iint_Rf_{yx}\,dA$ has the same value. \item Conclude that $f_{xy}=f_{yx}$ everywhere. \emph{Hint}: suppose that $f_{xy}-f_{yx}$ is positive at one point.\end{parts} This is a second proof of the theorem in Chapter~3.\end{starproblem}
+
+\begin{starproblem}(A good formula for the error function.)\index{error function} Let $\displaystyle\operatorname{erf}(R)=\frac2{\sqrt\pi}\int_0^Re^{-x^2}\,dx$ for $R>0$.
+\begin{parts}\item Use the proof of Theorem~\ref{thm:96gauss} to show that $\sqrt{1-e^{-R^2}}<\operatorname{erf}(R)<\sqrt{1-e^{-2R^2}}$. \item Let $K$ be the disk around the origin that has the same \emph{area} as the square $S$. Show that the integral of $e^{-r^2}$ over $K$ is larger than that over $S$. \emph{Hint}: compare the part of $K$ outside $S$ with the part of $S$ outside $K$. \item Conclude that $\operatorname{erf}(R)<\sqrt{1-e^{-4R^2/\pi}}$. Compare all three bounds with the true value $\operatorname{erf}(1)=0.8427$.\end{parts}\end{starproblem}
+
+\begin{starproblem}(A cylinder through a ball.) A ball has the radius $a$ and its center at the origin. The upright cylinder $x^2+y^2\le ax$ has half this radius, and its side passes through the center of the ball. (The two surfaces meet in Viviani's curve.\index{Viviani's curve})
+\begin{parts}\item Show that the region in the plane is $-\frac\pi2\le\theta\le\frac\pi2$, $0\le r\le a\cos\theta$. \item Find the volume of the part of the ball inside the cylinder. Be careful with $\sqrt{\sin^2\theta}$. \item What fraction of the ball is this?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Many integrals in one.) Let $a(t)$ be continuous for $t\ge0$. A body starts at rest at the position 0 and moves on a line with the acceleration $a(t)$.
+\begin{parts}\item Its position at the time $T$ is $\int_0^T\int_0^ta(s)\,ds\,dt$. Change the order to show that this is $\int_0^T(T-s)\,a(s)\,ds$. \item Explain the factor $T-s$ in words. \item Check the formula with $a(t)=6-2t$ and $T=3$. \item Show that if you integrate a continuous function $f$ from 0 a total of $n$ times, the result at $T$ is $\displaystyle\frac1{(n-1)!}\int_0^T(T-s)^{n-1}f(s)\,ds$.\end{parts}\end{starproblem}
+\countproblems

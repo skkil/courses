@@ -1,0 +1,495 @@
+\chapter{Highest and Lowest Points}
+
+\begin{opening}
+Where is the highest point of a trail that never reaches the summit?
+\end{opening}
+
+\bigpicture
+
+Look at the trail on a map with contour lines. Where it crosses a contour line, it goes up on one side of the line and down on the other, so you can still get higher. At its highest point the trail can't cross the contour line. It only touches it there.
+
+This picture becomes an equation. By Chapter~4 the gradient of the height $f$ is perpendicular to the contour lines. If the trail is given by an equation $g(x,y)=c$, the gradient of $g$ is perpendicular to the trail. Where trail and contour line touch, both gradients lie on the same line, so $\nabla f=\lambda\nabla g$ with some number $\lambda$. This is the method of Lagrange multipliers. The number $\lambda$ has a meaning of its own: it tells you how much height you would gain if the trail were moved a little.
+
+If you may leave the trail, the best place is the summit itself. The ground there is level in every direction, $\nabla f=\vc0$. The bottom of a hollow is level too, and so is a mountain pass, which is neither the highest nor the lowest point around. The second derivatives tell the three apart. In a region with an edge, the highest point is either such a level point inside, or it lies on the edge. And an edge can be treated like a trail.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=1.22,LV/.style={black!45,line width=0.5pt}]
+\draw[LV]plot[smooth cycle]coordinates{(1.20,-1.50)(1.47,-1.49)(1.74,-1.44)(2.00,-1.36)(2.24,-1.23)(2.47,-1.08)(2.67,-0.89)(2.84,-0.68)(2.98,-0.44)(3.08,-0.19)(3.13,0.08)(3.12,0.35)(3.06,0.62)(2.93,0.86)(2.75,1.07)(2.53,1.22)(2.27,1.33)(2.01,1.39)(1.73,1.40)(1.46,1.37)(1.19,1.31)(0.93,1.24)(0.66,1.19)(0.40,1.24)(0.17,1.39)(-0.06,1.55)(-0.29,1.69)(-0.54,1.80)(-0.81,1.88)(-1.08,1.92)(-1.35,1.94)(-1.62,1.92)(-1.89,1.88)(-2.15,1.80)(-2.40,1.69)(-2.64,1.54)(-2.85,1.37)(-3.02,1.16)(-3.16,0.93)(-3.26,0.67)(-3.30,0.40)(-3.28,0.12)(-3.20,-0.14)(-3.08,-0.38)(-2.91,-0.60)(-2.71,-0.79)(-2.49,-0.94)(-2.24,-1.06)(-1.98,-1.15)(-1.72,-1.21)(-1.44,-1.24)(-1.17,-1.23)(-0.90,-1.20)(-0.63,-1.15)(-0.36,-1.09)(-0.09,-1.08)(0.17,-1.15)(0.42,-1.27)(0.67,-1.39)(0.93,-1.46)};
+\draw[LV]plot[smooth cycle]coordinates{(1.26,-1.19)(1.53,-1.18)(1.80,-1.12)(2.05,-1.01)(2.28,-0.85)(2.48,-0.66)(2.64,-0.44)(2.75,-0.19)(2.79,0.08)(2.77,0.36)(2.67,0.61)(2.50,0.82)(2.27,0.98)(2.01,1.07)(1.74,1.09)(1.47,1.07)(1.20,1.00)(0.94,0.90)(0.69,0.79)(0.42,0.76)(0.18,0.89)(-0.01,1.08)(-0.22,1.26)(-0.45,1.41)(-0.70,1.52)(-0.96,1.60)(-1.24,1.64)(-1.51,1.63)(-1.78,1.59)(-2.05,1.51)(-2.29,1.38)(-2.51,1.22)(-2.70,1.02)(-2.84,0.78)(-2.91,0.52)(-2.92,0.25)(-2.86,-0.02)(-2.74,-0.27)(-2.56,-0.48)(-2.35,-0.65)(-2.11,-0.78)(-1.85,-0.87)(-1.58,-0.93)(-1.30,-0.94)(-1.03,-0.91)(-0.76,-0.86)(-0.50,-0.77)(-0.24,-0.68)(0.03,-0.63)(0.28,-0.73)(0.50,-0.90)(0.73,-1.05)(0.99,-1.15)};
+\draw[LV]plot[smooth cycle]coordinates{(1.34,-0.75)(1.62,-0.73)(1.87,-0.63)(2.09,-0.46)(2.24,-0.23)(2.31,0.04)(2.26,0.30)(2.09,0.52)(1.84,0.63)(1.57,0.65)(1.30,0.58)(1.06,0.44)(0.86,0.25)(0.73,0.01)(0.73,-0.26)(0.86,-0.51)(1.08,-0.67)};
+\draw[LV]plot[smooth cycle]coordinates{(-1.43,-0.53)(-1.16,-0.52)(-0.90,-0.46)(-0.66,-0.34)(-0.44,-0.17)(-0.29,0.05)(-0.23,0.31)(-0.28,0.57)(-0.42,0.81)(-0.61,0.99)(-0.85,1.13)(-1.10,1.21)(-1.37,1.23)(-1.64,1.20)(-1.90,1.11)(-2.12,0.96)(-2.30,0.76)(-2.41,0.51)(-2.42,0.24)(-2.33,-0.01)(-2.17,-0.22)(-1.95,-0.38)(-1.70,-0.48)};
+\draw[LV]plot[smooth cycle]coordinates{(1.40,-0.46)(1.67,-0.43)(1.89,-0.26)(2.00,-0.01)(1.92,0.25)(1.67,0.36)(1.40,0.32)(1.18,0.16)(1.07,-0.09)(1.16,-0.34)};
+\draw[LV]plot[smooth cycle]coordinates{(-1.43,-0.30)(-1.16,-0.29)(-0.91,-0.20)(-0.69,-0.04)(-0.55,0.19)(-0.55,0.46)(-0.67,0.70)(-0.87,0.88)(-1.12,0.98)(-1.39,1.01)(-1.66,0.96)(-1.90,0.83)(-2.08,0.63)(-2.16,0.37)(-2.10,0.11)(-1.93,-0.11)(-1.70,-0.24)};
+\draw[LV]plot[smooth cycle]coordinates{(-1.39,-0.05)(-1.11,-0.00)(-0.90,0.18)(-0.87,0.45)(-1.04,0.67)(-1.31,0.75)(-1.59,0.70)(-1.80,0.52)(-1.83,0.25)(-1.65,0.03)};
+\draw[LV]plot[smooth]coordinates{(0.23,0.06)(0.32,-0.13)(0.41,-0.31)(0.51,-0.49)(0.64,-0.65)(0.80,-0.78)(0.98,-0.88)(1.17,-0.94)(1.38,-0.96)(1.58,-0.94)(1.78,-0.89)(1.97,-0.80)(2.13,-0.69)(2.28,-0.55)(2.40,-0.38)(2.49,-0.20)(2.54,0.00)(2.54,0.21)(2.48,0.41)(2.37,0.58)(2.22,0.72)(2.04,0.81)(1.84,0.85)(1.63,0.86)(1.43,0.83)(1.23,0.77)(1.05,0.68)(0.87,0.58)(0.70,0.46)(0.54,0.33)(0.39,0.20)(0.23,0.06)};
+\draw[LV]plot[smooth]coordinates{(0.23,0.06)(0.16,0.25)(0.08,0.43)(-0.01,0.61)(-0.11,0.78)(-0.24,0.94)(-0.38,1.08)(-0.54,1.20)(-0.72,1.29)(-0.91,1.36)(-1.10,1.40)(-1.30,1.42)(-1.50,1.41)(-1.70,1.38)(-1.89,1.32)(-2.07,1.24)(-2.24,1.13)(-2.39,1.00)(-2.51,0.84)(-2.60,0.66)(-2.65,0.47)(-2.66,0.27)(-2.62,0.07)(-2.53,-0.11)(-2.42,-0.27)(-2.27,-0.41)(-2.11,-0.52)(-1.93,-0.61)(-1.74,-0.67)(-1.54,-0.71)(-1.34,-0.72)(-1.14,-0.71)(-0.94,-0.67)(-0.75,-0.61)(-0.57,-0.53)(-0.39,-0.44)(-0.23,-0.32)(-0.07,-0.20)(0.09,-0.07)(0.23,0.06)};
+\draw[mbblue,line width=1.5pt]plot[smooth]coordinates{(-3.40,-0.99)(-3.12,-0.90)(-2.83,-0.80)(-2.55,-0.69)(-2.27,-0.59)(-1.98,-0.49)(-1.70,-0.40)(-1.42,-0.33)(-1.13,-0.29)(-0.85,-0.28)(-0.57,-0.30)(-0.28,-0.35)(0.00,-0.43)(0.28,-0.52)(0.57,-0.62)(0.85,-0.73)(1.13,-0.83)(1.42,-0.93)(1.70,-1.03)(1.98,-1.11)(2.27,-1.19)(2.55,-1.26)(2.83,-1.32)(3.12,-1.38)(3.40,-1.43)};
+\node[dot]at(-1.35,0.35){};\node[dot]at(1.54,-0.05){};\node[dot]at(0.235,0.06){};\node[dot]at(-1.22,-0.30){};
+\node[anchor=west,inner sep=3pt]at(-1.35,0.35){1};\node[anchor=west,inner sep=3pt]at(1.54,-0.05){1};\node[anchor=south,inner sep=5pt]at(0.235,0.06){2};\node[fill=white,inner sep=0.8pt]at(-1.22,-0.56){3};
+\node[mbblue,anchor=north,inner sep=3pt]at(3.1,-1.42){trail};
+\end{scope}
+\node[mapbox,text width=47mm,align=left,anchor=west](A)at(4.75,1.95){\textbf{1\enspace Summits, 2\enspace pass}\\Level ground, $\nabla f=\vc0$. The second derivatives tell which.};
+\node[mapbox,text width=47mm,align=left,anchor=west,fill=mbtint](B)at(4.75,-0.2){\textbf{3\enspace Top of the trail}\\Trail and contour line touch: $\nabla f=\lambda\nabla g$.};
+\node[mapbox,text width=47mm,align=left,anchor=west](C)at(4.75,-2.25){\textbf{Region with an edge}\\Compare the points of both kinds.};
+\end{tikzpicture}
+\caption{A map with two summits, a pass and a trail. The contour lines through 2 and 3 are drawn too.}\label{fig:95map}
+\end{figure}
+
+\section{Critical points}
+
+\keyidea{At a highest or lowest point inside the domain the ground is level. All partial derivatives are 0 there, if they exist.}
+
+\begin{definition}{Local extrema and critical points}\index{local maximum}\index{local minimum}
+Let $f$ be defined on a set $D$ in the plane, and let $P$ be a point of $D$.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $f$ has a \emph{local maximum} at $P$ if there is a $\delta>0$ such that $f(P)\ge f(Q)$ for all $Q$ in $D$ whose distance from $P$ is less than $\delta$. With $f(P)\le f(Q)$ it is a \emph{local minimum}.
+\item $P$ is an \term{inner point} of $D$ if a whole disk around $P$, however small, lies in $D$.
+\item An inner point $P$ is a \term{critical point} of $f$ if $\nabla f(P)=\vc0$, or if one of the partial derivatives doesn't exist at $P$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}{Level ground}\index{local extremum!of several variables}\label{th:95level}
+If $f$ has a local maximum or minimum at an inner point $P$ of its domain, then $P$ is a critical point.
+\end{theorem}
+\begin{proof}
+Let $P=(a,b)$, and suppose that both partial derivatives exist there. Walk only east and west: the function $x\mapsto f(x,b)$ of one variable has a local extremum at $a$, so its derivative $f_x(a,b)$ is 0 (Volume~7, Chapter~7). Walking north and south gives $f_y(a,b)=0$.
+\end{proof}
+
+With three or more variables everything is the same, with a ball in place of the disk. To find the candidates you solve a system of equations, one for each variable.
+
+\begin{example}{A shop with two products}\label{ex:95shop}
+A bakery sells $x$ cakes and $y$ pies a day. The more it offers of either, the less it can charge: $60-x-\frac12y$ dollars for a cake and $52-\frac12x-y$ dollars for a pie. The ingredients cost 10 dollars for a cake and 12 for a pie. How many of each bring the largest profit?
+
+\solution
+\step{Function} $P(x,y)=x\left(50-x-\tfrac12y\right)+y\left(40-\tfrac12x-y\right)=50x+40y-x^2-xy-y^2$.
+
+\step{Level point} $P_x=50-2x-y=0$ and $P_y=40-x-2y=0$ have the only solution $x=20$, $y=10$. The prices are 35 and 32 dollars, and the profit is $P(20,10)=700$ dollars.
+
+\step{It is the maximum} Put $x=20+u$ and $y=10+v$. The linear terms cancel, and
+\[P=700-(u^2+uv+v^2)=700-\left(u+\tfrac v2\right)^2-\tfrac34v^2\le700.\]
+\end{example}
+
+You can also turn the least squares line of Volume~6, Chapter~8 into such a problem. The unknowns are the slope $m$ and the constant $b$ of the line.
+
+\begin{theorem}{Least squares line}\index{least squares}\index{normal equations}\label{th:95ls}
+Let $(x_1,y_1),\dots,(x_n,y_n)$ be data in which not all $x_i$ are equal. The sum of the squared errors $S(m,b)=\sum(mx_i+b-y_i)^2$ has its smallest value at exactly one pair $(m,b)$, the solution of the \emph{normal equations}
+\[m\sum x_i^2+b\sum x_i=\sum x_iy_i,\qquad m\sum x_i+nb=\sum y_i.\]
+\end{theorem}
+\begin{proof}
+$S_m=2\sum x_i(mx_i+b-y_i)$ and $S_b=2\sum(mx_i+b-y_i)$. Setting both to 0 gives the two equations. They have one solution, because $n\sum x_i^2-\left(\sum x_i\right)^2=n\sum(x_i-\bar x)^2>0$, where $\bar x$ is the mean. Now change this solution by $(u,v)$. Multiply out $\sum\bigl((mx_i+b-y_i)+(ux_i+v)\bigr)^2$. The mixed terms add up to $uS_m+vS_b=0$, so
+\[S(m+u,b+v)=S(m,b)+\sum(ux_i+v)^2.\]
+The last sum is 0 only if $ux_i+v=0$ for all $i$. The $x_i$ aren't all equal, so $u=0$ and $v=0$.
+\end{proof}
+
+For example, a spring is 10.1, 11.9, 14.2 and 15.8~cm long under loads of 0, 1, 2 and 3~N. The equations are $14m+6b=87.7$ and $6m+4b=52$, so $m=1.94$ and $b=10.09$. The spring becomes 1.94~cm longer per newton. Planes, parabolas and models with a thousand unknowns are fitted in the same way.
+
+\quickq{Find the critical point of $f(x,y)=x^2+xy+y^2-6x$.}
+
+\section{The second derivative test}
+
+\keyidea{Near a level point the surface looks like a bowl, a dome or a saddle. The sign of $f_{xx}f_{yy}-f_{xy}^2$ separates the saddle from the other two, and the sign of $f_{xx}$ separates bowl and dome.}
+
+At a critical point the tangent plane is horizontal, so you need the next terms.
+
+\begin{theorem}{Taylor's formula to second order}\index{Taylor's formula!of two variables}\label{th:95taylor}
+Let $f$ have continuous second partial derivatives in a disk around $(a,b)$. Then for small $(h,k)$
+\[f(a+h,b+k)=f+f_xh+f_yk+\tfrac12\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\right)+r(h,k),\]
+where $f$ and its derivatives on the right are taken at $(a,b)$, and $\dfrac{r(h,k)}{h^2+k^2}\to0$ for $(h,k)\to(0,0)$.
+\end{theorem}
+\begin{proof}
+Walk straight from $(a,b)$ to $(a+h,b+k)$: let $F(t)=f(a+th,b+tk)$ for $0\le t\le1$. The chain rule of Chapter~4, used twice, gives
+\[F'(t)=f_xh+f_yk,\qquad F''(t)=f_{xx}h^2+2f_{xy}hk+f_{yy}k^2,\]
+taken at the point reached at $t$. (The order in $f_{xy}$ doesn't matter, by Chapter~3.) By Volume~7, Chapter~15 there is a $c$ between 0 and 1 with $F(1)=F(0)+F'(0)+\frac12F''(c)$. This is the formula, except that the second derivatives are taken at a point between the two ends. They are continuous, so for small $(h,k)$ they differ from their values at $(a,b)$ by less than any given $\varepsilon>0$. The error is then at most $\frac\varepsilon2(|h|+|k|)^2\le\varepsilon(h^2+k^2)$.
+\end{proof}
+
+At a critical point $f_x=f_y=0$, and the shape depends on the quadratic part alone.
+
+\begin{theorem}{Second derivative test}\index{second derivative test!of two variables}\index{saddle point}\label{th:95test}
+Let $f$ have continuous second partial derivatives near $P$, and let $\nabla f(P)=\vc0$. Let
+\[D=f_{xx}f_{yy}-f_{xy}^2\quad\text{at }P.\]
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If $D>0$ and $f_{xx}>0$, there is a local minimum at $P$.
+\item If $D>0$ and $f_{xx}<0$, there is a local maximum at $P$.
+\item If $D<0$, there is neither. $P$ is a saddle point: $f$ rises in some directions and falls in others.
+\item If $D=0$, the test says nothing.
+\end{itemize}
+\end{theorem}
+
+If $D>0$, then $f_{xx}f_{yy}>f_{xy}^2\ge0$, so $f_{xx}$ can't be 0 and $f_{yy}$ has the same sign. The matrix with the rows $(f_{xx},f_{xy})$ and $(f_{xy},f_{yy})$ is called the \term{Hessian matrix} of $f$, and $D$ is its determinant (Volume~3, Chapter~9).
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\pgfplotsset{sf/.style={width=5.2cm,height=4.5cm,hide axis,view={30}{28},colormap={mb}{color=(mbtint) color=(mbmid)},samples=9,samples y=25,domain=0:1,y domain=0:360,zmin=-1.05,zmax=1.05,trig format plots=deg}}
+\begin{axis}[sf,zmin=-0.5,zmax=1.6]\addplot3[surf,faceted color=mbblue!55,line width=0.25pt]({x*cos(y)},{x*sin(y)},{x^2});\end{axis}
+\begin{axis}[sf,xshift=4.9cm,zmin=-1.6,zmax=0.5]\addplot3[surf,z buffer=sort,faceted color=mbblue!55,line width=0.25pt]({x*cos(y)},{x*sin(y)},{-x^2});\end{axis}
+\begin{axis}[sf,xshift=9.8cm]\addplot3[surf,faceted color=mbblue!55,line width=0.25pt]({x*cos(y)},{x*sin(y)},{0.9*x^2*cos(2*y)});\end{axis}
+\node[font=\small,align=center]at(1.85,-0.3){bowl: $D>0$, $f_{xx}>0$};\node[font=\small,align=center]at(6.75,-0.3){dome: $D>0$, $f_{xx}<0$};\node[font=\small,align=center]at(11.65,-0.3){saddle: $D<0$};
+\end{tikzpicture}
+\caption{The three shapes near a level point with $D\ne0$.}\label{fig:95shapes}
+\end{figure}
+
+\begin{proof}
+Write $A=f_{xx}$, $B=f_{xy}$, $C=f_{yy}$ at $P$, and $Q(h,k)=Ah^2+2Bhk+Ck^2$, so $D=AC-B^2$. If $A\ne0$, complete the square:
+\[Q(h,k)=\frac1A\Bigl((Ah+Bk)^2+D\,k^2\Bigr).\]
+
+\emph{$D>0$.} The bracket is positive for all $(h,k)\ne(0,0)$, so $Q$ has the sign of $A$ everywhere. Take $A>0$. On the circle $h^2+k^2=1$ the continuous function $Q$ has a smallest value $q>0$. If you stretch $(h,k)$ by the factor $s$, $Q$ grows by $s^2$. So $\frac12Q(h,k)\ge\frac q2(h^2+k^2)$ for all $(h,k)$, and close to $P$ the remainder $r$ is smaller than that. So $f(a+h,b+k)>f(a,b)$ there. For $A<0$ use $-f$.
+
+\emph{$D<0$.} Now $Q$ is positive in some directions and negative in others. If $A\ne0$, compare $(h,k)=(1,0)$, where $Q=A$, with $(-B,A)$, where $Q=AD$. If $A=0$, then $B\ne0$ and $Q=k(2Bh+Ck)$ takes both signs for $k=1$. Along a line in the direction $(h,k)$ the function $F(t)$ of the last proof has $F'(0)=0$ and $F''(0)=Q(h,k)$. So $f$ has a minimum along one line and a maximum along another.
+\end{proof}
+
+\begin{example}{Finding and sorting}\label{ex:95sort}
+Find and classify the critical points of $f(x,y)=2x^3+3y^2-6xy$.
+
+\solution
+\step{Level points} $f_x=6x^2-6y=0$ gives $y=x^2$, and $f_y=6y-6x=0$ gives $y=x$. So $x^2=x$, and the points are $(0,0)$ and $(1,1)$.
+
+\step{Second derivatives} $f_{xx}=12x$, $f_{xy}=-6$, $f_{yy}=6$, so $D=72x-36$.
+
+\step{Sort} At $(0,0)$ $D=-36<0$: a saddle. At $(1,1)$ $D=36>0$ and $f_{xx}=12>0$: a local minimum with the value $-1$.
+
+It isn't the lowest value of all: $f(x,0)=2x^3\to-\infty$ on the left. The test is only local.
+\end{example}
+
+\begin{mistake}
+Looking only at $f_{xx}$ and $f_{yy}$. For $f(x,y)=x^2+3xy+y^2$ both are 2, so the surface bends upward if you walk east or north. But $D=4-9<0$. On the diagonal $y=-x$ you have $f=-x^2$, and there it goes down.
+\end{mistake}
+
+\quickq{At a level point $f_{xx}=-3$ and $f_{yy}=-2$. What kind of point is it if $f_{xy}=2$, and what if $f_{xy}=3$?}
+
+\section{Saddles}
+
+\keyidea{At a saddle the surface rises in some directions and falls in others. The way from one valley to the next that climbs least usually leads over such a point, and so does the way between two summits that drops least.}
+
+\begin{definition}{Saddle point}
+Let $f$ be differentiable at $P$ with $\nabla f(P)=\vc0$. $P$ is a \term{saddle point} if every disk around $P$ contains points where $f$ is larger than $f(P)$ and points where it is smaller.
+\end{definition}
+
+On a contour map two branches of a contour line \emph{cross} at a saddle with $D<0$, because close to it the contour line is nearly the set $Q(h,k)=0$, a pair of lines. Around a summit or a hollow the lines are closed curves.
+
+\begin{example}{The pass between two summits}\label{ex:95pass}
+A ridge has the height $h(x,y)=1{,}200+200x^2-25x^4-150y^2$ in meters, with $x$ and $y$ in kilometers. You walk from one summit to the other. How high can you stay all the way?
+
+\solution
+\step{Level points} $h_x=400x-100x^3=0$ gives $x=0$ or $x=\pm2$, and $h_y=-300y=0$ gives $y=0$.
+
+\step{Sort} $h_{xx}=400-300x^2$, $h_{yy}=-300$, $h_{xy}=0$. At $(\pm2,0)$ $D>0$ and $h_{xx}=-800$: two summits, 1,600~m high. At $(0,0)$ $D=400\cdot(-300)<0$: a saddle at 1,200~m.
+
+\step{The best way} Every way from one summit to the other crosses the line $x=0$ somewhere. There the height is $1{,}200-150y^2\le1{,}200$~m. So no way stays above 1,200~m, and the way over the saddle never falls below this height.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=1.15]
+\begin{scope}[LV/.style={black!50,line width=0.55pt}]
+\draw[LV]plot[smooth cycle]coordinates{(-2.06,-1.82)(-1.79,-1.80)(-1.54,-1.70)(-1.30,-1.56)(-1.07,-1.41)(-0.85,-1.24)(-0.63,-1.08)(-0.40,-0.94)(-0.15,-0.83)(0.12,-0.83)(0.38,-0.92)(0.61,-1.07)(0.83,-1.23)(1.05,-1.39)(1.28,-1.55)(1.51,-1.69)(1.76,-1.79)(2.03,-1.82)(2.29,-1.75)(2.50,-1.57)(2.65,-1.35)(2.75,-1.09)(2.83,-0.83)(2.87,-0.56)(2.90,-0.29)(2.91,-0.01)(2.90,0.26)(2.88,0.53)(2.83,0.80)(2.76,1.07)(2.66,1.32)(2.52,1.55)(2.32,1.74)(2.06,1.82)(1.79,1.80)(1.54,1.70)(1.30,1.56)(1.07,1.41)(0.85,1.24)(0.63,1.08)(0.40,0.94)(0.15,0.83)(-0.12,0.83)(-0.38,0.92)(-0.61,1.07)(-0.83,1.23)(-1.05,1.39)(-1.28,1.55)(-1.51,1.69)(-1.76,1.79)(-2.03,1.82)(-2.29,1.75)(-2.50,1.57)(-2.65,1.35)(-2.75,1.09)(-2.83,0.83)(-2.87,0.56)(-2.90,0.29)(-2.91,0.01)(-2.90,-0.26)(-2.88,-0.53)(-2.83,-0.80)(-2.76,-1.07)(-2.66,-1.32)(-2.52,-1.55)(-2.32,-1.74)};
+\draw[LV]plot[smooth cycle]coordinates{(-2.04,-1.41)(-1.76,-1.37)(-1.52,-1.23)(-1.30,-1.06)(-1.11,-0.85)(-0.95,-0.63)(-0.81,-0.38)(-0.74,-0.11)(-0.75,0.17)(-0.84,0.43)(-0.98,0.68)(-1.15,0.90)(-1.35,1.10)(-1.57,1.27)(-1.82,1.39)(-2.10,1.41)(-2.34,1.28)(-2.51,1.06)(-2.62,0.80)(-2.69,0.53)(-2.72,0.25)(-2.73,-0.03)(-2.72,-0.31)(-2.67,-0.59)(-2.60,-0.86)(-2.48,-1.11)(-2.30,-1.32)};
+\draw[LV]plot[smooth cycle]coordinates{(1.96,-1.41)(2.23,-1.36)(2.44,-1.17)(2.57,-0.92)(2.66,-0.66)(2.71,-0.38)(2.73,-0.10)(2.73,0.18)(2.70,0.45)(2.64,0.73)(2.54,0.99)(2.39,1.23)(2.17,1.39)(1.89,1.40)(1.63,1.30)(1.40,1.14)(1.20,0.95)(1.02,0.74)(0.87,0.50)(0.77,0.24)(0.73,-0.04)(0.79,-0.31)(0.91,-0.56)(1.06,-0.79)(1.25,-1.00)(1.46,-1.19)(1.70,-1.34)};
+\draw[LV]plot[smooth cycle]coordinates{(-2.00,-1.15)(-1.74,-1.08)(-1.52,-0.92)(-1.34,-0.72)(-1.20,-0.48)(-1.11,-0.22)(-1.08,0.05)(-1.13,0.32)(-1.24,0.57)(-1.40,0.80)(-1.60,0.99)(-1.84,1.13)(-2.11,1.14)(-2.33,0.99)(-2.48,0.76)(-2.56,0.49)(-2.60,0.22)(-2.61,-0.05)(-2.59,-0.33)(-2.53,-0.60)(-2.43,-0.85)(-2.26,-1.06)};
+\draw[LV]plot[smooth cycle]coordinates{(2.00,-1.15)(2.25,-1.07)(2.43,-0.86)(2.53,-0.60)(2.59,-0.33)(2.61,-0.06)(2.60,0.21)(2.56,0.49)(2.48,0.75)(2.34,0.99)(2.12,1.14)(1.84,1.13)(1.60,1.00)(1.41,0.81)(1.25,0.58)(1.14,0.33)(1.08,0.06)(1.10,-0.21)(1.19,-0.47)(1.33,-0.71)(1.51,-0.92)(1.73,-1.08)};
+\draw[LV]plot[smooth cycle]coordinates{(-2.00,-0.82)(-1.75,-0.72)(-1.56,-0.51)(-1.45,-0.25)(-1.41,0.03)(-1.47,0.31)(-1.59,0.56)(-1.79,0.75)(-2.06,0.81)(-2.29,0.65)(-2.40,0.39)(-2.45,0.11)(-2.44,-0.17)(-2.38,-0.45)(-2.25,-0.69)};
+\draw[LV]plot[smooth cycle]coordinates{(2.00,-0.82)(2.24,-0.70)(2.38,-0.45)(2.44,-0.18)(2.45,0.10)(2.40,0.38)(2.29,0.64)(2.07,0.81)(1.80,0.76)(1.60,0.56)(1.47,0.31)(1.41,0.04)(1.45,-0.24)(1.56,-0.50)(1.74,-0.71)};
+\draw[LV]plot[domain=0:360,samples=121,smooth]({2.8284*sin(\x)},{1.633*sin(2*\x)});
+\end{scope}
+\draw[mbblue,line width=1.5pt](-2,0)--(2,0);
+\draw[mbblue,line width=1pt,densely dashed]plot[smooth]coordinates{(-2,0)(-1.45,0.62)(-0.7,0.98)(0,1.08)(0.7,0.98)(1.45,0.62)(2,0)};
+\node[dot]at(-2,0){};\node[dot]at(2,0){};\node[dot]at(0,0){};
+\node[anchor=east]at(-3.25,0.75){summit, 1,600 m};\draw[-latex,black!70](-3.3,0.65)--(-2.1,0.06);
+\node[anchor=west]at(3.25,0.75){summit, 1,600 m};\draw[-latex,black!70](3.3,0.65)--(2.1,0.06);
+\node[anchor=north]at(0,-1.4){pass, 1,200 m};\draw[-latex,black!70](0,-1.45)--(0,-0.1);
+\draw[-latex](4.3,-1.3)--(4.3,-0.65)node[anchor=south]{north};
+\end{tikzpicture}
+\caption{The ridge of Example~\ref{ex:95pass}, with contour lines every 100~m from 1,100 to 1,500~m. The branches of the 1,200~m line cross at the pass. The dashed way drops to about 1,025~m.}\label{fig:95pass}
+\end{figure}
+
+What if $D=0$? Then all kinds are possible. $x^4+y^4$ has a minimum at $(0,0)$, $-x^4-y^4$ a maximum and $x^4-y^4$ a saddle, and all second derivatives are 0 in all three cases. You have to look at $f$ itself. The test for more than two variables is in Volume~11, Chapter~11.
+
+\quickq{What does the second derivative test say about $f(x,y)=x^2-y^4$ at $(0,0)$? What kind of point is it?}
+
+\section{Closed regions}
+
+\keyidea{On a closed and bounded region a continuous function has a highest and a lowest value. Look for them at the critical points inside, on the edges and at the corners, and compare.}
+
+Remember from Chapter~2: a region is closed if it contains all its boundary points, and bounded if it fits into some disk.\index{boundary} The disk $x^2+y^2\le1$ is both. Without its circle it isn't closed, and the half plane $y\ge0$ isn't bounded. By the extreme value theorem (Theorem~\ref{th:92great}) a continuous function on a closed and bounded region (not empty) has a maximum and a minimum there, in the plane and in space.
+
+\begin{method}{Highest and lowest value on a closed region}\index{closed region method}
+Let $f$ be continuous on a closed and bounded region.
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Find the critical points inside.
+\item On each edge write $f$ as a function of one variable, or use the next section. Find its critical points.
+\item Add the corners, and the ends of the interval on which the variable of step 2 runs.
+\item Calculate $f$ at all these points. The largest value is the maximum, the smallest the minimum.
+\end{enumerate}
+\end{method}
+
+You don't need the second derivative test. A maximum exists, and it must be on your list.
+
+\begin{example}{The oven is too small}\label{ex:95oven}
+The bakery of Example~\ref{ex:95shop} can bake at most 24 cakes and pies a day together. What is best now?
+
+\solution
+\step{Region} The triangle $x\ge0$, $y\ge0$, $x+y\le24$. The only critical point $(20,10)$ of $P$ lies outside.
+
+\step{Edges on the axes} $P(0,y)=40y-y^2$ has its largest value 400 at $y=20$. $P(x,0)=50x-x^2$ rises up to $x=24$, where it is 624.
+
+\step{Slanted edge} With $y=24-x$ you get $P=-x^2+34x+384$. The derivative is 0 at $x=17$, so $y=7$ and $P=673$.
+
+\step{Corners and comparison} $P(0,0)=0$, $P(24,0)=624$, $P(0,24)=384$. So 17 cakes and 7 pies bring the most, 673 dollars.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.2]
+\fill[mbtint](0,0)--(24,0)--(0,24)--cycle;
+\begin{scope}\clip(0,0)rectangle(31,25.5);\foreach\d in{10,27,100,200,300}\draw[black!50,line width=0.55pt,rotate around={-45:(20,10)}](20,10)ellipse({sqrt(2*\d)} and {sqrt(2*\d/3)});\end{scope}
+\draw[-latex](0,0)--(32.5,0)node[anchor=west]{$x$};\draw[-latex](0,0)--(0,27)node[anchor=south]{$y$};
+\draw[main,line width=1.2pt](0,0)--(24,0)--(0,24)--cycle;
+\node[dot]at(17,7){};\node[dot,fill=black!60]at(20,10){};
+\node[anchor=north]at(24,-0.2){24};\node[anchor=east]at(-0.2,24){24};\node[anchor=north]at(12,-0.2){12};\node[anchor=east]at(-0.2,12){12};
+\draw(12,0)--(12,-0.5)(0,12)--(-0.5,12);
+\node[anchor=west,fill=white,inner sep=1.2pt]at(25.7,19.7){summit 700};\draw[-latex,black!60](25.6,19)--(20.5,10.8);
+\node[fill=mbtint,inner sep=1.2pt]at(7.4,3.6){best: 673};\draw[-latex,black!60](11.6,4.4)--(16.2,6.7);
+\end{scope}
+\begin{axis}[mbaxis,xshift=8.9cm,yshift=0.1cm,width=6.6cm,height=5.4cm,xmin=0,xmax=26,ymin=300,ymax=760,xtick={8,17,24},ytick={400,500,600,700},xlabel={$x$},ylabel={$P$}]
+\addplot[main,very thick,domain=0:24]{-x^2+34*x+384};\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(17,673)(0,384)(24,624)};
+\addplot[helper]coordinates{(17,300)(17,673)};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the possible plans and contour lines of the profit. The best plan is where the edge touches a contour line. Right: the profit along this edge.}\label{fig:95oven}
+\end{figure}
+
+Without a closed and bounded region, show that far away everything is worse.
+
+\begin{example}{A box without a lid}\label{ex:95box}
+An open box holds 32~dm$^3$. Which one needs the least material?
+
+\solution
+\step{Function} With the base $x\times y$ the height is $\frac{32}{xy}$. Bottom and four sides have the area
+\[A(x,y)=xy+\frac{64}x+\frac{64}y\qquad(x,y>0).\]
+
+\step{Level point} $A_x=y-\frac{64}{x^2}=0$ and $A_y=x-\frac{64}{y^2}=0$ give $x^2y=xy^2=64$, so $x=y=4$. The height is 2~dm, and $A(4,4)=48$~dm$^2$.
+
+\step{Cut off what is far away} Look at the square $1\le x\le60$, $1\le y\le60$. Outside it $A\ge60$: either $x$ or $y$ is below 1, and then $\frac{64}x$ or $\frac{64}y$ is above 64, or both are at least 1 and one is above 60, so $xy>60$. On the edge of the square also $A\ge60$. On the square $A$ has a minimum. It isn't on the edge, since $A(4,4)=48$. So it is at the only critical point.
+\end{example}
+
+\quickq{Find the largest and the smallest value of $x^2+2y^2$ on the disk $x^2+y^2\le9$. \emph{Hint}: use $x^2=9-y^2$ on the edge.}
+
+\section{Lagrange multipliers}
+
+\keyidea{At the best point of a curve $g=c$ the curve touches a contour line of $f$. So the two gradients are parallel: $\nabla f=\lambda\nabla g$.}
+
+On the edge of the triangle you could remove one variable. For a curve like $x^3+y^3=6xy$ that is hard. The picture of Figure~\ref{fig:95oven} gives a better way.
+
+\begin{theorem}{Lagrange multipliers}\index{Lagrange multiplier}\index{constraint}\label{th:95lag}
+Let $f$ and $g$ have continuous partial derivatives near $P$, where $P$ satisfies the constraint $g=c$ and $\nabla g(P)\ne\vc0$. If $f$, looked at only on the set $g=c$, has a local maximum or minimum at $P$, then there is a number $\lambda$ with
+\[\nabla f(P)=\lambda\,\nabla g(P).\]
+The number $\lambda$ is called the \term{Lagrange multiplier}. The theorem holds in the plane, in space, and for more variables.
+\end{theorem}
+\begin{proof}
+Because $\nabla g(P)\ne\vc0$, the set $g=c$ is a smooth curve near $P$. (This is the implicit function theorem, Volume~21, Chapter~13.) Let $\vc r(t)$ run along it with $\vc r(0)=P$ and $\vc r'(0)\ne\vc0$. Then $f(\vc r(t))$ has a local extremum at $t=0$, so by the chain rule
+\[0=\nabla f(P)\cdot\vc r'(0).\]
+And $g(\vc r(t))=c$ is constant, so $0=\nabla g(P)\cdot\vc r'(0)$ too. In the plane, two vectors that are perpendicular to the same vector $\vc r'(0)\ne\vc0$ are parallel. In space $g=c$ is a surface, and the argument works for every curve through $P$ on it. So $\nabla f(P)$ is perpendicular to the whole tangent plane, like $\nabla g(P)$.
+\end{proof}
+
+\begin{method}{Using the multiplier}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Solve $\nabla f=\lambda\nabla g$ together with $g=c$. In the plane these are three equations for $x,y,\lambda$.
+\item Add points with $\nabla g=\vc0$ on the set $g=c$, and its end points if it has any.
+\item If the set $g=c$ is closed and bounded, compare the values of $f$. Otherwise show that a best value exists.
+\end{enumerate}
+\end{method}
+
+\begin{example}{The highest point of a trail}\label{ex:95trail}
+A mountain has the height $h(x,y)=1{,}000-40x^2-10y^2$ in meters, with $x$ and $y$ in kilometers. A straight trail follows the line $x+y=5$. Where is it highest?
+
+\solution
+\step{Equations} $\nabla h=(-80x,-20y)$ and $\nabla g=(1,1)$, so $-80x=\lambda$ and $-20y=\lambda$. This gives $y=4x$.
+
+\step{Constraint} $x+4x=5$, so $x=1$, $y=4$ and $\lambda=-80$.
+
+\step{Height} $h(1,4)=1{,}000-40-160=800$~m. Far out on the line $h$ goes to $-\infty$, so there is a highest point, and it is this one.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.82]
+\begin{scope}\clip(-3.6,-0.8)rectangle(5.6,6.6);
+\foreach\a/\b in{1.581/3.162,2.236/4.472,2.739/5.477,3.162/6.325}\draw[black!50,line width=0.55pt](0,0)ellipse(\a cm and \b cm);\end{scope}
+\draw[mbblue,line width=1.4pt](-1.5,6.5)--(5.3,-0.3);
+\node[dot]at(0,0){};\node[anchor=north,inner sep=4pt]at(0,0){summit};
+\draw[-{Latex[length=2.4mm]},line width=1.1pt](1,4)--(-0.05,2.95);\draw[-{Latex[length=2.4mm]},line width=1.1pt,mbblue](1,4)--(1.85,4.85);
+\node[anchor=west,mbblue]at(1.85,4.95){$\nabla g$};\node[fill=white,inner sep=1pt]at(-0.1,2.55){$\nabla h$};
+\draw[-{Latex[length=2.4mm]},line width=1.1pt](3,2)--(1.35,1.725);\draw[-{Latex[length=2.4mm]},line width=1.1pt,mbblue](3,2)--(3.85,2.85);
+\node[fill=white,inner sep=1pt]at(1.0,1.45){$\nabla h$};\node[anchor=west,mbblue]at(3.85,2.9){$\nabla g$};
+\node[dot]at(1,4){};\node[dot,fill=black!60]at(3,2){};
+\node[anchor=west]at(5.3,-0.25){trail $x+y=5$};
+\node[anchor=west,align=left,text width=52mm]at(6.1,4.6){At $(1,4)$ the trail touches the 800~m line. The gradients lie on one line.};
+\node[anchor=west,align=left,text width=52mm]at(6.1,2.3){At $(3,2)$ the trail crosses the 600~m line. Here $\nabla h$ has a part along the trail, so the trail still climbs toward $(1,4)$.};
+\end{tikzpicture}
+\caption{Contour lines at 900, 800, 700 and 600~m, and a trail that misses the summit.}\label{fig:95trail}
+\end{figure}
+
+\begin{example}{The distance to a bowl}\label{ex:95bowl}
+Which points of the surface $z=x^2+y^2$ are closest to $(0,0,3)$?
+
+\solution
+\step{Functions} It is enough to minimize the \emph{square} of the distance, $f=x^2+y^2+(z-3)^2$. The constraint is $g=x^2+y^2-z=0$.
+
+\step{Equations} $2x=2\lambda x$, $\ 2y=2\lambda y$, $\ 2(z-3)=-\lambda$.
+
+\step{Case $x=y=0$} Then $z=0$, the bottom of the bowl, and the distance is 3. (If you divide $2x=2\lambda x$ by $x$, you lose this case. In other problems it can be the answer.)
+
+\step{Case $\lambda=1$} If $x$ or $y$ isn't 0, then $\lambda=1$ and $z=3-\frac12=2.5$. This is the circle $x^2+y^2=2.5$ at the height 2.5. The distance is $\sqrt{2.5+0.25}\approx1.66$.
+
+\step{Compare} A closest point exists, because only the part of the surface inside a ball around $(0,0,3)$ matters, and this part is closed and bounded. So the closest points are the whole circle.
+\end{example}
+
+\quickq{Find the largest value of $x+3y$ on the circle $x^2+y^2=10$.}
+
+\section{What the multiplier means}
+
+\keyidea{$\lambda$ is the rate at which the best value changes when the constraint is moved. In economics it is the price that one more unit is worth to you.}
+
+\begin{theorem}{The multiplier as a rate}\index{Lagrange multiplier!as a price}\index{shadow price}\label{th:95rate}
+Let $M(c)$ be the largest (or smallest) value of $f$ under the constraint $g=c$. Suppose that it is taken at a point $\vc p(c)$ that moves differentiably with $c$, and that $\nabla f=\lambda\nabla g$ there. Then
+\[M'(c)=\lambda.\]
+\end{theorem}
+\begin{proof}
+$M(c)=f(\vc p(c))$ and $g(\vc p(c))=c$. By the chain rule
+\[M'(c)=\nabla f\cdot\vc p'(c)=\lambda\,\nabla g\cdot\vc p'(c)=\lambda\,\frac d{dc}\,g(\vc p(c))=\lambda\cdot1.\qedhere\]
+\end{proof}
+
+On the trail of Example~\ref{ex:95trail} $\lambda=-80$. If the trail is moved outward from $x+y=5$ to $x+y=5.1$, its highest point falls by about $80\cdot0.1=8$~m.
+
+\begin{example}{What is a larger oven worth}\label{ex:95price}
+Find $\lambda$ for the bakery with $x+y=24$. What would room for one more cake or pie a day bring?
+
+\solution
+\step{Equations} $50-2x-y=\lambda$ and $40-x-2y=\lambda$. At $(17,7)$ both give $\lambda=9$.
+
+\step{Meaning} One more place in the oven brings about 9 dollars a day. Don't rent one for more.
+
+\step{For any $c$} The two equations give $x-y=10$, so $x=\frac{c+10}2$, $y=\frac{c-10}2$ and $\lambda=45-\frac32c$. The value of an extra place falls as the oven grows. It is 0 at $c=30$, at the summit $(20,10)$.
+
+\checkit For $c=25$ the best plan is $(17.5,7.5)$ with 681.25 dollars, 8.25 more than for $c=24$. The rate falls from 9 to 7.5 on the way, and 8.25 is the mean of the two.
+\end{example}
+
+At $(17,7)$ one more cake and one more pie bring the same, 9 dollars. If one of them brought more, you could exchange one for the other and gain. This is what $\nabla f=\lambda\nabla g$ says in every such problem: at the best plan the last unit of the scarce thing, money or time or space, brings the same wherever you use it.
+
+If the condition is an inequality such as $x+y\le c$, there are two cases. Either the limit is reached, and for a maximum $\lambda\ge0$. Or it isn't reached, the best point is a critical point inside, and more room is worth nothing. Volume~38, Chapter~7 builds a general method on this. With two conditions you need two multipliers.
+
+\begin{theorem}{Two constraints}\index{constraint!two}
+Let $f$, $g$ and $h$ have continuous partial derivatives near a point $P$ in space, and let $\nabla g(P)$ and $\nabla h(P)$ be neither parallel nor $\vc0$. If $f$ has a local maximum or minimum at $P$ on the curve where $g=c$ and $h=d$, then there are numbers $\lambda$ and $\mu$ with
+\[\nabla f(P)=\lambda\nabla g(P)+\mu\nabla h(P).\]
+\end{theorem}
+
+All three gradients are perpendicular to the tangent of the curve. So they lie in one plane, and $\nabla g$ and $\nabla h$ span it.
+
+\begin{example}{A slanted cut}
+The plane $x+2y+z=10$ cuts the cylinder $x^2+y^2=5$ in an oval. Find its highest and its lowest point.
+
+\solution
+\step{Equations} $f=z$ gives $(0,0,1)=\lambda(2x,2y,0)+\mu(1,2,1)$. So $\mu=1$, $2\lambda x=-1$ and $2\lambda y=-2$. Then $y=2x$.
+
+\step{Constraints} $x^2+4x^2=5$, so $x=\pm1$, $y=\pm2$ and $z=10-x-2y$. The lowest point is $(1,2,5)$ and the highest $(-1,-2,15)$. Both exist, because the oval is closed and bounded.
+\end{example}
+
+\quickq{The least cost of making 500 pieces is 12,000 dollars, and the multiplier of the condition ``500 pieces'' is $\lambda=18$ dollars per piece. What do 505 pieces cost, about? Should the company accept 20 dollars for each extra piece?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+critical point & Inner point with $\nabla f=\vc0$, or where a partial derivative is missing. All inner extrema are among them.\\[2pt]
+Taylor, second order & $f(a+h,b+k)\approx f+f_xh+f_yk+\frac12(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2)$.\\[2pt]
+second derivative test & $D=f_{xx}f_{yy}-f_{xy}^2$. $D>0$: minimum if $f_{xx}>0$, maximum if $f_{xx}<0$. $D<0$: saddle. $D=0$: look closer.\\[2pt]
+saddle & Up in some directions, down in others. Contour lines cross at a saddle with $D<0$.\\[2pt]
+closed region & A maximum and a minimum exist. Compare critical points inside, edges and corners.\\[2pt]
+Lagrange multipliers & Extrema of $f$ on $g=c$: $\nabla f=\lambda\nabla g$, if $\nabla g\ne\vc0$. Two constraints: $\nabla f=\lambda\nabla g+\mu\nabla h$.\\[2pt]
+meaning of $\lambda$ & $M'(c)=\lambda$: what one more unit of $c$ is worth.\\[2pt]
+least squares line & $m\sum x_i^2+b\sum x_i=\sum x_iy_i$, $\ m\sum x_i+nb=\sum y_i$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find all critical points and sort them.
+\begin{rowparts}\item $x^2+y^2-4x+6y$ \item $xy-x-2y$ \item $e^{-x^2-y^2}$ \item $x^3-3x+y^2$\end{rowparts}\end{problem}
+
+\begin{problem}What kind of point is $(0,0)$?
+\begin{rowparts}\item $3x^2-2xy+y^2$ \item $x^2+6xy+y^2$ \item $-x^2+xy-y^2$ \item $x^2-4xy+4y^2$\end{rowparts}\end{problem}
+
+\begin{problem}Find the Taylor formula to second order for $f(x,y)=e^x\cos y$ at $(0,0)$. Use it to estimate $e^{0.1}\cos0.2$, and compare with the true value.\end{problem}
+
+\begin{problem}Find the largest and the smallest value of $f(x,y)=x^2-xy+y^2-3y$ on the rectangle $0\le x\le2$, $0\le y\le3$.\end{problem}
+
+\begin{problem}Use Lagrange multipliers.
+\begin{parts}\item Largest and smallest value of $3x+4y$ on $x^2+y^2=25$ \item Smallest value of $x^2+y^2$ on $2x+y=10$ \item Largest value of $xy$ on $x+4y=16$ with $x,y\ge0$\end{parts}\end{problem}
+
+\begin{problem}At a point $P$ of the curve $g=c$ the gradient of $g$ is $(-3,1)$.
+\begin{parts}\item Can $f$ have a maximum along the curve at $P$ if $\nabla f(P)=(6,-2)$? \item And if $\nabla f(P)=(6,2)$? In which direction along the curve does $f$ rise then?\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $\nabla f(P)=\vc0$, $f$ has a local extremum at $P$. \item A continuous function on the open disk $x^2+y^2<1$ always has a maximum there. \item If $\nabla f(P)=\vc0$, the second partial derivatives are continuous, and $f_{xx}(P)$ and $f_{yy}(P)$ have different signs, $P$ is a saddle point. \item If $\nabla f(P)=\lambda\nabla g(P)$ with $\lambda=0$, then $P$ is a critical point of $f$. \item If a differentiable function on the whole plane has only one critical point and it is a local minimum, then it is the lowest point of all. \emph{Hint}: try $x^2+y^2(1+x)^3$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A publisher sells the same book in two countries. If it offers $x$ thousand copies in the first, it can charge $95-2x$ dollars, and for $y$ thousand copies in the second $75-y$ dollars. Printing $q=x+y$ thousand copies costs $\frac12q^2$ thousand dollars.
+\begin{parts}\item Find the best $x$ and $y$, the two prices and the profit. \item The printer can make only 29 thousand copies. What is best now, and what would the publisher pay at most for another thousand copies, about?\end{parts}\end{problem}
+
+\begin{problem}An aquarium without a lid holds 96 liters. The strong plate for the bottom costs 6 dollars per dm$^2$, the glass for the sides 2 dollars per dm$^2$. Find the dimensions with the lowest cost, and check with the second derivative test that it is a local minimum.\end{problem}
+
+\begin{problem}A diver reads the pressure at depths of 0, 5, 10, 15 and 20~m: 102, 150, 203, 252 and 301~kPa.
+\begin{parts}\item Find the least squares line from the normal equations. \item The slope should be $\rho g$ with the density $\rho$ of the water. Which density do you get with $g=9.81$~m/s$^2$? \item What does the constant $b$ mean?\end{parts}\end{problem}
+
+\begin{problem}Three villages lie at $(0,0)$, $(9,3)$ and $(3,12)$ (in km).
+\begin{parts}\item For which point is the sum of the \emph{squares} of the distances to them smallest? \item Show that for $n$ points it is always the mean point $(\bar x,\bar y)$. \item The villages have 500, 300 and 200 inhabitants. Find the best point if every inhabitant counts.\end{parts}\end{problem}
+
+\begin{problem}Find the points of the parabola $y=x^2$ and of the line $y=x-2$ that are closest to each other. \emph{Hint}: use $(x,x^2)$ and $(u,u-2)$, and minimize a function of $x$ and $u$. Check that the segment between them is perpendicular to both curves.\end{problem}
+
+\begin{problem}An airline accepts a suitcase if length, width and height together are at most 158~cm.
+\begin{parts}\item Which box has the largest volume? How many liters is that? \item Use $\lambda$ to estimate how many liters one more centimeter would bring. \item Which box is best if one side must be 25~cm, and what is its volume?\end{parts}\end{problem}
+
+\begin{problem}With $L$ hours of work and $K$ hours of machine time a company makes $200L^{3/4}K^{1/4}$ parts. An hour of work costs 30 dollars and an hour of machine time 10 dollars. The budget is 5,000 dollars.
+\begin{parts}\item Find the best $L$ and $K$, and the number of parts. \item Which share of the money goes into work, and which into machines? Do you see a rule? \item What does the multiplier say?\end{parts}\end{problem}
+
+\begin{problem}A current of 12~A splits into three branches with the resistances 2, 3 and 6~$\Omega$. The branches carry $I_1$, $I_2$, $I_3$ and together produce the heat $2I_1^2+3I_2^2+6I_3^2$ watts.
+\begin{parts}\item Find the currents with the least heat for $I_1+I_2+I_3=12$. \item Calculate the voltage $RI$ of each branch. What do you notice? (Volume~5, Chapter~10) \item Compare the heat with that of three equal currents.\end{parts}\end{problem}
+
+\begin{problem}Find the point on both planes $x+y+z=6$ and $x-y+2z=4$ that is closest to the origin. One multiplier is 0. What does this mean?\end{problem}
+
+\begin{problem}A marble lies at the origin of the surface $z=x^2+y^2+kxy$.
+\begin{parts}\item For which $k$ is this place a strict minimum of the height, so that the marble doesn't roll away after a small push? \item Describe the surface for $k=2$ and for $k>2$. \item Let $f$ have continuous second partial derivatives with $f_{xx}+f_{yy}=0$ everywhere (Laplace's equation, Chapter~3). Show that a critical point where the second derivatives aren't all 0 is a saddle.\end{parts}
+In Volume~10 the electric potential in empty space satisfies the same equation with three variables. For this reason fixed charges alone can't hold another charge in a stable place.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Let $f(x,y)=x^4-2x^2+xy+y^2$.
+\begin{parts}\item Find and sort the critical points by hand. \item Draw a contour map with Python (\texttt{contour} in matplotlib) for $-2\le x,y\le2$, with many levels between $-1.3$ and 3. Mark your points. \item Start gradient descent (Chapter~4) at many points of a grid, with steps of 0.05 times the gradient. Color each start by the minimum that it reaches. Where is the border between the two colors, and which point lies on it? \item What does a person in thick fog learn from this who wants to reach the \emph{lowest} point of a landscape?\end{parts}\end{problem}
+
+\begin{problem}Now take the sum of the \emph{distances} to three points, $F(X)=|XA|+|XB|+|XC|$. A shared well for three villages should make it small.
+\begin{parts}\item Show that the gradient of the distance $|XA|$ is the vector of length 1 that points from $A$ to $X$. Where does it not exist? \item So at a critical point other than $A$, $B$, $C$ three vectors of length 1 add up to $\vc0$. Which angles do they make? \item Find the point for the villages of Problem~11 with a computer, for example with \texttt{scipy.optimize.minimize}. Check the angles. \item Drill three holes in a board at $A$, $B$, $C$, put strings through them, knot the strings together above the board, and hang equal weights on the ends below. Why does the knot move to this point?\end{parts}\end{problem}
+
+\begin{problem}Take a hiking map with contour lines of a place that you know, on paper or online. Choose a trail that doesn't lead to a summit.
+\begin{parts}\item Find the highest point of the trail. How does the trail run there, compared with the nearest contour lines? \item Can a trail touch a contour line at a point that is neither its highest nor its lowest point nearby? Sketch an example. What does this say about solutions of $\nabla f=\lambda\nabla g$? \item Find a piece of a trail or road that stays at one height. What is true for the two gradients along it? \item Find a pass, and copy the contour lines around it. On how many sides does the ground rise, and on how many does it fall?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Looking along straight lines isn't enough.) Let $f(x,y)=(y-x^2)(y-2x^2)$.
+\begin{parts}\item What does the second derivative test say at $(0,0)$? \item Show that along \emph{every} straight line through $(0,0)$ the function has a local minimum there. \item Show that $f$ still has no local minimum at $(0,0)$. Where is $f$ negative?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The most even distribution.) The uncertainty of a distribution $p_1,\dots,p_n$ is measured by its entropy $H=-\sum p_i\ln p_i$ (Volume~16, Chapter~14). All $p_i>0$ and $\sum p_i=1$.
+\begin{parts}\item Use a multiplier to show that $H$ has only one critical point under this constraint, $p_i=\frac1n$. \item Now the mean $\sum p_iE_i=m$ is given too, for numbers $E_i$ that aren't all equal. Show that a critical point has the form $p_i=\frac{e^{-\beta E_i}}Z$ with $Z=\sum e^{-\beta E_i}$. \item Show that this is the maximum. Use $\sum p_i\ln\frac{p_i}{q_i}\ge0$ for two distributions (Volume~7, Chapter~8, Problem~21). \item A die shows 4.5 on average instead of 3.5. Find $\beta$ and the distribution from (b) with a computer.\end{parts}
+In Volume~29 the $E_i$ are energies, and (b) is the law that rules matter at a given temperature.\end{starproblem}
+
+\begin{starproblem}(Two special directions.) Let $f(x,y)=Ax^2+2Bxy+Cy^2$, and look at it on the unit circle $x^2+y^2=1$.
+\begin{parts}\item Write down the Lagrange equations. Show that at a solution the value of $f$ is $\lambda$. \item Show that $\lambda$ solves $\lambda^2-(A+C)\lambda+(AC-B^2)=0$. So what is the product of the largest and the smallest value? Connect this with the second derivative test. \item Show that if the two values are different, their directions are perpendicular. \item Find values and directions for $3x^2+4xy$.\end{parts}
+Volume~11, Chapter~11 does the same with $n$ variables.\end{starproblem}
+
+\begin{starproblem}(Four rods.) Four rods with the lengths $a,b,c,d$ are joined to a quadrilateral that can still be moved. Let $\alpha$ be the angle between $a$ and $b$, and $\beta$ the opposite angle between $c$ and $d$.
+\begin{parts}\item Why is $a^2+b^2-2ab\cos\alpha=c^2+d^2-2cd\cos\beta$? Write the area as a function of $\alpha$ and $\beta$. \item Show with a multiplier that $\alpha+\beta=180\dg$ if the area is largest and $0<\alpha,\beta<180\dg$. What does this say about the four corners? (Volume~4, Chapter~1) \item Show that the area can't be largest at $\alpha=0\dg$ or $\alpha=180\dg$. \item Find the largest area for the lengths 3, 4, 5, 6~m, in this order.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Two valleys and no pass.) A differentiable function of \emph{one} variable with two strict local minima has a local maximum between them. Now let
+\[f(x,y)=(x^2-1)^2+(x^2y-x-1)^2.\]
+\begin{parts}\item Prove the statement about one variable. \item Show that $f$ has exactly two critical points, $(1,2)$ and $(-1,0)$, and that both are minima. \item Every way from one minimum to the other crosses the line $x=0$. How large is $f$ there? \item Show that for every $\varepsilon>0$ there is a way on which $f$ stays below $2+\varepsilon$. \emph{Hint}: stay on the curve $x^2y=x+1$ until $y$ is very large. Where has the pass gone?\end{parts}\end{starproblem}
+\countproblems

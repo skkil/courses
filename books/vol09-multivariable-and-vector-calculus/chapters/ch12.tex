@@ -1,0 +1,475 @@
+\chapter{The Theorems of Stokes and Gauss}
+
+\begin{opening}
+Can you tell how much water a hidden spring adds by watching only the walls of the box?
+\end{opening}
+
+\bigpicture
+
+Yes, if the box is full of water and stays full. Measure how much water leaves through the six walls and how much comes in. Water can hardly be squeezed, so the difference must be what the spring adds. You learn how strong the spring is, though not where it sits.
+
+Now cut the box into many tiny boxes and do the same for each. What a tiny box gives off, divided by its volume, is the \emph{divergence} of the flow at that place. When you add up all the tiny boxes, every inner wall counts twice, once as an exit and once as an entrance, and cancels. Only the outer walls are left. This is the divergence theorem, which carries the name of Gauss: the sum of all sources inside equals the flow out through the walls.
+
+Rotation works in the same way. The circulation around a tiny loop, divided by its area, is a component of the \emph{curl}. Fill a surface with tiny loops, and every inner edge is walked twice in opposite directions. Only the outer edge is left. This is Stokes' theorem.
+
+With the two theorems, a statement about small pieces of space turns into one about whole regions, and back. That is how physicists write down the laws for flowing water, for heat, and in Volume~10 for electricity and magnetism.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=35mm](A)at(0,1.35){\textbf{Tiny box}\\outflow per volume:\\divergence $\nabla\cdot\vc F$};
+\node[mapbox,text width=40mm,fill=mbtint](B)at(5.4,1.35){\textbf{Divergence theorem}\\[2pt]$\iiint_E\nabla\cdot\vc F\,dV$\\[2pt]$=$ flux out of $E$};
+\node[mapbox,text width=35mm](C)at(0,-1.35){\textbf{Tiny loop}\\circulation per area:\\curl $\nabla\times\vc F$};
+\node[mapbox,text width=40mm,fill=mbtint](D)at(5.4,-1.35){\textbf{Stokes' theorem}\\[2pt]$\iint_S(\nabla\times\vc F)\cdot\vc n\,dS$\\[2pt]$=$ circulation around the edge};
+\node[mapbox,text width=32mm](E)at(10.9,1.35){\textbf{Balance}\\water, charge, heat: conservation laws};
+\node[mapbox,text width=32mm](F)at(10.9,-1.35){\textbf{Two model fields}\\a point source\\and a wire};
+\draw[maparrow](A)--node[above,black]{add}(B);\draw[maparrow](C)--node[above,black]{add}(D);
+\draw[maparrow](B)--(E);\draw[maparrow](D)--(F);\draw[maparrow](B.south east)--(F.north west);
+\end{tikzpicture}
+\caption{From small to large: inner walls and inner edges cancel, the boundary stays.}\label{fig:912map}
+\end{figure}
+
+\section{Divergence as a source}
+
+\keyidea{The divergence of a field at a point is the net outflow from a tiny box around it, per unit of volume. In coordinates it is $P_x+Q_y+R_z$.}
+
+Let $E$ be a solid and $\partial E$ its closed surface. In this chapter the unit normal $\vc n$ on $\partial E$ \emph{always points outward}. If water flows with the velocity $\vc v$, then the flux $\iint_{\partial E}\vc v\cdot\vc n\,dS$ (Chapter~11) is the volume that leaves $E$ per second, minus the volume that comes in.
+
+\begin{example}{The hidden spring}\label{ex:912spring}
+A box of water in a lake is 2~m long (east), 1~m wide (north) and 1~m high. On each wall, flow meters show the average of $\vc v\cdot\vc n$ in mm/s: west $-6.0$, east $8.5$, south $-1.2$, north $1.9$, bottom $0$, top $0.8$. Is there a spring inside?
+
+\solution
+\step{Flux through each pair} The west and east walls have 1~m$^2$ each, the other four 2~m$^2$. In liters per second, $(-6.0+8.5)\cdot1=2.5$, $\ (-1.2+1.9)\cdot2=1.4$ and $(0+0.8)\cdot2=1.6$.
+
+\step{Balance} In total 5.5 liters per second more leave than enter. The box stays full, so a spring adds them. That is 2.75~L/s for each cubic meter, on average.
+\end{example}
+
+To learn about one place, let the box shrink.
+
+\begin{definition}{Divergence}\label{def:912div}
+Let $\vc F=(P,Q,R)$ have continuous partial derivatives near the point $\vc a$. The \term{divergence} of $\vc F$ at $\vc a$ is the number
+\[\nabla\cdot\vc F(\vc a)=\lim\frac1{V(E)}\iint_{\partial E}\vc F\cdot\vc n\,dS,\]
+where $E$ runs through boxes that contain $\vc a$, with edges parallel to the axes, and the longest edge goes to 0. It is also written $\operatorname{div}\vc F$.
+\end{definition}
+
+\begin{theorem}{Divergence in coordinates}\label{thm:912div}
+For every box $E$ as in the definition, inside the region where the partial derivatives are continuous,
+\[\iint_{\partial E}\vc F\cdot\vc n\,dS=\iiint_E\left(P_x+Q_y+R_z\right)dV.\qquad\text{So}\qquad\nabla\cdot\vc F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}.\]
+\end{theorem}
+\begin{proof}
+On the two walls $x=x_0$ and $x=x_1$ the normals are $-\vc i$ and $\vc i$, so only $P$ counts there. Together they give, by the fundamental theorem of calculus,
+\[\iint\bigl(P(x_1,y,z)-P(x_0,y,z)\bigr)\,dy\,dz=\iint\int_{x_0}^{x_1}P_x\,dx\,dy\,dz=\iiint_EP_x\,dV.\]
+The other two pairs give $Q_y$ and $R_z$ in the same way. Now divide by $V(E)$. The right side is the average of a continuous function over a box that shrinks to $\vc a$, so it goes to the value at $\vc a$.
+\end{proof}
+
+The notation treats $\nabla=\bigl(\frac\partial{\partial x},\frac\partial{\partial y},\frac\partial{\partial z}\bigr)$ like a vector in a dot product. For $\vc F=(x^2,\,xy,\,3z)$ you get $2x+x+3=3x+3$. Where the divergence is positive (as in Figure~\ref{fig:912flows}, left) there is a \term{source}, where it is negative a \term{sink}. A field with $\nabla\cdot\vc F=0$ everywhere is called \term[source-free field]{source-free}. Every magnetic field is one.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\foreach\n/\fx/\fy/\ta/\tb in{0/{\x}/{\y}/{$(x,\,y,\,0)$}/{divergence 2, curl 0},1/{-\y}/{\x}/{$(-y,\,x,\,0)$}/{divergence 0, curl $2\vc k$},2/{0}/{0.55*\x+0.88}/{$(0,\,1.6+x,\,0)$}/{divergence 0, curl $\vc k$},3/{\x}/{-\y}/{$(x,\,-y,\,0)$}/{divergence 0, curl 0}}{
+\begin{scope}[xshift=\n*38mm]
+\draw[black!30](-1.6,-1.6)rectangle(1.6,1.6);
+\foreach\x in{-1.2,-0.6,0,0.6,1.2}\foreach\y in{-1.2,-0.6,0,0.6,1.2}{
+\pgfmathsetmacro\ax{0.36*(\fx)}\pgfmathsetmacro\ay{0.36*(\fy)}\pgfmathsetmacro\len{abs(\ax)+abs(\ay)}
+\ifdim\len pt<0.02pt\fill[mbblue](\x,\y)circle(1pt);\else\draw[-{Latex[length=1.5mm]},mbblue,line width=0.7pt](\x-\ax/2,\y-\ay/2)--(\x+\ax/2,\y+\ay/2);\fi}
+\node[anchor=north]at(0,-1.65){\ta};\node[anchor=north,font=\footnotesize]at(0,-2.15){\tb};
+\end{scope}}
+\end{tikzpicture}
+\caption{Four flows, seen from above. In the third one all water moves straight ahead. Still a floating cork turns, because its right side is pushed more than its left side.}\label{fig:912flows}
+\end{figure}
+
+\quickq{Find the divergence of $\vc F=(xy,\,yz,\,zx)$ at $(1,2,3)$.}
+
+\section{Curl as rotation}
+
+\keyidea{The curl is a vector. Its component along a direction is the circulation around a tiny loop facing that way, per unit of area. In a flow it is twice the angular velocity of a small cork.}
+
+In the plane, the circulation around a small rectangle is $Q_x-P_y$ per unit of area (Chapter~10). In space a loop can face in any direction $\vc n$. It is walked counterclockwise as seen from the tip of $\vc n$: your right thumb points along $\vc n$, and the fingers show the way.
+
+\begin{definition}{Curl}\label{def:912curl}
+Let $\vc F$ have continuous partial derivatives near $\vc a$. The \term{curl} of $\vc F$ at $\vc a$ is the vector $\nabla\times\vc F(\vc a)$ whose component along each unit vector $\vc n$ is
+\[(\nabla\times\vc F)(\vc a)\cdot\vc n=\lim\frac1{A(C)}\oint_C\vc F\cdot d\vc r.\]
+Here $C$ runs through the edges of rectangles with the area $A(C)$ that contain $\vc a$ and are perpendicular to $\vc n$, and the longest side goes to 0. It is also written $\operatorname{curl}\vc F$.
+\end{definition}
+
+It isn't clear that one vector can serve all directions at once. The next theorem shows it.
+
+\begin{theorem}{Curl in coordinates}\label{thm:912curl}
+Let $\vc F=(P,Q,R)$ have continuous partial derivatives on an open region, and let
+\[\nabla\times\vc F=\left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z},\ \ \frac{\partial P}{\partial z}-\frac{\partial R}{\partial x},\ \ \frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right).\]
+Write $\vc F_{\vc p}=p_1\vc F_x+p_2\vc F_y+p_3\vc F_z$ for the rate at which $\vc F$ changes if you move with the velocity $\vc p$. Then
+\[\vc F_{\vc p}\cdot\vc q-\vc F_{\vc q}\cdot\vc p=(\nabla\times\vc F)\cdot(\vc p\times\vc q)\qquad\text{for all vectors }\vc p,\vc q,\]
+and this vector $\nabla\times\vc F$ satisfies Definition~\ref{def:912curl}.
+\end{theorem}
+\begin{proof}
+Both sides of the second formula are linear in $\vc p$ and in $\vc q$, and both change their sign if you exchange $\vc p$ and $\vc q$. So it is enough to test pairs of axis directions. For $\vc p=\vc i$, $\vc q=\vc j$ the left side is $\vc F_x\cdot\vc j-\vc F_y\cdot\vc i=Q_x-P_y$, and the right side is $(\nabla\times\vc F)\cdot\vc k$, the same. The pairs $\vc j,\vc k$ and $\vc k,\vc i$ work alike.
+
+Now take a rectangle with sides along the unit vectors $\vc p$ and $\vc q$, where $\vc p\times\vc q=\vc n$. Use the lengths $s$ and $t$ along the sides as coordinates in its plane. There Green's theorem (Chapter~10) holds for the components $\vc F\cdot\vc p$ and $\vc F\cdot\vc q$:
+\[\oint_C\vc F\cdot d\vc r=\iint\left(\frac{\partial(\vc F\cdot\vc q)}{\partial s}-\frac{\partial(\vc F\cdot\vc p)}{\partial t}\right)ds\,dt=\iint(\vc F_{\vc p}\cdot\vc q-\vc F_{\vc q}\cdot\vc p)\,ds\,dt=\iint(\nabla\times\vc F)\cdot\vc n\,dA.\]
+Divide by the area and let the rectangle shrink.
+\end{proof}
+
+The formula has the pattern of the cross product (Volume~4, Chapter~10), with $\nabla$ as the first vector. In flat flows like those of Figure~\ref{fig:912flows} only the third component can differ from 0.
+
+\begin{example}{How fast does a cork spin}\label{ex:912cork}
+Find the curl of (a) water that turns like a solid body with the angular velocity $\boldsymbol\omega$, (b) a river with $\vc v=(0,\,v_0+sx,\,0)$.
+
+\solution
+\step{(a) Turning water} Choose the $z$-axis along $\boldsymbol\omega$. Then $\vc v=\boldsymbol\omega\times\vc r=(-\omega y,\,\omega x,\,0)$ and $\nabla\times\vc v=(0,0,2\omega)$. So the curl is $2\boldsymbol\omega$ everywhere, also far from the axis.
+
+\step{(b) The river} $\nabla\times\vc v=(0,0,s)$. A line across the cork turns with the angular speed $s$, and a line pointing downstream doesn't turn. The cork takes the average $\frac s2$, again half of the curl.
+\end{example}
+
+\begin{mistake}
+Judging a field by the look of its arrows. Arrows that spread out don't prove that $\nabla\cdot\vc F>0$, since they may get shorter at the same time. The river is straight and has a curl. Around a wire the field lines are circles, and the curl outside the wire is $\vc0$ (Section~\ref{sec:912point}).
+\end{mistake}
+
+Gradient, curl, divergence: two of them in a row, in this order, always give 0.
+
+\begin{theorem}{Two identities}\label{thm:912id}\index{curl!of a gradient}\index{divergence!of a curl}
+If $f$ and $\vc F$ have continuous second partial derivatives, then
+\[\nabla\times(\nabla f)=\vc0\qquad\text{and}\qquad\nabla\cdot(\nabla\times\vc F)=0.\]
+\end{theorem}
+\begin{proof}
+The third component of $\nabla\times(\nabla f)$ is $(f_y)_x-(f_x)_y$, and mixed partials are equal (Chapter~3). The other two are alike. For the second identity,
+\[(R_y-Q_z)_x+(P_z-R_x)_y+(Q_x-P_y)_z=(R_{yx}-R_{xy})+(P_{zy}-P_{yz})+(Q_{xz}-Q_{zx})=0.\qedhere\]
+\end{proof}
+
+The third combination isn't 0 in general: $\nabla\cdot(\nabla f)=f_{xx}+f_{yy}+f_{zz}$. It is called the \term{Laplacian} of $f$, written $\nabla^2f$. For products, $\nabla\cdot(f\vc F)=\nabla f\cdot\vc F+f\,\nabla\cdot\vc F$ and $\nabla\times(f\vc F)=\nabla f\times\vc F+f\,\nabla\times\vc F$, both from the product rule.
+
+\quickq{Find $\nabla\times\vc F$ for $\vc F=(0,\,xz,\,0)$ at $(1,2,3)$.}
+
+\section{Stokes' theorem}
+
+\keyidea{Add up the rotation on a surface, and what you get is the circulation around its edge.}
+
+A surface $S$ with an edge can be a disk, a bowl or a sail. We write $\partial S$ for the edge. It may consist of several closed curves, such as the two rims of a tube. Let $S$ be oriented by a unit normal $\vc n$. Then $\partial S$ has a \emph{positive direction} (Chapter~11): walk with your head in the direction of $\vc n$ and with the surface on your left.
+
+\begin{theorem}{Stokes' theorem}\label{thm:912stokes}\index{Stokes' theorem}
+Let $S$ be a bounded, oriented surface made of finitely many smooth pieces whose parametrizations have continuous second partial derivatives, and take its edge $\partial S$ in the positive direction. Let $\vc F$ have continuous partial derivatives on an open region that contains $S$ and its edge. Then
+\[\iint_S(\nabla\times\vc F)\cdot\vc n\,dS=\oint_{\partial S}\vc F\cdot d\vc r.\]
+\end{theorem}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,declare function={SX(\u,\v)=4.3*\u+0.7*\v;SY(\u,\v)=1.9*\v+0.75*sin(180*\u)*(0.45+0.55*\v)-0.25*\u;}]
+\draw[draw=none,fill=mbtint]plot[domain=0:1]({SX(\x,0)},{SY(\x,0)})--plot[domain=0:1]({SX(1,\x)},{SY(1,\x)})--plot[domain=1:0]({SX(\x,1)},{SY(\x,1)})--plot[domain=1:0]({SX(0,\x)},{SY(0,\x)})--cycle;
+\foreach\k in{0.2,0.4,0.6,0.8}\draw[mbmid,line width=0.7pt]plot[domain=0:1]({SX(\k,\x)},{SY(\k,\x)});
+\foreach\k in{0.333,0.667}\draw[mbmid,line width=0.7pt]plot[domain=0:1]({SX(\x,\k)},{SY(\x,\k)});
+\foreach\a in{0.1,0.3,0.5,0.7,0.9}\foreach\b in{0.167,0.5,0.833}\draw[-{Latex[length=1.1mm]},black,line width=0.5pt]plot[domain=-60:240,samples=25]({SX(\a+0.055*cos(\x),\b+0.1*sin(\x))},{SY(\a+0.055*cos(\x),\b+0.1*sin(\x))});
+\draw[main,line width=1.6pt]plot[domain=0:1]({SX(\x,0)},{SY(\x,0)})--plot[domain=0:1]({SX(1,\x)},{SY(1,\x)})--plot[domain=1:0]({SX(\x,1)},{SY(\x,1)})--plot[domain=1:0]({SX(0,\x)},{SY(0,\x)})--cycle;
+\draw[-{Latex[length=2.8mm]},mbblue,line width=1.6pt]({SX(0.7,0)},{SY(0.7,0)})--({SX(0.76,0)},{SY(0.76,0)});
+\draw[-{Latex[length=2.8mm]},mbblue,line width=1.6pt]({SX(0.3,1)},{SY(0.3,1)})--({SX(0.24,1)},{SY(0.24,1)});
+\draw[-latex,line width=1.4pt,mbblue]({SX(0.6,0.667)},{SY(0.6,0.667)})--++(0.35,1.35)node[anchor=west]{$\vc n$};
+\node[anchor=north]at(2.2,0.1){$\partial S$};\node[anchor=west]at(5.1,1.0){$S$};
+\end{tikzpicture}\hspace{12mm}
+\begin{tikzpicture}[fig]
+\draw[shape fill](0,0)rectangle(2,1.8);\draw[shape fill](2,0)rectangle(4,1.8);
+\foreach\s in{0,2}{\draw[-latex,line width=0.9pt,black](\s+0.35,0.18)--(\s+1.65,0.18);\draw[-latex,line width=0.9pt,black](\s+1.65,1.62)--(\s+0.35,1.62);\draw[-latex,line width=0.9pt,black](\s+1.82,0.35)--(\s+1.82,1.45);\draw[-latex,line width=0.9pt,black](\s+0.18,1.45)--(\s+0.18,0.35);}
+\node at(1,0.9){1};\node at(3,0.9){2};
+\node[anchor=north,align=center]at(2,-0.15){common side: once up,\\once down};
+\end{tikzpicture}
+\caption{Small loops on a surface. On a common side their contributions cancel.}\label{fig:912stokes}
+\end{figure}
+
+\begin{proof}
+\emph{One piece.} Let $S$ be given by $\vc r(u,v)$ on a region $D$ for which we have Green's theorem, and let $\vc r_u\times\vc r_v$ have the direction of $\vc n$. If $(u,v)$ runs around $D$ counterclockwise, $\vc r(u,v)$ runs along $\partial S$ in the right direction. (On a tube or a sphere two sides of $D$ land on the same curve in $S$. They are walked in opposite directions and cancel, and a side that lands on one point gives 0.) Along the way $d\vc r=\vc r_u\,du+\vc r_v\,dv$. So Green's theorem in the $uv$-plane gives
+\[\oint_{\partial S}\vc F\cdot d\vc r=\oint_{\partial D}(\vc F\cdot\vc r_u)\,du+(\vc F\cdot\vc r_v)\,dv=\iint_D\bigl((\vc F\cdot\vc r_v)_u-(\vc F\cdot\vc r_u)_v\bigr)\,du\,dv.\]
+By the product rule the bracket is $\vc F_u\cdot\vc r_v+\vc F\cdot\vc r_{vu}-\vc F_v\cdot\vc r_u-\vc F\cdot\vc r_{uv}$, and the terms with $\vc r_{uv}=\vc r_{vu}$ cancel. If $u$ changes, the point moves with the velocity $\vc r_u$, so $\vc F_u$ is the rate $\vc F_{\vc p}$ for $\vc p=\vc r_u$, and the same for $v$. By Theorem~\ref{thm:912curl} the rest is $(\nabla\times\vc F)\cdot(\vc r_u\times\vc r_v)$, and its integral over $D$ is the flux of $\nabla\times\vc F$ through $S$.
+
+\emph{Several pieces.} Add the formula for all pieces. If two pieces meet along a curve, the edge of one runs there in the opposite direction to the edge of the other, because $\vc n$ passes continuously from one to the other. These line integrals cancel, and only $\partial S$ is left. (On a box, choose the normals of the walls so that the common edges cancel.)
+\end{proof}
+
+For a flat $S$ in the $xy$-plane with $\vc n=\vc k$ this is Green's theorem. A closed surface, like a sphere, has no edge, so the flux of a curl through it is 0. And if two surfaces have the same edge, the same flux of $\nabla\times\vc F$ goes through both. You may choose the simpler one.
+
+\begin{example}{A net with a complicated shape}\label{ex:912net}
+Let $\vc F=(-y,\ x+z^2,\ xz)$. Find the flux of $\nabla\times\vc F$ upward through the part of the dome $z=4-x^2-y^2$ above the $xy$-plane.
+
+\solution
+\step{Edge} It is the circle $x^2+y^2=4$, $z=0$. The normal points up, so we walk counterclockwise as seen from above. There $\vc F=(-y,x,0)$ has the length 2 and points along the circle. So the circulation is $2\cdot4\pi=8\pi$, and this is the flux.
+
+\checkit $\nabla\times\vc F=(-2z,\,-z,\,2)$. Through the flat disk with this edge also flows $2\cdot4\pi$.
+\end{example}
+
+\begin{example}{A simple tornado}\label{ex:912tornado}\index{tornado}\index{vorticity}
+In a rough model of a tornado the air inside the radius $R=150$~m turns like a solid body, with 60~m/s at $r=R$. Outside there is no curl. How strong is the wind at $r=600$~m?
+
+\solution
+\step{Inside} $\omega=\frac{60}{150}=0.4$ per second, so $\nabla\times\vc v$, called the \emph{vorticity}, is 0.8 per second.
+
+\step{Stokes on a disk of radius 600~m} Only the core counts: $2\pi\cdot600\,v=0.8\cdot\pi\cdot150^2$, so $v=15$~m/s. All circles outside have the same circulation, and the wind falls off like $\frac1r$.
+\end{example}
+
+\textbf{Curl and potential.}\index{potential!test in space} Stokes' theorem gives the reason, still missing, for the test in Chapter~9: \emph{on an open, simply connected region of space, $\vc F$ has a potential exactly if} $\nabla\times\vc F=\vc0$. A gradient has no curl. For the other direction, shrink a closed curve $C$ to a point inside the region. On its way it sweeps out a surface with the edge $C$, and Stokes' theorem gives $\oint_C\vc F\cdot d\vc r=0$. (The surface may cut through itself. The proof above still works, because it uses only $u$ and $v$.) If all these integrals are 0, there is a potential by Chapter~9.
+
+\quickq{Find the circulation of $\vc F=(-y,\,x,\,5z)$ around the circle $x^2+y^2=9$, $z=1$, counterclockwise as seen from above.}
+
+\section{The divergence theorem}
+
+\keyidea{Add up all the sources in a solid, and what you get is the flux out through its surface.}
+
+\begin{theorem}{Divergence theorem (Gauss)}\label{thm:912gauss}\index{divergence theorem}\index{Gauss's theorem|see{divergence theorem}}
+Let $E$ be a bounded solid whose surface $\partial E$ consists of finitely many smooth pieces, with $\vc n$ pointing outward. Let $\vc F$ have continuous partial derivatives on an open region that contains $E$ and its surface. Then
+\[\iiint_E\nabla\cdot\vc F\,dV=\iint_{\partial E}\vc F\cdot\vc n\,dS.\]
+\end{theorem}
+\begin{proof}
+\emph{Simple solids.} Let $E$ lie between two graphs, $g_1(x,y)\le z\le g_2(x,y)$, above a region $D$ of the $xy$-plane. We look at the part with $R$ alone. On the side walls $\vc n$ is horizontal, so $R\,\vc k\cdot\vc n=0$. On the top, $\vc k\cdot\vc n\,dS=dx\,dy$, and on the bottom, where $\vc n$ points down, it is $-dx\,dy$ (Chapter~11). Hence
+\[\iint_{\partial E}R\,\vc k\cdot\vc n\,dS=\iint_D\bigl(R(x,y,g_2)-R(x,y,g_1)\bigr)\,dx\,dy=\iint_D\int_{g_1}^{g_2}R_z\,dz\,dx\,dy=\iiint_ER_z\,dV.\]
+If $E$ also lies between two graphs in the $x$- and in the $y$-direction, as a ball or a box does, the parts with $P$ and $Q$ work alike.
+
+\emph{Gluing.} Cut a more complicated solid into simple ones, and add. On each cut the two outward normals are opposite, so the two fluxes cancel (Figure~\ref{fig:912gauss}). What is left is $\partial E$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[-latex](-0.3,-0.55)--(4.6,-0.55)node[anchor=west]{$x,y$};
+\draw[main,fill=mbtint](0.4,0.8)to[out=-55,in=180](2.1,0.15)to[out=0,in=-125](3.9,0.8)--(3.9,1.7)to[out=125,in=0](2.1,2.55)to[out=180,in=55](0.4,1.7)--cycle;
+\draw[fill=mbmid!60,draw=mbblue](1.95,0.15)rectangle(2.25,2.55);
+\draw[-latex,line width=1.3pt,mbblue](3.05,2.33)--++(0.33,0.75)node[anchor=west]{$\vc n$};\draw[-latex,line width=1.3pt,mbblue](3.05,0.33)--++(0.28,-0.68)node[anchor=west,yshift=1mm]{$\vc n$};
+\draw[-latex,line width=1.3pt,mbblue](3.9,1.25)--++(0.7,0)node[anchor=west]{$\vc n$};
+\node[anchor=south]at(1.6,2.6){$z=g_2$};\node[anchor=north east]at(1.0,0.36){$z=g_1$};
+\draw[line width=2pt,black!60](0.4,-0.55)--(3.9,-0.55);\node[anchor=north]at(2.1,-0.6){$D$};
+\end{scope}
+\begin{scope}[xshift=7.2cm,yshift=0.1cm]
+\draw[main,fill=mbtint](0,0.9)to[out=90,in=170](1.5,2.3)to[out=-10,in=170](3.0,1.9)to[out=-10,in=90](4.8,1.1)to[out=-90,in=10](3.4,0)to[out=190,in=10](1.7,0.2)to[out=190,in=-90](0,0.9)--cycle;
+\draw[line width=1.2pt,black](2.4,2.02)--(2.4,0.08);
+\draw[-latex,line width=1.2pt,black](2.4,1.42)--++(0.75,0)node[anchor=west]{$\vc n_1$};\draw[-latex,line width=1.2pt,black](2.4,0.72)--++(-0.75,0)node[anchor=east]{$\vc n_2$};
+\node at(0.85,1.5){$E_1$};\node at(4.15,0.8){$E_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a solid between two graphs. Right: opposite outward normals on a cut.}\label{fig:912gauss}
+\end{figure}
+
+If a solid has a hollow space inside, its wall belongs to $\partial E$, and there $\vc n$ points \emph{into} the hollow, out of the material. Volume~54, Chapter~7 has a proof for all shapes at once.
+
+For example, $\vc F=(xy^2,\,yz^2,\,zx^2)$ has the divergence $y^2+z^2+x^2=r^2$, where $r$ is the distance from the origin. Its flux out of the sphere $r=a$ is therefore $\int_0^ar^2\cdot4\pi r^2\,dr=\frac45\pi a^5$. (From here on we need the letter $\rho$ for a density.)
+
+The boxes in Definition~\ref{def:912div} were only convenient. For balls or other solids that shrink to $\vc a$ the flux per volume is an average of $\nabla\cdot\vc F$ too, with the same limit.
+
+The fields $(p,0,0)$, $(0,p,0)$ and $(0,0,p)$, with a function $p$, give the three components of
+\begin{equation}\label{eq:912grad}\iint_{\partial E}p\,\vc n\,dS=\iiint_E\nabla p\,dV.\end{equation}
+
+\begin{example}{Archimedes for every shape}\index{Archimedes' principle}
+A body $E$ of any shape is under water. The pressure at the height $z$ is $p=p_0-\rho gz$, with $z=0$ at the surface of the water. Find the total force of the water on the body.
+
+\solution
+The water pushes against the normal, with $-p\,\vc n\,dS$ on each small piece. By (\ref{eq:912grad}) the sum is $-\iint_{\partial E}p\,\vc n\,dS=-\iiint_E\nabla p\,dV$. The formula for $p$ makes sense inside the body too, though no water is there, and $\nabla p=(0,0,-\rho g)$. So the force is $\rho gV\,\vc k$: straight up, and as large as the weight of the displaced water.
+\end{example}
+
+\quickq{Find the flux of $\vc F=(x+e^z,\ 2y,\ \sin x-z)$ out of a ball with the radius 3.}
+
+\section{Conservation laws}
+
+\keyidea{If something is neither made nor destroyed, its amount in a region falls exactly by what flows out. Written for one point, this is $\frac{\partial\rho}{\partial t}+\nabla\cdot\vc J=0$.}
+
+For water, electric charge, energy or cars on a road, the amount in a region changes only if something crosses the border, or if there is a source. The \emph{density} $\rho(\vc r,t)$ is the amount per volume. The \term{flux density} $\vc J(\vc r,t)$ points along the flow, and $\vc J\cdot\vc n$ is the amount that crosses a surface per area and per time. If the stuff moves with the velocity $\vc v$, then $\vc J=\rho\vc v$. Sources make the amount $s$ per volume and per time.
+
+\begin{theorem}{Continuity equation}\label{thm:912cont}\index{continuity equation}\index{conservation law}
+Let $\rho$ and $\vc J$ have continuous partial derivatives and let $s$ be continuous. The balance
+\[\frac d{dt}\iiint_E\rho\,dV=-\iint_{\partial E}\vc J\cdot\vc n\,dS+\iiint_Es\,dV\]
+holds at all times for every ball $E$ in a region exactly if $\displaystyle\ \frac{\partial\rho}{\partial t}+\nabla\cdot\vc J=s\ $ at every point of the region.
+\end{theorem}
+\begin{proof}
+For a fixed $E$ the time derivative may go under the integral, because $\rho_t$ is continuous, and Theorem~\ref{thm:912gauss} rewrites the flux. So the balance says $\iiint_Eh\,dV=0$ with $h=\rho_t+\nabla\cdot\vc J-s$. If $h=0$ everywhere, this is true for every $E$. If $h$ were positive at some point, it would be positive on a small ball around it, since it is continuous, and this ball would break the balance. The same goes for negative $h$.
+\end{proof}
+
+For water $\rho$ is nearly constant. Then $\vc J=\rho\vc v$ and $s=0$ leave $\nabla\cdot\vc v=0$. That is the exact form of ``water can hardly be squeezed''. With a spring, $\nabla\cdot\vc v$ is what it adds per volume and time.
+
+For heat, a material of density $\rho$ and specific heat $c$ needs the energy $c\rho$ per volume and per degree (Volume~5, Chapter~9). So its energy density changes at the rate $c\rho\,u_t$, where $u(x,y,z,t)$ is the temperature. By Fourier's law, an experimental law which for a flat wall is $\frac PA=\frac{\lambda\,\Delta T}d$ from Volume~5, heat flows \emph{against the gradient},\index{Fourier's law}\index{thermal conductivity}
+\[\vc J=-\lambda\,\nabla u\quad\text{in W/m}^2,\qquad\text{with the thermal conductivity }\lambda>0\text{ of the material.}\]
+
+\begin{theorem}{Heat equation}\label{thm:912heat}\index{heat equation!derived}
+Let heat flow by this law in a material at rest with constant $c$, $\rho$ and $\lambda$, and let it be made at the rate $s$ per volume. Then
+\[u_t=\kappa\,\nabla^2u+\frac s{c\rho}\qquad\text{with}\quad\kappa=\frac\lambda{c\rho}.\]
+\end{theorem}
+\begin{proof}
+The continuity equation for energy is $c\rho\,u_t+\nabla\cdot(-\lambda\nabla u)=s$. Divide by $c\rho$.
+\end{proof}
+
+In a rod $u$ depends only on $x$ and $t$, and without sources you get $u_t=\kappa u_{xx}$ from Chapter~3. If nothing changes any more, Laplace's equation $\nabla^2u=0$ is left. The \term{thermal diffusivity} $\kappa$ has the unit m$^2$/s. To spread over the distance $L$, heat needs a time of the order of $\frac{L^2}\kappa$.
+
+\begin{example}{Will this spot get warmer}
+An iron plate ($\kappa=0.23$~cm$^2$/s) has at some moment the temperature $u=50+0.2x^2-0.1y^2$ in $\dg$C, with $x,y$ in cm. What happens at the origin?
+
+\solution
+$\nabla^2u=0.4-0.2=0.2$ degrees per cm$^2$, so $u_t=0.23\cdot0.2=0.046$ degrees per second. It gets warmer. More heat arrives along the $x$-axis, where the neighbors are warmer, than leaves along the $y$-axis.
+\end{example}
+
+\quickq{Water flows steadily through a pipe that narrows from 6~cm$^2$ to 2~cm$^2$. In the wide part its average speed is 0.5~m/s. How fast is it in the narrow part, and why?}
+
+\section{Fields of points and wires}\label{sec:912point}
+
+\keyidea{Away from a point source the divergence is 0, and still the same flux goes through every closed surface around it. Away from a wire the curl is $\vc0$, and still every loop around it has the same circulation.}
+
+Let a point source at the origin pour out $q$ cubic meters of water per second, evenly in all directions. Then the speed at the distance $r$ is $\frac q{4\pi r^2}$, so $\vc v=\frac q{4\pi}\,\frac{\vc r}{r^3}$. The electric field of a point charge and the gravity of a point mass have the same form.
+
+\begin{theorem}{The field of a point}\label{thm:912point}\index{inverse-square field}\index{point source}\index{flux!of a point source}
+Let $\vc F=\frac{\vc r}{r^3}$ with $r=|\vc r|>0$. It is defined everywhere except at the origin.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item For $r>0$ we have $\nabla\cdot\vc F=0$, $\ \nabla\times\vc F=\vc0$ and $\vc F=\nabla\left(-\frac1r\right)$.
+\item Let $E$ be a solid as in Theorem~\ref{thm:912gauss} whose surface doesn't pass through the origin. The flux $\iint_{\partial E}\vc F\cdot\vc n\,dS$ is $4\pi$ if the origin is inside $E$, and 0 if it is outside.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The gradient of $-\frac1r$ was calculated in Chapter~4, and a gradient has no curl. For the divergence, $\frac{\partial r}{\partial x}=\frac xr$ gives
+\[\frac\partial{\partial x}\frac x{r^3}=\frac1{r^3}-\frac{3x^2}{r^5},\qquad\text{and the sum of all three is}\qquad\frac3{r^3}-\frac{3(x^2+y^2+z^2)}{r^5}=0.\]
+
+If the origin is outside $E$, the divergence theorem gives 0. If it is inside, the theorem \emph{may not be used} on $E$, because $\vc F$ has no value at the origin. So cut out a small ball $B$ with the radius $\varepsilon$ around it (Figure~\ref{fig:912point}, left). On the rest $\vc F$ is smooth with divergence 0. The total flux out of the rest is 0, so what leaves through $\partial E$ is exactly what comes in from $B$. On the small sphere $\vc F\cdot\frac{\vc r}\varepsilon=\frac1{\varepsilon^2}$, and its area is $4\pi\varepsilon^2$. The product is $4\pi$ for every $\varepsilon$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[main,fill=mbtint](-2.2,0.1)to[out=90,in=170](-0.5,1.75)to[out=-10,in=150](1.0,1.35)to[out=-30,in=90](2.3,0)to[out=-90,in=0](0.6,-1.5)to[out=180,in=-90](-2.2,0.1)--cycle;
+\foreach\a in{0,45,...,315}{\draw[-latex,line width=1pt,mbblue](\a:0.5)--(\a:1.12);\draw[-latex,line width=0.7pt,mbblue](\a+22.5:1.05)--(\a+22.5:1.4);}
+\draw[line width=1.1pt,fill=white](0,0)circle(0.5);\fill(0,0)circle(1.7pt);\node[font=\footnotesize,inner sep=0pt]at(0.2,-0.2){$B$};
+\node at(-1.65,0.75){$E$};\node[anchor=north]at(0.3,-1.6){flux $4\pi$};
+\draw[main,fill=mbtint,rotate around={-25:(3.55,1.0)}](3.55,1.0)ellipse(0.5 and 0.8);\node[anchor=north,align=center]at(3.65,0.1){flux 0};
+\end{scope}
+\begin{scope}[xshift=7.7cm]
+\foreach\r in{0.6,1.1}\draw[black!30](0,0)circle(\r);
+\foreach\a in{0,45,...,315}{\pgfmathsetmacro\q{0.3}\draw[-latex,line width=0.8pt,black!60](\a:0.6)--++(\a+90:0.62);\draw[-latex,line width=0.7pt,black!60](\a+22.5:1.1)--++(\a+112.5:0.38);}
+\draw[line width=1pt,fill=white](0,0)circle(0.17);\fill(0,0)circle(1.6pt);
+\draw[main,line width=1.5pt,postaction={decorate,decoration={markings,mark=at position 0.13 with{\arrow{Latex[length=2.6mm]}},mark=at position 0.62 with{\arrow{Latex[length=2.6mm]}}}}](2.05,0.2)to[out=90,in=0](0.3,1.75)to[out=180,in=90](-1.9,0.3)to[out=-90,in=180](-0.4,-1.45)to[out=0,in=-90](2.05,0.2)--cycle;
+\node[anchor=north]at(0.1,-1.6){circulation $2\pi$};
+\draw[main,line width=1.5pt,postaction={decorate,decoration={markings,mark=at position 0.3 with{\fill[mbblue](1.4mm,0)--(-1.2mm,1.15mm)--(-1.2mm,-1.15mm)--cycle;}}}](3.3,1.0)circle(0.65);\node[anchor=north,align=center]at(3.35,0.1){circulation 0};
+\end{scope}
+\end{tikzpicture}
+\caption{A point source with a small ball $B$ cut out, and a wire seen from above.}\label{fig:912point}
+\end{figure}
+
+The divergence is 0 all over the field, and the flux isn't 0, because the whole source sits in the one point that is missing. Volume~14, Chapter~12 describes it with a ``delta function''.
+
+Fields add. So for several charges $Q_1,Q_2,\dots$ with $\vc E=\frac{Q}{4\pi\varepsilon_0}\frac{\vc r}{r^3}$ for each one (measured from its own place), the flux out of a closed surface is $\frac1{\varepsilon_0}$ times the total charge \emph{inside}, wherever the charges sit. Volume~10, Chapter~2 builds on this sentence. If the charge is spread with the density $\rho$, the flux is $\iiint_E\frac\rho{\varepsilon_0}\,dV$ for every $E$, and so $\nabla\cdot\vc E=\frac\rho{\varepsilon_0}$ at every point.
+
+\begin{example}{Gravity inside a planet}\label{ex:912planet}\index{gravity!inside a planet}
+A point mass $M$ has the field $\vc g=-GM\frac{\vc r}{r^3}$. Find $|\vc g|$ at the distance $r$ from the center of a ball whose density depends only on this distance.
+
+\solution
+Every piece of mass inside the sphere of radius $r$ adds $-4\pi G$ times its mass, every piece outside adds 0. In total $-4\pi G\,M(r)$, where $M(r)$ is the mass inside. By symmetry $\vc g$ points to the center and has the same size all over the sphere, so the flux is $-4\pi r^2\,|\vc g|$. Hence $|\vc g|=\frac{GM(r)}{r^2}$. This took an integral over zones in Volume~8, Chapter~8.
+\end{example}
+
+The second model field is the angle field of Chapter~9, now in space.
+
+\begin{theorem}{The field around a wire}\label{thm:912wire}\index{field around a wire}\index{circulation!around a wire}
+Let $\vc W=\frac1{x^2+y^2}\,(-y,\,x,\,0)$, with the size $\frac1d$ at the distance $d>0$ from the $z$-axis.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item Away from the axis, $\nabla\times\vc W=\vc0$ and $\nabla\cdot\vc W=0$.
+\item Let $C$ be a closed, piecewise smooth curve in space that doesn't meet the axis. Then $\oint_C\vc W\cdot d\vc r=2\pi w$. The winding number $w$ (Chapter~10) counts the turns around the axis, counterclockwise as seen from above.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+With $d^2=x^2+y^2$, both $\frac\partial{\partial x}\frac x{d^2}=\frac{y^2-x^2}{d^4}$ and $\frac\partial{\partial y}\frac{-y}{d^2}=\frac{y^2-x^2}{d^4}$, so $Q_x-P_y=0$. The other components are 0, since nothing depends on $z$ and $R=0$. In $P_x+Q_y$ the two terms $\pm\frac{2xy}{d^4}$ cancel.
+
+The motion in the $z$-direction adds nothing to $\vc W\cdot d\vc r$, so the circulation is that of the shadow of $C$ in the $xy$-plane. By Chapter~9 it is the angle through which this shadow turns around the origin, $2\pi w$.
+\end{proof}
+
+
+
+A long straight wire with the current $I$ along the $z$-axis has the magnetic field $\vc B=\frac{\mu_0I}{2\pi}\,\vc W$, with $\frac{\mu_0}{2\pi}\approx2\cdot10^{-7}$~T\,m/A. So $\oint_C\vc B\cdot d\vc r=\mu_0I$ for every loop that runs once around the wire, also for one that isn't flat. Volume~10, Chapter~7 makes a law out of this. A cord carries 8~A in one wire and 8~A back in the other. Around one wire the circulation is $1.0\cdot10^{-5}$~T\,m, around the whole cord 0.
+
+Space without a point is simply connected, so $\frac{\vc r}{r^3}$ has the potential $-\frac1r$. Space without a line isn't, and $\vc W$ has no potential there. The candidate would be the angle $\theta$, which grows by $2\pi$ in each round. But $\frac{\vc r}{r^3}$ is \emph{not a curl}, although its divergence is 0, because the flux of a curl out of a sphere is 0 and not $4\pi$. A field with divergence 0 in \emph{all} of space is a curl (Problem~22).
+
+\quickq{Find the flux of $\frac{\vc r}{r^3}$ outward through the upper half of the sphere $r=5$, and out of the whole sphere with the center $(3,0,0)$ and the radius 2.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+divergence & $\nabla\cdot\vc F=P_x+Q_y+R_z$, outflow per volume of a tiny box.\\[2pt]
+curl & $\nabla\times\vc F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y)$. Its component along $\vc n$ is the circulation per area. For a turning body it is $2\boldsymbol\omega$.\\[2pt]
+identities & $\nabla\times(\nabla f)=\vc0$, $\ \nabla\cdot(\nabla\times\vc F)=0$, $\ \nabla\cdot(\nabla f)=\nabla^2f$.\\[2pt]
+Stokes & $\iint_S(\nabla\times\vc F)\cdot\vc n\,dS=\oint_{\partial S}\vc F\cdot d\vc r$, with the surface on your left.\\[2pt]
+Gauss & $\iiint_E\nabla\cdot\vc F\,dV=\iint_{\partial E}\vc F\cdot\vc n\,dS$, with $\vc n$ outward. $\vc F$ must be smooth in all of $E$.\\[2pt]
+potential & On a simply connected region of space: $\nabla\times\vc F=\vc0$ exactly if $\vc F=\nabla f$.\\[2pt]
+conservation & $\rho_t+\nabla\cdot\vc J=s$. Heat: $\vc J=-\lambda\nabla u$, so $u_t=\kappa\nabla^2u$ with $\kappa=\frac\lambda{c\rho}$.\\[2pt]
+point and wire & Flux of $\frac{\vc r}{r^3}$ is $4\pi$ around the point. Circulation of $\frac{(-y,x,0)}{x^2+y^2}$ is $2\pi w$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find the divergence and the curl of each field. One of the fields has a potential. Find it.
+\begin{rowparts}\item $(x^2,\,xy,\,xz)$ \item $(yz,\,xz,\,xy)$ \item $(z-y,\,x,\,-x)$\end{rowparts}\end{problem}
+
+\begin{problem}A cube of water with the side 0.5~m has flow meters on its walls. They show the average of $\vc v\cdot\vc n$ in mm/s: $3.0$, $-4.2$, $1.6$, $-0.9$, $0.8$, $-0.7$.
+\begin{parts}\item Is there a spring or a drain inside, and how strong is it? What is the average divergence? \item Each meter may be wrong by 0.1~mm/s. Can you be sure of your answer in (a)?\end{parts}\end{problem}
+
+\begin{problem}Water in a bowl moves with $\vc v=(-3y,\,3x,\,0)$, in m/s with $x$ and $y$ in m.
+\begin{parts}\item Find the divergence and the curl. How fast does a small cork turn? \item Find the circulation around the circle $r=0.2$, $z=0$, once along the circle and once with Stokes' theorem.\end{parts}\end{problem}
+
+\begin{problem}Let $f$ be a function and $\vc F$ a vector field, both as smooth as you like. Which expressions make no sense, and which are always 0 or $\vc0$?
+\begin{rowparts}\item $\nabla\cdot(\nabla f)$ \item $\nabla(\nabla\cdot\vc F)$ \item $\nabla\times(\nabla\cdot\vc F)$ \item $\nabla\cdot(\nabla\times\vc F)$ \item $\nabla\times(\nabla f)$ \item $\nabla\times(\nabla\times\vc F)$\end{rowparts}\end{problem}
+
+\begin{problem}Find the flux of $\vc F=(2x,\,y,\,3z)$ out of
+\begin{rowparts}\item a cube, side 2 \item a ball, radius 1 \item a cylinder, radius 2, height 3\end{rowparts}
+Why didn't you need to know where these bodies are?\end{problem}
+
+\begin{problem}Let $\vc F=(-y,\,x,\,z^2)$. Find the flux of $\nabla\times\vc F$ through
+\begin{parts}\item the upper half of the sphere $x^2+y^2+z^2=4$, with $\vc n$ pointing away from the center, \item the lower half, with $\vc n$ pointing \emph{toward} the center, \item the whole sphere, with $\vc n$ outward.\end{parts}\end{problem}
+
+\begin{problem}True or false? The fields have continuous partial derivatives on the regions named.
+\begin{parts}\item If $\nabla\cdot\vc F=0$ in a ball, as much flows into the ball as out of it. \item If the flux of $\vc F$ out of a ball is 0, then $\nabla\cdot\vc F=0$ in the ball. \item If $\nabla\times\vc F=\vc0$ on a region, then $\oint_C\vc F\cdot d\vc r=0$ for every closed curve $C$ in it. \item The flux of $\nabla\times\vc F$ out of every ball is 0.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Air moves with $\vc v=(z^2,\,x^2,\,y^2)$, in m/s with coordinates in m. A small ring with an area of 1~cm$^2$ is held at the point $(2,1,2)$.
+\begin{parts}\item In which direction must the ring face for the largest circulation, and how large is it, about? \item How large is it if the ring lies horizontally? For which directions is it 0?\end{parts}\end{problem}
+
+\begin{problem}A weather radar measures the wind along the edge of a square with the side 2~km. Along the four sides, walked counterclockwise, the average wind in the direction of walking is 14, 9, 11 and 6~m/s.
+\begin{parts}\item Find the circulation and the average vorticity in the square. \item Suppose that all the vorticity sits evenly in a round core of radius 200~m. How strong is the wind at the edge of the core, and how strong 1~km from its center?\end{parts}\end{problem}
+
+\begin{problem}Let $C$ run along the triangle from $(1,0,0)$ to $(0,2,0)$ to $(0,0,3)$ and back. Find $\oint_C\vc F\cdot d\vc r$ for $\vc F=(z,\,x,\,y)$ with Stokes' theorem. Check by integrating along the three sides.\end{problem}
+
+\begin{problem}Let $S$ be the surface $z=4-x^2-y^2$ with $z\ge0$, without a bottom. Find the flux of the field ${\vc F=(x+yz,\ y-x^2,\ z+1)}$ upward through $S$. \emph{Hint}: add the bottom, use Gauss, and take the bottom away again.\end{problem}
+
+\begin{problem}A ball of damp hay with the radius $R$ makes heat evenly, $s$ watts per cubic meter, and its temperature no longer changes.
+\begin{parts}\item Use the balance for a ball of radius $r$ to show that the heat flux density is $\frac{sr}3$, outward. \item The conductivity is $\lambda$. Show that the center is warmer than the surface by $\frac{sR^2}{6\lambda}$. \item Suppose $s=5$~W/m$^3$, $\lambda=0.05$~W/(m\,K) and $R=1.5$~m. How much warmer is it? Why are large heaps dangerous and small ones not?\end{parts}\end{problem}
+
+\begin{problem}A cube of iron, $0\le x,y,z\le a$, is kept at 0$\dg$C on all six faces. Inside,
+\[u=A\,e^{-\gamma t}\sin\frac{\pi x}a\,\sin\frac{\pi y}a\,\sin\frac{\pi z}a.\]
+\begin{parts}\item For which $\gamma$ does $u$ solve the heat equation? \item How long does it take until all temperatures have halved, for $a=10$~cm and $\kappa=23$~mm$^2$/s? And for a cube twice as large?\end{parts}\end{problem}
+
+\begin{problem}Two counters stand 2~km apart on a highway without exits. At 8:00 the first counts cars at the rate of 1,800 per hour, the second 1,500 per hour.
+\begin{parts}\item By how many cars per kilometer does the density between them grow in one minute, on average? \item Write down the continuity equation for a road, with the density $\rho(x,t)$ in cars per km and the flow $J(x,t)$ in cars per hour. What would a source term $s$ mean?\end{parts}\end{problem}
+
+\begin{problem}In a harbor fresh water (1,000~kg/m$^3$) lies on salt water (1,025~kg/m$^3$).
+\begin{parts}\item The pressure satisfies $\nabla p=-\rho g\,\vc k$, where $\rho(z)$ may change with the height. Show that the force on a body is the weight of the water that it displaces. (For a jump of $\rho$, cut the body at the jump.) \item A cube with the side 40~cm and the mass 64.5~kg floats completely under water, upright, at the border of the two layers. How deep does it reach into the salt water?\end{parts}\end{problem}
+
+\begin{problem}A small lamp gives off 60~W of light, evenly in all directions.
+\begin{parts}\item How many watts per square meter arrive at a sphere of radius 2~m around it? \item It hangs in the center of a room in the shape of a cube. How much light falls on one wall? And on each of the three walls opposite, if the lamp is in a corner? \item A soap bubble floats in the room, with nothing inside but air. What is the net flux of light out of the bubble?\end{parts}\end{problem}
+
+\begin{problem}Two long vertical wires stand next to each other. One carries 6~A upward, the other 4~A downward. Find the circulation of $\vc B$ in (a) to (c), with $\mu_0=4\pi\cdot10^{-7}$~T\,m/A. Directions are as seen from above.
+\begin{parts}\item once around the first wire only, and once around both, counterclockwise \item twice around the second only, counterclockwise \item along a figure eight, counterclockwise around the first and clockwise around the second \item How strong is the field of the first wire alone at a distance of 5~cm? Compare it with the Earth's field, about 50~\textmu T.\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(Computer.) Put a point source at $(c,0,0)$ with the field $\frac{\vc r'}{|\vc r'|^3}$, where $\vc r'=(x-c,y,z)$, and a cube $-1\le x,y,z\le1$.
+\begin{parts}\item Write a program that adds $\vc F\cdot\vc n\,\Delta A$ over a grid of $100\times100$ small squares on each face, taking $\vc F$ at their centers. NumPy will do. \item Run it for $c=0,\ 0.5,\ 0.9,\ 1.1,\ 2$. What do you expect, and what do you get? Then take $c=0.99$ and $c=0.999$. What goes wrong, and how can you repair it?\end{parts}\end{problem}
+
+\begin{problem}(A swirl without spin.) Water runs around the $z$-axis with the speed $r^k$ at the distance $r$, so $\vc v=r^{k-1}\,(-y,\,x,\,0)$ with $r^2=x^2+y^2>0$.
+\begin{parts}\item Show that the divergence is 0 and the curl is $(k+1)\,r^{k-1}\,\vc k$. \item A cork floats around the axis. For which $k$ does an arrow painted on it always point in the same direction, such as north? For which $k$ does it turn against the swirl? \item Explain the case $k=-1$ without a formula. How does a line across the cork turn that points along the motion, and how does one that points outward?\end{parts}\end{problem}
+
+\begin{problem}Is the inverse square special?
+\begin{parts}\item Let $\vc F=r^n\,\vc r$ for $r>0$. Show that $\nabla\times\vc F=\vc0$ and $\nabla\cdot\vc F=(n+3)\,r^n$. For which $n$ is the field source-free? \item Find the flux through a sphere of radius $R$ around the origin. For which $n$ doesn't it depend on $R$? \item Now do it in the plane, with $\vc r=(x,y)$. Which law belongs to a point source there? Where in space does such a field occur? Which law would you expect in a space with four dimensions?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(One temperature only.) Let $f$ have continuous second partial derivatives on and around a connected solid $E$ as in the divergence theorem.
+\begin{parts}\item Show that $\iiint_E\bigl(|\nabla f|^2+f\,\nabla^2f\bigr)\,dV=\iint_{\partial E}f\,\nabla f\cdot\vc n\,dS$. \item Suppose $\nabla^2f=0$ in $E$ and $f=0$ on $\partial E$. Show that $f=0$ in all of $E$. \item The temperature of every point of the wall of a room is given and doesn't change. Show that there is at most one steady temperature $u$ with $\nabla^2u=0$ inside.\end{parts}\end{starproblem}
+
+\begin{starproblem}(When is a field a curl?) Let $\vc F=(P,Q,R)$ have continuous partial derivatives and $\nabla\cdot\vc F=0$ in all of space.
+\begin{parts}\item Show that $\nabla\times\vc A=\vc F$ for
+\[\vc A=\left(\int_0^zQ(x,y,t)\,dt-\int_0^yR(x,t,0)\,dt,\ \ -\int_0^zP(x,y,t)\,dt,\ \ 0\right).\]
+You may differentiate under the integral sign. \item Find this $\vc A$ for the uniform field $\vc F=(0,0,B)$, and show that $\frac12\,\vc F\times\vc r$ is another solution. \item Why can two solutions $\vc A$ differ only by a gradient?\end{parts}\end{starproblem}
+
+\begin{starproblem}(How much of the sky?) A surface $S$ doesn't pass through the origin, and every ray from the origin meets it at most once and isn't tangent to it. The rays through $S$ cut a piece with the area $\Omega$ out of the sphere $r=1$. This $\Omega$ is called the \term{solid angle} of $S$.
+\begin{parts}\item Show that the flux of $\frac{\vc r}{r^3}$ through $S$, away from the origin, is $\Omega$. \item A ball with the radius $a$ has its center at the distance $D>a$ from the origin. Let $S$ be the part of its surface that you see from the origin. The rays through $S$ fill a cone. Show that they cut the area $\Omega=2\pi\left(1-\sqrt{1-\frac{a^2}{D^2}}\right)$ out of the unit sphere. \item Find $\Omega$ for the Moon (radius 1,737~km, distance 384,400~km) and for the Sun (radius 696,000~km, distance $1.496\cdot10^8$~km). What does this have to do with eclipses? How many full Moons would cover the whole sky, above and below the horizon?\end{parts}\end{starproblem}
+
+\begin{starproblem}(What the Laplacian measures.) Let $M(R)$ be the average of a function $u$ over the sphere of radius $R$ around the origin, where $u$ has continuous second partials.
+\begin{parts}\item Show that $M'(R)=\frac1{4\pi R^2}\iiint_{r\le R}\nabla^2u\,dV$. \emph{Hint}: $M(R)=\frac1{4\pi}\iint u(R\vc w)\,dS$, where $\vc w$ runs over the unit sphere. \item Show that for small $R$ we have $M(R)-u(\vc0)\approx\frac{R^2}6\,\nabla^2u(\vc0)$. What does this say about the heat equation? \item Let $\nabla^2u=0$ in a ball around the origin. What follows for $M(R)$? Compare with Problem~22 of Chapter~10.\end{parts}\end{starproblem}
+
+\begin{starproblem}(A smoother tornado.) Air turns around the $z$-axis with the speed $v(r)$ at the distance $r$. Its vorticity is $w_0\,e^{-r^2/a^2}$ along the axis.
+\begin{parts}\item Find $v(r)$ with Stokes' theorem. \item What does it look like for small $r$, and for large $r$? \item Show that the wind is strongest where $e^s=1+2s$ with $s=\frac{r^2}{a^2}$. Solve this with a computer or by Newton's method, and find $r$ and $v$ there. \item Let $a=100$~m, and let the largest speed be 70~m/s. Find $w_0$ and the circulation far away from the axis.\end{parts}\end{starproblem}
+\countproblems

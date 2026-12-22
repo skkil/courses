@@ -1,0 +1,496 @@
+\chapter{Triple Integrals}
+
+\begin{opening}
+How heavy is a planet that gets denser toward its core?
+\end{opening}
+
+\bigpicture
+
+Cut the planet into thin shells, like an onion. A shell at the distance $\rho$ from the center has the surface $4\pi\rho^2$ and the thickness $d\rho$. All its rock has nearly the same density $\delta(\rho)$, so its mass is $\delta(\rho)\cdot4\pi\rho^2\,d\rho$. Add the shells with one ordinary integral. For the Earth this gives about $6\cdot10^{24}$~kg, and it shows something that you may not expect. The core has only a sixth of the volume, but a third of the mass.
+
+Shells work because the planet is round and its density depends only on the depth. For other bodies go back to the idea of Chapter~6. Cut the solid into tiny boxes, multiply a value of the function by the volume of each box, and add. The limit is the \emph{triple integral}. It becomes three ordinary integrals, one after the other. The number 1 gives the volume, the density gives the mass, density times squared distance gives a moment of inertia, and a density of probability gives a probability.
+
+The hard part is usually finding the limits, and for this the right coordinates help a lot. A pipe or a bowl asks for cylindrical coordinates, a ball or a cone with its tip at the center for spherical ones. Each comes with its own small cell, and the volume of this cell is the thing to remember.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,declare function={sx(\a,\b,\c)=\a*sin(\b)*cos(\c);sy(\a,\b,\c)=\a*sin(\b)*sin(\c);sz(\a,\b)=\a*cos(\b);}]
+\begin{scope}[xshift=-2mm]
+\draw[main,fill=mbtint](0,0)circle(1.45);
+\begin{scope}\clip(0,0)--(-40:1.6)arc[start angle=-40,end angle=100,radius=1.6]--cycle;
+\foreach\r/\s in{1.45/25,1.25/38,1.05/52,0.79/100}\fill[mbmid!\s](0,0)circle(\r);\fill[mbblue!60](0,0)circle(0.79);\fill[mbblue!75](0,0)circle(0.55);\fill[mbblue!90](0,0)circle(0.3);\end{scope}
+\draw[main](0,0)--(-40:1.45)arc[start angle=-40,end angle=100,radius=1.45]--cycle;
+\foreach\r in{1.05,1.25}\draw[mbblue!50](-40:\r)arc[start angle=-40,end angle=100,radius=\r];
+\end{scope}
+\begin{scope}[xshift=44mm,yshift=-6mm,x={(-0.44cm,-0.3cm)},y={(0.8cm,-0.17cm)},z={(0cm,0.85cm)}]
+\draw[mbblue,fill=mbmid!75](1,0,0)--(1,1.2,0)--(1,1.2,1.2)--(1,0,1.2)--cycle;\draw[mbblue,fill=mbmid!40](0,1.2,0)--(1,1.2,0)--(1,1.2,1.2)--(0,1.2,1.2)--cycle;\draw[mbblue,fill=mbtint](0,0,1.2)--(1,0,1.2)--(1,1.2,1.2)--(0,1.2,1.2)--cycle;
+\end{scope}
+\begin{scope}[xshift=70mm,yshift=-9mm,x={(-0.55cm,-0.4cm)},y={(0.95cm,-0.2cm)},z={(0cm,0.95cm)}]
+\draw[helper](0,0,0)--(0,0,1.5);\draw[helper](0,0,0)--({2*cos(45)},{2*sin(45)},0)(0,0,0)--({2*cos(85)},{2*sin(85)},0);
+\draw[mbblue,fill=mbmid!75]plot[domain=45:85,samples=12,variable=\t]({2*cos(\t)},{2*sin(\t)},0)--plot[domain=85:45,samples=12,variable=\t]({2*cos(\t)},{2*sin(\t)},1.1)--cycle;
+\draw[mbblue,fill=mbmid!40]({1.3*cos(45)},{1.3*sin(45)},0)--({2*cos(45)},{2*sin(45)},0)--({2*cos(45)},{2*sin(45)},1.1)--({1.3*cos(45)},{1.3*sin(45)},1.1)--cycle;
+\draw[mbblue,fill=mbtint]plot[domain=45:85,samples=12,variable=\t]({1.3*cos(\t)},{1.3*sin(\t)},1.1)--plot[domain=85:45,samples=12,variable=\t]({2*cos(\t)},{2*sin(\t)},1.1)--cycle;
+\end{scope}
+\begin{scope}[xshift=105mm,yshift=-12mm,x={(-0.55cm,-0.4cm)},y={(0.95cm,-0.2cm)},z={(0cm,0.95cm)}]
+\draw[helper](0,0,0)--(0,0,2.1);\foreach\p in{38,68}\foreach\t in{50,85}\draw[helper](0,0,0)--({sx(1.6,\p,\t)},{sy(1.6,\p,\t)},{sz(1.6,\p)});
+\draw[mbblue,fill=mbmid!75]plot[domain=50:85,samples=12,variable=\t]({sx(2.4,38,\t)},{sy(2.4,38,\t)},{sz(2.4,38)})--plot[domain=38:68,samples=12,variable=\p]({sx(2.4,\p,85)},{sy(2.4,\p,85)},{sz(2.4,\p)})--plot[domain=85:50,samples=12,variable=\t]({sx(2.4,68,\t)},{sy(2.4,68,\t)},{sz(2.4,68)})--plot[domain=68:38,samples=12,variable=\p]({sx(2.4,\p,50)},{sy(2.4,\p,50)},{sz(2.4,\p)})--cycle;
+\draw[mbblue,fill=mbmid!40]plot[domain=38:68,samples=12,variable=\p]({sx(1.6,\p,50)},{sy(1.6,\p,50)},{sz(1.6,\p)})--plot[domain=68:38,samples=12,variable=\p]({sx(2.4,\p,50)},{sy(2.4,\p,50)},{sz(2.4,\p)})--cycle;
+\end{scope}
+\node[anchor=north]at(-0.2,-1.75){shells: $4\pi\rho^2\,d\rho$};\node[anchor=north]at(4.6,-1.75){$dx\,dy\,dz$};\node[anchor=north]at(7.9,-1.75){$r\,dz\,dr\,d\theta$};\node[anchor=north]at(11.9,-1.75){$\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$};
+\begin{scope}[yshift=-3.55cm,mapbox/.append style={text width=36mm,minimum height=13mm}]
+\node[mapbox](a)at(0.75,0){\textbf{Put in}\\1, $\ \delta$, $\ r^2\delta$, $\ $probability};
+\node[mapbox](b)at(6.05,0){\textbf{Choose the cells}\\that fit the solid};
+\node[mapbox](c)at(11.35,0){\textbf{Get out}\\volume, mass, $I$, $P$};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);
+\end{scope}
+\end{tikzpicture}
+\caption{A planet cut open, and the three small cells of this chapter with their volumes.}\label{fig:97map}
+\end{figure}
+
+\section{Adding over a solid}
+
+\keyidea{Cut a solid into small boxes and add $f$ times volume. You can do this column by column, or slice by slice, and so a triple integral becomes an iterated integral.}
+
+\begin{definition}{Triple integral}\label{def:97tri}\index{triple integral}
+Let $f$ be defined on the box $B$ with $a_1\le x\le b_1$, $a_2\le y\le b_2$, $a_3\le z\le b_3$. Cut its edges into $m$, $n$ and $p$ equal parts. This gives $mnp$ cells with the volume $\Delta V=\Delta x\,\Delta y\,\Delta z$. Choose a point $P$ in each cell. If the sums $\sum f(P)\,\Delta V$ over all cells approach one number as $m,n,p\to\infty$, however the points are chosen, then $f$ is \emph{integrable} on $B$. The number is the \term{triple integral} $\iiint_Bf(x,y,z)\,dV$.
+
+For a bounded solid $E$ put a box $B$ around it, and let $F=f$ on $E$ and $F=0$ on the rest of $B$. Then $\iiint_Ef\,dV=\iiint_BF\,dV$, if $F$ is integrable. The \emph{volume} of $E$ is $\iiint_E1\,dV$.
+\end{definition}
+
+We call $E$ an \emph{ordinary solid} if it is bounded, contains its surface, and the surface consists of finitely many graphs $z=g(x,y)$, $y=g(x,z)$ or $x=g(y,z)$ of continuous functions on ordinary regions (Chapter~6). Boxes, balls, cones and pipes are ordinary. Every continuous function on an ordinary solid is integrable (Volume~21, Chapter~14). The rules for sums, multiples, estimates and cutting in two are those of Chapter~6. The average of $f$ on $E$ is $\frac1V\iiint_Ef\,dV$.\index{average value!over a solid}
+
+\begin{theorem}{Columns and slices}\label{thm:97iter}\index{Fubini's theorem!in space}\index{iterated integral!triple}
+Let $f$ be continuous on an ordinary solid $E$.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \textbf{Columns.} If $E$ consists of the points with $(x,y)$ in $D$ and $g_1(x,y)\le z\le g_2(x,y)$, where $D$ is an ordinary region and $g_1\le g_2$ are continuous on $D$, then
+\[\iiint_Ef\,dV=\iint_D\left(\int_{g_1(x,y)}^{g_2(x,y)}f(x,y,z)\,dz\right)dA.\]
+\item \textbf{Slices.} If $E$ lies between $z=c$ and $z=d$, and each slice $E_z$ at the height $z$ is an ordinary region or a point, then
+\[\iiint_Ef\,dV=\int_c^d\left(\iint_{E_z}f(x,y,z)\,dA\right)dz.\]
+\end{itemize}
+The three variables may exchange their roles.
+\end{theorem}
+
+The reason is the same as in Chapter~6. You can add the boxes in any order. First add those that stand on top of each other, and you get columns. First add those at the same height, and you get slices. The squeezing argument works here too, and Volume~21, Chapter~14 takes care of the boxes at the surface.
+
+So you need two sketches. The first is the solid, which gives the limits for $z$. The second is its shadow $D$ on the floor, which gives the other limits as in Chapter~6. On a box all limits are numbers, all six orders are allowed, and the integral of a product $u(x)\,v(y)\,w(z)$ is the product of three integrals.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x={(-1.55cm,-0.95cm)},y={(1.25cm,-0.42cm)},z={(0cm,1.05cm)}]
+\begin{scope}
+\draw[mbmid,fill=mbtint](0,0,0)--(1,0,0)--(0,2,0)--cycle;
+\draw[helper](0,0,0)--(1,0,0)(0,0,0)--(0,2,0)(0,0,0)--(0,0,3);
+\draw[mbblue,fill=mbmid!90](0.4,0.55,0)--(0.4,0.75,0)--(0.4,0.75,0.675)--(0.4,0.55,0.975)--cycle;
+\draw[mbblue,fill=mbmid!55](0.3,0.75,0)--(0.4,0.75,0)--(0.4,0.75,0.675)--(0.3,0.75,0.975)--cycle;
+\draw[mbblue,fill=mbblue!70](0.3,0.55,1.275)--(0.4,0.55,0.975)--(0.4,0.75,0.675)--(0.3,0.75,0.975)--cycle;
+\draw[main](1,0,0)--(0,2,0)--(0,0,3)--cycle;
+\draw[-latex](1,0,0)--(1.45,0,0)node[anchor=north east,inner sep=1pt]{$x$};\draw[-latex](0,2,0)--(0,2.6,0)node[anchor=west]{$y$};\draw[-latex](0,0,3)--(0,0,3.6)node[anchor=south]{$z$};
+\node[anchor=east,inner sep=4pt]at(1,0,0.05){1};\node[anchor=south west,inner sep=2pt]at(0,2,0){2};\node[anchor=east]at(0,0,3){3};
+\node[anchor=north]at(0.75,0.95,-0.1){$D$};\draw[black!60](0.72,0.93,-0.1)--(0.55,0.5,0);
+\end{scope}
+\begin{scope}[xshift=68mm]
+\draw[helper](0,0,0)--(1,0,0)(0,0,0)--(0,2,0)(0,0,0)--(0,0,3);
+\draw[mbblue,fill=mbmid!75](0,0,1.2)--(0.6,0,1.2)--(0,1.2,1.2)--cycle;
+\draw[main](1,0,0)--(0,2,0)--(0,0,3)--cycle;
+\draw[-latex](1,0,0)--(1.45,0,0)node[anchor=north east,inner sep=1pt]{$x$};\draw[-latex](0,2,0)--(0,2.6,0)node[anchor=west]{$y$};\draw[-latex](0,0,3)--(0,0,3.6)node[anchor=south]{$z$};
+\node[anchor=west]at(0,1.45,2.0){$E_z$};\draw[black!60](0,1.45,2.0)--(0.15,0.55,1.2);
+\end{scope}
+\end{tikzpicture}
+\caption{A solid under the plane $6x+3y+2z=6$, added up in columns over the floor $D$ and in slices $E_z$.}\label{fig:97tetra}
+\end{figure}
+
+\begin{example}{Finding the limits}\label{ex:97tetra}
+The solid $E$ in Figure~\ref{fig:97tetra} lies between the three coordinate planes and the plane $6x+3y+2z=6$. What is the average height $z$ of its points?
+
+\solution
+\step{Column} A column starts at $z=0$ and ends on the plane, at $z=3-3x-\frac32y$.
+
+\step{Shadow} On the floor the plane leaves the line $6x+3y=6$. So $D$ is the triangle $0\le x\le1$, $0\le y\le2-2x$.
+
+\step{Volume} $\displaystyle V=\int_0^1\int_0^{2-2x}\int_0^{3-3x-\frac32y}dz\,dy\,dx=\int_0^13(1-x)^2\,dx=1$.
+
+\step{Integral of $z$} Slices are shorter here. At the height $z$ the triangle is $1-\frac z3$ times as long as $D$, so its area is $\left(1-\frac z3\right)^2$. In a slice $z$ is constant:
+\[\iiint_Ez\,dV=\int_0^3z\left(1-\frac z3\right)^2dz=\int_0^3\left(z-\frac{2z^2}3+\frac{z^3}9\right)dz=\frac34.\]
+The average height is $\frac34$.
+
+\checkit $V=\frac13\cdot1\cdot3=1$, the volume of a pyramid. And $\frac34$ is a quarter of the height, as for every pyramid.
+\end{example}
+
+\quickq{Let $B$ be the box $0\le x\le2$, $0\le y\le1$, $0\le z\le3$. Find $\iiint_B4xyz\,dV$ and the average of $4xyz$ on $B$.}
+
+\section{Mass and center of mass}
+
+\keyidea{The mass is the integral of the density. The center of mass is the average position, where each point counts according to its density.}
+
+We write $\delta$ for the density of a solid, in kg/m$^3$ or g/cm$^3$. Volume~8 called it $\rho$, but later in this chapter $\rho$ will be a distance.
+
+\begin{property}{Mass and center of mass of a solid}\label{pr:97mass}\index{center of mass!of a solid}\index{density!per volume}\index{centroid!of a solid}
+A body fills an ordinary solid $E$ and has the continuous density $\delta(x,y,z)\ge0$, not 0 everywhere. Its mass is $m=\iiint_E\delta\,dV$, and its center of mass is $(\overline x,\overline y,\overline z)$ with
+\[\overline x=\frac1m\iiint_Ex\,\delta\,dV,\qquad\overline y=\frac1m\iiint_Ey\,\delta\,dV,\qquad\overline z=\frac1m\iiint_Ez\,\delta\,dV.\]
+If $\delta$ is constant, it cancels, and the center is the \emph{centroid} of $E$. If a plane is a mirror for the solid and for its density, the center of mass lies in this plane.
+\end{property}
+
+These are the sums of Volume~8, Chapter~5 with $dm=\delta\,dV$. For the mirror $x=0$, the points $(x,y,z)$ and $(-x,y,z)$ have the same density, and $x\,\delta$ cancels in pairs. If the density jumps, as between wood and steel, cut the body there and add the integrals.
+
+\begin{example}{A snow drift}\label{ex:97snow}
+The wind has piled up snow against a wall that is 6~m long. At the distance $x$ from the wall the snow is $h=2-\frac x2$ high, for $0\le x\le4$ (in m). The snow below is pressed together. At the depth $h-z$ under the surface it has the density $\delta=100+150(h-z)$, in kg/m$^3$. How heavy is the drift, and where is its center of mass?
+
+\solution
+\step{Limits} $0\le y\le6$, $\ 0\le x\le4$, $\ 0\le z\le h$. Nothing depends on $y$, so the integral over $y$ gives the factor 6, and $\overline y=3$ by symmetry.
+
+\step{Columns} $\int_0^h\delta\,dz=100h+75h^2$ and $\int_0^hz\,\delta\,dz=50h^2+25h^3$.
+
+\step{Mass} Integrate over $h$ instead of $x=4-2h$, with $dx=-2\,dh$:
+\[m=6\int_0^4(100h+75h^2)\,dx=6\int_0^2(100h+75h^2)\,2\,dh=6\,(400+400)=4{,}800\text{ kg}.\]
+
+\step{Center} In the same way $\iiint x\,\delta\,dV=6\int_0^2(4-2h)(100h+75h^2)\,2\,dh=5{,}600$ and $\iiint z\,\delta\,dV=6\int_0^2(50h^2+25h^3)\,2\,dh=2{,}800$. So $\overline x=\frac{5{,}600}{4{,}800}\approx1.17$~m and $\overline z=\frac{2{,}800}{4{,}800}\approx0.58$~m.
+
+\checkit Snow of one density would have its center at $x=\frac43$ and $z=\frac23$. The heavy snow lies deep and near the wall, and it pulls the center there (Figure~\ref{fig:97body}, left).
+\end{example}
+
+\quickq{A cube $0\le x,y,z\le a$ has the density $\delta=kx$ with $k>0$. Find its mass and its center of mass.}
+
+\section{Moments of inertia}
+
+\keyidea{Integrate density times the squared distance from the axis. The three moments about the $x$-, $y$- and $z$-axis are connected, and for a ball this connection makes the work very short.}
+
+A point $(x,y,z)$ has the squared distance $x^2+y^2$ from the $z$-axis. Volume~8, Chapter~6 had to choose pieces that lie at the same distance from the axis. With triple integrals any cut will do.
+
+\begin{property}{Moments of inertia}\label{pr:97I}\index{moment of inertia!as a triple integral}
+A body fills an ordinary solid $E$ with the continuous density $\delta$. Its moments of inertia about the coordinate axes are
+\[I_x=\iiint_E(y^2+z^2)\,\delta\,dV,\qquad I_y=\iiint_E(x^2+z^2)\,\delta\,dV,\qquad I_z=\iiint_E(x^2+y^2)\,\delta\,dV.\]
+\end{property}
+
+\begin{theorem}{The sum of the three moments}\label{thm:97sum}\index{moment of inertia!of a layered ball}
+For every body, $I_x+I_y+I_z=2\iiint_E(x^2+y^2+z^2)\,\delta\,dV$. If the body is a ball around the origin whose density depends only on the distance from the center, then its moment of inertia about any axis through the center is
+\[I=\frac23\iiint_E(x^2+y^2+z^2)\,\delta\,dV.\]
+\end{theorem}
+\begin{proof}
+Each of $x^2$, $y^2$ and $z^2$ appears in two of the three integrals. For such a ball all directions are alike, so $I_x=I_y=I_z=I$ and $3I$ is the sum.
+\end{proof}
+
+So for a ball you can use the distance from the \emph{center} in place of the distance from the \emph{axis}, if you multiply the result by $\frac23$. This helps, because shells of equal density are easy to add. In Section~5 this gives the moment of inertia of the Earth.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=1.25]
+\fill[pattern=north east lines,pattern color=black!45](-0.18,0)rectangle(0,2.5);\draw[other](0,0)--(0,2.5);
+\foreach\d/\s in{0/22,0.4/42,0.8/62,1.2/82,1.6/100}\fill[mbmid!\s](0,{2-\d})--({4-2*\d},0)--(0,0)--cycle;
+\draw[main](0,0)--(0,2)--(4,0)--cycle;
+\draw[-latex](4,0)--(4.6,0)node[anchor=west]{$x$};\node[anchor=east]at(-0.2,2.0){2};\node[anchor=north]at(4,-0.02){4};\node[anchor=north]at(0,-0.02){0};
+\draw[mbblue,fill=white](1.333,0.667)circle(2.2pt);\fill[mbblue](1.167,0.583)circle(2.2pt);
+\draw[black!60](1.36,0.72)--(2.35,1.5);\node[anchor=west,inner sep=2pt]at(2.35,1.55){centroid};
+\draw[black!60](1.167,0.583)--(1.0,-0.38);\node[anchor=north]at(1.05,-0.33){center of mass};
+\end{scope}
+\begin{scope}[xshift=82mm,yshift=11mm]
+\draw[helper](-0.35,0)--(6.1,0);\node[anchor=west]at(6.1,0){$x$};
+\foreach\c/\h/\l in{0.35/0.22/coin,2.6/1.21/{$h=\sqrt3R$},4.95/2.9/pencil}{\begin{scope}[xshift=\c cm]\pgfmathsetmacro\w{ifthenelse(\h>2,0.3,ifthenelse(\h<1,0.8,0.7))}
+\draw[main,fill=mbtint](-\w,-\h/2)--(-\w,\h/2)arc[start angle=180,end angle=0,x radius=\w,y radius=\w*0.27]--(\w,-\h/2)arc[start angle=0,end angle=-180,x radius=\w,y radius=\w*0.27];\draw[mbblue](0,\h/2)ellipse[x radius=\w,y radius=\w*0.27];\draw[helper](0,{\h/2+0.05})--(0,{\h/2+0.5});\node[anchor=north]at(0,-1.6){\l};\end{scope}}
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the snow drift from the side, darker where it is denser. Right: cylinders with $I_z>I_x$, $I_z=I_x$ and $I_z<I_x$. The $z$-axis points up.}\label{fig:97body}
+\end{figure}
+
+\begin{example}{A cylinder that turns the other way}\label{ex:97cyl}
+A uniform cylinder has the mass $M$, the radius $R$ and the length $h$. Its axis is the $z$-axis, and its center is the origin. About its own axis $I_z=\frac12MR^2$. Find $I_x$. For which $h$ are all moments equal?
+
+\solution
+\step{Slices} At the height $z$ the slice is the disk $D$ with the radius $R$. For this disk $\iint_Dy^2\,dA=\frac12\iint_Dr^2\,dA=\frac12\int_0^R2\pi r^3\,dr=\frac{\pi R^4}4$. Hence
+\[\iint_D(y^2+z^2)\,dA=\frac{\pi R^4}4+\pi R^2z^2.\]
+
+\step{Add the slices} With $\delta=\frac M{\pi R^2h}$,
+\[I_x=\delta\int_{-h/2}^{h/2}\left(\frac{\pi R^4}4+\pi R^2z^2\right)dz=\delta\left(\frac{\pi R^4h}4+\frac{\pi R^2h^3}{12}\right)=M\left(\frac{R^2}4+\frac{h^2}{12}\right).\]
+
+\step{Compare} $\frac{R^2}4+\frac{h^2}{12}=\frac{R^2}2$ gives $h=\sqrt3\,R\approx1.73R$. A shorter cylinder, such as a coin, has its largest moment about its own axis, and a longer one, such as a pencil, its smallest (Figure~\ref{fig:97body}, right). At $h=\sqrt3\,R$ the cylinder turns like a ball, with the same moment about every axis through its center (Volume~8, Chapter~10).
+
+\checkit For $h\to0$ we get $\frac14MR^2$ for a disk about a diameter, and for $R\to0$ we get $\frac1{12}Mh^2$ for a thin rod.
+\end{example}
+
+\quickq{All the mass $M$ of a thin hollow ball has the distance $R$ from its center. Find its moment of inertia about a diameter with Theorem~\ref{thm:97sum}.}
+
+\section{Cylindrical coordinates}
+
+\keyidea{Use polar coordinates on the floor and keep the height $z$. A small cell has the volume $dV=r\,dz\,dr\,d\theta$.}
+
+\begin{definition}{Cylindrical coordinates}\label{def:97cyl}\index{cylindrical coordinates}
+The point $(x,y,z)$ has the \term{cylindrical coordinates} $(r,\theta,z)$, where $r\ge0$ and $\theta$ are the polar coordinates of $(x,y)$:
+\[x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z.\]
+So $r=\sqrt{x^2+y^2}$ is the distance from the $z$-axis.
+\end{definition}
+
+The equation $r=a$ describes a cylinder, $\theta=\text{const.}$ a half plane that ends at the $z$-axis, and $z=kr$ a cone.
+
+\begin{theorem}{Triple integral in cylindrical coordinates}\label{thm:97cyl}\index{triple integral!in cylindrical coordinates}
+Let $E$ be given by $\alpha\le\theta\le\beta$, $h_1(\theta)\le r\le h_2(\theta)$ and $g_1\le z\le g_2$. Here $0<\beta-\alpha\le2\pi$ and $0\le h_1\le h_2$, and $g_1\le g_2$ are continuous functions of $(x,y)$, while $h_1$ and $h_2$ are continuous functions of $\theta$. If $f$ is continuous on $E$, then
+\[\iiint_Ef\,dV=\int_\alpha^\beta\int_{h_1}^{h_2}\int_{g_1}^{g_2}f(r\cos\theta,\,r\sin\theta,\,z)\;r\,dz\,dr\,d\theta.\]
+\end{theorem}
+\begin{proof}
+Integrate in columns. The integral over the floor $D$ is a double integral, and in polar coordinates $dA=r\,dr\,d\theta$ by Chapter~6.
+\end{proof}
+
+You may also take another order, for example $r$ and $z$ first and $\theta$ last. Use these coordinates if the solid is round about an axis, or if $x^2+y^2$ appears in the limits or in $f$.
+
+\begin{example}{Emptying a fountain}\label{ex:97bowl}
+A stone bowl has the shape $z=x^2+y^2$ up to the height 1 (in m) and is full of water. How much water is in it? How much work does it take to pump the water over the rim?
+
+\solution
+\step{Limits} The surface is $z=r^2$, and it reaches the height 1 at $r=1$. So $0\le\theta\le2\pi$, $0\le r\le1$, $r^2\le z\le1$.
+
+\step{Volume} $\displaystyle V=\int_0^{2\pi}\int_0^1\int_{r^2}^1r\,dz\,dr\,d\theta=2\pi\int_0^1(1-r^2)\,r\,dr=\frac\pi2\approx1.57$~m$^3$.
+
+\step{Work} Water at the height $z$ has to rise by $1-z$. A cell weighs $\delta g\,dV$ with $\delta g=9{,}800$~N/m$^3$, so
+\[W=9{,}800\int_0^{2\pi}\int_0^1\int_{r^2}^1(1-z)\,r\,dz\,dr\,d\theta=9{,}800\cdot2\pi\int_0^1\frac{(1-r^2)^2}2\,r\,dr=9{,}800\cdot\frac\pi6\approx5{,}130\text{ J}.\]
+
+\checkit The slice at the height $z$ has the area $\pi z$, so $\overline z=\frac2\pi\int_0^1z\cdot\pi z\,dz=\frac23$. The weight $9{,}800\cdot\frac\pi2$~N rises by $\frac13$~m on average, which gives the same work.
+\end{example}
+
+\quickq{Which solid belongs to $\displaystyle\int_0^{2\pi}\int_0^1\int_r^1r\,dz\,dr\,d\theta$? Find its volume.}
+
+\section{Spherical coordinates}
+
+\keyidea{Describe a point by its distance $\rho$ from the origin and two angles. A small cell has the volume $dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$, and a whole shell has $4\pi\rho^2\,d\rho$.}
+
+\begin{definition}{Spherical coordinates}\label{def:97sph}\index{spherical coordinates}
+A point has the \term{spherical coordinates} $(\rho,\varphi,\theta)$. Here $\rho\ge0$ is its distance from the origin, $\varphi$ with $0\le\varphi\le\pi$ is the angle from the \emph{positive $z$-axis}, and $\theta$ is the same angle as in cylindrical coordinates. With $r=\rho\sin\varphi$,
+\[x=\rho\sin\varphi\cos\theta,\qquad y=\rho\sin\varphi\sin\theta,\qquad z=\rho\cos\varphi,\qquad\rho^2=x^2+y^2+z^2.\]
+\end{definition}
+
+On a globe $\theta$ is the longitude and $90\dg-\varphi$ is the latitude. So $\varphi$ is $0\dg$ at the north pole, $90\dg$ at the equator and $180\dg$ at the south pole. Be careful with other books. In physics $\theta$ and $\varphi$ usually change places, and the distance is called $r$. This also holds in the international standard ISO 80000-2. Always check which angle starts at the $z$-axis.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,declare function={sx(\a,\b,\c)=\a*sin(\b)*cos(\c);sy(\a,\b,\c)=\a*sin(\b)*sin(\c);sz(\a,\b)=\a*cos(\b);}]
+\begin{scope}[x={(-0.72cm,-0.52cm)},y={(1.24cm,-0.26cm)},z={(0cm,1.24cm)}]
+\draw[-latex](0,0,0)--(2.6,0,0)node[anchor=north east,inner sep=1pt]{$x$};\draw[-latex](0,0,0)--(0,2.6,0)node[anchor=west]{$y$};\draw[-latex](0,0,0)--(0,0,2.7)node[anchor=south]{$z$};
+\coordinate(P)at({sx(2.6,42,62)},{sy(2.6,42,62)},{sz(2.6,42)});\coordinate(Q)at({sx(2.6,42,62)},{sy(2.6,42,62)},0);
+\draw[helper](0,0,0)--(Q)--(P)--(0,0,{sz(2.6,42)});
+\draw[main,line width=1.1pt](0,0,0)--(P);\node[dot]at(P){};\node[anchor=west]at(P){$(x,y,z)$};
+\draw[mbblue]plot[domain=0:42,samples=20,variable=\p]({sx(1.0,\p,62)},{sy(1.0,\p,62)},{sz(1.0,\p)});\node at({sx(1.27,21,62)},{sy(1.27,21,62)},{sz(1.27,21)}){$\varphi$};
+\draw[mbblue]plot[domain=0:62,samples=20,variable=\t]({0.85*cos(\t)},{0.85*sin(\t)},0);\node at({1.2*cos(27)},{1.2*sin(27)},0){$\theta$};
+\node[anchor=north west,inner sep=2pt]at({sx(1.85,42,62)},{sy(1.85,42,62)},{sz(1.85,42)}){$\rho$};
+\draw[black!60]({sx(1.3,42,62)},{sy(1.3,42,62)},{sz(2.6,42)})--++(0,-0.1,0.42)coordinate(r);\node[anchor=south west,inner sep=1.5pt]at($(r)+(-1mm,0)$){$r=\rho\sin\varphi$};\node[anchor=west]at({sx(2.6,42,62)},{sy(2.6,42,62)},0.8){$z=\rho\cos\varphi$};
+\end{scope}
+\begin{scope}[xshift=66mm,yshift=-3mm,x={(-0.8cm,-0.58cm)},y={(1.38cm,-0.29cm)},z={(0cm,1.38cm)}]
+\draw[-latex](0,0,0)--(0,0,2.55)node[anchor=south]{$z$};\draw[helper](0,0,0)--({2.5*sin(66)*cos(48)},{2.5*sin(66)*sin(48)},0)(0,0,0)--({2.5*sin(66)*cos(82)},{2.5*sin(66)*sin(82)},0);
+\foreach\p in{42,66}\foreach\t in{48,82}\draw[helper](0,0,0)--({sx(1.8,\p,\t)},{sy(1.8,\p,\t)},{sz(1.8,\p)});
+\draw[helper](0,0,{sz(2.5,42)})--({sx(2.5,42,48)},{sy(2.5,42,48)},{sz(2.5,42)})(0,0,{sz(2.5,42)})--({sx(2.5,42,82)},{sy(2.5,42,82)},{sz(2.5,42)});
+\draw[main,fill=mbmid!75]plot[domain=48:82,samples=12,variable=\t]({sx(2.5,42,\t)},{sy(2.5,42,\t)},{sz(2.5,42)})--plot[domain=42:66,samples=12,variable=\p]({sx(2.5,\p,82)},{sy(2.5,\p,82)},{sz(2.5,\p)})--plot[domain=82:48,samples=12,variable=\t]({sx(2.5,66,\t)},{sy(2.5,66,\t)},{sz(2.5,66)})--plot[domain=66:42,samples=12,variable=\p]({sx(2.5,\p,48)},{sy(2.5,\p,48)},{sz(2.5,\p)})--cycle;
+\draw[main,fill=mbmid!35]plot[domain=42:66,samples=12,variable=\p]({sx(1.8,\p,48)},{sy(1.8,\p,48)},{sz(1.8,\p)})--plot[domain=66:42,samples=12,variable=\p]({sx(2.5,\p,48)},{sy(2.5,\p,48)},{sz(2.5,\p)})--cycle;
+\draw[black!60]({sx(2.5,42,66)},{sy(2.5,42,66)},{sz(2.5,42)})--++(0,0.1,0.42)coordinate(u);\node[anchor=south,inner sep=1.5pt]at(u){$\rho\sin\varphi\,d\theta$};
+\node[anchor=west]at({sx(2.55,54,82)},{sy(2.55,54,82)},{sz(2.55,54)}){$\rho\,d\varphi$};
+\draw[black!60]({sx(2.15,66,48)},{sy(2.15,66,48)},{sz(2.15,66)})--++(0,0.12,-0.5)coordinate(v);\node[anchor=north,inner sep=1.5pt,fill=white]at(v){$d\rho$};
+\end{scope}
+\end{tikzpicture}
+\caption{Spherical coordinates and a small cell. Its corner moves on a circle with the radius $\rho\sin\varphi$ when $\theta$ changes.}\label{fig:97sph}
+\end{figure}
+
+A small cell (Figure~\ref{fig:97sph}, right) is almost a box. One edge is $d\rho$. When $\varphi$ grows by $d\varphi$, the point moves on a circle with the radius $\rho$, by $\rho\,d\varphi$. When $\theta$ grows by $d\theta$, it moves on a circle with the radius $r=\rho\sin\varphi$, by $\rho\sin\varphi\,d\theta$. The product of the three edges is $\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$.
+
+\begin{theorem}{Triple integral in spherical coordinates}\label{thm:97sph}\index{triple integral!in spherical coordinates}
+Let $E$ be given by $\alpha\le\theta\le\beta$, $\gamma\le\varphi\le\eta$, $h_1(\varphi,\theta)\le\rho\le h_2(\varphi,\theta)$ with $0<\beta-\alpha\le2\pi$, $0\le\gamma<\eta\le\pi$ and continuous functions $0\le h_1\le h_2$. If $f$ is continuous on $E$, then
+\[\iiint_Ef\,dV=\int_\alpha^\beta\int_\gamma^\eta\int_{h_1}^{h_2}f(\rho\sin\varphi\cos\theta,\,\rho\sin\varphi\sin\theta,\,\rho\cos\varphi)\;\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta.\]
+\end{theorem}
+\begin{proof}
+Use polar coordinates twice. Start with cylindrical coordinates, $dV=r\,dz\,dr\,d\theta$, and leave the integral over $\theta$ for the end. For a fixed $\theta$ the points form a half plane, and $z$ and $r$ are its ordinary (Cartesian) coordinates. In this half plane $z=\rho\cos\varphi$ and $r=\rho\sin\varphi$, so $\rho$ and $\varphi$ are its polar coordinates, measured from the $z$-axis. Hence $dz\,dr=\rho\,d\rho\,d\varphi$, and
+\[dV=r\cdot\rho\,d\rho\,d\varphi\,d\theta=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta.\qedhere\]
+\end{proof}
+
+If $f$ depends only on the distance $\rho$ and $E$ is the ball with the radius $a$, the two angles give $\int_0^{2\pi}d\theta\cdot\int_0^\pi\sin\varphi\,d\varphi=2\pi\cdot2$. This is the sum over shells from the beginning of the chapter:
+\[\iiint_Ef\,dV=\int_0^a4\pi\rho^2f(\rho)\,d\rho.\]\index{shell}
+
+\begin{mistake}
+$\varphi$ runs only from 0 to $\pi$, and $\theta$ from 0 to $2\pi$. Together they reach every direction once. If you let $\varphi$ run to $2\pi$ too, you count each direction twice, and $\int_0^{2\pi}\sin\varphi\,d\varphi=0$ even makes the volume of the ball 0. And don't leave out $\rho^2\sin\varphi$: without this factor the cells near the center and near the $z$-axis count far too much.
+\end{mistake}
+
+\begin{example}{The mass of the Earth}\label{ex:97earth}\index{Earth!mass from its layers}\index{Earth!density}
+Earthquake waves tell us how dense the Earth is at each depth. The following formulas come close to what they show. With $\rho$ in units of 1,000~km and $\delta$ in g/cm$^3$,
+\[\delta=13-0.25\rho^2\ \text{ in the core, }\rho\le3.48,\qquad\delta=8.3-0.75\rho\ \text{ above it, up to }R=6.371.\]
+Find the mass of the Earth and its moment of inertia.
+
+\solution
+\step{Units} $1$~g/cm$^3\cdot(1{,}000\text{ km})^3=10^3\cdot10^{18}$~kg, so all masses come out in units of $10^{21}$~kg.
+
+\step{Core} $\displaystyle\int_0^{3.48}4\pi\rho^2(13-0.25\rho^2)\,d\rho=4\pi\Bigl[\tfrac{13}3\rho^3-0.05\rho^5\Bigr]_0^{3.48}\approx1{,}974$.
+
+\step{Mantle} $\displaystyle\int_{3.48}^{6.371}4\pi\rho^2(8.3-0.75\rho)\,d\rho=4\pi\Bigl[\tfrac{8.3}3\rho^3-0.1875\rho^4\Bigr]_{3.48}^{6.371}\approx3{,}989$.
+
+\step{Mass} $M\approx5{,}963\cdot10^{21}$~kg $\approx5.96\cdot10^{24}$~kg. (The thin crust is counted with the mantle.) The core has a third of it, but only $\left(\frac{3.48}{6.371}\right)^3\approx16\%$ of the volume.
+
+\step{Moment of inertia} By Theorem~\ref{thm:97sum}, $I=\frac23\int_0^R\rho^2\cdot4\pi\rho^2\delta\,d\rho=\frac{8\pi}3\int_0^R\rho^4\delta\,d\rho\approx8.00\cdot10^{37}$~kg\,m$^2$. This is $0.330\,MR^2$.
+
+\checkit From orbits and from the motion of the Earth's axis one knows $M=5.97\cdot10^{24}$~kg and $I=0.331\,MR^2$. Both results are less than 1\% off.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,name=A,width=7.6cm,height=5.0cm,xmin=0,xmax=7,ymin=0,ymax=14.5,xtick={1,...,6},ytick={2,4,...,12},xlabel={$\rho$},ylabel={$\delta$ (g/cm$^3$)},every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south west,xshift=-5mm}]
+\addplot[main,line width=1.2pt,domain=0:3.48]{13-0.25*x^2};\addplot[main,line width=1.2pt,domain=3.48:6.371,samples=2]{8.3-0.75*x};
+\draw[helper](axis cs:3.48,0)--(axis cs:3.48,9.97);\draw[helper](axis cs:6.371,0)--(axis cs:6.371,3.52);
+\node[font=\small,fill=white,inner sep=1.5pt]at(axis cs:1.7,5){core};\node[font=\small,fill=white,inner sep=1.5pt]at(axis cs:5.0,2.0){mantle};
+\end{axis}
+\begin{axis}[mbaxis,at={(A.outer south east)},anchor=outer south west,xshift=2mm,width=7.6cm,height=5.0cm,xmin=0,xmax=7,ymin=0,ymax=2.3,xtick={1,...,6},ytick={0.5,1,1.5,2},xlabel={$\rho$},ylabel={$4\pi\rho^2\delta$},every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south west,xshift=-5mm}]
+\addplot[draw=none,fill=mbmid!75,domain=0:3.48]{4*pi*x^2*(13-0.25*x^2)/1000}\closedcycle;
+\addplot[draw=none,fill=mbtint,domain=3.48:6.371]{4*pi*x^2*(8.3-0.75*x)/1000}\closedcycle;
+\addplot[main,line width=1.2pt,domain=0:3.48]{4*pi*x^2*(13-0.25*x^2)/1000};\addplot[main,line width=1.2pt,domain=3.48:6.371]{4*pi*x^2*(8.3-0.75*x)/1000};
+\draw[mbblue](axis cs:3.48,0)--(axis cs:3.48,1.517);\draw[mbblue](axis cs:6.371,0)--(axis cs:6.371,1.796);
+\node[font=\small]at(axis cs:2.6,0.3){1.97};\node[font=\small]at(axis cs:5.0,0.6){3.99};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the density in Example~\ref{ex:97earth}. Right: the mass per 1,000~km of depth, in $10^{24}$~kg. The areas are the masses. The dense center itself contributes very little.}\label{fig:97earth}
+\end{figure}
+
+Figure~\ref{fig:97earth} shows how much each depth contributes. The mass $M(\rho)$ inside the distance $\rho$ also gives the gravity in the interior, $g(\rho)=\frac{GM(\rho)}{\rho^2}$ by the shell theorem (Volume~8, Chapter~8).
+
+\quickq{What fraction of the half ball $\rho\le a$, $z\ge0$ lies within $60\dg$ of the positive $z$-axis?}
+
+\section{Probability in three variables}
+
+\keyidea{A joint density gives the probability of every small box. The probability of an event is the triple integral of the density over all points that belong to the event.}
+
+Three random numbers $X,Y,Z$ make one random point in space. So questions about three quantities at once become questions about solids.
+
+\begin{definition}{Joint density}\label{def:97joint}\index{density!of three random variables}\index{independence!of three random variables}
+A function $f\ge0$ with $\iiint f\,dV=1$ over all of space is a \term{joint density} of the random variables $X,Y,Z$ if for every ordinary solid $E$
+\[P\bigl((X,Y,Z)\text{ is in }E\bigr)=\iiint_Ef(x,y,z)\,dV.\]
+$X,Y,Z$ are \emph{independent} if the product $f(x,y,z)=u(x)\,v(y)\,w(z)$ of their single densities is a joint density. The point is \emph{uniformly distributed} in a solid $G$ with the volume $V>0$ if $f=\frac1V$ in $G$ and 0 outside.
+\end{definition}
+
+The integral over all of space is the limit over larger and larger balls (Chapter~8). For independent quantities this is the product rule for a small box, as for the arrows in Chapter~6. For a uniform point the probability is a fraction of the volume, $P=\frac{\text{volume of }E}{\text{volume of }G}$ for $E$ inside $G$. For example, three independent random numbers between 0 and 1 have a sum of at most 1 with the probability $\frac16$, since the points with $x+y+z\le1$ form a pyramid in the unit cube (Figure~\ref{fig:97prob}). The \emph{expected value} of a quantity $q(X,Y,Z)$ is $\iiint q\,f\,dV$, the average weighted with the density.\index{expected value!in three variables}
+
+\begin{example}{How fast are the molecules of the air?}\label{ex:97maxwell}\index{Maxwell, James Clerk}\index{speed of molecules}
+At 300~K the three components of the velocity of a nitrogen molecule are independent and normal, with the mean 0 and $\sigma=298$~m/s. Find the density of the speed, the mean speed, and the fraction of molecules that are faster than 1,000~m/s.
+
+\solution
+\step{Joint density} The three bell curves multiply, and only the speed $s=\sqrt{v_x^2+v_y^2+v_z^2}$ is left in the exponent: $\displaystyle f=\frac1{(\sigma\sqrt{2\pi})^3}\,e^{-\frac{s^2}{2\sigma^2}}$.
+
+\step{Shells} In the space of velocities the molecules with a speed between $s$ and $s+ds$ fill a shell. So the speed has the density
+\[p(s)=4\pi s^2f=\sqrt{\frac2\pi}\,\frac{s^2}{\sigma^3}\,e^{-\frac{s^2}{2\sigma^2}}\qquad(s\ge0).\]
+
+\step{Mean speed} Substitute $u=\frac{s^2}{2\sigma^2}$, so $s\,ds=\sigma^2\,du$ and $s^2=2\sigma^2u$:
+\[\int_0^\infty s\,p(s)\,ds=\sqrt{\frac2\pi}\cdot2\sigma\int_0^\infty u\,e^{-u}\,du=2\sigma\sqrt{\frac2\pi}\approx476\text{ m/s}.\]
+
+\step{Fast ones} A computer gives $\int_{1{,}000}^\infty p(s)\,ds\approx0.0104$, so about 1\%.
+\end{example}
+
+James Clerk Maxwell found this law in 1860. Volume~17, Chapter~1 explains where $\sigma$ comes from. The most likely \emph{velocity} is 0, but almost no molecule is nearly at rest, because the shells near 0 are so small.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[x={(-0.95cm,-0.62cm)},y={(1.9cm,-0.35cm)},z={(0cm,2.0cm)},yshift=6mm]
+\draw[helper](0,0,0)--(1,0,0)(0,0,0)--(0,1,0)(0,0,0)--(0,0,1);
+\draw[mbblue,fill=mbmid!70](1,0,0)--(0,1,0)--(0,0,1)--cycle;
+\draw[main](1,0,0)--(1,1,0)--(0,1,0)--(0,1,1)--(0,0,1)--(1,0,1)--cycle;\draw[main](1,1,1)--(1,1,0)(1,1,1)--(0,1,1)(1,1,1)--(1,0,1);
+\draw[-latex](1,0,0)--(1.45,0,0)node[anchor=north east,inner sep=1pt]{$x$};\draw[-latex](0,1,0)--(0,1.35,0)node[anchor=west]{$y$};\draw[-latex](0,0,1)--(0,0,1.35)node[anchor=south]{$z$};
+\end{scope}
+\begin{axis}[mbaxis,xshift=55mm,yshift=-5mm,width=9.2cm,height=5.0cm,xmin=0,xmax=1450,ymin=0,ymax=2.3,xtick={200,400,...,1200},ytick={0.5,1,1.5,2},xlabel={$s$},ylabel={$1{,}000\,p(s)$},every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south west,xshift=-5mm}]
+\addplot[draw=none,fill=mbblue!60,domain=1000:1400]{1000*sqrt(2/pi)*x^2/298^3*exp(-x^2/2/298^2)}\closedcycle;
+\addplot[main,line width=1.2pt,domain=0:1400,samples=100]{1000*sqrt(2/pi)*x^2/298^3*exp(-x^2/2/298^2)};
+\draw[helper](axis cs:476,0)--(axis cs:476,1.915);\node[font=\small,anchor=west,fill=white,inner sep=1.5pt]at(axis cs:565,2.0){mean 476 m/s};\draw[black!60](axis cs:565,1.98)--(axis cs:480,1.7);
+\node[font=\small,anchor=south,fill=white,inner sep=1.5pt]at(axis cs:1100,0.62){1\%};\draw[black!60](axis cs:1100,0.6)--(axis cs:1045,0.06);
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the points with $x+y+z\le1$ in the unit cube. Right: the density of the speed of nitrogen molecules at 300~K.}\label{fig:97prob}
+\end{figure}
+
+\quickq{A point is chosen uniformly in a ball with the radius $a$. What is the probability that it is closer to the center than to the surface?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+triple integral & $\iiint_Ef\,dV$ is the limit of $\sum f(P)\,\Delta V$. With $f=1$ it is the volume.\\[3pt]
+columns, slices & $\iint_D\int_{g_1}^{g_2}f\,dz\,dA$ over the shadow $D$, or $\int_c^d\iint_{E_z}f\,dA\,dz$.\\[3pt]
+mass and center & $m=\iiint_E\delta\,dV$, $\ \overline x=\frac1m\iiint_Ex\,\delta\,dV$, and so on.\\[3pt]
+moments of inertia & $I_z=\iiint_E(x^2+y^2)\,\delta\,dV$. For a layered ball $I=\frac23\iiint_E\rho^2\delta\,dV$.\\[3pt]
+cylindrical & $x=r\cos\theta$, $y=r\sin\theta$, $z$, with $dV=r\,dz\,dr\,d\theta$.\\[3pt]
+spherical & $r=\rho\sin\varphi$, $z=\rho\cos\varphi$ with $0\le\varphi\le\pi$, and $dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$. Shells: $4\pi\rho^2\,d\rho$.\\[3pt]
+probability & $P=\iiint_Ef\,dV$ for a joint density $f$. Independent: a product. Uniform: a fraction of the volume.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $B$ be the box $0\le x\le2$, $0\le y\le4$, $0\le z\le1$.
+\begin{rowparts}\item $\iiint_B(x+yz)\,dV$ \item $\iiint_Bx^2y\,e^z\,dV$ \item the average of $x+y+z$ on $B$\end{rowparts}\end{problem}
+
+\begin{problem}Calculate.
+\begin{rowparts}\item $\displaystyle\int_0^2\int_0^x\int_0^y6z\,dz\,dy\,dx$ \item $\displaystyle\int_0^{\pi/2}\int_0^1\int_0^{r^2}r\cos\theta\,dz\,dr\,d\theta$\end{rowparts}\end{problem}
+
+\begin{problem}A solid lies between the coordinate planes and the plane $x+2y+z=4$, with $x,y,z\ge0$.
+\begin{parts}\item Write $\iiint_Ef\,dV$ with the order $dz\,dy\,dx$ and with the order $dx\,dy\,dz$. \item Find the volume and the centroid.\end{parts}\end{problem}
+
+\begin{problem}Let $E$ be the ball $x^2+y^2+z^2\le4$. Use volume and symmetry as far as you can.
+\begin{rowparts}\item $\iiint_E3\,dV$ \item $\iiint_Ex^3y^2\,dV$ \item $\iiint_Ez^2\,dV$ \item $\iiint_E(z+2)^2\,dV$\end{rowparts}\end{problem}
+
+\begin{problem}\begin{parts}\item Find cylindrical and spherical coordinates of $(1,1,\sqrt2)$. \item A point has $r=3$, $\theta=\pi$, $z=-3$. Find its Cartesian and spherical coordinates. \item A point has $\rho=4$, $\varphi=\frac{2\pi}3$, $\theta=\frac\pi2$. Find its Cartesian coordinates. \item New York lies at $40.7\dg$ north and $74.0\dg$ west. Find $\varphi$, $\theta$ and $x,y,z$ in km. Use $R=6{,}371$~km, the $z$-axis through the north pole and $\theta$ as the longitude.\end{parts}\end{problem}
+
+\begin{problem}Describe the solid in words and find its volume. In (a), (c) and (d) $\theta$ runs from 0 to $2\pi$.
+\begin{parts}\item $0\le r\le2$, $r^2\le z\le4$ \item $0\le\theta\le\pi$, $1\le r\le2$, $0\le z\le3$ \item $0\le\varphi\le\frac\pi2$, $1\le\rho\le2$ \item $0\le\varphi\le\frac\pi6$, $0\le\rho\le2$\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item The points of a ball with $\rho>\frac a2$, where $a$ is its radius, fill half of its volume. \item If the density is constant, the center of mass is the centroid. \item $I_x+I_y\ge I_z$ for every body. \item If $z=0$ is a mirror plane of $E$, then $\iiint_Ezf\,dV=0$ for every continuous $f$. \item The surface $\varphi=\frac\pi4$ is a cone.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A sauna is 3~m long, 2~m wide and 2.5~m high. The stove stands at the wall $x=0$. In one model the air at $(x,y,z)$ has the temperature $T=50+20z-4x$ in \textdegree C.
+\begin{parts}\item Compare the average temperature with that in the middle of the room. \item A second model says $T=45+8z^2-4x$. Compare again, and explain the difference.\end{parts}\end{problem}
+
+\begin{problem}Change the order.
+\begin{parts}\item Find $\displaystyle\int_0^1\int_x^1\int_0^ye^{y^3}\,dz\,dy\,dx$. \item Sketch the solid of $\displaystyle\int_0^2\int_0^{4-x^2}\int_0^yf\,dz\,dy\,dx$. Write the integral with the order $dx\,dy\,dz$, and find the volume.\end{parts}\end{problem}
+
+\begin{problem}A glass has the shape of a cone with the tip down. It is 9~cm deep and has the radius 4~cm at the top. It is full of a drink whose syrup has sunk: the density falls evenly from 1.3~g/cm$^3$ at the tip to 1.0~g/cm$^3$ at the top.
+Find the mass of the drink and the height of its center of mass above the tip. Compare with a well stirred drink.\end{problem}
+
+\begin{problem}A uniform solid cone has the mass $M$, the height $h$ and the base radius $R$. About its own axis $I=\frac3{10}MR^2$.
+\begin{parts}\item Find $I$ about an axis through the \emph{tip}, perpendicular to the first one. \item The center of mass is $\frac34h$ from the tip. Find the moment about the parallel axis there. \item For which $h$ are the moments about all axes through the center of mass equal?\end{parts}\end{problem}
+
+\begin{problem}In a simple model the density of the air at the height $h$ is $\delta_0e^{-h/H}$ with $\delta_0=1.217$~kg/m$^3$ and $H=8.5$~km. Use $R=6{,}371$~km for the Earth.
+\begin{parts}\item Calculate the mass of the atmosphere with shells. Let the air go on without end. \item Compare with the short formula $4\pi R^2\delta_0H$. Why is it so good? \item Below which height is half of the air? \item The measured mass is about $5.15\cdot10^{18}$~kg. By how many percent is the model wrong?\end{parts}\end{problem}
+
+\begin{problem}A cylindrical glass with the radius 4~cm is filled with water to the height 8~cm. When the glass turns fast and steadily about its axis, the surface of the water becomes $z=c+kr^2$ (Volume~8, Chapter~11). At a certain speed the water at the rim stands 6~cm higher than in the middle.
+\begin{parts}\item Find $c$ and $k$. How high must the glass be? \item By which factor has the moment of inertia of the water about the axis grown?\end{parts}\end{problem}
+
+\begin{problem}An ``ice cream cone'' is the part of the ball $\rho\le a$ with $0\le\varphi\le\alpha$, where $0<\alpha\le\pi$.
+\begin{parts}\item Show that its volume is $\frac{2\pi}3a^3(1-\cos\alpha)$. \item Find the height $\overline z$ of its centroid. Check with a half ball. \item A satellite is 550~km above the ground. Seen from the center of the Earth, the farthest points that it can see are at the angle $\alpha$ with $\cos\alpha=\frac R{R+550\text{ km}}$. What fraction of the Earth's surface does it see?\end{parts}\end{problem}
+
+\begin{problem}The density of a planet falls evenly from $\delta_0$ at the center to $\delta_1$ at the surface, so $\delta=\delta_0-(\delta_0-\delta_1)\frac\rho R$.
+\begin{parts}\item Show that its average density is $\frac{\delta_0+3\delta_1}4$. \item Why does the surface count three times as much as the center?\end{parts}\end{problem}
+
+\begin{problem}\index{hydrogen atom}In a hydrogen atom in its lowest state, the position of the electron has, at the distance $\rho$ from the nucleus, the density $f=\frac1{\pi a^3}e^{-2\rho/a}$, where $a=52.9$~pm. (Volume~25 derives this. Recall $\int_0^\infty t^ne^{-t}\,dt=n!$)
+\begin{parts}\item Check that $\iiint f\,dV=1$. \item How likely is the electron to be within the distance $a$? \item Find its mean distance from the nucleus. \item At which point is $f$ largest? Which \emph{distance} is the most likely one? Explain the difference.\end{parts}\end{problem}
+
+\begin{problem}A pumping station has three pumps. Their lifetimes $X,Y,Z$ (in years) are independent with the densities $\frac12e^{-x/2}$, $\frac13e^{-y/3}$ and $\frac16e^{-z/6}$ for positive $x,y,z$.
+Write down the joint density. How likely is it that all three pumps still work after one year? And that the first pump is the first one to fail?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(Weighing the Earth with Python.) The table gives rounded densities from a standard model of the Earth, which was made from earthquake waves. $\rho$ is the distance from the center in km, $\delta$ is in g/cm$^3$. Two values for $\delta$ mean a jump, first below and then above. Between the given distances let the density change evenly.
+\begin{center}\small\begin{tabular}{@{}l*{8}{c}@{}}\toprule
+$\rho$&0&1,221&3,480&5,701&5,971&6,151&6,346&6,371\\\midrule
+$\delta$&13.1&12.8\,/\,12.2&9.9\,/\,5.6&4.4\,/\,4.0&3.7\,/\,3.5&3.4&3.4\,/\,2.9&2.6\\\bottomrule\end{tabular}\end{center}
+\begin{parts}\item Calculate the mass and $\frac I{MR^2}$ with a sum over shells that are 1~km thick. Compare with $5.97\cdot10^{24}$~kg and 0.331. \item Plot $g(\rho)=\frac{GM(\rho)}{\rho^2}$. Where is it largest? What is remarkable about the mantle? \item At what distance from the center is half of the mass below you?\end{parts}\end{problem}
+
+\begin{problem}(Random points in a ball.) You want points that are uniform in the ball with the radius 1. A program picks $\rho$ in $[0,1]$, $\varphi$ in $[0,\pi]$ and $\theta$ in $[0,2\pi]$, uniformly and independently.
+\begin{parts}\item Make 5,000 such points with NumPy and draw those with $|y|<0.1$. Where do they crowd together? Explain it with the volume of a cell. \item Show that for a uniform point $P(\rho\le t)=t^3$, and that $\cos\varphi$ is uniformly distributed in $[-1,1]$. So take $\rho=\sqrt[3]U$ and $\cos\varphi=2V-1$ with random numbers $U$ and $V$ between 0 and 1. Draw the points again. \item Another way is to pick points in the cube $[-1,1]^3$ and keep those in the ball. What fraction is kept? Use it to estimate $\pi$.\end{parts}\end{problem}
+
+\begin{problem}(How much of an orange is peel?)
+\begin{parts}\item A ball has the radius $a$, and its outer layer has the thickness $t$. Find the exact fraction of the volume in this layer. Show that it is about $\frac{3t}a$ if $t$ is small. \item How thick is the layer that contains half of the volume? \item Measure the circumference of an orange with a string and the thickness of its peel with a ruler. Calculate the fraction of the peel. Then check it: put the whole orange under water in a measuring cup, then the peeled one.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Three pipes.)\index{Steinmetz solid} Round holes with the radius $a$ are drilled along the $x$-, the $y$- and the $z$-axis. $E_2$ is the solid that lies in both cylinders $x^2+z^2\le a^2$ and $y^2+z^2\le a^2$, and $E_3$ the solid that also lies in $x^2+y^2\le a^2$.
+\begin{parts}\item Use slices at the height $z$ to show that $E_2$ has the volume $\frac{16}3a^3$. \item Show that the part of $E_3$ with $0\le\theta\le\frac\pi4$, $z\ge0$ is given by $0\le r\le a$, $0\le z\le\sqrt{a^2-r^2\cos^2\theta}$. \item Show that $E_3$ has the volume $8(2-\sqrt2)\,a^3$. \emph{Hint}: $\frac{\sin^3\theta}{\cos^2\theta}=\frac{\sin\theta}{\cos^2\theta}-\sin\theta$. \item Compare $E_2$, $E_3$ and the ball with the radius $a$. What fraction of the cube with the side $2a$ do they fill?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A triangle from three random numbers.) Choose three independent random numbers between 0 and 1, uniformly.
+\begin{parts}\item How likely is it that they are the sides of a triangle? \item How likely is it that this triangle exists and is \emph{acute}? \emph{Hint}: which solid is $x^2+y^2\le z^2$ in the unit cube? \item Check both results with 1,000,000 random triples in Python.\end{parts}\end{starproblem}
+
+\begin{starproblem}(The inside of a planet from two numbers.) Take the planet of Problem~15, with the density $\delta=\delta_0-(\delta_0-\delta_1)\frac\rho R$ and the average density $\overline\delta$.
+\begin{parts}\item Show that $\displaystyle\frac I{MR^2}=\frac{\delta_0+5\delta_1}{15\,\overline\delta}$. \item Find $\delta_0$ and $\delta_1$ for the three bodies below. What do the results say about their cores?
+\begin{center}\small\begin{tabular}{lccc}\toprule &Earth&Mars&Moon\\\midrule$\overline\delta$ in g/cm$^3$&5.51&3.93&3.34\\$I/(MR^2)$&0.331&0.366&0.394\\\bottomrule\end{tabular}\end{center}
+\item Suppose $\delta_0>\delta_1$. Show that $g$ is largest at $\rho=\frac{2\delta_0R}{3(\delta_0-\delta_1)}$ if this is less than $R$, and otherwise at the surface. When does $g$ first grow as you go down from the surface?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Three rounding errors.) $X,Y,Z$ are independent and uniform in $[0,1]$, and $S=X+Y+Z$.
+\begin{parts}\item Show that $P(S\le t)=\frac{t^3}6$ for $0\le t\le1$. \item Show that $P(S\le t)=\frac{t^3-3(t-1)^3}6$ for $1\le t\le2$. \emph{Hint}: which parts of the solid $x+y+z\le t$, $x,y,z\ge0$ are outside the cube? \item You add three lengths that are rounded to whole centimeters. Their errors are independent and uniform between $-0.5$ and 0.5~cm. How likely is it that the sum is wrong by at most 0.5~cm? \item Compare (c) with a normal distribution with the mean 0 and the variance $3\cdot\frac1{12}$.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Rings.)\index{torus!moment of inertia} A region $D$ in the half plane $r>0$ with the coordinates $r,z$ turns around the $z$-axis. This gives a ring with the constant density $\delta$.
+\begin{parts}\item Show with cylindrical coordinates that its mass is $M=2\pi\delta\iint_Dr\,dA$ and its moment of inertia $I_z=2\pi\delta\iint_Dr^3\,dA$. \item Let $D$ have the line $r=R$ as a mirror. Let $s^2$ be the average of $(r-R)^2$ on $D$. Show that $I_z=M(R^2+3s^2)$. \item Find $I_z$ for a torus, where $D$ is a disk with the radius $a<R$. \item Let $D$ be a square with the sides $2a$, parallel to the axes. Check the result with the formula $\frac12M(R_1^2+R_2^2)$ for a thick tube.\end{parts}\end{starproblem}
+\countproblems

@@ -1,0 +1,503 @@
+\chapter{Changing Variables}
+
+\begin{opening}
+When a map stretches a grid, how do you keep honest track of area?
+\end{opening}
+
+\bigpicture
+
+On many world maps Greenland looks about as large as Africa. In truth Africa is 14 times as large. The map takes the grid of latitude and longitude and stretches it, and it stretches more near the poles. If you want true areas, one factor for the whole map isn't enough. You need the factor at each place.
+
+So look at one small cell of the grid. A smooth map sends it to a small patch with slightly curved sides. The smaller the cell, the closer this patch is to a parallelogram, and you know the area of a parallelogram: it is a determinant. Its entries are partial derivatives, because they tell how far the image moves when you take a small step along the grid. This determinant is called the \emph{Jacobian}. Its absolute value is the area factor at that place.
+
+To integrate over a region, add up function value times true area of all patches. The true area is the area of the cell times the factor. For polar coordinates the factor is $r$, as you found in Chapter~6. Now you can invent coordinates that fit your problem, and turn crooked regions into rectangles. The same idea works in any number of dimensions. At the end of the chapter it gives the volume of a ball in 100 dimensions.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,declare function={mx(\a,\b)=0.72*(\a+0.12*\a*\a+0.35*\b);my(\a,\b)=0.72*(\b+0.12*\b*\b+0.1*\a);}]
+\begin{scope}
+\fill[mbtint](0,0)rectangle(2.4,2.4);\fill[mbblue!55](1.6,1.2)rectangle(2.0,1.6);
+\foreach\k in{0,...,6}{\draw[mbmid](0.4*\k,0)--(0.4*\k,2.4);\draw[mbmid](0,0.4*\k)--(2.4,0.4*\k);}
+\draw[main](0,0)rectangle(2.4,2.4);\node[anchor=south]at(1.2,2.42){$(u,v)$};
+\end{scope}
+\draw[maparrow](2.8,1.2)--(4.1,1.2);
+\begin{scope}[xshift=46mm]
+\fill[mbtint](0,0)--({mx(2.4,0)},{my(2.4,0)})--plot[domain=0:2.4,samples=20,variable=\t]({mx(2.4,\t)},{my(2.4,\t)})--plot[domain=2.4:0,samples=20,variable=\t]({mx(\t,2.4)},{my(\t,2.4)})--plot[domain=2.4:0,samples=20,variable=\t]({mx(0,\t)},{my(0,\t)})--cycle;
+\fill[mbblue!55]({mx(1.6,1.2)},{my(1.6,1.2)})--({mx(2,1.2)},{my(2,1.2)})--({mx(2,1.6)},{my(2,1.6)})--({mx(1.6,1.6)},{my(1.6,1.6)})--cycle;
+\foreach\k in{0,...,6}{\draw[mbmid]plot[domain=0:2.4,samples=20,variable=\t]({mx(0.4*\k,\t)},{my(0.4*\k,\t)});\draw[mbmid]plot[domain=0:2.4,samples=20,variable=\t]({mx(\t,0.4*\k)},{my(\t,0.4*\k)});}
+\foreach\k in{0,2.4}{\draw[main]plot[domain=0:2.4,samples=20,variable=\t]({mx(\k,\t)},{my(\k,\t)});\draw[main]plot[domain=0:2.4,samples=20,variable=\t]({mx(\t,\k)},{my(\t,\k)});}
+\node[anchor=south]at(1.9,2.44){$(x,y)$};
+\end{scope}
+\node[mapbox,text width=30mm](a)at(1.2,-0.95){a cell:\\area $du\,dv$};
+\node[mapbox,text width=37mm](b)at(6.0,-0.95){its image:\\area $|J|\,du\,dv$};
+\node[mapbox,text width=38mm](c)at(11.6,-0.95){add over all cells:\\$\iint f\,|J|\,du\,dv$};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);
+\node[align=left,anchor=west,text width=42mm]at(9.3,1.2){$J$ is the determinant of the partial derivatives. It changes from place to place.};
+\end{tikzpicture}
+\caption{A map stretches the grid, and $|J|$ says by how much at each place.}\label{fig:98map}
+\end{figure}
+
+\section{Stretching a grid}
+
+\keyidea{A linear map turns squares into equal parallelograms. It multiplies every area by the same number, the absolute value of its determinant.}
+
+Start with the simplest maps, those with constant coefficients. For fixed numbers $a$, $b$, $c$, $d$ let
+\[x=au+bv,\quad y=cu+dv,\qquad\text{or}\qquad\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}u\\v\end{bmatrix}.\]
+This is a \term{linear map} of the $(u,v)$-plane to the $(x,y)$-plane. A step of 1 in $u$ moves the image by the first column $(a,c)$, and a step of 1 in $v$ by the second column $(b,d)$. These steps are the same everywhere, so equal squares become equal parallelograms.
+
+\begin{theorem}{Area factor of a linear map}\label{thm:98lin}\index{area!under a linear map}\index{determinant!as area factor}
+The linear map with the matrix $\begin{bmatrix}a&b\\c&d\end{bmatrix}$ multiplies the area of every ordinary region by $|ad-bc|$, the absolute value of its determinant. Adding constants to $x$ and $y$ changes nothing in this.
+\end{theorem}
+\begin{proof}
+The unit square goes to the parallelogram with the sides $(a,c)$ and $(b,d)$. Put it into space. Its area is the length of $(a,c,0)\times(b,d,0)=(0,0,ad-bc)$ (Volume~4, Chapter~10), and this is $|ad-bc|$. A square with the side $h$ goes to the same shape, $h$ times as large, with the area $h^2|ad-bc|$. So all small squares get the same factor. Now fill a region with small squares. The squares on its edge can be neglected in the limit, so the whole region has this factor too. A constant only shifts the image.
+\end{proof}
+
+The sign of $ad-bc$ also has a meaning. If it is positive, the turn from the first side to the second is counterclockwise, as from $u$ to $v$. If it is negative, the image is flipped over, as in a mirror. If it is 0, the whole plane is squeezed onto a line or a point.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.62]
+\begin{scope}[scale=1.25]
+\begin{scope}\clip(-1.7,-1.7)rectangle(1.7,1.7);\foreach\k in{-1,0,1}{\draw[mbmid](\k,-2)--(\k,2);\draw[mbmid](-2,\k)--(2,\k);}\end{scope}
+\fill[mbblue!30](0,0)rectangle(1,1);
+\draw[main](0,0)circle[radius=1];
+\draw[-latex](-1.7,0)--(2.1,0)node[anchor=west]{$u$};\draw[-latex](0,-1.7)--(0,2.0)node[anchor=south]{$v$};
+\draw[-latex,line width=1.3pt](0,0)--(1,0);\draw[-latex,line width=1.3pt](0,0)--(0,1);
+\end{scope}
+\draw[maparrow](4.0,0)--(6.2,0);
+\begin{scope}[xshift=130mm]
+\begin{scope}\clip(-5.2,-2.1)rectangle(5.2,2.1);
+\foreach\k in{-3,...,3}{\draw[mbmid]({3*\k+4},{\k-4})--({3*\k-4},{\k+4});\draw[mbmid]({-9-\k},{-3+\k})--({9-\k},{3+\k});}\end{scope}
+\fill[mbblue!30](0,0)--(3,1)--(2,2)--(-1,1)--cycle;
+\draw[main]plot[domain=0:360,samples=80,variable=\t]({3*cos(\t)-sin(\t)},{cos(\t)+sin(\t)})--cycle;
+\draw[-latex](-5.2,0)--(5.7,0)node[anchor=west]{$x$};\draw[-latex](0,-2.1)--(0,2.5)node[anchor=south]{$y$};
+\draw[-latex,line width=1.3pt](0,0)--(3,1);\draw[-latex,line width=1.3pt](0,0)--(-1,1);
+\node[anchor=south,inner sep=2pt]at(4.1,2.3){$(3,1)$};\draw[black!60](3.95,2.3)--(3.08,1.1);
+\node[anchor=south,inner sep=2pt]at(-2.3,2.3){$(-1,1)$};\draw[black!60](-2.1,2.3)--(-1.1,1.1);
+\end{scope}
+\end{tikzpicture}
+\caption{The map $x=3u-v$, $y=u+v$. Every area becomes 4 times as large.}\label{fig:98lin}
+\end{figure}
+
+\begin{example}{A slanted oval}\label{ex:98oval}
+The map $x=3u-v$, $y=u+v$ sends the disk $u^2+v^2\le1$ to the oval region in Figure~\ref{fig:98lin}. Find its area and the equation of its edge.
+
+\solution
+\step{Area} The determinant is $3\cdot1-(-1)\cdot1=4$, so the area is $4\pi\approx12.6$.
+
+\step{Solve for $u$ and $v$} Adding the equations gives $u=\frac{x+y}4$, and then $v=y-u=\frac{3y-x}4$.
+
+\step{Edge} $u^2+v^2=1$ becomes $(x+y)^2+(3y-x)^2=16$, or $x^2-2xy+5y^2=8$.
+
+This is an ellipse with slanted axes. For the area you don't have to find the axes.
+\end{example}
+
+In space a linear map sends the unit cube to a slanted box with the edges $\vc a$, $\vc b$, $\vc c$, the columns of a $3\times3$ matrix. Its volume is $|(\vc a\times\vc b)\cdot\vc c|$ (Volume~4, Chapter~10). We write
+\[\det\begin{bmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{bmatrix}=(\vc a\times\vc b)\cdot\vc c\]
+and call this number the \emph{determinant}\index{determinant!3 by 3} of the matrix. Its absolute value is the volume factor of the map. A stretch by $a$, $b$ and $c$ along the three axes has the factor $|abc|$.
+
+\quickq{The map $x=2u-v$, $y=u+3v$ is used on the triangle with the corners $(0,0)$, $(2,0)$ and $(0,2)$. What is the area of the image?}
+
+\section{The Jacobian}
+
+\keyidea{Near each point a smooth map is almost linear. So its area factor there is the determinant of its partial derivatives.}
+
+Now let $x=x(u,v)$ and $y=y(u,v)$ be any functions with continuous partial derivatives. Write $\vc r(u,v)$ for the image point $(x,y)$. Take a small cell with the corner $(u,v)$ and the sides $\Delta u$ and $\Delta v$. By the linear approximation (Chapter~3) a step $\Delta u$ moves the image by about
+\[\vc r_u\,\Delta u=\left(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u}\right)\Delta u,\qquad\text{and a step }\Delta v\text{ by about}\quad\vc r_v\,\Delta v=\left(\frac{\partial x}{\partial v},\frac{\partial y}{\partial v}\right)\Delta v.\]
+These two vectors span a parallelogram that is close to the true image, as in Figure~\ref{fig:98cell}. Its area is a determinant times $\Delta u\,\Delta v$.
+
+\begin{definition}{Jacobian}\label{def:98jac}
+Let the partial derivatives of $x(u,v)$ and $y(u,v)$ exist at a point. The \term{Jacobian} of the map $(u,v)\mapsto(x,y)$ at this point is the number
+\[J=\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{bmatrix}x_u&x_v\\y_u&y_v\end{bmatrix}=x_u\,y_v-x_v\,y_u.\]
+For three variables the Jacobian is $\dfrac{\partial(x,y,z)}{\partial(u,v,w)}=(\vc r_u\times\vc r_v)\cdot\vc r_w$, the determinant with the columns $\vc r_u$, $\vc r_v$, $\vc r_w$.
+\end{definition}
+
+It is named after Carl Gustav Jacob Jacobi (1804--1851). The matrix inside is called the \emph{Jacobian matrix}\index{Jacobian matrix}. The sign $\partial(x,y)$ alone has no meaning, just as $\partial x$ has none.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=1.7]
+\draw[main,fill=mbmid!60](1,0.5)rectangle(1.5,1);
+\draw[-latex](0,0)--(2.0,0)node[anchor=west]{$u$};\draw[-latex](0,0)--(0,1.55)node[anchor=south]{$v$};
+\draw[helper](1,0.5)--(1,0)(1,0.5)--(0,0.5);\node[anchor=north]at(1,0){1};\node[anchor=east]at(0,0.5){0.5};
+\draw[-latex,line width=1.3pt](1,0.5)--(1.5,0.5)node[midway,anchor=north]{$\Delta u$};\draw[-latex,line width=1.3pt](1,0.5)--(1,1)node[midway,anchor=east]{$\Delta v$};
+\end{scope}
+\draw[maparrow](4.1,1.3)--(5.6,1.3);
+\begin{scope}[xshift=77mm,scale=1.12]
+\fill[mbmid!60]plot[domain=1:1.5,samples=15,variable=\t]({\t*\t-0.25},{\t})--plot[domain=0.5:1,samples=15,variable=\t]({2.25-\t*\t},{3*\t})--plot[domain=1.5:1,samples=15,variable=\t]({\t*\t-1},{2*\t})--plot[domain=1:0.5,samples=15,variable=\t]({1-\t*\t},{2*\t})--cycle;
+\fill[mbblue!38](0.75,1)--(1.75,1.5)--(1.25,2.5)--(0.25,2)--cycle;
+\draw[main]plot[domain=1:1.5,samples=15,variable=\t]({\t*\t-0.25},{\t})--plot[domain=0.5:1,samples=15,variable=\t]({2.25-\t*\t},{3*\t})--plot[domain=1.5:1,samples=15,variable=\t]({\t*\t-1},{2*\t})--plot[domain=1:0.5,samples=15,variable=\t]({1-\t*\t},{2*\t})--cycle;
+\draw[helper](1.75,1.5)--(1.25,2.5)--(0.25,2);
+\draw[-latex](-0.4,0)--(2.9,0)node[anchor=west]{$x$};\draw[-latex](0,-0.2)--(0,3.1)node[anchor=south]{$y$};
+\draw[-latex,line width=1.3pt](0.75,1)--(1.75,1.5);\draw[-latex,line width=1.3pt](0.75,1)--(0.25,2);
+\node[anchor=north west,inner sep=2pt]at(1.3,1.05){$\vc r_u\,\Delta u$};
+\node[anchor=west,inner sep=2pt](L)at(-1.75,1.2){$\vc r_v\,\Delta v$};\draw[black!60](L.east)--(0.45,1.5);
+\end{scope}
+\end{tikzpicture}
+\caption{The map $x=u^2-v^2$, $y=2uv$ and one cell. For smaller cells the curved image and the parallelogram become almost the same.}\label{fig:98cell}
+\end{figure}
+
+\begin{example}{How good is the parallelogram?}\label{ex:98square}
+Let $x=u^2-v^2$ and $y=2uv$. Find the Jacobian, and estimate the area of the image of the cell $1\le u\le1+h$, $0.5\le v\le0.5+h$ for a small $h$.
+
+\solution
+\step{Partial derivatives} $\vc r_u=(2u,\,2v)$ and $\vc r_v=(-2v,\,2u)$.
+
+\step{Jacobian} $J=2u\cdot2u-(-2v)\cdot2v=4(u^2+v^2)$.
+
+\step{Estimate} At $(1,0.5)$ this is 5. So the image has about the area $5h^2$.
+
+The formula of the next section gives the true areas. They are $1.73$, $1.13$ and $1.01$ times as large as this estimate for $h=0.5$ (the cell in the figure), $h=0.1$ and $h=0.01$. The error goes to 0 even when you compare it with the small area itself.
+\end{example}
+
+For polar coordinates $x=r\cos\theta$, $y=r\sin\theta$ we get
+\[\frac{\partial(x,y)}{\partial(r,\theta)}=\det\begin{bmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{bmatrix}=r\cos^2\theta+r\sin^2\theta=r.\]
+This is the factor $r$ from Chapter~6, now without any circles or sectors.
+
+Two maps can follow each other. First $(u,v)$ goes to $(x,y)$, and then $(x,y)$ to $(p,q)$. The area factors multiply.
+
+\begin{theorem}{Jacobians multiply}\label{thm:98mult}\index{Jacobian!of the inverse map}
+Let $(u,v)\mapsto(x,y)$ and $(x,y)\mapsto(p,q)$ have continuous partial derivatives. Then
+\[\frac{\partial(p,q)}{\partial(u,v)}=\frac{\partial(p,q)}{\partial(x,y)}\cdot\frac{\partial(x,y)}{\partial(u,v)}.\]
+If the second map undoes the first, then $\displaystyle\frac{\partial(u,v)}{\partial(x,y)}\cdot\frac{\partial(x,y)}{\partial(u,v)}=1$. The same is true in space.
+\end{theorem}
+\begin{proof}
+The chain rule of Chapter~4 says that the Jacobian matrices are multiplied. For $2\times2$ matrices you can multiply out that $\det(AB)=\det A\cdot\det B$, and Volume~11, Chapter~7 shows this for all sizes. If the second map undoes the first, both together are $p=u$, $q=v$, with the Jacobian 1.
+\end{proof}
+
+So a map that can be undone in a smooth way never has the Jacobian 0. The other direction holds in the small. Where the partial derivatives are continuous and $J\ne0$, the map is one-to-one on some disk around the point. This is the \term{inverse function theorem} (Volume~21, Chapter~13). In the large it can still take the same value twice. The map in Example~\ref{ex:98square} sends $(1,1)$ and $(-1,-1)$ to the same point $(0,2)$.
+
+\quickq{Find the Jacobian of $x=uv$, $y=\frac uv$ for $u,v>0$.}
+
+\section{The change of variables formula}
+
+\keyidea{Write the function in the new variables, multiply by $|J|$, and integrate over the region in the $(u,v)$-plane.}
+
+\begin{theorem}{Change of variables}\label{thm:98change}\index{change of variables}\index{double integral!change of variables}
+Let $x(u,v)$ and $y(u,v)$ have continuous partial derivatives on an open set that contains the ordinary region $D^*$. Suppose that inside $D^*$, not counting its edge, the map is one-to-one and $J\ne0$. If $D$ is the image of $D^*$ and $f$ is continuous on $D$, then
+\[\iint_Df(x,y)\,dx\,dy=\iint_{D^*}f\bigl(x(u,v),y(u,v)\bigr)\,\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\,du\,dv.\]
+In space the same holds with $dV=dx\,dy\,dz$ and the Jacobian of three variables.
+\end{theorem}
+\begin{proof}[Why it works]
+Cut $D^*$ into small cells. The image of the cell at $(u,v)$ has the area $|J|\,\Delta u\,\Delta v$, up to an error that is small compared with $\Delta u\,\Delta v$. Multiply by the value of $f$ there and add all cells. The errors add up to a small part of the whole area, and this goes to 0 for finer and finer cells. The images cover $D$ without overlap, because the map is one-to-one, so the left side of
+\[\sum f\cdot(\text{area of the image})\approx\sum f\,|J|\,\Delta u\,\Delta v\]
+approaches $\iint_Df\,dA$. The right side is a Riemann sum for the integral over $D^*$. Volume~21, Chapter~14 makes the word ``small'' exact.
+\end{proof}
+
+The edge doesn't matter for the conditions, because the edge has no area. In polar coordinates $J=0$ at $r=0$, and $\theta=0$ and $\theta=2\pi$ give the same ray. Both happen only on the edge of the rectangle $0\le r\le a$, $0\le\theta\le2\pi$, so nothing goes wrong.
+
+The formula is the two-dimensional partner of substitution, $\int_{g(a)}^{g(b)}f(x)\,dx=\int_a^bf(g(u))\,g'(u)\,du$. There $g'(u)$ is the stretching factor of lengths. It stands without absolute value, because the limits on the left may run backward. A region $D$ has no direction, so here we need $|J|$. Chapter~13 looks at integrals that keep the sign.
+
+\begin{example}{Spherical coordinates checked}\label{ex:98sph}\index{spherical coordinates!Jacobian}\index{cylindrical coordinates!Jacobian}
+Find the Jacobian of $x=\rho\sin\varphi\cos\theta$, $y=\rho\sin\varphi\sin\theta$, $z=\rho\cos\varphi$, where $\varphi$ is the angle from the $z$-axis.
+
+\solution
+\step{Three columns}
+\begin{align*}
+\vc r_\rho&=(\sin\varphi\cos\theta,\ \sin\varphi\sin\theta,\ \cos\varphi),\\
+\vc r_\varphi&=\rho\,(\cos\varphi\cos\theta,\ \cos\varphi\sin\theta,\ -\sin\varphi),\\
+\vc r_\theta&=\rho\sin\varphi\,(-\sin\theta,\ \cos\theta,\ 0).
+\end{align*}
+
+\step{Look at the box} The dot product of any two of them is 0, so the box is rectangular. The vectors in parentheses have the length 1. So the edges have the lengths 1, $\rho$ and $\rho\sin\varphi$.
+
+\step{Volume} $|J|=\rho^2\sin\varphi$, the factor from Chapter~7. It is 0 only on the $z$-axis.
+
+In cylindrical coordinates the factor is $r$, as in the plane.
+\end{example}
+
+\begin{method}{Changing variables}\label{me:98how}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Choose $u$ and $v$. Translate each piece of the edge of $D$ into the new variables. This gives $D^*$.
+\item Check that each point inside $D$ comes from exactly one point $(u,v)$.
+\item Find $J=\frac{\partial(x,y)}{\partial(u,v)}$. If you know only $u$ and $v$ as functions of $x$ and $y$, calculate $\frac{\partial(u,v)}{\partial(x,y)}$ and take $1$ divided by it.
+\item Replace $f$, $dx\,dy=|J|\,du\,dv$ and the limits, all three, and integrate.
+\end{enumerate}
+\end{method}
+
+\quickq{$D$ is the image of the unit square $0\le u,v\le1$ under $x=2u$, $y=u+3v$. Describe $D$ and find $\iint_Dx\,dA$.}
+
+\section{Choosing good coordinates}
+
+\keyidea{Take the quantities that are constant on the edges of the region, or that appear again and again in the function, as the new variables.}
+
+\begin{example}{Between two hyperbolas}\label{ex:98hyp}
+The region $D$ in the first quadrant lies between the curves $xy=1$ and $xy=4$ and between the lines $y=\frac x2$ and $y=2x$. Find its area.
+
+\solution
+\step{New variables} On the edges either $xy$ or $\frac yx$ is constant. Take $u=xy$ and $v=\frac yx$. Then $D^*$ is the rectangle $1\le u\le4$, $\frac12\le v\le2$ (Figure~\ref{fig:98hyp}).
+
+\step{One-to-one} For $u,v>0$ exactly one point has these values: $x=\sqrt{u/v}$, $y=\sqrt{uv}$.
+
+\step{Jacobian} The other direction is easier:
+\[\frac{\partial(u,v)}{\partial(x,y)}=\det\begin{bmatrix}y&x\\-\frac y{x^2}&\frac1x\end{bmatrix}=\frac yx+\frac yx=2v,\qquad\text{so}\quad\frac{\partial(x,y)}{\partial(u,v)}=\frac1{2v}.\]
+
+\step{Integrate} $\displaystyle\iint_D1\,dA=\int_{1/2}^2\int_1^4\frac1{2v}\,du\,dv=\frac32\int_{1/2}^2\frac{dv}v=\frac32\ln4=3\ln2\approx2.08$.
+
+With $x$ and $y$ you would have to cut $D$ into two parts, at $x=\sqrt2$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.92]
+\fill[mbtint](1,0.5)rectangle(4,2);
+\fill[mbblue!55](2.5,1.25)rectangle(3,1.5);
+\foreach\q in{1,1.5,...,4}\draw[mbmid](\q,0.5)--(\q,2);\foreach\q in{0.5,0.75,...,2}\draw[mbmid](1,\q)--(4,\q);
+\draw[main](1,0.5)rectangle(4,2);
+\draw[-latex](0,0)--(4.6,0)node[anchor=west]{$u=xy$};\draw[-latex](0,0)--(0,2.6)node[anchor=south]{$v=\frac yx$};
+\draw[helper](1,0.5)--(1,0)(4,0.5)--(4,0)(1,0.5)--(0,0.5)(1,2)--(0,2);
+\node[anchor=north]at(1,0){1};\node[anchor=north]at(4,0){4};\node[anchor=east]at(0,0.5){$\frac12$};\node[anchor=east]at(0,2){2};
+\end{scope}
+\begin{scope}[xshift=80mm,scale=1.0]
+\fill[mbtint]({sqrt(2)},{sqrt(0.5)})--({sqrt(8)},{sqrt(2)})--plot[domain=2.8284:1.4142,samples=25](\x,{4/\x})--({sqrt(0.5)},{sqrt(2)})--plot[domain=0.7071:1.4142,samples=20](\x,{1/\x})--cycle;
+\fill[mbblue!55]({sqrt(2.5/1.25)},{sqrt(2.5*1.25)})--({sqrt(3/1.25)},{sqrt(3*1.25)})--({sqrt(3/1.5)},{sqrt(3*1.5)})--({sqrt(2.5/1.5)},{sqrt(2.5*1.5)})--cycle;
+\foreach\q in{1.5,2,...,3.5}\draw[mbmid]plot[domain=0.5:2,samples=25,variable=\t]({sqrt(\q/\t)},{sqrt(\q*\t)});
+\foreach\q in{0.75,1,...,1.75}\draw[mbmid]({sqrt(1/\q)},{sqrt(\q)})--({sqrt(4/\q)},{sqrt(4*\q)});
+\draw[main]({sqrt(2)},{sqrt(0.5)})--({sqrt(8)},{sqrt(2)})--plot[domain=2.8284:1.4142,samples=25](\x,{4/\x})--({sqrt(0.5)},{sqrt(2)})--plot[domain=0.7071:1.4142,samples=20](\x,{1/\x})--cycle;
+\draw[-latex](0,0)--(3.5,0)node[anchor=west]{$x$};\draw[-latex](0,0)--(0,3.1)node[anchor=south]{$y$};
+\node[anchor=south west,inner sep=1pt]at(2.2,2.0){$xy=4$};\node[anchor=west,inner sep=2pt](L1)at(1.95,0.38){$xy=1$};\draw[black!60](L1.west)--(1.17,0.82);
+\node[anchor=west,inner sep=2pt]at(2.45,1.03){$y=\frac x2$};\node[anchor=south,inner sep=2pt]at(0.62,2.42){$y=2x$};
+\end{scope}
+\end{tikzpicture}
+\caption{The region of Example~\ref{ex:98hyp} in both planes. Equal cells on the left have different areas on the right, larger for small $v$.}\label{fig:98hyp}
+\end{figure}
+
+\begin{mistake}
+Don't multiply by the wrong one of the two Jacobians. In front of $du\,dv$ belongs $\frac{\partial(x,y)}{\partial(u,v)}$, with the \emph{new} variables below. In the last example the factor $2v$ in place of $\frac1{2v}$ would give $\frac{45}4\approx11.3$.
+\end{mistake}
+
+Sometimes the region is the whole plane or a quarter of it, as for $e^{-x^2-y^2}$ in Chapter~6.
+
+\begin{definition}{Integral over an infinite region}\label{def:98inf}\index{improper integral!in the plane}
+Let $f\ge0$ be continuous on the infinite region $D$. Integrate over the part of $D$ in the disk with the radius $R$ around the origin. If the result approaches a number as $R\to\infty$, this number is $\iint_Df\,dA$. Otherwise the integral is infinite. If $f$ takes both signs, ask first that $\iint_D|f|\,dA$ is finite, and then use the same limit. In space take balls.
+\end{definition}
+
+For $f\ge0$ you may use squares or other growing regions in place of the disks, as long as every disk is covered in the end. Each of them lies between two disks, and this squeezes the integral, as in the proof of the Gaussian integral. So iterated integrals with infinite limits give the same value, and Theorem~\ref{thm:98change} stays true.
+
+Such integrals are common in probability. Let two random numbers $X$ and $Y$ have the \emph{joint density} $f(x,y)$. As in Chapter~7, but in the plane, this means that the pair lies in a small tile $dA$ at $(x,y)$ with the probability $f(x,y)\,dA$. If you describe the pair by two other numbers, a tile keeps its probability but gets a new area.
+
+\begin{property}{Densities in new variables}\label{pr:98dens}\index{joint density!change of variables}\index{density!change of variables}
+Let $(X,Y)$ have the continuous joint density $f$ on a region, and let new variables $U$, $V$ be connected with $X$, $Y$ by a one-to-one map as in Theorem~\ref{thm:98change}. Then $(U,V)$ has the joint density
+\[g(u,v)=f\bigl(x(u,v),y(u,v)\bigr)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|.\]
+\end{property}
+\begin{proof}
+Take any region $B^*$ of the $(u,v)$-plane and its image $B$. $(U,V)$ lies in $B^*$ exactly if $(X,Y)$ lies in $B$. This has the probability $\iint_Bf\,dA=\iint_{B^*}f\,|J|\,du\,dv$.
+\end{proof}
+
+\begin{example}{Two waiting times}\label{ex:98wait}
+You wait for one phone call and then for a second one. The two times $X$ and $Y$ (in hours) are independent, and each has the density $e^{-x}$ for $x\ge0$. Find the joint density of the total time $S=X+Y$ and of $Q=\frac X{X+Y}$, the fraction that belongs to the first call.
+
+\solution
+\step{Old in terms of new} $x=sq$ and $y=s(1-q)$, with $s>0$ and $0<q<1$.
+
+\step{Jacobian} $\det\begin{bmatrix}q&s\\1-q&-s\end{bmatrix}=-qs-s(1-q)=-s$, so $|J|=s$.
+
+\step{Density} $f(x,y)=e^{-x}e^{-y}=e^{-s}$, so $g(s,q)=s\,e^{-s}$.
+
+The result doesn't contain $q$. Every fraction between 0 and 1 is equally likely, whatever the total time is. The total time has the density $s\,e^{-s}$. For example, you wait more than 3 hours with the probability $\int_3^\infty s\,e^{-s}\,ds=4e^{-3}\approx0.20$.
+\end{example}
+
+\quickq{$D$ is bounded by the lines $x+y=0$, $x+y=2$, $x-2y=0$ and $x-2y=3$. Choose new variables and find the area of $D$.}
+
+\section{Ellipses and ellipsoids}
+
+\keyidea{An ellipse is a stretched disk, and an ellipsoid is a stretched ball. Stretch them back, and every integral becomes one over a disk or a ball.}
+
+Volume~4 found the area of an ellipse by stretching a circle. With the Jacobian the same trick works for every integral, and in space as well. A stretch along the axes is a linear map, so its factor is the same everywhere.
+
+\begin{theorem}{Integrals over ellipses and ellipsoids}\label{thm:98ell}\index{ellipse!area}\index{ellipsoid!volume}\index{moment of inertia!of an ellipsoid}
+Let $a,b,c>0$.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item With $x=au$, $y=bv$ the region $\frac{x^2}{a^2}+\frac{y^2}{b^2}\le1$ becomes the unit disk, and $dA=ab\,du\,dv$. Its area is $\pi ab$.
+\item With $x=au$, $y=bv$, $z=cw$ the solid $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\le1$ becomes the unit ball, and $dV=abc\,du\,dv\,dw$. Its volume is $\frac43\pi abc$.
+\item If this ellipsoid has the mass $m$ and the same density everywhere, its moment of inertia about the $z$-axis is $I=\frac15m(a^2+b^2)$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The Jacobians are $ab$ and $abc$. For the last part, let $V=\frac43\pi abc$. The average of $x^2$ over the ellipsoid is
+\[\frac1V\iiint x^2\,dV=\frac{abc}V\iiint_{\text{ball}}a^2u^2\,du\,dv\,dw=\frac{3a^2}{4\pi}\iiint_{\text{ball}}u^2\,du\,dv\,dw.\]
+In the unit ball $u^2$, $v^2$ and $w^2$ have the same integral, a third of $\iiint\rho^2\,dV=\int_0^1\rho^2\cdot4\pi\rho^2\,d\rho=\frac{4\pi}5$. So the average of $x^2$ is $\frac{a^2}5$, that of $y^2$ is $\frac{b^2}5$, and $I$ is $m$ times the average of $x^2+y^2$.
+\end{proof}
+
+\begin{example}{A dwarf planet that isn't round}\label{ex:98haumea}\index{Haumea (dwarf planet)}
+Haumea circles the Sun beyond Neptune and turns once in only 3.9 hours. It is stretched to an ellipsoid of about $2{,}122\times1{,}688\times1{,}036$~km and has the mass $3.95\cdot10^{21}$~kg. Find its mean density. Compare its moment of inertia about the shortest axis with that of a ball with the same mass and volume, both with constant density.
+
+\solution
+\step{Volume} The half axes are 1,061, 844 and 518~km. So $V=\frac43\pi\cdot1{,}061\cdot844\cdot518\approx1.943\cdot10^9$~km$^3$, or $1.943\cdot10^{18}$~m$^3$.
+
+\step{Density} $\frac{3.95\cdot10^{21}}{1.943\cdot10^{18}}\approx2{,}030$~kg/m$^3$, about twice that of water.
+
+\step{Moments of inertia} The ball has the radius $R$ with $R^3=1{,}061\cdot844\cdot518$, so $R\approx774$~km. The ratio is
+\[\frac{\frac15m(1{,}061^2+844^2)}{\frac25m\,R^2}\approx1.53,\qquad\text{53\% more.}\]\end{example}
+
+If an ellipse is slanted, a mixed term $xy$ appears, as in Example~\ref{ex:98oval}. You don't have to turn it. Completing the square, as in Chapter~5, gives the new variables.
+
+\begin{theorem}{Slanted ellipses and slanted bells}\label{thm:98quad}\index{Gaussian integral!in two variables}\index{ellipse!slanted}
+Let $q(x,y)=Ax^2+2Bxy+Cy^2$ with $A>0$ and $AC-B^2>0$. Then the area of the region $q(x,y)\le1$ and the integral of $e^{-q}$ over the whole plane are the same number:
+\[\text{area}=\iint_{\text{plane}}e^{-q(x,y)}\,dA=\frac\pi{\sqrt{AC-B^2}}.\]
+\end{theorem}
+\begin{proof}
+$q=A\left(x+\frac BAy\right)^2+\frac{AC-B^2}Ay^2$. Take $u=\sqrt A\left(x+\frac BAy\right)$ and $v=\sqrt{\frac{AC-B^2}A}\,y$, so that $q=u^2+v^2$. The map is linear, and
+\[\frac{\partial(u,v)}{\partial(x,y)}=\sqrt A\cdot\sqrt{\frac{AC-B^2}A}-\frac B{\sqrt A}\cdot0=\sqrt{AC-B^2}.\]
+So $dA=\frac{du\,dv}{\sqrt{AC-B^2}}$. The region becomes the unit disk with the area $\pi$, and $\iint e^{-(u^2+v^2)}\,du\,dv=\pi$ (Chapter~6).
+\end{proof}
+
+\checkit The oval $x^2-2xy+5y^2=8$ has $A=\frac18$, $B=-\frac18$, $C=\frac58$. So $AC-B^2=\frac5{64}-\frac1{64}=\frac1{16}$, and the area is $4\pi$ again.
+
+Slanted bells describe pairs of quantities that depend on each other, such as height and weight (Volume~16, Chapter~8).
+
+\quickq{Find the area of the region $2x^2+2xy+5y^2\le9$.}
+
+\section{Volume of a ball in many dimensions}
+
+\keyidea{The volume of a ball in $n$ dimensions is $\frac{\pi^{n/2}}{\Gamma(n/2+1)}\,r^n$. It follows from the bell curve, integrated in two ways. For large $n$ the ball fills almost nothing of the cube around it.}
+
+A point in $n$ dimensions is a list of $n$ numbers $(x_1,\dots,x_n)$, and $x_1^2+\dots+x_n^2$ is the square of its distance from the origin. Integrals are $n$ ordinary integrals, one after the other. The ball with the radius $r$ is the set of all points with $x_1^2+\dots+x_n^2\le r^2$. In Volume~7, Chapter~12 you climbed from one dimension to the next with slices. The bell curve does all at once.
+
+If you stretch all $n$ coordinates by $r$, the volume grows by the factor $r^n$. So the ball has the volume $V_n(r)=c_nr^n$, where $c_n$ belongs to the unit ball. We also use the gamma function $\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\,dt$ from Volume~7, Chapter~13, with $\Gamma(s+1)=s\,\Gamma(s)$, $\Gamma(1)=1$ and $\Gamma(\frac12)=\sqrt\pi$.
+
+\begin{theorem}{Volume of the ball in $n$ dimensions}\label{thm:98ball}\index{ball!in n dimensions}\index{gamma function!and volumes of balls}
+For $n=1,2,3,\dots$ the ball with the radius $r$ has the volume
+\[V_n(r)=c_n\,r^n\qquad\text{with}\qquad c_n=\frac{\pi^{n/2}}{\Gamma(\frac n2+1)}.\]
+\end{theorem}
+\begin{proof}
+Integrate $e^{-(x_1^2+\dots+x_n^2)}$ over the whole $n$-dimensional space.
+
+First, the function is the product $e^{-x_1^2}\cdots e^{-x_n^2}$. So the integral is $\left(\int_{-\infty}^\infty e^{-x^2}dx\right)^n=\pi^{n/2}$.
+
+Second, cut the space into thin shells around the origin. The shell between the radii $r$ and $r+dr$ has the volume $dV=n\,c_nr^{n-1}\,dr$, the differential of $c_nr^n$, and the function has nearly the constant value $e^{-r^2}$ in it. So the integral is
+\[\int_0^\infty e^{-r^2}\,n\,c_nr^{n-1}\,dr=\frac{n\,c_n}2\int_0^\infty t^{\frac n2-1}e^{-t}\,dt=c_n\cdot\frac n2\,\Gamma\!\left(\frac n2\right)=c_n\,\Gamma\!\left(\frac n2+1\right),\]
+with the substitution $t=r^2$, $dt=2r\,dr$. Both results are equal.
+\end{proof}
+
+For $n=3$ we have $\Gamma(\frac52)=\frac32\cdot\frac12\sqrt\pi=\frac34\sqrt\pi$, and $c_3=\frac43\pi$. For even $n=2k$ the formula is especially short: $c_{2k}=\frac{\pi^k}{k!}$. The shell also gives the size of the surface, $n\,c_nr^{n-1}$, which is $2\pi r$ in the plane and $4\pi r^2$ in space.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=7pt,width=7.6cm,height=4.4cm,axis lines=left,ymin=0,ymax=6.2,xmin=0.2,xmax=15.8,xtick={1,3,5,7,9,11,13,15},ytick={1,2,3,4,5},ticklabel style={font=\scriptsize},title={\small volume $c_n$ of the unit ball},xlabel={dimension $n$},xlabel style={font=\small}]
+\addplot[main,fill=mbblue!25]coordinates{(1,2)(2,3.1416)(3,4.1888)(4,4.9348)(5,5.2638)(6,5.1677)(7,4.7248)(8,4.0587)(9,3.2985)(10,2.5502)(11,1.8841)(12,1.3353)(13,0.9106)(14,0.5993)(15,0.3814)};
+\end{axis}
+\begin{axis}[xshift=8.1cm,ybar,bar width=7pt,width=7.6cm,height=4.4cm,axis lines=left,ymin=0,ymax=1.12,xmin=0.2,xmax=15.8,xtick={1,3,5,7,9,11,13,15},ytick={0.5,1},ticklabel style={font=\scriptsize},title={\small fraction $c_n/2^n$ of the cube},xlabel={dimension $n$},xlabel style={font=\small}]
+\addplot[main,fill=mbblue!25]coordinates{(1,1)(2,0.7854)(3,0.5236)(4,0.3084)(5,0.1645)(6,0.0807)(7,0.0369)(8,0.0159)(9,0.0064)(10,0.0025)(11,0.0009)(12,0.0003)(13,0.0001)(14,0)(15,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{The unit ball has the largest volume in 5 dimensions. The fraction of the cube around it falls from the beginning.}\label{fig:98balls}
+\end{figure}
+
+\begin{example}{Lost in a cube}\label{ex:98cube}
+A program looks for good settings of 20 dials. Each dial goes from $-1$ to 1. The program chooses all 20 at random. How likely is it that the point lies within the distance 1 of the center?
+
+\solution
+\step{Ball} $c_{20}=\frac{\pi^{10}}{10!}\approx0.0258$.
+
+\step{Cube} It has the volume $2^{20}\approx1.05$ million.
+
+\step{Probability} $\frac{0.0258}{1.05\cdot10^6}\approx2.5\cdot10^{-8}$. On average one try in 41 million succeeds.
+
+In three dimensions it would be $\frac{4.19}8\approx52\%$. The corners of the large cube are $\sqrt{20}\approx4.5$ from the center, and there are a million of them. They hold nearly all of the volume.
+\end{example}
+
+Also, nearly all of such a ball lies close to its surface. The part within 99\% of the radius has the fraction $0.99^n$ of the volume. For $n=3$ this is 97\%, for $n=100$ it is 37\%, and for $n=1{,}000$ only 0.004\%. This matters in practice. The velocities of $N$ gas atoms are $3N$ numbers (Volume~29), and a gray picture with a million pixels is a point in a million dimensions (Volume~46).
+
+\quickq{Find $c_6$ and the volume of the ball with the radius 2 in 6 dimensions.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+linear map & Multiplies every area by $|\det|=|ad-bc|$. In space the factor is $|(\vc a\times\vc b)\cdot\vc c|$.\\[3pt]
+Jacobian & $J=\frac{\partial(x,y)}{\partial(u,v)}=x_uy_v-x_vy_u$. $|J|$ is the area factor at a point, and $\frac{\partial(u,v)}{\partial(x,y)}=\frac1J$.\\[4pt]
+change of variables & $\iint_Df\,dx\,dy=\iint_{D^*}f\,|J|\,du\,dv$ for a map that is one-to-one inside.\\[3pt]
+known factors & polar and cylindrical $r$, spherical $\rho^2\sin\varphi$, ellipse $ab$, ellipsoid $abc$.\\[3pt]
+good coordinates & Constant on the edges, or repeated in the function. Densities: new $=$ old $\cdot\,|J|$.\\[3pt]
+ellipse, ellipsoid & Area $\pi ab$, volume $\frac43\pi abc$. For $Ax^2+2Bxy+Cy^2\le1$ the area is $\frac\pi{\sqrt{AC-B^2}}$, and this is also $\iint e^{-(Ax^2+2Bxy+Cy^2)}\,dA$.\\[5pt]
+ball in $n$ dimensions & $V_n(r)=\frac{\pi^{n/2}}{\Gamma(n/2+1)}\,r^n$. In high dimensions it is tiny compared with the cube, and nearly all of it lies near the surface.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}By which factor does the map change areas? Does it flip the picture over? Then find the area of the image of the given region.
+\begin{parts}\item $x=3u-2v$, $y=u+v$, the triangle with the corners $(0,0)$, $(1,0)$, $(0,1)$ \item $x=u+4v+7$, $y=2u+3v-1$, the disk $u^2+v^2\le9$ \item $x=2u-6v$, $y=-u+3v$, the unit square\end{parts}\end{problem}
+
+\begin{problem}Find the Jacobian $\frac{\partial(x,y)}{\partial(u,v)}$, and in (d) $\frac{\partial(x,y,z)}{\partial(u,v,w)}$. Where is it 0?
+\begin{rowparts}\item $x=u+v^2$, $y=v+u^2$ \item $x=e^u\cos v$, $y=e^u\sin v$\end{rowparts}
+\begin{rowparts}\item[(c)] $x=u^2v$, $y=\frac uv$ for $v\ne0$ \item[(d)] $x=u$, $y=uv$, $z=uvw$\end{rowparts}\end{problem}
+
+\begin{problem}The parallelogram $D$ has the corners $(0,0)$, $(2,1)$, $(3,4)$ and $(1,3)$. Find a linear map from the unit square to $D$. Use it for $\iint_Dy\,dA$ and $\iint_Dxy\,dA$. Check the first result with the center of $D$.\end{problem}
+
+\begin{problem}$D$ is the square with the corners $(0,0)$, $(1,1)$, $(0,2)$ and $(-1,1)$. Find $\displaystyle\iint_D\frac{(y-x)^2}{1+x+y}\,dA$ with $u=x+y$ and $v=y-x$.\end{problem}
+
+\begin{problem}Find the area or the volume, or the integral.
+\begin{parts}\item $4x^2+9y^2\le36$ \item $\iint_Dx^2\,dA$ over the region $D$ in (a) \item $x^2+2xy+3y^2\le4$ \item $x^2+4y^2+9z^2\le36$\end{parts}\end{problem}
+
+\begin{problem}Find the integral over the whole plane, or show that it is infinite.
+\begin{rowparts}\item $\displaystyle e^{-(x^2+4y^2)}$ \item $\displaystyle\frac1{(1+x^2+y^2)^2}$ \item $\displaystyle\frac1{1+x^2+y^2}$ \item $\displaystyle e^{-(x^2+xy+y^2)}$\end{rowparts}\end{problem}
+
+\begin{problem}True or false? All maps have continuous partial derivatives.
+\begin{parts}\item If $J=2$ everywhere and the map is one-to-one, every ordinary region has an image with twice its area. \item If $J=3$ at a point and the map can be undone, the Jacobian of the inverse map is $\frac13$ at the image of this point. \item If $J\ne0$ everywhere, the map is one-to-one. \item If $J<0$ everywhere, $\iint_Df\,dA<0$ for every positive function $f$. \item If $c_n$ is the volume of the unit ball in $n$ dimensions, $c_{n+1}>c_n$ for all $n$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}An oval lake is 1,200~m long and 500~m wide. Its depth is
+\[d=18\left(1-\frac{x^2}{600^2}-\frac{y^2}{250^2}\right)\]
+with all lengths in m and the origin at the center of the lake.
+\begin{parts}\item How much water does it hold? What is the average depth? \item What fraction of the surface lies above water that is more than 9~m deep?\end{parts}\end{problem}
+
+\begin{problem}The region $D$ in the first quadrant lies between $xy=2$ and $xy=6$ and between the lines $y=x$ and $y=3x$.
+\begin{parts}\item Find its area. \item Find $\iint_Dxy\,dA$ and the average of $xy$ on $D$. Why is the average the middle between 2 and 6? \item Find $\iint_Dy^2\,dA$.\end{parts}\end{problem}
+
+\begin{problem}(An engine cycle.)\index{Carnot cycle!work} In an engine a gas goes around a loop in the plane with the volume $V$ on the horizontal and the pressure $p$ on the vertical axis. The work done in one round is the area that the loop encloses. In the Carnot cycle the loop has four sides. On two of them the temperature is constant, and $pV=1{,}500$~J on one and $pV=3{,}000$~J on the other. The two other sides have $pV^{1.4}=k$ and $pV^{1.4}=2k$ with a constant $k$ (no heat flows there).
+\begin{parts}\item Use $s=pV$ and $t=pV^{1.4}$ as new variables. Show that $\left|\frac{\partial(s,t)}{\partial(V,p)}\right|=0.4\,t$. \item Find the work. \item The heat put in is the area under the curve $pV=3{,}000$~J between its two corners. Show that half of it becomes work.\end{parts}\end{problem}
+
+\begin{problem}Let $x=uv$ and $y=\frac12(u^2-v^2)$ with $u,v\ge0$.
+\begin{parts}\item Show that the lines $u=c$ and $v=c$ with $c>0$ become parts of parabolas. \item $D$ is the image of $0\le u\le2$, $0\le v\le1$. Describe its edge in the $(x,y)$-plane. \item Find the area of $D$ with the Jacobian, and again without it.\end{parts}\end{problem}
+
+\begin{problem}(World maps.)\index{Mercator map!area}\index{map projection!equal-area} Take a globe with the radius 1. A point has the longitude $\lambda$ and the latitude $\varphi$ in radians, here counted from the equator. A small cell of the globe has the sides $\cos\varphi\,d\lambda$ and $d\varphi$.
+\begin{parts}\item Mercator's map draws the point at $x=\lambda$, $y=\ln\left(\frac1{\cos\varphi}+\tan\varphi\right)$. Show that it makes the areas near the latitude $\varphi$ larger by the factor $\frac1{\cos^2\varphi}$. \item Greenland has the area 2.17 million km$^2$ and reaches from $59\dg$ to $83\dg$ north. Use the factor at $72\dg$ to estimate how large it looks on the map, compared with a country at the equator. \item Johann Heinrich Lambert described the map $x=\lambda$, $y=\sin\varphi$ in 1772. Show that it keeps all areas. What does it do to shapes near the poles?\end{parts}\end{problem}
+
+\begin{problem}Model a hen's egg by half a ball with the radius $a$ below and half an ellipsoid with the half axes $a$, $a$, $c$ above, $c>a$.
+\begin{parts}\item Find the volume of an egg that is 5.7~cm long and 4.4~cm wide. \item Show that the center of mass lies $\frac38(c-a)$ above the plane where the halves meet, if the density is constant. How far is that here? \emph{Hint}: for half a ball with the radius 1 the centroid is $\frac38$ above its flat side.\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item Find the area of the region $\sqrt x+\sqrt y\le1$ in the first quadrant with $x=u^2$, $y=v^2$. \item Find the volume of the solid $\sqrt x+\sqrt y+\sqrt z\le1$ with $x,y,z\ge0$ in the same way. \item What fraction of the corner under the plane $x+y+z=1$ does this solid fill?\end{parts}\end{problem}
+
+\begin{problem}On your way home you wait for a bus and later for a train. The two waiting times $X$ and $Y$ are independent. Each is between 0 and 10 minutes, with all values equally likely.
+\begin{parts}\item Let $S=X+Y$ and keep $X$ as the second new variable. Find the Jacobian. Show that for any two independent waiting times with the densities $f$ and $g$ the sum has the density $\int_{-\infty}^\infty f(x)\,g(s-x)\,dx$. \item Find and sketch the density of $S$ here. \item How likely is it that you wait more than 15 minutes altogether?\end{parts}\end{problem}
+
+\begin{problem}$X$ and $Y$ are independent, and both have the standard normal density $\frac1{\sqrt{2\pi}}e^{-x^2/2}$. You are interested in the ratio $V=\frac YX$, for example of two measurement errors.
+\begin{parts}\item Take $U=X$ and $V=\frac YX$ as new variables. Find $J$ and the joint density of $U$ and $V$. (The line $x=0$ has the probability 0, so ignore it.) \item Integrate over $u$ to show that $V$ has the density $\frac1{\pi(1+v^2)}$. \item How likely is it that $|V|>10$? Compare with $P(|X|>10)$, which is about $10^{-23}$.\end{parts}\end{problem}
+
+\begin{problem}A computer can find the volumes of balls by trying. Choose $N=1{,}000{,}000$ random points in the cube $-1\le x_i\le1$ with NumPy and count those with $x_1^2+\dots+x_n^2\le1$.
+\begin{parts}\item Estimate $c_n$ for $n=2,3,5,10$ and compare with the formula. \item What happens for $n=15$ and $n=20$? How many hits do you expect? \item Calculate $c_{100}$ with \texttt{math.gamma}. How many random points would you need for one hit?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Draw the image of a grid with Python and Matplotlib or with GeoGebra. Use the map $x=u^2-v^2$, $y=2uv$ of Example~\ref{ex:98square}.
+\begin{parts}\item Plot the images of the lines $u=0,\ 0.25,\ \dots,\ 2$ and $v=0,\ 0.25,\ \dots,\ 2$. Where are the cells large, and where small? How does the formula for $J$ show this? \item At which angle do the curves cross? Show that it is the same everywhere except at the origin. \item Now let $u$ and $v$ run from $-1$ to 1. Compare $\iint|J|\,du\,dv$ over this square with the area of the image. What went wrong?\end{parts}\end{problem}
+
+\begin{problem}Take a photo of a tiled floor or a sheet of squared paper, from the side and at a slant.
+\begin{parts}\item Measure the width of a near and of a far tile in the photo (across the line of sight), and estimate their areas in the photo in pixels or mm$^2$. By which factor do the widths differ, and by which the areas? \item Let $u$ go across the floor and $v$ away from you. A simple model of a photo is $X=\frac u{1+kv}$, $Y=\frac{hv}{1+kv}$ with constants $h,k>0$. Show that $J=\frac h{(1+kv)^3}$. \item So the area of a tile in the photo should be proportional to the third power of its width. Test this with your numbers. Why not the second power, as for similar figures?\end{parts}\end{problem}
+
+\begin{problem}The map $x=u^2$, $y=v$ is used on the rectangle $-1\le u\le1$, $0\le v\le1$.
+\begin{parts}\item What is the image? How many points $(u,v)$ go to a typical point $(x,y)$? \item Calculate $\iint|J|\,du\,dv$ and $\iint J\,du\,dv$ over the rectangle, and compare both with the area of the image. \item Explain in words what each of the two integrals counts. Think of a sheet of paper that is folded. \item What do you expect for $x=u\cos v$, $y=u\sin v$ on $0\le u\le1$, $0\le v\le6\pi$?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(How a computer makes a bell curve.)\index{Box-Muller method} A computer can produce random numbers $U$ and $V$ that are uniform on $(0,1)$ and independent. In 1958 George Box and Mervin Muller described this recipe:
+\[X=\sqrt{-2\ln U}\,\cos(2\pi V),\qquad Y=\sqrt{-2\ln U}\,\sin(2\pi V).\]
+\begin{parts}\item Show that $U=e^{-(X^2+Y^2)/2}$ and that $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac{2\pi}u$. \item Show that $X$ and $Y$ are independent and that both have the standard normal density. \item Test the recipe with 100,000 pairs in Python. What fraction of all $X$ should have $|X|<1$?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The sum of $\frac1{n^2}$.)\index{pi@$\pi^2/6$ as a sum} Volume~7 used the value $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$ without a proof. Here is one. Let $x=\frac{\sin u}{\cos v}$ and $y=\frac{\sin v}{\cos u}$.
+\begin{parts}\item Show that $\frac{\partial(x,y)}{\partial(u,v)}=1-x^2y^2$. \item Show that the triangle $u>0$, $v>0$, $u+v<\frac\pi2$ goes one-to-one onto the open unit square $0<x,y<1$. \emph{Hint}: solve for $\sin^2u$ and $\sin^2v$. \item Conclude that $\displaystyle\int_0^1\int_0^1\frac{dx\,dy}{1-x^2y^2}=\frac{\pi^2}8$. (The function is infinite in one corner. Take squares $0\le x,y\le c$ and let $c\to1$.) \item Expand the function as a geometric series to get $1+\frac1{3^2}+\frac1{5^2}+\dots=\frac{\pi^2}8$, and deduce the sum over all $n$.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Gamma and beta.)\index{beta function} For $a,b>0$ let $B(a,b)=\int_0^1q^{a-1}(1-q)^{b-1}\,dq$.
+\begin{parts}\item Use the variables of Example~\ref{ex:98wait} to show that $\Gamma(a)\,\Gamma(b)=\Gamma(a+b)\,B(a,b)$. \item Conclude that $\int_0^1q^m(1-q)^n\,dq=\frac{m!\,n!}{(m+n+1)!}$ for $m,n=0,1,2,\dots$ \item Find $B(\frac12,\frac12)$ with $q=\sin^2t$, and get $\Gamma(\frac12)$ once more. \item A player's true chance $q$ to hit a free throw is unknown, and at first all values from 0 to 1 are equally plausible. Then the player hits 7 of 10. Now the density of $q$ is proportional to $q^7(1-q)^3$. Find the expected value of $q$.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Where the points of a bell are.) Let $X_1,\dots,X_n$ be independent standard normal numbers, and let $R=\sqrt{X_1^2+\dots+X_n^2}$ be the distance of the point $(X_1,\dots,X_n)$ from the origin.
+\begin{parts}\item Use shells to show that $R$ has the density $k_n\,r^{n-1}e^{-r^2/2}$ for $r>0$, and find $k_n$. \item The joint density of the point is largest at the origin. Show that the most likely \emph{distance} is still $\sqrt{n-1}$. Explain this. \item Show that $R^2$ has the expected value $n$. (For $n=3$ you have met $R$ before: $\sigma R$ is the speed of a gas molecule in Example~\ref{ex:97maxwell}.)\end{parts}\end{starproblem}
+
+\begin{starproblem}(Turning the axes.) Let $g$ be continuous.
+\begin{parts}\item Let $k=\sqrt{a^2+b^2}>0$. Turn the axes so that the new $w$-axis points in the direction of $(a,b)$, and show for the unit disk $D$ that
+\[\iint_Dg(ax+by)\,dA=2\int_{-1}^1g(kw)\sqrt{1-w^2}\,dw.\]
+\item Find a similar formula for $\iiint_Eg(ax+by+cz)\,dV$ over the unit ball $E$. \item Show with $g(t)=t^2$ that $\iiint_E(ax+by+cz)^2\,dV=\frac{4\pi}{15}(a^2+b^2+c^2)$. \item Let $k=\sqrt{a^2+b^2+c^2}>0$. Show that $\iiint_Ee^{ax+by+cz}\,dV=\frac{4\pi}{k^3}(k\cosh k-\sinh k)$, and that this goes to $\frac43\pi$ for $k\to0$.\end{parts}\end{starproblem}
+\countproblems

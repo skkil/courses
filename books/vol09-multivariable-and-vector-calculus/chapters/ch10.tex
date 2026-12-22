@@ -1,0 +1,543 @@
+\chapter{Green's Theorem}
+
+\begin{opening}
+How does a surveyor find a field's area by walking only its edge?
+\end{opening}
+
+\bigpicture
+
+Walk once around the field and write down the coordinates of each corner. Two neighboring corners $(x_1,y_1)$ and $(x_2,y_2)$ form a triangle with the origin, and its area is $\frac12(x_1y_2-x_2y_1)$. It counts as positive if the origin lies to your left on that side, and as negative if it lies to your right. Add all of them. The far sides of the field give too much, the near sides take the surplus away, and the sum is exactly the area.
+
+For a curved edge the sum becomes the line integral $\frac12\oint(x\,dy-y\,dx)$. This works for much more than area. Walk around a region in any vector field, such as the velocity of water. The sum of the field \emph{along} your way is the total rotation of the water inside. The sum of the field \emph{across} your way is all the water that is added inside.
+
+To see why, cut the region into tiny tiles and walk around every one of them. Each wall between two tiles is walked twice, in opposite directions, and drops out. Only the edge remains. This is \emph{Green's theorem}. The chapter uses it for areas, flows and regions with holes, and to explain why the test for a potential in Chapter~9 works.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.0215]
+\coordinate(O)at(0,0);\coordinate(A)at(20,10);\coordinate(B)at(140,30);\coordinate(C)at(170,110);\coordinate(D)at(80,150);\coordinate(E)at(10,90);
+\fill[mbtint](A)--(B)--(C)--(D)--(E)--cycle;
+\fill[mbmid!70](O)--(C)--(D)--cycle;\fill[black!22](O)--(A)--(B)--cycle;
+\draw[mbgrey](O)--(C)(O)--(D)(O)--(A)(O)--(B);
+\draw[main,line width=1.2pt](A)--(B)--(C)--(D)--(E)--cycle;
+\foreach\p in{A,B,C,D,E}\fill[mbblue](\p)circle(3);
+\fill(O)circle(2.6);\node[anchor=north]at(O){origin};
+\node at(88,96){$+$};\node[anchor=north west,inner sep=2pt](mi)at(92,2){$-$};\draw[mbgrey](mi.north west)--(86,16);
+\end{scope}
+\begin{scope}[xshift=57mm,yshift=1mm]
+\foreach\i in{0,1,2}\foreach\j in{0,1,2}{\draw[mbmid,fill=mbtint](\i*1.05,\j*1.05)rectangle++(1.05,1.05);
+\draw[-latex,mbblue,line width=0.7pt](\i*1.05+0.525,\j*1.05+0.525)++(-60:0.3)arc[start angle=-60,end angle=230,radius=0.3];}
+\draw[main,line width=1.4pt](0,0)rectangle(3.15,3.15);
+\draw[-latex,main,line width=1.4pt](1.3,0)--(1.8,0);\draw[-latex,main,line width=1.4pt](3.15,1.3)--(3.15,1.8);\draw[-latex,main,line width=1.4pt](1.8,3.15)--(1.3,3.15);\draw[-latex,main,line width=1.4pt](0,1.8)--(0,1.3);
+\end{scope}
+\begin{scope}[xshift=123mm,yshift=16.5mm,mapbox/.append style={text width=40mm,inner sep=1.3mm}]
+\node[mapbox](a)at(0,1.5){area from the edge};
+\node[mapbox](b)at(0,0.5){flow across the edge};
+\node[mapbox](c)at(0,-0.5){holes, winding numbers};
+\node[mapbox](d)at(0,-1.5){test for a potential};
+\coordinate(S)at(-3.25,0);
+\foreach\q in{a,b,c,d}\draw[maparrow](S)--(\q.west);
+\end{scope}
+\node[anchor=north,align=center,font=\footnotesize]at(1.95,-0.45){triangles with a sign\\add up to the field};
+\node[anchor=north,align=center,font=\footnotesize]at(7.28,-0.45){inner walls cancel,\\the edge remains};
+\end{tikzpicture}
+\caption{Walking around a field, the idea of Green's theorem, and what it gives.}\label{fig:910map}
+\end{figure}
+
+\section{Circulation around a small loop}
+
+\keyidea{Walk around a small rectangle and add up the field along your way. The result, divided by the area, is $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}$. It measures how strongly the field turns.}
+
+Chapter~9 called the line integral $\oint_C\vc F\cdot d\vc r=\oint_CP\,dx+Q\,dy$ along a closed curve $C$ the \emph{circulation} of $\vc F=(P,Q)$ around $C$. If you walk the other way, it changes its sign. Unless we say otherwise, we go \emph{counterclockwise}.
+
+For a rectangle with the sides parallel to the axes we can calculate the circulation in full. On the horizontal sides $dy=0$, and on the vertical sides $dx=0$.
+
+\begin{theorem}{Circulation around a rectangle}\label{thm:910rect}
+Let $R$ be the rectangle $a\le x\le b$, $c\le y\le d$, and let $P$ and $Q$ have continuous partial derivatives on $R$. The circulation around the edge of $R$ is
+\[\oint P\,dx+Q\,dy=\iint_R\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA.\]
+\end{theorem}
+\begin{proof}
+Go along the bottom, up on the right, back on the top and down on the left:
+\begin{align*}
+\oint P\,dx+Q\,dy&=\int_a^bP(x,c)\,dx+\int_c^dQ(b,y)\,dy-\int_a^bP(x,d)\,dx-\int_c^dQ(a,y)\,dy\\
+&=\int_c^d\bigl(Q(b,y)-Q(a,y)\bigr)dy-\int_a^b\bigl(P(x,d)-P(x,c)\bigr)dx.
+\end{align*}
+By the fundamental theorem of calculus $Q(b,y)-Q(a,y)=\int_a^b\frac{\partial Q}{\partial x}\,dx$ and $P(x,d)-P(x,c)=\int_c^d\frac{\partial P}{\partial y}\,dy$. So both terms are double integrals over $R$.
+\end{proof}
+
+Now let the rectangle shrink to a point. The average of a continuous function over a smaller and smaller rectangle goes to its value at the point. So circulation divided by area goes to $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}$ there.
+
+\begin{definition}{Curl in the plane}
+The \term[curl!in the plane]{curl} of a field $\vc F=(P,Q)$ in the plane is the function
+\[\operatorname{curl}\vc F=\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y},\]
+the circulation per area around a point.
+\end{definition}
+
+If $\vc F$ is the velocity of water, put a tiny paddle wheel into it. Where the curl is positive the wheel turns counterclockwise, and where it is negative clockwise. Test it with water that turns like a solid disk with the angular velocity $\omega$. Then $\vc F=(-\omega y,\omega x)$, and the curl is $\omega+\omega=2\omega$ everywhere. So the curl is twice the angular velocity of the wheel. In space the curl becomes a vector (Chapter~12).
+
+\begin{example}{A wheel in a straight river}\label{ex:910river}
+A river is 20~m wide and flows in the $x$-direction with the speed $P=0.02\,y(20-y)$ in m/s, where $y$ is the distance from the south bank. The water stands still at the banks and flows with 2~m/s in the middle. Where does a paddle wheel turn, and in which direction? Find the circulation around the rectangle $0\le x\le5$, $0\le y\le10$.
+
+\solution
+\step{Curl} $Q=0$, so the curl is $-\frac{\partial P}{\partial y}=-0.02(20-2y)=0.04(y-10)$ per second. It is negative in the southern half, where the wheel turns clockwise, positive in the northern half, and 0 in the middle.
+
+\step{Circulation} $\displaystyle\int_0^5\int_0^{10}0.04(y-10)\,dy\,dx=5\cdot(-2)=-10$~m$^2$/s.
+
+\checkit Along the bank the speed is 0, and the short sides are perpendicular to the flow. Only the top counts. There you walk 5~m against a flow of 2~m/s, and this gives $-10$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[mbblue,fill=mbtint](0,0)rectangle(3.4,2.2);
+\draw[-latex,main,line width=1.3pt](0,0)--(1.9,0);\draw[main,line width=1.3pt](1.7,0)--(3.4,0);
+\draw[-latex,main,line width=1.3pt](3.4,0)--(3.4,1.25);\draw[main,line width=1.3pt](3.4,1)--(3.4,2.2);
+\draw[-latex,main,line width=1.3pt](3.4,2.2)--(1.5,2.2);\draw[main,line width=1.3pt](1.7,2.2)--(0,2.2);
+\draw[-latex,main,line width=1.3pt](0,2.2)--(0,0.95);\draw[main,line width=1.3pt](0,1.1)--(0,0);
+\node[anchor=north]at(1.7,-0.08){$\int P(x,c)\,dx$};\node[anchor=south]at(1.7,2.28){$-\int P(x,d)\,dx$};
+\node[anchor=west]at(3.45,1.1){$\int Q(b,y)\,dy$};\node[anchor=east]at(-0.05,1.1){$-\int Q(a,y)\,dy$};
+\node at(1.7,1.1){$R$};
+\end{scope}
+\begin{scope}[xshift=73mm,yshift=-6mm]
+\fill[mbtint](0,0)rectangle(5.6,3.4);
+\draw[line width=1.2pt,black!60](0,0)--(5.6,0)(0,3.4)--(5.6,3.4);
+\foreach\y in{0.34,0.85,1.36,1.7,2.04,2.55,3.06}\draw[-latex,mbblue,line width=0.8pt](0.25,\y)--++({1.6*\y*(3.4-\y)/2.89},0);
+\draw[mbmid]plot[domain=0:3.4,samples=40,variable=\t]({0.25+1.6*\t*(3.4-\t)/2.89},\t);\draw[mbmid](0.25,0)--(0.25,3.4);
+\foreach\y in{0.68,1.7,2.72}{\draw[line width=0.9pt](3.3,\y)++(-0.22,-0.22)--++(0.44,0.44)(3.3,\y)++(-0.22,0.22)--++(0.44,-0.44);\fill(3.3,\y)circle(1.6pt);}
+\draw[-latex,line width=0.9pt](3.3,0.68)++(120:0.42)arc[start angle=120,end angle=-60,radius=0.42];
+\draw[-latex,line width=0.9pt](3.3,2.72)++(-120:0.42)arc[start angle=-120,end angle=60,radius=0.42];
+\node[anchor=west]at(3.85,0.68){curl $<0$};\node[anchor=west]at(3.85,1.7){curl $=0$};\node[anchor=west]at(3.85,2.72){curl $>0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the four sides of a rectangle. Right: paddle wheels in a river seen from above.}\label{fig:910river}
+\end{figure}
+
+So a field can have a curl although nothing goes around in circles. It can also be the other way around. The angle field $\vc A=\frac{(-y,x)}{x^2+y^2}$ of Chapter~9 runs in circles around the origin, and its curl is 0 at every point where it is defined.
+
+\quickq{Find the circulation of $\vc F=(y^2,3x)$ around the rectangle $0\le x\le2$, $0\le y\le1$.}
+
+\section{Green's theorem}
+
+\keyidea{The circulation around the edge of a region is the integral of the curl over the inside.}
+
+A closed curve is \term[simple closed curve]{simple} if it doesn't cross or touch itself. It goes around a region, which is always on your left if you walk counterclockwise.
+
+\begin{theorem}{Green's theorem}\label{thm:910green}\index{Green's theorem}
+Let $C$ be a simple closed curve made of finitely many smooth pieces, with the counterclockwise direction, and let $D$ be the region inside, together with $C$. If $P$ and $Q$ have continuous partial derivatives on an open set that contains $D$, then
+\[\oint_CP\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA.\]
+\end{theorem}
+\begin{proof}
+\emph{The part with $P$.} Let $D$ be the region $a\le x\le b$, $g_1(x)\le y\le g_2(x)$ between two graphs. The curve $C$ goes to the right on the lower graph and back to the left on the upper one. On vertical sides $dx=0$. So
+\[\oint_CP\,dx=\int_a^b\bigl(P(x,g_1(x))-P(x,g_2(x))\bigr)dx=-\int_a^b\int_{g_1(x)}^{g_2(x)}\frac{\partial P}{\partial y}\,dy\,dx=-\iint_D\frac{\partial P}{\partial y}\,dA.\]
+\emph{The part with $Q$.} If $D$ also lies between a left and a right graph, $h_1(y)\le x\le h_2(y)$, then $C$ goes up on the right and down on the left. In the same way $\oint_CQ\,dy=\iint_D\frac{\partial Q}{\partial x}\,dA$. Add the two.
+
+\emph{Other regions.} Cut $D$ into finitely many parts that are of both kinds. The formula holds for each part. Add them all. The double integrals add up to the integral over $D$. Each cut belongs to two parts and is walked in opposite directions, so the line integrals on the cuts cancel, and only $C$ is left.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[-latex](-0.3,0)--(4.6,0)node[anchor=west]{$x$};\draw[-latex](0,-0.3)--(0,3.3)node[anchor=south]{$y$};
+\fill[mbtint](2.2,1.6)ellipse(1.6 and 1.1);\fill[mbblue!30](2.6,{1.6-1.1*sqrt(1-0.0625)})rectangle(2.85,{1.6+1.1*sqrt(1-0.165)});
+\draw[main,line width=1.2pt](2.2,1.6)ellipse(1.6 and 1.1);
+\draw[-latex,main,line width=1.2pt](1.95,0.514)--(2.2,0.5);\draw[-latex,main,line width=1.2pt](2.3,2.698)--(2.05,2.695);
+\draw[helper](0.6,1.6)--(0.6,0)(3.8,1.6)--(3.8,0);\node[anchor=north]at(0.6,0){$a$};\node[anchor=north]at(3.8,0){$b$};
+\node[anchor=west]at(3.9,0.65){$y=g_1(x)$};\node[anchor=west]at(3.05,2.75){$y=g_2(x)$};
+\end{scope}
+\begin{scope}[xshift=76mm,yshift=2mm]
+\draw[main,line width=1.2pt,fill=mbtint](0,0)--(4.8,0)--(4.8,2.8)--(3.3,2.8)--(3.3,1.3)--(1.5,1.3)--(1.5,2.8)--(0,2.8)--cycle;
+\draw[helper](1.5,1.3)--(1.5,0)(3.3,1.3)--(3.3,0);
+\foreach\p/\q in{{(0.4,0)}/{(1.0,0)},{(2.0,0)}/{(2.6,0)},{(3.8,0)}/{(4.4,0)},{(4.8,1.1)}/{(4.8,1.7)},{(4.4,2.8)}/{(3.8,2.8)},{(3.3,2.4)}/{(3.3,1.8)},{(2.7,1.3)}/{(2.1,1.3)},{(1.5,1.8)}/{(1.5,2.4)},{(1.0,2.8)}/{(0.4,2.8)},{(0,1.7)}/{(0,1.1)}}\draw[-latex,main,line width=1.2pt]\p--\q;
+\foreach\x in{1.5,3.3}{\draw[-latex,line width=0.8pt](\x-0.14,0.35)--(\x-0.14,0.95);\draw[-latex,line width=0.8pt](\x+0.14,0.95)--(\x+0.14,0.35);}
+\node at(0.72,1.5){$D_1$};\node at(2.4,0.65){$D_2$};\node at(4.1,1.5){$D_3$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: one region between two graphs. Right: on the two cuts everything cancels.}\label{fig:910proof}
+\end{figure}
+
+Disks, polygons and everything that you will meet in practice can be cut in this way. For arbitrary smooth edges see Volume~54, Chapter~7, where the theorem is proved in every dimension at once. George Green ran a windmill near Nottingham and had about one year of school. In 1828 he published an essay on electricity and magnetism with a relative of this theorem. The form above appeared in a paper of Cauchy in 1846, and Riemann proved it in 1851.
+
+You can read the theorem in both directions. If the line integral is ugly, try the double integral. If you can't reach the inside, go around it.
+
+\begin{example}{An impossible line integral}\label{ex:910hard}
+Find the circulation of $\vc F=(e^{x^2}-y^3,\ x^3+\sin y^2)$ around the circle $x^2+y^2=4$.
+
+\solution
+\step{Curl} $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=3x^2+3y^2=3r^2$. The terms $e^{x^2}$ and $\sin y^2$ have disappeared.
+
+\step{Double integral} In polar coordinates $\displaystyle\int_0^{2\pi}\int_0^23r^2\cdot r\,dr\,d\theta=2\pi\cdot12=24\pi$.
+\end{example}
+
+\begin{method}{Closing an open curve}\label{me:910close}
+If a curve from $A$ to $B$ isn't closed, add a simple way back from $B$ to $A$, such as a segment. Use Green's theorem for the closed curve, and subtract the integral over the way back. If the closed curve runs clockwise, change the sign of the double integral.
+\end{method}
+
+\quickq{A counterclockwise simple closed curve encloses the area 7. Find $\oint3y\,dx+5x\,dy$.}
+
+\section{Area by walking the edge}
+
+\keyidea{A field with curl 1 has the enclosed area as its circulation. So $A=\frac12\oint(x\,dy-y\,dx)$, and for a polygon you only need the coordinates of the corners.}
+
+The fields $(0,x)$, $(-y,0)$ and $\frac12(-y,x)$ all have curl 1. Put them into Green's theorem.
+
+\begin{theorem}{Area from the edge}\label{thm:910area}\index{area!as a line integral}
+For $C$ and $D$ as in Green's theorem, the area of $D$ is
+\[A=\oint_Cx\,dy=-\oint_Cy\,dx=\frac12\oint_C(x\,dy-y\,dx).\]
+\end{theorem}
+
+For the ellipse $x=a\cos t$, $y=b\sin t$ the third form gives $\frac12\int_0^{2\pi}ab(\cos^2t+\sin^2t)\,dt=\pi ab$. In polar coordinates $\frac12(x\,dy-y\,dx)=\frac12r^2\,d\theta$. This is the area that the line from the origin to the moving point sweeps out, as in Kepler's second law. When $\theta$ decreases, it counts as negative.
+
+\begin{theorem}{The shoelace formula}\label{thm:910shoe}\index{shoelace formula}\index{area!of a polygon}
+A polygon whose edge doesn't cross itself has the corners $(x_1,y_1),\dots,(x_n,y_n)$ in counterclockwise order. With $(x_{n+1},y_{n+1})=(x_1,y_1)$ its area is
+\[A=\frac12\sum_{i=1}^n(x_iy_{i+1}-x_{i+1}y_i).\]
+In clockwise order the sum gives $-A$.
+\end{theorem}
+\begin{proof}
+On the side from $(x_1,y_1)$ to $(x_2,y_2)$ let $x=x_1+t\,\Delta x$ and $y=y_1+t\,\Delta y$ with $0\le t\le1$. Then
+\[x\,dy-y\,dx=\bigl((x_1+t\,\Delta x)\,\Delta y-(y_1+t\,\Delta y)\,\Delta x\bigr)dt=(x_1\,\Delta y-y_1\,\Delta x)\,dt,\]
+and $x_1(y_2-y_1)-y_1(x_2-x_1)=x_1y_2-x_2y_1$. Add all sides and take half.
+\end{proof}
+
+\begin{example}{The surveyor's field}\label{ex:910field}
+A surveyor walks counterclockwise around the field in Figure~\ref{fig:910map} and writes down the corners $(20,10)$, $(140,30)$, $(170,110)$, $(80,150)$, $(10,90)$, in m. How large is the field?
+
+\solution
+\step{Multiply crosswise} For each side calculate $x_iy_{i+1}-x_{i+1}y_i$:
+\[20\cdot30-140\cdot10=-800,\quad140\cdot110-170\cdot30=10{,}300,\quad170\cdot150-80\cdot110=16{,}700,\]
+\[80\cdot90-10\cdot150=5{,}700,\quad10\cdot10-20\cdot90=-1{,}700.\]
+\step{Add and take half} $\frac12\cdot30{,}200=15{,}100$~m$^2$, about 1.5 hectares.
+
+The two negative numbers belong to the sides that face the origin.
+\end{example}
+
+For a region with a curved edge on a map there is a machine that walks along the edge for you, the \term{planimeter}. The polar planimeter was invented by Jakob Amsler in 1854. A simpler kind is easier to understand. An arm of the length $L$ has a pin at one end, and with it you follow the curve. The elbow at the other end slides on a straight rail. A small wheel on the arm rolls when it moves \emph{across} the arm, and it slides without turning when it moves \emph{along} the arm.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\draw[line width=2.2pt,black!35](-0.6,0)--(7.2,0);\node[anchor=west]at(7.25,0){rail ($x$-axis)};
+\draw[main,line width=1.2pt,fill=mbtint]plot[smooth cycle,tension=0.8]coordinates{(4.9,0.9)(6.2,1.0)(6.8,1.9)(6.0,2.7)(4.8,2.5)(4.2,1.7)};
+\coordinate(T)at(4.9,0.9);\coordinate(T2)at(6.0,2.7);\coordinate(E)at({6.0-sqrt(17.64-7.29)},0);
+\draw[line width=1.8pt,black!70](E)--(T2);\fill[mbblue](T2)circle(2.4pt);\draw[fill=white,line width=0.9pt](E)circle(2.6pt);
+\node[anchor=west]at(6.1,2.85){pin $(x,y)$};\node[anchor=north]at(E){elbow};
+\coordinate(W)at($(E)!0.24!(T2)$);
+\draw[line width=2.6pt,mbblue]($(W)!0.27cm!90:(T2)$)--($(W)!0.27cm!-90:(T2)$);\node[anchor=north west,inner sep=6pt]at(W){wheel};
+\draw[-latex,line width=1.2pt,mbblue](T2)--($(T2)!0.95cm!-90:(E)$)node[anchor=south east,inner sep=1pt]{$\vc n$};
+\node[anchor=south east]at($(E)!0.42!(T2)$){$L$};
+\node at(5.75,1.6){$D$};
+\end{tikzpicture}
+\caption{A planimeter with a rail. The wheel measures the motion in the direction $\vc n$.}\label{fig:910plani}
+\end{figure}
+
+Why does this measure the area? With the pin at $(x,y)$ the elbow is at $\bigl(x-\sqrt{L^2-y^2},0\bigr)$. So the unit vector along the arm is $\frac1L\bigl(\sqrt{L^2-y^2},y\bigr)$, and the one across it is $\vc n=\frac1L\bigl(-y,\sqrt{L^2-y^2}\bigr)$. A wheel at the pin rolls the distance $\oint_C\vc n\cdot d\vc r$. The curl of the field $\vc n$ is $0+\frac1L$. So by Green's theorem the wheel rolls $\frac AL$ in all, and $A=L\cdot(\text{distance rolled})$. It doesn't matter where on the arm the wheel sits (Problem~23).
+
+\quickq{Find the area of the triangle with the corners $(1,1)$, $(5,2)$ and $(3,6)$ with the shoelace formula.}
+
+\section{Flux form}
+
+\keyidea{Count what flows across the edge instead of along it. The total outflow is the integral of the divergence $\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}$ over the inside.}
+
+Let $\vc F$ be the velocity of water in a thin flat layer. How much leaves a region $D$ per second? At each point of the edge only the part of $\vc F$ perpendicular to the edge matters. Let $\vc n$ be the unit normal vector that points out of $D$.
+
+\begin{definition}{Flux and divergence in the plane}
+The \term[flux!across a curve]{flux} of $\vc F=(P,Q)$ outward across a simple closed curve $C$ is $\oint_C\vc F\cdot\vc n\,ds$. The \term[divergence!in the plane]{divergence} of $\vc F$ is
+\[\operatorname{div}\vc F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}.\]
+\end{definition}
+
+If you walk counterclockwise, the outside is on your right. So you get $\vc n$ from the unit tangent $\vc T$ by a quarter turn to the right, which changes $(a,b)$ into $(b,-a)$. For a small step $\vc T\,ds=(dx,dy)$, and therefore $\vc n\,ds=(dy,-dx)$. This gives
+\[\oint_C\vc F\cdot\vc n\,ds=\oint_CP\,dy-Q\,dx.\]
+
+\begin{theorem}{Green's theorem, flux form}\label{thm:910flux}\index{Green's theorem!flux form}
+Under the conditions of Green's theorem,
+\[\oint_C\vc F\cdot\vc n\,ds=\iint_D\left(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}\right)dA.\]
+\end{theorem}
+\begin{proof}
+$\oint_C-Q\,dx+P\,dy$ is the circulation of the field $(-Q,P)$, which is $\vc F$ after a quarter turn to the left. Its curl is $\frac{\partial P}{\partial x}-\frac{\partial(-Q)}{\partial y}=\operatorname{div}\vc F$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[main,line width=1.2pt,fill=mbtint](0,0)ellipse(1.9 and 1.15);\node at(-0.3,0){$D$};
+\coordinate(A)at({1.9*cos(40)},{1.15*sin(40)});
+\draw[-latex,line width=1.3pt,mbblue](A)--++({1.15*cos(40)/1.632*1.1},{1.9*sin(40)/1.632*1.1})node[anchor=west]{$\vc n$};
+\draw[-latex,line width=1.3pt,mbblue](A)--++({-1.9*sin(40)/1.632*1.1},{1.15*cos(40)/1.632*1.1})node[anchor=south]{$\vc T$};
+\draw[-latex,line width=1.3pt,black!65](A)--++(1.5,0.25)node[anchor=west]{$\vc F$};
+\fill[mbblue](A)circle(2pt);
+\node[anchor=north]at(0,-1.3){$\vc T$ along, $\vc n$ outward};
+\end{scope}
+\begin{scope}[xshift=68mm]
+\draw[main,line width=1.2pt,fill=mbtint](0,0)circle(0.8);
+\foreach\a in{0,45,...,315}{\draw[-latex,line width=0.9pt](\a:0.25)--(\a:0.68);\draw[-latex,line width=0.9pt](\a:0.9)--(\a:1.32);}
+\node[anchor=north]at(0,-1.4){div $>0$: a source};
+\end{scope}
+\begin{scope}[xshift=108mm]
+\draw[main,line width=1.2pt,fill=mbtint](0,0)circle(0.8);
+\foreach\a in{0,45,...,315}\draw[-latex,line width=0.9pt](\a+12:0.42)arc[start angle=\a+12,end angle=\a+44,radius=0.42];
+\foreach\a in{0,45,...,315}\draw[-latex,line width=0.9pt](\a+6:1.08)arc[start angle=\a+6,end angle=\a+38,radius=1.08];
+\node[anchor=north]at(0,-1.4){div $=0$, curl $>0$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two directions at the edge, and what flux and circulation count.}\label{fig:910flux}
+\end{figure}
+
+Water can hardly be squeezed. If more flows out of a region than in, it must be added inside. So the divergence is the amount that is added per area and per second. The field $(x,y)$ has the divergence 2, and its flux out of every region is twice the area. The field $(-y,x)$ has the divergence 0. It only turns.
+
+\begin{example}{Rain on a parking lot}\label{ex:910rain}
+Rain falls evenly on a flat lot with $|x|\le30$, $|y|\le20$ (in m), and $q=1.0\cdot10^{-5}$ m/s (that is 36~mm per hour). After a while just as much water runs off. In a model the flow per meter of width is $\vc F=q\,(0.2x,\ 0.8y)$. Does this fit the rain? How much water crosses each side per second?
+
+\solution
+\step{Divergence} $\operatorname{div}\vc F=0.2q+0.8q=q$, the rain per area and second.
+
+\step{Right side} There $x=30$ and $\vc n=(1,0)$, so $\vc F\cdot\vc n=6q$. The side is 40~m long: $240q=2.4\cdot10^{-3}$~m$^3$/s, or 2.4~liters. The left side gives the same.
+
+\step{Top} $y=20$, $\vc F\cdot\vc n=16q$ on 60~m: $960q$, or 9.6~liters, and the same at the bottom.
+
+\checkit Together $24$~liters per second, and the rain brings $q\cdot60\cdot40=0.024$~m$^3$.
+\end{example}
+
+\quickq{Find the flux of $\vc F=(4x+y^2,\ x^2-y)$ outward across the circle $x^2+y^2=9$.}
+
+\section{Regions with holes}
+
+\keyidea{If the region has holes, their edges count too, and you walk them the other way around. So a field without curl between two loops has the same circulation around both.}
+
+A lake with an island has two shores. Always walk with the region on your left. Then you go counterclockwise around the outer edge and \emph{clockwise} around each hole.
+
+\begin{theorem}{Green's theorem with holes}\label{thm:910holes}\index{Green's theorem!with holes}
+Let $D$ be the region inside a simple closed curve $C$ and outside the simple closed curves $C_1,\dots,C_k$. These lie inside $C$, don't touch, and none is inside another. All of them consist of finitely many smooth pieces and run \emph{counterclockwise}. If $P$ and $Q$ have continuous partial derivatives on an open set that contains $D$ and its edges, then
+\[\oint_C\vc F\cdot d\vc r-\oint_{C_1}\vc F\cdot d\vc r-\dots-\oint_{C_k}\vc F\cdot d\vc r=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA.\]
+\end{theorem}
+\begin{proof}
+Cut $D$ from the outer edge to each hole and on to the other side, as in Figure~\ref{fig:910holes}. The parts have no holes, and Green's theorem holds for each. On the cuts the integrals cancel. What is left is $C$ and each $C_j$, and the hole is on the right of you, so you go around it clockwise.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.9]
+\draw[main,line width=1.2pt,fill=mbtint](0,0)ellipse(2.5 and 1.5);\draw[main,line width=1.2pt,fill=white](0,0)ellipse(0.85 and 0.6);
+\draw[helper](-2.5,0)--(-0.85,0)(0.85,0)--(2.5,0);
+\foreach\x in{-1.95,1.4}{\draw[-latex,line width=0.8pt](\x,0.13)--(\x+0.55,0.13);\draw[-latex,line width=0.8pt](\x+0.55,-0.13)--(\x,-0.13);}
+\draw[-latex,main,line width=1.2pt](0.2,1.495)--(-0.1,1.5);\draw[-latex,main,line width=1.2pt](-0.2,-1.495)--(0.1,-1.5);
+\draw[-latex,main,line width=1.2pt](-0.1,0.6)--(0.17,0.59);\draw[-latex,main,line width=1.2pt](0.1,-0.6)--(-0.17,-0.59);
+\node at(0,0){hole};\node at(0,1.05){$D$};\node[anchor=west]at(1.95,1.15){$C$};
+\node[anchor=north]at(0,-1.65){two cuts, two parts without holes};
+\end{scope}
+\begin{scope}[xshift=47mm]
+\coordinate(O)at(0,0);\fill(O)circle(2pt);
+\draw[main]plot[smooth cycle,tension=0.9]coordinates{(0.9,-0.6)(1.0,0.75)(-0.3,1.1)(-1.0,0.2)(-0.5,-0.9)};
+\draw[-latex,main](1.195,0.05)--(1.19,0.2);\node[anchor=west]at(1.2,0.0){$1$};
+\begin{scope}[xshift=30mm]\fill(0,0)circle(2pt);
+\draw[main]plot[domain=0:360,samples=121,smooth cycle,variable=\t]({(0.75+0.42*cos(\t/1))*cos(2*\t)-0.0},{(0.75+0.42*cos(\t/1))*sin(2*\t)});
+\draw[-latex,main](1.155,0.2)--(1.135,0.3);\node[anchor=west]at(1.15,0){$2$};\end{scope}
+\begin{scope}[xshift=55mm]\fill(0,0.1)circle(2pt);
+\draw[main]plot[smooth cycle,tension=0.9]coordinates{(1.35,-0.6)(1.3,0.7)(0.6,1.0)(0.35,0.1)(0.6,-0.95)};
+\draw[-latex,main](1.46,0.0)--(1.465,0.15);\node[anchor=west]at(1.48,0){$0$};\end{scope}
+\node[anchor=north]at(3.1,-1.35){winding numbers around the dots};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: cutting a region with a hole. Right: curves and points.}\label{fig:910holes}
+\end{figure}
+
+\begin{example}{Current around an island}\label{ex:910lake}
+The water in a lake of 2.0~km$^2$ (without the island) moves around the island. Boats measured the circulation along the outer shore, 500~m$^2$/s. The wind gives the water a curl of $1.5\cdot10^{-4}$ per second on average. How fast does the water move along the shore of the island, which is 1.0~km long?
+
+\solution
+\step{Inside} $\iint_D\operatorname{curl}\vc F\,dA=1.5\cdot10^{-4}\cdot2.0\cdot10^6=300$~m$^2$/s.
+
+\step{Island} $500-\oint_{C_1}\vc F\cdot d\vc r=300$, so the circulation around the island is 200~m$^2$/s. This is an average speed of 0.2~m/s along the 1,000~m of shore.
+\end{example}
+
+If the curl is 0 between two curves, the right side of the theorem is 0.
+
+\begin{property}{Bending a loop}\label{pr:910bend}\index{circulation!of a field without curl}
+Let $C_1$ lie inside $C$, both as in the theorem. If $\operatorname{curl}\vc F=0$ on the ring between them, including both curves, then the circulations around $C$ and $C_1$ are equal.
+\end{property}
+
+For $\vc A=\frac{(-y,x)}{x^2+y^2}$ this gives again what Chapter~9 found with angles: the circulation is $2\pi$ for \emph{every} simple closed curve that goes counterclockwise around the origin. If the origin is outside, it is 0.
+
+\begin{mistake}
+``The curl of $\vc A$ is 0, so by Green's theorem its circulation around the unit circle is 0.'' The field isn't defined at the origin, and one bad point inside is enough. Before you use Green's theorem, check the field on the \emph{whole} inside, not only on the curve.
+\end{mistake}
+
+What if the curve crosses itself and goes around several times? By Chapter~9 the integral of $\vc A$ is the angle by which the direction from the origin to the moving point turns. After a closed curve this is a whole number of full turns.
+
+\begin{definition}{Winding number}\label{def:910wind}
+Let $C$ be a closed curve of finitely many smooth pieces that doesn't pass through the origin. The whole number
+\[w=\frac1{2\pi}\oint_C\frac{-y\,dx+x\,dy}{x^2+y^2}\]
+is the \term{winding number} of $C$ around the origin. It counts the turns, counterclockwise as positive and clockwise as negative. For another point $(a,b)$ replace $x$ by $x-a$ and $y$ by $y-b$.
+\end{definition}
+
+Computers use this to decide whether a point is inside a polygon, even one that crosses itself (Problem~19). Add up the angles under which the sides are seen from the point.
+
+\quickq{A field has curl 0 except at $(0,0)$ and $(5,0)$, where it isn't defined. Its circulation is 3 around a small circle about the first point and $-1$ about the second. What is it around the circles with the center $(0,0)$ and the radii 2 and 10?}
+
+\section{Why conservative fields are special}
+
+\keyidea{The curl counts how much the work depends on the path. In a region without holes, curl 0 means that no loop gives any work, so there is a potential.}
+
+Take two paths from $A$ to $B$ that don't cross. Go there on one and back on the other. By Green's theorem the difference of the two integrals is, up to its sign, the integral of the curl over the area in between.
+
+\begin{example}{Two ways with a force}\label{ex:910paths}
+A force field is $\vc F=(2xy,\ x^2+3x)$ in N, with $x$ and $y$ in m. How much more work does it do on a body from $(0,0)$ to $(2,4)$ along the parabola $y=x^2$ than along the line $y=2x$?
+
+\solution
+\step{Curl} $2x+3-2x=3$.
+
+\step{Direction} The parabola is below the line. Out on the parabola and back on the line is counterclockwise.
+
+\step{Difference} $3\cdot\text{area}=3\int_0^2(2x-x^2)\,dx=3\cdot\frac43=4$~J.
+
+\checkit On the line $\int_0^2(6x^2+6x)\,dx=28$~J, on the parabola $\int_0^2(4x^3+6x^2)\,dx=32$~J.
+\end{example}
+
+If the curl is 0 everywhere, this difference is 0. In Chapter~9 we saw that a field with a potential has $\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$. The converse needs a region without holes, and now you see the reason: Green's theorem needs the whole inside of the loop. In the plane, a region is simply connected if any two of its points can be joined in it and it contains the inside of every simple closed curve in it.
+
+\begin{theorem}{Why the test works}\label{thm:910test}\index{potential!test for}\index{conservative field!test}
+Let $D$ be open and simply connected, and let $P$ and $Q$ have continuous partial derivatives on $D$ with $\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$ everywhere. Then $\vc F=(P,Q)$ has a potential on $D$.
+\end{theorem}
+\begin{proof}
+Choose a fixed point $A$ in $D$. Go to other points on staircases, paths in $D$ with finitely many horizontal and vertical steps. Two staircases from $A$ to $B$ together form a closed path. It consists of steps that you walk back and forth, which give 0, and of finitely many simple loops. The inside of each loop belongs to $D$, so by Green's theorem it gives $\iint0\,dA=0$. So the integral $f(B)=\int_A^B\vc F\cdot d\vc r$ doesn't depend on the staircase.
+
+Now let $B$ move to the right by $h$. The last step can be horizontal, and it adds $\int_x^{x+h}P(t,y)\,dt$. So $\frac{\partial f}{\partial x}=P$ as in Chapter~9. With a vertical last step $\frac{\partial f}{\partial y}=Q$. So $\nabla f=\vc F$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\fill[mbtint]plot[smooth cycle,tension=0.7]coordinates{(-0.4,0.3)(2.4,-0.6)(5.0,0.2)(5.6,2.0)(3.0,2.75)(0.3,2.2)};
+\draw[mbmid]plot[smooth cycle,tension=0.7]coordinates{(-0.4,0.3)(2.4,-0.6)(5.0,0.2)(5.6,2.0)(3.0,2.75)(0.3,2.2)};
+\fill[mbmid!60](0.4,0.5)rectangle(2.0,1.4)(2.7,1.4)rectangle(4.1,2.1);
+\draw[main,line width=1.2pt](0.4,0.5)--(2.0,0.5)--(2.0,1.4)--(4.1,1.4)--(4.1,2.1)--(4.7,2.1);
+\draw[line width=1.2pt,black!65](0.4,0.5)--(0.4,1.4)--(2.7,1.4)--(2.7,2.1)--(4.7,2.1);
+\draw[line width=1.2pt,main,dash pattern=on 4pt off 4pt](2.0,1.4)--(2.7,1.4)(4.1,2.1)--(4.7,2.1);
+\fill(0.4,0.5)circle(2pt)(4.7,2.1)circle(2pt);\node[anchor=north east,inner sep=2pt]at(0.4,0.5){$A$};\node[anchor=west]at(4.7,2.1){$B$};
+\node at(1.2,0.95){$0$};\node at(3.4,1.75){$0$};\node at(3.6,0.5){$D$};
+\end{scope}
+\begin{scope}[xshift=88mm,yshift=11mm]
+\fill[mbtint,even odd rule](0,0)ellipse(2.4 and 1.55)(0.1,0)ellipse(0.6 and 0.42);\draw[mbmid](0,0)ellipse(2.4 and 1.55);\draw[mbmid](0.1,0)ellipse(0.6 and 0.42);
+\draw[main,line width=1.2pt](-1.6,-0.4)--(-1.6,-0.85)--(1.5,-0.85)--(1.5,0.5);\draw[line width=1.2pt,black!65](-1.6,-0.4)--(-1.6,0.85)--(0.9,0.85)--(0.9,0.5)--(1.5,0.5);
+\fill(-1.6,-0.4)circle(2pt)(1.5,0.5)circle(2pt);\node[anchor=east]at(-1.6,-0.4){$A$};\node[anchor=west]at(1.5,0.5){$B$};
+\node at(0.1,0){hole};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: two staircases differ by loops, and each gives 0. Right: with a hole inside the loop, the two ways may give different results.}\label{fig:910stairs}
+\end{figure}
+
+Each hole adds only one number. Suppose that $\vc F$ has curl 0 on the plane without the origin, and that its circulation around the unit circle is $K$. The field $\vc F-\frac K{2\pi}\vc A$ also has curl 0, and its circulation around every simple closed curve is 0, whether the origin is inside or outside. Then the proof above works, and this field has a potential $f$. So
+\[\vc F=\nabla f+\frac K{2\pi}\,\vc A.\]
+With several holes there is one such number for each of them. Volume~54, Chapter~8 counts the holes of spaces of every dimension in this way. In Volume~31, Chapter~4 the theorem of this section returns as the central theorem on functions of a complex variable.
+
+\quickq{A field has curl 0 on the ring $1<x^2+y^2<9$, and its circulation around the circle with the radius 2 is 0. Does it have a potential on the ring?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+curl in the plane & $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}$, circulation per area. For a rotation it is $2\omega$.\\[3pt]
+Green's theorem & $\oint_CP\,dx+Q\,dy=\iint_D\bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\bigr)dA$, with $D$ on the left. Inner walls cancel.\\[3pt]
+area & $A=\oint_Cx\,dy=-\oint_Cy\,dx=\frac12\oint_C(x\,dy-y\,dx)$.\\[3pt]
+shoelace formula & $A=\frac12\sum(x_iy_{i+1}-x_{i+1}y_i)$ for a polygon, counterclockwise.\\[3pt]
+flux form & $\oint_C\vc F\cdot\vc n\,ds=\oint_CP\,dy-Q\,dx=\iint_D\bigl(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}\bigr)dA$.\\[3pt]
+holes & Subtract the circulation around each hole. With curl 0 in between, all loops around the same holes give the same.\\[3pt]
+winding number & $w=\frac1{2\pi}\oint_C\frac{-y\,dx+x\,dy}{x^2+y^2}$, a whole number.\\[3pt]
+test for a potential & Curl 0 is enough in a region without holes. Each hole can add one number $K$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $\vc F=(xy,\ x^2)$ and let $R$ be the rectangle $0\le x\le3$, $0\le y\le2$. Find the circulation around $R$ side by side, and again with a double integral.\end{problem}
+
+\begin{problem}Find the curl and the divergence. In which of these flows does a small paddle wheel turn clockwise, except at the origin?
+\begin{rowparts}\item $(3x-y,\ x+2y)$ \item $(x^2y,\ -xy^2)$ \item $(e^x\cos y,\ -e^x\sin y)$\end{rowparts}\end{problem}
+
+\begin{problem}Use Green's theorem. All curves run counterclockwise.
+\begin{parts}\item $\oint y^2\,dx+4xy\,dy$ around the triangle with the corners $(0,0)$, $(2,0)$, $(2,2)$ \item $\oint(x^4-3y)\,dx+(5x+\cos y)\,dy$ around the circle $(x-1)^2+(y+3)^2=4$ \item $\oint x^2y^3\,dx+x^3y^2\,dy$ around any simple closed curve\end{parts}\end{problem}
+
+\begin{problem}Find the area of the quadrilateral with the corners $(1,0)$, $(4,1)$, $(5,4)$, $(0,3)$. What does the formula give if you list the corners in the opposite order? And if you start with $(5,4)$?\end{problem}
+
+\begin{problem}Find the outward flux of
+\begin{parts}\item $\vc F=(x^3,\ y^3)$ across the unit circle \item $\vc F=(2x-y,\ x^2+3y)$ across the edge of a triangle with the area 6 \item a constant field across any simple closed curve.\end{parts}\end{problem}
+
+\begin{problem}Read the winding numbers of the two curves in Figure~\ref{fig:910read} around the points $A$ to $F$.\end{problem}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=1.15]
+\draw[main]plot[domain=0:360,samples=181,smooth cycle,variable=\t]({(1+2*cos(\t))*cos(\t)},{(1+2*cos(\t))*sin(\t)});
+\draw[-latex,main](2.91,0.52)--(2.835,0.72);\draw[-latex,main](1.0,0.03)--(0.985,0.1);
+\foreach\x/\y/\n/\w in{0.35/0/A/west,2/0/B/west,-0.5/0.95/C/east}{\fill(\x,\y)circle(1.8pt);\node[anchor=\w,inner sep=3pt]at(\x,\y){$\n$};}
+\end{scope}
+\begin{scope}[xshift=75mm]
+\draw[main]plot[domain=0:360,samples=121,smooth cycle,variable=\t]({2.3*sin(\t)},{1.25*sin(2*\t)});
+\draw[-latex,main](1.52,1.24)--(1.72,1.24);\draw[-latex,main](-1.52,1.24)--(-1.72,1.24);
+\foreach\x/\y/\n in{-1.4/0/D,1.4/0/E,0/0.9/F}{\fill(\x,\y)circle(1.8pt);\node[anchor=west,inner sep=3pt]at(\x,\y){$\n$};}
+\end{scope}
+\end{tikzpicture}
+\caption{Two curves for Problem 6.}\label{fig:910read}
+\end{figure}
+
+\begin{problem}True or false?
+\begin{parts}\item If the curl is 0 at every point of a closed curve, the circulation around the curve is 0. \item For every closed curve $\oint x\,dy=-\oint y\,dx$. \item If the circulation around one circle is 0, the curl is 0 inside. \item If the circulation around \emph{every} circle is 0 and the partial derivatives are continuous, the curl is 0 everywhere.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A field has the corners $(0,0)$, $(200,20)$, $(240,160)$, $(90,200)$, $(-20,110)$, in m. In it lies a pond with the corners $(80,80)$, $(120,70)$, $(130,110)$, $(90,120)$.
+\begin{parts}\item How large is the land without the pond? \item Fertilizer costs 180 dollars per hectare. What does it cost here? \item Describe one single walk with the land always on your left that gives the area of (a).\end{parts}\end{problem}
+
+\begin{problem}The curve $x=t^2$, $y=t^3-3t$ crosses itself. The loop has the shape of a leaf.
+\begin{parts}\item Find the point where it crosses itself and the two values of $t$. \item Find the area of the leaf. Is the direction counterclockwise?\end{parts}\end{problem}
+
+\begin{problem}Find $\displaystyle\int_C(e^x-y)\,dx+(3x+e^{y^2})\,dy$, where $C$ is the upper half of the circle $x^2+y^2=4$ from $(2,0)$ to $(-2,0)$. Use Method~\ref{me:910close}.\end{problem}
+
+\begin{problem}A planimeter has an arm of 15~cm. Its wheel has a circumference of 6.0~cm and turns 3.2 times while the pin goes once around a lake on a map with the scale $1:50{,}000$.
+\begin{parts}\item How large is the lake on the map and in reality? \item You can read the wheel to 0.5~mm. What error of the real area does this cause? \item What does the wheel show if you go around the lake clockwise?\end{parts}\end{problem}
+
+\begin{problem}You stir a cup of coffee. In a simple model the coffee inside $r=2$~cm turns like a solid disk and reaches 15~cm/s at $r=2$~cm. Farther out its speed is $\frac{30}r$~cm/s, with $r$ in cm. It always flows in circles.
+\begin{parts}\item Find the circulation around the circle with the radius $r$, for $r\le2$ and for $r\ge2$. \item Find the curl inside and outside. \item A tiny paddle wheel floats at $r=3$~cm. Describe its motion.\end{parts}\end{problem}
+
+\begin{problem}Groundwater flows under a square field with sides of 200~m. Measurements at the sides give a flow out of the field of 1.1~L/s in the east and 0.3~L/s in the south, and a flow into it of 0.8~L/s in the west and 0.2~L/s in the north. The amount of water in the ground stays the same.
+\begin{parts}\item How much rainwater must seep down to the groundwater per second? \item Give it in mm per day. \item What does this number say about the divergence?\end{parts}\end{problem}
+
+\begin{problem}Let $\vc F=(-y^3,x^3)$. Find the circulation around the circles with the radii 1 and 3 with the parametrization $(r\cos t,r\sin t)$, and compare the difference with the integral of the curl over the ring in between. \emph{Hint}: $\int_0^{2\pi}(\cos^4t+\sin^4t)\,dt=\frac{3\pi}2$.\end{problem}
+
+\begin{problem}Let $\vc A=\frac{(-y,x)}{x^2+y^2}$. The field $\vc F(x,y)=3\,\vc A(x,y)-2\,\vc A(x-4,y)$ is the flow around two whirls.
+\begin{parts}\item Find the circulation around the circles $x^2+y^2=1$, $(x-4)^2+y^2=1$, $x^2+y^2=100$ and $(x-2)^2+(y-5)^2=1$. \item A closed curve has the winding number $m$ around the first center and $n$ around the second. What is its circulation? \item Find $m$ and $n$, not both 0, for which it is 0.\end{parts}\end{problem}
+
+\begin{problem}A small robot moves from $(-2,0)$ to $(2,0)$ in the force field $\vc F=(3x^2-2y,\ 2x+4y)$, in N and m.
+\begin{parts}\item Find the work of the force on the straight way. \item Find it on the upper and lower half of $x^2+y^2=4$ without a new line integral. \item Find a path on which the force does the work 100~J.\end{parts}\end{problem}
+
+\begin{problem}(The centroid from the edge.)
+\begin{parts}\item Show with Green's theorem that the centroid of $D$ is given by $\overline x\,A=\frac12\oint_Cx^2\,dy$ and $\overline y\,A=-\frac12\oint_Cy^2\,dx$. \item Use this to find the centroid of the half disk $x^2+y^2\le a^2$, $y\ge0$.\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Measure a schoolyard, a field or a park with your phone.
+\begin{parts}\item Note the position at each corner, take one corner as the origin, and find the area with the shoelace formula. (One degree of latitude is about 111~km, one of longitude about $111\cos\varphi$~km at the latitude $\varphi$.) Compare with an online map. \item Suppose that each coordinate of each corner has an independent normal error with $\sigma=3$~m. Take the field of Example~\ref{ex:910field} and let Python add such errors 100,000 times. How large is the standard deviation of the area, in m$^2$ and in percent? \item What does an error do to the area if it is the \emph{same} at all corners?\end{parts}\end{problem}
+
+\begin{problem}Write a Python function that calculates the winding number of a polygon around a point $q$. For each side take the angle from $p_i-q$ to $p_{i+1}-q$ between $-\pi$ and $\pi$, for example with \texttt{atan2}, add the angles and divide by $2\pi$.
+\begin{parts}\item Test it with the field of Example~\ref{ex:910field} for points inside and outside. \item Draw a five-pointed star in one line, with five straight strokes. Which winding numbers do the center, the tips and the outside have? \item Some programs color all points with $w\ne0$, others those with odd $w$. What does the star look like in each case?\end{parts}\end{problem}
+
+\begin{problem}Draw a grid of $2\times2$ square tiles. Write any number on each of the 12 edges. It counts for steps to the right or upward, and with the opposite sign for steps to the left or down.
+\begin{parts}\item Find the circulation around each tile and around the whole square. Compare. \item Why does this work for a grid of any size? Where is Green's theorem in this game? \item Play it in one dimension: numbers stand at the points $0,1,\dots,n$, and each piece between two points gets their difference. Which theorem is this? \item Now write numbers on the 12 edges of a \emph{cube}, each with a direction, and go around all six faces, always counterclockwise as seen from outside. What is the sum of the six circulations, and why?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Changing variables with Green's theorem.) A map $x(u,v)$, $y(u,v)$ with continuous second partial derivatives takes a region $D$ in the $uv$-plane one-to-one onto a region $R$ in the $xy$-plane, and the edge of $D$ to the edge of $R$, both counterclockwise. Write the area $\oint x\,dy$ of $R$ as a line integral around $D$ and show that
+\[\text{area of }R=\iint_D\left(\frac{\partial x}{\partial u}\frac{\partial y}{\partial v}-\frac{\partial x}{\partial v}\frac{\partial y}{\partial u}\right)du\,dv.\]
+What does this have to do with Chapter~8?\end{starproblem}
+
+\begin{starproblem}(The temperature in the middle.) Let $f$ have continuous second partial derivatives on a disk with the radius $a$ around the origin, with $f_{xx}+f_{yy}=0$. The steady temperature of a thin plate has this property.
+\begin{parts}\item Show that the flux of $\nabla f$ across the circle with the radius $r$ around the origin is 0 for $r\le a$. \item Let $m(r)=\frac1{2\pi}\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,d\theta$ be the average of $f$ on this circle. Show that $m'(r)=0$. (You may differentiate under the integral sign.) \item Conclude that $f(0,0)$ is the average of $f$ on the edge. Can the hottest point lie inside if $f$ isn't constant on the disk?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The polar planimeter.)\index{planimeter!polar} The arm of a planimeter has the length $L$. The elbow is at $\vc q$, and the pin at $\vc p=\vc q+L\vc u$ with $\vc u=(\cos\varphi,\sin\varphi)$. Let $\vc n=(-\sin\varphi,\cos\varphi)$. We write $\vc a\times\vc b=a_1b_2-a_2b_1$ for vectors in the plane. When the pin has gone once around the region with the area $A$, the elbow and the angle $\varphi$ are back at their starting values.
+\begin{parts}\item The wheel sits at $\vc q+c\,\vc u$. Show that it rolls the distance $\oint\vc n\cdot d\vc q$, for every $c$. \item Show that $\frac12\oint\vc p\times d\vc p=\frac12\oint\vc q\times d\vc q+L\oint\vc n\cdot d\vc q$. \emph{Hint}: the integral of $d(\vc q\times\vc u)$ around a closed path is 0. \item In Amsler's instrument a second arm holds the elbow at a fixed distance $b$ from a fixed point, the pole. Show that $A=L\cdot(\text{distance rolled})$ if the elbow swings back and forth. \item If the pole is inside the region, both arms go once around it, and $\varphi$ grows by $2\pi$. Then a constant must be added. Find it.\end{parts}\end{starproblem}
+
+\begin{starproblem}(The largest area for a given fence.)\index{isoperimetric inequality} A smooth simple closed curve $C$ with the length $\ell$ encloses the area $A$. It fits between the lines $x=-r$ and $x=r$ and touches both. Let it run counterclockwise, with its length $s$ as the parameter: $(x(s),y(s))$ with $x'^2+y'^2=1$. For the part from the left line to the right one let $\overline y=-\sqrt{r^2-x^2}$, and for the way back $\overline y=+\sqrt{r^2-x^2}$.
+\begin{parts}\item Explain why $A=\oint x\,y'\,ds$ and $\pi r^2=-\oint\overline y\,x'\,ds$. \item Show that $x\,y'-\overline y\,x'\le r$ and conclude that $A+\pi r^2\le\ell r$. \item Conclude that $4\pi A\le\ell^2$. For which curve have you seen equality? \item How much land can 400~m of fence enclose at most? Compare with a square.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Every polynomial has a root.)\index{fundamental theorem of algebra} Let $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_1z+a_0$ with complex coefficients and $n\ge1$. For $r\ge0$ let $C_r$ be the curve $t\mapsto p(r(\cos t+i\sin t))$, $0\le t\le2\pi$, in the complex plane. Suppose that $p$ has \emph{no} root.
+\begin{parts}\item Why does the winding number $w(r)$ of $C_r$ around 0 exist for every $r$? What is $w(0)$? \item $w(r)$ is a continuous function of $r$. Why is it constant? \item Show that $\bigl|\frac{p(z)}{z^n}-1\bigr|<1$ if $|z|$ is large enough, and that $w(r)=n$ for large~$r$. \item What follows?\end{parts}\end{starproblem}
+\countproblems

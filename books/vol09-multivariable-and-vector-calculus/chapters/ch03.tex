@@ -1,0 +1,505 @@
+\chapter{Partial Derivatives}
+
+\begin{opening}
+If you may step only east or north, how do you describe a slope?
+\end{opening}
+
+\bigpicture
+
+With two numbers. One is the slope that you feel when you step east, the other the slope when you step north. For a height $z=f(x,y)$ they are the two \emph{partial derivatives}, written $f_x$ and $f_y$. You find each one with the rules of Volume~7, because while you walk east only $x$ changes, and $y$ is just a number.
+
+Two numbers may seem too few, since you could walk in infinitely many directions. But smooth ground looks flat when you see only a small piece of it, like a tilted board. If you know how a board rises toward the east and how it rises toward the north, you know the whole board. This board is the \emph{tangent plane}. It gives the change of $f$ for any small step: $f_x$ times the step east plus $f_y$ times the step north.
+
+This formula estimates a function near a point where you know it, and it tells you how measuring errors spread through a calculation. But some surfaces have both slopes at a point and still don't look flat there. So we need an exact condition, and then a test that is easy to use.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=27mm](A)at(0,0){\textbf{Two slopes}\\$f_x$ and $f_y$:\\change one input};
+\node[mapbox,text width=27mm](B)at(4.15,0){\textbf{Tangent plane}\\the flat board with these slopes};
+\node[mapbox,text width=27mm](C)at(8.3,0){\textbf{Small steps}\\change of $f$\\$\approx f_xh+f_yk$};
+\node[mapbox,text width=24mm](D)at(12.3,0){\textbf{Errors}\\how far off\\is the result?};
+\node[mapbox,text width=44mm](E)at(4.15,-2.35){\textbf{Differentiable}\\sure if $f_x$ and $f_y$ are continuous};
+\node[mapbox,text width=44mm](F)at(4.15,2.35){\textbf{Second partials}\\$f_{xy}=f_{yx}$, equations for heat and waves};
+\draw[maparrow](A)--(B);\draw[maparrow](B)--(C);\draw[maparrow](C)--(D);
+\draw[maparrow](A.north)|-(F.west);\draw[maparrow](E)--(B);
+\end{tikzpicture}
+\caption{The chapter. The box at the bottom says when the step from two slopes to a plane is allowed.}\label{fig:93map}
+\end{figure}
+
+\section{Changing one input at a time}
+
+\keyidea{Hold all inputs but one fixed. What is left is a function of one variable, and its derivative is a partial derivative.}
+
+Stand on the surface $z=f(x,y)$ above the point $(a,b)$. If you walk east, $y$ keeps the value $b$. Your path is the slice $z=f(x,b)$, a curve in a vertical plane. Its slope at $x=a$ is an ordinary derivative.
+
+\begin{definition}{Partial derivatives}\label{def:93partial}
+Let $f$ be defined on an open disk around $(a,b)$, that is, at all points closer to it than some $r>0$. The \term[partial derivative]{partial derivatives} of $f$ at $(a,b)$ are
+\[f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}h,\qquad f_y(a,b)=\lim_{k\to0}\frac{f(a,b+k)-f(a,b)}k,\]
+if these limits exist as numbers. For $z=f(x,y)$ one also writes $\dfrac{\partial f}{\partial x}$ or $\dfrac{\partial z}{\partial x}$, and in the same way for $y$. For more variables, all but one stay fixed.
+\end{definition}
+
+The round $\partial$ is read ``partial''. It warns you that there are other inputs that don't move. The unit of $f_x$ is the unit of $f$ per unit of $x$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.6cm,height=6.7cm,view={40}{32},xmin=0,xmax=2,ymin=0,ymax=2,zmin=0,zmax=3.2,xtick={0,1,2},ytick={0,1,2},ztick={0,1,2,3},ticklabel style={font=\scriptsize},xlabel={$x$ (east)},ylabel={$y$ (north)},zlabel={$z$},zlabel style={rotate=-90},label style={font=\small},axis lines=left,axis line style={-latex}]
+\addplot3[surf,shader=faceted,fill=mbtint,faceted color=mbmid,opacity=0.85,samples=13,domain=0:2,y domain=0:2]{3-x^2/2-y^2/4};
+\addplot3[main,line width=1.5pt,samples=30,samples y=0,domain=0:2]({x},{1},{3-x^2/2-0.25});
+\addplot3[black,line width=1.5pt,samples=30,samples y=0,domain=0:2]({1},{x},{2.5-x^2/4});
+\addplot3[only marks,mark=*,mark size=2.2pt,black]coordinates{(1,1,2.25)};
+\end{axis}
+\begin{axis}[mbaxis,at={(8.6cm,3.05cm)},width=6.2cm,height=3.9cm,xmin=0,xmax=2.3,ymin=0,ymax=3.4,xtick={1,2},ytick={1,2,3},ylabel={$z$}]
+\addplot[main,very thick,domain=0:2]{2.75-x^2/2};\addplot[other,domain=0.2:1.9]{2.25-(x-1)};
+\addplot[only marks,mark=*,mark size=1.8pt,black]coordinates{(1,2.25)};
+\end{axis}
+\node[font=\small,anchor=south]at(10.9,5.35){walk east: slope $-1$};
+\begin{axis}[mbaxis,at={(8.6cm,-0.55cm)},width=6.2cm,height=3.9cm,xmin=0,xmax=2.3,ymin=0,ymax=3.4,xtick={1,2},ytick={1,2,3},xlabel={$y$},ylabel={$z$}]
+\addplot[black,very thick,domain=0:2]{2.5-x^2/4};\addplot[other,mbblue,domain=0.1:2]{2.25-(x-1)/2};
+\addplot[only marks,mark=*,mark size=1.8pt,black]coordinates{(1,2.25)};
+\end{axis}
+\node[font=\small,anchor=south]at(10.9,1.75){walk north: slope $-\frac12$};
+\end{tikzpicture}
+\caption{The hill $z=3-\frac12x^2-\frac14y^2$ with its two slices through $(1,1)$. Here $f_x=-x$ and $f_y=-\frac12y$, so the slopes at this point are $-1$ and $-\frac12$.}\label{fig:93slices}
+\end{figure}
+
+\begin{method}{Finding a partial derivative}
+For $f_x$, treat every other letter as a fixed number and differentiate with respect to $x$ by the usual rules. For $f_y$, treat $x$ as the fixed number.
+\end{method}
+
+For $f(x,y)=x^3y+\sin(xy)+5y$ this gives $f_x=3x^2y+y\cos(xy)$ and $f_y=x^3+x\cos(xy)+5$. The term $5y$ has no $x$ in it, so it is a constant for $f_x$.
+
+\begin{example}{A bigger can}
+A can has the radius $r=4$~cm and the height $h=10$~cm. How fast does its volume grow with the radius, and how fast with the height?
+
+\solution
+\step{Formula} $V=\pi r^2h$.
+
+\step{Partials} $\frac{\partial V}{\partial r}=2\pi rh=80\pi\approx251$ and $\frac{\partial V}{\partial h}=\pi r^2=16\pi\approx50$, in cm$^3$ per cm.
+
+A millimeter more in the radius brings about 25~cm$^3$, a millimeter more in the height only 5~cm$^3$. In fact $2\pi rh$ is the area of the curved side, which moves outward, and $\pi r^2$ is the area of the lid, which moves up.
+\end{example}
+
+\begin{mistake}
+The symbol $\frac{\partial A}{\partial x}$ doesn't say \emph{what stays fixed}. Take a rectangle with the sides $x=3$ and $y=5$. If $y$ stays fixed, $A=xy$ and $\frac{\partial A}{\partial x}=y=5$. If instead the perimeter $p=2x+2y$ stays fixed, $A=x\left(\frac p2-x\right)$ and $\frac{\partial A}{\partial x}=\frac p2-2x=2$. Always say which variables you use. In the physics of heat, where this matters every day, one writes $\left(\frac{\partial A}{\partial x}\right)_y$ and $\left(\frac{\partial A}{\partial x}\right)_p$.
+\end{mistake}
+
+\quickq{Find $f_x(1,3)$ and $f_y(1,3)$ for $f(x,y)=x^3y-2y^2$.}
+
+\section{Second partials and why order does not matter}
+
+\keyidea{A function of two variables has four second partial derivatives. The two mixed ones are equal whenever they are continuous.}
+
+The partials $f_x$ and $f_y$ are again functions of $x$ and $y$, and you can differentiate each of them in two ways.
+
+\begin{definition}{Second partial derivatives}\index{partial derivative!second}\index{partial derivative!mixed}
+If they exist, the second partial derivatives of $f$ are
+\[f_{xx}=(f_x)_x=\frac{\partial^2f}{\partial x^2},\ \ f_{xy}=(f_x)_y=\frac{\partial^2f}{\partial y\,\partial x},\ \ f_{yx}=(f_y)_x=\frac{\partial^2f}{\partial x\,\partial y},\ \ f_{yy}=(f_y)_y=\frac{\partial^2f}{\partial y^2}.\]
+$f_{xy}$ and $f_{yx}$ are called \term[mixed partial derivative]{mixed}. In $f_{xy}$ you differentiate by $x$ first. The letters with $\partial$ are read from right to left.
+\end{definition}
+
+$f_{xx}$ tells how the slice toward the east bends, and $f_{yy}$ does the same for the slice toward the north. The mixed one tells how the slope toward the east changes while you walk \emph{north}. It measures a twist of the surface, as in Figure~\ref{fig:93mixed} on the left.
+
+It isn't clear at all that the change of the east slope on the way north should equal the change of the north slope on the way east. But for $f=x^3y^2$ we get $f_x=3x^2y^2$ and $f_{xy}=6x^2y$, and also $f_y=2x^3y$ and $f_{yx}=6x^2y$.
+
+\begin{theorem}{Order does not matter}\label{thm:93schwarz}\index{Schwarz's theorem}\index{Clairaut's theorem}
+Let $f_x$, $f_y$, $f_{xy}$ and $f_{yx}$ exist on an open disk around $(a,b)$, and let $f_{xy}$ and $f_{yx}$ be continuous at $(a,b)$. Then
+\[f_{xy}(a,b)=f_{yx}(a,b).\]
+\end{theorem}
+\begin{proof}
+Take a small rectangle with the corners $(a,b)$ and $(a+h,b+k)$ inside the disk, $h,k>0$, and combine the values at its corners as in Figure~\ref{fig:93mixed}:
+\[\Delta=f(a+h,b+k)-f(a,b+k)-f(a+h,b)+f(a,b).\]
+Let $g(x)=f(x,b+k)-f(x,b)$, the change of $f$ from the lower to the upper side. Then $\Delta=g(a+h)-g(a)$. By the mean value theorem (Volume~7, Chapter~7) there is a $c$ between $a$ and $a+h$ with
+\[\Delta=h\,g'(c)=h\bigl(f_x(c,b+k)-f_x(c,b)\bigr)=hk\,f_{xy}(c,d).\]
+The last step uses the theorem again, now for $f_x(c,y)$ as a function of $y$, with some $d$ between $b$ and $b+k$.
+
+Now start with the difference between the right and the left side. The same four numbers give $\Delta=hk\,f_{yx}(c',d')$ for another point $(c',d')$ of the rectangle. So $f_{xy}(c,d)=f_{yx}(c',d')$. Let $h$ and $k$ go to 0. Both points move to $(a,b)$, and by continuity $f_{xy}(a,b)=f_{yx}(a,b)$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[x=1.55cm,y=0.68cm]
+\draw[-latex](-0.15,0)--(2.5,0)node[anchor=west]{$x$};\draw[-latex](0,-0.4)--(0,4.6)node[anchor=south]{$z$};
+\draw[main,line width=1.4pt](0,0)--(2,0)(0,0)--(2,1)(0,0)--(2,2)(0,0)--(2,3)(0,0)--(2,4);
+\foreach\y/\t in{1/0.5,2/1,3/1.5,4/2}\node[anchor=west]at(2.03,\y){$y=\t$};
+\node[anchor=north]at(1.5,-0.05){$y=0$};
+\end{scope}
+\begin{scope}[xshift=7.6cm,yshift=0.35cm,x=1cm,y=1cm]
+\draw[shape fill](0,0)rectangle(3.4,2);
+\foreach\x/\y/\s in{0/0/+,3.4/0/-,0/2/-,3.4/2/+}{\node[circle,draw=mbblue,fill=white,inner sep=0pt,minimum size=5.5mm]at(\x,\y){$\s$};}
+\node[anchor=north]at(-0.1,-0.33){$(a,b)$};\node[anchor=north]at(3.5,-0.33){$(a+h,b)$};\node[anchor=south]at(-0.1,2.33){$(a,b+k)$};\node[anchor=south]at(3.5,2.33){$(a+h,b+k)$};
+\node[anchor=north]at(1.7,-0.05){$h$};\node[anchor=west]at(3.42,1){$k$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: slices of $z=xy$. The further north, the steeper they rise toward the east, so $f_{xy}>0$. Right: the four values in the proof, with their signs.}\label{fig:93mixed}
+\end{figure}
+
+The theorem carries the names of Clairaut, whose argument of 1740 was incomplete, and Schwarz, who gave the first exact proof in 1873. It holds for higher derivatives too: if all partials of the third order are continuous, $f_{xxy}=f_{xyx}=f_{yxx}$. Without continuity it can fail (Problem~21).
+
+Many laws of nature connect the partial derivatives of an unknown function. Such an equation is called a \term{partial differential equation}. Three of them turn up everywhere.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{29mm}L{33mm}L{84mm}@{}}\toprule
+Name & Equation & What it describes\\\midrule
+\term{heat equation} & $u_t=\kappa\,u_{xx}$ & Temperature $u(x,t)$ in a rod. Where the graph is bent like a cup, the neighbors are warmer on average, and the place warms up.\\
+\term{wave equation} & $u_{tt}=c^2\,u_{xx}$ & Height $u(x,t)$ of a stretched string. Where it is bent, it is pulled toward the straight line. $c$ is the speed of the waves.\\
+\term[Laplace's equation]{Laplace's equation} & $u_{xx}+u_{yy}=0$ & A temperature $u(x,y)$ in a plate that no longer changes. The bends in the two directions cancel.\\\bottomrule
+\end{tabular}
+\end{center}
+
+Here $\kappa>0$ is a constant of the material, not a curvature. Chapter~12 derives the heat equation, Volume~13 the wave equation, and Volume~26 solves all three. To \emph{check} a solution you need only differentiate.
+
+\begin{example}{A wave on a string}\label{ex:93wave}
+A string moves by $u(x,t)=0.003\sin(4x-480t)$, with $x$ and $u$ in meters and $t$ in seconds. Show that this solves the wave equation, and find $c$.
+
+\solution
+\step{In time} $u_t=-1.44\cos(4x-480t)$ and $u_{tt}=-480^2\,u$.
+
+\step{In space} $u_x=0.012\cos(4x-480t)$ and $u_{xx}=-4^2\,u$.
+
+\step{Compare} $u_{tt}=\frac{480^2}{4^2}\,u_{xx}$, so $c=\frac{480}4=120$~m/s.
+
+The two first partials mean different things. $u_x$ is the slope of the string at one moment. $u_t$ is the speed of one piece of the string up or down. It is at most 1.44~m/s, much slower than the wave.
+\end{example}
+
+\quickq{Find all second partial derivatives of $f(x,y)=x\,e^{2y}$.}
+
+\section{The tangent plane}
+
+\keyidea{The tangent plane is the plane through the point that has the same slope toward the east and the same slope toward the north as the surface.}
+
+A plane through the point $\bigl(a,b,f(a,b)\bigr)$ that isn't vertical has the equation $z=f(a,b)+m(x-a)+n(y-b)$. Cut it with the plane $y=b$: you get a line with the slope $m$. If the plane is to touch the surface, this line must be the tangent of the slice, so $m=f_x(a,b)$. In the same way $n=f_y(a,b)$. So there is only one candidate.
+
+\begin{definition}{Tangent plane}\label{def:93plane}
+Let $f$ be differentiable at $(a,b)$ (Section~\ref{sec:93diff}; it is enough that $f_x$ and $f_y$ exist near $(a,b)$ and are continuous there). The \term{tangent plane} to the surface $z=f(x,y)$ at $(a,b)$ is
+\[z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b).\]
+\end{definition}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=12.4cm,height=10.4cm,unit vector ratio=1 1 1,view={33}{24},xmin=0,xmax=2,ymin=0,ymax=2,zmin=0,zmax=3.7,xtick={0,1,2},ytick={0,1,2},ztick={0,1,2,3},ticklabel style={font=\scriptsize},xlabel={$x$},ylabel={$y$},zlabel={$z$},zlabel style={rotate=-90},label style={font=\small},axis lines=left,axis line style={-latex}]
+\addplot3[surf,shader=faceted,fill=mbtint,faceted color=mbmid,samples=13,domain=0:2,y domain=0:2]{3-x^2/2-y^2/4};
+\addplot3[draw=mbblue,fill=mbblue!45,fill opacity=0.45,line width=0.8pt]coordinates{(0.35,0.35,3.225)(1.65,0.35,1.925)(1.65,1.65,1.275)(0.35,1.65,2.575)}--cycle;
+\addplot3[main,line width=1.3pt]coordinates{(0.35,1,2.9)(1.65,1,1.6)};
+\addplot3[black,line width=1.3pt]coordinates{(1,0.35,2.575)(1,1.65,1.925)};
+\addplot3[-latex,black,line width=1.2pt]coordinates{(1,1,2.25)(1.8,1.4,3.05)};\node[font=\small,anchor=west]at(axis cs:1.8,1.4,3.05){$\vc n$};
+\addplot3[only marks,mark=*,mark size=2.2pt,black]coordinates{(1,1,2.25)};
+\end{axis}
+\end{tikzpicture}
+\caption{The hill of Figure~\ref{fig:93slices} and a piece of its tangent plane at $(1,1)$. The two lines on the plane are the tangents of the two slices, and $\vc n$ is perpendicular to the plane.}\label{fig:93plane}
+\end{figure}
+
+Write the equation as $f_x\cdot(x-a)+f_y\cdot(y-b)-(z-f(a,b))=0$, and you can read a normal vector from it (Volume~4, Chapter~10). Its opposite points upward:
+\[\vc n=(-f_x,\ -f_y,\ 1).\]
+The angle $\theta$ between the tangent plane and the horizontal is the angle between $\vc n$ and $(0,0,1)$. So
+\[\cos\theta=\frac1{\sqrt{1+f_x^2+f_y^2}}.\]
+
+\begin{example}{A satellite dish}
+A dish has the shape $z=\frac14(x^2+y^2)$, in meters. Find its tangent plane at $(2,1)$, a normal vector there, and the angle with the horizontal.
+
+\solution
+\step{Point and slopes} $z=\frac54$, $\ f_x=\frac x2=1$, $\ f_y=\frac y2=\frac12$.
+
+\step{Plane} $z=\frac54+(x-2)+\frac12(y-1)=x+\frac12y-\frac54$.
+
+\step{Normal vector} $\left(-1,-\frac12,1\right)$, or without fractions $(-2,-1,2)$, which has the length 3.
+
+\step{Angle} $\cos\theta=\frac23$, so $\theta\approx48.2\dg$.
+
+\checkit The gap between dish and plane is $\frac14(x^2+y^2)-x-\frac12y+\frac54=\frac14\bigl((x-2)^2+(y-1)^2\bigr)$. It is 0 only at the point itself, so the dish lies above its tangent plane.
+\end{example}
+
+\quickq{Find the tangent plane to $z=xy^2$ at $(3,2)$.}
+
+\section{Linear approximation}
+
+\keyidea{Near a point you may replace $f$ by its tangent plane. Each input adds its own part to the change: slope times step.}
+
+\begin{definition}{Linear approximation and total differential}\label{def:93lin}\index{linear approximation!in two variables}\index{differential!total}
+Let $f$ be differentiable at $(a,b)$. For small steps $h$ and $k$,
+\[f(a+h,b+k)\approx f(a,b)+f_x(a,b)\,h+f_y(a,b)\,k.\]
+With $dx$ and $dy$ for the steps, the change along the tangent plane is the \term{total differential}
+\[dz=\frac{\partial f}{\partial x}\,dx+\frac{\partial f}{\partial y}\,dy.\]
+\end{definition}
+
+Figure~\ref{fig:93board} shows why the parts add. On a flat board you can walk east first and then north. The slope toward the north is the same everywhere on the board, so it doesn't matter that you have moved. For $w=f(x,y,z)$ there is one more term: $dw=f_x\,dx+f_y\,dy+f_z\,dz$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x={(1.05cm,-0.28cm)},y={(0.85cm,0.42cm)},z={(0cm,1cm)}]
+\draw[black!50,fill=black!4](0,0,0)--(4,0,0)--(4,3.4,0)--(0,3.4,0)--cycle;
+\draw[helper](0,0,0)--(0,0,0.8)(4,0,0)--(4,0,0.8)(4,3.4,0)--(4,3.4,1.8)(0,3.4,0)--(0,3.4,1.7);
+\draw[main,fill=mbblue!14,fill opacity=0.85](0,0,0.8)--(4,0,1.8)--(4,3.4,2.7)--(0,3.4,1.7)--cycle;
+\draw[black!65](0,0,0.8)--(4,0,0.8)(4,0,1.8)--(4,3.4,1.8);
+\draw[main,line width=2pt](0,0,0.8)--(4,0,1.8)--(4,3.4,2.7);
+\draw[line width=1.6pt](4,0,0.8)--(4,0,1.8);\draw[line width=1.6pt](4,3.4,1.8)--(4,3.4,2.7);
+\node[anchor=west]at(4.05,0,1.2){$f_x\,h$};\node[anchor=west]at(4.05,3.4,2.25){$f_y\,k$};
+\node[anchor=north,yshift=-2.5mm]at(1.8,0,0){step east $h$};\node[anchor=north west]at(4,1.6,0){step north $k$};
+\foreach\p in{(0,0,0.8),(4,0,1.8),(4,3.4,2.7)}\node[dot]at\p{};
+\node[anchor=east]at(-0.05,0,0.85){start};\node[anchor=south]at(4,3.4,2.75){end};
+\end{tikzpicture}
+\caption{On a tilted board the climb for a step $(h,k)$ is $f_xh+f_yk$.}\label{fig:93board}
+\end{figure}
+
+\begin{example}{A distance without a calculator}\label{ex:93root}
+Estimate $\sqrt{3.02^2+3.97^2}$.
+
+\solution
+\step{Choose the point} $f(x,y)=\sqrt{x^2+y^2}$ is easy at $(3,4)$: $f=5$, $\ f_x=\frac x{\sqrt{x^2+y^2}}=0.6$, $\ f_y=0.8$.
+
+\step{Steps} $h=0.02$ and $k=-0.03$.
+
+\step{Estimate} $5+0.6\cdot0.02-0.8\cdot0.03=4.988$. (To six decimals the value is 4.988116.)
+\end{example}
+
+You don't even need a formula for $f$. Change one input a little, look at the result, and divide. That is how you find partial derivatives from a table, an experiment or a computer program.
+
+\begin{example}{Two changes in a mortgage}
+A bank's calculator gives the monthly payment for a loan over 30 years. At \$300,000 and 6.0\% a year it is \$1,798.65. For \$301,000 at 6.0\% it is \$1,804.65, and for \$300,000 at 6.1\% it is \$1,817.98. Estimate the payment for \$310,000 at 5.8\%.
+
+\solution
+\step{Slope for the loan} $\frac{1{,}804.65-1{,}798.65}{1{,}000}=0.006$ dollars per dollar.
+
+\step{Slope for the rate} $\frac{1{,}817.98-1{,}798.65}{0.1}\approx193$ dollars per percentage point.
+
+\step{Both changes} $1{,}798.65+0.006\cdot10{,}000+193\cdot(-0.2)\approx1{,}820$ dollars.
+
+The formula of Volume~3, Chapter~10 gives \$1,818.93.
+\end{example}
+
+\quickq{You know $f(2,1)=5.0$, $f_x(2,1)=0.8$ and $f_y(2,1)=-0.3$. Estimate $f(2.1,1.2)$.}
+
+\section{Differentiability}\label{sec:93diff}
+
+\keyidea{A function is differentiable at a point if the gap to a plane is small compared with the distance. Two partial derivatives aren't enough for this. Two \emph{continuous} ones are.}
+
+In one variable the tangent is the line whose gap to the curve is small compared with the step $h$ (Volume~7, Chapter~3). With two variables, measure the step by its length $\sqrt{h^2+k^2}$.
+
+\begin{definition}{Differentiable}\label{def:93diff}\index{differentiable!in two variables}
+Let $f$ be defined on an open disk around $(a,b)$. It is \term{differentiable} at $(a,b)$ if there are numbers $m$ and $n$ such that the gap
+\[E(h,k)=f(a+h,b+k)-f(a,b)-mh-nk\qquad\text{satisfies}\qquad\frac{E(h,k)}{\sqrt{h^2+k^2}}\to0\]
+as $(h,k)\to(0,0)$, a limit in the sense of Chapter~2.
+\end{definition}
+
+\begin{theorem}{What follows from differentiable}
+If $f$ is differentiable at $(a,b)$, then both partial derivatives exist there, $m=f_x(a,b)$ and $n=f_y(a,b)$, and $f$ is continuous at $(a,b)$.
+\end{theorem}
+\begin{proof}
+Put $k=0$. Then $\frac{f(a+h,b)-f(a,b)}h-m=\frac{E(h,0)}h\to0$, so $f_x(a,b)=m$, and in the same way $f_y(a,b)=n$. For the last part, $mh$, $nk$ and $E(h,k)$ all go to 0, so $f(a+h,b+k)\to f(a,b)$.
+\end{proof}
+
+The other direction fails. In Chapter~2 you met $\frac{xy}{x^2+y^2}$, with the value 0 at the origin. It is 0 on both axes, so $f_x(0,0)=f_y(0,0)=0$. But it isn't even continuous there. The next example is continuous and still has no tangent plane.
+
+\begin{example}{Two slopes and no plane}\label{ex:93sqrt}
+Let $f(x,y)=\sqrt{|xy|}$. Show that $f_x(0,0)$ and $f_y(0,0)$ exist, but that $f$ isn't differentiable at $(0,0)$.
+
+\solution
+\step{Partials} On the $x$-axis $f(h,0)=0$, so $f_x(0,0)=0$. On the $y$-axis it is the same, so $f_y(0,0)=0$.
+
+\step{Candidate} Only the plane $z=0$ has these slopes. The gap is $E(h,k)=\sqrt{|hk|}$.
+
+\step{Walk along the diagonal} For $h=k>0$ the gap is $h$ and the distance is $h\sqrt2$. The quotient is $\frac1{\sqrt2}\approx0.71$, however small $h$ is. It doesn't go to 0.
+
+If you step only along the axes you find level ground. In all other directions it rises at once, with a corner at the origin (Figure~\ref{fig:93sqrt}).
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.4cm,height=5.8cm,view={25}{38},xmin=-1,xmax=1,ymin=-1,ymax=1,zmin=0,zmax=1.05,xtick={-1,0,1},ytick={-1,0,1},ztick={0,1},ticklabel style={font=\scriptsize},xlabel={$x$},ylabel={$y$},label style={font=\small}]
+\addplot3[surf,shader=faceted,fill=mbtint,faceted color=mbmid,line width=0.25pt,samples=33,samples y=33,domain=-1:1,y domain=-1:1,z buffer=sort]{sqrt(abs(x*y))};
+\addplot3[main,line width=1.4pt]coordinates{(-1,0,0)(1,0,0)};\addplot3[main,line width=1.4pt]coordinates{(0,-1,0)(0,1,0)};
+\end{axis}
+\begin{axis}[mbaxis,at={(8.7cm,0.7cm)},width=6.3cm,height=4.7cm,xmin=-1.6,xmax=1.6,ymin=-0.35,ymax=1.35,xtick={-1,1},ytick={0.5,1},xlabel={$s$},ylabel={$z$}]
+\addplot[main,very thick]coordinates{(-1.41,1)(0,0)(1.41,1)};
+\end{axis}
+\node[font=\small]at(11.05,0.05){slice along the diagonal $x=y$};
+\end{tikzpicture}
+\caption{Left: $z=\sqrt{|xy|}$. It is 0 on both axes (thick lines). Right: above the diagonal, where $s$ is the distance from the origin, the graph has a corner.}\label{fig:93sqrt}
+\end{figure}
+
+It would be tiring to check the definition every time. This theorem does it for nearly all functions that you meet.
+
+\begin{theorem}{Continuous partials are enough}\label{thm:93C1}
+If $f_x$ and $f_y$ exist on an open disk around $(a,b)$ and are continuous at $(a,b)$, then $f$ is differentiable at $(a,b)$.
+\end{theorem}
+\begin{proof}
+Go from $(a,b)$ to $(a+h,b+k)$ in two steps, first north and then east. The mean value theorem on each step gives a $d$ between $b$ and $b+k$ and a $c$ between $a$ and $a+h$ with
+\[f(a+h,b+k)-f(a,b)=f_x(c,b+k)\,h+f_y(a,d)\,k.\]
+So the gap to the tangent plane is
+\[E(h,k)=\bigl(f_x(c,b+k)-f_x(a,b)\bigr)h+\bigl(f_y(a,d)-f_y(a,b)\bigr)k.\]
+Divide by $\sqrt{h^2+k^2}$. Neither $|h|$ nor $|k|$ is larger than this root, so what is left is at most the sum of the two brackets in absolute value. Both go to 0, since $f_x$ and $f_y$ are continuous at $(a,b)$.
+\end{proof}
+
+If $f$ is a formula made of the usual functions, so are $f_x$ and $f_y$, and $f$ is differentiable at every point that has a disk around it on which these formulas make sense. For the dish and the hill that is everywhere. For $\sqrt{x^2+y^2}$ it is everywhere except at the origin, where the cone has its tip. A function with continuous partials is called \term{continuously differentiable}.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=33mm](A)at(0,0){$f_x$, $f_y$ exist near the point, continuous there};
+\node[mapbox,text width=27mm](B)at(5.1,0){\textbf{differentiable}\\tangent plane};
+\node[mapbox,text width=30mm](C)at(10.2,0.75){continuous};\node[mapbox,text width=30mm](D)at(10.2,-0.75){$f_x$ and $f_y$ exist};
+\draw[maparrow](A)--(B);\draw[maparrow](B.east)--(C.west);\draw[maparrow](B.east)--(D.west);
+\end{tikzpicture}
+\caption{What follows from what. None of the arrows can be turned around (Example~\ref{ex:93sqrt} and Problem~22).}\label{fig:93arrows}
+\end{figure}
+
+\quickq{Is $f(x,y)=|x|+y^2$ differentiable at $(0,0)$? At $(1,0)$?}
+
+\section{Error estimates}
+
+\keyidea{An error in an input is a small step. Multiply it by the slope to see what it does to the result. In products and powers, relative errors add, each times its exponent.}
+
+You measure $x$ and $y$ and know that they are off by at most $\Delta x$ and $\Delta y$. The error of $z=f(x,y)$ is about $f_x\,dx+f_y\,dy$. In the worst case both parts go the same way.
+
+\begin{method}{How errors spread}\index{error!propagation}\index{relative error!of a product}
+Let $f$ be differentiable at the measured point $(x,y)$, and let the errors be small.
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item The largest possible error of $z=f(x,y)$ is about $\ |f_x|\,\Delta x+|f_y|\,\Delta y$.
+\item For $z=C\,x^py^q$ with $x,y>0$ and a constant $C\ne0$, the largest possible relative error is about $\ |p|\,\frac{\Delta x}x+|q|\,\frac{\Delta y}y$.
+\end{itemize}
+\end{method}
+\begin{proof}[Why the second part is true]
+$f_x=pC\,x^{p-1}y^q=\frac{pz}x$ and $f_y=\frac{qz}y$. Divide $dz=\frac{pz}x\,dx+\frac{qz}y\,dy$ by $z$.
+\end{proof}
+
+\begin{example}{Body mass index}\index{body mass index}
+The body mass index is $B=\frac m{\ell^2}$, with the mass $m$ in kg and the height $\ell$ in m. Somebody measures $m=70.0\pm0.5$~kg and $\ell=1.75\pm0.01$~m. How accurate is $B$?
+
+\solution
+\step{Value} $B=\frac{70}{1.75^2}\approx22.86$.
+
+\step{Relative errors} $\frac{0.5}{70}\approx0.7\%$ for the mass. For the height $2\cdot\frac{0.01}{1.75}\approx1.1\%$, because of the exponent $-2$. Together about 1.9\%.
+
+\step{Result} $B=22.9\pm0.4$. More decimals would mean nothing. The height brings the larger part of the error, so improve this measurement first.
+
+\checkit The two extreme cases are $\frac{70.5}{1.74^2}\approx23.29$ and $\frac{69.5}{1.76^2}\approx22.44$.
+\end{example}
+
+The worst case is rare when the errors are random and independent. Their variances add then (Volume~6, Chapter~5), and to first order the standard deviations satisfy
+\[\sigma_z\approx\sqrt{(f_x\,\sigma_x)^2+(f_y\,\sigma_y)^2}.\]
+If the two standard deviations are 0.5~kg and 0.01~m, this gives about 0.31 for $B$. Volume~20 works with this formula all the time.
+
+How good is the linear approximation itself? As in one variable, the second derivatives decide.
+
+\begin{theorem}{Error of the linear approximation}\label{thm:93err}\index{linear approximation!error}
+Let $f$ have continuous first and second partial derivatives around the rectangle with the corners $(a,b)$ and $(a+h,b+k)$, and let $|f_{xx}|$, $|f_{xy}|$ and $|f_{yy}|$ be at most $M$ on it. Then
+\[\bigl|f(a+h,b+k)-f(a,b)-f_x(a,b)h-f_y(a,b)k\bigr|\le\frac M2\bigl(|h|+|k|\bigr)^2.\]
+\end{theorem}
+\begin{proof}
+Walk east first. By Volume~7, Chapter~8, the tangent of this slice misses $f(a+h,b)$ by at most $\frac M2h^2$. Then walk north from $(a+h,b)$. The tangent there misses by at most $\frac M2k^2$. It has the slope $f_y(a+h,b)$ and not $f_y(a,b)$. By the mean value theorem these two differ by at most $M|h|$, which adds at most $M|h||k|$. The sum is $\frac M2\bigl(h^2+2|h||k|+k^2\bigr)$.
+\end{proof}
+
+So steps that are 10 times smaller give an error that is about 100 times smaller. For Example~\ref{ex:93root} with $r=\sqrt{x^2+y^2}$ the second partials are $\frac{y^2}{r^3}$, $-\frac{xy}{r^3}$ and $\frac{x^2}{r^3}$, all at most $\frac1r$ in size. On the small rectangle $r>4.9$, so $M=0.21$ will do, and the error is at most $\frac{0.21}2\cdot0.05^2\approx0.00026$. The true error was 0.00012.
+
+\quickq{The radius of a cylinder is known to 1\% and its height to 2\%. How well do you know the volume?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{38mm}L{106mm}@{}}\toprule
+Idea & What it says\\\midrule
+partial derivative & $f_x$ is the slope of the slice $y=b$. Treat $y$ as a constant.\\[2pt]
+second partials & $f_{xy}=f_{yx}$ if both are continuous. Heat: $u_t=\kappa u_{xx}$. Waves: $u_{tt}=c^2u_{xx}$. Laplace: $u_{xx}+u_{yy}=0$.\\[2pt]
+tangent plane & $z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$, with the normal vector $(-f_x,-f_y,1)$.\\[2pt]
+linear approximation & $f(a+h,b+k)\approx f(a,b)+f_xh+f_yk$, or $dz=f_x\,dx+f_y\,dy$.\\[2pt]
+differentiable & Gap to the plane divided by $\sqrt{h^2+k^2}$ goes to 0. Sure if $f_x$ and $f_y$ are continuous. Existing partials alone aren't enough.\\[2pt]
+errors & At most about $|f_x|\Delta x+|f_y|\Delta y$. For $Cx^py^q$ the relative errors add, times $|p|$ and $|q|$. The linear approximation misses by at most $\frac M2(|h|+|k|)^2$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find $f_x$ and $f_y$.
+\begin{rowparts}\item $x^3y^2-5x+2y$ \item $e^{xy}$ \item $\frac xy$ \item $\ln(x^2+y^2)$\end{rowparts}\end{problem}
+
+\begin{problem}Let $f(x,y,z)=xy^2+z\cos x$. Find all three partial derivatives at $(0,2,5)$.\end{problem}
+
+\begin{problem}Find the four second partial derivatives, and check that the mixed ones agree.
+\begin{rowparts}\item $x^4y-3x^2y^3$ \item $y\sin x$\end{rowparts}\end{problem}
+
+\begin{problem}Find the tangent plane.
+\begin{rowparts}\item $z=xy$ at $(2,3)$ \item $z=\ln(x^2+y^2)$ at $(1,0)$ \item $z=x^2+3y^2$ at $(1,-1)$\end{rowparts}\end{problem}
+
+\begin{problem}Let $f(x,y)=x^2\sqrt y$. Use $(3,4)$ to estimate $3.01^2\cdot\sqrt{3.96}$, and compare with a calculator.\end{problem}
+
+\begin{problem}Which of these functions satisfy Laplace's equation $u_{xx}+u_{yy}=0$?
+\begin{rowparts}\item $x^2-y^2$ \item $x^2+y^2$ \item $e^x\cos y$ \item $x^3-3xy^2$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $f_x(a,b)$ and $f_y(a,b)$ exist, $f$ is continuous at $(a,b)$. \item If $f$ is differentiable at $(a,b)$ and both partials are 0 there, the tangent plane is horizontal. \item If $T(x,y)$ is a temperature in $\dg$C and $x,y$ are in meters, $T_{xy}$ has the unit $\dg$C/m. \item If $f_x(a,b)$ doesn't exist, $f$ isn't differentiable at $(a,b)$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}The table shows how far an electric car gets with a full battery (in km, a made-up model), for the speed $v$ and the outside temperature $T$.
+\begin{center}\small
+\begin{tabular}{@{}c|ccc@{}}
+ & $T=0\dg$C & $10\dg$C & $20\dg$C\\\hline
+$v=90$~km/h & 330 & 365 & 390\\
+$100$~km/h & 300 & 333 & 355\\
+$110$~km/h & 271 & 302 & 322
+\end{tabular}
+\end{center}
+\begin{parts}\item Estimate both partial derivatives at $(100,10)$. Use the values on both sides, and give the units. \item Estimate the range at 104~km/h and $7\dg$C. \item Estimate $f_{vT}$ at $(100,10)$ from the four corners. What does its sign say?\end{parts}\end{problem}
+
+\begin{problem}The map shows the depth of a lake, with a contour every 2~m. The unit on both axes is 100~m, $x$ points east and $y$ north.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.86cm,y=0.86cm]
+\foreach\x in{0,...,10}\draw[mbgrid](\x,0)--(\x,6);\foreach\y in{0,...,6}\draw[mbgrid](0,\y)--(10,\y);
+\foreach\x in{0,2,...,10}\node[anchor=north,font=\scriptsize]at(\x,-0.02){\x};\foreach\y in{0,2,4,6}\node[anchor=east,font=\scriptsize]at(-0.02,\y){\y};
+\begin{scope}\clip(0,0)rectangle(10,6);\foreach\c in{10,12,...,28}{\pgfmathsetmacro\ra{sqrt(30-\c)}\pgfmathsetmacro\rb{sqrt((30-\c)/1.5)}\draw[mbblue](5,4)ellipse[x radius=\ra,y radius=\rb];}\end{scope}
+\foreach\c in{10,14,18,22,26}{\pgfmathsetmacro\ra{5+sqrt(30-\c)}\node[fill=white,inner sep=1pt,font=\scriptsize]at(\ra,4){\c};}
+\node[circle,fill=black,inner sep=0pt,minimum size=1.7mm]at(3,2){};\node[anchor=east,fill=white,inner sep=1pt]at(2.84,2.0){$P$};
+\node[anchor=west]at(10.05,0){$x$};\node[anchor=south]at(0,6.02){$y$};
+\end{tikzpicture}
+\end{center}
+\begin{parts}\item What is the depth at $P(3,2)$? \item Estimate $f_x$ and $f_y$ at $P$ in meters per 100~m. Use the nearest contours on both sides. \item About how deep is the lake 20~m east and 10~m north of $P$?\end{parts}\end{problem}
+
+\begin{problem}A workshop makes $Q(L,K)=4L^{0.6}K^{0.4}$ chairs a week with $L$ hours of work and $K$ hours of machine time.
+\begin{parts}\item Find $Q$, $Q_L$ and $Q_K$ for $L=K=100$. Which brings more, one more hour of work or of machine time? \item Which signs do $Q_{LL}$ and $Q_{LK}$ have? What do they mean? \item Show that $L\,Q_L+K\,Q_K=Q$ for all $L,K>0$.\end{parts}\end{problem}
+
+\begin{problem}The ends of an iron rod of length $\ell=0.5$~m are kept at $0\dg$C. Its temperature is $u(x,t)=80\,e^{-\kappa\pi^2t/\ell^2}\sin(\pi x/\ell)$, with $t$ in seconds.
+\begin{parts}\item Check that $u$ solves $u_t=\kappa u_{xx}$ and is 0 at both ends. \item For iron $\kappa\approx2.3\cdot10^{-5}$~m$^2$/s. After what time has the temperature in the middle fallen from $80\dg$C to $40\dg$C? \item How long does this take in a rod of half the length?\end{parts}\end{problem}
+
+\begin{problem}Is there a function $f(x,y)$ on the whole plane with these partial derivatives? Find one, or explain why there is none.
+\begin{rowparts}\item $f_x=2xy+3,\ f_y=x^2+2y$ \item $f_x=y,\ f_y=-x$\end{rowparts}\end{problem}
+
+\begin{problem}The upper half of a ball with the radius 13 is $z=\sqrt{169-x^2-y^2}$.
+\begin{parts}\item Find the tangent plane at $(3,4)$. \item Show that the normal vector there is parallel to the radius. \item At which angle to the horizontal does the surface lie at this point?\end{parts}\end{problem}
+
+\begin{problem}The amount of gas in a bottle is $n=\frac{pV}{RT}$ with $R=8.314$~J/(mol\,K), whose error you can neglect. You measure $p=101.3\pm0.5$~kPa, $V=2.50\pm0.02$~L and $T=295\pm1$~K. Find $n$ and its largest error. Which measurement should you improve first?\end{problem}
+
+\begin{problem}You find $g$ with a pendulum: $g=\frac{4\pi^2\ell}{T^2}$, with $\ell=1.000\pm0.002$~m and the period $T=2.006\pm0.010$~s.
+\begin{parts}\item Find $g$ and its largest error. \item You now time 20 swings together, with the same error of 0.010~s for the whole time, and find 40.12~s. What is the largest error of $g$ now, and which quantity limits it?\end{parts}\end{problem}
+
+\begin{problem}Two resistors in parallel act like one with $R=\frac{R_1R_2}{R_1+R_2}$.
+\begin{parts}\item Show that $\frac{\partial R}{\partial R_1}=\left(\frac{R_2}{R_1+R_2}\right)^2$. \item Take $R_1=100$ and $R_2=400$ ohms. Which one has more influence on $R$ if it changes by 1 ohm? By 1\%? \item Both values are correct to 5\%. Show that $R$ is then correct to 5\% as well, for all $R_1,R_2>0$ and to first order.\end{parts}\end{problem}
+
+\begin{problem}A roof has the shape $z=\frac1{10}xy$ over the square $0\le x,y\le10$ (in m).
+\begin{parts}\item Find the tangent plane at $(5,4)$ and its angle with the horizontal. \item Show that at \emph{any} point $(a,b)$ the difference between roof and tangent plane is \mbox{$\frac1{10}(x-a)(y-b)$}. \item Where does the tangent plane cut the roof? Why can carpenters build this curved roof from straight beams?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Use GeoGebra or Python (matplotlib) to plot these surfaces over the square $-w\le x,y\le w$, with the height axis from $-w$ to $w$ as well. Take $w=1$, then $0.1$, then $0.01$.
+\begin{parts}\item $x^2+y^2+0.5x$ \item $\sqrt{|xy|}$ \item $\sqrt{x^2+y^2}$. \item Which pictures change when you zoom in, and what do they change into? Connect this with the definition of differentiable.\end{parts}\end{problem}
+
+\begin{problem}The proof of Theorem~\ref{thm:93schwarz} gives a way to compute $f_{xy}$ from values only:
+\[f_{xy}(a,b)\approx\frac{f(a+h,b+h)-f(a+h,b)-f(a,b+h)+f(a,b)}{h^2}.\]
+\begin{parts}\item Try it by hand for $f=x^2y^3$ at $(1,1)$ with $h=0.1$ and $h=0.01$. What is the exact value? \item Write a short program for $h=10^{-1},10^{-2},\dots,10^{-9}$. What happens for very small $h$, and why?\end{parts}\end{problem}
+
+\begin{problem}For a fixed amount of gas, $pV=nRT$ makes each of $p$, $V$, $T$ a function of the other two.
+\begin{parts}\item Show that $\frac{\partial p}{\partial V}\cdot\frac{\partial V}{\partial T}\cdot\frac{\partial T}{\partial p}=-1$, where in each factor the third quantity stays fixed. \item A friend says that the symbols should cancel and give $+1$. What is wrong with this? \item Find the three slopes $\frac{\partial x}{\partial y}$, $\frac{\partial y}{\partial z}$ and $\frac{\partial z}{\partial x}$ on a plane $Ax+By+Cz=D$ with $A,B,C\ne0$. Why does this explain (a) for every smooth surface?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Let $f(x,y)=xy\cdot\frac{x^2-y^2}{x^2+y^2}$ for $(x,y)\ne(0,0)$, and $f(0,0)=0$.
+\begin{parts}\item Show from the definition that $f_x(0,y)=-y$ for all $y$ and $f_y(x,0)=x$ for all $x$. \item Find $f_{xy}(0,0)$ and $f_{yx}(0,0)$. \item What do you learn about the continuity of the mixed partials at the origin?\end{parts}\end{starproblem}
+
+\begin{starproblem}All these functions have the value 0 at the origin. Which of them are differentiable there?
+\begin{parts}\item $|xy|$ \item $\frac{x^3+y^3}{x^2+y^2}$ \item $(x^2+y^2)\sin\frac1{x^2+y^2}$. \item Show that in (c) the partial derivatives aren't continuous at the origin. So the first arrow in Figure~\ref{fig:93arrows} can't be turned around.\end{parts}\end{starproblem}
+
+\begin{starproblem}\begin{parts}\item Let $F$ and $G$ be any twice differentiable functions of one variable. Show that $u(x,t)=F(x-ct)+G(x+ct)$ solves the wave equation. What do the two parts look like as time passes? \item Show that $u=(x^2+y^2+z^2)^{-1/2}$ satisfies $u_{xx}+u_{yy}+u_{zz}=0$ away from the origin. (Gravity and electric fields use this function.)\end{parts}\end{starproblem}
+
+\begin{starproblem}The temperature of the ground at the depth $x$ below the average of the year is described by
+\[u(x,t)=A\,e^{-\alpha x}\cos(\omega t-\alpha x),\qquad\omega=\frac{2\pi}{1\text{ year}}.\]
+\begin{parts}\item What does the formula say at the surface $x=0$? \item Show that $u$ solves $u_t=\kappa u_{xx}$ if $\alpha=\sqrt{\omega/(2\kappa)}$. \item Suppose that $\kappa=5\cdot10^{-7}$~m$^2$/s. At which depth is the swing only one tenth of that at the surface? \item At which depth is it warmest when it is coldest above? How large is the swing there?\end{parts}\end{starproblem}
+
+\begin{starproblem}\begin{parts}\item Let $f_x=0$ at every point of the plane. Show that $f(x,y)$ depends on $y$ alone. \item Now take the plane without the half-line $x=0$, $y\ge0$. Let $f(x,y)=y^2$ if $x>0$ and $y>0$, and $f(x,y)=0$ at all other points. Show that $f$ has continuous partial derivatives, with $f_x=0$ everywhere, and that $f$ still doesn't depend on $y$ alone. \item Where does the argument of (a) break down?\end{parts}\end{starproblem}
+\countproblems

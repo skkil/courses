@@ -1,0 +1,507 @@
+\chapter{Vector Fields and Line Integrals}
+
+\begin{opening}
+Does it cost more energy to climb the steep path or the winding one?
+\end{opening}
+
+\bigpicture
+
+Against gravity, both cost the same. A hiker of 70~kg who climbs 400~m must do the work $mgh\approx274$~kJ on either path. The winding one needs a smaller force over a longer way, and the two effects cancel exactly. Resistance is different. Friction acts against every meter, so if you pull a sled or ride a bicycle, the longer path costs more.
+
+Two ideas make this precise. A \emph{vector field} gives an arrow at each point, such as a force, a wind or a magnetic field. A \emph{line integral} walks through the field along a curve, multiplies each small step by the part of the arrow that points along it, and adds up.
+
+If the field is the gradient of a function, the result is the value of this function at the end minus its value at the start. The way between doesn't matter, and a round trip gives 0. Gravity is such a field. For stirred water or the magnetic field around a wire, a round trip can give something else. A short test with partial derivatives tells most of these cases apart. And where the force on a body is such a gradient, its energy is conserved.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=36mm](F)at(-5.1,0){\textbf{Vector field} $\vc F$\\an arrow at each point};
+\node[mapbox,text width=34mm](C)at(5.1,0){\textbf{Curve} $C$\\a path with a direction};
+\node[mapbox,text width=42mm,fill=mbtint](I)at(0,0){\textbf{Line integral}\\[2pt]\mbox{$\int_C\vc F\cdot d\vc r$}\\[2pt]field times step, added up};
+\draw[maparrow](F)--(I);\draw[maparrow](C)--(I);
+\node[mapbox,text width=58mm](G)at(-3.5,-2.1){\textbf{Gradient field} $\vc F=\nabla f$\\$f(B)-f(A)$, only the ends count};
+\node[mapbox,text width=58mm](N)at(3.5,-2.1){\textbf{No potential}\\friction, whirls: the path counts};
+\node[mapbox,text width=58mm](E)at(-3.5,-3.8){\textbf{Force} $\vc F=-\nabla U$\\$\frac12mv^2+U$ stays constant};
+\draw[maparrow]([xshift=-12mm]I.south)--(G.north);\draw[maparrow]([xshift=12mm]I.south)--(N.north);\draw[maparrow](G)--(E);
+\draw[latex-latex,mbblue,line width=0.7pt](G)--(N);
+\node[align=center](T)at(1.9,-3.75){test: is $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$?};\draw[helper]([xshift=-19mm]T.north)--(0,-2.2);
+\end{tikzpicture}
+\caption{The line integral and the two kinds of fields.}\label{fig:99map}
+\end{figure}
+
+\section{Drawing a vector field}
+
+\keyidea{A vector field puts an arrow at every point. Its field lines are the curves that follow the arrows.}
+
+\begin{definition}{Vector field}
+A \term{vector field} on a region $D$ of the plane is a function that gives a vector
+\[\vc F(x,y)=\bigl(P(x,y),\ Q(x,y)\bigr)=P\,\vc i+Q\,\vc j\]
+for every point of $D$. In space $\vc F=(P,Q,R)$, and $P$, $Q$, $R$ depend on $x,y,z$. The field is \emph{continuous} if its components are.
+\end{definition}
+
+If the vectors are forces, one speaks of a \term{force field}. The weight of a body near the ground is the constant field $(0,0,-mg)$. A wind map shows a field of velocities. Every differentiable function $f$ has a \term{gradient field} $\nabla f$ (Chapter~4).
+
+To draw a field, choose points on a grid and draw the arrow of $\vc F$ at each. Usually all arrows are shortened by the same factor so that they don't overlap. It also helps to draw curves that follow the arrows.
+
+\begin{definition}{Field line}
+A \term{field line} of $\vc F$ is a curve $\vc r(t)$ that has the field as its velocity at each of its points: $\vc r'(t)=\vc F(\vc r(t))$. In the plane, where $P\ne0$, its slope is
+\[\frac{dy}{dx}=\frac{Q(x,y)}{P(x,y)}.\]
+\end{definition}
+
+In a steady wind or river the field lines are the ways of the particles, and they are also called \emph{streamlines}. If the components have continuous partial derivatives, exactly one field line goes through each point, so two different field lines never cross (Volume~12, Chapter~11).
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.84]
+\tikzset{fa/.style={-{Latex[length=1.6mm,width=1.3mm]},mbblue,line width=0.8pt}}
+\begin{scope}
+\foreach\r in{1,2}\draw[helper](0,0)circle(\r);
+\foreach\x in{-2,...,2}\foreach\y in{-2,...,2}{\pgfmathtruncatemacro\k{abs(\x)+abs(\y)}\ifnum\k>0\draw[fa](\x+0.16*\y,\y-0.16*\x)--(\x-0.16*\y,\y+0.16*\x);\fi}
+\fill[mbblue](0,0)circle(1.3pt);\node[anchor=north]at(0,-2.6){(a) $\vc F=(-y,\,x)$};
+\end{scope}
+\begin{scope}[xshift=6.1cm]
+\foreach\y in{-1.5,-0.5,0.5,1.5}\draw[helper](-2.4,\y)--(2.4,\y);
+\foreach\x in{-2,...,2}{\foreach\y in{-2,-1,1,2}\draw[fa](\x-0.17*\y,\y)--(\x+0.17*\y,\y);\fill[mbblue](\x,0)circle(1.3pt);}
+\node[anchor=north]at(0,-2.6){(b) $\vc F=(y,\,0)$};
+\end{scope}
+\begin{scope}[xshift=12.2cm]
+\foreach\c in{0.6,2}\foreach\s/\u in{1/1,1/-1,-1/1,-1/-1}\draw[helper]plot[domain=\c/2.4:2.4,samples=40](\s*\x,\u*\c/\x);
+\foreach\x in{-2,...,2}\foreach\y in{-2,...,2}{\pgfmathtruncatemacro\k{abs(\x)+abs(\y)}\ifnum\k>0\draw[fa](\x-0.15*\x,\y+0.15*\y)--(\x+0.15*\x,\y-0.15*\y);\fi}
+\fill[mbblue](0,0)circle(1.3pt);\node[anchor=north]at(0,-2.6){(c) $\vc F=(x,\,-y)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Three vector fields with some field lines (dashed). A dot stands for the zero vector.}\label{fig:99three}
+\end{figure}
+
+\begin{example}{Water that hits a floor}\label{ex:99floor}
+A wide jet of water comes down on a flat floor, the $x$-axis, and spreads to both sides. Near the middle its velocity is roughly $\vc F=(x,-y)$ for $y\ge0$ (Figure~\ref{fig:99three}c, upper half). Find the field lines.
+
+\solution
+\step{Slope} For $x\ne0$ we have $\frac{dy}{dx}=-\frac yx$, and we can separate the variables (Volume~8, Chapter~3).
+
+\step{Solve} For $x,y>0$ we get $\frac{dy}y=-\frac{dx}x$, so $\ln y=-\ln x+c$, or $xy=C$. On the left side it is the same with $C<0$. The field lines are hyperbolas.
+
+\step{Special lines} On the $y$-axis the water falls straight down, on the floor it runs straight outward, and at the origin it rests.
+\end{example}
+
+\quickq{Describe the arrows of the field $\vc F=(-x,-y)$, and find its field lines.}
+
+\section{Work along a path}
+
+\keyidea{Cut the path into small steps, take the dot product of the field with each step, and add. In practice you put the path $\vc r(t)$ into the field and integrate $\vc F(\vc r(t))\cdot\vc r'(t)$ over $t$.}
+
+For a constant force and a straight way the work is $\vc F\cdot\Delta\vc r$. If the force changes or the path bends, this is still nearly true for each small step $\Delta\vc r$. Volume~8, Chapter~4 defined work in this way with the time as the parameter. The idea works for any field and any parameter.
+
+A curve is \term[piecewise smooth curve]{piecewise smooth} if you can cut it into finitely many smooth curves, each beginning where the last one ends. Corners are allowed. From now on ``curve'' means a curve of this kind with a first point, a last point and a direction.
+
+\begin{definition}{Line integral of a vector field}\index{line integral!of a vector field}\label{def:99line}
+Let $C$ be the smooth curve $\vc r(t)$, $a\le t\le b$, and let $\vc F$ be continuous on $C$. The \term{line integral} of $\vc F$ along $C$ is
+\[\int_C\vc F\cdot d\vc r=\int_a^b\vc F(\vc r(t))\cdot\vc r'(t)\,dt.\]
+It is the limit of the sums $\sum\vc F\cdot\Delta\vc r$ as the steps become shorter. For a piecewise smooth curve add the integrals over its pieces. If $\vc F$ is a force on a body that moves along $C$, the line integral is its \term{work}.
+\end{definition}
+
+With $\vc r=(x,y,z)$ and $dx=x'(t)\,dt$ one also writes $\int_CP\,dx+Q\,dy+R\,dz$. Many physics books write $d\vc l$ or $d\vc s$ instead of $d\vc r$.
+
+For the weight $\vc F=(0,0,-mg)$ the integral is easy on \emph{every} path:
+\[\int_C\vc F\cdot d\vc r=\int_a^b-mg\,z'(t)\,dt=-mg\,\bigl(z(b)-z(a)\bigr).\]
+That is the first part of the answer to the opening question.
+
+\begin{example}{A drone in the wind}\label{ex:99drone}
+The wind blows from the left and grows with the height $y$. It pushes a slow drone with the force $\vc F=(0.02y,\,0)$ (in N, with $x$ and $y$ in m). The drone flies from $A=(0,0)$ to $B=(100,50)$. How much work does the wind do on it if it flies (a) along the ground and then up, (b) up and then across, (c) in a straight line?
+
+\solution
+\step{(a) Ground first} On the ground $\vc F=\vc 0$. On the way up $\vc F$ is perpendicular to the motion. The work is 0.
+
+\step{(b) Up first} Again 0 on the way up. Then $\vc F=(1,0)$ all along the 100~m, so the work is 100~J.
+
+\step{(c) Straight} $\vc r(t)=(100t,\,50t)$ for $0\le t\le1$, and $\vc r'=(100,50)$. In the field put $y=50t$, so $\vc F=(t,0)$. The work is $\int_0^1100t\,dt=50$~J.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\foreach\y in{1,2,3,4,5}\foreach\x in{-0.6,1.6,3.8,6.0,8.2}\draw[-{Latex[length=1.6mm,width=1.3mm]},mbmid,line width=0.8pt](\x+0.15,\y-0.3)--++(0.27*\y,0);
+\draw[-latex](-0.9,0)--(11.6,0)node[anchor=west]{$x$};\draw[-latex](0,-0.4)--(0,6)node[anchor=south]{$y$};
+\begin{scope}[line width=1.3pt,mbblue,decoration={markings,mark=at position 0.55 with{\arrow{Latex[length=2.6mm]}}}]
+\draw[postaction={decorate}](0,0)--(10,5);
+\draw[postaction={decorate},black](0,0)--(10,0);\draw[postaction={decorate},black](10,0)--(10,5);
+\draw[postaction={decorate},black!55](0,0)--(0,5);\draw[postaction={decorate},black!55](0,5)--(10,5);
+\end{scope}
+\node[dot]at(0,0){};\node[dot]at(10,5){};\node[anchor=north east]at(0,0){$A$};\node[anchor=west]at(10.1,5.1){$B$};
+\node[anchor=west]at(10.1,2.4){(a) 0 J};\node[anchor=south]at(5,5.08){(b) 100 J};\node[fill=white,inner sep=1.5pt]at(6.4,2.35){(c) 50 J};
+\node[anchor=north]at(10,-0.05){100 m};\node[anchor=east]at(-0.05,5){50 m};
+\end{tikzpicture}
+\caption{Three ways from $A$ to $B$ through a wind that grows with the height.}\label{fig:99drone}
+\end{figure}
+
+So here the path matters. A drone that goes up, across, down and back along the ground even returns with 100~J from the wind.
+
+\quickq{Find $\int_C\vc F\cdot d\vc r$ for $\vc F=(y,\,x^2)$ along the parabola $y=x^2$ from $(0,0)$ to $(2,4)$.}
+
+\section{Integrals that depend on direction}
+
+\keyidea{Walk the same path backward, and $\int_C\vc F\cdot d\vc r$ changes its sign. How fast you walk makes no difference. The integral $\int_Cf\,ds$ of a number along the path doesn't even know the direction.}
+
+There is a second kind of integral along a curve. Cut the curve into pieces of the \emph{length} $\Delta s$, multiply each by the value of a function, and add.
+
+\begin{definition}{Line integral of a function}\index{line integral!of a function}
+Let $C$ be the smooth curve $\vc r(t)$, $a\le t\le b$, and let $f$ be a continuous function on $C$. Then
+\[\int_Cf\,ds=\int_a^bf(\vc r(t))\,|\vc r'(t)|\,dt.\]
+\end{definition}
+
+For $f=1$ it is the length of the path (Chapter~1). If a wire has the mass $\lambda$ per meter, $\int_C\lambda\,ds$ is its mass. The two kinds are connected. With the unit tangent vector $\vc T=\frac{\vc r'}{|\vc r'|}$,
+\[\int_C\vc F\cdot d\vc r=\int_C(\vc F\cdot\vc T)\,ds.\]
+So the line integral of a field adds up its component along the path. $\vc T$ turns around if you walk backward, and that is where the sign comes from. Kinetic friction of the constant size $F_k$ is no field, because it always points against the motion. There $\vc F\cdot\vc T=-F_k$ in both directions, so its work is $-F_k$ times the length.
+
+\begin{theorem}{What a line integral depends on}\label{thm:99rules}\index{line integral!rules}
+Let $\vc F$ and $f$ be continuous on the curves.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item Two smooth parametrizations that run through $C$ once in the same direction give the same $\int_C\vc F\cdot d\vc r$, and the same $\int_Cf\,ds$.
+\item Let $-C$ be the curve $C$ in the opposite direction. Then
+\[\int_{-C}\vc F\cdot d\vc r=-\int_C\vc F\cdot d\vc r,\qquad\int_{-C}f\,ds=\int_Cf\,ds.\]
+\item If $|\vc F|\le M$ on $C$ and $C$ has the length $L$, then $\left|\int_C\vc F\cdot d\vc r\right|\le ML$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Let the second parametrization be $\vc r(\varphi(u))$, where $\varphi'$ is continuous and never 0. By the chain rule its derivative is $\vc r'(\varphi(u))\,\varphi'(u)$, so its integral is
+\[\int\vc F(\vc r(\varphi(u)))\cdot\vc r'(\varphi(u))\,\varphi'(u)\,du=\int\vc F(\vc r(t))\cdot\vc r'(t)\,dt\]
+by the substitution $t=\varphi(u)$. If the direction is the same, $t$ runs from $a$ to $b$. If it is the opposite one, $t$ runs from $b$ to $a$, which changes the sign. For $\int f\,ds$ the factor is $|\varphi'(u)|$, and it takes this sign away. The last line follows from $|\vc F\cdot\vc T|\le|\vc F|\le M$.
+\end{proof}
+
+If a curve ends where it began, it is \term[closed curve]{closed}. The line integral along a closed curve is called the \term{circulation} of $\vc F$ around it, written $\oint_C\vc F\cdot d\vc r$. It doesn't matter at which point you start. It measures how much the field helps you on a round trip. In the plane the counterclockwise direction counts as positive.
+
+\begin{example}{The magnetic field around a wire}\label{ex:99wire}\index{magnetic field!of a wire}
+A long straight wire along the $z$-axis carries the current $I$ upward. Around it the magnetic field is
+\[\vc B=\frac{\mu_0I}{2\pi}\cdot\frac{(-y,\,x,\,0)}{x^2+y^2},\qquad\mu_0\approx4\pi\cdot10^{-7}\text{ T\,m/A}.\]
+Find its strength at the distance $r$, and its circulation around a circle with the radius $r$ in the $xy$-plane.
+
+\solution
+\step{Strength} $|(-y,x,0)|=r$, so $|\vc B|=\frac{\mu_0I}{2\pi r}$. For 10~A at 2~cm it is $10^{-4}$~T, or 100~µT. The Earth's field has between 30 and 60~µT at the ground.
+
+\step{Circulation} The field points along the circle and has the same size everywhere on it. So
+\[\oint_C\vc B\cdot d\vc r=\frac{\mu_0I}{2\pi r}\cdot2\pi r=\mu_0I.\]
+\end{example}
+
+The radius has canceled. Farther out the field is weaker, and the way around is longer in the same ratio. The circulation tells you the current inside, and electricians use this: a clamp meter closes its jaw around a wire and shows the current without touching the metal. For more on this law of Ampère see Volume~10, Chapter~7.\index{Ampère, André-Marie}
+
+\quickq{Along a curve $C$ of the length 5 we have $\int_C\vc F\cdot d\vc r=7$. Find $\int_{-C}\vc F\cdot d\vc r$ and $\int_{-C}3\,ds$.}
+
+\section{Potentials}
+
+\keyidea{If $\vc F=\nabla f$, the line integral is $f$ at the end minus $f$ at the start. Such fields are the only ones for which the path never matters.}
+
+\begin{theorem}{Fundamental theorem for line integrals}\label{thm:99ftc}\index{fundamental theorem!for line integrals}
+Let $f$ have continuous partial derivatives on an open region $D$, and let $C$ be a curve in $D$ from $A$ to $B$. Then
+\[\int_C\nabla f\cdot d\vc r=f(B)-f(A).\]
+\end{theorem}
+\begin{proof}
+On a smooth piece the chain rule (Chapter~4) gives $\nabla f(\vc r(t))\cdot\vc r'(t)=\frac d{dt}f(\vc r(t))$. By the fundamental theorem of Volume~7, Chapter~10 its integral is the change of $f$ along the piece. Add the pieces. The values at the corners cancel.
+\end{proof}
+
+On a hiking map you can see this. Let $f$ be the height. Then $\int_C\nabla f\cdot d\vc r$ counts the contour lines that you cross, plus for up and minus for down, times the height between two lines. Every path from the lake to the hut in Figure~\ref{fig:99hill} has the same count.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.84]
+\foreach\k in{0.6,1.2,1.8,2.4,3.0}\draw[mbmid,line width=0.8pt](0,0)ellipse({1.55*\k} and {\k});
+\begin{scope}[line width=1.5pt,decoration={markings,mark=at position 0.62 with{\arrow{Latex[length=2.6mm]}}}]
+\draw[mbblue,postaction={decorate}](0,-3)--(0,-0.6);
+\draw[black!60]plot[smooth]coordinates{(0.00,-3.00)(0.60,-2.91)(1.14,-2.78)(1.61,-2.62)(1.97,-2.45)(2.21,-2.29)(2.32,-2.18)(2.30,-2.11)(2.15,-2.10)(1.89,-2.14)(1.54,-2.18)(1.12,-2.23)(0.65,-2.24)(0.16,-2.22)(-0.31,-2.15)(-0.75,-2.04)(-1.13,-1.91)(-1.43,-1.75)(-1.64,-1.60)(-1.75,-1.48)(-1.76,-1.40)(-1.67,-1.37)(-1.49,-1.38)(-1.24,-1.41)(-0.93,-1.44)(-0.59,-1.45)(-0.23,-1.43)(0.11,-1.38)(0.44,-1.29)(0.72,-1.17)(0.94,-1.03)(1.10,-0.89)(1.19,-0.76)(1.20,-0.66)(1.15,-0.61)(1.04,-0.60)(0.87,-0.62)(0.67,-0.65)(0.45,-0.66)(0.22,-0.64)(0.00,-0.60)};
+\draw[black!60,-{Latex[length=2.6mm]}](1.61,-2.62)--(1.97,-2.45);
+\draw[black!60,-{Latex[length=2.6mm]}](-1.43,-1.75)--(-1.64,-1.60);
+\draw[black!60,-{Latex[length=2.6mm]}](0.94,-1.03)--(1.10,-0.89);
+\end{scope}
+\node[dot]at(0,-3){};\node[dot]at(0,-0.6){};\node[anchor=north]at(0,-3.05){lake, $A$};\node[anchor=south]at(0,-0.52){hut, $B$};
+\foreach\k/\h in{3.0/1200,2.4/1300,1.8/1400,1.2/1500,0.6/1600}\node[font=\scriptsize,fill=white,inner sep=1pt]at({1.55*\k*cos(125)},{\k*sin(125)}){\h};
+\node[anchor=west,align=left,text width=62mm]at(5.5,0){\raggedright $\int_C\nabla f\cdot d\vc r=1{,}600-1{,}200=400$~m on both paths.\\[5pt]The winding one is longer, and the slope along it is smaller.};
+\end{tikzpicture}
+\caption{A steep path and a winding path on a contour map (heights in m).}\label{fig:99hill}
+\end{figure}
+
+\begin{definition}{Conservative field and potential}\index{potential function}
+A vector field $\vc F$ on an open region $D$ is \term[conservative field]{conservative} if there is a function $f$ on $D$ with $\vc F=\nabla f$. The function $f$ is called a \term{potential} of $\vc F$.
+\end{definition}
+
+For a force, physicists use the \emph{potential energy} $U=-f$, so that $\vc F=-\nabla U$. Volume~8, Chapter~4 defined conservative forces by their work. That is the same thing.
+
+\begin{theorem}{Three ways to say the same}\label{thm:99equiv}\index{path independence}
+Let $\vc F$ be continuous on an open region $D$ in which any two points can be joined by a curve. Then these are equivalent:
+\begin{enumerate}[label=(\arabic*),itemsep=1pt,topsep=1pt]
+\item $\vc F=\nabla f$ for some function $f$ on $D$.
+\item $\int_C\vc F\cdot d\vc r$ depends only on the first and the last point of $C$, for all curves in $D$.
+\item $\oint_C\vc F\cdot d\vc r=0$ for every closed curve in $D$.
+\end{enumerate}
+Two potentials of $\vc F$ on $D$ differ by a constant.
+\end{theorem}
+\begin{proof}
+(1) gives (3) by Theorem~\ref{thm:99ftc}, since $A=B$. (3) gives (2): go from $A$ to $B$ on one curve and back on another. The sum is 0, so both curves give the same.
+
+(2) gives (1): choose a point $A$ and let $f(x,y)$ be the line integral from $A$ to $(x,y)$ along any curve. To reach $(x+h,y)$, first go to $(x,y)$ and then straight on by $h$. So
+\[\frac{f(x+h,y)-f(x,y)}h=\frac1h\int_x^{x+h}P(s,y)\,ds\ \to\ P(x,y)\qquad(h\to0),\]
+because $P$ is continuous. In the same way $f_y=Q$. Finally, if $\nabla f=\nabla g$, the line integral of $\nabla(f-g)=\vc0$ is 0 on every curve, so $f-g$ has the same value everywhere.
+\end{proof}
+
+\begin{example}{An ugly path}\label{ex:99ugly}
+Find $\int_C\vc F\cdot d\vc r$ for $\vc F=(2xy+1,\,x^2)$ along $\vc r(t)=(e^t\cos\pi t,\ t^2+\sin\pi t)$, $0\le t\le1$.
+
+\solution
+\step{Potential} $f(x,y)=x^2y+x$ has the gradient $(2xy+1,\,x^2)$.
+
+\step{Ends} $\vc r(0)=(1,0)$ and $\vc r(1)=(-e,\,1)$.
+
+\step{Subtract} $f(-e,1)-f(1,0)=e^2-e-1\approx3.67$.
+\end{example}
+
+\quickq{The temperature of a lake is $T(x,y)$, with $18\dg$C at $A$ and $21\dg$C at $B$. Find $\int_C\nabla T\cdot d\vc r$ for a swim from $A$ to $B$, and for a round trip.}
+
+\section{Testing for a potential}
+
+\keyidea{A field $(P,Q)$ with a potential must satisfy $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$. On a region without holes this is also enough. Around a hole it isn't.}
+
+\begin{theorem}{Test for a potential}\label{thm:99test}\index{conservative field!test}
+Let the components of $\vc F$ have continuous partial derivatives on an open region $D$. If $\vc F$ is conservative, then on all of $D$
+\[\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x},\qquad\text{in space also}\qquad\frac{\partial P}{\partial z}=\frac{\partial R}{\partial x},\quad\frac{\partial Q}{\partial z}=\frac{\partial R}{\partial y}.\]
+If $D$ is simply connected, the reverse is true as well: a field that satisfies these equations is conservative.
+\end{theorem}
+
+A region is \term{simply connected} if any two of its points can be joined by a curve in it, and every closed curve in it can be shrunk to a point without leaving it. In the plane this means that there are no holes, not even a single missing point. In space a missing point does no harm, because a loop can slip past it, but a missing line does.
+
+\begin{proof}
+If $P=f_x$ and $Q=f_y$, then $P_y=f_{xy}$ and $Q_x=f_{yx}$, and these are equal (Chapter~3). For the reverse let $D$ be a rectangle without its edge, and choose a point $(a,b)$ in it. Go from there first in the $x$-direction and then in the $y$-direction:
+\[f(x,y)=\int_a^xP(s,b)\,ds+\int_b^yQ(x,t)\,dt.\]
+Here $f_y=Q$. For $f_x$ differentiate under the second integral. This is allowed because $Q_x$ is continuous (Volume~50, Chapter~5):
+\[f_x=P(x,b)+\int_b^yQ_x(x,t)\,dt=P(x,b)+\int_b^yP_y(x,t)\,dt=P(x,y).\]
+Chapters~10 and 12 give the reason for other regions.
+\end{proof}
+
+The drone's wind has $P_y=0.02$ and $Q_x=0$, so it has no potential, and the stirred water $(-cy,\,cx)$ of Volume~8 has $P_y=-c$ but $Q_x=c$.
+
+\begin{method}{Finding a potential}\label{met:99find}\index{potential!finding}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Test $P_y=Q_x$. If it fails, stop.
+\item Integrate $P$ with respect to $x$. The ``constant'' can be any function of $y$: $f=\int P\,dx+g(y)$.
+\item Differentiate this with respect to $y$ and compare with $Q$. The result for $g'(y)$ must be free of $x$. Integrate it. In space, repeat this with $z$.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Finding a potential}\label{ex:99find}
+Has $\vc F=(e^y+2x,\ xe^y-3y^2)$ a potential?
+
+\solution
+\step{Test} $P_y=e^y$ and $Q_x=e^y$ on the whole plane, which has no holes. So yes.
+
+\step{Integrate $P$} $f=xe^y+x^2+g(y)$.
+
+\step{Compare} $f_y=xe^y+g'(y)$ must be $xe^y-3y^2$. So $g'(y)=-3y^2$, and $f=xe^y+x^2-y^3$. You may add a constant.
+\end{example}
+
+Now look at the field of the wire without its physical constants:
+\[\vc A(x,y)=\left(\frac{-y}{x^2+y^2},\ \frac x{x^2+y^2}\right)\quad\text{for }(x,y)\ne(0,0),\qquad\frac{\partial P}{\partial y}=\frac{y^2-x^2}{(x^2+y^2)^2}=\frac{\partial Q}{\partial x}.\]
+It passes the test. Yet its circulation around every circle about the origin is $2\pi$, as in Example~\ref{ex:99wire}. There is no contradiction, because the region has a hole at the origin.
+
+\begin{property}{The angle field}\label{prop:99angle}\index{angle field}
+For a curve $C$ that avoids the origin, $\int_C\vc A\cdot d\vc r$ is the angle by which the direction from the origin to the moving point turns along $C$, counterclockwise counted as positive. If $C$ is closed, this is $2\pi n$, where $n$ is the number of times that $C$ goes around the origin, negative for clockwise turns.
+\end{property}
+\begin{proof}
+Write the curve in polar form, $\vc r=r\,\vc e_r$ with a continuous angle $\theta(t)$. Then $\vc r'=r'\,\vc e_r+r\theta'\,\vc e_\theta$ (Volume~8, Chapter~1), and $\vc A=\frac1r\,\vc e_\theta$. So $\vc A\cdot\vc r'=\theta'$, and the integral is the change of $\theta$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.92]
+\tikzset{fa/.style={-{Latex[length=1.5mm,width=1.2mm]},mbmid,line width=0.7pt}}
+\foreach\p/\q in{{(1.350,-0.360)}/{(1.350,0.360)},{(1.304,0.502)}/{(0.881,1.085)},{(0.760,1.173)}/{(0.075,1.395)},{(-0.075,1.395)}/{(-0.760,1.173)},{(-0.881,1.085)}/{(-1.304,0.502)},{(-1.350,0.360)}/{(-1.350,-0.360)},{(-1.304,-0.502)}/{(-0.881,-1.085)},{(-0.760,-1.173)}/{(-0.075,-1.395)},{(0.075,-1.395)}/{(0.760,-1.173)},{(0.881,-1.085)}/{(1.304,-0.502)},{(1.950,-0.250)}/{(1.950,0.250)},{(1.411,1.369)}/{(1.020,1.680)},{(0.678,1.845)}/{(0.190,1.957)},{(-0.190,1.957)}/{(-0.678,1.845)},{(-1.648,1.071)}/{(-1.865,0.621)},{(-1.950,0.250)}/{(-1.950,-0.250)},{(-1.865,-0.621)}/{(-1.648,-1.071)},{(-1.411,-1.369)}/{(-1.020,-1.680)},{(-0.678,-1.845)}/{(-0.190,-1.957)},{(0.190,-1.957)}/{(0.678,-1.845)},{(1.020,-1.680)}/{(1.411,-1.369)},{(1.648,-1.071)}/{(1.865,-0.621)},{(2.550,-0.200)}/{(2.550,0.200)},{(2.465,0.684)}/{(2.328,1.060)},{(2.082,1.486)}/{(1.825,1.792)},{(1.448,2.108)}/{(1.102,2.308)},{(0.640,2.477)}/{(0.246,2.546)},{(-0.246,2.546)}/{(-0.640,2.477)},{(-1.102,2.308)}/{(-1.448,2.108)},{(-1.825,1.792)}/{(-2.082,1.486)},{(-2.328,1.060)}/{(-2.465,0.684)},{(-2.550,0.200)}/{(-2.550,-0.200)},{(-2.465,-0.684)}/{(-2.328,-1.060)},{(-2.082,-1.486)}/{(-1.825,-1.792)},{(-1.448,-2.108)}/{(-1.102,-2.308)},{(-0.640,-2.477)}/{(-0.246,-2.546)},{(0.246,-2.546)}/{(0.640,-2.477)},{(1.102,-2.308)}/{(1.448,-2.108)},{(1.825,-1.792)}/{(2.082,-1.486)},{(2.328,-1.060)}/{(2.465,-0.684)}}\draw[fa]\p--\q;
+\fill[white](0,0)circle(2.4pt);\draw[mbblue,line width=0.9pt](0,0)circle(2.4pt);
+\begin{scope}[line width=1.3pt,decoration={markings,mark=at position 0.3 with{\arrow{Latex[length=2.6mm]}}}]
+\draw[mbblue,postaction={decorate}]plot[smooth cycle,tension=0.8]coordinates{(1.0,0.25)(0.55,1.15)(-0.75,1.0)(-1.75,0.1)(-1.0,-1.05)(0.45,-1.0)};
+\draw[black,postaction={decorate}]plot[smooth cycle,tension=0.8]coordinates{(2.75,0.55)(2.2,1.75)(1.35,1.45)(1.6,0.45)};
+\end{scope}
+\node at(-0.95,1.42){$2\pi$};\node at(2.0,1.05){0};
+\node[anchor=north]at(0,-2.85){circulation of $\vc A$};
+\begin{scope}[xshift=5.0cm]
+\draw[main,fill=mbtint]plot[smooth cycle,tension=0.8]coordinates{(0,-1.6)(1.8,-2.0)(3.3,-0.9)(3.0,1.0)(1.5,1.9)(0.1,0.9)};
+\draw[black,line width=1.1pt](1.7,-0.2)circle(1.05);\draw[helper](1.7,-0.2)circle(0.65)(1.7,-0.2)circle(0.28);
+\node[anchor=north]at(1.7,-2.85){simply connected};
+\end{scope}
+\begin{scope}[xshift=9.3cm]
+\draw[main,fill=mbtint]plot[smooth cycle,tension=0.8]coordinates{(0,-1.6)(1.8,-2.0)(3.3,-0.9)(3.0,1.0)(1.5,1.9)(0.1,0.9)};
+\draw[main,fill=white](1.7,-0.2)circle(0.42);\draw[black,line width=1.1pt](1.7,-0.2)circle(1.05);
+\node[anchor=north]at(1.7,-2.85){a hole: the loop is caught};
+\end{scope}
+\end{tikzpicture}
+\caption{Two loops in the field $\vc A$ (left), and what a hole does (right).}\label{fig:99angle}
+\end{figure}
+
+It is like a spiral staircase. Locally $\vc A$ is the gradient of the angle $\theta$, but after one turn you are one floor higher. If you cut the plane along a ray from the origin, no loop can go around any more, and on what is left $\theta$ is a true potential. For the wire it follows that the circulation is $\mu_0I$ for a loop of \emph{any} shape that goes once around it. Chapter~10 returns to holes.
+
+\begin{mistake}
+Finding $P_y=Q_x$ and concluding that the field has a potential, without looking at the region. Where a denominator is 0 there is a hole. Then check a loop around it.
+\end{mistake}
+
+\quickq{For which number $a$ is $\vc F=(axy+y^2,\ x^2+2xy)$ conservative? Find a potential.}
+
+\section{Energy conservation}
+
+\keyidea{If the force on a body is $-\nabla U$, its kinetic energy plus $U$ stays constant. All other forces change this sum by exactly their line integral.}
+
+\begin{theorem}{Conservation of energy in space}\label{thm:99energy}\index{conservation of energy!in space}
+A body of the constant mass $m$ moves under the force $-\nabla U+\vc F_o$, where $U$ has continuous partial derivatives and doesn't depend on the time, and $\vc F_o$ is the sum of all other forces. Let it move along $C$ from $A$, with the speed $v_A$, to $B$, with the speed $v_B$. Then
+\[\left(\tfrac12mv_B^2+U(B)\right)-\left(\tfrac12mv_A^2+U(A)\right)=\int_C\vc F_o\cdot d\vc r.\]
+If $\vc F_o$ is $\vc0$ or always perpendicular to the motion, $E=\frac12mv^2+U$ is constant.
+\end{theorem}
+\begin{proof}
+The change of the kinetic energy is the work of all forces (Volume~8, Chapter~4). The part $-\nabla U$ contributes $U(A)-U(B)$ by Theorem~\ref{thm:99ftc}. Bring it to the left side.
+\end{proof}
+
+If a force field has $\oint_C\vc F\cdot d\vc r>0$ on some loop, a body led around it gains energy each time. Stirred water can do this, because something keeps stirring. A field that nothing feeds, such as the gravity of a mountain or the electric field of charges at rest, can't. It has a potential. For electric fields this leads to the voltage (Volume~10, Chapter~3).
+
+\begin{example}{The steep road or the winding one}\label{ex:99bike}
+Two roads lead 400~m up to a pass. One is 4~km long and the other 8~km, both with a constant slope. A rider with bicycle has 85~kg. The tires resist with 5~N, and you may leave out the air. Compare the work and the forces.
+
+\solution
+\step{Against the weight} $mgh=85\cdot9.8\cdot400\approx333$~kJ on both roads.
+
+\step{Against the tires} $5\cdot4{,}000=20$~kJ and $5\cdot8{,}000=40$~kJ.
+
+\step{Forces} Together this is 353~kJ on the steep road and 373~kJ on the winding one. Divide by the lengths: $\frac{353}4\approx88$~N and $\frac{373}8\approx47$~N.
+\end{example}
+
+So the winding road costs 6\% more energy, but the rider pushes with only about half of the force. That is why mountain roads wind.
+
+If several such forces act, add their potential energies. This is easier than adding the forces, because potential energies are numbers without a direction.
+
+\begin{example}{Over the pass between Earth and Moon}\label{ex:99moon}\index{Moon!flight to}
+With which speed must a probe leave the Earth's surface to coast to the Moon along the straight line? Leave out the air, and let both bodies rest $d=384{,}400$~km apart. Use $GM_E=3.986\cdot10^5$ and $GM_M=4.90\cdot10^3$~km$^3$/s$^2$, and the radius 6,371~km.
+
+\solution
+\step{Potential energy per kilogram} At the distance $x$ from the Earth's center it is $u(x)=-\frac{GM_E}x-\frac{GM_M}{d-x}$.
+
+\step{Top of the way} $u'(x)=0$ where both pulls are equal: $\frac{d-x}x=\sqrt{\frac{GM_M}{GM_E}}\approx0.111$, so $x\approx346{,}000$~km. There $u\approx-1.28$~km$^2$/s$^2$.
+
+\step{Energy} At the start $u\approx-62.58$~km$^2$/s$^2$. The probe gets over the top if $\frac12v^2>62.58-1.28$, so it needs a little more than $v=\sqrt{2\cdot61.30}\approx11.07$~km/s.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=12.2cm,height=4.3cm,xmin=0,xmax=4.15,ymin=-8.4,ymax=1.2,xtick={1,2,3},ytick={-8,-6,-4,-2},xlabel={$x$ ($10^5$ km)},ylabel={$u$ (km$^2$/s$^2$)},every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south west,xshift=-6mm},xticklabel style={anchor=south,yshift=1.5mm},clip=true]
+\addplot[main,line width=1.2pt,domain=0.49:3.8267,samples=300]{-3.986/x-0.0490/(3.844-x)};
+\draw[main,fill=mbmid](axis cs:3.8267,-3.862)--(axis cs:3.8267,-8.4)--(axis cs:3.8613,-8.4)--(axis cs:3.8613,-3.862)--cycle;
+\node[dot]at(axis cs:3.460,-1.28){};\node[anchor=north,font=\small,align=center]at(axis cs:3.35,-1.7){top, $-1.28$};
+\node[anchor=west,font=\small]at(axis cs:0.7,-6.4){Earth's well, down to $-62.6$};
+\node[anchor=east,font=\small]at(axis cs:3.79,-6.4){Moon};
+\end{axis}
+\end{tikzpicture}
+\caption{The potential energy per kilogram on the line from the Earth to the Moon.}\label{fig:99moon}
+\end{figure}
+
+In the plane the top is a saddle point of $u$, the lowest pass between two wells (Chapter~5).
+
+\quickq{A body of 2~kg moves in space under the force $-\nabla U$ alone. At $A$ it has $U=5$~J and the speed 3~m/s. How fast is it at $B$, where $U=-2$~J?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{37mm}L{107mm}@{}}\toprule
+Idea & What it says\\\midrule
+vector field & A vector $\vc F=(P,Q)$ or $(P,Q,R)$ at each point. Field lines follow it.\\[3pt]
+line integral & $\int_C\vc F\cdot d\vc r=\int_a^b\vc F(\vc r(t))\cdot\vc r'(t)\,dt$. For a force it is the work.\\[3pt]
+direction & $\int_{-C}\vc F\cdot d\vc r=-\int_C\vc F\cdot d\vc r$, but $\int_Cf\,ds$ stays the same.\\[3pt]
+gradient field & $\int_C\nabla f\cdot d\vc r=f(B)-f(A)$ on every path.\\[3pt]
+conservative & Has a potential $=$ path doesn't matter $=$ closed curves give 0.\\[3pt]
+test & $P_y=Q_x$ is necessary, and on a simply connected region also enough.\\[3pt]
+angle field & $\frac{(-y,\,x)}{x^2+y^2}$ passes the test, but gives $2\pi$ for each turn around the origin.\\[3pt]
+energy & $\vc F=-\nabla U$: $\ \frac12mv^2+U$ is constant. Other forces add their work.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $\vc F(x,y)=(1,\,x)$.
+\begin{parts}\item Draw the arrows at $(-2,0)$, $(-1,0)$, $(0,0)$, $(1,0)$, $(2,0)$, $(-1,1)$, $(1,1)$. \item Find the field lines, and the one through $(2,3)$.\end{parts}\end{problem}
+
+\begin{problem}Find $\int_C\vc F\cdot d\vc r$.
+\begin{parts}\item $\vc F=(x^2,\,xy)$, along $y=x^2$ from $(0,0)$ to $(1,1)$ \item $\vc F=(-y,\,x)$, along the upper half of the circle $x^2+y^2=9$ from $(3,0)$ to $(-3,0)$ \item $\vc F=(z,\,x,\,y)$, along the helix $(\cos t,\ \sin t,\ t)$ for $0\le t\le2\pi$\end{parts}\end{problem}
+
+\begin{problem}Find $\int_Cf\,ds$.
+\begin{parts}\item $f=x+y$, along the segment from $(0,0)$ to $(3,4)$ \item $f=xy$, along the quarter of the circle $x^2+y^2=4$ with $x,y\ge0$ \item $f=z$, along one turn of the helix $(3\cos t,\ 3\sin t,\ 4t)$, $0\le t\le2\pi$\end{parts}\end{problem}
+
+\begin{problem}Is $\int_C\vc F\cdot d\vc r$ positive, negative or 0 for each curve? Give a reason without calculating.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.72]
+\foreach\y in{0,...,5}\foreach\x in{0,...,8}\draw[-{Latex[length=1.5mm,width=1.2mm]},mbmid,line width=0.8pt](\x*1.35,\y*0.8)--++(0.25+0.17*\y,0);
+\begin{scope}[line width=1.3pt,mbblue,decoration={markings,mark=at position 0.5 with{\arrow{Latex[length=2.6mm]}}}]
+\draw[postaction={decorate}](0.6,3.0)..controls(1.4,4.6)and(2.0,2.4)..(3.2,3.5);
+\draw[postaction={decorate}](4.6,0.4)--(4.6,3.7);
+\draw(6.2,0.5)rectangle(8.4,3.5);\draw[postaction={decorate}](6.2,0.5)--(8.4,0.5);\draw[postaction={decorate}](8.4,3.5)--(6.2,3.5);
+\draw[postaction={decorate}](11.4,1.0)--(9.2,2.7);
+\end{scope}
+\begin{scope}[every node/.style={fill=white,inner sep=1pt}]
+\node at(-0.3,2.9){$C_1$};\node at(5.08,2.0){$C_2$};\node at(7.3,2.0){$C_3$};\node at(10.85,2.0){$C_4$};
+\end{scope}
+\end{tikzpicture}
+\end{center}\end{problem}
+
+\begin{problem}Which of these fields are conservative? Find a potential for each one that is.
+\begin{rowparts}\item $(2x+y,\ x-2y)$ \item $(y^2,\ x^2)$ \item $(y\cos x,\ \sin x+1)$ \item $(yz^2,\ xz^2,\ 2xyz)$\end{rowparts}\end{problem}
+
+\begin{problem}Let $\vc F=\nabla f$ with $f(x,y)=x^2-4xy$. Find $\int_C\vc F\cdot d\vc r$
+\begin{parts}\item from $(1,0)$ to $(2,3)$ along a straight line, \item from $(2,3)$ to $(1,0)$ along a parabola, \item once around the ellipse $x^2+4y^2=4$. \item Describe a curve that isn't closed, on which the integral is 0.\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If you run through $C$ twice as fast, $\int_C\vc F\cdot d\vc r$ doubles. \item If $\vc F$ is perpendicular to $C$ at every point, $\int_C\vc F\cdot d\vc r=0$. \item $\int_C1\,ds$ is the length of $C$, whatever the direction. \item If $P_y=Q_x$ on the plane without the origin, then $(P,Q)$ has a potential there. \item If $\int_C\vc F\cdot d\vc r=0$ for one closed curve $C$, then $\vc F$ is conservative.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A rescue team pulls a loaded sled of 120~kg over snow, up to a hut 150~m higher. The coefficient of friction is $\mu=0.05$. Use $g=9.8$~m/s$^2$. They pull slowly and along the ground, so on a slope with the angle $\alpha$ the friction is $\mu mg\cos\alpha$.
+\begin{parts}\item Show that the work against friction is $\mu mg$ times the length of the path \emph{on the map}, for every path. \item One path is 500~m long on the map, another 1,500~m. Compare the total work of the team. \item Both have a constant slope. How large is the pulling force along each path?\end{parts}\end{problem}
+
+\begin{problem}(Flying with the wind.) An airplane flies through the air at the speed $v$. The wind $\vc w$ is weak compared with $v$. Take the speed over the ground as $v+\vc w\cdot\vc T$.
+\begin{parts}\item Use $1/(1+q)\approx1-q$ for small $q$ to show that a route $C$ of the length $L$ takes about the time $\frac Lv-\frac1{v^2}\int_C\vc w\cdot d\vc r$. \item On a route of 6,000~km to the east the wind from behind was 40, 90, 130, 150, 120, 80 and 30~km/h at the points 0, 1,000, 2,000, and so on up to 6,000~km. Use Simpson's rule and $v=900$~km/h to find the time there and the time back on the same route. \item The formula says that both flights together take as long as without wind. Is the true total time longer or shorter?\end{parts}\end{problem}
+
+\begin{problem}A thin wire is bent into the half circle $x^2+y^2=a^2$, $y\ge0$.
+\begin{parts}\item Its center of mass has the height $\bar y=\frac1L\int_Cy\,ds$, where $L$ is its length. Find it. \item Where is it if a straight piece of the same wire closes the shape along the $x$-axis?\end{parts}\end{problem}
+
+\begin{problem}Use Example~\ref{ex:99wire}.
+\begin{parts}\item How strong is the field 3~cm from a wire with 15~A? Compare with the Earth's field. \item Find its circulation on circles of 3~cm and 6~cm radius and on a square around it. \item Why doesn't it matter where in the jaw of a clamp meter the wire lies? \item What does the meter show around two wires with opposite currents, as in a cable?\end{parts}\end{problem}
+
+\begin{problem}Show that $\vc F=(2xy+z^2,\ x^2+e^z,\ 2xz+ye^z)$ passes all three tests. Find a potential, and the line integral from $(0,1,0)$ to $(1,2,1)$.\end{problem}
+
+\begin{problem}Stirred water pushes with $\vc F=c\,(-y,\,x)$. Find its work on one counterclockwise round
+\begin{parts}\item on the rectangle $0\le x\le a$, $0\le y\le b$, \item on the ellipse $(a\cos t,\ b\sin t)$. \item Compare with the areas inside. What do you suspect? (Chapter~10 proves it.)\end{parts}\end{problem}
+
+\begin{problem}Two pairs of springs hold a body of 0.5~kg on a smooth table. The force on it is $\vc F=(-100x,\,-400y)$ (in N, with $x$ and $y$ in m).
+\begin{parts}\item Does this force always point to the origin? Show that it is conservative all the same, and find $U$ with $U(0,0)=0$. \item The body is let go from rest at $(0.3,\,0.2)$. Its curved path leads through $(0,\,-0.2)$. How fast is it there? \item Which points can it never reach with this energy?\end{parts}\end{problem}
+
+\begin{problem}A wind to the east depends only on the height: $\vc F=(g(y),\,0)$, with a differentiable $g$.
+\begin{parts}\item For which functions $g$ is the field conservative? \item Find the circulation around a rectangle of the width $b$ between the heights $y_1<y_2$. \item What happens to a light paddle wheel in this wind if $g$ grows with the height?\end{parts}\end{problem}
+
+\begin{problem}The field $\vc F=(axy+by^2,\ x^2+6xy)$ is conservative. Find the numbers $a$ and $b$, a potential, and the line integral from $(0,0)$ to $(1,1)$. Check the integral along the line $y=x$.\end{problem}
+
+\begin{problem}(Computer.) Two wires with opposite currents give the field $\vc G(x,y)=\vc A(x-1,\,y)-\vc A(x+1,\,y)$, where $\vc A$ is the angle field.
+\begin{parts}\item Draw it with Matplotlib (\texttt{streamplot}). What do you see near $(1,0)$ and $(-1,0)$? \item Calculate the circulation around a circle with the center $(c,0)$ and the radius $R$ as a sum over $N$ steps, for $(c,R)=(1,1)$, $(-1,1)$, $(0,\,0.5)$ and $(0,2)$. \item Explain the four results. How many steps do you need for an error below 0.001?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Test the opening question. Lean a long board against books, so that its upper end is at the height $h$. Pull a small box or a toy car slowly up the board with a luggage scale. (If it shows $m$ kilograms, the force is $m\cdot9.8$~N.) Repeat it with less steep boards of other lengths, up to the same height.
+\begin{parts}\item Calculate force times length for each slope, and compare with $mgh$. \item Plot the work against the horizontal length of the board. What should the graph look like for a box that slides with the coefficient of friction $\mu$? Find $\mu$. \item What changes for the toy car, and why?\end{parts}\end{problem}
+
+\begin{problem}(Money around a loop.) One day a bank changes 1~dollar into 0.90~euros, 1~euro into 160~yen, and 1~yen into 0.0070~dollars.
+\begin{parts}\item Start with 1,000 dollars and go around the loop once. How much do you have? And in the other direction, with the inverse rates? \item Take the logarithm of each rate. What is a loop then, and what is the ``potential''? \item Three currencies have fixed prices $p_1,p_2,p_3$ in gold, and the rates follow from these prices. Show that every loop gives exactly 1. Show also that if every loop of the three rates gives 1, such prices exist.\end{parts}\end{problem}
+
+\begin{problem}Record a round trip on foot or by bicycle with an app that saves the track with heights.
+\begin{parts}\item Add all climbs and all descents. How close is the total to 0, as Theorem~\ref{thm:99equiv} demands? Where does the difference come from? \item Which numbers in the app are integrals $\int_Cf\,ds$, and which have the form $\int_C\vc F\cdot d\vc r$? \item In his print \emph{Ascending and Descending} (1960), M.\,C.~Escher\index{Escher, M. C.} drew a staircase on a roof that closes into a loop, and people climb it forever. Which statement of this chapter does the staircase break?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(A potential from straight rays.) Let $P$ and $Q$ have continuous partial derivatives on the whole plane, and define
+\[f(x,y)=\int_0^1\bigl[x\,P(tx,ty)+y\,Q(tx,ty)\bigr]\,dt.\]
+\begin{parts}\item Which line integral is this? \item Use it to find a potential of $\vc F=(2xy,\ x^2+3y^2)$. \item Show that $f_x=P$ if $P_y=Q_x$. (You may differentiate under the integral.) \emph{Hint}: calculate $\frac d{dt}\bigl[t\,P(tx,ty)\bigr]$. \item For which regions $D$ does this proof work, instead of the whole plane? Why does it fail for the angle field?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Whirls.) A field in the plane turns around the origin with a speed that depends only on the distance: $\vc F=g(r)\,\vc e_\theta$ for $r>0$, with a continuous function $g$.
+\begin{parts}\item Find the circulation around the circle with the radius $r$. \item A closed curve goes along the arc of radius $r_2$ through the angle $\alpha<2\pi$, straight in to $r_1$, back along the arc of radius $r_1$, and straight out. Find its circulation. \item For which $g$ is it 0 for all $r_1$, $r_2$ and $\alpha$?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The best route in a wind.) On a flat map with units of 1,000~km, a flight goes from $(0,0)$ to $(6,0)$ at 900~km/h through the air. The wind blows to the east with $40+80y$ km/h. Try the routes $y=\frac h9\,x(6-x)$, which reach $y=h$ in the middle.
+\begin{parts}\item Show that $\int_C\vc w\cdot d\vc r=240+320h$, in 1,000~km times km/h. \item Use $\sqrt{1+q}\approx1+\frac q2$ to show that the length is about $6+\frac49h^2$. \item Use the formula of Problem~9 to find the best $h$. How far north does the flight go, and how many minutes does it save? Which $h$ is best for the way back? \item Calculate the true time for $h=0$ and your best $h$ with a computer. The ground speed is $\sqrt{v^2-w_N^2}+w_T$, where $w_T$ and $w_N$ are the parts of the wind along and across the route.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Straight pieces around a wire.) A wire at the origin carries the current $I$ out of the page, and $\vc B=\frac{\mu_0I}{2\pi}\vc A$ with the angle field $\vc A$.
+\begin{parts}\item Use Property~\ref{prop:99angle} to find $\int\vc B\cdot d\vc r$ along the whole line $y=-d$ from $x=-\infty$ to $x=\infty$, with $d>0$. Check it with an integral over $x$. \item Show that a segment seen from the wire under the angle $\alpha$ contributes $\frac{\mu_0I\alpha}{2\pi}$ in size. \item The wire is at the center of a square loop. What does each side contribute? What happens to the four parts and to their sum if the wire moves inside the square, or out of it?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A field can't just stop.) Between two charged plates the electric field is often drawn like this: $\vc F=(0,E_0)$ for $x<0$, between the plates, and $\vc F=(0,0)$ for $x>0$, outside.
+\begin{parts}\item Find its circulation around a rectangle of the height $b$, half inside and half outside. \item What could a charge do in such a field? What follows for the field of charges at rest? \item Let a better field have the potential $f(x,y)=y\,s(x)$, where $s$ falls smoothly from $E_0$ to 0 near $x=0$, and $y=0$ is the middle between the plates. Find the field. Which component is new, and which direction does it have above and below the middle? Sketch some field lines near the edge.\end{parts}\end{starproblem}
+\countproblems

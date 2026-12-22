@@ -1,0 +1,519 @@
+\chapter{Functions of Several Variables}
+
+\pgfplotsset{colormap={mbsurf}{rgb255=(240,243,249) rgb255=(156,176,209) rgb255=(74,102,155)},
+  surfpic/.style={width=5.4cm,axis lines=box,xlabel={$x$},ylabel={$y$},ticklabel style={font=\tiny},label style={font=\scriptsize},ylabel style={rotate=-90},title style={yshift=-1mm}},
+  mesh1/.style={surf,shader=faceted,faceted color=mbblue!60,line width=0.15pt}}
+\begin{opening}
+How does a flat hiking map show how steep the mountain is?
+\end{opening}
+
+\bigpicture
+
+By the distance between its lines. Each line joins points of the same height, and from one line to the next the height changes by the same amount, here 50~m. Where the lines lie close together, you climb these 50~m on a short distance. In Figure~\ref{fig:92map} the path from $A$ climbs from 500 to 550~m within about 110~m, a slope of about 45\%. On the other side of the summit it needs about 260~m to go down from 550 to 500~m, so there the slope is only about 19\%.
+
+The height of the ground is a function of \emph{two} variables, since it depends on how far east and how far north you stand. In the same way the heat that you feel depends on temperature and humidity. You can look at such a function as a landscape, as a map with lines of equal value, or as a set of slices, and each slice is an ordinary curve.
+
+With limits you must be more careful than before. On a line there are two ways to come close to a point, from the left and from the right. In the plane there are infinitely many, and a limit exists only if all of them lead to the same number. After that, continuity and its great theorems carry over from Volume~7, Chapter~2, also to three or more variables.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=1.2cm,y=1.2cm]
+\begin{scope}
+\draw[mbblue,line width=0.4pt]plot[smooth cycle]coordinates{(4.47,0.31)(4.71,0.31)(4.95,0.36)(5.18,0.45)(5.38,0.58)(5.56,0.74)(5.71,0.93)(5.82,1.15)(5.89,1.38)(5.92,1.62)(5.92,1.86)(5.87,2.10)(5.79,2.32)(5.66,2.53)(5.51,2.72)(5.32,2.87)(5.11,2.99)(4.88,3.07)(4.64,3.11)(4.40,3.12)(4.16,3.10)(3.91,3.09)(3.67,3.12)(3.45,3.21)(3.24,3.34)(3.03,3.46)(2.82,3.57)(2.59,3.66)(2.36,3.72)(2.12,3.76)(1.88,3.77)(1.64,3.72)(1.43,3.61)(1.25,3.44)(1.11,3.25)(1.00,3.03)(0.91,2.81)(0.86,2.57)(0.82,2.33)(0.81,2.09)(0.82,1.85)(0.86,1.61)(0.92,1.37)(1.01,1.14)(1.12,0.93)(1.27,0.74)(1.45,0.58)(1.66,0.47)(1.90,0.43)(2.14,0.44)(2.38,0.48)(2.62,0.54)(2.85,0.61)(3.08,0.67)(3.33,0.68)(3.56,0.62)(3.78,0.52)(4.00,0.43)(4.23,0.35)};
+\draw[main]plot[smooth cycle]coordinates{(4.45,0.62)(4.70,0.62)(4.93,0.67)(5.15,0.78)(5.34,0.94)(5.48,1.14)(5.58,1.36)(5.63,1.60)(5.62,1.85)(5.57,2.08)(5.46,2.30)(5.31,2.49)(5.11,2.64)(4.89,2.75)(4.65,2.80)(4.41,2.80)(4.17,2.77)(3.93,2.72)(3.69,2.70)(3.45,2.78)(3.25,2.92)(3.06,3.07)(2.86,3.20)(2.64,3.32)(2.41,3.40)(2.17,3.46)(1.93,3.48)(1.69,3.44)(1.48,3.32)(1.31,3.14)(1.19,2.93)(1.09,2.70)(1.04,2.47)(1.01,2.22)(1.01,1.98)(1.04,1.74)(1.09,1.50)(1.18,1.27)(1.31,1.06)(1.48,0.89)(1.69,0.76)(1.93,0.72)(2.17,0.74)(2.41,0.79)(2.64,0.87)(2.87,0.96)(3.10,1.05)(3.34,1.09)(3.57,1.02)(3.78,0.90)(3.99,0.77)(4.21,0.67)};
+\draw[mbblue,line width=0.4pt]plot[smooth cycle]coordinates{(4.45,0.85)(4.70,0.85)(4.93,0.92)(5.13,1.06)(5.29,1.25)(5.38,1.47)(5.41,1.71)(5.38,1.95)(5.28,2.18)(5.12,2.36)(4.91,2.49)(4.68,2.56)(4.43,2.57)(4.19,2.52)(3.96,2.44)(3.74,2.35)(3.50,2.35)(3.30,2.50)(3.14,2.68)(2.96,2.85)(2.77,3.00)(2.56,3.12)(2.33,3.21)(2.09,3.26)(1.84,3.27)(1.62,3.19)(1.43,3.02)(1.30,2.82)(1.21,2.59)(1.16,2.35)(1.14,2.11)(1.15,1.86)(1.20,1.63)(1.29,1.40)(1.42,1.19)(1.60,1.02)(1.83,0.94)(2.07,0.94)(2.31,0.98)(2.54,1.06)(2.76,1.17)(2.97,1.29)(3.19,1.42)(3.42,1.47)(3.63,1.35)(3.82,1.19)(4.01,1.04)(4.22,0.92)};
+\draw[main]plot[smooth cycle]coordinates{(4.55,1.05)(4.80,1.09)(5.01,1.22)(5.15,1.42)(5.21,1.67)(5.18,1.91)(5.06,2.13)(4.87,2.29)(4.63,2.36)(4.38,2.35)(4.15,2.26)(3.95,2.10)(3.82,1.89)(3.82,1.65)(3.93,1.42)(4.10,1.24)(4.31,1.11)};
+\draw[main]plot[smooth cycle]coordinates{(1.82,1.11)(2.06,1.11)(2.30,1.16)(2.53,1.25)(2.74,1.38)(2.92,1.54)(3.08,1.73)(3.17,1.96)(3.14,2.20)(3.04,2.43)(2.90,2.63)(2.73,2.80)(2.53,2.94)(2.30,3.03)(2.06,3.09)(1.82,3.09)(1.60,2.98)(1.44,2.80)(1.33,2.58)(1.27,2.34)(1.25,2.10)(1.27,1.86)(1.33,1.62)(1.44,1.40)(1.60,1.22)};
+\draw[mbblue,line width=0.4pt]plot[smooth cycle]coordinates{(1.89,1.26)(2.13,1.28)(2.36,1.36)(2.57,1.48)(2.75,1.65)(2.87,1.85)(2.91,2.09)(2.86,2.33)(2.74,2.54)(2.57,2.71)(2.36,2.84)(2.13,2.91)(1.89,2.94)(1.67,2.86)(1.51,2.68)(1.41,2.46)(1.36,2.22)(1.36,1.98)(1.41,1.74)(1.50,1.52)(1.67,1.34)};
+\draw[mbblue,line width=0.4pt]plot[smooth cycle]coordinates{(4.52,1.28)(4.71,1.30)(4.88,1.41)(4.97,1.57)(4.99,1.77)(4.92,1.95)(4.78,2.08)(4.59,2.14)(4.40,2.11)(4.24,2.01)(4.13,1.85)(4.12,1.65)(4.20,1.48)(4.34,1.35)};
+\draw[main]plot[smooth cycle]coordinates{(1.85,1.42)(2.09,1.43)(2.32,1.52)(2.52,1.66)(2.66,1.86)(2.71,2.09)(2.66,2.33)(2.52,2.53)(2.33,2.68)(2.10,2.76)(1.86,2.78)(1.65,2.67)(1.52,2.46)(1.46,2.23)(1.46,1.98)(1.52,1.75)(1.64,1.54)};
+\draw[mbblue,line width=0.4pt]plot[smooth cycle]coordinates{(1.84,1.59)(2.06,1.60)(2.27,1.69)(2.42,1.84)(2.50,2.05)(2.47,2.27)(2.34,2.45)(2.16,2.57)(1.94,2.62)(1.73,2.55)(1.61,2.37)(1.57,2.15)(1.58,1.93)(1.67,1.72)};
+\draw[main]plot[smooth cycle]coordinates{(1.86,1.80)(1.99,1.80)(2.11,1.85)(2.21,1.94)(2.25,2.06)(2.24,2.19)(2.17,2.30)(2.06,2.37)(1.93,2.41)(1.81,2.37)(1.73,2.27)(1.70,2.14)(1.71,2.01)(1.76,1.88)};
+\draw[black!60](0,0.22)rectangle(6.4,3.86);
+\foreach\x/\y/\c in{2.13/2.33/700,2.41/2.61/600,2.65/2.85/500,2.95/3.14/400,5.19/1.62/500}\node[font=\tiny,fill=white,inner sep=0.6pt]at(\x,\y){\c};
+\draw[line width=1pt,black](0.2,1.9)--(6.2,1.9);\node[anchor=south,inner sep=2pt]at(0.2,1.9){$A$};\node[anchor=south,inner sep=2pt]at(6.2,1.9){$B$};
+\draw[line width=1.2pt](5.2,3.4)--(6.2,3.4);\draw(5.2,3.35)--(5.2,3.45)(6.2,3.35)--(6.2,3.45);\node[anchor=south,inner sep=2pt]at(5.7,3.43){1 km};
+\draw[maparrow,black](0.3,3.1)--(0.3,3.65);\node[anchor=west,inner sep=2pt]at(0.36,3.6){N};
+\end{scope}
+\begin{scope}[yshift=-15.5mm]
+\foreach\x/\z in{0.82/350,1.01/400,1.15/450,1.26/500,1.37/550,1.47/600,1.59/650,1.75/700,2.17/700,2.46/650,2.67/600,2.89/550,3.15/500,3.82/500,4.15/550,4.95/550,5.18/500,5.39/450,5.61/400,5.91/350}{\draw[black!35,line width=0.3pt](\x,{(\z-300)*0.0028})--(\x,3.1917);\fill(\x,3.1917)circle(0.9pt);}
+\draw[main,fill=mbtint]plot[smooth]coordinates{(0.00,0.003)(0.16,0.006)(0.32,0.011)(0.48,0.031)(0.64,0.064)(0.80,0.129)(0.96,0.235)(1.12,0.386)(1.28,0.580)(1.44,0.795)(1.60,0.991)(1.76,1.126)(1.92,1.168)(2.08,1.148)(2.24,1.095)(2.40,1.014)(2.56,0.916)(2.72,0.809)(2.88,0.706)(3.04,0.613)(3.20,0.543)(3.36,0.501)(3.52,0.493)(3.68,0.518)(3.84,0.568)(4.00,0.633)(4.16,0.703)(4.32,0.762)(4.48,0.795)(4.64,0.795)(4.80,0.762)(4.96,0.692)(5.12,0.599)(5.28,0.496)(5.44,0.386)(5.60,0.288)(5.76,0.204)(5.92,0.137)(6.08,0.087)(6.24,0.053)(6.40,0.031)}--(6.4,0)--(0,0)--cycle;
+\foreach\z in{300,400,500,600,700}{\draw(-0.05,{(\z-300)*0.0028})--(0,{(\z-300)*0.0028});\node[anchor=east,font=\scriptsize]at(-0.05,{(\z-300)*0.0028}){\z};}
+\draw(0,0)--(0,1.25);\node[anchor=south,inner sep=1pt]at(-0.15,1.25){m};
+\end{scope}
+\end{tikzpicture}
+\caption{A contour map with a line every 50~m, and the heights along the path from $A$ to $B$, drawn larger than the distances. Where lines lie close, the path is steep.}\label{fig:92map}
+\end{figure}
+
+\section{Graphs as landscapes}
+
+\keyidea{A function of two variables gives a number to each point of a region in the plane. If you draw this number as a height, the graph is a surface.}
+
+\begin{definition}{Function of several variables}\index{function!of several variables}\index{domain!in the plane}
+A function $f$ of two variables gives one number $f(x,y)$ to each point $(x,y)$ of a set $D$ in the plane. $D$ is the \term{domain}, and the set of all values is the \term{range}. The \term[graph!of a function of two variables]{graph} of $f$ is the set of all points $(x,y,z)$ in space with
+\[z=f(x,y),\qquad(x,y)\text{ in }D.\]
+For three variables $f(x,y,z)$ the domain is a set in space, and for $n$ variables it is a set of lists $(x_1,\dots,x_n)$.
+\end{definition}
+
+If only a formula is given, the domain consists of all points for which the formula makes sense. A function doesn't need a formula. The heights on a map are measured, and they are stored as a table of numbers. Every vertical line meets a graph at most once, because $f$ has only one value at each point. So a mountain with an overhanging cliff isn't the graph of a function, and neither is a whole sphere.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[surfpic,view={35}{25},xmin=0,xmax=4,ymin=0,ymax=4,zmin=0,zmax=4,xtick={2,4},ytick={2,4},ztick={2,4},title={\small $z=1+\frac x4+\frac y2$}]
+\addplot3[mesh1,domain=0:4,y domain=0:4,samples=9]{1+x/4+y/2};
+\end{axis}
+\begin{axis}[surfpic,xshift=50mm,view={35}{25},xmin=-1.5,xmax=1.5,ymin=-1.5,ymax=1.5,zmin=0,zmax=2.3,xtick={-1,1},ytick={-1,1},ztick={1,2},title={\small $z=x^2+y^2$}]
+\addplot3[mesh1,z buffer=sort,domain=0:1.45,y domain=0:360,samples=9,samples y=31]({x*cos(y)},{x*sin(y)},{x^2});
+\end{axis}
+\begin{axis}[surfpic,xshift=101mm,width=6.3cm,height=5.0cm,view={-15}{38},xmin=0,xmax=6.4,ymin=0,ymax=4,zmin=300,zmax=740,xtick={2,4,6},ytick={2,4},ztick={400,600},title={\small the ground of Figure~\ref{fig:92map}}]
+\addplot3[mesh1,domain=0:6.4,y domain=0:4,samples=33,samples y=21]{300+430*exp(-((x-1.9)^2/(x<1.9?0.55:1.7)+(y-2.1)^2/1.3))+290*exp(-((x-4.6)^2+(y-1.7)^2/1.1))};
+\end{axis}
+\end{tikzpicture}
+\caption{Three graphs. On the right $x$ and $y$ are in km and the height in m.}\label{fig:92surf}
+\end{figure}
+
+Two kinds of graphs are easy to recognize. For $f(x,y)=ax+by+c$ the equation $z=ax+by+c$ describes a plane, with the normal vector $(a,b,-1)$ (Volume~4, Chapter~10). And if $f$ depends only on the distance $r=\sqrt{x^2+y^2}$ from the origin, its graph is the curve $z=f(r)$ spun around the $z$-axis. In this way the parabola $z=r^2$ makes the bowl $z=x^2+y^2$, which is called a \term{paraboloid}.
+
+\begin{example}{Domain, range and graph}
+Find them for (a) $f(x,y)=\sqrt{9-x^2-y^2}$ and (b) $g(x,y)=\ln(y-x^2)$.
+
+\solution
+\step{(a) Hemisphere} The root needs $x^2+y^2\le9$, so the domain is the disk with radius 3, with its edge. The values go from 0 on the edge to 3 in the center. Squaring $z=\sqrt{9-x^2-y^2}$ gives $x^2+y^2+z^2=9$ with $z\ge0$: the graph is the upper half of a sphere.
+
+\step{(b) Logarithm} You need $y>x^2$, so the domain is the region above the parabola, without the parabola itself. At $(0,y)$ the value is $\ln y$, and this already takes every real value. The range is all real numbers.
+\end{example}
+
+\quickq{Find the domain and the range of $f(x,y)=\sqrt{16-x^2-4y^2}$.}
+
+\section{Contour maps}
+
+\keyidea{A level curve joins all points with the same value. If you draw level curves for equally spaced values, the function is steep where they crowd together.}
+
+\begin{definition}{Level curves}
+Let $f$ be a function of two variables and $c$ a number. The \term[level curve]{level curve} of $f$ for the value $c$ is the set of all points $(x,y)$ of the domain with $f(x,y)=c$. A \term{contour map} shows level curves for equally spaced values. The step between two neighboring values is the \term{contour interval}.
+\end{definition}
+
+Think of the graph as an island that slowly sinks into a calm lake. The level curves are the shorelines at equal steps, all drawn on one sheet. On hiking maps they are called \term[contour line]{contour lines}, on weather maps \term[isobar]{isobars} if the value is the air pressure and \term[isotherm]{isotherms} if it is the temperature. Alexander von Humboldt published the first map of isotherms in 1817.
+
+\begin{property}{Reading a contour map}\label{prop:92read}\index{steepness!on a contour map}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item Lines for different values never meet, because $f$ has only one value at each point.
+\item Between two neighboring lines the average slope along your path is
+\[\frac{\text{contour interval}}{\text{horizontal distance between the lines}}.\]
+\item Rings around a point belong to a top or to a hollow. The numbers tell which.
+\item Where two separate rings join to one longer ring at a lower level, there is a pass between two tops.
+\end{itemize}
+\end{property}
+
+In Figure~\ref{fig:92map} the 500~m line consists of two rings, one for each top. The 450~m line surrounds both. So the lowest point on the ridge between the tops, the pass, lies between 450 and 500~m. For the walk between two neighboring lines, the shortest and therefore steepest way crosses them at right angles. Chapter~4 proves this.
+
+\begin{example}{How steep is the slope}\label{ex:92slope}
+A hiking map has the scale $1:25{,}000$ and a contour interval of 10~m. In one place neighboring lines are 2~mm apart, in another only 0.4~mm. Find the slope and the angle of the ground.
+
+\solution
+\step{Real distances} $2\text{ mm}\cdot25{,}000=50$~m and $0.4\text{ mm}\cdot25{,}000=10$~m.
+
+\step{Slopes} $\frac{10}{50}=20\%$ and $\frac{10}{10}=100\%$.
+
+\step{Angles} $\tan\alpha=0.2$ gives $\alpha\approx11\dg$, and $\tan\alpha=1$ gives $\alpha=45\dg$.
+\end{example}
+
+The lines alone don't give the shape of a function, you need the values too. The bowl $z=x^2+y^2$ and the cone $z=\sqrt{x^2+y^2}$ both have circles as level curves. For the cone the radius is $c$, so the circles are equally spaced, and the slope is the same everywhere except at the tip. For the bowl the radius is $\sqrt c$. The circles crowd together toward the outside, where the bowl is steep (Figure~\ref{fig:92three}). For $f(x,y)=x^2-y^2$ the level curves are hyperbolas, and for $c=0$ they are the two lines $y=\pm x$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\begin{scope}
+\draw[-latex](-2.3,0)--(2.5,0)node[anchor=west]{$x$};\draw[-latex](0,-2.3)--(0,2.5)node[anchor=south]{$y$};
+\foreach\c in{1,...,4}\draw[main]({0}:{sqrt(\c)})arc(0:360:{sqrt(\c)});
+\foreach\c in{1,...,4}\node[font=\tiny,fill=white,inner sep=0.7pt]at(45:{sqrt(\c)}){\c};
+\node[anchor=north]at(0,-2.5){$x^2+y^2$};
+\end{scope}
+\begin{scope}[xshift=62mm]
+\draw[-latex](-2.3,0)--(2.5,0)node[anchor=west]{$x$};\draw[-latex](0,-2.3)--(0,2.5)node[anchor=south]{$y$};
+\foreach\c in{1,2}{\draw[main](0:\c)arc(0:360:\c);\node[font=\tiny,fill=white,inner sep=0.7pt]at(45:\c){\c};}
+\node[anchor=north]at(0,-2.5){$\sqrt{x^2+y^2}$};
+\end{scope}
+\begin{scope}[xshift=124mm]
+\draw[-latex](-2.3,0)--(2.5,0)node[anchor=west]{$x$};\draw[-latex](0,-2.3)--(0,2.5)node[anchor=south]{$y$};
+\draw[other](-2.1,-2.1)--(2.1,2.1)(-2.1,2.1)--(2.1,-2.1);
+\foreach\c in{1,2,3}{\foreach\s in{1,-1}{
+\draw[main]plot[domain=-{sqrt(4.41-\c)}:{sqrt(4.41-\c)},samples=25,smooth]({\s*sqrt(\c+\x*\x)},\x);
+\draw[main]plot[domain=-{sqrt(4.41-\c)}:{sqrt(4.41-\c)},samples=25,smooth](\x,{\s*sqrt(\c+\x*\x)});}}
+\node[font=\tiny,fill=white,inner sep=0.7pt]at(1.12,0.5){1};\node[font=\tiny,fill=white,inner sep=0.7pt]at(1.8,0.5){3};
+\node[font=\tiny,fill=white,inner sep=0.7pt]at(0.5,1.12){$-1$};\node[font=\tiny,fill=white,inner sep=0.7pt]at(0.5,1.8){$-3$};
+\node[font=\tiny,fill=white,inner sep=0.7pt]at(-1.4,1.4){0};
+\node[anchor=north]at(0,-2.5){$x^2-y^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Level curves for whole numbers $c$: bowl, cone and saddle.}\label{fig:92three}
+\end{figure}
+
+Where do the lines on a map come from? Satellites and airplanes deliver heights on a \term{grid} of points. A program turns them into lines cell by cell. You will use this in the project of this volume.
+
+\begin{method}{From a grid of heights to a contour line}\label{met:92grid}\index{contour line!from a grid}\index{linear interpolation!on a grid}
+Choose a value $c$ that isn't one of the numbers in the grid.
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Look at each edge between two neighboring grid points with the heights $p$ and $q$. If $c$ lies between them, mark the point at the fraction $\frac{c-p}{q-p}$ of the way from $p$ to $q$.
+\item Join the marked points inside each cell by a straight line.
+\end{enumerate}
+\end{method}
+
+A cell has 0, 2 or 4 marked points. With 4 there are two ways to join them, and the four heights alone can't decide which is right.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=1.85cm,y=1.2cm]
+\foreach\x in{0,...,4}\draw[mbgrid](\x,0)--(\x,3);\foreach\y in{0,...,3}\draw[mbgrid](0,\y)--(4,\y);
+\foreach\l in{{(1.15,3.00)--(1.00,2.82)--(0.31,2.00)--(0.00,1.20)},{(2.64,3.00)--(2.00,2.47)--(1.58,2.00)--(1.12,1.00)--(1.62,0.00)},{(1.92,1.00)--(2.00,0.88)--(3.00,0.50)--(3.41,1.00)--(3.00,1.75)--(2.00,1.14)--(1.92,1.00)}}\draw[main]\l;
+\foreach\x/\y/\v/\a in{0/3/412/south west,1/3/418/south east,2/3/431/south west,3/3/445/south west,4/3/442/south west,0/2/416/south west,1/2/429/south west,2/2/448/south west,3/2/457/south west,4/2/446/south west,0/1/421/north west,1/1/437/south east,2/1/462/west,3/1/469/west,4/1/447/south west,0/0/422/south west,1/0/430/south west,2/0/446/south west,3/0/451/south west,4/0/443/south west}{\fill[black](\x,\y)circle(1.1pt);\node[anchor=\a,font=\scriptsize,inner sep=1.2pt,xshift=0.4pt,fill=white,fill opacity=0.9,text opacity=1]at(\x,\y){\v};}
+\node[anchor=south,mbblue]at(1.25,3.03){420};\node[anchor=south,mbblue]at(2.64,3.03){440};\node[anchor=west,mbblue]at(3.3,1.55){460};
+\draw[latex-latex](0,-0.25)--(1,-0.25)node[midway,anchor=north]{100 m};
+\end{tikzpicture}
+\caption{Heights in m at grid points 100~m apart, and the lines for 420, 440 and 460~m from Method~\ref{met:92grid}. A finer grid gives smoother lines.}\label{fig:92grid}
+\end{figure}
+
+For example, the second row from below has the neighbors 437 and 462. The 440~m line crosses this edge at $\frac{440-437}{462-437}=0.12$ of the way, 12~m to the right of the first point.
+
+\quickq{On a map $1:10{,}000$ with a contour interval of 5~m, neighboring lines are 2~mm apart. How steep is the ground?}
+
+\section{Slices}
+
+\keyidea{Hold one input fixed, and a function of two variables becomes a function of one. Its graph is a cut through the landscape.}
+
+\begin{definition}{Slices}\index{slice}
+For a fixed number $b$, the curve $z=f(x,b)$ is the \term{slice} of the graph with the plane $y=b$. For a fixed $a$, the curve $z=f(a,y)$ is the slice with the plane $x=a$. (Slices are also called \emph{traces}.)
+\end{definition}
+
+A level curve belongs to a horizontal cut, a slice to a vertical one. Take $f(x,y)=x^2-y^2$. The slices $z=x^2-b^2$ are parabolas that open upward. The slices $z=a^2-y^2$ open downward. So the origin is the lowest point if you walk in the $x$-direction and the highest if you walk in the $y$-direction. A surface with this shape is called a \term{saddle}, and in the mountains it is a pass.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[surfpic,width=6.4cm,view={30}{32},xmin=-1.5,xmax=1.5,ymin=-1.5,ymax=1.5,zmin=-2.3,zmax=2.3,xtick={-1,1},ytick={-1,1},ztick={-2,2}]
+\addplot3[mesh1,domain=-1.5:1.5,samples=17]{x^2-y^2};
+\addplot3[domain=-1.5:1.5,samples=25,samples y=0,mbblue,line width=1.6pt](x,0,{x^2});
+\addplot3[domain=-1.5:1.5,samples=25,samples y=0,black,line width=1.6pt](0,x,{-x^2});
+\end{axis}
+\begin{axis}[mbaxis,xshift=60mm,yshift=5mm,width=5.1cm,height=4.6cm,xmin=-1.7,xmax=2.1,ymin=-2.6,ymax=2.6,xtick=\empty,ytick={-2,2},ylabel={$z$},grid=none,title={\small slices $y=b$},title style={yshift=2.5mm}]
+\addplot[main,line width=1.6pt,domain=-1.5:1.5]{x^2};\addplot[main,domain=-1.5:1.5]{x^2-0.64};\addplot[main,domain=-1.5:1.5]{x^2-1.44};
+\node[font=\scriptsize,anchor=south]at(axis cs:1.42,2.15){$0$};\node[font=\scriptsize,anchor=west,inner sep=1pt]at(axis cs:1.5,1.55){$0.8$};\node[font=\scriptsize,anchor=west,inner sep=1pt]at(axis cs:1.5,0.8){$1.2$};
+\end{axis}
+\begin{axis}[mbaxis,xshift=106mm,yshift=5mm,width=5.1cm,height=4.6cm,xmin=-1.7,xmax=2.1,ymin=-2.6,ymax=2.6,xtick=\empty,ytick={-2,2},xlabel={$y$},ylabel={$z$},grid=none,title={\small slices $x=a$},title style={yshift=2.5mm}]
+\addplot[other,line width=1.6pt,domain=-1.5:1.5]{-x^2};\addplot[other,domain=-1.5:1.5]{0.64-x^2};\addplot[other,domain=-1.5:1.5]{1.44-x^2};
+\node[font=\scriptsize,anchor=north]at(axis cs:1.42,-2.15){$0$};\node[font=\scriptsize,anchor=west,inner sep=1pt]at(axis cs:1.5,-1.55){$0.8$};\node[font=\scriptsize,anchor=west,inner sep=1pt]at(axis cs:1.5,-0.8){$1.2$};
+\end{axis}
+\end{tikzpicture}
+\caption{The saddle $z=x^2-y^2$ and three slices in each direction, with the values of $b$ and $a$ at their ends. The bold slices go through the origin.}\label{fig:92saddle}
+\end{figure}
+
+\begin{example}{How hot does it feel}\label{ex:92heat}\index{heat index}
+The \term{heat index} $H(T,R)$ is the temperature that you feel in the shade at the air temperature $T$ and the relative humidity $R$. Some values from the table of the US weather service, all temperatures in $\dg$F:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & $T=80$ & $T=90$ & $T=100$\\\midrule
+$R=40\%$ & 80 & 91 & 109\\
+$R=50\%$ & 81 & 95 & 118\\
+$R=60\%$ & 82 & 100 & 129\\\bottomrule
+\end{tabular}
+\end{center}
+Describe the slices $T=80$ and $T=100$, and the slice $R=50\%$.
+
+\solution
+\step{Columns} At $80\dg$F humidity hardly matters: from 40\% to 60\% the heat index rises by 2 degrees. At $100\dg$F the same change adds 20 degrees.
+
+\step{A row} At 50\% humidity, 10 degrees more on the thermometer feel like 14 more (from 80 to 90) or 23 more (from 90 to 100). This slice gets steeper to the right.
+
+The effect of one input depends on the value of the other. That is why one slice in each direction isn't enough to know $H$.
+\end{example}
+
+You can also cut along other lines, or along a curved path. If you walk so that you are at $(x(t),y(t))$ at the time $t$, the height on your way is the function $f(x(t),y(t))$ of one variable. The lower picture in Figure~\ref{fig:92map} is such a cut. Slices parallel to the axes can hide a lot: $f(x,y)=xy$ is 0 along both axes, but along the line $y=x$ it is $x^2$, and along $y=-x$ it is $-x^2$. It is a saddle too.
+
+\quickq{Let $f(x,y)=xy^2$. Which curves are the slices $y=2$ and $x=-1$?}
+
+\section{Limits along different paths}
+
+\keyidea{$f(x,y)$ has the limit $L$ at a point only if you get $L$ on every path to this point. Two paths with different results prove that there is no limit.}
+
+In the game with $\varepsilon$ and $\delta$ of Volume~7, Chapter~2, only one thing changes. The distance of $x$ from $a$ becomes the distance of two points in the plane.
+
+\begin{definition}{Limit in the plane}\label{def:92limit}\index{limit!of a function of two variables}
+Let every disk around $(a,b)$ contain points of the domain $D$ of $f$ other than $(a,b)$. Then $\displaystyle\lim_{(x,y)\to(a,b)}f(x,y)=L$ means: for every $\varepsilon>0$ there is a $\delta>0$ such that $|f(x,y)-L|<\varepsilon$ for all $(x,y)$ in $D$ with $0<\sqrt{(x-a)^2+(y-b)^2}<\delta$.
+\end{definition}
+
+So $f$ must send the \emph{whole} disk with radius $\delta$, without its center, into the band between $L-\varepsilon$ and $L+\varepsilon$.
+
+\begin{theorem}{Limits and paths}\index{path!and limit}
+If $f(x,y)\to L$ for $(x,y)\to(a,b)$, then $f\to L$ along every path in $D$ that tends to $(a,b)$ without passing through it. So if two such paths give different numbers, or if one gives no limit, then $f$ has no limit at $(a,b)$.
+\end{theorem}
+\begin{proof}
+Let $\varepsilon>0$ and take the $\delta$ of the definition. A path that tends to $(a,b)$ stays, from some moment on, less than $\delta$ away from it. From then on the values differ from $L$ by less than $\varepsilon$.
+\end{proof}
+
+\begin{example}{Two functions without a limit}\label{ex:92paths}
+Look for the limits at $(0,0)$ of (a) $f(x,y)=\dfrac{xy}{x^2+y^2}$ and (b) $g(x,y)=\dfrac{x^2y}{x^4+y^2}$.
+
+\solution
+\step{(a) Straight lines} On $y=mx$ we have $f=\frac{mx^2}{x^2+m^2x^2}=\frac m{1+m^2}$, the same value on the whole line. Along the $x$-axis ($m=0$) this is 0, along $y=x$ it is $\frac12$. There is no limit.
+
+\step{(b) Straight lines} On $y=mx$ we have $g=\frac{mx^3}{x^4+m^2x^2}=\frac{mx}{x^2+m^2}\to0$ for every $m\ne0$. On both axes $g=0$. So all straight lines give 0.
+
+\step{(b) Parabolas} On $y=mx^2$ we have $g=\frac{mx^4}{x^4+m^2x^4}=\frac m{1+m^2}$ again. On $y=x^2$ the value is $\frac12$ at every point, however close to the origin. There is no limit.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[surfpic,width=6.6cm,view={-25}{38},xmin=-1,xmax=1,ymin=-1,ymax=1,zmin=-0.5,zmax=0.5,xtick={-1,1},ytick={-1,1},ztick={-0.5,0.5}]
+\addplot3[mesh1,z buffer=sort,domain=0:1,y domain=0:360,samples=7,samples y=41]({x*cos(y)},{x*sin(y)},{0.5*sin(2*y)});
+\end{axis}
+\begin{scope}[xshift=79mm,yshift=17mm,fig,scale=1.5]
+\draw[-latex](-1.15,0)--(1.25,0)node[anchor=west]{$x$};\draw[-latex](0,-1.15)--(0,1.25)node[anchor=south]{$y$};
+\foreach\a in{14.04,45,75.96,-14.04,-45,-75.96}\draw[main](\a:-1)--(\a:1);
+\node[font=\scriptsize]at(45:1.17){$\frac12$};\node[font=\scriptsize]at(16:1.2){$\frac4{17}$};\node[font=\scriptsize]at(74:1.17){$\frac4{17}$};
+\node[font=\scriptsize]at(-45:1.2){$-\frac12$};\node[font=\scriptsize]at(-16:1.24){$-\frac4{17}$};\node[font=\scriptsize]at(-74:1.17){$-\frac4{17}$};
+\node[font=\small,anchor=north]at(0,-1.3){(a) lines};
+\end{scope}
+\begin{scope}[xshift=125mm,yshift=17mm,fig,scale=1.5]
+\draw[-latex](-1.15,0)--(1.25,0)node[anchor=west]{$x$};\draw[-latex](0,-1.15)--(0,1.25)node[anchor=south]{$y$};
+\foreach\m/\q in{0.25/1,1/1,4/0.5,-0.25/1,-1/1,-4/0.5}\draw[main]plot[domain=-\q:\q,samples=31,smooth](\x,{\m*\x*\x});
+\node[font=\scriptsize]at(1.12,1.05){$\frac12$};\node[font=\scriptsize]at(1.16,0.3){$\frac4{17}$};\node[font=\scriptsize]at(0.5,1.17){$\frac4{17}$};
+\node[font=\scriptsize]at(1.16,-1.05){$-\frac12$};\node[font=\scriptsize]at(1.2,-0.3){$-\frac4{17}$};\node[font=\scriptsize]at(0.5,-1.17){$-\frac4{17}$};
+\node[font=\small,anchor=north]at(0,-1.3){(b) parabolas};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the graph of (a). At the origin the surface has a vertical crack. Right: level curves of (a) and (b). Curves with different values all run into the origin.}\label{fig:92crack}
+\end{figure}
+
+Paths can show that a limit is missing. They can't show that it exists, since nobody can test all of them. For this you need a bound that covers the whole disk at once.
+
+\begin{method}{Deciding a limit in the plane}\label{met:92limit}\index{squeeze theorem!in the plane}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item If the formula is continuous at the point (next section), put the numbers in.
+\item Otherwise test simple paths: the axes, $y=mx$, $y=x^2$. Curves that make the terms of the denominator equally large are the best candidates. If two results differ, there is no limit.
+\item If all paths suggest the same $L$, look for a bound $|f(x,y)-L|\le g(r)$, where $r$ is the distance from the point and $g(r)\to0$ for $r\to0$. This proves the limit $L$. At the origin, $|x|\le r$ and $|y|\le r$ often help, or polar coordinates $x=r\cos\theta$, $y=r\sin\theta$.
+\end{enumerate}
+\end{method}
+
+\begin{example}{A limit that exists}\label{ex:92good}
+Show that $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2y}{x^2+y^2}=0$.
+
+\solution
+\step{Bound} Since $x^2\le x^2+y^2$, we have $\left|\dfrac{x^2y}{x^2+y^2}\right|\le|y|\le r$.
+
+\step{Conclude} The bound $r$ tends to 0. In the language of the game, $\delta=\varepsilon$ works for every $\varepsilon$.
+\end{example}
+
+\begin{mistake}
+In polar coordinates it isn't enough that the values tend to 0 for each fixed $\theta$. That tests only the straight lines, and function (b) of Example~\ref{ex:92paths} passes this test. The bound $g(r)$ must not contain $\theta$.
+\end{mistake}
+
+\quickq{Does $\dfrac{x^2}{x^2+y^2}$ have a limit at $(0,0)$?}
+
+\section{Continuity}
+
+\keyidea{Continuity means again that a small change of the input changes the output only a little. All functions built from the usual ones are continuous where they are defined.}
+
+\begin{definition}{Continuity}\index{continuous function!of several variables}
+A function $f$ with the domain $D$ is continuous at a point $(a,b)$ of $D$ if for every $\varepsilon>0$ there is a $\delta>0$ such that $|f(x,y)-f(a,b)|<\varepsilon$ for all $(x,y)$ in $D$ whose distance from $(a,b)$ is less than $\delta$. It is continuous if this holds at every point of $D$.
+\end{definition}
+
+Where Definition~\ref{def:92limit} applies, this says that the limit at $(a,b)$ is the value $f(a,b)$.
+
+\begin{theorem}{Building continuous functions}\label{th:92build}
+The functions $(x,y)\mapsto x$ and $(x,y)\mapsto y$ are continuous. Sums, differences and products of continuous functions are continuous, and quotients where the denominator isn't 0. If $f(x,y)$ is continuous and $h$ is a continuous function of one variable, then $h(f(x,y))$ is continuous.
+\end{theorem}
+\begin{proof}
+$|x-a|\le\sqrt{(x-a)^2+(y-b)^2}$, so $\delta=\varepsilon$ works for the function $x$, and the same for $y$. The other parts were proved in Volume~7, Chapter~2 for one variable. Those proofs use only the triangle inequality for the \emph{outputs}, which are still numbers. They hold word for word.
+\end{proof}
+
+So $\frac{e^{xy}\sin(x-y)}{1+x^2+y^2}$ is continuous in the whole plane, and you can find each of its limits by putting in the numbers.
+
+\begin{example}{Can the gap be filled}
+For $(x,y)\ne(0,0)$ let $f(x,y)=\frac{x^3+y^3}{x^2+y^2}$. Which value at the origin makes $f$ continuous? What about $\frac{xy}{x^2+y^2}$?
+
+\solution
+\step{Bound} $|x^3|\le r\,x^2$ and $|y^3|\le r\,y^2$. So $|f(x,y)|\le\dfrac{r(x^2+y^2)}{x^2+y^2}=r$.
+
+\step{Fill the gap} The limit is 0, so $f(0,0)=0$ is the right choice, and the only one.
+
+\step{The other function} By Example~\ref{ex:92paths} it has no limit at the origin. No value makes it continuous there.
+\end{example}
+
+Give $\frac{xy}{x^2+y^2}$ the value 0 at the origin. Then its slices along both axes are the constant 0, so it is continuous in $x$ alone and in $y$ alone at this point. As a function of two variables it still isn't continuous there. To check each variable separately isn't enough, and Chapter~3 will meet this function again.
+
+Now for the two great theorems. A point is a \term{boundary point} of a set $D$ if every disk around it contains points of $D$ and points outside $D$. A set is \term[closed set]{closed} if it contains all its boundary points, and \term[bounded set]{bounded} if it fits into some disk.
+
+\begin{theorem}{Two properties of continuous functions}\label{th:92great}\index{extreme value theorem!in the plane}\index{intermediate value theorem!along a path}
+Let $f$ be continuous on $D$.
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item If a path without jumps runs in $D$ from $P$ to $Q$, then on it $f$ takes every value between $f(P)$ and $f(Q)$.
+\item (Extreme value theorem.) If $D$ is closed and bounded and not empty, then $f$ has a highest and a lowest value on $D$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+On the path $(x(t),y(t))$ the height $f(x(t),y(t))$ is a continuous function of the one variable $t$. So the first part is the intermediate value theorem of Volume~7.
+
+For the second part, put $D$ into a square and cut it into four equal squares. As in Volume~7, keep one that contains values at least as high as all others, and repeat. The squares shrink to a point, which belongs to $D$ because $D$ is closed. Since $f$ is continuous, no other point of $D$ can have a higher value. Volume~21, Chapter~4 studies these sets in detail.
+\end{proof}
+
+The first part says that you can't walk from a height of 300~m to 500~m without crossing the 400~m line somewhere. The second explains why there must be a top or a hollow inside a ring on a map (Problem~19). Finding the highest point is the subject of Chapter~5.
+
+\quickq{Does $f(x,y)=1/(x^2+y^2)$ have a highest and a lowest value on the set $1\le x^2+y^2\le4$? And on $0<x^2+y^2\le4$?}
+
+\section{Level surfaces}
+
+\keyidea{A function of three variables has no graph that we can see, since it would need a fourth dimension. But its level surfaces fill space like the layers of an onion.}
+
+The temperature in a room is a function $T(x,y,z)$. All points with $T=20\dg$C form a surface.
+
+\begin{definition}{Level surface}
+The \term{level surface} of a function $f(x,y,z)$ for the value $c$ is the set of all points of the domain with $f(x,y,z)=c$.
+\end{definition}
+
+For $f=x^2+y^2+z^2$ these are spheres around the origin with the radius $\sqrt c$. (For $c=0$ only a point is left, and for $c<0$ nothing.) For $f=x+2y+3z$ they are parallel planes, all perpendicular to $(1,2,3)$. Each graph $z=g(x,y)$ is also a level surface: it is the set with $g(x,y)-z=0$. The other way around it doesn't always work, as the sphere shows.
+
+One function can have level surfaces of quite different shapes.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[surfpic,hide axis,width=5.6cm,view={20}{16},xmin=-2.3,xmax=2.3,ymin=-2.3,ymax=2.3,zmin=-2,zmax=2]
+\addplot3[mesh1,z buffer=sort,domain=-1.4:1.4,y domain=0:360,samples=13,samples y=31]({cosh(x)*cos(y)},{cosh(x)*sin(y)},{sinh(x)});
+\end{axis}
+\begin{axis}[surfpic,hide axis,xshift=50mm,width=5.6cm,view={20}{16},xmin=-2.3,xmax=2.3,ymin=-2.3,ymax=2.3,zmin=-2,zmax=2]
+\addplot3[mesh1,z buffer=sort,domain=-1.9:1.9,y domain=0:360,samples=13,samples y=31]({x*cos(y)},{x*sin(y)},{x});
+\end{axis}
+\begin{axis}[surfpic,hide axis,xshift=100mm,width=5.6cm,view={20}{16},xmin=-2.3,xmax=2.3,ymin=-2.3,ymax=2.3,zmin=-2,zmax=2]
+\addplot3[mesh1,z buffer=sort,domain=0:1.25,y domain=0:360,samples=7,samples y=31]({sinh(x)*cos(y)},{sinh(x)*sin(y)},{-cosh(x)});
+\addplot3[mesh1,z buffer=sort,domain=0:1.25,y domain=0:360,samples=7,samples y=31]({sinh(x)*cos(y)},{sinh(x)*sin(y)},{cosh(x)});
+\end{axis}
+\node[font=\small,align=center,anchor=north]at(2.0,-0.1){$c=1$\\hyperboloid of one sheet};\node[font=\small,align=center,anchor=north]at(7.0,-0.1){$c=0$\\cone};\node[font=\small,align=center,anchor=north]at(12.0,-0.1){$c=-1$\\hyperboloid of two sheets};
+\end{tikzpicture}
+\caption{Level surfaces of $f(x,y,z)=x^2+y^2-z^2$.}\label{fig:92hyp}
+\end{figure}
+
+Surfaces with an equation of degree 2 are called \term[quadric surface]{quadric surfaces}. They are the relatives of the conic sections, and you recognize them by their slices.
+
+\begin{property}{Quadric surfaces}\label{prop:92quad}\index{ellipsoid}\index{hyperboloid}\index{paraboloid}\index{cone!equation}
+Let $X=\frac xa$, $Y=\frac yb$, $Z=\frac zc$ with positive $a,b,c$.
+\begin{center}\small
+\begin{tabular}{@{}L{48mm}L{32mm}L{56mm}@{}}\toprule
+Surface & Equation & Slices\\\midrule
+ellipsoid & $X^2+Y^2+Z^2=1$ & ellipses\\[2pt]
+elliptic paraboloid (bowl) & $z=X^2+Y^2$ & level ellipses, vertical parabolas\\[2pt]
+hyperbolic paraboloid (saddle) & $z=X^2-Y^2$ & level hyperbolas, vertical parabolas\\[2pt]
+hyperboloid of one sheet & $X^2+Y^2-Z^2=1$ & an ellipse at every height\\[2pt]
+hyperboloid of two sheets & $X^2+Y^2-Z^2=-1$ & ellipses only for $|z|>c$\\[2pt]
+cone & $X^2+Y^2-Z^2=0$ & ellipses, and one point for $z=0$\\\bottomrule
+\end{tabular}
+\end{center}
+If one variable is missing in the equation, the surface is a \term{cylinder}: the same curve at every value of the missing variable. $x^2+y^2=1$ in space is a round tube.
+\end{property}
+
+\begin{example}{Name the surface}
+Which surface is $x^2+4y^2-z^2+2z=5$?
+
+\solution
+\step{Complete the square} $-z^2+2z=-(z-1)^2+1$, so $x^2+4y^2-(z-1)^2=4$.
+
+\step{Slice it} At the height $z=k$ you get $x^2+4y^2=4+(k-1)^2$, an ellipse for every $k$. The smallest one is at $z=1$, with the semi-axes 2 and 1.
+
+\step{Name} It is a hyperboloid of one sheet around the vertical line through $(0,0,1)$.
+\end{example}
+
+Everything goes on in the same way beyond three variables. A photo with 100 times 100 gray pixels is a list of 10{,}000 numbers, so it is one point in a space of 10{,}000 dimensions. A program that says how likely it is that the photo shows a cat is a function of 10{,}000 variables. Nobody can draw its graph. Yet a slice is still a curve, the distance is $\sqrt{(x_1-a_1)^2+\dots+(x_n-a_n)^2}$, and with this distance the definitions of limit and continuity and Theorems~\ref{th:92build} and~\ref{th:92great} stay the same.
+
+\quickq{Which level surface of $x^2+y^2-z^2$ contains the point $(1,1,2)$? Is it in one piece or in two?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+graph & The surface $z=f(x,y)$ over the domain $D$.\\[2pt]
+contour map & Level curves $f(x,y)=c$ for equally spaced $c$. Close lines mean steep ground: the slope is the contour interval divided by the distance of the lines.\\[2pt]
+slice & Fix one input. $x^2-y^2$ opens upward in one direction and downward in the other: a saddle.\\[2pt]
+limit & Must be the same on every path. Two different results: no limit. To prove a limit, find a bound $g(r)\to0$ without $\theta$.\\[2pt]
+continuity & Formulas built from the usual functions are continuous where they are defined. On a closed and bounded set there is a highest and a lowest value.\\[2pt]
+level surface & $f(x,y,z)=c$: spheres, planes, quadric surfaces.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $f(x,y)=x^2y-3y$. Find
+\begin{rowparts}\item $f(2,1)$ \item $f(1,2)$ \item $f(x,0)$ \item $f(t,t)$\end{rowparts}\end{problem}
+
+\begin{problem}Describe the domain and sketch it. Does its boundary belong to it?
+\begin{rowparts}\item $\sqrt{y-x^2}$ \item $\ln(4-x^2-y^2)$ \item $\dfrac1{x+y}$ \item $\sqrt{xy}$\end{rowparts}\end{problem}
+
+\begin{problem}Sketch the level curves for the given values.
+\begin{parts}\item $f(x,y)=2x-y$ for $c=0,2,4$ \item $f(x,y)=y-x^2$ for $c=-1,0,1$ \item $f(x,y)=x^2+4y^2$ for $c=4,16$ \item $f(x,y)=xy$ for $c=-1,0,1$\end{parts}\end{problem}
+
+\begin{problem}Use the map in Figure~\ref{fig:92map}, not the profile below it.
+\begin{parts}\item Between which heights does the eastern top lie? \item How often does the path from $A$ to $B$ cross the 500~m line, and how often the 450~m line? \item Is the western top steepest on its west or on its east side?\end{parts}\end{problem}
+
+\begin{problem}Let $f(x,y)=x^2+xy$. Which curves are the slices $y=2$, $y=-2$ and $x=1$? What do you see if you walk along the line $y=-x$?\end{problem}
+
+\begin{problem}Find the limit or show that there is none.
+\begin{rowparts}\item $\displaystyle\lim_{(x,y)\to(1,2)}\frac{x^2y}{x+y}$ \item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{\sin(x^2+y^2)}{x^2+y^2}$ \item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item Two level curves of the same function for different values can cross. \item If $f(x,y)\to0$ along every straight line to the origin, then $f(x,y)\to0$ for $(x,y)\to(0,0)$. \item The level surfaces of $2x-y+3z$ are parallel planes. \item A continuous function on the square $0\le x,y\le1$ has a highest value. \item The sphere $x^2+y^2+z^2=1$ is the graph of a function of $x$ and $y$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A map has the scale $1:50{,}000$ and a contour interval of 20~m.
+\begin{parts}\item On a straight path of 1~cm on the map you climb across 10 gaps between neighboring lines. How steep is it, in percent and in degrees? \item A road may climb at most 8\%. How long, on the map, must each piece of it between neighboring contour lines be? \item On open ground the lines are 2~mm apart. The road goes up there in zigzags. Which angle does it make with the contour lines?\end{parts}\end{problem}
+
+\begin{problem}Use the heights of Figure~\ref{fig:92grid}. Find all points where the 450~m line crosses the edges of the grid, and draw the line. Where does it leave the map?\end{problem}
+
+\begin{problem}Use the table of Example~\ref{ex:92heat}.
+\begin{parts}\item Estimate the heat index at $95\dg$F and 50\% by linear interpolation. (The full table has values of 103 and 108 at 94 and $96\dg$F. Compare.) \item Where does the level curve $H=100$ cross the rows of the table? Estimate the three temperatures. \item Explain (b) in a sentence for a sports club that stops training at a heat index of 100.\end{parts}\end{problem}
+
+\begin{problem}Near the center of a storm the air pressure is $p(x,y)=996+\frac{x^2+4y^2}{10{,}000}$ in hPa, with $x$ and $y$ in km.
+\begin{parts}\item Find the isobars for 1,000 and 1,004~hPa. \item How far apart are they on the $x$-axis and on the $y$-axis? \item Wind is strong where isobars are close. Where on these two axes is it stronger?\end{parts}\end{problem}
+
+\begin{problem}With $x$ hours of work and $y$ ovens a bakery makes $Q(x,y)=4\sqrt{xy}$ trays of bread a day.
+\begin{parts}\item Draw the level curves for $Q=40$ and $Q=80$. What do the points of one curve mean for the bakery? \item What happens to $Q$ if both inputs double, and if only $x$ doubles? \item Describe the slice $y=4$. Does an extra hour help more at $x=9$ or at $x=36$?\end{parts}\end{problem}
+
+\begin{problem}Decide whether there is a limit at $(0,0)$, and prove your answer.
+\begin{rowparts}\item $\dfrac{xy^2}{x^2+y^2}$ \item $\dfrac{xy^3}{x^2+y^6}$ \item $\dfrac{x^2+2y^2}{\sqrt{x^2+y^2}}$ \item $\dfrac{x-y}{x+y}$\end{rowparts}\end{problem}
+
+\begin{problem}Which value at the origin makes the function continuous, if there is one?
+\begin{rowparts}\item $\dfrac{1-\cos\sqrt{x^2+y^2}}{x^2+y^2}$ \item $\dfrac{x^2+2y^2}{x^2+y^2}$ \item $xy\ln(x^2+y^2)$\end{rowparts}\end{problem}
+
+\begin{problem}Describe the level surfaces, and say for which $c$ they exist.
+\begin{rowparts}\item $x^2+y^2$ \item $x+2y-z$ \item $x^2+y^2+4z^2$ \item $z-x^2-y^2$\end{rowparts}\end{problem}
+
+\begin{problem}Name the surface.
+\begin{rowparts}\item $x^2+4y^2+9z^2=36$ \item $z=4y^2-x^2$ \item $x^2-y^2-z^2=1$\end{rowparts}
+\begin{mbrow}[start=4]\item $y=x^2+z^2$ \item $z^2=4$ \item $x^2+y^2-z^2-2x+4z=4$\end{mbrow}\end{problem}
+
+\begin{problem}A small heater stands at the origin. The temperature in $\dg$C at the point $(x,y,z)$ (in m) is $T=18+\frac{12}{1+x^2+y^2+z^2}$.
+\begin{parts}\item Where is it exactly $22\dg$C? \item You walk along the line $(t,1,1)$. What is the highest temperature on your way? \item Does $T$ have a highest and a lowest value in all of space? Why does this not contradict Theorem~\ref{th:92great}?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(Computer.) Python with NumPy and matplotlib draws contour maps with \texttt{contour} and surfaces with \texttt{plot\_surface}. GeoGebra works as well.
+\begin{parts}\item Draw both for $x^3-3xy^2$ on $-1\le x,y\le1$. Which points have the level 0? Why do people call this surface a \emph{monkey saddle}? \item Draw a contour map of $\sin x\cos y$ on $0\le x,y\le10$. Find tops, hollows and passes, and describe the pattern. \item Store the heights of (b) on a grid with the step 1, and draw the contour map from this grid alone. What is lost?\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item Build a hill from clay, or take half a potato with the flat side down. Cut it horizontally every 5~mm and trace the outline of each slice on one sheet of paper. Where are the lines close? \item What would the lines do at a vertical cliff, and at an overhang? \item A contour line for the value $c$ is a closed ring, and it lies with everything inside it in the domain of a continuous function $f$. Suppose $f$ isn't constant inside. Explain with Theorem~\ref{th:92great} why there is a highest or a lowest point inside the ring that isn't on the ring.\end{parts}\end{problem}
+
+\begin{problem}(Computer.) Let $g(x,y)=\dfrac{x^2y}{x^4+y^2}$ as in Example~\ref{ex:92paths}.
+\begin{parts}\item Calculate $g$ at 1{,}000 equally spaced points on the circle with the radius $r$, for $r=0.1$ and $r=0.001$. How many values have $|g|>0.1$? \item Somebody concludes from (a) that the limit is 0. Show that on \emph{every} circle around the origin the highest value is exactly $\frac12$. \item What does this say about finding limits with a computer?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Let $a$ and $b$ be positive numbers. Show that
+\[\frac{|x|^a|y|^b}{x^2+y^2}\]
+has a limit at $(0,0)$ if and only if $a+b>2$.\end{starproblem}
+
+\begin{starproblem}Can one number store two? Show that no continuous function on the whole plane takes different values at any two different points. \emph{Hint}: look at the opposite points on a circle, as in the first example about the equator in Volume~7, Chapter~2. What does this mean for a contour map?\end{starproblem}
+
+\begin{starproblem}The hyperboloid $x^2+y^2-z^2=1$ is curved everywhere, but it contains straight lines.
+\begin{parts}\item Find all lines through $(1,0,0)$ that lie completely in it. \item Show that two such lines pass through each of its points. \item Large cooling towers often have this shape. Why is this useful if you build with straight steel bars?\end{parts}\end{starproblem}
+
+\begin{starproblem}A function $f$ is defined in the plane except at the origin, and $f(tx,ty)=t^kf(x,y)$ for all $t>0$ with a fixed number $k$. (For $k=2$ think of $x^2+3xy$, for $k=0$ of $\frac{xy}{x^2+y^2}$.)
+\begin{parts}\item Show for $k=0$: if $f$ has a limit at the origin, then $f$ is constant. \item Show for $k>0$: if $f$ is continuous, then $f(x,y)\to0$ for $(x,y)\to(0,0)$. \emph{Hint}: use the values on the circle with radius 1.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Tops, passes and hollows.) An island has one closed coastline. All its tops, passes and hollows lie at different heights above the sea, and at each pass exactly two arms of higher ground meet, as in Figure~\ref{fig:92saddle}. Imagine that the island is under water, and that the water level falls slowly, everywhere at the same speed, also in the hollows. At each moment let $L$ be the number of separate pieces of land and $W$ the number of separate waters that are completely enclosed by land.
+\begin{parts}\item How does $L-W$ change when the water passes a top, a pass and the bottom of a hollow? \item Conclude that
+\[\text{tops}-\text{passes}+\text{hollows}=1.\] \item Check it with Figure~\ref{fig:92map}. An island has 5 tops and 2 hollows. How many passes?\end{parts}\end{starproblem}
+\countproblems

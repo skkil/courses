@@ -1,0 +1,495 @@
+\chapter{One Theorem Behind Them All}
+
+\begin{opening}
+Why do the fundamental theorem, Green, Stokes and Gauss all sound like the same sentence?
+\end{opening}
+
+\bigpicture
+
+Because they \emph{are} the same sentence: add up a derivative over a region, and you get the original quantity added up over the edge of the region. For an interval the edge consists of two points. For a flat region or a piece of surface it is a closed curve, and for a solid it is a closed surface. The reason is the same each time. Cut the region into small cells. For one small cell the statement is the meaning of the derivative, and when you put the cells together, everything on the inner walls cancels.
+
+The four theorems still \emph{look} different, with a gradient, two kinds of curl, a divergence, $\vc T$, $\vc n$, $ds$ and $dS$. A better notation removes the differences. The things under the integral signs are called \emph{differential forms}. A form reads a small step, a small parallelogram or a small box and gives a number. There is one way to multiply forms, one way to differentiate them, written $d$, and all the theorems become
+\[\int_{\partial M}\omega=\int_Md\omega,\]
+where $\partial M$ is the boundary of $M$. This chapter is a first look, with small calculations.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\tikzset{fb/.style={mapbox,text width=25mm,minimum height=17mm}}
+\foreach\x/\n/\t in{-5.85/a/{\textbf{0-form}\\a function $f$},-1.95/b/{\textbf{1-form}\\reads a step},1.95/c/{\textbf{2-form}\\reads a small parallelogram},5.85/e/{\textbf{3-form}\\reads a small box}}\node[fb,fill=mbtint](\n)at(\x,0){\t};
+\foreach\x/\n/\t in{-5.85/A/{\textbf{points}},-1.95/B/{\textbf{curves}},1.95/C/{\textbf{surfaces}},5.85/E/{\textbf{solids}}}\node[fb,minimum height=9mm](\n)at(\x,-2.6){\t};
+\foreach\p/\q/\l in{a/b/gradient,b/c/curl,c/e/divergence}{\draw[maparrow](\p)--node[above,black]{$d$}(\q);}
+\node[font=\footnotesize]at(-3.9,1.05){gradient};\node[font=\footnotesize]at(0,1.05){curl};\node[font=\footnotesize]at(3.9,1.05){divergence};
+\foreach\p/\q in{B/A,C/B,E/C}\draw[maparrow](\p)--node[below,black]{$\partial$}(\q);
+\foreach\p/\q in{a/A,b/B,c/C,e/E}\draw[helper](\p)--node[fill=white,text=black,font=\footnotesize,inner sep=1.5pt]{integrate over}(\q);
+\end{tikzpicture}
+\caption{Four kinds of forms and the four kinds of sets that they are integrated over. The derivative $d$ goes one step up, and the boundary $\partial$ one step down.}\label{fig:913map}
+\end{figure}
+
+\section{Things you integrate over curves and surfaces}
+
+\keyidea{A 1-form takes a small step and gives a number. A 2-form takes a small parallelogram and gives a number. To integrate a form, cut the curve or surface into such pieces, read each one, and add.}
+
+In Chapter~9 you wrote work as $\int_CP\,dx+Q\,dy+R\,dz$. From now on $dx$ is an instrument that reads one component of a step $\vc h=(h_1,h_2,h_3)$: $dx(\vc h)=h_1$, $dy(\vc h)=h_2$ and $dz(\vc h)=h_3$.
+
+\begin{definition}{1-form}\label{def:913one}
+A \term[differential form]{1-form} on a region of space is an expression
+\[\omega=P\,dx+Q\,dy+R\,dz,\]
+where $P$, $Q$, $R$ are functions on the region. At the point $\vc p$ it reads a step $\vc h$ as
+\[\omega_{\vc p}(\vc h)=P(\vc p)\,h_1+Q(\vc p)\,h_2+R(\vc p)\,h_3.\]
+A \term[differential form]{0-form} is a function $f$. In the plane, leave out $z$.
+\end{definition}
+
+For a field $\vc F=(P,Q,R)$ we call this form $\alpha_{\vc F}$. It reads $\vc F\cdot\vc h$, the work for a short step. The total differential $df$ of Chapter~3 is a 1-form too. It reads $\nabla f\cdot\vc h$.
+
+For surfaces we need an instrument that reads two steps $\vc a$ and $\vc b$ at once, the sides of a small parallelogram. Look at its shadow on the $xy$-plane when the Sun stands straight above. The area of the shadow, with a sign, is what $dx\wedge dy$ reads (say ``$dx$ wedge $dy$'').
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[yscale=0.85,xscale=0.95]
+\foreach\x in{0,...,4}\draw[mbmid,line width=0.8pt](\x,-0.2)--(\x,2.8);
+\foreach\x in{0,...,4}\node[anchor=north,font=\scriptsize]at(\x,-0.2){$x=\x$};
+\draw[-latex,line width=1.5pt,mbblue](0.5,0.6)--(3.5,2.4);\node[fill=white,inner sep=1pt]at(1.55,1.75){$\vc h$};
+\draw[helper](0.5,0.6)--(3.5,0.6)--(3.5,2.4);\node[fill=white,inner sep=1.5pt]at(2.5,0.6){$dx(\vc h)=3$};\node[dot]at(0.5,0.6){};
+\end{scope}
+\begin{scope}[xshift=7.6cm,yshift=1.05cm,x={(-0.5cm,-0.4cm)},y={(0.88cm,-0.08cm)},z={(0cm,0.8cm)}]
+\draw[-latex](0,0,0)--(2.6,0,0)node[anchor=east]{$x$};\draw[-latex](0,0,0)--(0,5,0)node[anchor=west]{$y$};\draw[-latex](0,0,0)--(0,0,2.7)node[anchor=east]{$z$};
+\coordinate(p)at(0.2,1.3,1.9);\coordinate(pa)at(2.4,1.6,1.8);\coordinate(pb)at(-0.1,3.8,2.7);\coordinate(pab)at(2.1,4.1,2.6);
+\coordinate(q)at(0.2,1.3,0);\coordinate(qa)at(2.4,1.6,0);\coordinate(qb)at(-0.1,3.8,0);\coordinate(qab)at(2.1,4.1,0);
+\fill[black!18](q)--(qa)--(qab)--(qb)--cycle;\draw[black!60](q)--(qa)--(qab)--(qb)--cycle;
+\foreach\u/\v in{p/q,pa/qa,pb/qb,pab/qab}\draw[helper](\u)--(\v);
+\fill[mbtint](p)--(pa)--(pab)--(pb)--cycle;\draw[main](p)--(pa)--(pab)--(pb)--cycle;
+\draw[-latex,line width=1.5pt,mbblue](p)--(pa)node[pos=0.5,anchor=north west,inner sep=1pt]{$\vc a$};\draw[-latex,line width=1.5pt,mbblue](p)--(pb)node[midway,anchor=south]{$\vc b$};
+\node[font=\footnotesize]at($(q)!0.5!(qab)$){$dx\wedge dy$};
+\end{scope}
+\end{tikzpicture}
+\caption{$dx$ reads the $x$-part of a step, and $dx\wedge dy$ the signed area of a shadow.}\label{fig:913read}
+\end{figure}
+
+\begin{definition}{2-form and 3-form}\label{def:913two}
+The basic 2-forms read the sides $\vc a$, $\vc b$ of a parallelogram as
+\[dy\wedge dz\,(\vc a,\vc b)=a_2b_3-a_3b_2,\quad dz\wedge dx\,(\vc a,\vc b)=a_3b_1-a_1b_3,\quad dx\wedge dy\,(\vc a,\vc b)=a_1b_2-a_2b_1.\]
+A \term[differential form]{2-form} is $\beta=P\,dy\wedge dz+Q\,dz\wedge dx+R\,dx\wedge dy$ with functions $P$, $Q$, $R$. A \term[differential form]{3-form} is $f\,dx\wedge dy\wedge dz$, where $dx\wedge dy\wedge dz$ reads three edges of a slanted box as its signed volume $(\vc a\times\vc b)\cdot\vc c$.
+\end{definition}
+
+The three numbers in the definition are the components of $\vc a\times\vc b$. So the 2-form $\beta_{\vc F}$ with the coefficients of a field $\vc F=(P,Q,R)$ reads $\vc F\cdot(\vc a\times\vc b)$, the flux through the parallelogram. Swap $\vc a$ and $\vc b$, and the sign changes. So the order of the two sides says which side of the surface is meant.
+
+\begin{example}{Reading forms}\label{ex:913read}
+(a) What does $\omega=-y\,dx+x\,dy$ read for the step $\vc h=(0.2,\,0.1)$ at the point $(3,1)$? (b) What does $\beta=2\,dy\wedge dz+z\,dx\wedge dy$ read at $(1,0,5)$ for $\vc a=(1,2,0)$ and $\vc b=(0,1,3)$?
+
+\solution
+\step{(a) Step} $-1\cdot0.2+3\cdot0.1=0.1$.
+
+\step{(b) Parallelogram} $dy\wedge dz$ reads $2\cdot3-0\cdot1=6$, and $dx\wedge dy$ reads $1\cdot1-2\cdot0=1$. Together $2\cdot6+5\cdot1=17$.
+\end{example}
+
+\begin{definition}{Integrals of forms}\index{integral!of a form}
+Let $C$ be a curve $\vc r(t)$, $a\le t\le b$, and $S$ a surface $\vc r(u,v)$ with $(u,v)$ in $D$. Then
+\[\int_C\omega=\int_a^b\omega_{\vc r(t)}\bigl(\vc r'(t)\bigr)\,dt,\qquad\int_S\beta=\iint_D\beta_{\vc r(u,v)}\bigl(\vc r_u,\vc r_v\bigr)\,du\,dv.\]
+For a solid $E$ with its usual orientation, $\int_Ef\,dx\wedge dy\wedge dz=\iiint_Ef\,dV$, and for a flat region with the counterclockwise orientation $\int_Df\,dx\wedge dy=\iint_Df\,dA$. A curve from $A$ to $B$ has the end points $B$ (with $+$) and $A$ (with $-$), and the ``integral'' of a function $f$ over them is $f(B)-f(A)$.
+\end{definition}
+
+You know these integrals: $\int_C\alpha_{\vc F}=\int_C\vc F\cdot d\vc r$ and $\int_S\beta_{\vc F}=\iint_S\vc F\cdot\vc n\,dS$, where $\vc n$ points along $\vc r_u\times\vc r_v$. A form needs no unit tangent, no unit normal and no square roots.
+
+\quickq{What does $dx\wedge dy$ read for $\vc a=(3,1)$, $\vc b=(1,2)$ in the plane? And for $\vc b$ first and then $\vc a$?}
+
+\section{The wedge product}
+
+\keyidea{Forms are multiplied like polynomials, with one extra rule: swapping two neighbors among $dx$, $dy$, $dz$ changes the sign. So $dx\wedge dx=0$. The Jacobian comes out by itself.}
+
+\begin{definition}{Wedge product of 1-forms}
+The \term{wedge product} of two 1-forms $\alpha$ and $\beta$ is the 2-form that reads
+\[(\alpha\wedge\beta)(\vc a,\vc b)=\alpha(\vc a)\,\beta(\vc b)-\alpha(\vc b)\,\beta(\vc a).\]
+\end{definition}
+
+For $\alpha=dx$ and $\beta=dy$ this is $a_1b_2-b_1a_2$, as before. Exchange $\alpha$ and $\beta$, and the sign changes. This is the first of the following rules.
+
+\begin{property}{Calculating with wedges}\index{wedge product!rules}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $dy\wedge dx=-dx\wedge dy$, and the same for the other pairs. $dx\wedge dx=dy\wedge dy=dz\wedge dz=0$.
+\item Brackets are multiplied out as usual, and functions may be moved to the front.
+\item Longer products don't depend on how you group them: $(\alpha\wedge\beta)\wedge\gamma=\alpha\wedge(\beta\wedge\gamma)$.
+\end{itemize}
+\end{property}
+
+Volume~24, Chapter~9 defines longer products and proves the last line. In space every product of four of the letters $dx$, $dy$, $dz$ is 0, because one of them appears twice.
+
+\begin{example}{Polar coordinates again}\label{ex:913polar}
+Express $dx\wedge dy$ by $dr$ and $d\theta$.
+
+\solution
+\step{Differentials} $x=r\cos\theta$ gives $dx=\cos\theta\,dr-r\sin\theta\,d\theta$, and $y=r\sin\theta$ gives $dy=\sin\theta\,dr+r\cos\theta\,d\theta$.
+
+\step{Multiply} The terms with $dr\wedge dr$ and $d\theta\wedge d\theta$ are 0. So
+\[dx\wedge dy=r\cos^2\theta\,dr\wedge d\theta-r\sin^2\theta\,d\theta\wedge dr=r(\cos^2\theta+\sin^2\theta)\,dr\wedge d\theta=r\,dr\wedge d\theta.\]
+\end{example}
+
+In Chapter~6 the factor $r$ came from a picture. In the same way $x(u,v)$ and $y(u,v)$ give
+\[dx\wedge dy=(x_u\,du+x_v\,dv)\wedge(y_u\,du+y_v\,dv)=(x_uy_v-x_vy_u)\,du\wedge dv=\frac{\partial(x,y)}{\partial(u,v)}\,du\wedge dv,\]
+the Jacobian of Chapter~8.\index{Jacobian!from the wedge product} Its sign is kept, and it tells you whether the new coordinates turn the plane over.
+
+To integrate a form over a surface, put the surface into the form and multiply out.
+
+\begin{example}{Flux without a normal vector}\label{ex:913flux}
+Find the flux of $\vc F=(x,y,0)$ upward through the dome $z=4-x^2-y^2$, $z\ge0$.
+
+\solution
+\step{The form} $\beta=x\,dy\wedge dz+y\,dz\wedge dx$.
+
+\step{Put in the surface} $dz=-2x\,dx-2y\,dy$. So $dy\wedge dz=-2x\,dy\wedge dx=2x\,dx\wedge dy$, and $dz\wedge dx=-2y\,dy\wedge dx=2y\,dx\wedge dy$.
+
+\step{Integrate} $\beta=2(x^2+y^2)\,dx\wedge dy$ over the disk with radius 2. The order $x$, $y$ belongs to the upper side. In polar coordinates $\displaystyle\int_0^{2\pi}\!\!\int_0^22r^2\cdot r\,dr\,d\theta=2\pi\cdot8=16\pi$.
+
+\checkit By the divergence theorem, with $\nabla\cdot\vc F=2$ and the volume $8\pi$ under the dome: $16\pi$. Nothing flows through the floor.
+\end{example}
+
+\begin{theorem}{Wedge, cross and dot}\index{cross product!as a wedge product}
+For vector fields $\vc F$ and $\vc G$ in space,
+\[\alpha_{\vc F}\wedge\alpha_{\vc G}=\beta_{\vc F\times\vc G},\qquad\alpha_{\vc F}\wedge\beta_{\vc G}=(\vc F\cdot\vc G)\,dx\wedge dy\wedge dz.\]
+\end{theorem}
+\begin{proof}
+Multiply out. In the first product, $dx\wedge dy$ gets $F_1G_2-F_2G_1$, the third component of $\vc F\times\vc G$, and the others follow in the same way. In the second, only products with three different letters survive, and $dx\wedge dy\wedge dz=dy\wedge dz\wedge dx=dz\wedge dx\wedge dy$, because each step to the next needs two swaps.
+\end{proof}
+
+\begin{mistake}
+Mixing up $dx\wedge dy$ with the $dx\,dy$ of a double integral. In $\iint f\,dx\,dy$ the order only says which integral you do first, and areas count as positive. In $\int f\,dx\wedge dy$ the order is the orientation, and $dy\wedge dx=-dx\wedge dy$. First bring the form to the order that fits the orientation. Then write $dx\,dy$ and calculate.
+\end{mistake}
+
+\quickq{Multiply out $(2\,dx+3\,dy)\wedge(dx-dy)$.}
+
+\section{One derivative for all}
+
+\keyidea{To differentiate a form, take the total differential of each coefficient and wedge it on from the left. For 0-, 1- and 2-forms this gives gradient, curl and divergence.}
+
+\begin{definition}{Exterior derivative}\label{def:913d}
+For a function, $df=f_x\,dx+f_y\,dy+f_z\,dz$. For other forms with differentiable coefficients, the \term{exterior derivative} $d\omega$ is found term by term:
+\[d(P\,dx+Q\,dy+R\,dz)=dP\wedge dx+dQ\wedge dy+dR\wedge dz,\]
+\[d(P\,dy\wedge dz+Q\,dz\wedge dx+R\,dx\wedge dy)=dP\wedge dy\wedge dz+dQ\wedge dz\wedge dx+dR\wedge dx\wedge dy.\]
+It turns a $k$-form into a $(k+1)$-form. The derivative of a 3-form in space is 0.
+\end{definition}
+
+\begin{example}{In the plane}\label{ex:913d}
+Find $d\omega$ for $\omega=P\,dx+Q\,dy$ in the plane, and for $\omega=x^2y\,dx+xy^3\,dy$.
+
+\solution
+\step{In general} $d\omega=(P_x\,dx+P_y\,dy)\wedge dx+(Q_x\,dx+Q_y\,dy)\wedge dy$. Two terms vanish, and $P_y\,dy\wedge dx=-P_y\,dx\wedge dy$. So $d\omega=(Q_x-P_y)\,dx\wedge dy$.
+
+\step{The example} $d\omega=(y^3-x^2)\,dx\wedge dy$.
+\end{example}
+
+The bracket $Q_x-P_y$ is the one in Green's theorem.
+
+\begin{theorem}{Three derivatives in one}\index{gradient!as an exterior derivative}\index{curl!as an exterior derivative}\index{divergence!as an exterior derivative}
+For a function $f$ and a vector field $\vc F$ in space with differentiable components,
+\[df=\alpha_{\nabla f},\qquad d\alpha_{\vc F}=\beta_{\nabla\times\vc F},\qquad d\beta_{\vc F}=(\nabla\cdot\vc F)\,dx\wedge dy\wedge dz.\]
+\end{theorem}
+\begin{proof}
+The first is the definition. For the second, collect the terms with $dx\wedge dy$ in $dP\wedge dx+dQ\wedge dy+dR\wedge dz$. As in Example~\ref{ex:913d}, they give $Q_x-P_y$, the third component of the curl. The other two pairs work in the same way: $R_y-Q_z$ belongs to $dy\wedge dz$ and $P_z-R_x$ to $dz\wedge dx$. For the third, $dP\wedge dy\wedge dz=P_x\,dx\wedge dy\wedge dz$, since the other terms repeat a letter. The next two terms give $Q_y$ and $R_z$.
+\end{proof}
+
+What does $d\omega$ mean? Take a tiny parallelogram and integrate a 1-form once around it.
+
+\begin{property}{What $d\omega$ reads}\label{prop:913loop}
+Let $\omega$ be a 1-form whose coefficients have continuous partial derivatives, and let $L_s$ be the parallelogram at $\vc p$ with the sides $s\vc a$ and $s\vc b$, walked along $\vc a$ first. Then
+\[d\omega_{\vc p}(\vc a,\vc b)=\lim_{s\to0}\frac1{s^2}\oint_{L_s}\omega.\]
+\end{property}
+\begin{proof}
+Take $\omega=P\,dx$; the other terms are alike. Look at Figure~\ref{fig:913loop}. On the two sides along $\vc b$ you walk in opposite directions, and $dx$ reads $s\,b_1$ in total on each. The coefficient $P$ on the far side is larger by about $dP(s\vc a)$. So these two sides leave $s^2\,dP(\vc a)\,b_1$, up to an error that is small compared with $s^2$. The two sides along $\vc a$ leave $-s^2\,dP(\vc b)\,a_1$. The sum is $s^2\bigl(dP(\vc a)\,dx(\vc b)-dP(\vc b)\,dx(\vc a)\bigr)=s^2\,(dP\wedge dx)(\vc a,\vc b)$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,decoration={markings,mark=at position 0.55 with{\arrow{Latex[length=2.4mm]}}}]
+\coordinate(p)at(0,0);\coordinate(a)at(3.6,0.5);\coordinate(b)at(0.9,2.1);\coordinate(c)at(4.5,2.6);
+\fill[mbtint](p)--(a)--(c)--(b)--cycle;
+\foreach\u/\v in{p/a,a/c,c/b,b/p}\draw[main,line width=1.2pt,postaction={decorate}](\u)--(\v);
+\node[dot]at(p){};\node[anchor=north east,inner sep=2pt]at(p){$\vc p$};
+\node[anchor=north]at(1.9,0.1){$+\,\omega_{\vc p}(s\vc a)$};\node[anchor=west]at(4.2,1.45){$+\,\omega_{\vc p+s\vc a}(s\vc b)$};
+\node[anchor=south]at(2.6,2.45){$-\,\omega_{\vc p+s\vc b}(s\vc a)$};\node[anchor=east]at(0.3,1.15){$-\,\omega_{\vc p}(s\vc b)$};
+\node at(2.25,1.3){$s^2\,d\omega(\vc a,\vc b)$};
+\end{tikzpicture}
+\caption{Once around a small parallelogram. Opposite sides almost cancel, and what remains is $d\omega$.}\label{fig:913loop}
+\end{figure}
+
+In the same way, the derivative of a 2-form reads the outflow through the six faces of a small box. And $df(\vc h)$ is, to first order, $f$ at the end of the step minus $f$ at its start. So $d\omega$ on a small cell is always $\omega$ added up over the edge of the cell. Section~5 uses this.
+
+\begin{property}{Product rule}\index{product rule!for forms}
+$d(f\omega)=df\wedge\omega+f\,d\omega$ for a function $f$. If $\alpha$ is a $k$-form, then $d(\alpha\wedge\beta)=d\alpha\wedge\beta+(-1)^k\,\alpha\wedge d\beta$.
+\end{property}
+
+The sign appears because $d$ has to move past the $k$ letters of $\alpha$. Problem~22 checks one case.
+
+\quickq{Find $d(xz\,dy)$ and $d(xy\,dy\wedge dz)$.}
+
+\section{The boundary of a boundary}
+
+\keyidea{A boundary has no boundary. The matching fact for forms is that $d$ twice gives 0. It contains both rules $\nabla\times\nabla f=\vc0$ and $\nabla\cdot(\nabla\times\vc F)=0$.}
+
+The boundary $\partial M$ gets its direction from $M$, always by the rules of Chapters~9 to 12:
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item a curve from $A$ to $B$: the end point $B$ counts $+$, the starting point $A$ counts $-$;
+\item a flat region: walk with the region on your left;
+\item a surface with a chosen normal $\vc n$: walk upright along $\vc n$, with the surface on your left;
+\item a solid: the closed surface with the normal pointing outward.
+\end{itemize}
+
+The boundary of a disk is a circle, which has no end points. The boundary of a ball is a sphere, which has no edge. Figure~\ref{fig:913bb} shows that corners don't spoil this.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,decoration={markings,mark=at position 0.56 with{\arrow{Latex[length=2.4mm]}}}]
+\begin{scope}
+\fill[mbtint](0,0)rectangle(2.6,2.6);
+\foreach\u/\v in{{0,0}/{2.6,0},{2.6,0}/{2.6,2.6},{2.6,2.6}/{0,2.6},{0,2.6}/{0,0}}\draw[main,line width=1.2pt,postaction={decorate}](\u)--(\v);
+\foreach\x/\y/\ax/\ay in{0/0/-1/-1,2.6/0/1/-1,2.6/2.6/1/1,0/2.6/-1/1}{\node[dot]at(\x,\y){};\node at(\x+0.42*\ax,\y+0.3*\ay){$+\;-$};}
+\end{scope}
+\begin{scope}[xshift=6.6cm,x={(1cm,0cm)},y={(0.45cm,0.32cm)},z={(0cm,1cm)}]
+\coordinate(a)at(0,0,0);\coordinate(b)at(2.4,0,0);\coordinate(c)at(2.4,2.4,0);\coordinate(e)at(0,0,2.4);\coordinate(f)at(2.4,0,2.4);\coordinate(g)at(2.4,2.4,2.4);\coordinate(h)at(0,2.4,2.4);
+\fill[mbtint](a)--(b)--(f)--(e)--cycle;\fill[mbmid!45](b)--(c)--(g)--(f)--cycle;\fill[mbtint!40](e)--(f)--(g)--(h)--cycle;
+\draw[main](a)--(b)--(c)--(g)--(h)--(e)--cycle(e)--(f)--(g)(b)--(f);
+\begin{scope}[line width=1.1pt,black!75]
+\draw[postaction={decorate}](0.25,0,0.25)--(2.15,0,0.25);\draw[postaction={decorate}](2.15,0,0.25)--(2.15,0,2.15);\draw[postaction={decorate}](2.15,0,2.15)--(0.25,0,2.15);\draw[postaction={decorate}](0.25,0,2.15)--(0.25,0,0.25);
+\draw[postaction={decorate}](2.4,0.4,0.25)--(2.4,2.0,0.25);\draw[postaction={decorate}](2.4,2.0,0.25)--(2.4,2.0,2.15);\draw[postaction={decorate}](2.4,2.0,2.15)--(2.4,0.4,2.15);\draw[postaction={decorate}](2.4,0.4,2.15)--(2.4,0.4,0.25);
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{Left: each corner of the square is the end of one side ($+$) and the start of the next ($-$). Right: each edge of the cube belongs to two faces, which use it in opposite directions.}\label{fig:913bb}
+\end{figure}
+
+\begin{theorem}{The boundary of a boundary is empty}\label{thm:913bb}\index{boundary!of a boundary}
+Let $M$ be a surface or a solid with an oriented boundary $\partial M$ made of finitely many smooth pieces. Then $\partial(\partial M)=0$: in the sum of the oriented boundaries of all the pieces everything cancels.
+\end{theorem}
+\begin{proof}
+Let the pieces of $\partial M$ be sides or faces. For a surface, each closed boundary curve enters and leaves each of its corners once. For a solid, each edge lies between two neighboring faces, and since both normals point outward, the two faces run along it in opposite directions.
+\end{proof}
+
+\begin{theorem}{$d$ twice is 0}\label{thm:913dd}
+If the coefficients of $\omega$ have continuous second partial derivatives, then $d(d\omega)=0$.
+\end{theorem}
+\begin{proof}
+For a function $f$ the coefficient of $dx\wedge dy$ in $d(f_x\,dx+f_y\,dy+f_z\,dz)$ is $f_{yx}-f_{xy}=0$, because the order of the partial derivatives doesn't matter (Chapter~3). The other pairs are alike. For $\omega=P\,dx$, the product rule gives $d(dP\wedge dx)=d(dP)\wedge dx-dP\wedge d(dx)$. The first part is 0 by what we have just shown, and $d(dx)=0$, because the coefficient of $dx$ is the constant 1.
+\end{proof}
+
+In vector language $d(df)=0$ says $\nabla\times\nabla f=\vc0$, and $d(d\alpha_{\vc F})=0$ says $\nabla\cdot(\nabla\times\vc F)=0$. These are the two identities of Chapter~12.
+
+\begin{definition}{Closed and exact forms}
+A form $\omega$ is \term[closed form]{closed} if $d\omega=0$. It is \term[exact form]{exact} on a region if $\omega=d\eta$ for some form $\eta$ on the whole region.
+\end{definition}
+
+Every exact form is closed, by the theorem (if the second derivatives are continuous). The other way around, a closed 1-, 2- or 3-form is exact on a box, a ball or the whole space. Volume~54, Chapter~8 studies this question. For 1-forms in the plane it is Problem~21 of Chapter~9. On a region with holes it can fail. The form $\frac{-y\,dx+x\,dy}{x^2+y^2}$ is closed on the plane without the origin, but its integral around the unit circle is $2\pi$ and not 0.
+
+\begin{example}{Heat is not the change of anything}\label{ex:913heat}\index{heat!as a 1-form}\index{entropy}
+The state of 1~mole of an ideal gas is given by its temperature $T$ and its volume $V$. To warm it by $dT$ and expand it by $dV$ (slowly), you must supply the heat $\delta Q=C\,dT+p\,dV$, with a constant $C$ and the pressure $p=\frac{RT}V$. Is $\delta Q=dQ$ for some function $Q(T,V)$, the ``heat in the gas''?
+
+\solution
+\step{Differentiate} $dp=\dfrac RV\,dT-\dfrac{RT}{V^2}\,dV$, so $d(\delta Q)=dC\wedge dT+dp\wedge dV=\dfrac RV\,dT\wedge dV$.
+
+\step{Conclude} This isn't 0, so $\delta Q$ isn't closed and can't be $d$ of a function. The heat that goes in depends on the path. That is why it is written with $\delta$.
+
+\step{Divide by the temperature} $\dfrac{\delta Q}T=\dfrac CT\,dT+\dfrac RV\,dV=d\bigl(C\ln T+R\ln V\bigr)$: exact.
+\end{example}
+
+The function $S=C\ln T+R\ln V$ is the \emph{entropy} of the gas, up to a constant. In Volume~17, Chapter~4 it becomes one of the main quantities of physics. The first law of thermodynamics says that $\delta Q-p\,dV$ is exact. It is the change $dU$ of the energy.
+
+\quickq{Is $\omega=y\,dx+x\,dy+z\,dz$ closed? Is it exact? And $y\,dx-x\,dy$?}
+
+\section{Stokes in one line}
+
+\keyidea{Integrate $d\omega$ over $M$, and you get the integral of $\omega$ over the boundary of $M$. All the theorems of this volume about edges are cases of this.}
+
+\begin{theorem}{The general Stokes theorem}\index{Stokes' theorem!general form}\label{thm:913stokes}
+Let $M$ be an oriented curve, surface or solid. It is closed and bounded and made of finitely many smooth pieces, and $\partial M$ has the orientation that comes from $M$. Let $\omega$ be a form with continuous partial derivatives on an open region that contains $M$. If $M$ has the dimension $k$ and $\omega$ is a $(k-1)$-form, then
+\[\int_{\partial M}\omega=\int_Md\omega.\]
+If $M$ has no boundary (a loop, a sphere), the left side is 0.
+\end{theorem}
+\begin{proof}[Why it works]
+Cut $M$ into small cells. For one cell, the integral of $d\omega$ is nearly $\omega$ added up over the edge of the cell. This is what $d\omega$ means (Section~3). Add over all cells. Every inner wall belongs to two cells, which use it in opposite directions, so its two shares cancel. Only the outer walls are left, and they make up $\partial M$. The error in one cell is small compared with the size of the cell, so the sum of the errors tends to 0 as the cells shrink. The full proof, in any dimension, is in Volume~54, Chapter~7. For curves, surfaces and solids you have the proofs of Volume~7 and of Chapters~9, 10 and 12.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\fill[mbtint](0,0)rectangle(4.5,3);
+\foreach\i in{0,1,2}\foreach\j in{0,1}{\begin{scope}[shift={(1.5*\i,1.5*\j)}]\draw[mbmid](0,0)rectangle(1.5,1.5);\draw[-latex,black!70,line width=0.9pt](0.2,0.2)--(1.3,0.2);\draw[-latex,black!70,line width=0.9pt](1.3,0.2)--(1.3,1.3);\draw[-latex,black!70,line width=0.9pt](1.3,1.3)--(0.2,1.3);\draw[-latex,black!70,line width=0.9pt](0.2,1.3)--(0.2,0.2);\node at(0.75,0.75){$d\omega$};\end{scope}}
+\node[anchor=north]at(2.25,-0.15){$d\omega$ on all cells};
+\end{scope}
+\node at(5.65,1.5){\Large$=$};
+\begin{scope}[xshift=6.8cm]
+\fill[mbtint!50](0,0)rectangle(4.5,3);
+\foreach\u/\v in{{0,0}/{4.5,0},{4.5,0}/{4.5,3},{4.5,3}/{0,3},{0,3}/{0,0}}\draw[main,line width=1.5pt,-{Latex[length=3mm]}](\u)--(\v);
+\node at(2.25,0.35){$\omega$};\node at(2.25,2.65){$\omega$};\node at(0.35,1.5){$\omega$};\node at(4.15,1.5){$\omega$};
+\node[anchor=north]at(2.25,-0.15){$\omega$ on the outer edge};
+\end{scope}
+\end{tikzpicture}
+\caption{Along every inner wall the arrows run both ways and cancel.}\label{fig:913cells}
+\end{figure}
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}L{27mm}L{24mm}L{60mm}L{32mm}@{}}\toprule
+$M$ & $\omega$ & $\int_{\partial M}\omega=\int_Md\omega$ says & Where\\\midrule
+interval $[a,b]$ & $f$ & $f(b)-f(a)=\int_a^bf'(x)\,dx$ & Vol.~7, Chapter~10\\[2pt]
+curve $A$ to $B$ & $f$ & $f(B)-f(A)=\int_C\nabla f\cdot d\vc r$ & Chapter~9\\[2pt]
+flat region $D$ & $P\,dx+Q\,dy$ & $\oint_{\partial D}P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA$ & Green (Chapter~10)\\[2pt]
+surface $S$ & $\alpha_{\vc F}$ & $\oint_{\partial S}\vc F\cdot d\vc r=\iint_S(\nabla\times\vc F)\cdot\vc n\,dS$ & Stokes (Chapter~12)\\[2pt]
+solid $E$ & $\beta_{\vc F}$ & $\iint_{\partial E}\vc F\cdot\vc n\,dS=\iiint_E\nabla\cdot\vc F\,dV$ & Gauss (Chapter~12)\\\bottomrule
+\end{tabular}
+\caption{One line, five theorems. The first two are the fundamental theorems.}\label{tab:913all}
+\end{table}
+
+Table~\ref{tab:913all} lists the cases. To use the theorem, look for a form $\omega$ whose $d\omega$ is what you want to add up, and which is easy on the boundary.
+
+\begin{example}{The volume of every cone}\label{ex:913cone}
+A cone has its tip at the origin and a flat base of area $A$, of any shape, in the plane $z=H$ with $H>0$. Find its volume.
+
+\solution
+\step{A good form} $\omega=x\,dy\wedge dz+y\,dz\wedge dx+z\,dx\wedge dy$ has $d\omega=3\,dx\wedge dy\wedge dz$. So the volume is $\frac13\int_{\partial M}\omega$.
+
+\step{The slanted side} $\omega$ is the 2-form of the field $\vc r=(x,y,z)$. On the slanted side $\vc r$ runs along the surface, because every line from the tip stays in it. So nothing flows through, and $\omega$ reads 0.
+
+\step{The base} There $dz=0$ and $z=H$, so $\omega=H\,dx\wedge dy$. The outside is above, which fits the order $x$, $y$. The integral is $HA$.
+
+\step{Result} The volume is $\frac13AH$.
+
+\checkit For a circle with radius $R$ this is $\frac13\pi R^2H$, and for a square with side $s$ it is $\frac13s^2H$, the pyramid.
+\end{example}
+
+The two facts of the last section belong together. Use the theorem twice: $\int_Md(d\omega)=\int_{\partial M}d\omega=\int_{\partial(\partial M)}\omega=0$, because $\partial(\partial M)$ is empty.
+
+\quickq{Let $\omega=x\,dy$ and let $D$ be a flat region with its boundary walked counterclockwise. What does the theorem say?}
+
+\section{Where this leads}
+
+\keyidea{Forms use no lengths and no angles, and no special coordinates. So the same line works on curved surfaces, in four-dimensional spacetime and in spaces of any dimension.}
+
+The curl of Chapter~12, which is a vector, works only in three dimensions, by a coincidence. There are three basic 1-forms and also three basic 2-forms, so both can be written as vectors. With $n$ coordinates a basic $k$-form is a choice of $k$ of the $n$ letters, and there are $\binom nk$ of them (Table~\ref{tab:913count}).
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+ & 0-forms & 1-forms & 2-forms & 3-forms & 4-forms\\\midrule
+line & 1 & 1\\
+plane & 1 & 2 & 1\\
+space & 1 & 3 & 3 & 1\\
+spacetime & 1 & 4 & 6 & 4 & 1\\\bottomrule
+\end{tabular}
+\caption{How many basic forms there are. The numbers are those of Pascal's triangle.}\label{tab:913count}
+\end{table}
+
+In spacetime, with the coordinates $t,x,y,z$, a 2-form has six coefficients. So it has room for two vector fields, and electricity and magnetism fit into it.
+
+\begin{example}{Two of Maxwell's equations at once}\label{ex:913maxwell}\index{Maxwell's equations!with forms}
+Put the electric field $\vc E$ and the magnetic field $\vc B$, which depend on $t,x,y,z$, into one 2-form: $F=\alpha_{\vc E}\wedge dt+\beta_{\vc B}$. What does $dF=0$ say?
+
+\solution
+\step{The electric part} In $d(\alpha_{\vc E}\wedge dt)=d\alpha_{\vc E}\wedge dt$ the derivatives by $t$ drop out, because $dt\wedge dt=0$. What is left is $\beta_{\nabla\times\vc E}\wedge dt$.
+
+\step{The magnetic part} The derivatives by $x$, $y$, $z$ give $(\nabla\cdot\vc B)\,dx\wedge dy\wedge dz$. The derivative by $t$ gives $dt\wedge\beta_{\partial\vc B/\partial t}=\beta_{\partial\vc B/\partial t}\wedge dt$, since $dt$ moves past two letters.
+
+\step{Together} $dF=0$ exactly if
+\[\nabla\cdot\vc B=0\qquad\text{and}\qquad\nabla\times\vc E=-\frac{\partial\vc B}{\partial t}.\]
+\end{example}
+
+Volume~10 finds these two laws by experiment, with magnets and moving loops of wire. The first says that there are no magnetic charges, and the second is Faraday's law. The other two of Maxwell's equations contain the charges and currents. They need lengths and times as well, and Volume~27, Chapter~10 writes them in the same style.
+
+Other volumes go on from here:
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \emph{Algebra.} Volume~24, Chapter~9 builds the wedge product with proofs, for vectors with any number of components.
+\item \emph{Curved spaces.} A sphere or a spacetime near a star has no single set of straight coordinates. Volume~54, Chapters~6 and 7 define forms there and prove the line $\int_{\partial M}\omega=\int_Md\omega$ in every dimension.
+\item \emph{Counting holes.}\index{hole!found by forms} The form $\frac{-y\,dx+x\,dy}{x^2+y^2}$ is closed and not exact because the plane without the origin has a hole. So integrals can find holes in a space that nobody can draw. Volume~54, Chapter~8 and Volume~55 are about this.
+\end{itemize}
+
+Kelvin told Stokes the theorem about surfaces in a letter of 1850, and Stokes set it as an examination question in 1854.\index{Stokes, George Gabriel} Hermann Grassmann had published the algebra behind the wedge product in 1844.\index{Grassmann, Hermann} In 1899 Élie Cartan joined it to the derivative, and in 1945 he gave the theorem its modern form.\index{Cartan, Elie@Cartan, Élie}
+
+This is the end of the volume. Volume~10 comes next and puts gradient, flux and circulation to work on electric and magnetic fields, up to Maxwell's equations and light. Volume~11 goes back to straight lines and planes, but in any number of dimensions, and gives you the language of matrices that the many-variable calculus of later volumes needs.
+
+\quickq{How many basic 2-forms are there with five coordinates? Can a 2-form there be described by one vector with five components?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+1-form & $\alpha_{\vc F}=P\,dx+Q\,dy+R\,dz$ reads a step: $\vc F\cdot\vc h$. Integrated over curves (work).\\[3pt]
+2-form & $\beta_{\vc F}=P\,dy\wedge dz+Q\,dz\wedge dx+R\,dx\wedge dy$ reads a parallelogram: $\vc F\cdot(\vc a\times\vc b)$. Integrated over surfaces (flux).\\[3pt]
+wedge product & $dy\wedge dx=-dx\wedge dy$, $\ dx\wedge dx=0$. $\ dx\wedge dy=\frac{\partial(x,y)}{\partial(u,v)}\,du\wedge dv$.\\[3pt]
+derivative $d$ & $df$ is the total differential, $d(P\,dx+\dots)=dP\wedge dx+\dots$ It gives gradient, curl and divergence.\\[3pt]
+twice is nothing & $\partial(\partial M)=0$ and $d(d\omega)=0$.\\[3pt]
+closed, exact & $d\omega=0$, and $\omega=d\eta$. Exact forms are closed. The converse can fail if there are holes.\\[3pt]
+general Stokes theorem & $\int_{\partial M}\omega=\int_Md\omega$, with $M$ and its boundary oriented to fit.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $\omega=xy\,dx+z\,dy-dz$. What does $\omega$ read at the point $(2,3,1)$ for
+\begin{rowparts}\item $(1,0,0)$ \item $(0,1,1)$ \item $(0.1,\,0.2,\,-0.1)$\end{rowparts}\end{problem}
+
+\begin{problem}Let $\vc a=(2,1,0)$ and $\vc b=(1,3,4)$. What do $dy\wedge dz$, $dz\wedge dx$ and $dx\wedge dy$ read for $(\vc a,\vc b)$? What do they read for $(\vc b,\vc a)$ and for $(\vc a,\vc a)$?\end{problem}
+
+\begin{problem}Simplify.
+\begin{parts}\item $(dx+dy)\wedge(dx-dy)$ \item $(2\,dx+dz)\wedge(dy-3\,dz)$ \item $dz\wedge dx\wedge dy$ \item $(x\,dx+y\,dy)\wedge(y\,dx+x\,dy)$\end{parts}\end{problem}
+
+\begin{problem}Find $d\omega$.
+\begin{parts}\item $\omega=x^2y+z$ \item $\omega=x^2y\,dy$ \item $\omega=y\,dx+z\,dy+x\,dz$ \item $\omega=xz\,dy\wedge dz+y^2\,dz\wedge dx$\end{parts}\end{problem}
+
+\begin{problem}Describe the boundary, and check that it has no boundary itself.
+\begin{parts}\item The ring between the circles with radii 1 and 2 in the plane, counterclockwise orientation. \item The curved side of a can without top and bottom. \item The surface of a doughnut. \item A path from $A$ to $B$ followed by a path from $B$ to $C$.\end{parts}\end{problem}
+
+\begin{problem}Which forms are closed on the whole plane or space? If a form is closed, find a function $f$ with $df=\omega$.
+\begin{rowparts}\item $2xy\,dx+x^2\,dy$ \item $y\,dx$ \item $yz\,dx+xz\,dy+xy\,dz$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item $\omega\wedge\omega=0$ for every 1-form $\omega$. \item If $d\omega=0$, then $\omega=0$. \item The integral of $d\omega$ over a sphere is 0 for every 1-form $\omega$ with continuous partial derivatives on all of space. \item $\iint_Df\,dx\,dy=\iint_Df\,dy\,dx$, but $\int_Df\,dx\wedge dy=-\int_Df\,dy\wedge dx$ with the same orientation of $D$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Let $\omega=y\,dx+2x\,dy$. Find $\int_C\omega$ around the triangle with the corners $(0,0)$, $(4,0)$, $(0,3)$, counterclockwise, by the general Stokes theorem. Check it by integrating along the three sides.\end{problem}
+
+\begin{problem}Integrate $\omega=-y\,dx+x\,dy+z\,dz$ along the helix $\vc r(t)=(\cos t,\sin t,2t)$, $0\le t\le\pi$. Can you split $\omega$ so that one part needs only the end points?\end{problem}
+
+\begin{problem}\begin{parts}\item Let $x=u^2-v^2$ and $y=2uv$. Express $dx\wedge dy$ by $du\wedge dv$. \item Let $u=x+y$ and $v=x-y$. Express $du\wedge dv$ by $dx\wedge dy$. What does the sign mean? \item Use (b) to find $\iint(x+y)^2\,dA$ over the square with the corners $(\pm1,0)$ and $(0,\pm1)$.\end{parts}\end{problem}
+
+\begin{problem}Show that the volume of a solid $E$ is $\int_{\partial E}z\,dx\wedge dy$. Use this for the solid $x^2+y^2\le z\le4$, a bowl filled to the brim.\end{problem}
+
+\begin{problem}Let $\omega=-y\,dx+x\,dy+z^2\,dz$. Find $\int_Sd\omega$, with the normal pointing up or outward, for
+\begin{parts}\item the upper half of the sphere $x^2+y^2+z^2=4$, \item the dome $z=4-x^2-y^2$, $z\ge0$, \item the whole sphere.\end{parts}
+Do as little work as possible, and give the reason.\end{problem}
+
+\begin{problem}One mole of an ideal gas runs through a cycle of four steps: at a volume of 0.02~m$^3$ it is heated from 300~K to 400~K. At 400~K it expands to 0.04~m$^3$. There it is cooled to 300~K, and at 300~K it is pressed back to 0.02~m$^3$.
+\begin{parts}\item Draw the cycle with $T$ to the right and $V$ upward. \item Use $d(\delta Q)=\frac RV\,dT\wedge dV$ with $R=8.314$~J/(mol\,K) to find the total heat that goes in. \item Check it along the four sides. Do you need $C$? \item Where does this energy go, since the gas is back in its first state?\end{parts}\end{problem}
+
+\begin{problem}The form $\omega=y\,dx-x\,dy$ isn't closed. Let $y>0$.
+\begin{parts}\item Show that $\frac1{y^2}\,\omega$ is closed, and find a function $f$ with $df=\frac1{y^2}\,\omega$. \item Show that $\frac1{x^2+y^2}\,\omega$ is closed as well, and that it is $-d\theta$ with the polar angle $\theta$. \item What do (a) and (b) have in common with Example~\ref{ex:913heat}?\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item List the basic 2-forms and 3-forms for the four coordinates $w,x,y,z$. \item Let $\sigma=dw\wedge dx+dy\wedge dz$. Find $\sigma\wedge\sigma$. \item Show that $\beta\wedge\beta=0$ for every 2-form $\beta$ in three dimensions.\end{parts}\end{problem}
+
+\begin{problem}(Computer.) The surface $z=\sin(\pi x)\sin(\pi y)+x$ lies over the unit square $0\le x,y\le1$. Let $\omega=yz\,dx+2x^2\,dy+xy\,dz$. Calculate $\int_{\partial S}\omega$ and $\int_Sd\omega$ numerically with sums over 200 pieces in each direction, and read the form in the middle of each piece. How well do they agree? Change the bump, for example to $5\sin(\pi x)\sin(\pi y)$. What happens to the two numbers, and why?\end{problem}
+
+\begin{problem}\begin{parts}\item Use the general Stokes theorem for the function $fg$ on the interval $[a,b]$. Which rule of Volume~7 do you get? \item Show that $\int_Sdf\wedge dg=\oint_{\partial S}f\,dg$ for functions $f$, $g$ with continuous second partial derivatives. \item What do you get for $f=x$ and $g=y$ on a flat region?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Boundary puzzles.
+\begin{parts}\item Draw a tetrahedron with the corners 1, 2, 3, 4. Give each of the four faces a direction of circulation, so that every edge is used once in each direction. Write the faces as lists of corners. \item Make a M\"obius strip from paper and divide it into five squares by lines across it. Try to do the same with the squares: choose a circulation in each so that the arrows cancel on every line. What goes wrong? \item What does this mean for the general Stokes theorem?\end{parts}\end{problem}
+
+\begin{problem}The length of a step is $\ell(\vc h)=|\vc h|$. The arc length $\int_C\ell$ of Chapter~1 is an integral over a curve, but $\ell$ isn't a 1-form.
+\begin{parts}\item Find two steps $\vc h$ and $\vc k$ with $\ell(\vc h+\vc k)\ne\ell(\vc h)+\ell(\vc k)$. What would a 1-form do? \item What happens to arc length, and to the integral of a 1-form, if you walk the curve backward? \item Explain why no theorem of the kind $\int_{\partial M}=\int_M$ can hold for length: find two regions with the same common wall and see what becomes of the wall. \item Sort these: area of a surface, flux of rain through a roof, work of a force, mass of a wire. Which of them are integrals of forms?\end{parts}\end{problem}
+
+\begin{problem}Problem~20 of Chapter~10 was Green's theorem on tiles. Here are three more games of this kind.
+\begin{parts}\item Take $3\times3$ squares and write any number at each of the 16 grid points. On each edge write the number at its end minus the number at its start (to the right and upward). Now go once around any square, and add the edge numbers with the sign $-$ if you walk against the edge. What do you find? Which rule is this? \item Stack $2\times2\times2$ small cubes to a large one. Write any number on each of the 36 small squares, for the flow through it to the right, to the back or upward. Find the net outflow of each small cube. Add all eight, and compare with the outflow of the large cube. Which theorem is this? \item Let a computer write random numbers on all edges of a block of $10\times10\times10$ small cubes. Give each square the sum once around it, and then each small cube the net outflow of these numbers. What do you find, and which rule is it?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Find $dx\wedge dy\wedge dz$ in spherical coordinates without a $3\times3$ determinant. Use $r=\rho\sin\varphi$ for the distance from the $z$-axis, and the result of Example~\ref{ex:913polar} twice, once for $(x,y)$ and once for $(z,r)$.\end{starproblem}
+
+\begin{starproblem}Let $\alpha_{\vc F}$ and $\alpha_{\vc G}$ be the 1-forms of two fields with differentiable components.
+\begin{parts}\item Show that $d(\alpha_{\vc F}\wedge\alpha_{\vc G})=d\alpha_{\vc F}\wedge\alpha_{\vc G}-\alpha_{\vc F}\wedge d\alpha_{\vc G}$. It is enough to look at $\alpha_{\vc F}=f\,dx$ and $\alpha_{\vc G}=g\,dy$. Why? \item Translate it into a rule for $\nabla\cdot(\vc F\times\vc G)$. \item Let $\nabla\times\vc F=\vc0$ and $\nabla\times\vc G=\vc0$ on all of space. What do you know about the flux of $\vc F\times\vc G$ through a sphere?\end{parts}\end{starproblem}
+
+\begin{starproblem}(No drumhead fits on its rim.) Let $D$ be the disk $x^2+y^2\le1$. Suppose that a map $(x,y)\mapsto(u,v)$ takes every point of $D$ to a point of the unit circle, so that $u^2+v^2=1$ on $D$, and that it leaves every point of the circle where it is. The functions $u(x,y)$ and $v(x,y)$ have continuous second partial derivatives on an open region that contains $D$.
+\begin{parts}\item Show that $u\,du+v\,dv=0$ inside $D$, and conclude that $du\wedge dv=0$ there. \emph{Hint}: take the wedge product with $du$ and with $dv$. \item Why is $\oint_{\partial D}u\,dv=\oint_{\partial D}x\,dy$, and how large is it? \item Use the general Stokes theorem for $u\,dv$. What follows? \item What does this say about a drumhead whose edge is held fast?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Why a simulation gains energy.) A body on a spring has the position $q$ and the velocity $p$, with $\dot q=p$ and $\dot p=-q$ in suitable units. A computer takes steps of the length $h$.
+\begin{parts}\item The simplest step is $q_1=q+hp$, $p_1=p-hq$. Show that $dq_1\wedge dp_1=(1+h^2)\,dq\wedge dp$. By which factor does the area of a small cloud of starting points in the $qp$-plane grow in 1,000 steps with $h=0.1$? \item Now calculate $p_1=p-hq$ first, and then $q_1=q+hp_1$ with the new value. Show that $dq_1\wedge dp_1=dq\wedge dp$. \item Show the same for any force $g(q)$ with a continuous derivative, $p_1=p+h\,g(q)$ and $q_1=q+hp_1$. \item Which method would you take for a planet, and why?\end{parts}\end{starproblem}
+
+\begin{starproblem}In spacetime let $A=\alpha_{\vc A}-\Phi\,dt$ be a 1-form, with a vector field $\vc A$ and a function $\Phi$ that depend on $t,x,y,z$ and have continuous second partial derivatives.
+\begin{parts}\item Calculate $dA$ and write it in the form $\alpha_{\vc E}\wedge dt+\beta_{\vc B}$ of Example~\ref{ex:913maxwell}. Find $\vc E$ and $\vc B$. \item Why do these fields satisfy the two equations of that example automatically? \item Show that $A$ and $A+dg$ give the same fields for every function $g$ of $t,x,y,z$ with continuous second partial derivatives. What happens to $\vc A$ and $\Phi$?\end{parts}\end{starproblem}
+\countproblems
