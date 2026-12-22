@@ -1,0 +1,324 @@
+\chapter{Lines and Planes in Space}
+
+\begin{opening}
+Why does a three-legged stool never wobble?
+\end{opening}
+
+\bigpicture
+
+Three points that aren't on one line always lie in exactly one plane. The ends of three legs are three points, so there is a plane through them, and the stool stands on it. A fourth point usually misses this plane a little. That is why chairs wobble, and why cameras stand on tripods.
+
+In the plane you described a line by an equation. In space there is one more direction, and lines and planes need different descriptions. For a \emph{line} you give a point and a direction, and let a number $t$ carry you along. For a \emph{plane} it is simplest to give a point and the direction that is \emph{perpendicular} to it. With these two ideas and the dot product you can find where things meet, how far apart they are, and at which angle. Computer games do this millions of times a second.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.9]
+\begin{scope}\draw[main,fill=mbblue!7](-0.4,-0.2)--(4.2,-0.2)--(5.4,1.6)--(0.8,1.6)--cycle;\coordinate(A)at(1.1,0.25);\coordinate(B)at(3.6,0.35);\coordinate(C)at(2.9,1.25);\draw[main,fill=mbblue!18](A)--(B)--(C)--cycle;\coordinate(T)at(2.5,2.9);\foreach\X in{A,B,C}{\draw[line width=2pt,black!60](\X)--(T);\fill[mbblue](\X)circle(2.6pt);}\draw[line width=1.4pt,fill=mbblue!10](T)ellipse(0.9 and 0.22);\node[anchor=north]at(2.4,-0.4){three points: one plane};\end{scope}
+\begin{scope}[xshift=82mm]\draw[main,fill=mbblue!7](-0.4,-0.2)--(4.2,-0.2)--(5.4,1.6)--(0.8,1.6)--cycle;\coordinate(A)at(1.0,0.2);\coordinate(B)at(3.4,0.2);\coordinate(C)at(4.0,1.2);\coordinate(D)at(1.6,1.45);\draw[main,fill=mbblue!12](1.0,2.4)--(3.4,2.4)--(4.0,3.2)--(1.6,3.2)--cycle;\draw[line width=2pt,black!60](A)--(1.0,2.4)(B)--(3.4,2.4)(C)--(4.0,3.2)(D)--(1.6,2.4);\foreach\X in{A,B,C,D}\fill[mbblue](\X)circle(2.6pt);\draw[helper](1.6,1.2)--(D);\draw(1.6,1.2)circle(1.6pt);\node[anchor=north]at(2.4,-0.4){the fourth may miss it};\end{scope}
+\end{tikzpicture}
+\caption{A stool and a table.}
+\end{figure}
+
+\section{Coordinates in space}
+
+\keyidea{A third coordinate gives the height. Lengths, sums and dot products work as in the plane, with one more term.}
+
+Put a $z$-axis through the origin, perpendicular to the other two. We use a \term{right-handed} system: if the fingers of your right hand turn from the $x$-axis to the $y$-axis, the thumb points along $z$. A point is $(x,y,z)$, and a vector has three components.
+
+\begin{property}{Length and dot product in space}\index{dot product!in space}\index{distance!in space}
+For vectors with three components,
+\[|\vc a|=\sqrt{a_1^2+a_2^2+a_3^2},\qquad\vc a\cdot\vc b=a_1b_1+a_2b_2+a_3b_3=|\vc a||\vc b|\cos\theta.\]
+\end{property}
+\begin{proof}
+Use Pythagoras twice. On the floor the vector covers $\sqrt{a_1^2+a_2^2}$, and this is perpendicular to the height $a_3$. For the angle, two vectors always lie in a common plane, and there the proof with the law of cosines works as before.
+\end{proof}
+
+So all of Chapter~9 stays true in space: addition, unit vectors, projection, and ``dot product 0 means perpendicular''. The set of points at the distance $r$ from $(a,b,c)$ is a sphere with the equation $(x-a)^2+(y-b)^2+(z-c)^2=r^2$.
+
+\begin{example}{The angle in a cube}
+At which angle do two space diagonals of a cube meet?
+
+\solution
+\step{Coordinates} Take a cube with side 2 and its center at the origin. Two diagonals have the directions $(1,1,1)$ and $(1,1,-1)$.
+
+\step{Dot product} $\cos\theta=\dfrac{1+1-1}{\sqrt3\cdot\sqrt3}=\dfrac13$, so $\theta\approx70.5\dg$.
+\end{example}
+
+\quickq{How long is the diagonal of a room that is 4~m wide, 7~m long and 4~m high?}
+
+\section{Lines with a parameter}
+
+\keyidea{A line is a point and a direction: $\vc x=\vc p+t\vc v$. Think of $t$ as the time.}
+
+\begin{definition}{Line in space}\index{line!with a parameter}\index{parameter}
+The line through $\vc p$ with the direction $\vc v\ne\vc0$ consists of all points
+\[\vc x=\vc p+t\,\vc v,\qquad t\text{ a real number}.\]
+The number $t$ is called the \term{parameter}.
+\end{definition}
+
+If a point starts at $\vc p$ and moves with the velocity $\vc v$, it is at $\vc p+t\vc v$ after the time $t$. One line has many descriptions, since you can start at any of its points and move at any speed. In the plane this works as well, and it has no trouble with vertical lines.
+
+Two lines in space can be parallel, or meet in one point. There is also a third case: they pass each other at different heights like a road and a bridge, without being parallel. Such lines are called \term{skew}\index{skew lines}.
+
+\begin{example}{Do they meet?}
+Let $\vc x=(1,2,3)+t(2,1,-1)$ and $\vc x=(3,2,3)+s(1,1,-1)$. How do the lines lie?
+
+\solution
+\step{Directions} Neither is a multiple of the other, so they aren't parallel.
+
+\step{Set equal} The two parameters need \emph{different} letters: $1+2t=3+s$, $\ 2+t=2+s$, $\ 3-t=3-s$.
+
+\step{Solve two, check the third} The second gives $s=t$, and then the first $t=2$. The third says $1=1$, which is right.
+
+\step{Point} $(5,4,1)$. If the third equation had failed, the lines would be skew.
+\end{example}
+
+\begin{mistake}
+Use two different letters for the two parameters. With the same $t$ in both you ask whether two moving points \emph{collide}, at the same time. Their paths can cross without a collision.
+\end{mistake}
+
+\quickq{Write the line through $(1,0,2)$ and $(4,1,2)$. Which plane parallel to a coordinate plane contains it?}
+
+\section{Planes and normal vectors}
+
+\keyidea{A plane is a point and a perpendicular direction, the normal vector. In coordinates it is one linear equation $ax+by+cz=d$.}
+
+A tabletop is fixed if you know one of its points and the direction of a leg that stands perpendicular to it. A vector $\vc n\ne\vc0$ that is perpendicular to a plane is called a \term{normal vector}. A point $\vc x$ is in the plane through $\vc p$ exactly if $\vc x-\vc p$ is perpendicular to $\vc n$.
+
+\begin{theorem}{Equation of a plane}\index{plane!equation}\index{normal vector}
+The plane through $\vc p$ with the normal vector $\vc n=(a,b,c)$ has the equation
+\[\vc n\cdot(\vc x-\vc p)=0,\qquad\text{or}\qquad ax+by+cz=d\quad\text{with }d=\vc n\cdot\vc p.\]
+The other way around, every equation $ax+by+cz=d$ with $(a,b,c)\ne(0,0,0)$ describes a plane, and $(a,b,c)$ is a normal vector.
+\end{theorem}
+
+For the second part, one of the numbers isn't 0, so the equation has some solution $\vc p$. Subtract $\vc n\cdot\vc p=d$ from it, and it says $\vc n\cdot(\vc x-\vc p)=0$.
+
+So you can read the normal vector from the equation. $2x-y+3z=4$ has the normal vector $(2,-1,3)$. Planes with parallel normal vectors are parallel or equal, and $d$ only moves the plane along its normal.
+
+To draw a plane, find where it cuts the axes. For $6x+3y+2z=6$ put two of the variables equal to 0: the points are $(1,0,0)$, $(0,2,0)$ and $(0,0,3)$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[x={(0.9cm,-0.35cm)},y={(0.75cm,0.3cm)},z={(0cm,1cm)},fig]
+\draw[-latex](0,0,0)--(2.6,0,0)node[anchor=west]{$x$};\draw[-latex](0,0,0)--(0,3,0)node[anchor=north west]{$y$};\draw[-latex](0,0,0)--(0,0,3.6)node[anchor=south]{$z$};
+\draw[main,fill=mbblue!15,fill opacity=0.8](1,0,0)--(0,2,0)--(0,0,3)--cycle;\coordinate(M)at(0.35,0.7,0.9);\draw[-latex,line width=1.5pt,mbblue](M)--($(M)+(1.8,0.9,0.6)$)node[anchor=west]{$\vc n$};
+\fill[mbblue](1,0,0)circle(2pt)(0,2,0)circle(2pt)(0,0,3)circle(2pt);\node[anchor=north]at(1,0,0){1};\node[anchor=north west]at(0,2,0){2};\node[anchor=east]at(0,0,3){3};
+\end{tikzpicture}
+\caption{The part of the plane $6x+3y+2z=6$ between the axes, with a normal vector.}\label{fig:410plane}
+\end{figure}
+
+\begin{example}{A line meets a plane}\label{ex:410hit}
+Where does the line $\vc x=(1,2,3)+t(2,1,-1)$ meet the plane $x+y+z=10$?
+
+\solution
+\step{Put the line into the plane} $(1+2t)+(2+t)+(3-t)=10$, so $6+2t=10$ and $t=2$.
+
+\step{Point} $(5,4,1)$.
+\end{example}
+
+If $t$ disappears from the equation, the line is parallel to the plane. This happens exactly if $\vc n\cdot\vc v=0$. Then the line either lies in the plane or never meets it.
+
+\quickq{Find the plane through $(1,1,1)$ that is parallel to $2x-3y+z=7$.}
+
+\section{The cross product}
+
+\keyidea{In space, two vectors that aren't parallel have one common perpendicular direction. The cross product calculates it, and its length is an area.}
+
+\begin{definition}{Cross product}\index{cross product}
+The \term{cross product} of two vectors in space is the vector
+\[\vc a\times\vc b=(a_2b_3-a_3b_2,\ \ a_3b_1-a_1b_3,\ \ a_1b_2-a_2b_1).\]
+\end{definition}
+
+To remember it, write both vectors as columns. For each component cover its row and take the determinant of the other two rows. For the middle one, take row 3 first and then row 1.
+
+\begin{theorem}{Properties}\index{area!with the cross product}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $\vc a\times\vc b$ is perpendicular to $\vc a$ and to $\vc b$.
+\item Its length is $|\vc a||\vc b|\sin\theta$, the area of the parallelogram with the sides $\vc a$ and $\vc b$.
+\item $\vc a$, $\vc b$, $\vc a\times\vc b$ are arranged like the axes $x$, $y$, $z$ (right hand). So $\vc b\times\vc a=-\vc a\times\vc b$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+For the first, $\vc a\cdot(\vc a\times\vc b)=a_1a_2b_3-a_1a_3b_2+a_2a_3b_1-a_2a_1b_3+a_3a_1b_2-a_3a_2b_1=0$, since everything cancels in pairs. In the same way for $\vc b$.
+
+For the second, multiply out to check that $|\vc a\times\vc b|^2=|\vc a|^2|\vc b|^2-(\vc a\cdot\vc b)^2$. The right side is $|\vc a|^2|\vc b|^2(1-\cos^2\theta)$. The parallelogram has the base $|\vc a|$ and the height $|\vc b|\sin\theta$.
+
+For the third, test $(1,0,0)\times(0,1,0)=(0,0,1)$. Any other pair of vectors that aren't parallel can be reached from this one by a slow change, and the cross product can't jump to the other side on the way.
+\end{proof}
+
+\begin{example}{The plane through three points}\label{ex:410three}
+Find the plane through $A(1,0,0)$, $B(0,2,0)$ and $C(0,0,3)$, and the area of $\triangle ABC$.
+
+\solution
+\step{Two directions in the plane} $\overrightarrow{AB}=(-1,2,0)$ and $\overrightarrow{AC}=(-1,0,3)$.
+
+\step{Normal vector} $\overrightarrow{AB}\times\overrightarrow{AC}=(2\cdot3-0\cdot0,\ \ 0\cdot(-1)-(-1)\cdot3,\ \ (-1)\cdot0-2\cdot(-1))=(6,3,2)$.
+
+\step{Equation} $6x+3y+2z=d$, and $A$ gives $d=6$.
+
+\step{Area} Half of the parallelogram: $\frac12\sqrt{36+9+4}=3.5$.
+
+\checkit $B$ and $C$ satisfy the equation as well: $3\cdot2=6$ and $2\cdot3=6$.
+\end{example}
+
+Three vectors $\vc a$, $\vc b$, $\vc c$ from one corner span a slanted box. Its base has the area $|\vc a\times\vc b|$, and its height is the part of $\vc c$ in the direction of $\vc a\times\vc b$. So its volume is $|(\vc a\times\vc b)\cdot\vc c|$. It is 0 exactly if the three vectors lie in one plane. In Volume~11 this number becomes the $3\times3$ determinant.
+
+\quickq{Calculate $(1,0,2)\times(0,3,1)$ and check with the dot product.}
+
+\section{Distances and angles}
+
+\keyidea{The shortest way is always perpendicular. Project onto the normal direction to find a distance, and use the dot product for angles.}
+
+\begin{property}{Distance of a point from a plane}\index{distance!point and plane}
+The point $\vc q=(x_0,y_0,z_0)$ has the distance
+\[\frac{|ax_0+by_0+cz_0-d|}{\sqrt{a^2+b^2+c^2}}\]
+from the plane $ax+by+cz=d$.
+\end{property}
+\begin{proof}
+Let $\vc p$ be any point of the plane. The distance is the length of the projection of $\vc q-\vc p$ on $\vc n$, which is $\frac{|\vc n\cdot(\vc q-\vc p)|}{|\vc n|}$. And $\vc n\cdot\vc q-\vc n\cdot\vc p=ax_0+by_0+cz_0-d$.
+\end{proof}
+
+For example, the plane of Example~\ref{ex:410three} is $\frac67$ away from the origin. The same idea gives the distance between two skew lines. The vector $\vc n=\vc v\times\vc w$ is perpendicular to both directions. Take one point on each line and project the vector between them on $\vc n$.
+
+\begin{example}{Two pipes}
+One pipe runs through $(0,0,0)$ in the direction $(1,2,2)$, another through $(5,1,1)$ in the direction $(2,1,-2)$. How far apart are their center lines?
+
+\solution
+\step{Common perpendicular} $(1,2,2)\times(2,1,-2)=(-6,6,-3)=-3\,(2,-2,1)$. Use $\vc n=(2,-2,1)$ with $|\vc n|=3$.
+
+\step{Project} $\dfrac{|(5,1,1)\cdot(2,-2,1)|}3=\dfrac{|10-2+1|}3=3$.
+\end{example}
+
+The angle between two lines is the angle between their directions, and between two planes the angle between their normal vectors. In both cases take the acute one, so use $|\cos\theta|$. For a line and a plane the normal vector gives the angle to the perpendicular, so
+\[\sin\theta=\frac{|\vc n\cdot\vc v|}{|\vc n||\vc v|}.\]
+
+\begin{example}{Sunlight on a roof}
+A roof lies in the plane $3x+4z=20$ (in m), and the Sun's rays have the direction $(-1,2,-2)$. At which angle do they hit the roof?
+
+\solution
+\step{Vectors} $\vc n=(3,0,4)$ with $|\vc n|=5$, and $\vc v=(-1,2,-2)$ with $|\vc v|=3$.
+
+\step{Sine} $\sin\theta=\frac{|-3-8|}{15}\approx0.733$, so $\theta\approx47\dg$. A solar panel on this roof gets 73\% of the light that it would get if it faced the Sun.
+\end{example}
+
+\quickq{How far is $(1,2,3)$ from the plane $x+2y+2z=2$?}
+
+\section{How planes meet}
+
+\keyidea{Two planes meet in a line or are parallel. Three planes usually meet in one point. This is the geometry behind systems of equations.}
+
+A point that lies on several planes satisfies several linear equations at once. So the systems of Volume~3, Chapter~9 have a picture: every equation with three unknowns is a plane, and the solutions are the common points.
+
+\begin{example}{The line where two planes meet}
+Find the common points of $x+y+z=6$ and $x-y+2z=4$.
+
+\solution
+\step{Direction} It lies in both planes, so it is perpendicular to both normal vectors: $(1,1,1)\times(1,-1,2)=(3,-1,-2)$.
+
+\step{One point} Put $z=0$: $x+y=6$ and $x-y=4$ give $(5,1,0)$.
+
+\step{Line} $\vc x=(5,1,0)+t(3,-1,-2)$.
+
+\checkit $(5+3t)+(1-t)-2t=6$ and $(5+3t)-(1-t)-4t=4$ for every $t$.
+\end{example}
+
+A third plane usually cuts this line in one point. But there are special cases, when the line is parallel to the third plane, or when two of the planes are parallel.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.62]
+\begin{scope}\draw[main,fill=mbblue!10](-2,-0.7)--(1.2,-0.7)--(2.4,0.7)--(-0.8,0.7)--cycle;\draw[main,fill=mbblue!22,fill opacity=0.75](-0.6,-2.0)--(0.6,-0.6)--(0.6,2.0)--(-0.6,0.6)--cycle;\draw[main,fill=black!15,fill opacity=0.6](-1.7,-1.5)--(1.9,-1.5)--(1.9,1.5)--(-1.7,1.5)--cycle;\draw[line width=1pt,mbblue](-1.4,0)--(1.8,0)(-0.6,-0.7)--(0.6,0.7)(0,-1.3)--(0,1.3);\fill[mbblue](0,0)circle(4pt);\node[anchor=north]at(0.1,-2.2){one point};\end{scope}
+\begin{scope}[xshift=62mm]\draw[main,fill=mbblue!14,fill opacity=0.6](1.12,-0.20)--(-2.22,-0.80)--(-1.12,0.20)--(2.22,0.80)--cycle;\draw[main,fill=mbblue!14,fill opacity=0.6](0.03,1.10)--(-1.13,-2.10)--(-0.03,-1.10)--(1.13,2.10)--cycle;\draw[main,fill=mbblue!14,fill opacity=0.6](-1.64,0.80)--(0.54,-1.80)--(1.64,-0.80)--(-0.54,1.80)--cycle;\draw[line width=2pt,mbblue](-0.55,-0.5)--(0.55,0.5);\node[anchor=north]at(0,-2.3){a line};\end{scope}
+\begin{scope}[xshift=122mm]\draw[main,fill=mbblue!14,fill opacity=0.6](-2.02,-1.40)--(0.92,-1.40)--(2.02,-0.40)--(-0.92,-0.40)--cycle;\draw[main,fill=mbblue!14,fill opacity=0.6](0.68,-1.81)--(-0.78,0.76)--(0.32,1.76)--(1.78,-0.81)--cycle;\draw[main,fill=mbblue!14,fill opacity=0.6](-1.78,-1.81)--(-0.32,0.76)--(0.78,1.76)--(-0.68,-0.81)--cycle;\draw[line width=1.6pt,mbblue](-1.55,-1.40)--(-0.45,-0.40);\draw[line width=1.6pt,mbblue](0.45,-1.40)--(1.55,-0.40);\draw[line width=1.6pt,mbblue](-0.55,0.35)--(0.55,1.35);\node[anchor=north]at(0,-2.3){no point: a tent};\end{scope}
+\begin{scope}[xshift=184mm]\foreach\y in{-1.3,0,1.3}\draw[main,fill=mbblue!14](-1.8,\y-0.5)--(1.1,\y-0.5)--(1.9,\y+0.5)--(-1.0,\y+0.5)--cycle;\node[anchor=north]at(0,-2.3){no point: parallel};\end{scope}
+\end{tikzpicture}
+\caption{Some ways in which three planes can lie.}\label{fig:410three}
+\end{figure}
+
+In the elimination of Volume~3 you see these cases as the last equation. An equation such as $z=3$ leads to one point. $0=0$ means a whole line of solutions (or a plane, if all three equations describe the same one). $0=5$ means that no point lies on all three. In a ``tent'' any two planes meet, but the three lines are parallel.
+
+\quickq{Three planes have the normal vectors $(1,0,0)$, $(0,1,0)$ and $(1,1,0)$. Can they meet in exactly one point?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{38mm}L{106mm}@{}}\toprule
+Idea & What it says\\\midrule
+space & Lengths and dot products as in the plane, with a third term.\\[2pt]
+line & $\vc x=\vc p+t\vc v$. Two lines meet, are parallel or skew.\\[2pt]
+plane & $\vc n\cdot(\vc x-\vc p)=0$, or $ax+by+cz=d$ with $\vc n=(a,b,c)$.\\[2pt]
+cross product & Perpendicular to both, and its length is the area of the parallelogram.\\[2pt]
+distance & Project on the normal vector: $\frac{|ax_0+by_0+cz_0-d|}{|\vc n|}$.\\[2pt]
+three planes & One point, a line, a plane, or nothing: the solutions of a system.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $A=(1,2,2)$ and $B=(3,-1,8)$. Find $\overrightarrow{AB}$, its length, and the midpoint of $AB$.\end{problem}
+
+\begin{problem}Find the angle between
+\begin{rowparts}\item $(1,2,2)$ and $(2,-2,1)$ \item $(1,1,0)$ and $(0,1,1)$\end{rowparts}\end{problem}
+
+\begin{problem}\begin{parts}\item Describe the line through $(1,0,2)$ and $(3,1,-1)$ with a parameter. \item Is $(7,3,-7)$ on it? \item Where does it meet the $xy$-plane?\end{parts}\end{problem}
+
+\begin{problem}Find the plane through $(1,1,1)$ with the normal vector $(2,-1,3)$. Which of the points $(0,-1,1)$ and $(2,0,1)$ lie in it?\end{problem}
+
+\begin{problem}Calculate.
+\begin{rowparts}\item $(1,2,3)\times(4,5,6)$ \item $(0,0,1)\times(1,0,0)$ \item $(2,-1,4)\times(-4,2,-8)$\end{rowparts}\end{problem}
+
+\begin{problem}Find the distance from the plane $2x-y+2z=9$.
+\begin{rowparts}\item $(0,0,0)$ \item $(5,0,4)$ \item $(1,1,4)$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item Two lines in space without a common point are parallel. \item Two different planes without a common point are parallel. \item If $\vc n\cdot\vc v=0$, a line with the direction $\vc v$ doesn't cut the plane with the normal vector $\vc n$ in exactly one point. \item $\vc a\times\vc b=\vc b\times\vc a$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A box is 3~dm wide, 4~dm long and 12~dm high. How long is the longest stick that fits inside, and which angle does it make with the floor?\end{problem}
+
+\begin{problem}Find the plane through $(2,0,1)$, $(1,3,0)$ and $(0,1,2)$, and the area of the triangle.\end{problem}
+
+\begin{problem}Three corners of a flat roof surface are $A(0,0,3)$, $B(8,0,3)$ and $C(8,5,5.5)$ (in m).
+\begin{parts}\item Find its plane. \item What is the angle between the roof and the horizontal? \item Is $D(0,5,5.5)$ in the plane too? How large is $ABCD$?\end{parts}\end{problem}
+
+\begin{problem}Two drones start at the same time. One is at $(3t,\ 4t,\ 20)$ after $t$ seconds, the other at $(30,\ 5t,\ 10+1.25t)$ (in m).
+\begin{parts}\item Do their paths cross? \item Do the drones collide? \item How close do they come?\end{parts}\end{problem}
+
+\begin{problem}The top of a pole is at $(2,3,5)$, and the Sun's rays have the direction $(1,2,-2)$.
+\begin{parts}\item Where is the shadow of the top on the ground $z=0$? \item A wall stands in the plane $x=4$. Does the shadow fall on it, and at which height?\end{parts}\end{problem}
+
+\begin{problem}Find the line in which the planes $x+2y-z=4$ and $2x-y+z=3$ meet, and the angle between them.\end{problem}
+
+\begin{problem}The planes $x+y+z=6$ and $x-y+z=2$ are given. How do they lie together with the third plane?
+\begin{rowparts}\item $2x+y-z=1$ \item $x+z=4$ \item $x+z=5$\end{rowparts}\end{problem}
+
+\begin{problem}Find the volume of the slanted box with the edges $(1,2,1)$, $(0,3,1)$ and $(2,1,4)$, and of the pyramid with a triangular base that has these three edges at one corner.\end{problem}
+
+\begin{problem}How far is $(5,1,1)$ from the line through the origin with the direction $(1,2,2)$? Do it with a projection. Then explain why the distance is also
+\[\frac{|\vc p\times\vc v|}{|\vc v|},\]
+and check.\end{problem}
+
+\begin{problem}Find the center and the radius of the sphere $x^2+y^2+z^2-2x+4y-6z=11$. The plane $2x+y+2z=15$ cuts it in a circle. Find the radius of this circle.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Tables and floors.
+\begin{parts}\item Why does a three-legged stool stand firmly even on uneven ground? Why do most chairs still have four legs? \item Take a square table that wobbles on an uneven floor (with legs of equal length) and turn it slowly. Usually you find a position in which all four legs touch. \item Try to explain why there must be one. Look at the height of the fourth foot above the floor when the other three touch, and at what it has become after a quarter turn.\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item Into how many parts can one, two and three planes cut space at most? \item Four planes make at most 15 parts, not 16. Try to see it: how does the fourth plane look from inside, with three lines on it? \item Find the largest number for five planes.\end{parts}\end{problem}
+
+\begin{problem}In computer graphics a surface is made of many small triangles.
+\begin{parts}\item The corners of each triangle are listed counterclockwise, seen from outside. How do you get a normal vector that points outward? \item Let $\vc d$ be the direction from the eye to the triangle. Which sign of $\vc n\cdot\vc d$ tells you that the triangle can't be seen? \item The brightness is calculated as the cosine of the angle between $\vc n$ and the direction to the lamp. Why the cosine? Think of the roof in this chapter.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}The points $(0,0,0)$, $(1,1,0)$, $(1,0,1)$ and $(0,1,1)$ are corners of a cube.
+\begin{parts}\item Show that they form a regular tetrahedron, and find its volume. \item Find the angle between two of its faces. \item In a molecule of methane the carbon atom sits in the center and the four hydrogen atoms at the corners. Find the angle between two of the bonds.\end{parts}\end{starproblem}
+
+\begin{starproblem}In a unit cube find the distance between the space diagonal from $(0,0,0)$ to $(1,1,1)$ and the face diagonal from $(1,0,0)$ to $(0,1,0)$. Find also the two points where the lines are closest.\end{starproblem}
+
+\begin{starproblem}(Pythagoras in space.) A plane cuts the three positive axes in $A$, $B$ and $C$. Show that the square of the area of $\triangle ABC$ is the sum of the squares of the areas of $\triangle OAB$, $\triangle OBC$ and $\triangle OCA$.\end{starproblem}
+
+\begin{starproblem}\begin{parts}\item Show that a ray with the direction $\vc v$ is reflected by a mirror with the normal vector $\vc n$ into the direction $\vc v-2\,\frac{\vc v\cdot\vc n}{|\vc n|^2}\,\vc n$. \item Three mirrors stand perpendicular to each other like the corner of a room. Show that a ray that hits all three leaves in exactly the opposite direction, parallel to the way it came. (The reflectors of a bicycle use this, and so do mirrors that astronauts left on the Moon.)\end{parts}\end{starproblem}
+
+\begin{starproblem}The planes $x+y+z=c$ cut the cube with $0\le x,y,z\le1$. For which $c$ do they cut it at all? Describe the slices, show that one of them is a regular hexagon, and find its area.\end{starproblem}
+\countproblems

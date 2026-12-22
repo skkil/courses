@@ -1,0 +1,341 @@
+\chapter{Symmetry and Transformations}
+
+\begin{opening}
+How many truly different ways can you put a square tile back into its hole?
+\end{opening}
+
+\bigpicture
+
+Take the tile out, turn it, flip it, do what you like, and put it back so that it fits. At the end only the result counts. There are eight results. You can choose which of the four corners goes to the first corner of the hole, and then whether the tile lies face up or face down: $4\cdot2=8$.
+
+These eight moves are the \emph{symmetries} of the square. A figure is symmetric if there are moves that change nothing about it, and the more such moves there are, the more symmetric it is. So we look at the moves instead of the figures. Moves can be combined: do one and then another, and the result is a move again. Chemists sort crystals in this way, by the moves that leave the arrangement of the atoms unchanged. In algebra the idea leads to the word \emph{group} (Volume~23).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\newcommand{\tile}{\draw[main,fill=mbblue!5](-0.6,-0.6)rectangle(0.6,0.6);\fill[mbblue](-0.25,-0.45)--(-0.25,0.45)--(0.32,0.45)--(0.32,0.27)--(-0.07,0.27)--(-0.07,0.08)--(0.2,0.08)--(0.2,-0.1)--(-0.07,-0.1)--(-0.07,-0.45)--cycle;}
+\foreach\i/\a/\n in{0/0/{leave it},1/90/{turn $90\dg$},2/180/{turn $180\dg$},3/270/{turn $270\dg$}}{\begin{scope}[xshift=\i*34mm]\begin{scope}[rotate=\a]\tile\end{scope}\node[anchor=north]at(0,-0.65){\n};\end{scope}}
+\begin{scope}[yshift=-22mm]\begin{scope}[xscale=-1]\tile\end{scope}\draw[helper](0,-0.8)--(0,0.8);\node[anchor=north]at(0,-0.75){flip};\end{scope}
+\begin{scope}[yshift=-22mm,xshift=34mm]\begin{scope}[yscale=-1]\tile\end{scope}\draw[helper](-0.8,0)--(0.8,0);\node[anchor=north]at(0,-0.75){flip};\end{scope}
+\begin{scope}[yshift=-22mm,xshift=68mm]\begin{scope}[cm={0,1,1,0,(0,0)}]\tile\end{scope}\draw[helper](-0.8,-0.8)--(0.8,0.8);\node[anchor=north]at(0,-0.75){flip};\end{scope}
+\begin{scope}[yshift=-22mm,xshift=102mm]\begin{scope}[cm={0,-1,-1,0,(0,0)}]\tile\end{scope}\draw[helper](-0.8,0.8)--(0.8,-0.8);\node[anchor=north]at(0,-0.75){flip};\end{scope}
+\end{tikzpicture}
+\caption{The eight ways to put the tile back. Without the mark on the tile, all eight would look the same.}\label{fig:48tile}
+\end{figure}
+
+\section{Moves that keep distance}
+
+\keyidea{A move that changes no distance is a slide, a turn, a mirror image, or a mirror image with a slide.}
+
+A \term{transformation} of the plane sends every point $P$ to a point $P'$, its \emph{image}. If all distances stay the same, it is an \term{isometry}\index{isometry} (Greek for ``same measure''). An isometry keeps lengths, so by SSS it sends every triangle to a congruent one, and angles and areas stay the same too.
+
+\begin{definition}{The four isometries}\index{translation}\index{rotation}\index{reflection}\index{glide reflection}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item A \textbf{translation} moves every point by the same distance in the same direction.
+\item A \textbf{rotation} turns the plane around a fixed point, its center, by an angle.
+\item A \textbf{reflection} sends every point to its mirror image in a line.
+\item A \textbf{glide reflection} is a reflection in a line followed by a translation along this line. Your footprints in the snow show one.
+\end{itemize}
+\end{definition}
+
+There are no others. The main step of the proof is Problem 21.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.72]
+\newcommand{\sh}[1]{\draw[#1](0,0)--(1.5,0)--(0,0.8)--cycle;}
+\begin{scope}\sh{shape fill}\begin{scope}[shift={(1.2,1.4)}]\sh{shape two}\end{scope}\draw[helper,-latex](0,0)--(1.2,1.4);\node[anchor=north]at(1.2,-0.4){translation};\end{scope}
+\begin{scope}[xshift=50mm]\begin{scope}[shift={(0.7,0.4)}]\sh{shape fill}\end{scope}\begin{scope}[rotate=75,shift={(0.7,0.4)}]\sh{shape two}\end{scope}\fill(0,0)circle(2.4pt);\draw[helper,-latex](0:1.1)arc(0:75:1.1);\node[anchor=north]at(0.8,-0.4){rotation};\end{scope}
+\begin{scope}[xshift=104mm]\begin{scope}[shift={(0.4,0.6)}]\sh{shape fill}\end{scope}\begin{scope}[xscale=-1,shift={(0.4,0.6)}]\sh{shape two}\end{scope}\draw[helper](0,0)--(0,2.2);\node[anchor=north]at(0,-0.4){reflection};\end{scope}
+\begin{scope}[xshift=138mm]\begin{scope}[shift={(0,1.25)}]\sh{shape fill}\end{scope}\begin{scope}[shift={(2,0)},yscale=-1,shift={(0,-0.85)}]\sh{shape two}\end{scope}\draw[helper](-0.3,1.05)--(4,1.05);\node[anchor=north]at(1.8,-0.4){glide reflection};\end{scope}
+\end{tikzpicture}
+\caption{The four moves that keep all distances.}\label{fig:48four}
+\end{figure}
+
+Translations and rotations keep the \emph{orientation}: a counterclockwise triangle stays counterclockwise. You can do them without lifting the paper. Reflections and glides reverse it, as a mirror turns your left hand into a right one.
+
+\begin{theorem}{Three points are enough}
+If you know where an isometry sends three points that aren't on a line, you know where it sends every point.
+\end{theorem}
+\begin{proof}
+The image $P'$ must have the same distances from $A'$, $B'$, $C'$ as $P$ has from $A$, $B$, $C$. Two distances leave two possible places, mirror images in the line $A'B'$ (Chapter~6), and the third distance decides between them.
+\end{proof}
+
+\begin{example}{Which move was it?}\label{ex:48which}
+A move sends $A(1,0)$, $B(3,0)$, $C(1,1)$ to $A'(4,1)$, $B'(4,3)$, $C'(3,1)$. Which one is it?
+
+\solution
+\step{Orientation} $ABC$ is counterclockwise. $A'B'C'$ goes up and then left, which is counterclockwise too. So it is a translation or a rotation.
+
+\step{Direction} $AB$ points right and $A'B'$ points up. So it is a rotation by $90\dg$.
+
+\step{Center} It has the same distance from $A$ and $A'$ and sees $AA'$ under $90\dg$. So go from the midpoint of $AA'$, $(2.5,0.5)$, at a right angle by half of $AA'$. Half of $AA'$ is 1.5 right and 0.5 up, and at a right angle to it lie 0.5 left and 1.5 up, or the opposite. This gives $(2,2)$ or $(3,-1)$.
+
+\step{Choose} From $(2,2)$, $A$ is 1 left and 2 down, and a counterclockwise quarter turn makes this 2 right and 1 down, which is $A'$. So the center is $(2,2)$. (The other point belongs to the turn by $-90\dg$.)
+\end{example}
+
+\quickq{Which isometries of the plane leave exactly one point fixed?}
+
+\section{Composing moves}
+
+\keyidea{Two reflections one after the other make a rotation or a translation. The order of moves usually matters.}
+
+If you do first the move $f$ and then the move $g$, the result is written $g\circ f$, as with functions in Volume~3. You read it from right to left.
+
+\begin{theorem}{Two mirrors}\index{composition!of reflections}
+Reflect first in the line $\ell$ and then in the line $m$.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If the lines cross in $O$ and a turn by $\theta$ takes $\ell$ to $m$, the result is the rotation around $O$ by $2\theta$.
+\item If the lines are parallel at the distance $d$, the result is the translation by $2d$, in the direction from $\ell$ to $m$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Let $\ell$ have the direction $0\dg$ and $P$ the direction $\alpha$, seen from $O$. After the first mirror the direction is $-\alpha$. The mirror $m$ in the direction $\theta$ sends a direction $\beta$ to $2\theta-\beta$. So the final direction is $2\theta+\alpha$, whatever $\alpha$ was. For parallel lines, calculate with distances from $\ell$: $x\to-x\to2d-(-x)=2d+x$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\newcommand{\sh}{\draw[main,fill=mbblue!15](2.0,-0.9)--(3.0,-0.35)--(2.15,-0.35)--cycle;}
+\begin{scope}\sh\begin{scope}[yscale=-1]\draw[black!50](2.0,-0.9)--(3.0,-0.35)--(2.15,-0.35)--cycle;\end{scope}\begin{scope}[rotate=100]\sh\end{scope}\draw[helper](-0.6,0)--(3.5,0)node[anchor=west]{$\ell$};\draw[helper](230:0.6)--(50:3.4)node[anchor=south west]{$m$};\fill(0,0)circle(2pt)node[anchor=north west]{$O$};\coordinate(O)at(0,0);\coordinate(E)at(1,0);\coordinate(M)at(50:1);\pic[ang,angle radius=8mm,"$\theta$",angle eccentricity=1.35]{angle=E--O--M};\end{scope}
+\begin{scope}[xshift=72mm,yshift=2mm]\newcommand{\tr}{(-1.3,0.5)--(-0.4,0.5)--(-1.3,1.6)--cycle}\draw[main,fill=mbblue!15]\tr;\draw[black!50](1.3,0.5)--(0.4,0.5)--(1.3,1.6)--cycle;\begin{scope}[xshift=36mm]\draw[main,fill=mbblue!15]\tr;\end{scope}\draw[helper](0,-0.1)--(0,2.2)node[anchor=south]{$\ell$};\draw[helper](1.8,-0.1)--(1.8,2.2)node[anchor=south]{$m$};\draw[latex-latex](0,0.05)--(1.8,0.05)node[midway,below]{$d$};\end{scope}
+\end{tikzpicture}
+\caption{Two mirrors turn a figure by $2\theta$ or move it by $2d$. The gray figure is the one in between.}
+\end{figure}
+
+In a kaleidoscope you look into two mirrors with an angle of $60\dg$ between them. You see your object, mirror images of it, and copies turned by $120\dg$.
+
+\begin{example}{The order matters}
+For the square around the origin let $r$ be the turn by $90\dg$ and $s$ the flip $x\to-x$. Compare $s\circ r$ and $r\circ s$.
+
+\solution
+\step{As formulas} $r$ sends $(x,y)$ to $(-y,x)$ and $s$ sends $(x,y)$ to $(-x,y)$.
+
+\step{First $r$, then $s$} $(x,y)\to(-y,x)\to(y,x)$. This is the reflection in the line $y=x$.
+
+\step{First $s$, then $r$} $(x,y)\to(-x,y)\to(-y,-x)$. This is the reflection in $y=-x$.
+
+\step{Compare} The results are different: $s\circ r\ne r\circ s$.
+\end{example}
+
+You know this from matrices, where $AB$ and $BA$ can differ. Section 8.6 shows that it is the same fact.
+
+\quickq{Two mirrors cross at an angle of $90\dg$. What does the reflection in one and then the other do? Does the order matter here?}
+
+\section{Symmetry of figures}
+
+\keyidea{The symmetries of a figure are the isometries that send it to itself. If there are only finitely many, they are turns, or turns and equally many reflections.}
+
+\begin{definition}{Symmetry}\index{symmetry}\index{group!of symmetries}
+A \term{symmetry} of a figure is an isometry that sends the figure to itself. All symmetries together are the \term{symmetry group} of the figure. Leaving everything where it is counts as one.
+\end{definition}
+
+The word group stands for three facts. Two symmetries one after the other make a symmetry. The one that does nothing is there. And every symmetry can be undone by another.
+
+A propeller with three blades has the turns by $0\dg$, $120\dg$ and $240\dg$ and no reflections, and we call its group $C_3$. An equilateral triangle has these turns and three reflections, six in all, and its group is called $D_3$. In general $C_n$ consists of $n$ turns, and $D_n$ of $n$ turns and $n$ reflections. The square has $D_4$, a car wheel often $D_5$, and a snowflake $D_6$. Every figure of finite size that has only finitely many symmetries belongs to one of these two families.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.75]
+\begin{scope}\foreach\a in{0,120,240}{\draw[main,fill=mbblue!15,rotate=\a](0,0)..controls(0.2,0.9)and(0.9,1.2)..(0.7,1.7)..controls(0.1,1.5)and(-0.2,0.8)..(0,0);}\node[anchor=north]at(0,-1.5){$C_3$};\end{scope}
+\begin{scope}[xshift=48mm]\draw[main,fill=mbblue!10](90:1.5)--(210:1.5)--(330:1.5)--cycle;\foreach\a in{90,210,330}\draw[helper](\a:1.7)--(\a:-1.1);\node[anchor=north]at(0,-1.5){$D_3$};\end{scope}
+\begin{scope}[xshift=96mm]\foreach\a in{0,90,180,270}{\draw[main,fill=mbblue!15,rotate=\a](0,0)--(1.4,0)--(1.4,0.7)--cycle;}\node[anchor=north]at(0,-1.5){$C_4$};\end{scope}
+\begin{scope}[xshift=144mm]\foreach\a in{0,60,...,300}{\begin{scope}[rotate=\a]\draw[main](0,0)--(1.5,0)(0.8,0)--(1.15,0.35)(0.8,0)--(1.15,-0.35);\end{scope}}\node[anchor=north]at(0,-1.5){$D_6$};\end{scope}
+\end{tikzpicture}
+\caption{Turns only, or turns and reflections.}
+\end{figure}
+
+\begin{example}{Counting symmetries}
+Find the symmetry group of (a) a rectangle that isn't a square, (b) a parallelogram that is neither a rectangle nor a rhombus, (c) the letter A.
+
+\solution
+\step{(a) Rectangle} The turns by $0\dg$ and $180\dg$, and the reflections in the two middle lines. The diagonals aren't mirror lines. This is $D_2$.
+
+\step{(b) Parallelogram} Only the turns by $0\dg$ and $180\dg$: $C_2$.
+
+\step{(c) Letter A} One reflection, and the move that does nothing: $D_1$.
+\end{example}
+
+\quickq{How many symmetries has a regular 12-gon?}
+
+\section{Enlargements}
+
+\keyidea{An enlargement multiplies all distances by the same factor. Angles stay, and areas are multiplied by the square of the factor.}
+
+\begin{definition}{Enlargement}\index{enlargement}
+The \term{enlargement} with center $O$ and factor $k\ne0$ sends every point $P$ to the point $P'$ on the line $OP$ with $OP'=|k|\cdot OP$. For $k>0$ it lies on the same side of $O$, and for $k<0$ on the opposite side.
+\end{definition}
+
+For $0<k<1$ the figure becomes smaller, but the name stays. $k=-1$ is the half turn around $O$. The image of a line is a parallel line (or the same line, if it goes through $O$), because the triangles $OPQ$ and $OP'Q'$ are similar. Two figures are similar, in the sense of Volume~2, exactly when an enlargement and an isometry together take one to the other.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate(O)at(0,0);\draw[shape fill](1.4,0.3)--(2.4,0.5)--(1.7,1.3)--cycle;\draw[shape two](2.8,0.6)--(4.8,1.0)--(3.4,2.6)--cycle;\draw[shape two](-1.12,-0.24)--(-1.92,-0.4)--(-1.36,-1.04)--cycle;
+\draw[helper](-1.92,-0.4)--(4.8,1.0)(-1.36,-1.04)--(3.4,2.6)(-1.12,-0.24)--(2.8,0.6);\fill(O)circle(2.2pt);\node[anchor=south east]at(O){$O$};\node[anchor=west]at(4.6,1.7){$k=2$};\node[anchor=east]at(-2.0,-0.7){$k=-0.8$};
+\end{tikzpicture}
+\caption{Two enlargements of the same triangle.}
+\end{figure}
+
+\begin{example}{Center of an enlargement}
+A triangle with the corners $(1,2)$, $(3,2)$, $(1,3)$ is enlarged to $(1,4)$, $(7,4)$, $(1,7)$. Find the factor and the center.
+
+\solution
+\step{Factor} The side from $(1,2)$ to $(3,2)$ has length 2, and its image has length 6. So $k=3$.
+
+\step{Center} $O$ lies on the line through $(1,2)$ and $(1,4)$, and $OP'=3\,OP$. So $4-y=3(2-y)$ and $y=1$: the center is $(1,1)$.
+
+\checkit $(3,2)$ is 2 right and 1 up from the center, and $(7,4)$ is 6 right and 3 up.
+\end{example}
+
+\quickq{A map is enlarged with a copier by the factor 1.5. By what factor do its lengths, angles and areas change?}
+
+\section{Frieze and wallpaper patterns}
+
+\keyidea{Patterns that repeat along a strip have 7 kinds of symmetry, and patterns that cover the plane have 17.}
+
+A \term{frieze} is a pattern that repeats along a strip, such as the edge of a carpet. It always has a shortest translation. Which other symmetries can it have? A strip allows only four more kinds: a mirror along the strip, mirrors across it, half turns, and glide reflections along the strip. They depend on each other. For example, a mirror along and a mirror across the strip give a half turn, as you saw in Section 8.2. If you go through all combinations, seven remain.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.62,font=\footnotesize]
+\newcommand{\mo}{\fill[mbblue](0.12,0.14)--(0.75,0.14)--(0.12,0.85)--cycle;}
+\newcommand{\row}[3]{\begin{scope}[yshift=-#1*24mm]\draw[black!30](-0.2,0)--(9.8,0);\foreach\n in{0,...,3}{\begin{scope}[xshift=\n*24mm+4mm]#2\end{scope}}\node[anchor=west,align=left]at(10.2,0){#3};\end{scope}}
+\row{0}{\mo}{only the translation}
+\row{1}{\mo\begin{scope}[xshift=12mm,yscale=-1]\mo\end{scope}}{glide reflection}
+\row{2}{\begin{scope}[xshift=9mm]\mo\begin{scope}[xscale=-1]\mo\end{scope}\end{scope}}{mirrors across the strip}
+\row{3}{\begin{scope}[xshift=9mm]\mo\begin{scope}[rotate=180]\mo\end{scope}\end{scope}}{half turns}
+\row{4}{\begin{scope}[xshift=2mm]\mo\begin{scope}[xscale=-1]\mo\end{scope}\begin{scope}[xshift=12mm,yscale=-1]\mo\begin{scope}[xscale=-1]\mo\end{scope}\end{scope}\end{scope}}{mirrors across, glides, half turns}
+\row{5}{\mo\begin{scope}[yscale=-1]\mo\end{scope}}{mirror along the strip}
+\row{6}{\begin{scope}[xshift=9mm]\mo\begin{scope}[yscale=-1]\mo\end{scope}\begin{scope}[xscale=-1]\mo\end{scope}\begin{scope}[rotate=180]\mo\end{scope}\end{scope}}{both mirrors, half turns}
+\end{tikzpicture}
+\caption{The seven kinds of friezes.}\label{fig:48frieze}
+\end{figure}
+
+If a pattern repeats in two directions, like a wallpaper or a tiled floor, there are exactly 17 kinds. The proof is long, but one part is short and surprising: such a pattern can only have turns by $180\dg$, $120\dg$, $90\dg$, $60\dg$ and their multiples. A floor pattern that repeats can't have a fivefold center of rotation. Problem 20 shows why. Tile makers of many cultures used nearly all of the 17 kinds, centuries before anybody had counted them.
+
+\begin{example}{A brick wall}
+Which symmetries has the pattern of a brick wall, where each row is moved by half a brick?
+
+\solution
+\step{Translations} By one brick to the side, and by half a brick to the side and one row up.
+
+\step{Turns and mirrors} Half turns around the center of each brick, and mirrors along the horizontal and the vertical line through it. There are no quarter turns, since a brick is longer than high.
+\end{example}
+
+\quickq{Which kind of frieze do footprints in the snow make?}
+
+\section{Moves written as formulas}
+
+\keyidea{In coordinates, a turn around the origin and a mirror through the origin are multiplications by a $2\times2$ matrix. Composing moves is multiplying matrices.}
+
+A turn by $\theta$ around the origin sends $(1,0)$ to $(\cos\theta,\sin\theta)$ and $(0,1)$ to $(-\sin\theta,\cos\theta)$. A point $(x,y)$ is reached by $x$ steps in the first direction and $y$ steps in the second, and after the turn by $x$ and $y$ steps in the turned directions.
+
+\begin{property}{Rotation and reflection}\index{rotation matrix}\index{matrix!of a rotation}
+The turn by $\theta$ around the origin and the reflection in the line through the origin with the angle $\theta$ are
+\[\begin{bmatrix}x'\\y'\end{bmatrix}=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}
+\qquad\text{and}\qquad
+\begin{bmatrix}x'\\y'\end{bmatrix}=\begin{bmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}.\]
+\end{property}
+
+The columns are the images of $(1,0)$ and $(0,1)$. That is how you can find the matrix of any such move. For the mirror, $(1,0)$ goes to the direction $2\theta$ and $(0,1)$, with the direction $90\dg$, to $2\theta-90\dg$, which is $(\sin2\theta,-\cos2\theta)$. The first matrix has the determinant 1 and the second $-1$. So the sign of the determinant tells whether the orientation is kept.
+
+Translations are additions: $(x,y)\to(x+p,\ y+q)$. A turn around another center $(a,b)$ is made of three steps: move the center to the origin, turn, and move back.
+
+\begin{example}{Turning a hyperbola}
+Show that $xy=1$ is a hyperbola by turning the axes by $45\dg$.
+
+\solution
+\step{New coordinates} Let $u$ be measured along the direction $45\dg$ and $v$ along $135\dg$. Then the point with the new coordinates $(u,v)$ is
+\[x=u\cos45\dg-v\sin45\dg=\tfrac{u-v}{\sqrt2},\qquad y=u\sin45\dg+v\cos45\dg=\tfrac{u+v}{\sqrt2}.\]
+
+\step{Put in} $xy=\dfrac{(u-v)(u+v)}2=\dfrac{u^2}2-\dfrac{v^2}2=1$.
+
+\step{Read off} A hyperbola with $a=b=\sqrt2$ and $c=2$. Its axis is the line $y=x$, and its foci are 2 away from the origin.
+\end{example}
+
+So a term with $xy$ only says that the curve lies at an angle to the axes. A suitable turn always removes it. In Volume~11 this becomes the method of eigenvectors.
+
+\begin{mistake}
+Signs in a rotation matrix are easy to mix up. Test with one point: for $\theta=90\dg$, $(1,0)$ must go to $(0,1)$.
+\end{mistake}
+
+\quickq{Write the matrix of the turn by $180\dg$. Which move is it if you apply it twice?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{38mm}L{106mm}@{}}\toprule
+Idea & What it says\\\midrule
+isometries & Translation, rotation, reflection, glide reflection. Three points decide.\\[2pt]
+composing & Two mirrors: a rotation by $2\theta$ or a translation by $2d$. The order matters.\\[2pt]
+symmetry group & All moves that send a figure to itself. Finite ones: $C_n$ and $D_n$.\\[2pt]
+enlargement & Lengths times $|k|$, areas times $k^2$, angles stay.\\[2pt]
+patterns & 7 kinds of friezes and 17 of wallpapers.\\[2pt]
+formulas & Turns and mirrors through the origin are matrices with determinant $1$ or $-1$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}The triangle $(0,0)$, $(2,0)$, $(0,1)$ is moved. Which isometry was used, if the images of the corners are, in this order,
+\begin{parts}\item $(3,1)$, $(5,1)$, $(3,2)$ \item $(0,0)$, $(0,2)$, $(-1,0)$ \item $(0,0)$, $(-2,0)$, $(0,1)$ \item $(1,0)$, $(3,0)$, $(1,-1)$\end{parts}\end{problem}
+
+\begin{problem}Find the image of $(3,1)$ under
+\begin{parts}\item the reflection in the line $y=x$, \item the half turn around the origin, \item the turn by $90\dg$ around $(1,1)$, \item the reflection in the line $x=5$.\end{parts}\end{problem}
+
+\begin{problem}Describe the result as one move.
+\begin{parts}\item Reflect in the $x$-axis, then in the $y$-axis. \item Reflect in $x=1$, then in $x=4$. \item Reflect in $x=4$, then in $x=1$. \item Turn by $70\dg$ around a point, then by $290\dg$ around the same point.\end{parts}\end{problem}
+
+\begin{problem}How many symmetries has each figure? Name its group.
+\begin{rowparts}\item regular pentagon \item rhombus \item the letter S \item circle\end{rowparts}\end{problem}
+
+\begin{problem}Find the image.
+\begin{rowparts}\item $(2,-1)$, center $(0,0)$, $k=3$ \item $(3,4)$, center $(1,1)$, $k=2$ \item $(0,0)$, center $(2,0)$, $k=-1$\end{rowparts}\end{problem}
+
+\begin{problem}These letters repeat without end. Which kind of frieze from Figure~\ref{fig:48frieze} is it?
+\begin{rowparts}\item \textsf{LLLL} \item \textsf{AAAA} \item \textsf{NNNN} \item \textsf{BBBB} \item \textsf{HHHH} \item \textsf{pbpbpb}\end{rowparts}\end{problem}
+
+\begin{problem}Describe the move.
+\begin{parts}\item $(x,y)\to(x+2,y-3)$ \item $(x,y)\to(y,x)$ \item $(x,y)\to(-y,x)$ \item $(x,y)\to(2x,2y)$ \item $(x,y)\to(x+1,-y)$\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Two mirrors stand at an angle of $60\dg$, and a coin lies between them. How many coins do you see in all, with the real one? How many for $45\dg$?\end{problem}
+
+\begin{problem}A billiard table has two of its edges along the positive $x$-axis and the positive $y$-axis. A ball at $(2,1)$ should hit the $x$-axis edge, then the $y$-axis edge, and then arrive at $(5,3)$. Reflect the target twice. How long is the path, and where does the ball hit the edges?\end{problem}
+
+\begin{problem}A copier can enlarge from A4 to A3. Two sheets of A4 side by side make one sheet of A3, and both formats are similar. By what factor are the lengths multiplied? How large is the picture of a 10~cm by 15~cm photo, and how many times as much ink does it need?\end{problem}
+
+\begin{problem}For an equilateral triangle let $r$ be the turn by $120\dg$ around its center and $s$ the reflection in the vertical axis. Follow the corners and show that $s\circ r=r\circ r\circ s$. Is $s\circ r$ a turn or a reflection?\end{problem}
+
+\begin{problem}Write the matrix of the turn by $30\dg$. Find the images of $(2,0)$ and of $(1,\sqrt3)$.\end{problem}
+
+\begin{problem}Turn the axes by $45\dg$ to find the type of the curve $5x^2-6xy+5y^2=8$. Give its semi-axes and sketch it.\end{problem}
+
+\begin{problem}Find formulas for the turn by $\theta$ around $(a,b)$. Write them out for $90\dg$ around $(3,1)$, and check that $(3,1)$ stays fixed.\end{problem}
+
+\begin{problem}A rotation sends $A(0,0)$ to $A'(4,2)$ and $B(2,0)$ to $B'(4,4)$. Find the angle and the center.\end{problem}
+
+\begin{problem}Two circles have the centers $(0,0)$ and $(8,0)$ and the radii 1 and 3. Find the centers of the two enlargements that send the first circle to the second. What have they to do with the common tangents?\end{problem}
+
+\begin{problem}\begin{parts}\item Write the matrix of the reflection in the line at $30\dg$ and find the image of $(2,0)$. \item Multiply this matrix by itself. Why must the result be what it is? \item Reflect first in the line at $30\dg$ and then in the line at $75\dg$. Which move is it?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Look for friezes around you: fences, tire tracks, embroidery, borders of rugs, subway tiles.
+\begin{parts}\item Collect photos of as many of the seven kinds as you can. \item Make a list of questions with the answers yes or no that tells all seven kinds apart. How many questions do you need for one pattern? \item Which kinds are rare, and why could that be?\end{parts}\end{problem}
+
+\begin{problem}Now for solid bodies.
+\begin{parts}\item In how many ways can you put a cube back into a box of the same shape? \item In how many ways a regular tetrahedron? \item For the square tile we counted flips. For the cube we don't count mirror images. Why?\end{parts}\end{problem}
+
+\begin{problem}Suppose a wallpaper pattern had centers of fivefold rotation. Let $A$ and $B$ be two such centers with the smallest possible distance.
+\begin{parts}\item Turn $B$ around $A$ by $72\dg$ to $B'$, and $A$ around $B$ by $-72\dg$ to $A'$. Why are $A'$ and $B'$ also centers of fivefold rotation? \item Draw it and show that $A'B'=AB(1-2\cos72\dg)$. Why is that impossible? \item What happens with $90\dg$ and with $60\dg$ in place of $72\dg$?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Show that every isometry of the plane is a composition of at most three reflections. \emph{Hint}: move $A$ to $A'$ with one mirror, then $B$ to $B'$ with another that leaves $A'$ alone.\end{starproblem}
+
+\begin{starproblem}$P$ is a point inside the square $ABCD$ with $PA=1$, $PB=2$ and $PC=3$. Find $\angle APB$. \emph{Hint}: turn $\triangle BCP$ around $B$ so that $C$ goes to $A$.\end{starproblem}
+
+\begin{starproblem}Let $P$ be a point in an acute triangle $ABC$. Turn $\triangle ABP$ around $B$ by $60\dg$, away from $C$, to $\triangle A'BP'$. Show that $PA+PB+PC$ is the length of the path $A'P'PC$. Conclude that the sum is smallest when the three angles at $P$ are $120\dg$. (That is the road network from Chapter~6.)\end{starproblem}
+
+\begin{starproblem}Turn the plane around $A$ by $\alpha$ and then around $B$ by $\beta$. Show that the result is a rotation by $\alpha+\beta$, or a translation if $\alpha+\beta$ is a multiple of $360\dg$. \emph{Hint}: write each rotation as two reflections, one of them in $AB$. Find the result for $A(0,0)$, $B(2,0)$ and $\alpha=\beta=90\dg$.\end{starproblem}
+
+\begin{starproblem}In $Ax^2+Bxy+Cy^2=1$ turn the axes by $\theta$: $x=u\cos\theta-v\sin\theta$, $y=u\sin\theta+v\cos\theta$. Show that the term with $uv$ disappears if $\tan2\theta=\frac B{A-C}$ (or $\theta=45\dg$ if $A=C$). Show that $B^2-4AC$ keeps its value for every $\theta$. How does its sign tell the type of the curve?\end{starproblem}
+\countproblems

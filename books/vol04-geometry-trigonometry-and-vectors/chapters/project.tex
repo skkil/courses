@@ -1,0 +1,95 @@
+\chapter*{Project: Animate a Proof}
+\addcontentsline{toc}{chapter}{Project: Animate a Proof}
+\markboth{Project: animate a proof}{}
+
+\textbf{What you will make.} A film of one minute, without words if you like, that shows \emph{why} $\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$. Somebody who knows sine and cosine should understand the formula after watching it.
+
+\textbf{Tools.} Python and Manim, a free library for mathematical animations that many teaching channels use. To install it, follow the installation page of the Manim Community project at \texttt{docs.manim.community}. For the formulas you also need a \LaTeX\ installation. If you can't install it, the same page has a link for trying Manim in the browser. \textbf{Chapters used.} 3 (points on the unit circle), 5 (the addition formula), 8 (turns), and a little of 9.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\linewidth]{figures/film.png}
+\caption*{Three moments of the film \texttt{addition.mp4} in the folder \texttt{project}.}
+\end{figure}
+
+\section*{Steps}
+
+\begin{enumerate}[itemsep=3pt]
+\item \textbf{Write a storyboard.} Before any code, draw 5 to 7 small boxes, one for each shot. Under each write one sentence that says what the viewer learns in it. Here is one that works:
+\begin{center}\small
+\begin{tabular}{@{}rL{92mm}r@{}}\toprule
+Shot & What the viewer sees & Time\\\midrule
+1 & The question $\sin(\alpha+\beta)=\,?$, and why ``add the sines'' is wrong & 8 s\\
+2 & Turn by $\alpha$, then by $\beta$. The height of the point is what we want & 8 s\\
+3 & Two steps to the same point: $\cos\beta$ along, $\sin\beta$ across & 6 s\\
+4 & The height of each step, and why the angle $\alpha$ appears again at $F$: $\sin\alpha\cos\beta$ and $\cos\alpha\sin\beta$ & 9 s\\
+5 & The two heights together are the whole height & 8 s\\
+6 & A check with numbers & 6 s\\
+7 & The angle moves, and it stays true & 15 s\\\bottomrule
+\end{tabular}
+\end{center}
+
+\item \textbf{Calculate the points by hand.} The film is only right if the points are exact. Let the first step end in $F$ and the whole way in $P$. Write the coordinates of $F$ and $P$ with sines and cosines of $\alpha$ and $\beta$. What are the coordinates of the point $Q$ straight above $F$ and at the height of $P$? Why is the angle at $F$ between $FQ$ and $FP$ equal to $\alpha$?
+
+\item \textbf{A first scene.} Save this as \texttt{film.py}:
+\begin{verbatim}
+from math import cos, sin, pi
+from manim import *
+
+R = 2.5
+CENTER = 2 * DOWN
+
+def pt(x, y):
+    return CENTER + R * (x * RIGHT + y * UP)
+
+class Film(Scene):
+    def construct(self):
+        arc = Arc(radius=R, start_angle=0, angle=pi/2,
+                  arc_center=CENTER)
+        a = 35 * pi / 180
+        dot = Dot(pt(cos(a), sin(a)))
+        self.play(Create(arc))
+        self.play(FadeIn(dot))
+        self.wait(1)
+\end{verbatim}
+Make the film with \texttt{manim -pql film.py Film}. The letter \texttt{p} opens the film when it is ready, and \texttt{ql} stands for low quality, which is fast. The function \texttt{pt} changes the coordinates of the book into places on the screen, so that you can think in coordinates of the unit circle all the time. \texttt{RIGHT}, \texttt{UP} and \texttt{DOWN} are vectors of length 1.
+
+\item \textbf{Draw the triangle.} Add the line from the center to $F$, the line from $F$ to $P$, and the two heights, each with its own color. Use only the coordinates of step 2. The new lines go at the end of \texttt{construct}, with the same indentation, for example
+\begin{verbatim}
+b = 40 * pi / 180
+F = pt(cos(b) * cos(a), cos(b) * sin(a))
+step1 = Line(pt(0, 0), F, color=GREEN)
+self.play(Create(step1), run_time=2)
+\end{verbatim}
+If your $P$ is right, the second line ends exactly on the arc. That is a test you can see.
+
+\item \textbf{Add the formulas.} \verb|MathTex(r"\sin\alpha")| makes a formula, and \texttt{next\_to} puts it beside a line. Give each term of the formula the color of its line.
+
+\item \textbf{Let it move.} A \texttt{ValueTracker} is a number that can change during the film. Everything inside \texttt{always\_redraw} is drawn again for each picture:
+\begin{verbatim}
+t = ValueTracker(b)
+moving = always_redraw(lambda: Line(
+    pt(0, 0), pt(cos(a + t.get_value()),
+                 sin(a + t.get_value()))))
+self.add(moving)
+self.play(t.animate.set_value(0.2), run_time=4)
+\end{verbatim}
+
+\item \textbf{Time and show it.} Play the film to someone who doesn't know the formula, and say nothing. Ask afterward what they think it says. Wherever they were lost, wait longer or show less at once. Then make the final version with \texttt{-qh} in place of \texttt{-pql}.
+\end{enumerate}
+
+\section*{How to know that it is right}
+
+An animation can look convincing and be wrong. So test the numbers behind it. For a few pairs of angles, let Python compare the height of $P$ with the two parts:
+\begin{verbatim}
+from math import sin, cos
+for a in (0.1, 0.5, 1.2):
+    for b in (0.2, 0.7, 2.0):
+        left = sin(a + b)
+        right = sin(a) * cos(b) + cos(a) * sin(b)
+        print(a, b, abs(left - right) < 1e-12)
+\end{verbatim}
+Notice that your picture shows only acute angles with a sum below $90\dg$, while the test and the proof in Chapter~5 also cover others. A film gives the idea. It doesn't replace the proof, and it is honest to say so at the end.
+
+\section*{Going further}
+
+Show the cosine formula in the same picture: it is about the widths instead of the heights, and one of them is subtracted. Or choose another fact of this volume: the inscribed angle, the string that draws an ellipse, or the spiral of the powers of $w$. The complete program of the film, \texttt{addition.py}, is in the folder \texttt{project}. Read it when your own version works, and not before.

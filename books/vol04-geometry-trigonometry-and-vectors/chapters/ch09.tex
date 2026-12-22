@@ -1,0 +1,329 @@
+\chapter{Vectors}
+
+\begin{opening}
+A swimmer aims straight across a river. Where does the current put them?
+\end{opening}
+
+\bigpicture
+
+Suppose the river is 60~m wide, the swimmer makes 1.2~m each second, and the current runs at 0.9~m/s. In every second the swimmer moves 1.2~m across \emph{and} 0.9~m downstream. The two movements don't disturb each other. After $60\div1.2=50$ seconds the swimmer arrives at the other side, $50\cdot0.9=45$~m downstream. Seen from the bank, the path is a straight diagonal line, and the speed along it is $\sqrt{1.2^2+0.9^2}=1.5$~m/s.
+
+Both velocities have a size and a direction. Such quantities are called \emph{vectors}, and you can draw them as arrows. Putting arrows together tip to tail adds them, and that is what the river does with the swimmer. In coordinates a vector is just a pair of numbers, so everything in this chapter can be drawn and calculated at the same time. Forces, velocities and fields in physics are vectors, and later so are pictures, songs and prices, because a long list of numbers behaves in the same way.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\fill[mbblue!7](-3.6,0)rectangle(8.2,3.2);\draw[main](-3.6,0)--(8.2,0);\draw[main](-3.6,3.2)--(8.2,3.2);
+\draw[-latex,line width=1.4pt,mbblue](0.5,0)--(0.5,3.2)node[midway,left]{swimmer 1.2 m/s};\draw[-latex,line width=1.4pt,black!60](0.5,3.2)--(2.9,3.2)node[midway,above]{current 0.9 m/s};\draw[-latex,line width=1.8pt,mbblue](0.5,0)--(2.9,3.2)node[midway,right,xshift=2pt]{together 1.5 m/s};
+\foreach\y in{0.7,1.6,2.5}\draw[helper,-latex](5.9,\y)--(7.4,\y);\node[anchor=west]at(8.4,1.6){river};
+\end{tikzpicture}
+\caption{Two velocities add up like arrows, tip to tail.}\label{fig:49river}
+\end{figure}
+
+\section{Arrows and components}
+
+\keyidea{A vector has a size and a direction but no fixed place. Its components say how far it goes in the direction of each axis.}
+
+\begin{definition}{Vector}\index{vector}
+A \term{vector} in the plane is a pair of numbers $\vc a=(a_1,a_2)$, its \term{components}. We draw it as an arrow that goes $a_1$ in the $x$-direction and $a_2$ in the $y$-direction, starting anywhere.
+\end{definition}
+
+All arrows with the same length and direction are the same vector. An ordinary number is called a \term{scalar} to tell it apart. In print vectors are bold. By hand, write an arrow on top, $\vec a$.
+
+The vector from the point $A$ to the point $B$ is ``end minus start'':
+\[\overrightarrow{AB}=(b_1-a_1,\ b_2-a_2).\]
+Every point $P$ has a \term{position vector}, the arrow from the origin to $P$. It has the same coordinates as the point, and so we often use a point and its position vector for each other.
+
+\begin{example}{From point to point}
+Let $A=(2,1)$, $B=(5,3)$ and $C=(1,4)$. Find $\overrightarrow{AB}$, and the point $D$ for which $ABDC$ is a parallelogram.
+
+\solution
+\step{End minus start} $\overrightarrow{AB}=(5-2,\ 3-1)=(3,2)$.
+
+\step{Same arrow from $C$} In the parallelogram $\overrightarrow{CD}=\overrightarrow{AB}$, so $D=(1+3,\ 4+2)=(4,6)$.
+\end{example}
+
+As a column, $\begin{bmatrix}3\\2\end{bmatrix}$, a vector can be multiplied by a matrix, as in Chapter~8. It is the same vector in either way of writing.
+
+\quickq{Which vector goes from $(4,-1)$ to $(1,1)$? And which one goes back?}
+
+\section{Adding and scaling}
+
+\keyidea{Add vectors tip to tail, or component by component. A number times a vector changes its length, and a negative number also reverses it.}
+
+\begin{definition}{Sum and multiple}\index{vector!addition}
+For vectors $\vc a$, $\vc b$ and a number $k$,
+\[\vc a+\vc b=(a_1+b_1,\ a_2+b_2),\qquad k\vc a=(ka_1,ka_2).\]
+\end{definition}
+
+In the picture, $\vc a+\vc b$ is the diagonal of the parallelogram with the sides $\vc a$ and $\vc b$. The order doesn't matter. $\vc a-\vc b$ is $\vc a+(-\vc b)$, and it goes from the tip of $\vc b$ to the tip of $\vc a$. The vector $k\vc a$ is $|k|$ times as long as $\vc a$, and for negative $k$ it points the other way. The usual rules for sums and products hold, since they hold for each component. The vector $\vc0=(0,0)$ has no direction.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\begin{scope}\coordinate(O)at(0,0);\coordinate(A)at(3,0.6);\coordinate(B)at(1,1.9);\coordinate(S)at(4,2.5);\draw[helper](A)--(S)--(B);\draw[-latex,line width=1.3pt,mbblue](O)--(A)node[midway,below]{$\vc a$};\draw[-latex,line width=1.3pt,mbblue](O)--(B)node[midway,left]{$\vc b$};\draw[-latex,line width=1.6pt,black!70](O)--(S)node[pos=0.55,below,sloped]{$\vc a+\vc b$};\end{scope}
+\begin{scope}[xshift=58mm]\coordinate(O)at(0,0);\coordinate(A)at(3,0.6);\coordinate(B)at(1,1.9);\draw[-latex,line width=1.3pt,mbblue](O)--(A)node[midway,below]{$\vc a$};\draw[-latex,line width=1.3pt,mbblue](O)--(B)node[midway,left]{$\vc b$};\draw[-latex,line width=1.6pt,black!70](B)--(A)node[midway,above right=-1pt]{$\vc a-\vc b$};\end{scope}
+\begin{scope}[xshift=108mm]\draw[-latex,line width=1.3pt,mbblue](0,1.5)--(1.2,2.0)node[midway,above]{$\vc a$};\draw[-latex,line width=1.3pt,mbblue](0,0.6)--(2.4,1.6)node[midway,below right=-1pt]{$2\vc a$};\draw[-latex,line width=1.3pt,black!70](3.6,1.9)--(3.0,1.65)node[midway,above]{$-\frac12\vc a$};\end{scope}
+\end{tikzpicture}
+\caption{Sum, difference and multiples.}\label{fig:49sum}
+\end{figure}
+
+With these two operations you can describe a point between two others. Start at $\vc a$ and go the part $t$ of the way to $\vc b$:
+\[\vc p=\vc a+t(\vc b-\vc a)=(1-t)\vc a+t\,\vc b.\]
+For $t=\frac12$ it is the midpoint $\frac12(\vc a+\vc b)$, and for all real $t$ together you get the whole line.
+
+\begin{example}{The medians meet}
+Show that the three medians of a triangle meet in one point, and that it divides each in the ratio $2:1$.
+
+\solution
+\step{One median} It goes from $\vc a$ to the midpoint $\frac12(\vc b+\vc c)$. The point after $\frac23$ of the way is
+\[\tfrac13\vc a+\tfrac23\cdot\tfrac12(\vc b+\vc c)=\tfrac13(\vc a+\vc b+\vc c).\]
+
+\step{The others} The result treats $\vc a$, $\vc b$ and $\vc c$ alike. So the same calculation on the other medians gives the same point. It is the centroid $\vc g=\frac13(\vc a+\vc b+\vc c)$.
+\end{example}
+
+
+\quickq{Let $\vc a=(2,-1)$ and $\vc b=(1,3)$. Find $3\vc a-\vc b$.}
+
+\section{Length and direction}
+
+\keyidea{The length comes from Pythagoras, and the direction from the tangent. From length and angle you get the components back with cosine and sine.}
+
+\begin{definition}{Length, unit vector}
+The \term{length} of $\vc a$ is $|\vc a|=\sqrt{a_1^2+a_2^2}$. A \term{unit vector} is a vector of length 1.
+\end{definition}
+
+For every $\vc a\ne\vc0$, the vector $\dfrac{\vc a}{|\vc a|}$ is the unit vector in the same direction. A unit vector is a pure direction: it is $(\cos\theta,\sin\theta)$, a point of the unit circle. So every vector is
+\[\vc a=|\vc a|\,(\cos\theta,\ \sin\theta),\]
+where $\theta$ is its angle with the positive $x$-axis. To find $\theta$ from the components, use $\tan\theta=\frac{a_2}{a_1}$ and look at the signs to choose the quadrant.
+
+\begin{example}{Both ways}
+\step{(a) From components} $\vc a=(-3,4)$ has the length $\sqrt{9+16}=5$. $\tan^{-1}\left(-\frac43\right)\approx-53.1\dg$ lies in the fourth quadrant, but $\vc a$ points into the second. So $\theta\approx-53.1\dg+180\dg=126.9\dg$.
+
+\step{(b) From length and angle} A force of 50~N at $30\dg$ is $(50\cos30\dg,\ 50\sin30\dg)\approx(43.3,\ 25)$~N.
+
+\step{(c) Given length in a given direction} The vector of length 10 in the direction of $(-3,4)$ is $10\cdot\frac{(-3,4)}5=(-6,8)$.
+\end{example}
+
+For the length of a sum, there is in general only an estimate: $|\vc a+\vc b|\le|\vc a|+|\vc b|$. It is called the \term{triangle inequality}, because one side of a triangle is never longer than the other two together.
+
+\quickq{Find the unit vector in the direction of $(5,-12)$.}
+
+\section{The dot product}
+
+\keyidea{The dot product is a number that measures how much two vectors point in the same direction. For vectors other than $\vc0$ it is 0 exactly when they are perpendicular.}
+
+\begin{definition}{Dot product}\index{dot product}
+The \term{dot product} of $\vc a$ and $\vc b$ is the number
+\[\vc a\cdot\vc b=a_1b_1+a_2b_2.\]
+\end{definition}
+
+It is also connected with the angle between the vectors.
+
+\begin{theorem}{Dot product and angle}
+If $\theta$ is the angle between two vectors $\vc a,\vc b\ne\vc0$ (from $0\dg$ to $180\dg$), then $\ \vc a\cdot\vc b=|\vc a||\vc b|\cos\theta$.
+\end{theorem}
+\begin{proof}
+$\vc a$, $\vc b$ and $\vc a-\vc b$ are the sides of a triangle. By the law of cosines
+\[|\vc a-\vc b|^2=|\vc a|^2+|\vc b|^2-2|\vc a||\vc b|\cos\theta.\]
+In components the left side is $(a_1-b_1)^2+(a_2-b_2)^2=|\vc a|^2+|\vc b|^2-2(a_1b_1+a_2b_2)$. Compare. (If the vectors are parallel, there is no triangle, but the formula is easy to check: $\vc b=k\vc a$ gives $k|\vc a|^2$ on both sides.)
+\end{proof}
+
+So the dot product is positive for an acute angle, 0 for a right angle, and negative for an obtuse angle. The rules are those of ordinary multiplication: $\vc a\cdot\vc b=\vc b\cdot\vc a$ and $\vc a\cdot(\vc b+\vc c)=\vc a\cdot\vc b+\vc a\cdot\vc c$. In addition, $\vc a\cdot\vc a=|\vc a|^2$.
+
+\begin{example}{An angle without a triangle}
+Find the angle between $\vc a=(4,2)$ and $\vc b=(1,3)$.
+
+\solution
+\step{Calculate} $\vc a\cdot\vc b=4+6=10$, $|\vc a|=\sqrt{20}$, $|\vc b|=\sqrt{10}$.
+
+\step{Cosine} $\cos\theta=\dfrac{10}{\sqrt{200}}=\dfrac1{\sqrt2}$, so $\theta=45\dg$.
+\end{example}
+
+\begin{example}{The heights meet too}\label{ex:49euler}
+Show that the three heights of a triangle meet, and find the Euler line of Chapter~1 again.
+
+\solution
+\step{Choose a good origin} Take the circumcenter $O$. Then $|\vc a|=|\vc b|=|\vc c|$.
+
+\step{Try a point} Let $\vc h=\vc a+\vc b+\vc c$. Then
+\[(\vc h-\vc a)\cdot(\vc b-\vc c)=(\vc b+\vc c)\cdot(\vc b-\vc c)=|\vc b|^2-|\vc c|^2=0.\]
+So the line from $A$ to $H$ is perpendicular to $BC$, and $H$ lies on the height from $A$.
+
+\step{The others} The formula for $\vc h$ treats all corners alike, so $H$ lies on the other two heights as well. It is the orthocenter.
+
+\step{Compare with the centroid} $\vc g=\frac13\vc h$. So $O$, $G$ and $H$ lie on one line with $OH=3\cdot OG$, and $GH=2\cdot OG$.
+\end{example}
+
+\begin{mistake}
+The dot product is a number, not a vector. So $\vc a\cdot\vc b\cdot\vc c$ has no meaning, and you can't cancel: from $\vc a\cdot\vc b=\vc a\cdot\vc c$ it doesn't follow that $\vc b=\vc c$. It only follows that $\vc a$ is perpendicular to $\vc b-\vc c$.
+\end{mistake}
+
+\quickq{For which $t$ is $(t,2)$ perpendicular to $(3,-6)$?}
+
+\section{Projection}
+
+\keyidea{The projection of $\vc a$ on $\vc b$ is the shadow of $\vc a$ on the line of $\vc b$. It splits $\vc a$ into a part along $\vc b$ and a part perpendicular to it.}
+
+Let light fall perpendicularly onto the line of $\vc b$. The shadow of $\vc a$ has the length $|\vc a|\cos\theta$ (with a sign), and this is $\dfrac{\vc a\cdot\vc b}{|\vc b|}$. Multiply it by the unit vector of $\vc b$.
+
+\begin{property}{Projection}\index{projection}
+The \term{projection} of $\vc a$ on $\vc b\ne\vc0$ is
+\[\vc a_{\parallel}=\frac{\vc a\cdot\vc b}{|\vc b|^2}\,\vc b,\]
+and the rest $\vc a_{\perp}=\vc a-\vc a_{\parallel}$ is perpendicular to $\vc b$. The tip of $\vc a_{\parallel}$ is the point of the line of $\vc b$ closest to the tip of $\vc a$.
+\end{property}
+
+The rest is perpendicular because $(\vc a-\vc a_\parallel)\cdot\vc b=\vc a\cdot\vc b-\frac{\vc a\cdot\vc b}{|\vc b|^2}|\vc b|^2=0$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\begin{scope}\coordinate(O)at(0,0);\coordinate(B)at(12:4.6);\coordinate(A)at(1.9,2.4);\coordinate(F)at($(O)!(A)!(B)$);\draw[-latex,line width=1.2pt,black!60](O)--(B)node[anchor=west]{$\vc b$};\draw[-latex,line width=1.3pt,mbblue](O)--(A)node[midway,left]{$\vc a$};\draw[-latex,line width=2pt,mbblue](O)--(F)node[midway,below]{$\vc a_\parallel$};\draw[-latex,line width=1.1pt,black!60](F)--(A)node[midway,right]{$\vc a_\perp$};\pic[rt]{right angle=B--F--A};\end{scope}
+\begin{scope}[xshift=88mm]\draw[main](0,0)--(5.2,0);\draw[main](0,0)--(20:5.5);\coordinate(O)at(0,0);\coordinate(E)at(1,0);\coordinate(S)at(20:1);\pic[ang,angle radius=12mm,"$\alpha$",angle eccentricity=1.2]{angle=E--O--S};
+\begin{scope}[rotate=20]\draw[main,fill=mbblue!12](2.9,0)rectangle(4.1,0.8);\coordinate(M)at(3.5,0.4);\coordinate(P)at($(M)+(-0.752,0)$);\coordinate(Q)at($(M)+(0,-2.067)$);\end{scope}\coordinate(W)at($(M)+(0,-2.2)$);\draw[-latex,line width=1.3pt,black!70](M)--(W)node[anchor=north west]{$\vc w$};\draw[-latex,line width=1.6pt,mbblue](M)--(P)node[anchor=south east]{$\vc w_\parallel$};\draw[-latex,line width=1.6pt,mbblue](M)--(Q)node[anchor=north west]{$\vc w_\perp$};\draw[helper](P)--(W)--(Q);\end{scope}
+\end{tikzpicture}
+\caption{Left: projection. Right: the weight of a box on a slope, split into a part along the slope and a part into it.}\label{fig:49proj}
+\end{figure}
+
+\begin{example}{A box on a slope}
+A box weighs 500~N and stands on a slope of $20\dg$. Which force pulls it down the slope, and with which force does the box press on the slope?
+
+\solution
+\step{Split the weight} The weight points straight down, and it makes an angle of $90\dg-20\dg=70\dg$ with the slope.
+
+\step{Along the slope} $500\cos70\dg=500\sin20\dg\approx171$~N.
+
+\step{Into the slope} $500\cos20\dg\approx470$~N.
+
+\checkit $171^2+470^2\approx500^2$. The two parts don't add up to 500, because they aren't in the same direction.
+\end{example}
+
+\begin{example}{Distance from a line}
+How far is $P(6,2)$ from the line through the origin and $(3,4)$?
+
+\solution
+\step{Project} $\vc p\cdot\vc b=18+8=26$ and $|\vc b|^2=25$, so $\vc p_\parallel=\frac{26}{25}(3,4)=(3.12,\ 4.16)$.
+
+\step{The rest} $\vc p_\perp=(6-3.12,\ 2-4.16)=(2.88,\ -2.16)$, with the length $3.6$.
+\end{example}
+
+\quickq{Find the projection of $(5,3)$ on $(1,0)$ and on $(0,2)$.}
+
+\section{Velocity and force as vectors}
+
+\keyidea{The velocity of the swimmer in the water and that of the water add as vectors. Forces on a body add too, and a body stays at rest if they add up to $\vc0$.}
+
+The swimmer's velocity seen from the bank is the velocity through the water plus that of the water. For a plane and the wind it is the same:
+\[\vc v_{\text{ground}}=\vc v_{\text{air}}+\vc v_{\text{wind}}.\]
+
+\begin{example}{Aiming against the current}
+The swimmer (1.2~m/s, current 0.9~m/s, river 60~m wide) wants to arrive straight across. In which direction must they aim, and how long does it take?
+
+\solution
+\step{Condition} The component along the river must cancel the current: $1.2\sin\theta=0.9$, where $\theta$ is the angle upstream from the straight line. So $\sin\theta=0.75$ and $\theta\approx48.6\dg$.
+
+\step{Speed across} $\sqrt{1.2^2-0.9^2}\approx0.79$~m/s.
+
+\step{Time} $60\div0.794\approx76$~s, in place of 50~s. If the current is as fast as the swimmer or faster, there is no solution.
+\end{example}
+
+If several forces act on a body, only their sum counts, the \term{net force}. A lamp that hangs at rest has the net force $\vc0$. That gives two equations, one for each component.
+
+\begin{example}{A lamp on two cables}
+A lamp that weighs 100~N hangs from two cables. They rise from the lamp at $30\dg$ and $45\dg$ above the horizontal, to the left and to the right. How strong is the pull in each?
+
+\solution
+\step{Horizontal} $T_1\cos30\dg=T_2\cos45\dg$.
+
+\step{Vertical} $T_1\sin30\dg+T_2\sin45\dg=100$.
+
+\step{Solve} From the first, $T_2=1.2247\,T_1$. Put it in: $(0.5+0.8660)\,T_1=100$, so $T_1\approx73.2$~N and $T_2\approx89.7$~N.
+\end{example}
+
+The two pulls together are much more than 100~N, because part of each only pulls against the other. The flatter the cables, the stronger the pull. That is why a clothesline can't be perfectly straight.
+
+If a constant force $\vc F$ acts while a body moves by $\vc d$, the \term{work}\index{work} is $W=\vc F\cdot\vc d$. Only the part of the force along the way counts. Its unit is the newton meter, also called joule (J). Volume~5 uses all of this.
+
+\quickq{A ship sails 12~km/h to the north, and a passenger walks 5~km/h to the east across the deck. How fast is the passenger seen from the land?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+vector & Size and direction. $\overrightarrow{AB}$ is end minus start.\\[2pt]
+sum, multiple & Tip to tail, or component by component. $\vc a+t(\vc b-\vc a)$ runs along the line from $A$ to $B$.\\[2pt]
+length, direction & $|\vc a|=\sqrt{a_1^2+a_2^2}$ and $\vc a=|\vc a|(\cos\theta,\sin\theta)$.\\[2pt]
+dot product & $a_1b_1+a_2b_2=|\vc a||\vc b|\cos\theta$. Zero means perpendicular.\\[2pt]
+projection & $\frac{\vc a\cdot\vc b}{|\vc b|^2}\vc b$ is the part along $\vc b$. The rest is perpendicular.\\[2pt]
+physics & Velocities add. At rest, the forces add up to $\vc0$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $A=(1,2)$, $B=(4,6)$ and $C=(-1,3)$.
+\begin{parts}\item Find $\overrightarrow{AB}$, $\overrightarrow{BA}$ and $|\overrightarrow{AB}|$. \item Find $D$ so that $ABCD$ is a parallelogram.\end{parts}\end{problem}
+
+\begin{problem}Let $\vc a=(2,-1)$ and $\vc b=(-3,4)$. Find $\vc a+\vc b$, $\vc a-\vc b$ and $2\vc a+3\vc b$, and draw the first two.\end{problem}
+
+\begin{problem}Find the length and the angle with the positive $x$-axis.
+\begin{rowparts}\item $(5,12)$ \item $(-3,3)$ \item $(0,-2)$ \item $(6,-8)$\end{rowparts}\end{problem}
+
+\begin{problem}Find the components.
+\begin{parts}\item length 10, angle $30\dg$ \item length 6, angle $120\dg$ \item length 26, in the direction of $(5,-12)$\end{parts}\end{problem}
+
+\begin{problem}Find the dot product and the angle.
+\begin{rowparts}\item $(3,4)$, $(4,3)$ \item $(2,1)$, $(-3,6)$ \item $(1,0)$, $(-1,1)$\end{rowparts}\end{problem}
+
+\begin{problem}For which $t$ are $(t,3)$ and $(4,-2)$ perpendicular? For which $t$ are they parallel?\end{problem}
+
+\begin{problem}True or false? Give a reason or an example.
+\begin{parts}\item $|\vc a+\vc b|=|\vc a|+|\vc b|$ for all vectors. \item $\vc a\cdot\vc b=\vc b\cdot\vc a$. \item If $\vc a\cdot\vc b=0$, then $\vc a=\vc0$ or $\vc b=\vc0$. \item $|k\vc a|=k|\vc a|$ for every number $k$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A hiker walks 3~km east, then 5~km northeast, and then 2~km south. How far from the start is the hiker, and in which direction?\end{problem}
+
+\begin{problem}Show with vectors that the midpoints of the four sides of any quadrilateral are the corners of a parallelogram.\end{problem}
+
+\begin{problem}\begin{parts}\item Find the point that is two thirds of the way from $(1,2)$ to $(7,-1)$. \item Find the centroid of the triangle $(1,2)$, $(7,-1)$, $(4,8)$.\end{parts}\end{problem}
+
+\begin{problem}A triangle has the corners $A(1,1)$, $B(5,3)$ and $C(2,6)$. Find the angle at $A$ with the dot product. Then show that the area of a triangle with the sides $\vc a$ and $\vc b$ is $\frac12\sqrt{|\vc a|^2|\vc b|^2-(\vc a\cdot\vc b)^2}$, and use it here.\end{problem}
+
+\begin{problem}Split $(7,1)$ into a part along $(2,1)$ and a part perpendicular to it. How far is the point $(7,1)$ from the line $y=\frac x2$?\end{problem}
+
+\begin{problem}A plane flies 800~km/h through the air, and a wind of 90~km/h blows toward the north.
+\begin{parts}\item The pilot heads exactly east. Where does the plane really go, and how fast? \item Which heading takes it exactly east? How fast is it then?\end{parts}\end{problem}
+
+\begin{problem}A lamp that weighs 60~N hangs from two cables that rise at $50\dg$ to the left and at $30\dg$ to the right. Find the pull in each.\end{problem}
+
+\begin{problem}You pull a sled 200~m with a rope. The pull is 80~N, and the rope rises at $35\dg$.
+\begin{parts}\item How much work do you do? \item Which horizontal force would do the same work? \item Why does anyone pull at an angle?\end{parts}\end{problem}
+
+\begin{problem}Lists of numbers are vectors too, and the dot product works for any length.
+\begin{parts}\item A shop charges the prices $(3,\ 1.5,\ 8)$ for three goods, and you buy $(4,\ 10,\ 2)$ of them. What does the dot product tell you? \item Three people rate three films: $(5,1,4)$, $(4,2,5)$ and $(1,5,2)$. Find the cosine of the angle between the first and the second, and between the first and the third. How could a website use this?\end{parts}\end{problem}
+
+\begin{problem}A river is 100~m wide and flows at 1~m/s. You swim 1.25~m/s. Compare the time and the place of arrival if you (a) aim straight across, (b) aim so that you arrive straight across.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Prove three facts of geometry with the dot product.
+\begin{parts}\item Thales: put the origin at the center of the circle, with $\vc a$, $-\vc a$ and $\vc c$ on the circle, and calculate $(\vc c-\vc a)\cdot(\vc c+\vc a)$. \item The diagonals of a parallelogram are perpendicular exactly if it is a rhombus. \item They are equally long exactly if it is a rectangle.\end{parts}\end{problem}
+
+\begin{problem}A plane flies from one city to another and back, 600~km each way, at 800~km/h through the air.
+\begin{parts}\item How long does it take without wind? \item With a wind of 100~km/h along the way, against the plane in one direction and with it in the other? \item With the same wind across the way? \item Is there a constant wind that makes the round trip shorter? Explain.\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item Explain why $|\vc a\cdot\vc b|\le|\vc a||\vc b|$. When are both sides equal? \item Write this down for numbers $a_1,a_2,b_1,b_2$ and check it with a few. \item Use it to find the largest value of $3x+4y$ for points with $x^2+y^2=1$. \item The inequality holds for lists of any length. Which statement about the average of $n$ numbers and the average of their squares follows if one list is $(1,1,\ldots,1)$?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Show that for any four points $\ \overrightarrow{AB}\cdot\overrightarrow{CD}+\overrightarrow{AC}\cdot\overrightarrow{DB}+\overrightarrow{AD}\cdot\overrightarrow{BC}=0$. Use this to prove once more that the three heights of a triangle meet.\end{starproblem}
+
+\begin{starproblem}Let $\vc p_1,\ldots,\vc p_n$ be the corners of a regular $n$-gon with the center at the origin and the circumradius $R$.
+\begin{parts}\item Show that $\vc p_1+\cdots+\vc p_n=\vc0$. \item Show that for every point $Q$ of the circumcircle the squares of the distances from $Q$ to all corners add up to $2nR^2$.\end{parts}\end{starproblem}
+
+\begin{starproblem}Ship $A$ is at $(0,0)$ and moves with the velocity $(12,5)$. Ship $B$ is at $(30,-5)$ and moves with $(-4,17)$ (in km and km/h). Look at $B$ from $A$. When are they closest, and how close?\end{starproblem}
+
+\begin{starproblem}Three forces act on a point that stays at rest. Let $\alpha$ be the angle between the second and the third, and so on. Show that $\dfrac{F_1}{\sin\alpha}=\dfrac{F_2}{\sin\beta}=\dfrac{F_3}{\sin\gamma}$. Use it to check the lamp of the last section.\end{starproblem}
+
+\begin{starproblem}In $\triangle ABC$ let $D$ on $BC$, $E$ on $CA$ and $F$ on $AB$ be the points with $BD=\frac13BC$, $CE=\frac13CA$ and $AF=\frac13AB$. The lines $AD$, $BE$ and $CF$ enclose a small triangle. Show that its area is $\frac17$ of the area of $\triangle ABC$. \emph{Hint}: put $A$ at the origin.\end{starproblem}
+\countproblems

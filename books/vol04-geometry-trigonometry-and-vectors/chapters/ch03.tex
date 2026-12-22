@@ -1,0 +1,303 @@
+\chapter{The Unit Circle}
+
+\begin{opening}
+What should the sine of $200\dg$ mean, when no right triangle has such an angle?
+\end{opening}
+
+\bigpicture
+
+A right triangle can't have an angle of $200\dg$, but a wheel can turn by $200\dg$, or by $2{,}000\dg$. So we leave the triangle and go to the wheel. Take a circle with radius 1 around the origin, start at the point $(1,0)$, and walk along the circle by the angle $\theta$, counterclockwise. You arrive at some point. Its $x$-coordinate is called $\cos\theta$ and its $y$-coordinate $\sin\theta$.
+
+For an angle between $0\dg$ and $90\dg$ nothing changes. In Figure~\ref{fig:43unit} the point, the origin and the foot of the perpendicular make a right triangle with hypotenuse 1, so its legs \emph{are} the cosine and the sine. For $200\dg$ you arrive in the third quadrant, a little below the $x$-axis on the left. Both coordinates are negative there, and $\sin200\dg\approx-0.342$. The definition works for every angle.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=2.1]
+\draw[helper](0,0)circle(1);\draw[-latex](-1.25,0)--(1.4,0)node[anchor=west]{$x$};\draw[-latex](0,-1.2)--(0,1.3)node[anchor=south]{$y$};
+\coordinate(O)at(0,0);\coordinate(E)at(1,0);\coordinate(P)at(50:1);\coordinate(F)at(50:1 |- O);\coordinate(Q)at(200:1);
+\path(P|-O)coordinate(F);
+\fill[mbtint](O)--(F)--(P)--cycle;\draw[main](O)--(P);\draw[line width=1.6pt,mbblue](F)--(P)node[midway,right,fill=white,inner sep=1.5pt,xshift=2pt]{$\sin\theta$};\draw[line width=1.6pt,black!65](O)--(F)node[midway,below]{$\cos\theta$};\pic[ang,angle radius=6mm,"$\theta$",angle eccentricity=1.35]{angle=E--O--P};
+\draw[other](O)--(Q);\draw[maparrow](0:0.28)arc(0:200:0.28);\node[font=\scriptsize]at(120:0.42){$200\dg$};\draw[helper](Q)--(Q|-O);
+\fill[mbblue](P)circle(1.1pt)(Q)circle(1.1pt);\node[anchor=south west]at(P){$(\cos\theta,\sin\theta)$};\node[anchor=north east]at(Q){$(\cos200\dg,\sin200\dg)$};\node[anchor=north west]at(1,0){1};
+\end{tikzpicture}
+\caption{The coordinates of a point on the unit circle are the cosine and the sine of its angle.}\label{fig:43unit}
+\end{figure}
+
+There is a second change in this chapter. Degrees are a human choice: somebody divided the full turn into 360 parts. The circle offers a unit of its own, the length of the way that you walk along it. In this unit, the \emph{radian}, the formulas of calculus become simple, so we get used to it now.
+
+\section{Turning past a right angle}
+
+\keyidea{An angle is an amount of turning. It can be larger than a full turn, and it is negative if you turn clockwise.}
+
+An angle is in \emph{standard position} if its corner is at the origin and it starts at the positive $x$-axis. Counterclockwise is positive and clockwise is negative. Different angles can end in the same direction. $50\dg$, $410\dg$ and $-310\dg$ do, because they differ by full turns. In general
+\[\theta\qquad\text{and}\qquad\theta+360\dg\cdot k\qquad(k\text{ an integer})\]
+end at the same place.
+
+\begin{example}{Where does it end?}
+In which quadrant do $500\dg$ and $-100\dg$ end?
+
+\solution
+\step{$500\dg$} $500-360=140$, so it is the second quadrant.
+
+\step{$-100\dg$} $-100+360=260$, so it is the third.
+\end{example}
+
+\quickq{Find the angle between $0\dg$ and $360\dg$ that ends at the same place as $-1{,}000\dg$.}
+
+\section{Radians}
+
+\keyidea{The radian measures an angle by the length of its arc on the unit circle. A full turn is $2\pi$, and $180\dg$ is $\pi$.}
+
+\begin{definition}{Radian}
+An angle has the size 1 \term{radian} if its arc is as long as the radius. In a circle of radius $r$, an angle of $\theta$ radians has an arc of length
+\[s=r\theta.\]
+\end{definition}
+
+The whole circumference is $2\pi r$, so a full turn has $2\pi$ radians, and $180\dg=\pi$. One radian is $\frac{180\dg}\pi\approx57.3\dg$. That is the 57 you met with small angles. To change from degrees to radians multiply by $\frac\pi{180}$, and to go back multiply by $\frac{180}\pi$.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lccccccccc@{}}\toprule
+degrees & 0 & 30 & 45 & 60 & 90 & 120 & 180 & 270 & 360\\
+radians & 0 & $\frac\pi6$ & $\frac\pi4$ & $\frac\pi3$ & $\frac\pi2$ & $\frac{2\pi}3$ & $\pi$ & $\frac{3\pi}2$ & $2\pi$\\\bottomrule
+\end{tabular}
+\caption{The angles that you will need most.}\label{tab:43rad}
+\end{table}
+
+An angle in radians is a length divided by a length, so it has no unit. When you read $\sin2$, without a degree sign, it means 2 radians, about $115\dg$.
+
+\begin{property}{Arc and sector}
+For an angle of $\theta$ radians in a circle of radius $r$, the arc is $s=r\theta$ and the area of the sector is $\frac12r^2\theta$, the part $\frac\theta{2\pi}$ of $\pi r^2$.\index{arc length}\index{sector}
+\end{property}
+
+Compare with $\frac{\theta}{360}\cdot2\pi r$ for $\theta$ in degrees, from Volume~2. The clumsy factor is gone. For small angles there is a bonus: the arc and the sine are almost the same length, so
+\[\sin\theta\approx\theta\qquad\text{and}\qquad\tan\theta\approx\theta\qquad\text{for small }\theta\text{ in radians}.\]
+For example, $\sin0.1=0.09983\ldots$
+
+\begin{example}{A wheel}
+A bicycle wheel has a radius of 35~cm. Through what angle does it turn when you ride 10~m? If you ride at 5~m/s, how fast does it turn?
+
+\solution
+\step{Angle} $\theta=\frac sr=\frac{10}{0.35}\approx28.6$ radians, about 4.5 turns.
+
+\step{Speed of turning} In a second the arc is 5~m, so the angle is $\frac5{0.35}\approx14.3$ radians per second.
+\end{example}
+
+\begin{mistake}
+$s=r\theta$ is only right in radians: with $\theta=60$ in place of $\frac\pi3$, an arc would be 57 times too long.
+\end{mistake}
+
+\quickq{Change $150\dg$ into radians and $\frac{7\pi}6$ into degrees.}
+
+\section{Sine and cosine on the circle}
+
+\keyidea{$\cos\theta$ and $\sin\theta$ are the coordinates of the point that you reach on the unit circle after turning by $\theta$.}
+
+\begin{definition}{Sine and cosine of any angle}
+Let $P$ be the point of the unit circle at the angle $\theta$ in standard position. Then $P=(\cos\theta,\ \sin\theta)$.\index{sine!on the unit circle}\index{unit circle}
+\end{definition}
+
+From the picture you can read:
+
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item Both functions have the domain of all real numbers and the range $[-1,1]$.
+\item $\sin^2\theta+\cos^2\theta=1$ for every $\theta$, because $P$ lies on the circle $x^2+y^2=1$.
+\item After a full turn everything repeats: $\sin(\theta+2\pi)=\sin\theta$ and $\cos(\theta+2\pi)=\cos\theta$.
+\item At the quarter turns you can read the values directly. At $\frac\pi2$ the point is $(0,1)$, so $\cos\frac\pi2=0$ and $\sin\frac\pi2=1$.
+\end{itemize}
+
+The signs follow the quadrants. The sine is positive in the upper half, and the cosine in the right half.
+
+On a circle of radius $r$ all lengths are $r$ times as large. So the point at the distance $r$ from the origin in the direction $\theta$ is $(r\cos\theta,\ r\sin\theta)$.
+
+\begin{example}{A Ferris wheel}
+A Ferris wheel has a radius of 20~m, and its center is 23~m above the ground. A cabin starts at the same height as the center, on the right, and moves counterclockwise. How high is it after a turn of $210\dg$?
+
+\solution
+\step{Height above the center} $20\sin210\dg=20\cdot(-0.5)=-10$ m.
+
+\step{Height above the ground} $23-10=13$ m.
+\end{example}
+
+\quickq{Which signs do $\sin\theta$ and $\cos\theta$ have for $\theta=3$ (radians)?}
+
+\section{The other four functions}
+
+\keyidea{Tangent, cotangent, secant and cosecant are quotients made from sine and cosine. The tangent is the slope of the line at the angle $\theta$.}
+
+\begin{definition}{The other four}
+\[\tan\theta=\frac{\sin\theta}{\cos\theta},\qquad\cot\theta=\frac{\cos\theta}{\sin\theta},\qquad\sec\theta=\frac1{\cos\theta},\qquad\csc\theta=\frac1{\sin\theta},\]
+wherever the denominator isn't 0.\index{tangent!of an angle}\index{cotangent}\index{secant function}\index{cosecant}
+\end{definition}
+
+The line from the origin to $P$ has the slope $\frac{\sin\theta}{\cos\theta}$, so $\tan\theta$ is its slope. The opposite direction gives the same line, and that is why the tangent repeats already after half a turn: $\tan(\theta+\pi)=\tan\theta$. For $\theta=\frac\pi2$ the line is vertical and has no slope, so there is no tangent.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=2.1]
+\draw[helper](0,0)circle(1);\draw[-latex](-1.2,0)--(1.7,0);\draw[-latex](0,-0.5)--(0,1.3);\draw[other](1,-0.4)--(1,1.3);
+\coordinate(O)at(0,0);\coordinate(E)at(1,0);\coordinate(P)at(40:1);\coordinate(T)at(1,0.8391);
+\draw[main](O)--(T);\draw[line width=1.7pt,mbblue](E)--(T)node[midway,right]{$\tan\theta$};\pic[ang,angle radius=6mm,"$\theta$",angle eccentricity=1.35]{angle=E--O--P};\node[anchor=south east]at(0.62,0.5){$\sec\theta$};\draw[decorate,decoration={brace,amplitude=4pt}](-0.03,0.04)--(0.97,0.879);
+\fill[mbblue](P)circle(1.1pt)(T)circle(1.1pt);\node[anchor=north west]at(1,0){1};
+\end{tikzpicture}
+\caption{On the vertical tangent line at 1, the angle $\theta$ cuts off the length $\tan\theta$. That is where the name comes from. The slanted length up to this line is $\sec\theta$.}\label{fig:43tan}
+\end{figure}
+
+You could do without the last three functions, and in this series they appear only where they make a formula shorter. One such formula comes from dividing $\sin^2\theta+\cos^2\theta=1$ by $\cos^2\theta$:
+\[\tan^2\theta+1=\sec^2\theta.\]
+
+\begin{example}{All values from one}
+$\sin\theta=\frac35$ and $\theta$ is in the second quadrant. Find $\cos\theta$, $\tan\theta$ and $\sec\theta$.
+
+\solution
+\step{Cosine up to its sign} $\cos^2\theta=1-\frac9{25}=\frac{16}{25}$, so $\cos\theta=\pm\frac45$.
+
+\step{Choose the sign} On the left half the cosine is negative: $\cos\theta=-\frac45$.
+
+\step{The quotients} $\tan\theta=-\frac34$ and $\sec\theta=-\frac54$.
+\end{example}
+
+\quickq{For which angles from 0 to $2\pi$ is $\csc\theta$ not defined?}
+
+\section{Symmetry of the circle}
+
+\keyidea{Reflect or turn the point $P$, and you see how sine and cosine change. You need no formulas to memorize, only the picture.}
+
+Take a point at the angle $\theta$ and look at its images in Figure~\ref{fig:43sym}.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=1.75]
+\draw[helper](0,0)circle(1);\draw[-latex](-1.3,0)--(1.4,0);\draw[-latex](0,-1.25)--(0,1.35);
+\foreach\a in{30,150,210,330}{\draw[other](0,0)--(\a:1);\fill[mbblue](\a:1)circle(1.3pt);}\draw[helper](30:1)--(150:1)--(210:1)--(330:1)--cycle;
+\node[anchor=west]at(30:1.04){$\theta$};\node[anchor=east]at(150:1.04){$\pi-\theta$};\node[anchor=east]at(210:1.04){$\pi+\theta$};\node[anchor=west]at(330:1.04){$-\theta$};
+\node[anchor=west]at(2.2,0){\small\begin{tabular}{@{}lll@{}}\toprule Angle & sine & cosine\\\midrule$-\theta$ & $-\sin\theta$ & $\cos\theta$\\$\pi-\theta$ & $\sin\theta$ & $-\cos\theta$\\$\pi+\theta$ & $-\sin\theta$ & $-\cos\theta$\\[2pt]$\frac\pi2-\theta$ & $\cos\theta$ & $\sin\theta$\\[2pt]$\frac\pi2+\theta$ & $\cos\theta$ & $-\sin\theta$\\\bottomrule\end{tabular}};
+\end{tikzpicture}
+\caption{Four points with the same coordinates up to the sign.}\label{fig:43sym}
+\end{figure}
+
+The first line says that the sine is an odd function and the cosine an even one. In the last two lines the coordinates change places. $\frac\pi2-\theta$ is the mirror image in the line $y=x$, and $\frac\pi2+\theta$ is a quarter turn, which sends $(x,y)$ to $(-y,x)$.
+
+\begin{example}{Back to the first quadrant}
+Find $\sin200\dg$ and $\cos(-60\dg)$ from values between $0\dg$ and $90\dg$.
+
+\solution
+\step{$200\dg=180\dg+20\dg$} The point lies opposite the one at $20\dg$, so $\sin200\dg=-\sin20\dg\approx-0.342$.
+
+\step{$-60\dg$ is a mirror image} The $x$-coordinate stays: $\cos(-60\dg)=\cos60\dg=\frac12$.
+\end{example}
+
+\quickq{Simplify $\sin(\pi-x)+\sin(\pi+x)$.}
+
+\section{Exact values}
+
+\keyidea{Find the acute angle to the $x$-axis, take its value from the two special triangles, and choose the sign from the quadrant.}
+
+The angle between $0\dg$ and $90\dg$ that the direction of $\theta$ makes with the $x$-axis is the \term{reference angle}. All multiples of $30\dg$ and $45\dg$ have a reference angle of $0\dg$, $30\dg$, $45\dg$, $60\dg$ or $90\dg$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=2.95]
+\draw[helper](0,0)circle(1);\draw[-latex](-1.45,0)--(1.6,0);\draw[-latex](0,-1.35)--(0,1.45);
+\foreach\a in{0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330}{\draw[mbgrid](0,0)--(\a:1);\fill[mbblue](\a:1)circle(0.9pt);}
+\foreach\a/\r in{30/\frac\pi6,45/\frac\pi4,60/\frac\pi3,120/\frac{2\pi}3,135/\frac{3\pi}4,150/\frac{5\pi}6,210/\frac{7\pi}6,225/\frac{5\pi}4,240/\frac{4\pi}3,300/\frac{5\pi}3,315/\frac{7\pi}4,330/\frac{11\pi}6}\node[font=\scriptsize]at(\a:0.78){$\r$};
+\node[font=\scriptsize,anchor=west]at(30:1.03){$\left(\frac{\sqrt3}2,\frac12\right)$};\node[font=\scriptsize,anchor=south west]at(45:1.0){$\left(\frac{\sqrt2}2,\frac{\sqrt2}2\right)$};\node[font=\scriptsize,anchor=south west]at(63:1.02){$\left(\frac12,\frac{\sqrt3}2\right)$};
+\node[font=\scriptsize,anchor=east]at(150:1.03){$\left(-\frac{\sqrt3}2,\frac12\right)$};\node[font=\scriptsize,anchor=south east]at(135:1.0){$\left(-\frac{\sqrt2}2,\frac{\sqrt2}2\right)$};\node[font=\scriptsize,anchor=south east]at(117:1.02){$\left(-\frac12,\frac{\sqrt3}2\right)$};
+\node[font=\scriptsize,anchor=east]at(210:1.03){$\left(-\frac{\sqrt3}2,-\frac12\right)$};\node[font=\scriptsize,anchor=north east]at(225:1.0){$\left(-\frac{\sqrt2}2,-\frac{\sqrt2}2\right)$};\node[font=\scriptsize,anchor=north east]at(243:1.02){$\left(-\frac12,-\frac{\sqrt3}2\right)$};
+\node[font=\scriptsize,anchor=west]at(330:1.03){$\left(\frac{\sqrt3}2,-\frac12\right)$};\node[font=\scriptsize,anchor=north west]at(315:1.0){$\left(\frac{\sqrt2}2,-\frac{\sqrt2}2\right)$};\node[font=\scriptsize,anchor=north west]at(297:1.02){$\left(\frac12,-\frac{\sqrt3}2\right)$};
+\end{tikzpicture}
+\caption{The exact values at the multiples of $30\dg$ and $45\dg$. The first quadrant gives all the others by reflection.}\label{fig:43all}
+\end{figure}
+
+\begin{example}{Exact values}
+Find $\sin\frac{4\pi}3$, $\cos\frac{7\pi}4$ and $\tan\frac{5\pi}6$.
+
+\solution
+\step{$\frac{4\pi}3=240\dg$} Third quadrant, reference angle $60\dg$. The sine is negative: $-\frac{\sqrt3}2$.
+
+\step{$\frac{7\pi}4=315\dg$} Fourth quadrant, reference angle $45\dg$. The cosine is positive: $\frac{\sqrt2}2$.
+
+\step{$\frac{5\pi}6=150\dg$} Second quadrant, reference angle $30\dg$. The slope is negative: $-\frac1{\sqrt3}$.
+\end{example}
+
+\quickq{Find $\cos\frac{2\pi}3$ and $\sin\left(-\frac\pi4\right)$.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+angle & An amount of turning, positive counterclockwise. Full turns don't change the end point.\\[2pt]
+radian & Arc divided by radius. $\pi=180\dg$, $s=r\theta$, sector $\frac12r^2\theta$.\\[2pt]
+sine and cosine & The coordinates of the point at $\theta$ on the unit circle.\\[2pt]
+tangent & $\frac{\sin\theta}{\cos\theta}$, the slope of the line at $\theta$. Repeats after $\pi$.\\[2pt]
+symmetry & Reflect or turn the point and read off the new coordinates.\\[2pt]
+exact values & Reference angle for the size, quadrant for the sign.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Change into radians (as multiples of $\pi$).
+\begin{rowparts}\item $45\dg$ \item $210\dg$ \item $-90\dg$ \item $720\dg$ \item $36\dg$\end{rowparts}\end{problem}
+
+\begin{problem}Change into degrees.
+\begin{rowparts}\item $\frac{5\pi}4$ \item $\frac\pi{12}$ \item $-\frac{2\pi}3$ \item 2.5\end{rowparts}\end{problem}
+
+\begin{problem}In which quadrant does the angle end?
+\begin{rowparts}\item $250\dg$ \item $-20\dg$ \item $\frac{9\pi}4$ \item 4 \item $1{,}000\dg$\end{rowparts}\end{problem}
+
+\begin{problem}Find the arc and the area of the sector for $r=6$ cm and
+\begin{rowparts}\item $\theta=\frac\pi3$ \item $\theta=2.5$ \item $\theta=150\dg$\end{rowparts}\end{problem}
+
+\begin{problem}Give the exact value.
+\begin{rowparts}\item $\sin\frac{5\pi}6$ \item $\cos\pi$ \item $\tan\frac{3\pi}4$ \item $\sin\frac{5\pi}3$ \item $\cos\left(-\frac{5\pi}4\right)$\end{rowparts}\end{problem}
+
+\begin{problem}Find the other values.
+\begin{parts}\item $\cos\theta=-\frac5{13}$, $\theta$ in the third quadrant. \item $\tan\theta=-2$, $\theta$ in the fourth quadrant.\end{parts}\end{problem}
+
+\begin{problem}Let $\sin\theta=0.6$ and $\cos\theta=0.8$. Without finding $\theta$, give $\sin(-\theta)$, $\cos(\pi-\theta)$, $\sin(\pi+\theta)$, $\cos\left(\frac\pi2-\theta\right)$ and $\sin(\theta+4\pi)$.\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Order by size, without a calculator: $\sin10\dg$, $\sin100\dg$, $\sin200\dg$, $\sin300\dg$, $\cos0\dg$.\end{problem}
+
+\begin{problem}The minute hand of a tower clock is 2~m long. How far does its tip move in 25 minutes? What area does the hand sweep?\end{problem}
+
+\begin{problem}Seoul lies at $37.6\dg$ north. How far is it from the equator, measured along the Earth's surface? ($R=6{,}371$ km.) How far does Seoul move in one hour because the Earth turns? (On what circle does it move?)\end{problem}
+
+\begin{problem}A car's wheel has a diameter of 60~cm. The car drives at 90~km/h. How many radians per second does the wheel turn, and how many turns per second?\end{problem}
+
+\begin{problem}Find all angles from 0 to $2\pi$ with
+\begin{rowparts}\item $\sin\theta=\frac12$ \item $\cos\theta=-\frac{\sqrt2}2$ \item $\tan\theta=\sqrt3$ \item $\sin\theta=-1$\end{rowparts}\end{problem}
+
+\begin{problem}The Ferris wheel in this chapter needs 12 minutes for one turn. Write the height of the cabin as a function of the time $t$ in minutes, and find it for $t=1$, 5 and 9.\end{problem}
+
+\begin{problem}Simplify.
+\begin{rowparts}\item $\sin(\theta+\pi)\cdot\cos(-\theta)$ \item $\dfrac{\sin(\pi-\theta)}{\cos(2\pi-\theta)}$ \item $\sin^2\left(\frac\pi2+\theta\right)+\sin^2\theta$\end{rowparts}\end{problem}
+
+\begin{problem}A piece of a pizza of radius 15~cm has the area $150\text{ cm}^2$. What angle does it have, in radians and in degrees? How long is its crust?\end{problem}
+
+\begin{problem}Calculate $\cos1\dg+\cos2\dg+\cos3\dg+\cdots+\cos180\dg$ without a calculator.\end{problem}
+
+\begin{problem}A satellite passes over a point 900~km farther along the Earth's surface every 2 minutes. Through what angle at the center does it move in this time? How long does it need for one trip around the Earth?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Fill in a table of $\frac{\sin\theta}\theta$ for $\theta=1$, 0.5, 0.1 and 0.01, first in radians.
+\begin{parts}\item What does the quotient come close to? \item Repeat it with degrees. What number do you get now? Where does it come from? \item Explain why scientists prefer radians.\end{parts}\end{problem}
+
+\begin{problem}Explain with the unit circle, without calculating:
+\begin{parts}\item why $\sin\theta=\cos\theta$ has exactly two solutions in a full turn, \item why $\sin\theta+\cos\theta$ is never larger than $\sqrt2$, \item why $|\sin\theta|+|\cos\theta|$ is never smaller than 1.\end{parts}\end{problem}
+
+\begin{problem}The number $\pi$ is irrational. Walk along the unit circle in steps of 1 radian, starting at $(1,0)$.
+\begin{parts}\item Do you ever come back to exactly the same point? \item After 22 steps you have turned by 22 radians. How close are you to a whole or half number of turns? What has this to do with the fraction $\frac{22}7$? \item Plot the points $(n,\sin n)$ for $n=1,\ldots,1{,}000$ with a computer. What do you see?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Show with areas in Figure~\ref{fig:43tan} that $\sin\theta<\theta<\tan\theta$ for $0<\theta<\frac\pi2$. Conclude that $\frac{\sin\theta}\theta$ lies between $\cos\theta$ and 1.\end{starproblem}
+
+\begin{starproblem}A rope is laid tightly around two wheels with the radii 30~cm and 10~cm that touch each other, so that it doesn't cross between them. How long is it?\end{starproblem}
+
+\begin{starproblem}Find the area that two circles of radius 1 have in common if each goes through the center of the other.\end{starproblem}
+
+\begin{starproblem}The hour hand and the minute hand of a clock have the lengths 3 and 4. Find the first time after 3 o'clock at which their tips are 5 apart again. What is the largest and the smallest distance of the tips, and how often in 12 hours is it exactly 5?\end{starproblem}
+
+\begin{starproblem}Let $P$ be the point at the angle $\theta$ on the unit circle, and $Q=(-1,0)$. Show that the line $QP$ has the slope $t=\tan\frac\theta2$. Use this to write $\cos\theta$ and $\sin\theta$ as rational functions of $t$, and explain how this gives all Pythagorean triples.\end{starproblem}
+\countproblems

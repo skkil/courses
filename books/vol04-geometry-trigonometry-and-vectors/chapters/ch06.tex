@@ -1,0 +1,331 @@
+\chapter{Solving Triangles and Trig Equations}
+
+\begin{opening}
+Two phone towers have measured how far away you are from each of them. Do they know where you are?
+\end{opening}
+
+\bigpicture
+
+Almost. All places at the distance 5~km from the first tower form a circle, and so do all places at 6.3~km from the second. Two circles usually cross at two points, one on each side of the line between the towers. So two distances leave two possible places, and a third tower that isn't on the same line decides. The two towers and you form a triangle in which all three sides are known. A triangle with three given sides has fixed angles, and the \emph{law of cosines} calculates them.
+
+In general, three facts about a triangle are given, and you want the rest. Two laws do nearly everything, one with sines and one with cosines. They work for all triangles, not only for right ones, and with them whole countries have been measured. On the way we need two things that are useful elsewhere too: how to get back from the value of a sine to the angle, and how to find \emph{all} solutions of an equation such as $\sin x=0.4$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate(A)at(0,0);\coordinate(B)at(4.2,0);\coordinate(P)at(1.6643,1.8652);\coordinate(Q)at(1.6643,-1.8652);
+\draw[shape fill](A)--(B)--(P)--cycle;\draw[helper](A)circle(2.5);\draw[helper](B)circle(3.15);\draw[other](A)--(Q)--(B);
+\foreach\X in{A,B,P,Q}\fill[mbblue](\X)circle(2.4pt);\node[anchor=east]at(A){tower 1};\node[anchor=west]at(B){tower 2};\node[anchor=south,fill=white,inner sep=1.5pt]at(1.66,2.05){you?};\node[anchor=north,fill=white,inner sep=1.5pt]at(1.66,-2.05){or you?};
+\end{tikzpicture}
+\caption{Two distances leave two places.}\label{fig:46towers}
+\end{figure}
+
+\section{The law of sines}
+
+\keyidea{In every triangle, the sides are proportional to the sines of the opposite angles.}
+
+\begin{law}{Law of sines}\index{law of sines}
+In a triangle with the sides $a$, $b$, $c$ and the opposite angles $\alpha$, $\beta$, $\gamma$,
+\[\frac a{\sin\alpha}=\frac b{\sin\beta}=\frac c{\sin\gamma}.\]
+The common value is the diameter $2R$ of the circumcircle.
+\end{law}
+\begin{proof}
+The area can be written with any two sides and the angle between them (Chapter~2, Problem 11):
+\[\tfrac12bc\sin\alpha=\tfrac12ca\sin\beta=\tfrac12ab\sin\gamma.\]
+This is also right for an obtuse angle. The height then falls outside the triangle, and it is $b\sin(180\dg-\alpha)=b\sin\alpha$. Divide everything by $\frac12abc$ and turn the fractions over. The part about $2R$ is Problem 24 of Chapter~2 for an acute triangle. If $\alpha$ is obtuse, a point on the other arc sees $a$ under $180\dg-\alpha$, which has the same sine. If $\alpha=90\dg$, $a$ is itself a diameter (Thales) and $\sin\alpha=1$.
+\end{proof}
+
+Use it when you know a side and its opposite angle, and one more thing.
+
+\begin{example}{One side and two angles}
+In $\triangle ABC$, $c=80$ m, $\alpha=52\dg$ and $\beta=71\dg$. Find $a$.
+
+\solution
+\step{Third angle} $\gamma=180\dg-52\dg-71\dg=57\dg$.
+
+\step{Law of sines} $a=\dfrac{c\sin\alpha}{\sin\gamma}=\dfrac{80\sin52\dg}{\sin57\dg}\approx75.2$ m.
+
+\checkit The larger side must be opposite the larger angle: $75.2<80$ and $52\dg<57\dg$.
+\end{example}
+
+\quickq{In a triangle, $\alpha=30\dg$ and $a=6$. Find the radius of the circumcircle.}
+
+\section{The law of cosines}
+
+\keyidea{The law of cosines is the Pythagorean theorem with a correction for the angle: $c^2=a^2+b^2-2ab\cos\gamma$.}
+
+\begin{law}{Law of cosines}\index{law of cosines}
+In every triangle,
+\[c^2=a^2+b^2-2ab\cos\gamma,\]
+where $\gamma$ is the angle between $a$ and $b$. The same holds for the other two sides.
+\end{law}
+\begin{proof}
+Put the corner $C$ at the origin and $B$ at $(a,0)$. Then $A=(b\cos\gamma,\ b\sin\gamma)$, by the definition of sine and cosine on the circle. The distance formula gives
+\[c^2=(b\cos\gamma-a)^2+(b\sin\gamma)^2=b^2(\cos^2\gamma+\sin^2\gamma)-2ab\cos\gamma+a^2.\]
+\end{proof}
+
+For $\gamma=90\dg$ the correction is 0 and Pythagoras is left. For an acute angle $c^2$ is smaller than $a^2+b^2$, and for an obtuse one it is larger, because the cosine is negative. Solved for the angle, the law reads
+\[\cos\gamma=\frac{a^2+b^2-c^2}{2ab}.\]
+
+\begin{example}{The phone towers}
+Two towers are 8.4~km apart. You are 5~km from the first and 6.3~km from the second. In what direction, seen from the first tower, are you?
+
+\solution
+\step{Choose the angle} The angle $\alpha$ at the first tower lies between the sides 5 and 8.4 and opposite 6.3.
+
+\step{Law of cosines} $\cos\alpha=\dfrac{5^2+8.4^2-6.3^2}{2\cdot5\cdot8.4}=\dfrac{55.87}{84}\approx0.6651$, so $\alpha\approx48.3\dg$.
+
+\step{Answer} You are $48.3\dg$ to one side or the other of the line between the towers.
+\end{example}
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}L{52mm}L{88mm}@{}}\toprule
+You know & Begin with\\\midrule
+one side, two angles & the third angle, then the law of sines\\[2pt]
+two sides and the angle between & the law of cosines for the third side\\[2pt]
+three sides & the law of cosines for an angle, best the largest one\\[2pt]
+two sides and an angle opposite one of them & the law of sines, and watch out: Section 6.3\\\bottomrule
+\end{tabular}
+\caption{What to use when.}\label{tab:46which}
+\end{table}
+
+\quickq{A triangle has the sides 3, 5 and 7. Find the largest angle.}
+
+\section{The ambiguous case}
+
+\keyidea{Two sides and an angle that isn't between them can fit two triangles, one, or none.}
+
+You met this in Volume~2 as the case SSA, which isn't a congruence test. Now you can see it in the calculation. The law of sines gives you $\sin\beta$, and two angles between $0\dg$ and $180\dg$ have the same sine: $\beta$ and $180\dg-\beta$.
+
+\begin{example}{Two triangles}
+Find all triangles with $a=7$, $b=10$ and $\alpha=40\dg$.
+
+\solution
+\step{Law of sines} $\sin\beta=\dfrac{b\sin\alpha}a=\dfrac{10\sin40\dg}7\approx0.9183$.
+
+\step{Two angles} $\beta\approx66.7\dg$ or $\beta\approx113.3\dg$.
+
+\step{Test both} With $\alpha=40\dg$ both leave something for $\gamma$: $73.3\dg$ or $26.7\dg$. So there are two triangles.
+
+\step{Third sides} $c=\dfrac{7\sin73.3\dg}{\sin40\dg}\approx10.4$ or $c=\dfrac{7\sin26.7\dg}{\sin40\dg}\approx4.9$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.42]
+\coordinate(A)at(0,0);\coordinate(C)at(7.6604,6.4279);\coordinate(B1)at(10.432,0);\coordinate(B2)at(4.889,0);
+\draw[shape fill](A)--(B2)--(C)--cycle;\draw[main](A)--(12.3,0);\draw[main](A)--(C)--(B1);\draw[main](C)--(B2);\draw[helper](4.0,0.44)arc(238.6:305:7);
+\coordinate(X)at(1,0);\pic[ang,angle radius=7mm,"$40\dg$",angle eccentricity=1.45]{angle=X--A--C};
+\node[anchor=south]at(C){$C$};\node[anchor=north east]at(A){$A$};\node[anchor=north]at(B1){$B_1$};\node[anchor=north]at(B2){$B_2$};\node[anchor=south east]at(3.8,3.2){10};\node[anchor=west]at(9.2,3.2){7};\node[anchor=east]at(6.0,3.0){7};
+\end{tikzpicture}
+\caption{The side of length 7 can swing around $C$ and reaches the base line twice.}
+\end{figure}
+
+So for an acute angle $\alpha$, compare $a$ with the height $b\sin\alpha$, here 6.43. If $a$ is shorter, it doesn't reach the base line, and the law of sines asks for a sine larger than 1. If it is equal, there is one right triangle. If $a\ge b$, there is also only one, since the second angle would be too large.
+
+\begin{mistake}
+If you look for an angle with the law of sines, the calculator always shows the acute one. For the largest angle of a triangle that may be wrong. The law of cosines has no such trap, because the cosine is negative for obtuse angles.
+\end{mistake}
+
+\quickq{How many triangles are there with $a=3$, $b=10$ and $\alpha=40\dg$?}
+
+\section{Inverse trig functions}
+
+\keyidea{The sine isn't one-to-one, so we keep only one piece of it. The inverse function gives one angle, the principal value, and you have to find the others yourself.}
+
+As with $x^2$ in Volume~3, a function can be undone only on a part where no value comes twice. The usual choices are the pieces that contain all acute angles.
+
+\begin{definition}{Arcsine, arccosine, arctangent}\index{arcsine}\index{arccosine}\index{arctangent}\index{inverse trigonometric functions}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $\arcsin x$ is the angle in $\left[-\frac\pi2,\frac\pi2\right]$ whose sine is $x$, for $-1\le x\le1$.
+\item $\arccos x$ is the angle in $[0,\pi]$ whose cosine is $x$, for $-1\le x\le1$.
+\item $\arctan x$ is the angle in $\left(-\frac\pi2,\frac\pi2\right)$ whose tangent is $x$, for all real $x$.
+\end{itemize}
+\end{definition}
+
+They are also written $\sin^{-1}x$ and so on. The graph of the arctangent has two horizontal asymptotes, at $\pm\frac\pi2$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=46mm,height=58mm,xmin=-1.5,xmax=1.6,ymin=-2,ymax=3.7,xtick={-1,1},ytick={-1.5708,1.5708,3.1416},yticklabels={$-\frac\pi2$,$\frac\pi2$,$\pi$},ylabel={},title style={yshift=-1mm},title={\small $\arcsin x$},trig format plots=rad]\addplot[main,domain=-1.5708:1.5708]({sin(x)},{x});\end{axis}
+\begin{axis}[mbaxis,xshift=42mm,width=46mm,height=58mm,xmin=-1.5,xmax=1.6,ymin=-2,ymax=3.7,xtick={-1,1},ytick={-1.5708,1.5708,3.1416},yticklabels={$-\frac\pi2$,,$\pi$},ylabel={},title style={yshift=-1mm},title={\small $\arccos x$},trig format plots=rad]\node[anchor=north east,font=\scriptsize,inner sep=2pt]at(axis cs:0,1.5){$\frac\pi2$};\addplot[main,domain=0:3.1416]({cos(x)},{x});\end{axis}
+\begin{axis}[mbaxis,xshift=84mm,width=74mm,height=58mm,xmin=-6,xmax=6.4,ymin=-2,ymax=3.7,xtick={-5,1,5},ytick={-1.5708,1.5708},yticklabels={$-\frac\pi2$,$\frac\pi2$},ylabel={},title style={yshift=-1mm},title={\small $\arctan x$},trig format plots=rad]\addplot[main,domain=-1.408:1.408]({tan(x)},{x});\addplot[helper,domain=0:6]{1.5708};\addplot[helper,domain=-6:-1.6]{-1.5708};\end{axis}
+\end{tikzpicture}
+\caption{The three inverse functions.}\label{fig:46arc}
+\end{figure}
+
+One direction always works: $\sin(\arcsin x)=x$ for $-1\le x\le1$. The other doesn't. $\arcsin\left(\sin\frac{5\pi}6\right)=\arcsin\frac12=\frac\pi6$, because the arcsine always answers with an angle from its own piece.
+
+\begin{example}{A triangle inside a formula}
+Simplify $\cos(\arcsin x)$.
+
+\solution
+\step{Name the angle} Let $\theta=\arcsin x$, so $\sin\theta=x$ and $\theta$ lies in $\left[-\frac\pi2,\frac\pi2\right]$.
+
+\step{Use the Pythagorean identity} $\cos\theta=\pm\sqrt{1-x^2}$, and in this interval the cosine isn't negative. So $\cos(\arcsin x)=\sqrt{1-x^2}$.
+\end{example}
+
+\quickq{Find $\arccos\left(-\frac12\right)$ and $\arctan1$.}
+
+\section{Trigonometric equations}
+
+\keyidea{Find the solutions in one period with the unit circle, then add all multiples of the period.}
+
+$\sin x=0.4$ has infinitely many solutions, because the line $y=0.4$ cuts the sine curve again and again. On the unit circle there are two points at the height 0.4. One belongs to $\arcsin0.4\approx0.412$. The other is its mirror image, $\pi-0.412\approx2.730$. All other solutions differ from these by full turns.
+
+\begin{method}{Solving basic equations}
+Let $k$ be any integer.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $\sin x=c$: $\ x=\arcsin c+2k\pi\ $ or $\ x=\pi-\arcsin c+2k\pi$, if $|c|\le1$.
+\item $\cos x=c$: $\ x=\pm\arccos c+2k\pi$, if $|c|\le1$.
+\item $\tan x=c$: $\ x=\arctan c+k\pi$.
+\end{itemize}
+\end{method}
+
+For other equations, first bring them to this form: use an identity to get a single function, factor, or treat $\sin x$ as the unknown of a quadratic equation.
+
+\begin{example}{Three equations}
+Solve for $0\le x<2\pi$: (a) $2\sin^2x+\cos x=1$, (b) $\sin2x=\cos x$, (c) $\sin3x=1$.
+
+\solution
+\step{(a) One function} $2(1-\cos^2x)+\cos x=1$ gives $2u^2-u-1=0$ with $u=\cos x$. So $(2u+1)(u-1)=0$.
+
+\step{(a) Go back} $\cos x=1$ gives $x=0$. $\cos x=-\frac12$ gives $x=\frac{2\pi}3$ and $\frac{4\pi}3$.
+
+\step{(b) Factor, don't divide} $2\sin x\cos x-\cos x=0$, so $\cos x(2\sin x-1)=0$. (Dividing by $\cos x$ would lose the solutions with $\cos x=0$.) The solutions are $\frac\pi2,\frac{3\pi}2$ and $\frac\pi6,\frac{5\pi}6$.
+
+\step{(c) Find all, then select} $3x=\frac\pi2+2k\pi$, so $x=\frac\pi6+\frac{2k\pi}3$. In the interval: $\frac\pi6,\frac{5\pi}6,\frac{3\pi}2$.
+\end{example}
+
+\begin{mistake}
+In (c), don't stop at $x=\frac\pi6$. If $x$ runs over one period, $3x$ runs over three. Add the $2k\pi$ \emph{before} you divide by 3.
+\end{mistake}
+
+An equation such as $\cos x=x$ mixes $x$ inside and outside the function, and no formula solves it. Draw both graphs, see that there is one solution near 0.74, and find it by halving intervals as in the project of Volume~3.
+
+\quickq{Solve $\tan x=-1$ for all real $x$.}
+
+\section{Triangulation and surveying}
+
+\keyidea{Measure one length carefully. After that, angles are enough to find all other distances.}
+
+Angles are easy to measure over long distances, with a telescope that turns on a circle marked in degrees. Lengths over fields, rivers and mountains are not. So surveyors measured a single \emph{base line} with great care and then only angles. From the base line and two angles they found a third point. The new sides served as base lines for the next triangles, and in the end a net of triangles covered a whole country. This is \term{triangulation}. In the 19th century it was used to measure India and to find the height of Mount Everest.
+
+\begin{example}{Across a river}
+You stand at $A$ and see a tree $T$ on the other bank. You walk 120~m along the bank to $B$. The angles are $\angle TAB=68\dg$ and $\angle TBA=54\dg$. How wide is the river?
+
+\solution
+\step{Third angle} $\angle ATB=58\dg$.
+
+\step{One side} $AT=\dfrac{120\sin54\dg}{\sin58\dg}\approx114.5$ m.
+
+\step{The width} It is the height of the triangle over $AB$: $AT\sin68\dg\approx106$ m.
+\end{example}
+
+Satellite navigation works with distances and not with angles, which is called \term{trilateration}. Your phone measures how long the signals of several satellites took to reach it. Each time gives a distance and so a sphere around that satellite. Three spheres would be enough if your phone had a perfect clock. (They meet in two points, but one of them is far from the Earth.) Its clock isn't perfect, so a fourth satellite is used to correct the time.
+
+\begin{example}{The unreachable distance}\label{ex:46unreach}
+Two mountain tops $P$ and $Q$ can be seen from $A$ and $B$, which are 2~km apart. From $A$ the angles to the line $AB$ are $\angle PAB=95\dg$ and $\angle QAB=40\dg$, and from $B$ they are $\angle PBA=35\dg$ and $\angle QBA=100\dg$. (All points lie in one plane, see Figure~\ref{fig:46unreach}.) How far apart are the tops?
+
+\solution
+\step{$AP$ from $\triangle ABP$} $\angle APB=50\dg$, so $AP=\dfrac{2\sin35\dg}{\sin50\dg}\approx1.498$ km.
+
+\step{$AQ$ from $\triangle ABQ$} $\angle AQB=40\dg$, so $AQ=\dfrac{2\sin100\dg}{\sin40\dg}\approx3.064$ km.
+
+\step{$PQ$ from $\triangle APQ$} $\angle PAQ=95\dg-40\dg=55\dg$, and by the law of cosines
+\[PQ=\sqrt{1.498^2+3.064^2-2\cdot1.498\cdot3.064\cos55\dg}\approx2.52\text{ km}.\]
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=1.25]
+\coordinate(A)at(0,0);\coordinate(B)at(2,0);\coordinate(P)at(-0.1305,1.4918);\coordinate(Q)at(2.3473,1.9696);
+\draw[main](A)--(B)node[midway,below]{2 km};\draw[other](A)--(P)--(B)(A)--(Q)--(B);\draw[line width=1.6pt,mbblue](P)--(Q)node[midway,above]{?};
+\foreach\X in{A,B,P,Q}\fill[mbblue](\X)circle(1.6pt);\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};\node[anchor=south east]at(P){$P$};\node[anchor=south west]at(Q){$Q$};
+\end{tikzpicture}
+\caption{Only the length $AB$ and four angles are measured.}\label{fig:46unreach}
+\end{figure}
+
+\quickq{Why can't you find the size of a triangle from its three angles alone?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+law of sines & $\frac a{\sin\alpha}=\frac b{\sin\beta}=\frac c{\sin\gamma}=2R$.\\[2pt]
+law of cosines & $c^2=a^2+b^2-2ab\cos\gamma$, for three sides or two sides and the angle between them.\\[2pt]
+ambiguous case & Two sides and an angle not between them: two, one or no triangle.\\[2pt]
+inverse functions & $\arcsin$ and $\arctan$ answer between $-\frac\pi2$ and $\frac\pi2$, $\arccos$ between 0 and $\pi$.\\[2pt]
+trig equations & Solutions in one period, plus all multiples of the period. Don't divide by something that can be 0.\\[2pt]
+triangulation & One measured length, then only angles.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find the missing sides and angles.
+\begin{parts}\item $\alpha=50\dg$, $\beta=60\dg$, $a=8$ \item $a=5$, $b=8$, $\gamma=60\dg$ \item $a=4$, $b=5$, $c=6$\end{parts}\end{problem}
+
+\begin{problem}Which law do you need first? Don't calculate.
+\begin{parts}\item All three sides are given. \item Two angles and the side between them are given. \item Two sides and the angle between them are given.\end{parts}\end{problem}
+
+\begin{problem}How many triangles are there with $b=12$, $\alpha=30\dg$ and
+\begin{rowparts}\item $a=5$ \item $a=6$ \item $a=9$ \item $a=15$\end{rowparts}\end{problem}
+
+\begin{problem}Find without a calculator.
+\begin{parts}\item $\arcsin\frac{\sqrt2}2$ \item $\arccos0$ \item $\arctan(-\sqrt3)$ \item $\arcsin\left(\sin\frac{3\pi}4\right)$ \item $\cos\left(\arccos\frac13\right)$\end{parts}\end{problem}
+
+\begin{problem}Solve for $0\le x<2\pi$.
+\begin{rowparts}\item $\cos x=\frac{\sqrt3}2$ \item $\sin x=-\frac12$ \item $\tan x=1$ \item $\cos x=-0.3$ (two decimals)\end{rowparts}\end{problem}
+
+\begin{problem}Find all real solutions.
+\begin{rowparts}\item $\sin x=1$ \item $\cos2x=0$ \item $\tan\frac x2=\sqrt3$\end{rowparts}\end{problem}
+
+\begin{problem}Is the triangle with the sides 7, 8 and 12 acute, right or obtuse? Decide with the law of cosines, without finding an angle.\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Two ships leave a harbor. One sails 40~km in a certain direction, the other 55~km in a direction that differs by $72\dg$. How far apart are they?\end{problem}
+
+\begin{problem}A tower leans. From a point 45~m from its foot, on the side to which it leans, the top appears at $53\dg$. The tower itself makes an angle of $84\dg$ with the ground on that side. How long is the tower?\end{problem}
+
+\begin{problem}A parallelogram has the sides 6 and 9 and an angle of $70\dg$. Find both diagonals. Then show that in every parallelogram the squares of the two diagonals add up to the squares of all four sides.\end{problem}
+
+\begin{problem}The hands of a clock are 9~cm and 13~cm long. How far apart are their tips at 5 o'clock?\end{problem}
+
+\begin{problem}Solve for $0\le x<2\pi$.
+\begin{rowparts}\item $2\cos^2x+3\sin x=3$ \item $\sin2x=\sin x$ \item $\sin x+\sqrt3\cos x=1$\end{rowparts}\end{problem}
+
+\begin{problem}Solve for $0\le x<2\pi$.
+\begin{rowparts}\item $4\sin^2x=3$ \item $\cos2x+\cos x=0$ \item $\tan^2x=\tan x$\end{rowparts}\end{problem}
+
+\begin{problem}A plane has to fly 600~km to the northeast ($45\dg$ from north), but because of a storm it first flies 250~km straight north. How far is it still to go, and by what angle must it turn?\end{problem}
+
+\begin{problem}From two windows of a house, one 4~m above the other, the foot of a tree is seen at angles of depression of $25\dg$ and $38\dg$. How far is the tree from the house, and how high is the lower window?\end{problem}
+
+\begin{problem}Three towers stand at $A(0,0)$, $B(10,0)$ and $C(4,9)$ (in km). A phone is 5~km from $A$ and $\sqrt{65}$~km from $B$. Find the two possible places. The distance to $C$ is $\sqrt{26}$~km. Which place is right?\end{problem}
+
+\begin{problem}Simplify, and say for which $x$ it holds.
+\begin{rowparts}\item $\sin(\arccos x)$ \item $\tan(\arcsin x)$ \item $\cos(2\arcsin x)$\end{rowparts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Show that $\arcsin x+\arccos x=\frac\pi2$ for all $x$ in $[-1,1]$. Explain it once with a right triangle (for $0<x<1$) and once with a formula of Chapter~3 that covers all $x$.\end{problem}
+
+\begin{problem}Plan a measurement: find the distance between two objects outside that you can't walk to, such as two chimneys or two trees across a street, with a tape measure and an instrument for angles.
+\begin{parts}\item Which lengths and angles do you measure? Make a sketch like Figure~\ref{fig:46unreach}. \item Do it, or ask a friend to choose a distance on a map, and calculate. \item Repeat the calculation with every angle changed by $1\dg$. How good is your result?\end{parts}\end{problem}
+
+\begin{problem}On a ball, triangles behave differently.
+\begin{parts}\item Take a triangle on the globe with one corner at the North Pole and two on the equator, a quarter of the equator apart. Find its angles and their sum. \item What do the laws of this chapter say for such a triangle, and why are they wrong here? \item For which triangles on the Earth are they still good enough?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Heron's formula.) Let $s$ be half of the perimeter of a triangle, $s=\frac{a+b+c}2$. Show that the area of a triangle is $A=\sqrt{s(s-a)(s-b)(s-c)}$. \emph{Hint}: begin with \[16A^2=4a^2b^2\sin^2\gamma=4a^2b^2-4a^2b^2\cos^2\gamma.\]\end{starproblem}
+
+\begin{starproblem}In $\triangle ABC$ let the bisector of $\gamma$ meet $AB$ at $D$. Show that $AD:DB=b:a$, and that the length of the bisector is $\dfrac{2ab\cos\frac\gamma2}{a+b}$.\end{starproblem}
+
+\begin{starproblem}Three towns are the corners of a triangle with the sides 7, 8 and 13~km. A road network should connect all three through one junction, and it is known that at the best junction the three roads meet at angles of $120\dg$, if all angles of the triangle are smaller than $120\dg$. What is special about this triangle? Then solve the problem for an equilateral triangle with side 10~km and compare with building only two sides.\end{starproblem}
+
+\begin{starproblem}Find all $x$ with $0\le x<2\pi$ and $\sin x+\sin2x+\sin3x=0$.\end{starproblem}
+
+\begin{starproblem}Show that $\arctan\frac12+\arctan\frac13=\frac\pi4$, and that $4\arctan\frac15-\arctan\frac1{239}=\frac\pi4$. (The second formula was found by John Machin in 1706, and he used it to calculate 100 decimals of $\pi$.)\end{starproblem}
+\countproblems

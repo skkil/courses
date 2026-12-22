@@ -1,0 +1,323 @@
+\chapter{Complex Numbers as Rotations}
+
+\begin{opening}
+What happens to a map if you multiply every point by $i$?
+\end{opening}
+
+\bigpicture
+
+Lay the map on the complex plane, so that every place is a number $a+bi$. Now multiply: $i(a+bi)=-b+ai$. The point $(a,b)$ goes to $(-b,a)$, and that is the formula for a quarter turn from Chapter~8. So the whole map turns by $90\dg$ around the origin, with every road and river, and nothing is bent.
+
+Multiplying by another number, say $1+i$, turns by $45\dg$ and also enlarges by $\sqrt2$. In general, \emph{multiplying by a complex number turns and enlarges the plane}. You saw this in Volume~3 with similar triangles. The addition formulas now turn it into a way of calculating, and many things of this volume come together: a turn around any point becomes one short formula, the formulas for $\cos3x$ and $\sin3x$ drop out of a multiplication, and regular polygons are the solutions of the equation $z^n=1$. Engineers calculate alternating currents in this way, and in Volume~25 the numbers of quantum mechanics are of this kind.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.9]
+\newcommand{\isle}{\draw[main,fill=mbblue!12](1,0.4)--(3.1,0.6)--(3.5,1.6)--(2.6,2.3)--(1.4,1.7)--cycle;\draw[line width=1.2pt,mbblue](1.2,1.05)..controls(1.9,1.5)and(2.4,0.9)..(3.3,1.1);\fill(2.5,1.75)circle(2.2pt);}
+\draw[-latex](-3.1,0)--(4.2,0)node[anchor=west]{Re};\draw[-latex](0,-0.5)--(0,4.0)node[anchor=south]{Im};
+\isle\begin{scope}[rotate=90]\begin{scope}[opacity=0.75]\isle\end{scope}\end{scope}
+\node[anchor=west]at(2.55,1.9){$z$};\node[anchor=south]at(-1.75,2.55){$iz$};\draw[helper,-latex](30:3.75)arc(30:104:3.75);\node[anchor=west]at(62:3.8){$\times\,i$};
+\end{tikzpicture}
+\caption{Multiplying by $i$ turns the map by $90\dg$.}\label{fig:411map}
+\end{figure}
+
+\section{Length and angle}
+
+\keyidea{A complex number can be given by its two parts, or by its distance from 0 and its direction. The first is good for adding, the second for multiplying.}
+
+\begin{definition}{Polar form}\index{polar form}\index{argument}\index{complex numbers!polar form}
+Every complex number $z\ne0$ can be written as
+\[z=r(\cos\theta+i\sin\theta),\]
+where $r=|z|$ is its \term{absolute value} and $\theta$, its \term{argument}, is the angle with the positive real axis. This is the \term{polar form} of $z$.
+\end{definition}
+
+This is the same as for vectors in Chapter~9, and so are the ways to change from one form to the other. The angle is only fixed up to full turns: $\theta$ and $\theta+2\pi$ give the same number.
+
+\begin{example}{Both ways}
+\step{(a) To polar form} $z=-1+i\sqrt3$ has $r=\sqrt{1+3}=2$, and it lies in the second quadrant with $\cos\theta=-\frac12$. So $\theta=120\dg$ and $z=2(\cos120\dg+i\sin120\dg)$.
+
+\step{(b) And back} $4(\cos225\dg+i\sin225\dg)=4\left(-\frac{\sqrt2}2-\frac{\sqrt2}2i\right)=-2\sqrt2-2\sqrt2\,i$.
+\end{example}
+
+You will often see $e^{i\theta}$ in place of $\cos\theta+i\sin\theta$. Volume~7 shows why this is more than an abbreviation. Here we keep the longer form.
+
+\quickq{Write $-5i$ in polar form.}
+
+\section{Multiplying as turning}
+
+\keyidea{When you multiply complex numbers, the lengths are multiplied and the angles are added.}
+
+\begin{theorem}{Product in polar form}
+\[r(\cos\alpha+i\sin\alpha)\cdot s(\cos\beta+i\sin\beta)=rs\bigl(\cos(\alpha+\beta)+i\sin(\alpha+\beta)\bigr).\]
+In division the lengths are divided and the angles subtracted.
+\end{theorem}
+\begin{proof}
+Multiply out and use $i^2=-1$:
+\[(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta).\]
+These are the addition formulas of Chapter~5. Division undoes multiplication.
+\end{proof}
+
+You can also read the proof backward. If you know that multiplying means turning, the addition formulas follow from multiplying out, and you never need to memorize them.
+
+\begin{example}{Two ways to multiply}
+Calculate $(1+i\sqrt3)(\sqrt3+i)$.
+
+\solution
+\step{Polar form} The first number is 2 at $60\dg$, the second 2 at $30\dg$. The product is 4 at $90\dg$, which is $4i$.
+
+\step{Multiply out} $\sqrt3+i+3i+i^2\sqrt3=4i$.
+\end{example}
+
+Multiplying by $a+bi$ sends $x+yi$ to $(ax-by)+(bx+ay)i$. So it is the same as multiplying by the matrix
+\[\begin{bmatrix}a&-b\\b&a\end{bmatrix},\]
+which is $r$ times a rotation matrix.
+
+\begin{example}{Adding two voltages}
+Two alternating voltages of the same frequency have the amplitudes 3 and 4, and the second is ahead by $60\dg$. Find the amplitude and the phase of the sum.
+
+\solution
+\step{Use arrows} Write each as a number with its amplitude as length and its phase as angle: $3$ and $4(\cos60\dg+i\sin60\dg)=2+2\sqrt3\,i$. (The real voltage is the horizontal part of the turning arrow.)
+
+\step{Add} $5+2\sqrt3\,i$, with the length $\sqrt{25+12}\approx6.08$ and the angle $\tan^{-1}\frac{2\sqrt3}5\approx34.7\dg$.
+\end{example}
+
+Compare this with Example~5.8, where the cosines had to be split.
+
+\quickq{Divide the number with length 10 and angle $100\dg$ by the one with length 5 and angle $70\dg$.}
+
+\section{Powers and de Moivre's formula}
+
+\keyidea{The $n$th power raises the length to the $n$th power and multiplies the angle by $n$.}
+
+\begin{theorem}{De Moivre's formula}\index{de Moivre's formula}
+For every integer $n$,
+\[(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta.\]
+\end{theorem}
+
+It is the product rule used again and again. For negative $n$ use division.
+
+\begin{example}{A high power}
+Find $(1+i)^{10}$.
+
+\solution
+\step{Polar form} $1+i$ has the length $\sqrt2$ and the angle $45\dg$.
+
+\step{Power} Length $(\sqrt2)^{10}=32$, angle $450\dg=360\dg+90\dg$. So $(1+i)^{10}=32i$.
+\end{example}
+
+In general, the powers of one number $w$ lie on a spiral. If $|w|>1$ it runs outward, if $|w|<1$ inward, and if $|w|=1$ all powers stay on the unit circle.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=1.05]
+\begin{scope}\draw[-latex](-2.1,0)--(3.0,0);\draw[-latex](0,-2.4)--(0,2.4);\draw[helper](0,0)circle(1);\foreach\n in{0,...,9}{\fill[mbblue]({30*\n}:{1.09^\n})circle(1.7pt);}\foreach\n in{0,...,8}{\draw[main]({30*\n}:{1.09^\n})--({30*(\n+1)}:{1.09^(\n+1)});}\node[anchor=north west]at(1,0){1};\node[anchor=south west]at(30:1.09){$w$};\node[anchor=south west]at(60:1.19){$w^2$};\end{scope}
+\begin{scope}[xshift=68mm]\draw[-latex](-1.7,0)--(2.0,0);\draw[-latex](0,-1.6)--(0,2.4);\draw[helper](0,0)circle(1.3);\foreach\n in{0,...,30}{\fill[mbblue]({30*\n}:{1.3*0.9^\n})circle(1.4pt);}\foreach\n in{0,...,29}{\draw[main]({30*\n}:{1.3*0.9^\n})--({30*(\n+1)}:{1.3*0.9^(\n+1)});}\node[anchor=north west]at(1.3,0){1};\node[anchor=south west]at(30:1.3){$w$};\end{scope}
+\end{tikzpicture}
+\caption{Powers of $w$ with the angle $30\dg$. Left $|w|=1.09$, right $|w|=0.9$.}\label{fig:411spiral}
+\end{figure}
+
+\begin{example}{Formulas for $3\theta$}
+Find $\cos3\theta$ and $\sin3\theta$ from de Moivre's formula.
+
+\solution
+\step{Multiply out} With $c=\cos\theta$ and $s=\sin\theta$,
+\[(c+is)^3=c^3+3ic^2s-3cs^2-is^3.\]
+
+\step{Compare both parts} $\cos3\theta=c^3-3cs^2$ and $\sin3\theta=3c^2s-s^3$.
+\end{example}
+
+\quickq{Find $\left(\frac12+\frac{\sqrt3}2i\right)^{12}$.}
+
+\section{Roots of unity}
+
+\keyidea{The equation $z^n=1$ has $n$ solutions, and they are the corners of a regular $n$-gon.}
+
+If $z^n=1$, the length of $z$ must be 1, and $n$ times its angle must be a multiple of $360\dg$. So the angle is a multiple of $\frac{360\dg}n$.
+
+\begin{theorem}{Roots of unity}\index{roots of unity}
+The solutions of $z^n=1$ are the $n$ numbers
+\[\zeta_k=\cos\frac{2\pi k}n+i\sin\frac{2\pi k}n,\qquad k=0,1,\ldots,n-1.\]
+They are the powers of $\zeta=\zeta_1$, and for $n\ge2$ their sum is 0.
+\end{theorem}
+\begin{proof}
+Only the sum is left to show. If you multiply $s=1+\zeta+\cdots+\zeta^{n-1}$ by $\zeta$, the terms change places and the sum stays. So $\zeta s=s$, and $(\zeta-1)s=0$. Since $\zeta\ne1$, $s=0$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=1.0]
+\foreach\n/\x in{3/0,5/42,8/84}{\begin{scope}[xshift=\x mm]\draw[-latex](-1.5,0)--(1.8,0);\draw[-latex](0,-1.5)--(0,1.7);\draw[helper](0,0)circle(1.2);\foreach\k in{1,...,\n}{\draw[main]({360*(\k-1)/\n}:1.2)--({360*\k/\n}:1.2);\fill[mbblue]({360*\k/\n}:1.2)circle(1.8pt);}\node[anchor=north west]at(1.15,0){1};\node[anchor=north]at(0,-1.6){$z^{\n}=1$};\end{scope}}
+\end{tikzpicture}
+\caption{Roots of unity for $n=3$, 5 and 8.}
+\end{figure}
+
+Other equations $z^n=w$ work in the same way. Take the $n$th root of the length, divide the angle by $n$, and then add steps of $\frac{360\dg}n$.
+
+\begin{example}{Cube roots}
+Solve $z^3=8i$.
+
+\solution
+\step{Polar form} $8i$ has the length 8 and the angle $90\dg$.
+
+\step{One root} Length 2, angle $30\dg$: $z=2(\cos30\dg+i\sin30\dg)=\sqrt3+i$.
+
+\step{The others} Add $120\dg$ each time: at $150\dg$, $-\sqrt3+i$, and at $270\dg$, $-2i$.
+
+\checkit $(-2i)^3=-8i^3=8i$.
+\end{example}
+
+\begin{mistake}
+Don't forget the full turns \emph{before} you divide the angle. $90\dg$, $450\dg$ and $810\dg$ are the same direction, but a third of them are three different ones. A complex number that isn't 0 always has exactly $n$ different $n$th roots.
+\end{mistake}
+
+\quickq{How many solutions does $z^6=64$ have, and which of them are real?}
+
+\section{Geometry with complex numbers}
+
+\keyidea{Points are numbers, and moves are short formulas. So geometry can be calculated.}
+
+Let $\omega=\cos\theta+i\sin\theta$. Then
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $z\to z+w$ is a translation,
+\item $z\to\omega z$ is the turn by $\theta$ around 0, and $z\to c+\omega(z-c)$ the turn around $c$,
+\item $z\to c+k(z-c)$ with a real $k$ is an enlargement from $c$,
+\item $z\to\bar z$ is the reflection in the real axis.
+\end{itemize}
+The angle at $B$ in a triangle is the argument of $\dfrac{c-b}{a-b}$ (without its sign), since this number tells how to turn and stretch $BA$ to get $BC$.
+
+\begin{example}{The third corner}
+Two corners of an equilateral triangle are $A=1$ and $B=5+2i$. Find the third.
+
+\solution
+\step{Turn $AB$ around $A$ by $60\dg$} $C=1+\left(\frac12+\frac{\sqrt3}2i\right)(4+2i)$.
+
+\step{Multiply} $\left(\frac12+\frac{\sqrt3}2i\right)(4+2i)=(2-\sqrt3)+(1+2\sqrt3)i$.
+
+\step{Answer} $C=(3-\sqrt3)+(1+2\sqrt3)i\approx1.27+4.46i$. Turning by $-60\dg$ gives the triangle on the other side.
+\end{example}
+
+\begin{example}{Which move is it?}
+Describe $z\to iz+4$.
+
+\solution
+\step{Look for a fixed point} $z=iz+4$ gives $z=\dfrac4{1-i}=\dfrac{4(1+i)}2=2+2i$.
+
+\step{Rewrite} With $c=2+2i$ the map is $z\to c+i(z-c)$. So it is the turn by $90\dg$ around $2+2i$. It is the move from Example~\ref{ex:48which} in Chapter~8.
+\end{example}
+
+The same argument shows that every map $z\to az+b$ with $a\ne0$ and $a\ne1$ has exactly one fixed point $c=\frac b{1-a}$. It turns around this point and enlarges from it at the same time.
+
+\quickq{Write the turn by $180\dg$ around the point $c$ as a formula.}
+
+\section{A first look at fractals}
+
+\keyidea{Repeat $z\to z^2+c$ and ask only one question: do the numbers stay near 0 or not? Marking the answer for every $c$ gives a picture with endless detail.}
+
+Squaring a number doubles its angle and squares its length. Adding $c$ moves it. Start with $z=0$ and repeat: $0,\ c,\ c^2+c,\ (c^2+c)^2+c,\ldots$ For $c=1$ you get $0,1,2,5,26,\ldots$, which grows without limit. For $c=-1$ you get $0,-1,0,-1,\ldots$, which doesn't.
+
+\begin{definition}{Mandelbrot set}\index{Mandelbrot set}\index{fractal}
+The \term{Mandelbrot set} consists of all complex numbers $c$ for which the sequence $z_0=0$, $z_{n+1}=z_n^2+c$ stays bounded, that is, for which all $|z_n|$ stay below some fixed number.
+\end{definition}
+
+A computer can't run a sequence forever. But one fact helps: once $|z_n|>2$ and $|z_n|\ge|c|$, the sequence escapes. For then $|z_{n+1}|\ge|z_n|^2-|c|\ge|z_n|(|z_n|-1)$, and the factor in the parentheses is larger than 1 and grows. So you calculate a few hundred steps for every point of the picture, paint it dark if it hasn't escaped, and otherwise use a shade for the number of steps it took.
+
+\begin{figure}[!ht]\centering
+\includegraphics[height=52mm]{figures/mandelbrot.png}\hspace{6mm}\includegraphics[height=52mm]{figures/julia.png}
+\caption{Left: the Mandelbrot set (dark). Right: for the fixed value $c=-0.8+0.156i$, the starting points $z_0$. The darker a point, the longer it takes to escape. The short program for both pictures is \texttt{figures/mandelbrot.py}.}\label{fig:411mandel}
+\end{figure}
+
+If you enlarge the edge of the set, you find new spirals, branches and even small copies of the whole, at every scale. A figure with detail at every scale is called a \term{fractal}, like the snowflake curve of Volume~3. Volume~35 studies such systems, in which a simple rule makes complicated behavior.
+
+\begin{example}{Is $i$ in the set?}
+Follow the sequence for $c=i$.
+
+\solution
+\step{Calculate} $0,\ i,\ -1+i,\ (-1+i)^2+i=-2i+i=-i,\ (-i)^2+i=-1+i,\ldots$
+
+\step{Decide} From here on it goes back and forth between $-1+i$ and $-i$. It stays bounded, so $i$ belongs to the set.
+\end{example}
+
+\quickq{Does $c=-2$ belong to the Mandelbrot set?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{38mm}L{106mm}@{}}\toprule
+Idea & What it says\\\midrule
+polar form & $z=r(\cos\theta+i\sin\theta)$ with length $r$ and angle $\theta$.\\[2pt]
+product & Multiply the lengths, add the angles.\\[2pt]
+de Moivre & $(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$.\\[2pt]
+roots of unity & $z^n=1$ has $n$ solutions in a regular $n$-gon. Their sum is 0.\\[2pt]
+geometry & $z\to c+\omega(z-c)$ turns around $c$. $z\to az+b$ turns and enlarges around its fixed point.\\[2pt]
+fractals & $z\to z^2+c$, repeated. The Mandelbrot set: all $c$ with a bounded sequence.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Write in polar form.
+\begin{rowparts}\item $1+i$ \item $-2i$ \item $-3$ \item $\sqrt3-i$ \item $3+4i$\end{rowparts}\end{problem}
+
+\begin{problem}Write as $a+bi$.
+\begin{parts}\item length 2, angle $120\dg$ \item length 5, angle $-90\dg$ \item length 1, angle $\frac{7\pi}6$\end{parts}\end{problem}
+
+\begin{problem}Here $[r,\theta]$ is short for $r(\cos\theta+i\sin\theta)$. Calculate and write as $a+bi$.
+\begin{rowparts}\item $[3,40\dg]\cdot[2,50\dg]$ \item $[8,75\dg]\div[2,15\dg]$ \item $[2,20\dg]^3$\end{rowparts}\end{problem}
+
+\begin{problem}Find
+\begin{rowparts}\item $(1+i)^8$ \item $(\sqrt3-i)^6$ \item $\left(\frac12+\frac{\sqrt3}2i\right)^{100}$\end{rowparts}\end{problem}
+
+\begin{problem}Find all solutions and draw them.
+\begin{rowparts}\item $z^4=16$ \item $z^3=-8$ \item $z^2=i$\end{rowparts}\end{problem}
+
+\begin{problem}What does the map do to the plane?
+\begin{rowparts}\item $z\to z+3-2i$ \item $z\to\bar z$ \item $z\to-2z$ \item $z\to(1+i)z$\end{rowparts}\end{problem}
+
+\begin{problem}Calculate the first five terms after $z_0=0$ of $z_{n+1}=z_n^2+c$. Does the sequence seem to stay bounded?
+\begin{rowparts}\item $c=\frac12$ \item $c=\frac14$ \item $c=-1$ \item $c=1+i$\end{rowparts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}On a map the station is at the origin and the school at $3+2i$. The map has to be turned clockwise by $30\dg$ to fit the compass. Where is the school then?\end{problem}
+
+\begin{problem}Find formulas for $\cos4\theta$ (with cosines only) and $\sin4\theta$ with de Moivre's formula.\end{problem}
+
+\begin{problem}$1+2i$ and $4+3i$ are neighboring corners of a square. Find the other two, for both possible squares.\end{problem}
+
+\begin{problem}A regular pentagon has its center at $2+i$ and one corner at $5+i$. Find the next corner counterclockwise (two decimals), and write a formula for all five.\end{problem}
+
+\begin{problem}Find the fixed point, the angle and the enlargement factor.
+\begin{rowparts}\item $z\to-iz+2$ \item $z\to2iz+5$ \item $z\to\left(\frac12+\frac{\sqrt3}2i\right)z+1$\end{rowparts}\end{problem}
+
+\begin{problem}Turn by $90\dg$ around 0 and then by $90\dg$ around 2. Write both as formulas, combine them, and compare with Chapter~8, Problem 24.\end{problem}
+
+\begin{problem}Three voltages have the amplitude 220 and the phases $0\dg$, $120\dg$ and $240\dg$.
+\begin{parts}\item What is their sum? \item What is the amplitude of the \emph{difference} of the first two? (Machines in factories often use this difference.)\end{parts}\end{problem}
+
+\begin{problem}Find the angle at $1+i$ in the triangle with the corners $1+i$, $4+2i$ and $2+4i$ by dividing two complex numbers.\end{problem}
+
+\begin{problem}Let $w=0.9(\cos30\dg+i\sin30\dg)$. After how many steps do the powers of $w$ point in the direction of 1 again, and how long are they then? From which power on is $|w^n|<0.01$?\end{problem}
+
+\begin{problem}Solve $z^4=-4$. Use the solutions to factor $x^4+4$ into two quadratic polynomials with real coefficients.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Look at the roots of unity.
+\begin{parts}\item For $n=6$, which of the roots give \emph{all} six roots when you take their powers? What about $n=5$ and $n=8$? Find a rule. \item Multiply all $n$ roots of unity for $n=2,3,4,5$. What do you get in general, and why? \item The third roots of unity are among the sixth ones. When are the $m$th roots among the $n$th ones?\end{parts}\end{problem}
+
+\begin{problem}What do these maps do to pictures?
+\begin{parts}\item $z\to z^2$: draw what happens to the circle $|z|=2$, to the rays at $30\dg$ and $210\dg$, and to the line of all numbers $1+ti$. \item $z\to\frac1z$: where do points inside the unit circle go? What happens to the line of all numbers $1+ti$? \item Look at a right angle between two lines before and after $z\to z^2$. What do you notice, if the corner isn't 0?\end{parts}\end{problem}
+
+\begin{problem}Draw the Mandelbrot set with a program of your own.
+\begin{parts}\item Start with a grid of 60 by 40 points and print a character for each. \item Make a picture with more points. Zoom in near $-0.75+0.1i$. \item How does the picture change if you allow only 10, 30 or 300 steps? Can a finite number of steps ever prove that a point belongs to the set?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}The corners of a regular $n$-gon lie on a circle with radius 1. Show that the product of the distances from one corner to all the others is $n$. \emph{Hint}: divide $z^n-1$ by $z-1$.\end{starproblem}
+
+\begin{starproblem}(Napoleon's theorem.) Draw equilateral triangles outward on the three sides of any triangle. Show that the centers of the three new triangles form an equilateral triangle. \emph{Hint}: with $\zeta=\cos120\dg+i\sin120\dg$, first show that $p$, $q$, $r$ form an equilateral triangle if $p+\zeta q+\zeta^2r=0$.\end{starproblem}
+
+\begin{starproblem}Draw the squares $ABDE$ and $ACFG$ outward on two sides of $\triangle ABC$, and let $M$ be the midpoint of $BC$. Show that $EG$ is perpendicular to $AM$ and twice as long.\end{starproblem}
+
+\begin{starproblem}Which real numbers belong to the Mandelbrot set? Show that it is the interval from $-2$ to $\frac14$. \emph{Hint}: for $c>\frac14$, how much larger than $x$ is $x^2+c$ at least? For the others let $p$ be the larger solution of $x^2+c=x$ and show that the sequence never leaves $[-p,p]$.\end{starproblem}
+
+\begin{starproblem}\begin{parts}\item Multiply $(1+i)(1+2i)(1+3i)$ and conclude that $\arctan1+\arctan2+\arctan3=\pi$. \item Use $(5+i)^4(239-i)$ to prove the formula of John Machin from Chapter~6 again. \item Find a formula of this kind for $\frac\pi4$ on your own, with two different arctangents.\end{parts}\end{starproblem}
+\countproblems

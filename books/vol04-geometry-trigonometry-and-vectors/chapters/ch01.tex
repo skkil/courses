@@ -1,0 +1,336 @@
+\chapter{Circle Theorems and Geometric Proof}
+
+\begin{opening}
+A painting hangs high on a wall, above your eyes. From close up you see it at a flat angle, and from far away it looks small. Where should you stand to see it under the widest angle?
+\end{opening}
+
+\bigpicture
+
+Draw the circle that goes through the top and the bottom edge of the painting and just touches the horizontal line at the height of your eyes. The point where it touches is the best place. All points \emph{on} this circle (on your side of the wall) see the painting under the same angle, and all points \emph{outside} it (on the same side) see it under a smaller one. Every other place on your line lies outside.
+
+That a whole arc of a circle sees a segment under one and the same angle is the central fact of this chapter, and most of the other facts follow from it. The second theme is proof. Volume~2 began with first proofs of your own, and here you go on with longer ones. Geometry is the best place to practice, because you can see what you are talking about, and because a picture can also mislead you.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\draw[helper](2,2.5)circle(2.5);\draw[line width=1.2pt](0,-0.3)--(0,5.2);\draw[line width=4pt,mbblue](0,1)--(0,4);\draw[main](-0.6,0)--(7,0);
+\draw[other](0,1)--(2,0)--(0,4);\draw[helper](0,1)--(5.2,0)--(0,4);\fill[mbblue](2,0)circle(2.2pt)(5.2,0)circle(2.2pt);
+\coordinate(B)at(0,1);\coordinate(T)at(0,4);\coordinate(P)at(2,0);\coordinate(Q)at(5.2,0);\pic[ang,angle radius=8mm]{angle=T--P--B};\pic[ang,angle radius=11mm]{angle=T--Q--B};
+\node[anchor=east]at(-0.6,2.5){painting};\node[anchor=north]at(2,-0.05){best place};\node[anchor=north]at(5.2,-0.05){too far};\node[anchor=south west]at(5.4,0){height of your eyes};
+\end{tikzpicture}
+\caption{The circle through both edges of the painting that touches the line of your eyes.}\label{fig:41paint}
+\end{figure}
+
+\section{Angles in a circle}
+
+\keyidea{An angle at the center is twice the angle at the circle over the same arc. So all angles at the circle over the same arc are equal.}
+
+An \term{inscribed angle} has its corner on the circle, and its two sides are chords. It cuts an arc out of the circle. The \term{central angle} over the same arc has its corner at the center $O$. If the arc is longer than a half circle, this angle is larger than $180\dg$.
+
+\begin{theorem}{Inscribed angle theorem}\index{inscribed angle theorem}
+An inscribed angle is half of the central angle over the same arc.
+\end{theorem}
+\begin{proof}
+Let the corner be $C$ and let the arc go from $A$ to $B$. Draw the diameter from $C$ to $D$ through $O$ (Figure~\ref{fig:41insc}, left). In $\triangle AOC$ two sides are radii, so it is isosceles and has the angle $\alpha$ at both $A$ and $C$. The exterior angle $\angle AOD$ is the sum of the two, $2\alpha$. In the same way $\angle DOB=2\beta$. Add them: the central angle is $2(\alpha+\beta)$ and the inscribed angle is $\alpha+\beta$. If $D$ isn't on the arc from $A$ to $B$, subtract instead of adding.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\coordinate(O)at(0,0);\coordinate(C)at(100:1.8);\coordinate(D)at(280:1.8);\coordinate(A)at(215:1.8);\coordinate(B)at(330:1.8);
+\draw[main](O)circle(1.8);\draw[other](A)--(C)--(B);\draw[main](A)--(O)--(B);\draw[helper](C)--(D);
+\pic[ang,angle radius=9mm,"$\alpha$",angle eccentricity=1.3]{angle=A--C--D};\pic[ang,angle radius=7mm,"$\beta$",angle eccentricity=1.4]{angle=D--C--B};\pic[ang,angle radius=5mm,"$2\alpha$",angle eccentricity=1.6]{angle=A--O--D};\pic[ang,angle radius=4mm,"$2\beta$",angle eccentricity=1.8]{angle=D--O--B};
+\fill[mbblue](O)circle(1.6pt);\node[anchor=south]at(C){$C$};\node[anchor=north]at(D){$D$};\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};\node[anchor=west]at(0.05,0.12){$O$};
+\begin{scope}[xshift=62mm]\coordinate(O)at(0,0);\coordinate(A)at(210:1.8);\coordinate(B)at(330:1.8);\coordinate(P)at(120:1.8);\coordinate(Q)at(60:1.8);\coordinate(R)at(20:1.8);\coordinate(S)at(265:1.8);
+\draw[main](O)circle(1.8);\draw[other](A)--(P)--(B)(A)--(Q)--(B)(A)--(R)--(B);\draw[helper](A)--(S)--(B);
+\foreach\X in{P,Q,R}\pic[ang,angle radius=5mm]{angle=A--\X--B};\pic[ang,angle radius=4mm]{angle=B--S--A};
+\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};\node[anchor=south]at(0,1.95){all $60\dg$};\node[anchor=north]at(S){$120\dg$};\end{scope}
+\end{tikzpicture}
+\caption{Left: the reason. Right: every point of the upper arc sees $AB$ under $60\dg$, and every point of the lower arc under $120\dg$.}\label{fig:41insc}
+\end{figure}
+
+Two consequences are used all the time. First, \emph{all inscribed angles over the same arc are equal}, since each is half of the same central angle. Second, over a diameter the central angle is $180\dg$, so \emph{every angle in a half circle is a right angle}. This is \term{Thales' theorem}. It also works the other way: if $\angle ACB=90\dg$, then $C$ lies on the circle with diameter $AB$.
+
+Compare points on the same side of the line $AB$. A point $P$ \emph{outside} the circle sees $AB$ under a smaller angle than the points on it. If $AP$ or $BP$ cuts the circle in $Q$ (say $BP$), then $\angle AQB$ is an exterior angle of $\triangle AQP$, so it is larger than $\angle APB$. If neither does, the arc lies inside $\triangle APB$. Take a point $Q$ on it and extend $AQ$ to $BP$. Two exterior angles then show again that $\angle AQB$ is larger. In the same way a point \emph{inside} sees $AB$ under a larger angle. So the point of the opening question is really the best.
+
+\quickq{$A$, $B$ and $C$ lie on a circle with center $O$, and $\angle ACB=35\dg$. How large is $\angle AOB$?}
+
+\section{Tangents and chords}
+
+\keyidea{A tangent is perpendicular to the radius at the point where it touches. A line from the center perpendicular to a chord cuts the chord in half.}
+
+\begin{theorem}{Tangent and radius}
+A line through a point $T$ of a circle touches the circle only at $T$ exactly when it is perpendicular to the radius $OT$.
+\end{theorem}
+\begin{proof}
+If the line is perpendicular to $OT$, then by Volume~2, Chapter~1, every other point of the line is farther from $O$ than $T$. So it lies outside the circle. If the line isn't perpendicular to $OT$, some other point $F$ of it is the foot of the perpendicular from $O$, and $OF<OT$. So the line contains a point inside the circle and must cut it twice.
+\end{proof}
+
+\begin{property}{Tangents and chords}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item The two tangents from a point $P$ outside the circle have the same length, and $PO$ bisects the angle between them.\index{tangent!length}
+\item The perpendicular from $O$ to a chord meets it at its midpoint.
+\item The angle between a tangent and a chord at $T$ is equal to the inscribed angle over that chord on the other side.
+\end{itemize}
+\end{property}
+
+The first two come from congruent right triangles with a radius as hypotenuse or leg. For the third, let the angle between the tangent and the chord $TA$ be $\varphi$. Then $\angle OTA=90\dg-\varphi$, and in the isosceles $\triangle OTA$ the central angle is $180\dg-2(90\dg-\varphi)=2\varphi$. The inscribed angle is half of it.
+
+\begin{example}{A chord in a pipe}
+In the round opening of a pipe a chord is 16~cm long, and its midpoint is 4~cm from the nearest point of the edge. Find the radius.
+
+\solution
+\step{Right triangle} The center, the midpoint of the chord and one end of the chord form a right triangle with the legs 8 and $r-4$ and the hypotenuse $r$.
+
+\step{Pythagoras} $r^2=64+(r-4)^2$ gives $0=80-8r$, so $r=10$ cm.
+
+\checkit $8^2+6^2=10^2$.
+\end{example}
+
+\quickq{A point is 13~cm from the center of a circle with radius 5~cm. How long are the tangents from it?}
+
+\section{Cyclic quadrilaterals}
+
+\keyidea{Four points lie on a circle exactly when the opposite angles of their quadrilateral add up to $180\dg$.}
+
+Three points that aren't on a line always lie on a circle. Four usually don't. If they do, their quadrilateral is a \term{cyclic quadrilateral}.
+
+\begin{theorem}{Opposite angles}
+A convex quadrilateral is cyclic if and only if two opposite angles add up to $180\dg$.
+\end{theorem}
+\begin{proof}
+If $ABCD$ is cyclic, the angle at $A$ is half of the central angle over the arc $BCD$, and the angle at $C$ is half of that over the arc $DAB$. The two central angles add up to $360\dg$, so the two inscribed angles add up to $180\dg$.
+
+For the other direction, draw the circle through $B$, $C$ and $D$. If $A$ were inside it, its angle would be larger than $180\dg-\angle C$, and if it were outside, smaller. So $A$ is on the circle.
+\end{proof}
+
+There is a second test that needs no sum: if $A$ and $B$ lie on the same side of $CD$ and see it under the same angle, then $A,B,C,D$ lie on a circle. Both tests make a useful trick. Find four points on a circle in a figure that shows no circle, draw it, and you can move angles from one place to another.
+
+\begin{example}{A hidden circle}\label{ex:41hidden}
+In an acute triangle $ABC$, $D$ and $E$ are the feet of the heights from $A$ and from $B$ (Figure~\ref{fig:41alt}). Show that $\angle CED=\angle CBA$.
+
+\solution
+\step{Find the circle} $\angle ADB=\angle AEB=90\dg$. By Thales both $D$ and $E$ lie on the circle with diameter $AB$. So $ABDE$ is cyclic.
+
+\step{Use opposite angles} $\angle ABD+\angle AED=180\dg$.
+
+\step{Use the straight line $AC$} $\angle CED+\angle AED=180\dg$ too. So $\angle CED=\angle ABD=\angle CBA$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\coordinate(A)at(0,0);\coordinate(B)at(5,0);\coordinate(C)at(1.8,3.6);
+\coordinate(D)at($(B)!(A)!(C)$);\coordinate(E)at($(A)!(B)!(C)$);
+\draw[helper](5,0)arc(0:180:2.5);\draw[main](A)--(B)--(C)--cycle;\draw[other](A)--(D)(B)--(E);\draw[main](D)--(E);
+\pic[rt]{right angle=A--D--C};\pic[rt]{right angle=C--E--B};\pic[ang,angle radius=6mm]{angle=C--B--A};\pic[ang,angle radius=5mm]{angle=D--E--C};
+\node[anchor=north east]at(A){$A$};\node[anchor=north west]at(B){$B$};\node[anchor=south]at(C){$C$};\node[anchor=south west]at(D){$D$};\node[anchor=south east]at(E){$E$};
+\end{tikzpicture}
+\caption{Two heights of a triangle and the circle that they hide.}\label{fig:41alt}
+\end{figure}
+
+\quickq{Which parallelograms are cyclic?}
+
+\section{The power of a point}
+
+\keyidea{Draw any line through a fixed point $P$ that cuts a circle in $A$ and $B$. The product $PA\cdot PB$ is the same for every such line.}
+
+\begin{theorem}{Power of a point}\index{power of a point}
+Let two lines through $P$ cut a circle in $A,B$ and in $C,D$. Then $PA\cdot PB=PC\cdot PD$. If $P$ is outside the circle and $PT$ is a tangent, then also $PA\cdot PB=PT^2$.
+\end{theorem}
+\begin{proof}
+Look at $\triangle PAC$ and $\triangle PDB$ in Figure~\ref{fig:41power}. They have the same angle at $P$. The angles at $A$ and at $D$ are inscribed angles over the same chord if $P$ is inside. If $P$ is outside, $\angle PAC$ and $\angle PDB$ are both $180\dg-\angle BAC$, because $ABDC$ is cyclic. Either way they are equal. So the triangles are similar, $\frac{PA}{PD}=\frac{PC}{PB}$, and $PA\cdot PB=PC\cdot PD$. For the tangent let $C$ and $D$ move together, or compare $\triangle PTA$ and $\triangle PBT$ with the tangent-chord angle.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\coordinate(A)at(160:1.7);\coordinate(B)at(350:1.7);\coordinate(C)at(80:1.7);\coordinate(D)at(235:1.7);\coordinate(P)at(intersection of A--B and C--D);
+\draw[main](0,0)circle(1.7);\draw[other](A)--(B)(C)--(D);\draw[helper](A)--(C)(D)--(B);\fill[mbblue](P)circle(1.8pt);
+\node[anchor=east]at(A){$A$};\node[anchor=west]at(B){$B$};\node[anchor=south]at(C){$C$};\node[anchor=north east]at(D){$D$};\node[anchor=north west]at(P){$P$};
+\begin{scope}[xshift=74mm]\coordinate(P)at(-4,0);\draw[main](0,0)circle(1.7);
+\coordinate(T)at(115.15:1.7);\coordinate(A)at(165.88:1.7);\coordinate(B)at(34.12:1.7);\coordinate(C)at(198.96:1.7);\coordinate(D)at(315.04:1.7);
+\draw[main](P)--(T);\draw[other](P)--(B)(P)--(D);\draw[helper](A)--(C)(D)--(B);\fill[mbblue](P)circle(1.8pt);
+\node[anchor=east]at(P){$P$};\node[anchor=south]at(T){$T$};\node[anchor=south east]at(A){$A$};\node[anchor=south west]at(B){$B$};\node[anchor=north east]at(C){$C$};\node[anchor=north west]at(D){$D$};\end{scope}
+\end{tikzpicture}
+\caption{$PA\cdot PB=PC\cdot PD$, with $P$ inside or outside the circle. On the right it is also $PT^2$.}\label{fig:41power}
+\end{figure}
+
+The product depends only on the distance $d=PO$ and the radius. Take the line through the center: for a point outside, the product is $(d-r)(d+r)=d^2-r^2$, and for a point inside it is $r^2-d^2$.
+
+\begin{example}{The painting}
+The lower edge of a painting is 0.8~m above the height of your eyes, and the upper edge is 2.45~m above it. Where is the best place to stand?
+
+\solution
+\step{Use the circle} Let $P$ be the point of the wall at the height of your eyes and $T$ the best place. The line of the wall cuts the circle at the two edges, and the line of your eyes touches it at $T$.
+
+\step{Power of $P$} $PT^2=0.8\cdot2.45=1.96$, so $PT=1.4$. Stand 1.4~m from the wall.
+\end{example}
+
+\quickq{Two chords cross. One is cut into 3 and 8, and the other has a part of length 4. How long is its other part?}
+
+\section{How to write a geometric proof}
+
+\keyidea{Say what is given and what is to be shown. Then go from one to the other in small steps, and give a reason for each.}
+
+A proof is a chain of statements that ends with the one you want. Each link must be something given, something known, or a consequence of links before it. The picture helps you to find the chain, but it is never a reason itself.
+
+\begin{method}{Writing a proof}\index{proof!how to write one}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Draw a figure that isn't special. If the claim is about any triangle, don't draw an isosceles or a right one.
+\item Write down what is \textbf{given} and what is \textbf{to be shown}, with the letters of your figure.
+\item Work backward: what would be enough to know? Equal angles often come from parallel lines or a circle, equal lengths from congruent triangles, and equal ratios from similar ones.
+\item If nothing fits, add a line or a circle that connects the parts.
+\item Write the chain forward, with a reason for each step. Then ask of each step: would it still be true if the figure looked different?
+\end{enumerate}
+\end{method}
+
+\begin{example}{A proof with all its parts}
+Two circles cross at $A$ and $B$. $AC$ is a diameter of the first and $AD$ a diameter of the second. Show that $C$, $B$ and $D$ lie on one line.
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.9]
+\coordinate(M)at(0,0);\coordinate(N)at(2.2,0.1);\draw[main](M)circle(1.5);\draw[main](N)circle(1.2);
+\path[name path=c1](M)circle(1.5);\path[name path=c2](N)circle(1.2);\path[name intersections={of=c1 and c2,by={A,B}}];
+\coordinate(C)at($(A)!2!(M)$);\coordinate(D)at($(A)!2!(N)$);
+\draw[other](A)--(C)(A)--(D);\draw[main](C)--(D);\draw[helper](A)--(B);\pic[rt]{right angle=A--B--C};
+\fill[mbblue](M)circle(1.5pt)(N)circle(1.5pt);\node[anchor=south]at($(A)+(0,0.05)$){$A$};\node[anchor=north,inner sep=5pt]at(B){$B$};\node[anchor=north east]at(C){$C$};\node[anchor=north west]at(D){$D$};
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Given and to be shown} Given: $AC$ and $AD$ are diameters, and $B$ is on both circles. To be shown: $C$, $B$ and $D$ are on one line.
+
+\step{Work backward} It is enough to know that $BC$ and $BD$ are perpendicular to the same line. A diameter suggests Thales and right angles. So draw the line $AB$.
+
+\step{The proof} $B$ lies on the circle with diameter $AC$, so $\angle CBA=90\dg$ (Thales). $B$ lies on the circle with diameter $AD$, so $\angle ABD=90\dg$ (Thales). There is only one perpendicular to $AB$ at $B$, and $C$ and $D$ both lie on it.
+\end{example}
+
+\begin{mistake}
+The most common error is to use what you want to show. In the example you must not say ``the angles at $B$ are vertical angles'' or anything else that already uses a straight line $CD$. The second most common is to prove the other direction: ``if a quadrilateral is a rectangle, its diagonals are equal'' doesn't show that equal diagonals make a rectangle.
+\end{mistake}
+
+\quickq{A trapezoid has equal diagonals. Someone says: ``You can see in the figure that it is isosceles.'' Is that a proof? What would you show instead?}
+
+\section{Famous points of a triangle}
+
+\keyidea{In every triangle, three lines of the same kind meet in one point. There are four famous points of this kind.}
+
+Two lines that aren't parallel always meet in a point, but a third line usually misses it. In a triangle there are several cases in which it doesn't.
+
+\begin{theorem}{Circumcenter and incenter}\index{circumcenter}\index{incenter}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item The perpendicular bisectors of the three sides meet in one point $O$. It is the center of the circle through the three corners, the \term[circumcircle]{circumcircle}.
+\item The three angle bisectors meet in one point $I$. It is the center of the circle that touches the three sides, the \term[incircle]{incircle}.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The perpendicular bisector of $AB$ consists of all points that are equally far from $A$ and $B$ (Volume~2, Chapter~1). Let $O$ be the point where the bisectors of $AB$ and $BC$ meet. Then $OA=OB$ and $OB=OC$. So $OA=OC$, and $O$ lies on the third bisector as well.
+
+For the angle bisectors, replace ``distance to the corners'' by ``distance to the sides''. $I$ is equally far from $AB$ and $AC$, and from $AB$ and $BC$, so also from $AC$ and $BC$.
+\end{proof}
+
+The medians, from each corner to the midpoint of the opposite side, meet in the \term{centroid} $G$. It divides each median in the ratio $2:1$ (Volume~2, Chapter~7, Problem 21), and it is the point where a cardboard triangle balances. The three heights meet in the \term{orthocenter} $H$. That is a starred problem.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.74]
+\newcommand{\tri}{\coordinate(A)at(0,0);\coordinate(B)at(4,0);\coordinate(C)at(1.3,3.1);\draw[main](A)--(B)--(C)--cycle;}
+\begin{scope}\tri\coordinate(O)at(2,0.9839);\draw[helper](O)circle(2.2289);\draw[other](O)--(2,0)(O)--($(B)!0.5!(C)$)(O)--($(A)!0.5!(C)$);\fill[mbblue](O)circle(2pt);\node[anchor=north,font=\small]at(2,-1.35){circumcenter $O$};\end{scope}
+\begin{scope}[xshift=62mm]\tri\coordinate(I)at(1.6253,1.0808);\draw[helper](I)circle(1.0808);\draw[other](A)--(I)(B)--(I)(C)--(I);\fill[mbblue](I)circle(2pt);\node[anchor=north,font=\small]at(2,-1.35){incenter $I$};\end{scope}
+\begin{scope}[xshift=111mm]\tri\draw[other](A)--($(B)!0.5!(C)$)(B)--($(A)!0.5!(C)$)(C)--(2,0);\fill[mbblue](1.7667,1.0333)circle(2pt);\node[anchor=north,font=\small]at(2,-1.35){centroid $G$};\end{scope}
+\begin{scope}[xshift=160mm]\tri\draw[other](A)--($(B)!(A)!(C)$)(B)--($(A)!(B)!(C)$)(C)--(1.3,0);\fill[mbblue](1.3,1.1323)circle(2pt);\node[anchor=north,font=\small]at(2,-1.35){orthocenter $H$};\end{scope}
+\end{tikzpicture}
+\caption{The four points for the same triangle.}\label{fig:41points}
+\end{figure}
+
+The incircle gives a handy formula. Join $I$ to the corners, and the triangle falls into three triangles with the sides $a$, $b$, $c$ as bases and the height $r$. So the area is
+\[A=\frac{a+b+c}2\cdot r.\]
+
+\begin{example}{The largest circle in a triangle}
+Find the radius of the largest circle that can be cut out of a right triangle with the sides 9, 12 and 15~cm.
+
+\solution
+\step{Area and half the perimeter} $A=\frac{9\cdot12}2=54$ and $\frac{9+12+15}2=18$.
+
+\step{Divide} $r=\frac{54}{18}=3$ cm.
+\end{example}
+
+In every triangle that isn't equilateral, $O$, $G$ and $H$ lie on one line, the \term{Euler line}, and $GH=2\cdot OG$. You can check it with Figure~\ref{fig:41points}, and Chapter~9 proves it with vectors.
+
+\quickq{A town has three schools. Where should a fire station be, to be equally far from all three?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+inscribed angle & Half of the central angle over the same arc. Over a diameter: $90\dg$ (Thales).\\[2pt]
+tangent & Perpendicular to the radius. Two tangents from a point are equally long.\\[2pt]
+cyclic quadrilateral & Opposite angles add up to $180\dg$, in both directions.\\[2pt]
+power of a point & $PA\cdot PB$ is the same for every line through $P$, and equal to $PT^2$ if $P$ is outside.\\[2pt]
+proof & Given, to be shown, and a chain with a reason for each step. Never use the claim itself.\\[2pt]
+famous points & $O$ (perpendicular bisectors), $I$ (angle bisectors), $G$ (medians), $H$ (heights). Area $=\frac{a+b+c}2\cdot r$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}$A$, $B$ and $C$ lie on a circle with center $O$, and $\angle AOB=130\dg$. How large is $\angle ACB$? There are two possible answers.\end{problem}
+
+\begin{problem}A circle has the radius 7~cm. How long are the tangents from a point that is 25~cm from the center?\end{problem}
+
+\begin{problem}In a cyclic quadrilateral $ABCD$, $\angle A=82\dg$ and $\angle B=95\dg$. Find the other angles.\end{problem}
+
+\begin{problem}Two chords $AB$ and $CD$ cross at $P$, with $PA=4$, $PB=9$ and $PC=3$. Find $PD$.\end{problem}
+
+\begin{problem}A line through a point $P$ outside a circle cuts it at $A$ and $B$, with $PA=4$ and $AB=5$. How long is the tangent from $P$?\end{problem}
+
+\begin{problem}Which of the four famous points do you need?
+\begin{parts}\item A well equally far from three farms. \item The largest round tabletop from a triangular board. \item The point where a triangular plate balances on a pin.\end{parts}\end{problem}
+
+\begin{problem}$AB$ is a diameter of length 10, and $C$ is a point of the circle with $AC=6$. Find $BC$ and the distance from $C$ to $AB$.\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A circle has the radius 13~cm. Two parallel chords have the lengths 24~cm and 10~cm. How far apart are they? Think of both cases.\end{problem}
+
+\begin{problem}$A$ and $B$ lie on a circle with center $O$, and $\angle OAB=25\dg$. The tangents at $A$ and $B$ meet at $P$. Find $\angle AOB$, $\angle APB$ and the inscribed angles over $AB$.\end{problem}
+
+\begin{problem}Two lighthouses $A$ and $B$ stand on the coast. All dangerous rocks lie inside a circle through $A$ and $B$, and every point of this circle on the sea side sees $AB$ under $50\dg$. A captain can measure the angle between the two lights. What rule keeps the ship safe, and why?\end{problem}
+
+\begin{problem}A circle touches all four sides of a quadrilateral $ABCD$. Show that $AB+CD=BC+DA$. Then find $DA$ for $AB=7$, $BC=9$ and $CD=6$.\end{problem}
+
+\begin{problem}A right triangle has the sides 6, 8 and 10. Find the radii of its incircle and its circumcircle. Then find a formula for the inradius of any right triangle with legs $a$, $b$ and hypotenuse $c$ by looking at the tangents from the corners.\end{problem}
+
+\begin{problem}A triangle has the sides 13, 14 and 15. Find the height on the side 14 with Pythagoras, then the area and the radius of the incircle.\end{problem}
+
+\begin{problem}The tangent at $A$ and the chord $AB$ make an angle of $40\dg$. $C$ is a point of the circle with $AC=BC$, on the other side of $AB$ from this angle. Find all angles of $\triangle ABC$.\end{problem}
+
+\begin{problem}You stand on a tower at the height $h$ above the sea. The Earth has the radius $R=6{,}371$ km.
+\begin{parts}\item Show with the power of a point that the distance $d$ to the horizon satisfies $d^2=h(2R+h)$. \item Find $d$ for $h=100$ m. Compare with the formula $d=3.57\sqrt h$ (in kilometers, with $h$ in meters) from Volume~3, Chapter~5.\end{parts}\end{problem}
+
+\begin{problem}A picture is 2~m high, and its lower edge is 1~m above the height of your eyes. Where should you stand to see it under the widest angle? How large is this angle? \emph{Hint}: look for a special triangle.\end{problem}
+
+\begin{problem}Prove that every isosceles trapezoid is cyclic.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Draw a triangle in a geometry program such as GeoGebra, with its four famous points, so that you can drag the corners.
+\begin{parts}\item Which of the points are always inside the triangle? Where are the others in a right triangle and in an obtuse one? \item Check that $O$, $G$ and $H$ stay on a line. \item When do two of the four points fall together?\end{parts}\end{problem}
+
+\begin{problem}A ``proof'' that all triangles are isosceles: let the bisector of the angle at $A$ meet the perpendicular bisector of $BC$ at $P$. Drop the perpendiculars from $P$ to the lines $AB$ and $AC$, with the feet $E$ and $F$. By congruent triangles $AE=AF$, $PE=PF$ and $EB=FC$. So $AB=AE+EB=AF+FC=AC$. Draw a careful figure and find the mistake.\end{problem}
+
+\begin{problem}What if the corner of an angle isn't on the circle?
+\begin{parts}\item Two chords $AB$ and $CD$ cross at $P$ inside a circle. Show that $\angle APC$ is half of the sum of the two central angles over the arcs $AC$ and $BD$. \item Let $P$ be outside the circle. Find and prove the rule for this case. \item Use both to explain why a point inside the circle sees a chord under a larger angle than a point on the circle, and a point outside under a smaller one.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Prove that the three heights of a triangle meet in one point. \emph{Hint}: draw through each corner the parallel to the opposite side. What are the heights in the large triangle?\end{starproblem}
+
+\begin{starproblem}Two circles cross at $A$ and $B$. A line through $A$ meets the first circle again at $C$ and the second at $D$, with $A$ between $C$ and $D$. Show that $\angle CBD$ is the same for all such lines.\end{starproblem}
+
+\begin{starproblem}(Ptolemy's theorem.) Show that in a cyclic quadrilateral $ABCD$
+\[AC\cdot BD=AB\cdot CD+BC\cdot DA.\]
+\emph{Hint}: choose the point $K$ on $AC$ with $\angle ABK=\angle CBD$ and look for two pairs of similar triangles. What does the theorem say for a rectangle?\end{starproblem}
+
+\begin{starproblem}$P$ is a fixed point inside a circle with center $O$. Draw all chords through $P$ and mark their midpoints. What figure do the midpoints make? Prove it, in both directions.\end{starproblem}
+
+\begin{starproblem}Let $H$ be the orthocenter of an acute triangle $ABC$. Reflect $H$ in the side $BC$. Show that the image lies on the circumcircle.\end{starproblem}
+\countproblems

@@ -1,0 +1,303 @@
+\chapter{Trigonometric Identities}
+
+\begin{opening}
+Can two sounds add up to silence?
+\end{opening}
+
+\bigpicture
+
+Yes, if one wave is exactly the opposite of the other: $\sin t+\sin(t+\pi)=0$. A noise-canceling headphone does this all the time. It plays the opposite of the noise outside. But what happens if the second wave is only half as strong, or a quarter of a period late? To answer such questions you have to calculate with sines and cosines, and for that you need to know which expressions are equal to each other.
+
+An \emph{identity} is an equation that is true for every value of the variable for which both sides are defined, such as $\sin^2x+\cos^2x=1$. There are dozens of trigonometric identities in tables, and nobody should learn them all. Almost everything in this chapter comes from two facts: the point $(\cos x,\sin x)$ lies on the unit circle, and the formula for the sine and the cosine of a sum. From these two you can derive the rest when you need it.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm and 8mm,mapbox/.append style={text width=38mm,minimum height=13mm}]
+\node[mapbox](a){\textbf{Unit circle}\\$\sin^2x+\cos^2x=1$};\node[mapbox,below=8mm of a](b){\textbf{Angle sum}\\$\sin(\alpha+\beta)$, $\cos(\alpha+\beta)$};
+\node[mapbox,right=14mm of a](c){\textbf{Double and half angles}\\$\sin2x$, $\cos2x$, $\sin\frac x2$};\node[mapbox,right=14mm of b](d){\textbf{Products and sums}\\$\sin\alpha\sin\beta$, beats};
+\node[mapbox,right=of d](e){\textbf{One wave}\\$a\cos x+b\sin x$\\$=R\cos(x-\varphi)$};
+\draw[maparrow](a)--(c);\draw[maparrow](b)--(c);\draw[maparrow](b)--(d);\draw[maparrow](b.south)--++(0,-4mm)-|(e.south);
+\end{tikzpicture}
+\caption{Two facts, and what follows from them.}\label{fig:45map}
+\end{figure}
+
+\section{The Pythagorean identity}
+
+\keyidea{$\sin^2x+\cos^2x=1$. It lets you trade one function for the other.}
+
+You know it from Chapter~3. Dividing it by $\cos^2x$ or by $\sin^2x$ gives two more:
+\[\sin^2x+\cos^2x=1,\qquad1+\tan^2x=\sec^2x,\qquad1+\cot^2x=\csc^2x.\]
+
+It is most often used in the form $\sin^2x=1-\cos^2x=(1-\cos x)(1+\cos x)$.
+
+\begin{example}{Simplifying}
+Simplify $\dfrac{\sin^2x}{1-\cos x}$, where $\cos x\ne1$.
+
+\solution
+\step{Trade and factor} $\dfrac{1-\cos^2x}{1-\cos x}=\dfrac{(1-\cos x)(1+\cos x)}{1-\cos x}=1+\cos x$.
+
+\checkit At $x=\frac\pi2$: $\frac11=1$, and $1+0=1$.
+\end{example}
+
+An identity also turns an equation with two functions into an equation with one. $2\sin^2x+\cos x=1$ becomes $2(1-\cos^2x)+\cos x=1$, which is a quadratic equation for $\cos x$. Chapter~6 solves such equations.
+
+\quickq{Simplify $\cos x\cdot\tan x$.}
+
+\section{Sine and cosine of a sum}
+
+\keyidea{Turning by $\beta$ and then by $\alpha$ is turning by $\alpha+\beta$. Written in coordinates, this gives the formulas for a sum.}
+
+$\sin(\alpha+\beta)$ is not $\sin\alpha+\sin\beta$. With $\alpha=\beta=\frac\pi2$ the first is 0 and the second is 2.
+
+\begin{theorem}{Addition formulas}\index{addition formulas}
+For all angles $\alpha$ and $\beta$:
+\begin{align*}
+\cos(\alpha+\beta)&=\cos\alpha\cos\beta-\sin\alpha\sin\beta,\\
+\sin(\alpha+\beta)&=\sin\alpha\cos\beta+\cos\alpha\sin\beta.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Follow the point $P=(\cos\beta,\sin\beta)$ when the whole plane turns by $\alpha$. Its image is $P'$.
+
+To get to $P$ from the origin, go $\cos\beta$ along the $x$-axis and then $\sin\beta$ along the $y$-direction. After the turn, the first direction has become $(\cos\alpha,\sin\alpha)$, and the second, at right angles to it, $(-\sin\alpha,\cos\alpha)$. So $P'$ is
+\[\cos\beta\cdot(\cos\alpha,\sin\alpha)+\sin\beta\cdot(-\sin\alpha,\cos\alpha).\]
+But $P'$ is also $\bigl(\cos(\alpha+\beta),\sin(\alpha+\beta)\bigr)$. Compare the coordinates.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=3.7]
+\coordinate(O)at(0,0);\draw[helper](1.05,0)arc(0:100:1.05);\draw[-latex](-0.45,0)--(1.35,0);\draw[-latex](0,-0.1)--(0,1.25);
+\draw[main](O)--(30:1.05);\coordinate(A)at(30:0.7502);\coordinate(P)at(74.4:1.05);
+\draw[line width=1.6pt,mbblue](O)--(A)node[pos=0.72,below=1pt,sloped]{$\cos\beta$};\draw[line width=1.6pt,black!65](A)--(P)node[midway,right=1pt]{$\sin\beta$};\draw[other](O)--(P);
+\coordinate(E)at(1,0);\coordinate(U)at(30:1);\pic[ang,angle radius=9mm,"$\alpha$",angle eccentricity=1.25]{angle=E--O--U};\pic[ang,angle radius=6mm,"$\beta$",angle eccentricity=1.45]{angle=U--O--P};\pic[rt]{right angle=P--A--O};
+\fill[mbblue](P)circle(1pt);\node[anchor=south west]at(P){$P'$, at the angle $\alpha+\beta$};
+\end{tikzpicture}
+\caption{The way to $P'$: first $\cos\beta$ in the direction $\alpha$, then $\sin\beta$ at right angles to it.}\label{fig:45sum}
+\end{figure}
+
+If you know matrices from Volume~3, Chapter~9, this is the product of two rotation matrices. If you like complex numbers, it is the product $(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)$, and Chapter~11 returns to that.
+
+For a difference, put $-\beta$ in place of $\beta$. The cosine stays and the sine changes its sign:
+\[\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta,\qquad\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta.\]
+Dividing the two formulas gives one for the tangent, wherever everything is defined:
+\[\tan(\alpha+\beta)=\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}.\]
+
+\begin{example}{A new exact value}
+Find $\cos15\dg$ and $\tan75\dg$ exactly.
+
+\solution
+\step{$15\dg=45\dg-30\dg$} $\cos15\dg=\frac{\sqrt2}2\cdot\frac{\sqrt3}2+\frac{\sqrt2}2\cdot\frac12=\frac{\sqrt6+\sqrt2}4\approx0.966$.
+
+\step{$75\dg=45\dg+30\dg$} $\tan75\dg=\dfrac{1+\frac1{\sqrt3}}{1-\frac1{\sqrt3}}=\dfrac{\sqrt3+1}{\sqrt3-1}=2+\sqrt3\approx3.73$.
+\end{example}
+
+\quickq{Simplify $\sin40\dg\cos20\dg+\cos40\dg\sin20\dg$.}
+
+\section{Double and half angles}
+
+\keyidea{Put $\alpha=\beta$ in the addition formulas. Read backward, the result removes squares.}
+
+\begin{property}{Double angles}\index{double angle formulas}
+For every $x$:
+\[\sin2x=2\sin x\cos x,\qquad\cos2x=\cos^2x-\sin^2x=2\cos^2x-1=1-2\sin^2x.\]
+\end{property}
+
+The last two forms of $\cos2x$ come from trading with $\sin^2x+\cos^2x=1$. Solve them for the squares:
+\[\cos^2x=\frac{1+\cos2x}2,\qquad\sin^2x=\frac{1-\cos2x}2.\]
+So the square of a wave is again a wave, with twice the frequency, moved up by $\frac12$. That is also why the average of $\sin^2x$ over a period is $\frac12$, and where the $\sqrt2$ in the household voltage of Chapter~4 comes from. Calculus uses both formulas often.
+
+With $\frac x2$ in place of $x$ they give the half angles:
+\[\cos\frac x2=\pm\sqrt{\frac{1+\cos x}2},\qquad\sin\frac x2=\pm\sqrt{\frac{1-\cos x}2}.\]
+The sign depends on the quadrant of $\frac x2$.
+
+\begin{example}{How far does a ball fly?}
+A ball is thrown at the speed $v$ and the angle $\theta$ on flat ground. Without air, it lands at the distance $\frac{2v^2\sin\theta\cos\theta}g$ (Volume~5). At what angle does it fly farthest?
+
+\solution
+\step{Use the double angle} The distance is $\frac{v^2}g\sin2\theta$.
+
+\step{Largest value} $\sin2\theta$ is at most 1, for $2\theta=90\dg$. So $\theta=45\dg$ is best.
+
+\step{A bonus} $\sin2\theta$ has the same value for $\theta=30\dg$ and $\theta=60\dg$. A flat and a steep throw reach the same place.
+\end{example}
+
+\quickq{$\cos x=\frac14$. Find $\cos2x$.}
+
+\section{Products into sums}
+
+\keyidea{A product of two waves is a sum of two other waves. The formulas come from adding or subtracting two addition formulas.}
+
+Write down $\cos(\alpha-\beta)$ and $\cos(\alpha+\beta)$ and add them. The sine terms cancel. If you subtract them, the cosine terms cancel. The same with the sines gives a third formula.
+
+\begin{property}{Products into sums}
+For all $\alpha$ and $\beta$,
+\begin{align*}
+\cos\alpha\cos\beta&=\tfrac12\bigl(\cos(\alpha-\beta)+\cos(\alpha+\beta)\bigr),\\
+\sin\alpha\sin\beta&=\tfrac12\bigl(\cos(\alpha-\beta)-\cos(\alpha+\beta)\bigr),\\
+\sin\alpha\cos\beta&=\tfrac12\bigl(\sin(\alpha+\beta)+\sin(\alpha-\beta)\bigr).
+\end{align*}
+\end{property}
+
+Read them from right to left with $u=\alpha+\beta$ and $v=\alpha-\beta$, and sums turn into products. The most useful one is
+\[\sin u+\sin v=2\sin\frac{u+v}2\cos\frac{u-v}2.\]
+It explains the beats of Chapter~4. Two tones of 440 and 443~Hz add up to
+\[\sin(2\pi\cdot443t)+\sin(2\pi\cdot440t)=2\cos(2\pi\cdot1.5t)\cdot\sin(2\pi\cdot441.5t).\]
+You hear one tone, halfway between the two, and its loudness is controlled by the slow factor in front. That factor has a frequency of 1.5~Hz, but it is loud twice in each of its periods, at the top and at the bottom. So there are 3 beats per second, the difference of the frequencies.
+
+Radio works in the opposite direction. A station multiplies the slow wave of the sound by a fast wave, and this makes new frequencies just above and just below the fast one. So a station needs a whole \emph{band} of frequencies.
+
+\quickq{Write $\cos5x\cos3x$ as a sum.}
+
+\section{Combining waves of one frequency}
+
+\keyidea{$a\cos x+b\sin x$ is a single wave with the amplitude $R=\sqrt{a^2+b^2}$.}
+
+\begin{theorem}{One wave from two}\index{combining waves}
+For real $a$ and $b$, not both 0, let $(a,b)$ be the point at the distance $R=\sqrt{a^2+b^2}$ from the origin in the direction $\varphi$. Then
+\[a\cos x+b\sin x=R\cos(x-\varphi).\]
+\end{theorem}
+\begin{proof}
+$a=R\cos\varphi$ and $b=R\sin\varphi$. So the left side is $R(\cos x\cos\varphi+\sin x\sin\varphi)$, and the parentheses are $\cos(x-\varphi)$.
+\end{proof}
+
+To find $\varphi$, use $\tan\varphi=\frac ba$ and look at the quadrant of $(a,b)$. If $a<0$, add $\pi$ to what the calculator gives for $\tan^{-1}\frac ba$. If $a=0$, $\varphi$ is $\frac\pi2$ for $b>0$ and $-\frac\pi2$ for $b<0$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{scope}[xshift=-36mm,yshift=2mm,scale=0.42,font=\small]\draw[-latex](-0.6,0)--(4.4,0)node[anchor=west]{$a$};\draw[-latex](0,-0.6)--(0,5.0)node[anchor=south]{$b$};\coordinate(O)at(0,0);\coordinate(E)at(1,0);\coordinate(P)at(3,4);\draw[main](O)--(P)node[pos=0.62,right=2pt]{$5$};\draw[helper](3,0)--(P)--(0,4);\pic[ang,angle radius=5mm,"$\varphi$",angle eccentricity=1.4]{angle=E--O--P};\fill[mbblue](P)circle(4pt);\node[anchor=west]at(P){$(3,4)$};\end{scope}
+\begin{axis}[mbaxis,width=96mm,height=56mm,xmin=-0.3,xmax=7,ymin=-5.8,ymax=6,xtick={0.9273,3.1416,6.2832},xticklabels={$\varphi$,$\pi$,\hspace*{6mm}$2\pi$},ytick={-5,3,5},trig format plots=rad,samples=140]
+\addplot[helper,domain=0:6.7]{3*cos(x)};\addplot[other,domain=-0.2:6.7]{4*sin(x)};\addplot[main,domain=-0.2:6.7]{3*cos(x)+4*sin(x)};\addplot[only marks,mark=*,mbblue]coordinates{(0.9273,5)};
+\end{axis}
+\end{tikzpicture}
+\caption{$3\cos x$ (dashed) and $4\sin x$ (thin) add up to $5\cos(x-\varphi)$ with $\varphi\approx0.927$, about $53\dg$.}\label{fig:45one}
+\end{figure}
+
+So the amplitudes of two waves that are a quarter of a period apart add up like the legs of a right triangle, and not like ordinary numbers. For any two waves of the same frequency you can first split each into a cosine and a sine part, then add the parts, and then use the theorem.
+
+\begin{example}{Two loudspeakers}
+At your ear the waves $2\cos\omega t$ and $3\cos\left(\omega t-\frac\pi3\right)$ arrive. Write their sum as one wave.
+
+\solution
+\step{Split the second} $3\left(\cos\omega t\cos\frac\pi3+\sin\omega t\sin\frac\pi3\right)=1.5\cos\omega t+\frac{3\sqrt3}2\sin\omega t$.
+
+\step{Add} $3.5\cos\omega t+\frac{3\sqrt3}2\sin\omega t$.
+
+\step{Amplitude} $\sqrt{3.5^2+\frac{27}4}=\sqrt{12.25+6.75}=\sqrt{19}\approx4.36$.
+
+\step{Phase} $\tan\varphi=\frac{3\sqrt3/2}{3.5}\approx0.742$ and both parts are positive, so $\varphi\approx0.64$. You hear $4.36\cos(\omega t-0.64)$.
+\end{example}
+
+Two waves of the same frequency cancel completely only if they have the same amplitude and opposite phase. That answers the opening question.
+
+\quickq{What is the largest value of $\sin x+\cos x$?}
+
+\section{Proving identities}
+
+\keyidea{Start with the more complicated side and change it step by step into the other. To disprove an identity, one number is enough.}
+
+\begin{method}{Proving a trigonometric identity}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Test one or two values. If they disagree, there is nothing to prove.
+\item Take the more complicated side. Write everything with $\sin$ and $\cos$ if you see nothing better.
+\item Add fractions, factor, use $\sin^2x+\cos^2x=1$.
+\item Bring different angles ($2x$, $x+y$) to the same angle.
+\item Stop when you have reached the other side.
+\end{enumerate}
+\end{method}
+
+\begin{example}{A proof}
+Show that $\dfrac{\sin2x}{1+\cos2x}=\tan x$ wherever both sides are defined.
+
+\solution
+\step{The same angle} $\sin2x=2\sin x\cos x$. For the bottom choose the form of $\cos2x$ that removes the 1: $1+\cos2x=2\cos^2x$.
+
+\step{Cancel} $\dfrac{2\sin x\cos x}{2\cos^2x}=\dfrac{\sin x}{\cos x}=\tan x$.
+\end{example}
+
+\begin{mistake}
+Don't begin with the equation that you want to prove and do the same thing to both sides until you reach something true. From $-1=1$ you get $1=1$ by squaring, and that proves nothing. Work on one side only, or make sure that every step can be reversed.
+\end{mistake}
+
+\quickq{Is $\sin2x=2\sin x$ an identity?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+Pythagorean identity & $\sin^2x+\cos^2x=1$ and $1+\tan^2x=\sec^2x$.\\[2pt]
+addition formulas & $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$,\newline$\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$.\\[2pt]
+double angles & $\sin2x=2\sin x\cos x$ and $\cos2x=\cos^2x-\sin^2x$.\\[2pt]
+squares & $\cos^2x=\frac{1+\cos2x}2$ and $\sin^2x=\frac{1-\cos2x}2$.\\[2pt]
+products and sums & $\sin u+\sin v=2\sin\frac{u+v}2\cos\frac{u-v}2$: beats.\\[2pt]
+one wave & $a\cos x+b\sin x=R\cos(x-\varphi)$ with $R=\sqrt{a^2+b^2}$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Simplify.
+\begin{rowparts}\item $1-\sin^2x$ \item $\sec x\cos x$ \item $\sin x\cot x$ \item $(\sin x+\cos x)^2-\sin2x$\end{rowparts}\end{problem}
+
+\begin{problem}Write as a single sine or cosine and give the value.
+\begin{parts}\item $\cos70\dg\cos10\dg+\sin70\dg\sin10\dg$ \item $\sin\frac\pi8\cos\frac\pi8$ \item $\cos^2\frac\pi{12}-\sin^2\frac\pi{12}$\end{parts}\end{problem}
+
+\begin{problem}Find $\sin75\dg$, $\cos105\dg$ and $\tan15\dg$ exactly.\end{problem}
+
+\begin{problem}$\sin\alpha=\frac35$ and $\cos\beta=\frac5{13}$, both angles acute. Find $\sin(\alpha+\beta)$, $\cos(\alpha+\beta)$ and $\sin2\alpha$.\end{problem}
+
+\begin{problem}$\cos x=-\frac13$ and $\frac\pi2<x<\pi$. Find $\cos2x$, $\sin2x$ and $\cos\frac x2$.\end{problem}
+
+\begin{problem}Write as $R\cos(x-\varphi)$, with $\varphi$ to two decimals.
+\begin{rowparts}\item $5\cos x+12\sin x$ \item $\cos x-\sin x$ \item $-3\cos x+3\sqrt3\sin x$\end{rowparts}\end{problem}
+
+\begin{problem}Identity or not? Prove it, or give a value of $x$ that disagrees.
+\begin{rowparts}\item $\cos(x+\pi)=-\cos x$ \item $\cos2x=2\cos x$ \item $\sin^4x-\cos^4x=-\cos2x$\end{rowparts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Prove.
+\begin{parts}\item $\dfrac{1+\cos x}{\sin x}+\dfrac{\sin x}{1+\cos x}=2\csc x$ \item $\tan x+\cot x=2\csc2x$ \item $\dfrac{1-\tan^2x}{1+\tan^2x}=\cos2x$\end{parts}\end{problem}
+
+\begin{problem}Write $\sin3x$ with $\sin x$ only, and $\cos3x$ with $\cos x$ only.\end{problem}
+
+\begin{problem}Find $\cos\frac\pi8$ exactly, and then $\cos\frac\pi{16}$.\end{problem}
+
+\begin{problem}Write $\cos^4x$ without powers, using only cosines of multiples of $x$.\end{problem}
+
+\begin{problem}A ball is thrown at 20~m/s. Use the formula of this chapter with $g=9.8\text{ m/s}^2$. How far does it fly at $45\dg$? At which two angles does it land 30~m away?\end{problem}
+
+\begin{problem}The voltage of one source is $3\cos\omega t$ and that of another $4\cos\left(\omega t+\frac\pi2\right)$. Find the amplitude and the phase of the sum. What would the amplitude be if both were in phase?\end{problem}
+
+\begin{problem}Two waves with the amplitudes $A$ and $B$ have the phase difference $\delta$. Show that the amplitude of $A\cos x+B\cos(x-\delta)$ is $\sqrt{A^2+B^2+2AB\cos\delta}$. For which $\delta$ is it largest, and for which smallest?\end{problem}
+
+\begin{problem}Two lines have the slopes 2 and $-\frac13$. Derive a formula for $\tan(\alpha-\beta)$ and use it to find the angle between them. Which condition on two slopes $m_1$ and $m_2$ makes the lines perpendicular?\end{problem}
+
+\begin{problem}Find the largest and the smallest value of
+\begin{rowparts}\item $6\sin x\cos x$ \item $7\cos x-24\sin x+10$ \item $\cos2x+2\sin x$\end{rowparts}\end{problem}
+
+\begin{problem}A tone of 1,000~Hz is multiplied by $1+0.5\cos(2\pi\cdot5t)$, so that it swells 5 times a second. Which frequencies does the result contain, and with what amplitudes?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Look at $\sin x+\sin(x+\delta)$ for different phase differences $\delta$.
+\begin{parts}\item Find the amplitude as a function of $\delta$. \item For which $\delta$ is the sum as loud as one wave alone? \item Two loudspeakers send the same tone with a wavelength of 80~cm (that is the length of one full wave in the air). At a certain place the ways from the two speakers differ by 40~cm. What do you hear there, and why don't you notice such silent places in a normal room with music?\end{parts}\end{problem}
+
+\begin{problem}The proof of the addition formula used coordinates. Find another proof for acute angles with $\alpha+\beta<90\dg$, using a triangle.
+\begin{parts}\item Draw a triangle whose height divides the angle at the top into $\alpha$ and $\beta$, with the sides $a$ and $b$ next to them. Write the area with the formula $\frac12ab\sin(\alpha+\beta)$ and also as a sum of two right triangles. \item Compare. Which proof do you find clearer, and which one is more general?\end{parts}\end{problem}
+
+\begin{problem}How much does a single formula tell? Let $s$ and $c$ be two functions with $c(x-y)=c(x)c(y)+s(x)s(y)$ for all $x$ and $y$, and $c(0)=1$.
+\begin{parts}\item What does the rule say for $x=y$? \item Use (a) to find $s(0)$. What does the rule then say for $x=0$? \item Which other functions satisfy the rule, besides cosine and sine? Look for a simple one.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Calculate $\cos20\dg\cdot\cos40\dg\cdot\cos80\dg$ without a calculator. \emph{Hint}: multiply by $\sin20\dg$.\end{starproblem}
+
+\begin{starproblem}Let $\alpha$, $\beta$ and $\gamma$ be the angles of a triangle without a right angle. Show that $\tan\alpha+\tan\beta+\tan\gamma=\tan\alpha\cdot\tan\beta\cdot\tan\gamma$.\end{starproblem}
+
+\begin{starproblem}Find a closed formula for $\sin x+\sin2x+\sin3x+\cdots+\sin nx$. \emph{Hint}: multiply by $2\sin\frac x2$ and turn the products into differences.\end{starproblem}
+
+\begin{starproblem}Show that $\cos nx$ can be written as a polynomial $T_n$ of degree $n$ in $\cos x$, for every $n\ge0$. Find $T_4$ and $T_5$, and the largest value of $|T_n(t)|$ for $-1\le t\le1$. \emph{Hint}: $\cos(n+1)x+\cos(n-1)x=\ldots$\end{starproblem}
+
+\begin{starproblem}Use the unit circle and a regular pentagon, or an equation for $\cos36\dg$, to show that $\cos36\dg-\cos72\dg=\frac12$. Then find both values exactly.\end{starproblem}
+\countproblems
