@@ -1,0 +1,514 @@
+\chapter{Statics and Structures}
+
+\begin{opening}
+How little steel can hold up a bridge?
+\end{opening}
+
+\bigpicture
+
+Take a bridge of 40~m that must carry 2~tons on every meter of its length, and let no steel be stressed more than engineers usually allow. You could lay a solid steel bar with a square cross section across the gap. It would have to be 84~cm thick and would weigh about 220~t, almost three times the load. The same steel in thin bars, arranged as triangles in a frame 4~m high, does the job with about 4~t. A cable that sags by 4~m needs only 0.6~t, also because strong wire may be stressed four times as much. (Real bridges need more, because of joints, wind and thin bars that buckle, but the ranking stays the same.)
+
+The reason lies in how the steel is used. In a solid beam only the top and the bottom work hard, and the middle carries almost nothing. In a truss each bar is pulled or pushed along its length, and all of its steel works equally. In a cable everything is pulled, and a pulled wire can't buckle.
+
+To find such numbers you follow the forces inward. The balance of forces and torques gives the forces of the supports, then the forces inside the bars, beams and cables. Dividing by the area gives the stress, and the stress tells whether the material holds. One question remains: is the balance stable, or does the structure jump away from it?
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[main,fill=mbmid](0,0)rectangle(3.9,0.42);
+\foreach\x in{0.1,3.8}\draw[main,fill=black!15](\x,0)--++(-0.18,-0.32)--++(0.36,0)--cycle;
+\node[anchor=north]at(1.95,-0.5){solid bar: 220 t};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\draw[main](0.1,0)--(3.8,0)(0.5625,0.8)--(3.3375,0.8);
+\draw[main](0.1,0)--(0.5625,0.8)--(1.025,0)--(1.4875,0.8)--(1.95,0)--(2.4125,0.8)--(2.875,0)--(3.3375,0.8)--(3.8,0);
+\foreach\x in{0.1,3.8}\draw[main,fill=black!15](\x,0)--++(-0.18,-0.32)--++(0.36,0)--cycle;
+\node[anchor=north]at(1.95,-0.5){truss: 4 t};
+\end{scope}
+\begin{scope}[xshift=10cm]
+\draw[main,line width=1.3pt,domain=0.1:3.8,samples=40]plot(\x,{0.18+0.75*((\x-1.95)/1.85)^2});
+\foreach\x in{0.5625,1.025,...,3.4}\draw[mbblue,line width=0.5pt](\x,0)--(\x,{0.18+0.75*((\x-1.95)/1.85)^2});
+\draw[black!65,line width=1pt](0.1,0)--(3.8,0);\foreach\x in{0.1,3.8}\draw[black!65,line width=1.8pt](\x,-0.32)--(\x,0.95);
+\draw[main](0.1,0.93)--(-0.45,-0.1)(3.8,0.93)--(4.35,-0.1);
+\node[anchor=north]at(1.95,-0.5){cable: 0.6 t};
+\end{scope}
+\begin{scope}[yshift=-2.35cm,mapbox/.append style={text width=26.5mm,minimum height=15.5mm,inner sep=1.5mm}]
+\node[mapbox](a)at(1.15,0){\textbf{Balance}\\$\sum\vc F=\vc0$, $\sum\boldsymbol\tau=\vc0$};
+\node[mapbox](b)at(5.05,0){\textbf{Inside}\\bar forces, $V$, $M$, cable tension};
+\node[mapbox](c)at(8.95,0){\textbf{Material}\\stress, strain, sag};
+\node[mapbox](d)at(12.85,0){\textbf{Stability}\\buckling, arches, tipping};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);\draw[maparrow](c)--(d);
+\end{scope}
+\end{tikzpicture}
+\caption{Steel for the same load over 40~m (not to scale), and the chapter in one line.}\label{fig:812map}
+\end{figure}
+
+\section{Balance of forces and torques}
+
+\keyidea{A rigid body at rest stays at rest exactly if the outside forces add to zero and their torques about one point add to zero. In a plane this gives three equations for at most three unknown forces.}
+
+\begin{theorem}{Equilibrium of a rigid body}\label{thm:812eq}\index{equilibrium!of a rigid body}
+Outside forces $\vc F_i$ act at the points $\vc r_i$ of a rigid body at rest. It stays at rest exactly if
+\[\sum\vc F_i=\vc0\qquad\text{and}\qquad\sum\vc r_i\times\vc F_i=\vc0.\]
+If the forces add to zero, the total torque is the same about \emph{every} point.
+\end{theorem}
+\begin{proof}
+By Chapters~5 and~7 the outside forces change the momentum, and their torques change the angular momentum. A body at rest that stays at rest has neither, so both sums are zero. If both are zero, nothing starts the center of mass moving and nothing starts a rotation. Now measure from another point with the position $\vc d$. The torque is $\sum(\vc r_i-\vc d)\times\vc F_i=\sum\vc r_i\times\vc F_i-\vc d\times\sum\vc F_i$, and the last sum is $\vc0$.
+\end{proof}
+
+If all forces lie in one plane, there are two equations for forces and one for torques. How many unknowns you have depends on the supports. A \emph{roller} gives one, a force perpendicular to its track. A \emph{pin} (hinge) gives two, the components of a force in an unknown direction. A \emph{fixed end}, like a beam set in a wall, gives three: two components and a torque.
+
+\begin{definition}{Statically determinate}\label{def:812det}
+A structure is \term{statically determinate} if the equations of equilibrium alone fix all unknown forces. If there are more unknowns than independent equations, it is \term{statically indeterminate}, and the forces also depend on how much the parts give way.
+\end{definition}
+
+A beam on a pin and a roller is determinate. A table with four legs isn't: push a sheet of paper under one leg, and the forces change.
+
+\begin{example}{The screw behind a shelf}\label{ex:812shelf}
+A shelf bracket is held by one screw at its top. Its lower edge, 20~cm below, only presses against the wall. Shelf and books weigh 240~N, and their center of mass is 14~cm from the wall. Which force must the screw take?
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.78]
+\fill[pattern=north east lines,pattern color=black!50](-0.3,-2.4)rectangle(0,0.6);\draw[main](0,-2.4)--(0,0.6);
+\draw[main,fill=mbtint](0,0)--(2.7,0)--(2.7,-0.14)--(0.14,-2.0)--(0,-2.0)--cycle;
+\draw[main,fill=mbmid](0.35,0)rectangle(2.45,0.55);
+\draw[helper](0,-2.0)--(3.9,-2.0);\draw[helper](1.4,-2.0)--(0,0);
+\draw[-latex,line width=1.6pt,black!65](1.4,0.28)--(1.4,-1.7);\node[anchor=west]at(1.5,-1.5){240 N};
+\draw[-latex,line width=1.6pt,mbblue](0,-2.0)--(1.05,-2.0);\node[anchor=north]at(0.75,-2.05){$H$};
+\fill(1.4,-2.0)circle(1.8pt);
+\draw[-latex,line width=1.6pt,mbblue](0,0)--(-1.05,1.5)node[anchor=east]{$\vc S$};\fill(0,0)circle(2.2pt);
+\draw[latex-latex](3.6,0)--(3.6,-2.0)node[midway,anchor=west]{20 cm};\draw[helper](2.7,0)--(3.9,0);
+\end{tikzpicture}
+\end{center}\vspace{-4mm}
+
+\solution
+\step{Torques about the screw} The unknown force $\vc S$ of the screw drops out: $H\cdot0.20=240\cdot0.14$, so the wall pushes with $H=168$~N.
+
+\step{Forces} The screw must pull the bracket toward the wall with 168~N and carry it upward with 240~N, together $S=\sqrt{168^2+240^2}\approx293$~N.
+
+\checkit The line of $\vc S$ has the slope $\frac{240}{168}=\frac{20}{14}$. So it passes through the point where the lines of the weight and of $H$ meet. This must be so: about that point these two have no torque, and then $\vc S$ can't have one either.\index{three-force rule}
+\end{example}
+
+A bracket half as high would double the pull.
+
+\quickq{A door of 30~kg is 80~cm wide and hangs on two hinges that are 1.8~m apart. How large is the horizontal force on each hinge, and in which direction does it act on the door?}
+
+\section{Trusses}
+
+\keyidea{A truss is a frame of straight bars joined into triangles. Loaded only at its joints, it has only pull or push along its bars. You find these forces joint by joint, or directly by an imagined cut.}
+
+A square of four hinged bars folds flat. A triangle can't change its shape unless a side changes its length, so triangles make a frame rigid. A \term{truss} is such a frame of straight bars. In the \emph{ideal} truss the joints are hinges without friction, and all loads (also the weights of the bars) act at the joints.
+
+\begin{theorem}{Bars of a truss}\label{thm:812bar}\index{two-force bar}
+In an ideal truss at rest, each bar is only pulled (\term{tension}) or pushed (\term{compression}) along its length, with the same force in every cross section.
+\end{theorem}
+\begin{proof}
+A bar feels forces only at its two ends. They add to zero, so they are $\vc S$ and $-\vc S$. Their torques cancel only if both lie on the line through the two ends. A piece of the bar is in equilibrium too, so each cross section transmits the same $\vc S$.
+\end{proof}
+
+We write $S>0$ for tension and $S<0$ for compression.
+
+When is a truss determinate? Each of its $j$ joints gives two equations. On a pin and a roller the unknowns are the forces in the $b$ bars and three support forces. If $b+3<2j$, the truss can move. If $b+3>2j$, it is indeterminate. A truss with $b+3=2j$ is determinate if it is rigid.
+
+\begin{method}{Forces in a plane truss}\label{met:812truss}\index{method of joints}\index{method of sections}
+First find the forces of the supports from the whole truss.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \textbf{Joints.} Choose a joint with at most two unknown bars. Draw every unknown force as a pull away from the joint and solve $\sum F_x=0$, $\sum F_y=0$. A negative result means a push. Then go to the next joint.
+\item \textbf{Sections.} To find a bar in the middle, cut the truss in two through at most three bars that don't all meet in one point. Take one half as your body. Torques about the point where two of the cut bars meet give the third one at once.
+\end{itemize}
+\end{method}
+
+\begin{example}{A small truss bridge}\label{ex:812truss}
+The truss in Figure~\ref{fig:812truss} is 16~m long and 3~m high. A load of 96~kN hangs at the middle joint $C$. Find the forces in all bars.
+
+\solution
+\step{Supports} By symmetry each one carries 48~kN.
+
+\step{Joint A} The bar $AB$ is the diagonal of a 4 by 3 rectangle, 5~m long. Vertically $48+\frac35S_{AB}=0$, so $S_{AB}=-80$~kN. Horizontally $S_{AC}+\frac45S_{AB}=0$, so $S_{AC}=64$~kN.
+
+\step{Joint B} Vertically $-\frac35S_{AB}-\frac35S_{BC}=0$, so $S_{BC}=80$~kN. Horizontally $S_{BD}+\frac45S_{BC}-\frac45S_{AB}=0$, so $S_{BD}=-128$~kN. The right half is the mirror image.
+
+\step{Check with a section} Cut through $BD$, $BC$ and $AC$ and keep the left part. About $C$ only the support and $BD$ have a torque: $-48\cdot8-3\,S_{BD}=0$, so $S_{BD}=-128$~kN.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.68]
+\coordinate(A)at(0,0);\coordinate(C)at(8,0);\coordinate(E)at(16,0);\coordinate(B)at(4,3);\coordinate(D)at(12,3);
+\foreach\P in{A,E}\draw[main,fill=black!15](\P)--++(-0.35,-0.6)--++(0.7,0)--cycle;
+\draw[line width=3.4pt,mbblue!75](A)--(B)--(D)--(E);
+\draw[line width=1.1pt,mbblue](A)--(C)--(E)(B)--(C)--(D);
+\foreach\P in{A,B,C,D,E}\draw[fill=white,line width=0.8pt](\P)circle(3.4pt);
+\node[anchor=east]at(-0.25,0.1){$A$};\node[anchor=south]at(4,3.15){$B$};\node[anchor=south]at(8,0.25){$C$};\node[anchor=south]at(12,3.15){$D$};\node[anchor=west]at(16.25,0.1){$E$};
+\node[anchor=south]at(8,3.1){$-128$};\node[anchor=south east]at(2.0,1.5){$-80$};\node[anchor=south west]at(14.0,1.5){$-80$};
+\node[anchor=north]at(4,-0.05){64};\node[anchor=north]at(12,-0.05){64};\node[anchor=south west]at(5.9,1.6){80};\node[anchor=south east]at(10.1,1.6){80};
+\draw[-latex,line width=1.6pt,black!65](8,-0.15)--(8,-1.6)node[anchor=west]{96 kN};
+\draw[-latex,line width=1.6pt,black!65](0,-2.0)--(0,-0.7)node[pos=0.25,anchor=west]{48 kN};\draw[-latex,line width=1.6pt,black!65](16,-2.0)--(16,-0.7)node[pos=0.25,anchor=east]{48 kN};
+\draw[helper](7.0,4.1)..controls(6.75,2.5)..(7.0,1.9)..controls(7.2,1)..(6.9,-0.8);\node[anchor=south]at(7.0,4.0){cut};
+\end{tikzpicture}
+\caption{Bar forces in kN. Thick bars are pushed, thin bars are pulled.}\label{fig:812truss}
+\end{figure}
+
+The section shows why height saves steel. The outside forces on the left part have the torque $M=48\cdot8=384$~kN\,m about $C$, and the top bar balances it with the lever arm $h=3$~m. So its force is $\frac Mh$, half as much for twice the height.
+
+\quickq{A rigid truss with 8 joints stands on a pin and a roller and is statically determinate. How many bars does it have? The truss is 2.5~m high, and somewhere $M=600$~kN\,m. How large is the force in the top bar there?}
+
+\section{Beams}
+
+\keyidea{Cut a beam in your mind. The part on one side holds the other with a shear force $V$ across the beam and a bending moment $M$. Their derivatives are simple: $V'=-w$ and $M'=V$, where $w$ is the load per meter.}
+
+\begin{definition}{Shear force and bending moment}\label{def:812VM}\index{moment!bending}
+A beam lies along the $x$-axis and carries loads across it. Cut it at $x$ and look at the part to the left. The \term{shear force} $V(x)$ is the sum of all outside forces on it, counted positive upward. The \term{bending moment} $M(x)$ is the sum of their torques about the cut, counted positive clockwise. Then $M>0$ bends the beam like a bowl.
+\end{definition}
+
+The right part holds the left one with the opposite force and torque. (This $M(x)$ isn't a mass.)
+
+\begin{theorem}{Load, shear force and bending moment}\label{thm:812VM}
+A beam carries a continuous load $w(x)$, in N/m, downward. Between point forces
+\[V'(x)=-w(x)\qquad\text{and}\qquad M'(x)=V(x).\]
+At an upward point force $F$ the function $V$ jumps up by $F$, and $M$ has a corner. At a free end and at an end on a hinge $M=0$.
+\end{theorem}
+\begin{proof}
+Go from $x$ to $x+\Delta x$. The left part has gained the load $w\,\Delta x$, so $\Delta V\approx-w\,\Delta x$. The old forces are farther from the cut by $\Delta x$, so their torque has grown by $V\,\Delta x$. The new load has a lever arm below $\Delta x$ and adds only about $\frac12w\,\Delta x^2$. Divide by $\Delta x\to0$.
+\end{proof}
+
+So the bending moment has its largest and smallest values where $V$ changes its sign (or at a fixed end). There the beam breaks first. For example, a beam of the length $L$ with a constant load $w$ on two end supports has $V=w\left(\frac L2-x\right)$ and $M=\frac w2x(L-x)$. The largest value is $\frac18wL^2$, in the middle.
+
+\begin{example}{A person on a plank}\label{ex:812plank}
+In Volume~5, Chapter~7 a person of 70~kg stood on a beam of 6~m and 40~kg, 2~m from the left end. The end supports carried 653~N and 425~N. Where is $M$ largest?
+
+\solution
+\step{Shear force} $w=\frac{392}6\approx65.3$~N/m, so $V=653-65.3x$ up to the person. There it jumps from 523~N to $-163$~N, and at the right end it is $-425$~N.
+
+\step{Bending moment} $V$ changes its sign under the person. For $x\le2$ integrate: $M=653x-32.7x^2$, and $M(2)\approx1{,}176$~N\,m.
+
+\checkit From the right side: $425\cdot4-65.3\cdot4\cdot2\approx1{,}178$~N\,m. The rest is rounding.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=6.9cm,height=4.1cm,xmin=0,xmax=6.7,ymin=-560,ymax=820,xtick={2,4,6},ytick={-400,400},xlabel={$x$},ylabel={$V$ in N},x tick label style={inner sep=1pt,anchor=south west,yshift=2pt}]
+\addplot[draw=none,fill=mbblue!12]coordinates{(0,0)(0,653.3)(2,522.7)(2,0)}\closedcycle;
+\addplot[draw=none,fill=black!10]coordinates{(2,0)(2,-163.3)(6,-424.7)(6,0)}\closedcycle;
+\addplot[main,line width=1.2pt]coordinates{(0,653.3)(2,522.7)(2,-163.3)(6,-424.7)(6,0)};
+\end{axis}
+\begin{axis}[xshift=7.6cm,mbaxis,grid=none,width=6.9cm,height=4.1cm,xmin=0,xmax=6.7,ymin=0,ymax=1450,xtick={2,4,6},ytick={400,800,1200},xlabel={$x$},ylabel={$M$ in N\,m},y tick label style={/pgf/number format/1000 sep={,}}]
+\addplot[main,line width=1.2pt,domain=0:2,samples=30]{653.33*x-32.667*x*x};\addplot[main,line width=1.2pt,domain=2:6,samples=40]{653.33*x-32.667*x*x-686*(x-2)};
+\draw[helper](axis cs:2,0)--(axis cs:2,1176);
+\end{axis}
+\end{tikzpicture}
+\caption{Shear force and bending moment for the plank with a person at $x=2$~m.}\label{fig:812VM}
+\end{figure}
+
+\begin{mistake}
+To find the forces of the \emph{supports} you may put the whole load $wL$ at its center of mass. For $V$ and $M$ \emph{inside} the beam you may not. A single force $wL$ in the middle of the beam would give $\frac12wL\cdot\frac L2=\frac14wL^2$, twice the true value. Cut first, and then add only the load that acts on the part you kept.
+\end{mistake}
+
+\quickq{A light beam of 4~m rests on supports at its ends and carries 500~N in the middle. Find $|V|$ and the largest $M$.}
+
+\section{Cables}
+
+\keyidea{A cable can only be pulled, and only along its own direction. So it takes the shape that fits the load: a parabola under a level roadway, a hyperbolic cosine under its own weight. The flatter it hangs, the harder it pulls.}
+
+A flexible cable has $M=0$ everywhere. Cut it at its lowest point and at a second point $(x,y)$. The piece between them feels the horizontal pull $H$ at the lowest point, the tension $T$ along the cable at the upper end, and its load $W$. Balance gives $T\cos\alpha=H$ and $T\sin\alpha=W$. So the horizontal part of the tension is the same everywhere, and the slope is $y'=\tan\alpha=\frac WH$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[helper,domain=-1.7:2.35,samples=40]plot(\x,{0.32*\x*\x});
+\draw[main,line width=2pt,domain=0:2,samples=30]plot(\x,{0.32*\x*\x});
+\draw[-latex,line width=1.6pt,mbblue](0,0)--(-1.35,0)node[anchor=north]{$H$};
+\coordinate(P)at(2,1.28);\draw[-latex,line width=1.6pt,mbblue](P)--++(52:1.6)node[anchor=west]{$T$};
+\draw[helper](P)--++(1.7,0);\coordinate(Q)at($(P)+(1,0)$);\coordinate(R)at($(P)+(52:1)$);\pic[ang,"$\alpha$",angle radius=6mm]{angle=Q--P--R};
+\draw[-latex,line width=1.6pt,black!65](1.15,0.42)--(1.15,-0.95)node[anchor=west]{$W$};
+\fill(0,0)circle(1.8pt)(P)circle(1.8pt);\node[anchor=south]at(0,0.1){lowest};\node[anchor=north west,inner sep=2pt]at(2.05,1.25){$(x,y)$};
+\end{scope}
+\begin{axis}[mbaxis,grid=none,xshift=6.0cm,yshift=-0.95cm,width=6.2cm,height=3.9cm,xmin=-1.2,xmax=1.35,ymin=0,ymax=2.6,xtick={-1,1},ytick=\empty,ylabel={},xticklabels={$-\frac L2$,$\frac L2$},axis y line=none]
+\addplot[main,line width=1.3pt,domain=-1:1,samples=80]{0.25+0.62*(cosh(2.2*x)-1)};
+\addplot[other,densely dashed,domain=-1:1,samples=80]{0.25+0.62*3.5679*x*x};
+\draw[black!65,line width=2pt](axis cs:-1,0)--(axis cs:-1,2.462)(axis cs:1,0)--(axis cs:1,2.462);
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the forces on a piece of cable. Right: a parabola (dashed) and a catenary with the same very large sag. For a flat cable you couldn't see the difference.}\label{fig:812cable}
+\end{figure}
+
+\begin{theorem}{Shape and tension of a cable}\label{thm:812cable}\index{suspension bridge}\index{catenary}\index{cable}
+A flexible cable hangs between two points of the same height at the distance $L$. Its lowest point is at $x=0$, the sag is $d$, and $H$ is the horizontal part of the tension.
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item \textbf{Load $w$ per meter of roadway} (weight of the cable neglected). It is a parabola:
+\[y=\frac{wx^2}{2H},\qquad H=\frac{wL^2}{8d},\qquad T=\sqrt{H^2+(wx)^2}.\]
+\item \textbf{Load $w$ per meter of cable} (its own weight). It is a catenary with $a=\frac Hw$:
+\[y=a\cosh\frac xa,\qquad d=a\left(\cosh\frac L{2a}-1\right),\qquad T=w\,y.\]
+Here the lowest point is at the height $y=a$, not at 0.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+On a level roadway $W=wx$, so $y'=\frac{wx}H$. Integrate, and put in $y\left(\frac L2\right)=d$. The tension follows from Pythagoras. If the cable carries itself, $W=ws$ with its length $s$, and Volume~7, Chapter~6 (Problem~22) derived the cosh. Then $T=H\sqrt{1+(y')^2}=H\cosh\frac xa=wa\cosh\frac xa=wy$.
+\end{proof}
+
+In the middle of a truss, a beam or a cable, two opposite forces must balance the torque $\frac18wL^2$ from the last section: $\frac Mh$ in the upper and the lower bar of the truss, and $H=\frac Md$ in the cable. A cable without any sag would need an infinite tension, so no washing line is ever straight.
+
+\begin{example}{A power line}\label{ex:812line}
+A line between two pylons 300~m apart has a mass of 1.6~kg per meter and is pulled horizontally with $H=25$~kN. How far does it sag? On a hot day it gets longer, and $H$ falls to 20~kN. How much has the length changed?
+
+\solution
+\step{Sag} $w=1.6\cdot9.8=15.68$~N/m and $a=\frac Hw\approx1{,}594$~m, so $d=a\left(\cosh\frac{150}a-1\right)\approx7.061$~m. The parabola gives nearly the same, $\frac{wL^2}{8H}\approx7.056$~m.
+
+\step{Hot day} $a\approx1{,}276$~m and $d\approx8.83$~m. The length $2a\sinh\frac{150}a$ was 300.44~m and is now 300.69~m. So 25~cm more length let the line sag 1.8~m deeper.
+\end{example}
+
+\quickq{A rope bridge of 40~m sags 3~m in the middle and carries 1.5~kN/m, spread evenly over the horizontal length. Find $H$ and the greatest tension.}
+
+\section{Stress and strain}
+
+\keyidea{Stress is force per area, and strain is stretch per length. For small loads they are proportional, and the constant is Young's modulus. In a bent beam the stress is largest at the top and at the bottom, so that is where the material should be.}
+
+\begin{definition}{Stress and strain}\label{def:812stress}
+A bar with the length $L$ and the cross section $A$ is pulled by a force $S$ along its axis, and its length changes by $\Delta L$. The \term{stress} and the \term{strain} are
+\[\sigma=\frac SA\ \text{ (in N/m$^2=$ Pa)}\qquad\text{and}\qquad\varepsilon=\frac{\Delta L}L\ \text{ (a pure number)}.\]
+Both are positive for tension and negative for compression.
+\end{definition}
+
+\begin{law}{Hooke's law for a material}\label{law:812hooke}\index{Hooke's law!for a material}
+If the stress is small enough that the material returns to its old shape, then $\sigma=E\,\varepsilon$. The constant $E$, in Pa, belongs to the material and is called its \term{Young's modulus}.
+\end{law}
+
+(It isn't an energy.) Solve for the force: $S=\frac{EA}L\,\Delta L$. So a bar is a spring with $k=\frac{EA}L$.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+& $E$ & strength in tension & in compression & density\\
+Material & (GPa) & (MPa) & (MPa) & (kg/m$^3$)\\\midrule
+structural steel & 200 & 400 to 550 (yields at 250) & yields at 250 & 7,850\\
+concrete & 30 & 2 to 5 & 17 to 70 & 2,400\\
+pine wood, along the grain & 10 & 40 & 40 & 550\\
+bone of a leg or an arm & 14 & 130 & 100 to 170 & 1,600\\\bottomrule
+\end{tabular}
+\caption{Typical values. Wood, concrete and bone vary a lot. Steel begins to \term[yield (steel)]{yield} at 250~MPa: it stays longer when the load is taken away.}\label{tab:812mat}
+\end{table}
+
+Concrete takes compression well, but in tension it cracks early (Table~\ref{tab:812mat}). So steel bars are laid into it where it will be pulled. This is \term{reinforced concrete}.
+
+The \term{safety factor} of a part is the stress at which it fails (or begins to yield) divided by the greatest stress that is expected in use. The opening used 150~MPa for steel that yields at 250~MPa, a factor of about 1.7 (and 600~MPa for strong wire).
+
+Now bend a beam like a bowl. Its top gets shorter and its bottom longer. In between there is a layer that keeps its length, the \term{neutral layer}. Measure the height $y$ from there. If its radius is $R$, a fiber at the height $y$ has the radius $R-y$, and its strain is $\varepsilon=-\frac yR$.
+
+\begin{theorem}{Bending}\label{thm:812bend}\index{bending stress}\index{deflection of a beam}
+A straight, slender beam of one material has a cross section that is symmetric about the plane of bending, and Hooke's law holds. Let $b(y)$ be the width of the cross section at the height $y$, and
+\[I_a=\int y^2\,dA=\int y^2\,b(y)\,dy.\]
+Then the neutral layer goes through the center of mass of the cross section. Where the bending moment is $M$, the stress at the height $y$ and the shape $y(x)$ of the beam (for small slopes) follow from
+\[\sigma=-\frac{M\,y}{I_a}\qquad\text{and}\qquad E\,I_a\,y''(x)=M(x).\]
+\end{theorem}
+\begin{proof}
+We use one fact without proof: flat cross sections stay flat, which gives $\varepsilon=-\frac yR$ and $\sigma=-\frac{Ey}R$. No force pulls along the beam, so $\int\sigma\,dA=0$. Hence $\int y\,dA=0$, and $y=0$ is the height of the center of mass. The torque of these stresses must be the bending moment: $M=-\int y\,\sigma\,dA=\frac ER\int y^2\,dA=\frac{EI_a}R$. This gives $\sigma$. For small slopes the curvature $\frac1R$ is $y''$ (Chapter~1).
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.95]
+\draw[main,fill=mbtint](248:4.6)arc[start angle=248,end angle=292,radius=4.6]--(292:3.4)arc[start angle=292,end angle=248,radius=3.4]--cycle;
+\draw[helper](248:4.0)arc[start angle=248,end angle=292,radius=4.0];
+\foreach\t in{256,264,...,284}\draw[mbblue!60,line width=0.5pt](\t:3.4)--(\t:4.6);
+\node[anchor=south]at(0,-3.35){shorter};\node[anchor=north]at(0,-4.65){longer};
+\draw[maparrow]($(248:4.0)+(-0.29,-0.41)$)arc[start angle=245,end angle=140,radius=0.75];
+\draw[maparrow]($(292:4.0)+(0.29,-0.41)$)arc[start angle=-65,end angle=40,radius=0.75];
+\node at($(248:4.0)+(-1.0,0.2)$){$M$};\node at($(292:4.0)+(1.0,0.2)$){$M$};
+\end{scope}
+\begin{scope}[xshift=5.6cm,yshift=-3.8cm]
+\draw[main](0,-1.1)--(0,1.1);\draw[helper](-1.1,0)--(1.3,0);
+\draw[main,fill=mbblue!12](0,0)--(1.0,1.1)--(0,1.1)--cycle;\draw[main,fill=black!12](0,0)--(-1.0,-1.1)--(0,-1.1)--cycle;
+\node[anchor=west]at(0.85,0.75){push};\node[anchor=east]at(-0.8,-0.75){pull};\node[anchor=north]at(0,-1.2){stress};
+\end{scope}
+\begin{scope}[xshift=8.9cm,yshift=-3.8cm]
+\draw[main,fill=mbmid](-0.3,-1.1)rectangle(0.3,1.1);\draw[helper](-0.6,0)--(0.6,0);\node[anchor=north,align=center]at(0,-1.2){$I_a=\frac{bh^3}{12}$};
+\begin{scope}[xshift=2.2cm]\draw[main,fill=mbmid](-0.6,-1.1)--(0.6,-1.1)--(0.6,-0.85)--(0.11,-0.85)--(0.11,0.85)--(0.6,0.85)--(0.6,1.1)--(-0.6,1.1)--(-0.6,0.85)--(-0.11,0.85)--(-0.11,-0.85)--(-0.6,-0.85)--cycle;\draw[helper](-0.9,0)--(0.9,0);\node[anchor=north,align=center]at(0,-1.2){steel far from\\the middle};\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{A bent beam, the stress in it, and two cross sections.}\label{fig:812bend}
+\end{figure}
+
+The number $I_a$, in m$^4$, is called the \term{second moment of area}. Many books write $I$ for it, but it isn't a moment of inertia: there is no mass in it. For a rectangle of the width $b$ and the height $h$, $I_a=\int_{-h/2}^{h/2}y^2b\,dy=\frac{bh^3}{12}$. Then the greatest stress is $\frac{M\cdot h/2}{I_a}=\frac{6M}{bh^2}$. The height counts squared for the strength and cubed for the stiffness. An I-beam goes further: it puts most of its steel at the top and the bottom, and a thin web holds the two parts at their distance.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lll@{}}\toprule
+Beam of the length $L$ & largest $|M|$ & largest deflection\\\midrule
+fixed in a wall at one end, force $P$ at the other & $PL$ at the wall & $\frac{PL^3}{3EI_a}$\\[4pt]
+fixed in a wall at one end, load $w$ & $\frac12wL^2$ at the wall & $\frac{wL^4}{8EI_a}$\\[4pt]
+two end supports, force $P$ in the middle & $\frac14PL$ in the middle & $\frac{PL^3}{48EI_a}$\\[4pt]
+two end supports, load $w$ & $\frac18wL^2$ in the middle & $\frac{5wL^4}{384EI_a}$\\[4pt]
+fixed in walls at both ends, load $w$ & $\frac1{12}wL^2$ at the walls & $\frac{wL^4}{384EI_a}$\\\bottomrule
+\end{tabular}
+\caption{Five beams, found by integrating $EI_ay''=M$ twice. A beam that is fixed at one end only is called a \term{cantilever}.}\label{tab:812beams}
+\end{table}
+
+A beam between two walls is statically indeterminate. The missing equations come from its shape: at the walls it can't move or tilt.
+
+\begin{example}{The beam between two walls}\label{ex:812clamp}
+In Volume~7, Chapter~7 a steel beam of 6~m was fixed firmly in a wall at each end, and its shape was $y=-k\,x^2(L-x)^2$. Show that this is right for a constant load $w$, and find $k$. Find the sag and the greatest stress for a solid square bar of 6.0~cm that carries only itself.
+
+\solution
+\step{Differentiate twice more} Since $M''=V'=-w$, the equation $EI_ay''=M$ gives $EI_ay^{(4)}=-w$. Here $y=-k(x^4-2Lx^3+L^2x^2)$ has $y^{(4)}=-24k$, so $k=\frac w{24EI_a}$. At the walls $y=y'=0$, as it must be for fixed ends.
+
+\step{Bending moment} $M=EI_ay''=-\frac w{12}(6x^2-6Lx+L^2)$. At the walls this is $-\frac{wL^2}{12}$, and in the middle $+\frac{wL^2}{24}$.
+
+\step{Numbers for the bar} $w=7{,}850\cdot0.060^2\cdot9.8\approx277$~N/m and $I_a=\frac{0.060^4}{12}=1.08\cdot10^{-6}$~m$^4$. The middle sags by $k\frac{L^4}{16}=\frac{wL^4}{384EI_a}\approx4.3$~mm. At the walls $|M|\approx831$~N\,m and $\sigma=\frac{831\cdot0.030}{1.08\cdot10^{-6}}\approx23$~MPa.
+
+On two end supports the same bar would sag five times as much (Table~\ref{tab:812beams}).
+\end{example}
+
+\quickq{A board of 4~cm by 16~cm spans a ditch. By which factors do its stiffness and its strength grow if you turn it from lying flat to standing on its edge?}
+
+\section{Stability of structures}
+
+\keyidea{Balance isn't enough. A thin column that is pressed too hard bends out to the side suddenly, long before its material fails. The critical force is $\pi^2EI_a/L^2$.}
+
+An equilibrium is stable if a small push away from it is answered by a force back (Chapter~4). Press down on a thin ruler that stands on a table. Suddenly it springs out to the side, although every stress is still harmless. This is \term{buckling}.
+
+\begin{theorem}{Euler's critical force}\label{thm:812euler}\index{Euler's critical force}\index{critical force}
+A straight, slender column of the length $L$ has hinged ends and is pressed along its axis with the force $N$. Let $I_a$ belong to the direction in which it bends most easily. The straight column is stable only for
+\[N<N_c=\frac{\pi^2EI_a}{L^2},\]
+as long as the stress $\frac{N_c}A$ is below the yield stress.
+\end{theorem}
+\begin{proof}
+Let the column be bent out by a small $y(x)$, with $y(0)=y(L)=0$. At the height $x$ the force $N$ has the lever arm $y$, so $M=-Ny$ and $EI_ay''=-Ny$, or $y''=-k^2y$ with $k^2=\frac N{EI_a}$. The solutions with $y(0)=0$ are $y=B\sin kx$ (Volume~7, Chapter~6). The other end demands $B\sin kL=0$. For $kL<\pi$ this is only possible with $B=0$, and the column stays straight. For $kL=\pi$ every small $B$ fits: the column can stay bent. That is $N=N_c$. For a larger $N$ the torque of the load grows faster with $y$ than the resistance does.
+\end{proof}
+
+Leonhard Euler found this in 1744. The strength of the material doesn't appear in it. If the ends are held differently, replace $L$ by the length of the half wave of a sine that fits: $\frac L2$ if both ends are fixed, and $2L$ if one end is fixed and the other free (Figure~\ref{fig:812buckle}).
+
+\begin{example}{A ruler as a column}\label{ex:812ruler}
+A wooden meter stick has a cross section of 28~mm by 5~mm. With which force along its length does it buckle? How does this compare with the force that would crush the wood?
+
+\solution
+\step{Euler} It bends across its thin side: $I_a=\frac{0.028\cdot0.005^3}{12}\approx2.92\cdot10^{-10}$~m$^4$, and $N_c=\frac{\pi^2\cdot10^{10}\cdot2.92\cdot10^{-10}}{1^2}\approx29$~N, the weight of 3~kg.
+
+\step{Crushing} With 40~MPa: $40\cdot10^6\cdot0.028\cdot0.005=5{,}600$~N, over 190 times $N_c$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\foreach\x/\t in{0/{hinged: $L$},2.7/{fixed: $\frac L2$},5.4/{fixed, free: $2L$}}{\begin{scope}[xshift=\x cm]\draw[helper](0,0)--(0,2.6);\node[anchor=north]at(0,-0.35){\t};\end{scope}}
+\draw[main,line width=1.6pt,domain=0:2.6,samples=40]plot({0.42*sin(\x/2.6*180)},\x);\fill(0,0)circle(2pt)(0,2.6)circle(2pt);\draw[-latex,line width=1.5pt,black!65](0,3.2)--(0,2.7);\draw[main](-0.5,-0.08)--(0.5,-0.08);
+\begin{scope}[xshift=2.7cm]\draw[main,line width=1.6pt,domain=0:2.6,samples=50]plot({0.22*(1-cos(\x/2.6*360))},\x);\draw[-latex,line width=1.5pt,black!65](0,3.3)--(0,2.83);\draw[main,fill=black!25](-0.5,-0.2)rectangle(0.5,0);\draw[main,fill=black!25](-0.5,2.6)rectangle(0.5,2.8);\end{scope}
+\begin{scope}[xshift=5.4cm]\draw[main,line width=1.6pt,domain=0:2.55,samples=40]plot({0.55*(1-cos(\x/2.6*90))},\x);\draw[-latex,line width=1.5pt,black!65](0.54,3.15)--(0.54,2.65);\draw[main,fill=black!25](-0.5,-0.2)rectangle(0.5,0);\end{scope}
+\begin{scope}[xshift=10.4cm]
+\draw[helper](-2.2,1.35)--(2.2,1.35);
+\draw[main,line width=1.4pt,domain=-2:2,samples=50]plot(\x,{1.35-1.05*(1.6*cosh(2/1.6)-1.6*cosh(\x/1.6))/(1.6*cosh(2/1.6)-1.6)});
+\foreach\x in{-2,-1.6,...,2.01}\fill[mbblue](\x,{1.35-1.05*(1.6*cosh(2/1.6)-1.6*cosh(\x/1.6))/(1.6*cosh(2/1.6)-1.6)})circle(2pt);
+\foreach\x in{-2.0,-1.75,...,1.8}{\draw[main,fill=mbtint,line width=0.6pt]
+({\x},{1.35+1.05*(1.6*cosh(2/1.6)-1.6*cosh(\x/1.6))/(1.6*cosh(2/1.6)-1.6)})--({\x+0.25},{1.35+1.05*(1.6*cosh(2/1.6)-1.6*cosh((\x+0.25)/1.6))/(1.6*cosh(2/1.6)-1.6)})--({1.15*(\x+0.25)},{1.35+0.0+1.32*(1.6*cosh(2/1.6)-1.6*cosh((\x+0.25)/1.6))/(1.6*cosh(2/1.6)-1.6)})--({1.15*\x},{1.35+1.32*(1.6*cosh(2/1.6)-1.6*cosh(\x/1.6))/(1.6*cosh(2/1.6)-1.6)})--cycle;}
+\node[anchor=north]at(0,-0.35){a chain, and its mirror image as an arch};
+\end{scope}
+\end{tikzpicture}
+\caption{Columns at the critical force, with the length that replaces $L$, and Hooke's idea for arches.}\label{fig:812buckle}
+\end{figure}
+
+Now turn a hanging cable with its loads upside down and freeze its shape. In this mirror image the loads point up. Reverse \emph{all} forces: the loads point down again, every pull becomes a push of the same size, and all sums stay zero. So an \term{arch} in the shape of a hanging chain is only compressed. That is what stone needs, because it can hardly be pulled. Robert Hooke hid this idea in a Latin anagram in 1675.
+
+A flat arch pushes outward at its feet with $H=\frac{wL^2}{8d}$, where $d$ is its height, and the ground, a wall or a tie must take this thrust. The balance of the chain is stable, and that of a thin arch isn't. So an arch must be thick enough to hold the line of the forces inside its stones when the load changes.
+
+Finally, a crane, a wall or a ladder can \emph{tip} as a whole. It stands as long as the vertical line through the center of mass of everything, load included, meets the ground inside the base (Volume~5, Chapter~7). If wind or water presses from the side, take the line of the \emph{total} force.
+
+\quickq{A hinged column buckles at 20~kN. At which force does it buckle if its middle is held in place from the side? And if you double its length and its thickness, with a square cross section?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{112mm}@{}}\toprule
+Idea & What it says\\\midrule
+equilibrium & $\sum\vc F=\vc0$ and $\sum\boldsymbol\tau=\vc0$ about one point, and then about all. Three equations in a plane.\\[3pt]
+truss & Bars only pull or push. Solve joint by joint, or cut and take torques. Force above and below: $\frac Mh$.\\[3pt]
+beam & $V'=-w$, $M'=V$. On two end supports $M_{\max}=\frac18wL^2$.\\[3pt]
+cable & $H=\frac{wL^2}{8d}$. Level roadway: parabola. Own weight: $y=a\cosh\frac xa$, $T=wy$.\\[3pt]
+stress and strain & $\sigma=\frac SA=E\varepsilon$. A bar is a spring with $k=\frac{EA}L$.\\[3pt]
+bending & $|\sigma|=\frac{M|y|}{I_a}$, $EI_ay''=M$. Rectangle: $I_a=\frac{bh^3}{12}$.\\[3pt]
+buckling & $N_c=\frac{\pi^2EI_a}{L^2}$ for hinged ends.\\[3pt]
+arch & A hanging chain turned upside down: only compression. Thrust $\frac{wL^2}{8d}$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+In this volume you often had to work with a trick when a force depended on two or three coordinates, or when a sum ran over a whole body. Volume~9 gives you the calculus for this: partial derivatives, integrals over areas and bodies, and the work of a force along any path. Volume~10 uses it for the next great force of nature and shows how electric and magnetic fields push charges, drive motors and travel as light.
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A uniform plank of 4~m and 20~kg lies on two supports, one at its left end and one 3~m from there. A child of 35~kg stands at the right end.
+(a)~Find the forces of both supports. (b)~What does the sign of the left one mean? (c)~How far beyond the right support can the child walk if the plank only rests on the supports?\end{problem}
+
+\begin{problem}Each frame has hinged joints and stands on a pin and a roller. Count bars and joints. Can it move, is it statically determinate, or indeterminate?
+(a)~A square of four bars, (b)~the same with one diagonal, (c)~the same with both diagonals, not joined where they cross, (d)~a strip of $n$ triangles side by side, like the three in Figure~\ref{fig:812truss}.\end{problem}
+
+\begin{problem}A balcony beam sticks out 3.0~m from a wall and has a free end. It carries 400~N/m along its whole length and an extra 600~N at the free end. Let $x=0$ be at the wall. Find $V$ and $M$ at the wall and at $x=1.5$~m. (Look at the part on the right, which is simpler.)\end{problem}
+
+\begin{problem}A light washing line is tied to two posts 8.0~m apart. A wet coat of 2.0~kg hangs in the middle.
+(a)~Find the tension if the line sags 10~cm there, and (b)~if it sags 40~cm. (c)~Why can't you pull the line so tight that it becomes straight?\end{problem}
+
+\begin{problem}A load of 10~kg hangs on a steel wire of 2.0~m length and 1.0~mm diameter. Find
+(a)~the stress and the strain, (b)~the stretch and the spring constant of the wire, (c)~the safety factor against yielding at 250~MPa.\end{problem}
+
+\begin{problem}Find $I_a$ in cm$^4$ for bending about a horizontal axis through the middle:
+(a)~a board of 5~cm by 20~cm, standing on its edge and lying flat, (b)~a square tube, 10~cm wide outside, with walls of 1~cm, (c)~a solid square bar with the same area as this tube.\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If the forces on a body add to zero, their total torque is the same about every point. \item Where the shear force passes through 0 from plus to minus, the bending moment has a maximum. \item A thicker steel bar has a larger Young's modulus. \item If a cable is pulled tighter, so that it sags half as much, its tension becomes smaller. \item A beam on two end supports that is twice as long, with the same cross section and the same load per meter, sags 16 times as much.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A ladder of 5.0~m and 12~kg leans against a smooth wall. Its foot is 2.2~m from the wall, and $\mu_s=0.40$ at the ground.
+\begin{parts}\item How far along the ladder can a person of 75~kg climb before it slips? \item How near to the wall must the foot be so that the person can go to the top? \item Why does it help if somebody stands on the lowest step?\end{parts}\end{problem}
+
+\begin{problem}A mobile crane without its boom has a mass of 30~t. Its center of mass is 3.0~m behind the front supports, about which it would tip. The boom has 2.0~t. When the load hangs 10~m in front of the supports, the center of mass of the boom is 5.0~m in front of them.
+\begin{parts}\item At which load does the crane tip? \item The rules allow only 75\% of this load. How much is that? \item The boom is raised, so that the load hangs 5.0~m and the center of the boom 2.5~m in front of the supports. Which load tips it now? \item Why is a load that swings dangerous?\end{parts}\end{problem}
+
+\begin{problem}A roof truss has its feet $A=(0,0)$ and $C=(8,0)$, its top $B=(4,3)$ and a joint $D=(4,0)$ (in m). The bars are $AB$, $BC$, $AD$, $DC$ and $BD$. The roof loads $B$ with 10~kN and the ceiling loads $D$ with 6~kN.
+\begin{parts}\item Find all bar forces with the method of joints. \item What happens to $BD$ if there is no ceiling? \item Somebody wants a larger room and takes out $AD$ and $DC$ and the ceiling. Which force must the walls now take at the feet?\end{parts}\end{problem}
+
+\begin{problem}The truss of a road bridge is 30~m long and 5~m high, with vertical bars every 5~m. Each of the five lower joints between the supports carries 60~kN. In the piece between $x=10$~m and $x=15$~m, a diagonal runs from the top at $x=10$~m to the bottom at $x=15$~m.
+\begin{parts}\item Cut through this piece and find the forces in the upper bar, the lower bar and the diagonal. \item Check them with the balance of the horizontal forces. \item What would a height of 10~m change? Why aren't trusses built as high as possible?\end{parts}\end{problem}
+
+\begin{problem}A beam of 8.0~m carries 2.0~kN/m. It rests on supports at $x=0$ and $x=6.0$~m, and the rest sticks out on the right.
+\begin{parts}\item Find the forces of the supports, and $V(x)$. \item Find $M(x)$ on both parts, and its largest and its smallest value. \item Where does the beam bend like a bowl, and where like a hill? \item Now the two supports may be moved, both at the same distance $c$ from their ends. For which $c$ is the greatest $|M|$ as small as possible? Compare it with supports at the ends.\end{parts}\end{problem}
+
+\begin{problem}In Volume~7, Chapter~6 a chain between two posts 4~m apart had the shape $y=2.5\cosh\frac x{2.5}$ (in m). Let it have 3.0~kg per meter.
+\begin{parts}\item Find the horizontal pull and the tension at the posts. \item Find the length of the chain and its weight. Check that the vertical parts of the two tensions carry it. \item How far would it sag by the simple formula with the same $H$? The true value is 0.84~m.\end{parts}\end{problem}
+
+\begin{problem}Take the shaft of a thigh bone as a tube of 40~cm length, with the outer diameter 2.8~cm and the inner diameter 1.4~cm. For a full circle of the diameter $D$, $I_a=\frac{\pi D^4}{64}$.
+\begin{parts}\item It rests on two end supports and is pressed down in the middle. At which force does it break, if the bone fails at 130~MPa? \item Which force along its axis would give the same stress everywhere? \item Compare its bending strength with that of a solid bone of the same mass. What does this tell you about bones of birds and about bicycle frames?\end{parts}\end{problem}
+
+\begin{problem}Wooden joists of 6~cm by 24~cm stand on their edges, 60~cm apart, and span 4.5~m. The floor with everything on it loads them with 3.0~kN/m$^2$. Take $E=10$~GPa.
+\begin{parts}\item Find the greatest stress and the safety factor for a strength of 40~MPa. \item Find the sag. Suppose that $\frac L{300}$ is allowed. \item Do the same for joists that lie flat. \item If a room is made longer, which limit is reached first?\end{parts}\end{problem}
+
+\begin{problem}A steel column of 2.0~m with hinged ends must carry 10~kN, with a safety factor of 3 against buckling.
+\begin{parts}\item Find the diameter and the mass of a solid round bar. (For a circle of the radius $r$, $I_a=\frac\pi4r^4$.) \item A thin tube with the mean radius $r$ and the wall $t$ has $I_a\approx\pi r^3t$. Which wall does a tube with $r=25$~mm need, and what is its mass? \item Compare the stresses with the yield stress of 250~MPa. \item Why can't you go on forever, with wider and thinner tubes?\end{parts}\end{problem}
+
+\begin{problem}(The Golden Gate Bridge.) Its main span is 1,280~m. Take 143~m for the sag of the cables. Each of the two main cables consists of 27,572 steel wires with a diameter of 0.192~inches (4.88~mm).
+\begin{parts}\item Find the area of steel in one cable. \item Suppose the wire may carry 500~MPa. Which tension, which $H$ and which load per meter does this allow for one cable? \item How much of this load is the weight of the cable itself? \item The bridge was designed for a traffic load of 4,000 pounds per foot (58~kN/m) on both cables together. What share of (b) is this? What does the rest carry?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(Spaghetti columns.) Stand a piece of dry spaghetti on a kitchen scale and press on its top with a flat finger until it bends out. Read the scale at this moment. Do it with pieces of 25, 20, 15 and 10~cm.
+\begin{parts}\item Why does it buckle at one definite force, although you press harder and harder? \item Which curve do you expect if you plot the force against the length? Which plot gives a straight line? \item Measure the diameter $D$, and find Young's modulus from the slope, with $I_a=\frac{\pi D^4}{64}$. \item Which force do you expect for the four lengths if $D=1.8$~mm and $E=4$~GPa? Give it in grams.\end{parts}\end{problem}
+
+\begin{problem}(The bicycle wheel.) A wheel has 32 steel spokes with a diameter of 2.0~mm. Each is pulled with about 1,000~N, also when nobody sits on the bike.
+\begin{parts}\item Find the stress in a spoke. At which push would a spoke of 30~cm buckle (take hinged ends)? \item A wheel carries 400~N. The spokes can't push the hub up. How do they hold it? \item Pluck the lowest spokes of a wheel like strings, first without a rider and then with one. What changes? \item What happens when the load on the wheel is larger than the pull in the lowest spokes can balance?\end{parts}\end{problem}
+
+\begin{problem}(Spreadsheet or Python.) A wooden pole of 4.0~m is fixed in the ground. Its diameter falls evenly from 10~cm at the bottom to 4~cm at the top, and a rope at the top pulls sideways with 100~N. Take $E=10$~GPa and $I_a=\frac{\pi D^4}{64}$.
+\begin{parts}\item Divide the pole into 40 steps. In each row calculate $D$, $I_a$, $M$ and $y''=\frac M{EI_a}$, then add up to get $y'$ and once more to get $y$. How far does the top move? \item Test your sheet with a constant diameter of 10~cm against $\frac{PL^3}{3EI_a}$. \item Where is the stress greatest? Is it at the ground? \item Trees are tapered too. What do they gain?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(One support too many.) A beam of the length $2L$ with the load $w$ lies on three supports at the same height, at its ends and in the middle.
+\begin{parts}\item Why do the equations of equilibrium not give the three forces? \item Without the middle support the beam would sag, and the force $F$ of this support must lift its middle back to the height 0. Use Table~\ref{tab:812beams} to show that $F=\frac54wL$. Find the forces at the ends. \item Find $M$ above the middle support, and the largest positive $M$. \item The middle support sinks into the ground by a fraction $s$ of the sag that the beam would have without it. Find $F$ as a function of $s$. What does this mean for old houses?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The longest wire.) A wire with the density $\rho$ hangs between two points of the same height and carries only itself. Its stress may not exceed $\sigma$ anywhere.
+\begin{parts}\item Show that the highest point of the wire lies at most $\ell=\frac\sigma{\rho g}$ above the level $y=0$ of the catenary $y=a\cosh\frac xa$. Does the thickness of the wire matter? \item Let $u=\frac L{2a}$. Show that $L=\frac{2u}{\cosh u}\,\ell$ for a wire that is stressed to the limit, and that $L$ is largest for $u\tanh u=1$. \item Solve this equation numerically. Find the largest span and its sag as a multiple of $L$. \item Calculate the span for steel wire with $\sigma=600$~MPa. Why must real suspension bridges stay far below it?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A dam that is never pulled.) A long wall of concrete with the thickness $b$ and the height $h$ holds back water that reaches its top. Look at 1~m of its length. In the depth $z$ the water presses with $\rho gz$ (in N/m$^2$).
+\begin{parts}\item Show that the water pushes with $\frac12\rho gh^2$, and that its torque about a point of the base is $\frac16\rho gh^3$. \item On the base act the weight $N$ of the wall and this torque $M$. The stresses of $N$ and $M$ add. Show that no part of the base is pulled exactly if $M\le\frac{Nb}6$. \item Let $\rho_c$ be the density of concrete. How thick must a wall with a rectangular cross section be, so that nothing is pulled? How thick, so that it just doesn't tip? Take $\rho_c=2.4\rho$. \item Now the cross section is a right triangle with the vertical side toward the water and the base $b$. Show that it needs the same $b$ as in the first part of (c). How much concrete does this save?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A column that isn't perfect.) In reality the load never sits exactly on the axis. Let $N$ act at the distance $e$ beside the axis at both ends of a hinged column, so that $M=-N(y+e)$.
+\begin{parts}\item Check that $y=e\left(\cos kx+\tan\frac{kL}2\,\sin kx-1\right)$ with $k^2=\frac N{EI_a}$ satisfies $EI_ay''=M$ and $y(0)=y(L)=0$. \item Show that the middle moves out by
+\[\delta=e\left(\frac1{\cos\left(\frac\pi2\sqrt{N/N_c}\right)}-1\right).\]
+\item Calculate $\frac\delta e$ for $\frac N{N_c}=0.25$, 0.5, 0.9 and 0.99. \item What happens for very small $e$? How does this explain that Euler's formula holds for real columns, and why must one still stay well below $N_c$?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The least steel.) All steel is stressed to the allowed value $\sigma$, and buckling and joints are left out.
+\begin{parts}\item A load $W$ stands on the top of two equal bars that lean against each other. Their feet are at the distance $L$ on solid rock, and each bar makes the angle $\theta$ with the ground. Show that the volume of steel is $\frac{WL}\sigma\cdot\frac1{\sin2\theta}$. Which angle is best? \item On soft ground a tie must hold the feet together. Show that the volume is now $\frac{WL}{2\sigma}(\tan\theta+2\cot\theta)$, and find the best $\theta$ and the smallest volume. \item A cable carries a level roadway with the load $w$ and has the sag $d$. At each point its area is just large enough for the tension there. Show that its volume is $\frac{wL^3}{8d\,\sigma}\left(1+\frac{16d^2}{3L^2}\right)$. \emph{Hint}: $\int T\,ds=H\int(1+(y')^2)\,dx$. \item Find the best sag and the smallest volume. How much more does a cable with $d=\frac L{10}$ need, and why do real bridges still have such flat cables?\end{parts}\end{starproblem}
+\countproblems

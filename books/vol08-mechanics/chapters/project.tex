@@ -1,0 +1,203 @@
+\chapter*{Project: Fly to Mars}
+\addcontentsline{toc}{chapter}{Project: Fly to Mars}
+\markboth{Project: fly to Mars}{}
+
+\begingroup\AtBeginEnvironment{verbatim}{\par\topsep=0.5mm\partopsep=0pt\linespread{1}\small}% code a little smaller
+\titlespacing*{\section}{0pt}{5mm plus 2mm}{1.5mm}
+
+\textbf{What you will make.} A simulation of a flight from the Earth's orbit to that of Mars. It watches its own energy and angular momentum, and it agrees with the hand calculation of Chapter~8. Then you make it more real: a stretched orbit, a late start, an engine that isn't perfect, and the fuel.
+
+\textbf{Tools.} \emph{Python} with \emph{NumPy} (arrays that you can add like vectors), \emph{SciPy} (ready-made methods for hard numerical problems) and \emph{matplotlib} (graphs), a \emph{Jupyter} notebook, and \emph{Git} and \emph{pytest} from the project of Volume~7. \textbf{Chapters used.} 2 (motion step by step), 4 (energy, Problem~19), 5 (rocket equation), 7 (angular momentum) and 8 (orbits, Example~\ref{ex:88mars}). \textbf{The model.} Only the Sun pulls the ship. The engines burn so briefly that the velocity seems to jump.
+
+\section*{Step 1: a folder, units and a plan}
+
+\begin{minipage}[t]{84mm}
+\vspace{0pt}
+\begin{verbatim}
+pip install numpy scipy matplotlib
+pip install jupyter pytest
+mkdir mars
+cd mars
+git init -b main
+\end{verbatim}
+\end{minipage}\hfill\begin{minipage}[t]{68mm}\vspace{1mm}
+Functions go into \texttt{mars.py}, tests into \texttt{test\_mars.py}, and calculations, graphs and answers into the notebook \texttt{mars.ipynb}.
+\end{minipage}
+\medskip
+
+Meters and seconds give clumsy numbers here. Measure lengths in AU and times in years. The Earth then goes around with $a=1$ and $T=1$, and Kepler's third law $T^2=\frac{4\pi^2}{GM}a^3$ says that the Sun has $GM=4\pi^2$. The unit of speed is 1~AU per year, which is 4.740~km/s. Mars has $r_2=1.524$~AU.
+
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt,series=mars]
+\item Do the plan by hand in these units: $a$ of the transfer ellipse, the speeds at both ends, the flight time in days (1~year is 365.256~days), and the angle by which Mars must be ahead at the start. Compare with Chapter~8.
+\end{enumerate}
+
+{\renewcommand{\Needspace}[1]{}\section*{Step 2: two ways to make a step}}
+
+Put the ship at $\vc r=(1,0)$ with the velocity $\vc v=(0,v_1)$, and move it in many short steps $h$. \emph{Euler's step} calculates everything from the old state. The \emph{leapfrog} step gives half a kick, lets the ship glide, and gives the other half with the force at the new place.
+\begin{verbatim}
+import numpy as np
+
+GM = 4 * np.pi ** 2
+
+def pull(r):
+    return -GM * r / np.linalg.norm(r) ** 3
+
+def euler(r, v, h):
+    return r + h * v, v + h * pull(r)
+
+def leapfrog(r, v, h):
+    v = v + h / 2 * pull(r)
+    r = r + h * v
+    v = v + h / 2 * pull(r)
+    return r, v
+\end{verbatim}
+A third function repeats a step. It makes \texttt{n} equal steps in the time \texttt{t} and returns all places and all velocities, one row for each moment.
+\begin{verbatim}
+def run(step, r, v, t, n):
+    rs, vs = [r], [v]
+    for _ in range(n):
+        r, v = step(r, v, t / n)
+        rs.append(r)
+        vs.append(v)
+    return np.array(rs), np.array(vs)
+\end{verbatim}
+(The method of Chapter~2 is leapfrog with whole kicks. Its velocities belong to times halfway between those of the places.) In the notebook, type \texttt{from mars import *} and draw the path with both steps. If you change \texttt{mars.py} later, restart the notebook. Then commit:
+\begin{verbatim}
+git add mars.py mars.ipynb
+git commit -m "Add Euler and leapfrog steps"
+\end{verbatim}
+
+\section*{Step 3: two watchdogs}
+
+In a real problem you don't know the right answer, so you can't measure the error. But Chapters~7 and~8 promise that $\frac Em$ and $\frac Lm$ stay the same. A simulation that loses them is wrong.
+\begin{verbatim}
+def energy(r, v):
+    return np.sum(v ** 2, axis=-1) / 2 - GM / np.linalg.norm(r, axis=-1)
+
+def angular(r, v):
+    return r[..., 0] * v[..., 1] - r[..., 1] * v[..., 0]
+\end{verbatim}
+Both work for one state and for a whole flight at once. (\texttt{axis=-1} adds up the components in each row.)
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{scope}[scale=1.12]
+\draw[black!55,line width=1pt]plot[smooth]coordinates{(1.000,0.000)(0.981,0.226)(0.920,0.443)(0.823,0.643)(0.694,0.819)(0.541,0.968)(0.370,1.087)(0.188,1.175)(0.001,1.234)(-0.186,1.264)(-0.370,1.269)(-0.548,1.250)(-0.716,1.210)(-0.874,1.151)(-1.019,1.076)(-1.152,0.986)(-1.270,0.884)(-1.374,0.772)(-1.462,0.651)(-1.536,0.524)(-1.594,0.391)(-1.637,0.254)(-1.665,0.115)(-1.677,-0.026)(-1.675,-0.166)(-1.657,-0.305)(-1.625,-0.442)(-1.578,-0.574)(-1.516,-0.702)(-1.441,-0.823)(-1.353,-0.936)(-1.251,-1.041)(-1.137,-1.136)(-1.012,-1.219)(-0.875,-1.289)(-0.729,-1.345)(-0.574,-1.385)(-0.411,-1.407)(-0.243,-1.411)(-0.071,-1.394)(0.102,-1.355)(0.274,-1.294)(0.441,-1.209)(0.599,-1.100)(0.745,-0.967)(0.874,-0.811)(0.981,-0.635)(1.062,-0.441)(1.114,-0.235)(1.134,-0.022)(1.121,0.193)(1.075,0.402)(1.000,0.601)(0.897,0.784)(0.771,0.948)(0.627,1.089)(0.469,1.208)(0.301,1.303)(0.128,1.374)(-0.048,1.424)(-0.223,1.452)(-0.395,1.461)(-0.563,1.451)(-0.725,1.425)(-0.879,1.385)(-1.024,1.330)(-1.161,1.264)(-1.288,1.186)(-1.404,1.100)(-1.511,1.005)(-1.606,0.902)(-1.690,0.794)(-1.764,0.680)(-1.826,0.562)(-1.877,0.440)(-1.917,0.315)(-1.946,0.189)(-1.964,0.062)(-1.971,-0.066)(-1.966,-0.194)(-1.951,-0.320)(-1.926,-0.445)(-1.889,-0.568)(-1.842,-0.687)(-1.785,-0.802)(-1.718,-0.913)(-1.640,-1.019)(-1.553,-1.119)(-1.457,-1.212)(-1.351,-1.298)(-1.236,-1.375)(-1.114,-1.443)(-0.983,-1.501)(-0.845,-1.548)(-0.700,-1.583)(-0.550,-1.606)(-0.395,-1.614)(-0.236,-1.607)(-0.074,-1.585)(0.088,-1.545)(0.250,-1.488)(0.408,-1.413)(0.561,-1.319)(0.707,-1.205)(0.841,-1.073)(0.962,-0.923)(1.066,-0.756)(1.149,-0.575)(1.210,-0.382)(1.246,-0.180)(1.255,0.025)(1.238,0.231)(1.194,0.431)(1.125,0.624)(1.033,0.804)(0.922,0.969)(0.793,1.117)(0.652,1.246)(0.500,1.357)(0.341,1.449)(0.177,1.522)(0.011,1.576)(-0.155,1.614)(-0.320,1.635)(-0.482,1.641)(-0.641,1.634)(-0.794,1.613)(-0.941,1.580)(-1.082,1.536)(-1.216,1.483)};
+\draw[main,line width=1.5pt]plot[domain=0:360,samples=145,variable=\t]({\t}:{1.2076/(1+0.2076*cos(\t))});
+\fill(0,0)circle(2.4pt);\node[font=\small,anchor=north]at(-0.1,-0.08){Sun};
+\fill[mbblue](1,0)circle(2pt);\node[font=\small,anchor=east,inner sep=4pt]at(1,0){start};
+\node[font=\small,anchor=west]at(0.72,1.42){Euler};\node[font=\small,anchor=north,mbblue]at(-0.262,1.17){leapfrog};
+\end{scope}
+\begin{scope}[xshift=36mm,yshift=-17mm]
+\begin{axis}[mbaxis,width=98mm,height=48mm,xmin=0,xmax=272,ymin=-0.4,ymax=9.2,xtick={0,50,...,250},ytick={0,2,4,6,8},yticklabels={0,2\%,4\%,6\%,8\%},ylabel={},xlabel={days},xlabel style={at={(axis description cs:1,0)},anchor=north east,yshift=-4mm}]
+\addplot[main,black!55,smooth]coordinates{(0,0.00)(10,0.82)(20,1.61)(30,2.36)(40,3.04)(50,3.65)(60,4.20)(70,4.67)(80,5.09)(90,5.45)(100,5.76)(110,6.04)(120,6.28)(130,6.49)(140,6.68)(150,6.85)(160,7.01)(170,7.15)(180,7.28)(190,7.40)(200,7.52)(210,7.62)(220,7.72)(230,7.82)(240,7.91)(250,8.00)(259,8.08)};
+\addplot[main,line width=1.5pt]coordinates{(0,0)(259,0.004)};
+\node[font=\small,inner sep=1pt]at(axis cs:150,5){Euler};\node[font=\small,anchor=south,mbblue]at(axis cs:160,0.1){leapfrog};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption*{Steps of one day. Left: three turns without a second burn. Right: change of the energy during one flight, as a fraction of its size at the start.}
+\end{figure}
+
+\begin{enumerate}[resume*=mars]
+\item Fly once, for the time from (a), with 259 steps, so about one day each. By how many percent does the energy change with Euler's step, and by how many with leapfrog? How many million kilometers do the two ships miss the point $(-1.524,0)$? (1~AU is 149.6 million~km.)
+\item Double the number of steps. By which factor does the miss fall in each case? About how many steps does each method need to miss by less than the radius of Mars, 3,390~km?
+\item With leapfrog the angular momentum doesn't change at all, apart from rounding, even with 20 steps. Why? What does Euler's step do to it?
+\item Let both run for ten turns. What does the energy do now? Compare with Problem~19 of Chapter~4.
+\end{enumerate}
+
+\section*{Step 4: a ready-made method, and the comparison}
+
+SciPy's \texttt{solve\_ivp} makes better steps and chooses their length itself, short where the force changes quickly. It wants the state as one list, here $s=(x,y,v_x,v_y)$, and a function that gives the rate of change of $s$. You tell it how large the error of a step may be.
+\begin{verbatim}
+from scipy.integrate import solve_ivp
+
+def fly(r, v, t, points=2):
+    n = len(r)
+    def rate(time, s):
+        return np.concatenate([s[n:], pull(s[:n])])
+    s = solve_ivp(rate, (0, t), np.concatenate([r, v]), method="DOP853",
+                  rtol=1e-11, atol=1e-11, t_eval=np.linspace(0, t, points))
+    return s.y[:n].T, s.y[n:].T
+\end{verbatim}
+\texttt{fly} returns places and velocities at \texttt{points} equally spaced times from 0 to $t$. In \texttt{test\_mars.py}, test what must be true: a planet on the circle is back after a year, $E$ and $L$ stay the same up to $10^{-8}$, and the miss of leapfrog falls by the factor from (c). Run \texttt{python -m pytest}, and commit when all is green.
+
+\begin{enumerate}[resume*=mars]
+\item Now the simulation may not use the plan. Give it only the start, let it fly for a whole year with \texttt{points=36526}, and find the place farthest from the Sun with \texttt{np.argmax}. Fill in the table.
+
+\nopagebreak\smallskip{\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}\toprule
+ & farthest distance & speed there & time & lead of Mars & change of $E$\\\midrule
+by hand, Chapter 8 & (1.524~AU) & 21.48~km/s & 259 days & $44\dg$ & 0\\
+simulation & & & & &\\\bottomrule
+\end{tabular}}
+\end{enumerate}
+
+\section*{Step 5: the real orbit of Mars}
+
+Before you rebuild something that works, make a branch: \texttt{git switch -c real-orbit}. Look at your changes with \texttt{git diff} before each commit. When it works, bring it into \texttt{main} with \texttt{git switch main} and \texttt{git merge real-orbit}.
+
+\begin{minipage}[t]{86mm}\setlength{\parskip}{0.5em}\vspace{0pt}
+The orbit of Mars isn't a circle around the Sun. It has $e=0.0934$, so Mars comes as near as 1.382~AU and goes out to 1.666~AU. Hohmann's half ellipse still touches it at these two points. The spacecraft meets Mars at one of them.
+
+Where must Mars be at the start? Use a trick that works for every motion under gravity alone. Put Mars at the meeting point, turn its velocity around, and let it fly \emph{backward} for the whole flight time. (Its speed there follows from the vis-viva equation with $a=1.524$.)
+\end{minipage}\hfill\begin{minipage}[t]{64mm}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.62]
+\draw[black!55,line width=0.7pt](0,0)circle(1);
+\draw[black!75,line width=1pt]plot[domain=0:360,samples=145,variable=\t]({\t}:{1.5107/(1-0.0934*cos(\t))});
+\draw[main,line width=1.5pt]plot[domain=0:180,samples=90,variable=\t]({\t}:{1.1603/(1+0.1603*cos(\t))});
+\draw[main,line width=1.5pt]plot[domain=180:360,samples=90,variable=\t]({\t}:{1.2499/(1-0.2499*cos(\t))});
+\fill(0,0)circle(1.6pt);\node[font=\small,anchor=north]at(0,-0.03){Sun};
+\foreach\x in{1,-1}\fill[mbblue](\x,0)circle(1.5pt);\foreach\x in{-1.3817,1.6663}\fill[black!75](\x,0)circle(1.5pt);
+\node[font=\small,anchor=east,inner sep=3pt]at(1,0){start 1};\node[font=\small,anchor=west,inner sep=3pt]at(-1,0){start 2};
+\node[font=\small,anchor=east,inner sep=3pt]at(-1.3817,0){1};\node[font=\small,anchor=west,inner sep=3pt]at(1.6663,0){2};
+\node[font=\small,anchor=south west,inner sep=2pt]at(1.13,1.17){Mars};
+\end{tikzpicture}
+
+{\small Two flights, to the nearest and to the farthest point.}
+\end{minipage}
+
+\begin{enumerate}[resume*=mars]
+\item For both flights find the two burns, their sum, the flight time and the lead of Mars at the start. Which one asks more of the rocket that leaves the Earth? NASA lists 26.50 and 21.97~km/s as the largest and the smallest speed of Mars. Do you get them?
+\end{enumerate}
+
+\section*{Step 6: things go wrong}
+
+Go back to circles. For a repair you must know which velocity takes the ship from here to a given place in a given time. SciPy's \texttt{fsolve} searches for it, in the manner of Newton's method (Volume~7, Chapter~8). It starts from a guess and changes $v_x$ and $v_y$ until the miss is zero.
+\begin{verbatim}
+from scipy.optimize import fsolve
+
+def aim(r, target, t, guess):
+    return fsolve(lambda v: fly(r, v, t)[0][-1] - target, guess, xtol=1e-12)
+\end{verbatim}
+
+\begin{enumerate}[resume*=mars]
+\item \textbf{The wrong day.} Everything is ready one day late. The ship leaves with the old push, in the direction in which the Earth then moves. By how much does it miss Mars? Check it by hand, with the rate at which the Earth gains on Mars. Then aim again, so that the ship still arrives on the planned day. What does the first burn cost after 1, 10, 30 and 60 days of delay?
+\item \textbf{A small error.} The start is on time, but the ship is 10~m/s too fast. By how much does it miss? Compare with the radius of Mars.
+\item \textbf{The correction.} Let this ship fly for 20 days. Then \texttt{aim} from there with the time that is left, and subtract the velocity that it has. How large is the correction? Do the same for other days up to 250 and draw a graph. When would you correct?
+\item No engine is perfect. Let the correction on day 20 come out 2\% too large. How far do you miss now? What do you conclude for a real flight?
+\end{enumerate}
+
+\section*{Step 7: the fuel}
+
+The ship starts from a circle 300~km above the Earth. The burns so far are speeds that must be left \emph{after} it has climbed out of the Earth's well, so use Example~\ref{ex:88mars} to turn them into burns near the Earth. The gas leaves the engine with 4.4~km/s.
+
+\begin{enumerate}[resume*=mars]
+\item How much is left of 100~tons after the first burn, for the circles and for the two flights in (g)? How much if the ship also brakes into a circle 300~km above Mars? (Mars has $GM=42{,}830$~km$^3$/s$^2$ and the radius 3,390~km.) Which free brake does Mars offer?
+\item How much fuel does the correction from (j) need on day 20, and on day 200? Its small engine has $u=2.2$~km/s.
+\end{enumerate}
+
+\textbf{How to know that it is right.} Three things must agree: the plan by hand, your own leapfrog and \texttt{solve\_ivp}. The energy must stay the same as long as no engine burns. And your tests must pass on another computer.
+
+\textbf{A look at reality.} NASA's \emph{Curiosity} started on November~26, 2011 and landed on August~6, 2012. That is 254 days, close to Hohmann's 259. On the way it corrected its course four times.
+
+{\renewcommand{\Needspace}[1]{}\section*{Going further}}
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{The way home.} Where must the Earth be when the ship leaves Mars on a half ellipse inward? How long must the crew wait for that, and how long are they away in all?
+\item \textbf{The third dimension.} The orbit of Mars is tilted by $1.85\dg$. Put Mars 7.4 million~km above the plane at the meeting point, and give all vectors three components. (\texttt{pull}, \texttt{fly} and \texttt{aim} work without a change.) Something surprising happens to the burn if you insist on exactly half a turn. Try to arrive 10, 20, 40 and 60 days earlier, and find the reason.
+\item \textbf{A map of all flights.} Calculate the first burn for each start day and each arrival day of a year or more, and draw its level curves. Engineers call this a \emph{porkchop plot}, after its shape. Your launch window is the valley.
+\end{itemize}
+
+Our version, with its tests, is in the folder \texttt{project}. Look at it when yours works.
+\endgroup

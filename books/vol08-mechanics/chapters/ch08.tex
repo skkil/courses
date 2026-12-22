@@ -1,0 +1,500 @@
+\chapter{Gravitation and Orbits}
+
+\begin{opening}
+How did a comet's return prove a theory?
+\end{opening}
+
+\bigpicture
+
+In 1705 the astronomer Edmond Halley compared old records of comets with Newton's law of gravitation. The comets of 1531, 1607 and 1682 had nearly the same orbit. He concluded that they were one body on a very long ellipse, and announced its return for the year 1758. Before that date Alexis Clairaut, J\'er\^ome Lalande and Nicole-Reine Lepaute calculated by hand, for months, how Jupiter and Saturn disturb it. They found a delay of 618 days, with the closest approach to the Sun in the middle of April 1759, give or take a month. The German farmer Johann Georg Palitzsch saw the comet on December 25, 1758, and it passed the Sun on March 13, 1759. Halley had died in 1742.
+
+This isn't a proof as in mathematics. But the law passed a test that it could have failed.
+
+This chapter goes from the law to the orbit. Two numbers stay constant during the flight, the energy $E$ and the angular momentum $L$. They fix the size and the shape of the orbit, and Kepler's laws follow. With the same tools you can plan a flight to Mars, and find out why the sea rises on \emph{both} sides of the Earth.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[xshift=13.4cm,scale=0.36,yscale=1]
+\begin{scope}\clip(-36.4,-4.9)rectangle(1.5,4.9);
+\foreach\r in{1,5.2,9.58,19.2,30.05}\draw[black!45](0,0)circle(\r);
+\end{scope}
+\draw[main,line width=1.1pt]plot[domain=0:360,samples=181,variable=\t]({17.86*(cos(\t)-0.967)},{4.55*sin(\t)});
+\fill(0,0)circle(5pt);
+\end{scope}
+\node[anchor=west,fill=white,inner sep=1.5pt]at(13.62,-0.55){Sun};\draw[black!60](13.7,-0.4)--(13.46,-0.08);
+\node[anchor=north]at(12.0,-1.75){Jupiter};\node[anchor=north]at(9.75,-1.75){Saturn};\node[anchor=north]at(6.7,-1.75){Uranus};\node[anchor=north]at(2.8,-1.75){Neptune};
+\node[anchor=south]at(4.6,1.55){Halley's comet};
+\begin{scope}[yshift=-31mm,mapbox/.append style={minimum height=12mm,inner sep=1.4mm}]
+\node[mapbox,text width=29mm](a)at(1.35,0){\textbf{One moment}\\$\vc r$ and $\vc v$};
+\node[mapbox,text width=31mm](b)at(6.1,0){\textbf{Constant forever}\\$E$ and $L$};
+\node[mapbox,text width=46mm](c)at(11.75,0){\textbf{The whole orbit}\\size $a$ from $E$, shape $e$\\from $E$ and $L$, time from $a$};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);
+\end{scope}
+\end{tikzpicture}
+\caption{The comet's orbit with the distances of five planets, to scale. The smallest circle is the Earth's. (The comet's plane is tilted against theirs.)}\label{fig:88map}
+\end{figure}
+
+\section{Shell theorem}
+
+\keyidea{A hollow ball pulls on everything outside as if its whole mass were at its center. On a body inside it doesn't pull at all.}
+
+Newton's law $F=\frac{GmM}{r^2}$ is about points. Some parts of the Earth are a few meters away from us and others 12,700~km. Volume~5 used the law for balls without a proof. Here it is, with one integral.
+
+\begin{theorem}{Shell theorem}\label{thm:88shell}\index{shell theorem}
+A thin spherical shell with the radius $R$ has its mass $M$ spread evenly. A small body of mass $m$ is at the distance $r$ from the center.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item For $r>R$ the shell attracts it toward the center with $F=\dfrac{GmM}{r^2}$.
+\item For $r<R$ the total force of the shell is 0, at \emph{every} place inside.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Put the body on the $x$-axis at $x=r$ (Figure~\ref{fig:88shell}). Cut the shell into thin zones perpendicular to this axis. A zone of the thickness $dx$ has the area $2\pi R\,dx$, wherever it is (Volume~7, Chapter~12). That is the fraction $\frac{dx}{2R}$ of the sphere, so its mass is $dm=\frac M{2R}\,dx$.
+
+All points of the zone have the same distance $s$ from the body, with
+\[s^2=(r-x)^2+(R^2-x^2)=r^2+R^2-2rx.\]
+The forces across the axis cancel in pairs. Along the axis a part $dm$ pulls with $\frac{Gm\,dm}{s^2}\cdot\frac{r-x}s$, counted positive toward the center. Use $s$ as the variable: $2s\,ds=-2r\,dx$ and $r-x=\frac{s^2+r^2-R^2}{2r}$. Then
+\[F=\frac{GmM}{2R}\int_{-R}^{R}\frac{r-x}{s^3}\,dx=\frac{GmM}{4Rr^2}\int_{|r-R|}^{r+R}\left(1+\frac{r^2-R^2}{s^2}\right)ds
+=\frac{GmM}{4Rr^2}\left[s-\frac{r^2-R^2}s\right]_{|r-R|}^{r+R}.\]
+At $s=r+R$ the bracket is $(r+R)-(r-R)=2R$. At the lower end it depends on where the body is. Outside, $s=r-R$ gives $(r-R)-(r+R)=-2R$, and the difference is $4R$. Inside, $s=R-r$ gives $(R-r)+(r+R)=2R$, and the difference is 0.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.92]
+\fill[mbmid!60](44:1.7)arc(44:56:1.7)--(-56:1.7)arc(-56:-44:1.7)--cycle;
+\draw[main](0,0)circle(1.7);
+\draw[-latex](-2.1,0)--(4.75,0)node[anchor=west]{$x$};
+\coordinate(P)at(4.1,0);\coordinate(A)at(50:1.7);
+\draw[other](A)--(P)node[midway,anchor=south west,inner sep=1pt]{$s$};\draw[other](0,0)--(A)node[pos=0.55,anchor=south east,inner sep=1pt]{$R$};
+\fill(0,0)circle(1.6pt);\fill[mbblue](P)circle(2.4pt);\node[anchor=north]at(4.1,-0.05){$m$};
+\draw[helper](1.093,-1.32)--(1.093,-2.0);\draw[helper](0,0)--(0,-2.55)(4.1,-0.55)--(4.1,-2.55);
+\draw[latex-latex](0,-1.95)--(1.093,-1.95)node[midway,anchor=south,inner sep=1.5pt,fill=white]{$x$};\draw[latex-latex](0,-2.45)--(4.1,-2.45)node[midway,anchor=south,inner sep=1.5pt]{$r$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=8.0cm,height=5.1cm,xmin=0,xmax=11.2,ymin=0,ymax=12.5,xtick={2,4,6,8,10},ytick={2,4,6,8,10},xlabel={$r$},ylabel={$g$ (m/s$^2$)},every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south west,xshift=-5mm}]
+\addplot[main,line width=1.2pt,domain=0:3.48,samples=2]{10.69*x/3.48};
+\addplot[main,line width=1.2pt,domain=3.48:6.371,samples=40]{77.08/x^2+1.2432*x};
+\addplot[main,line width=1.2pt,domain=6.371:10.6,samples=50]{398.6/x^2};
+\addplot[helper,domain=0:6.371,samples=2]{9.82*x/6.371};
+\draw[helper](axis cs:3.48,0)--(axis cs:3.48,10.69);\draw[helper](axis cs:6.371,0)--(axis cs:6.371,9.82);
+\node[font=\small,anchor=south,fill=white,inner sep=1pt]at(axis cs:1.75,0.4){core};\node[font=\small,anchor=south,fill=white,inner sep=1pt]at(axis cs:4.92,0.4){mantle};\node[font=\small,anchor=south,fill=white,inner sep=1pt]at(axis cs:8.6,0.4){outside};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: a zone of the shell, seen from the side. Right: $g$ inside and outside the Earth, for the two layers of Example~\ref{ex:88core}. Unit of $r$: 1,000~km. Dashed: constant density.}\label{fig:88shell}
+\end{figure}
+
+A ball whose density depends only on the distance from the center, such as a planet, consists of many shells. So we get two rules.
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item \textbf{Outside}, the ball acts like a point with the whole mass. By the third law two balls then also attract each other like two points.
+\item \textbf{Inside}, only the mass $M(r)$ closer to the center than you counts: $\ g(r)=\frac{GM(r)}{r^2}$.\index{gravity!inside a planet}
+\end{itemize}
+
+\begin{example}{Gravity on the way down}\label{ex:88core}\index{Earth!core}
+The Earth has the mass $5.97\cdot10^{24}$~kg and the radius 6,371~km. About $1.94\cdot10^{24}$~kg of it are in the core, which has the radius 3,480~km. Is $g$ at the edge of the core larger or smaller than here?
+
+\solution
+\step{Core} The pulls of everything above cancel. What is left is $\frac{6.674\cdot10^{-11}\cdot1.94\cdot10^{24}}{(3.48\cdot10^6)^2}\approx10.7$~m/s$^2$, \emph{more} than the 9.8~m/s$^2$ at the surface.
+
+\step{Why} Two thirds of the mass no longer count, but you are much closer to the rest. With constant density the first effect would win, and $g$ would be only 5.4~m/s$^2$ there.
+\end{example}
+
+\quickq{Suppose the Earth were squeezed into a ball of half its radius. What would happen to $g$ at its surface, and to the orbit of the Moon?}
+
+\section{Potential}
+
+\keyidea{The potential energy $-\frac{GMm}r$ is a deep well around each mass. The angular momentum of a body builds a wall into the well.}
+
+\begin{property}{Potential energy of gravitation}\label{prop:88U}\index{potential energy!of gravitation}
+A body of mass $m$ at the distance $r$ from the center of a ball of mass $M$, and outside the ball, has the potential energy
+\[U(r)=-\frac{GMm}r,\qquad\text{with }U=0\text{ very far away.}\]
+$\Phi=\frac Um=-\frac{GM}r$ is the \term{gravitational potential}. Potentials of several masses add.
+\end{property}
+\begin{proof}
+The force points to the center and depends only on $r$, so it is conservative (Chapter~4), and its radial part $-\frac{GMm}{r^2}$ is $-U'(r)$. For several masses the works add.
+\end{proof}
+
+A body leaves from the distance $r$ with the speed $v$, and far away it still has $v_\infty$. From $\frac12v^2-\frac{GM}r=\frac12v_\infty^2$ follows
+\[v_\infty^2=v^2-v_e^2,\qquad v_e=\sqrt{\frac{2GM}r}.\]
+$v_e$ is the escape speed\index{escape speed}. Note the squares. If you leave the Earth with 10\% more than the 11.2~km/s that are needed, you keep $\sqrt{1.1^2-1}\approx46\%$ of 11.2~km/s and not 10\%.
+
+\begin{example}{Out of the Solar System}\label{ex:88third}
+How fast must a probe leave the Earth's surface, without air and without help from other planets, to leave the Sun too? The Earth moves around the Sun with 29.8~km/s. Use $GM=1.327\cdot10^{11}$~km$^3$/s$^2$ for the Sun and the distance $1.496\cdot10^8$~km.
+
+\solution
+\step{Away from the Sun} At this distance the escape speed is $\sqrt{\frac{2\cdot1.327\cdot10^{11}}{1.496\cdot10^8}}\approx42.1$~km/s. If the probe flies in the direction of the Earth's motion, the Earth supplies 29.8 of them. Relative to the Earth 12.3~km/s must be left \emph{after} the probe has climbed out of the Earth's well.
+
+\step{Away from the Earth} So $v_\infty=12.3$, and $v=\sqrt{12.3^2+11.2^2}\approx16.6$~km/s.
+
+This is much less than $12.3+11.2=23.5$. A fast probe spends less time near the Earth and loses less speed there.
+\end{example}
+
+\textbf{The wall.} Gravity points to the center, so the angular momentum $L=mr^2\dot\theta$ is constant and the motion stays in one plane (Chapter~7). Use this to remove $\dot\theta$ from the energy:
+\[E=\tfrac12m\bigl(\dot r^2+r^2\dot\theta^2\bigr)-\frac{GMm}r=\tfrac12m\dot r^2+U_{\text{eff}}(r).\]
+
+\begin{definition}{Effective potential}\label{def:88eff}\index{centrifugal barrier}
+For a body with the angular momentum $L$ the \term{effective potential} is
+\[U_{\text{eff}}(r)=\frac{L^2}{2mr^2}-\frac{GMm}r.\]
+\end{definition}
+
+The distance $r$ changes like the place of a body on a line with the potential energy $U_{\text{eff}}$, and you can read the graph as in Chapter~4. The first term is really kinetic energy, that of the motion \emph{around} the center. It grows without limit for $r\to0$. So with $L\ne0$ gravity alone never lets a small body hit the center.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=12.6cm,height=5.3cm,xmin=0,xmax=5.6,ymin=-1.45,ymax=1.3,xtick={1,2,3,4,5},xticklabels={},ytick=\empty,xlabel={$r$},ylabel={energy},clip=true]
+\addplot[helper,domain=0.8:5.4,samples=80]{1/x^2};\addplot[helper,domain=1.3:5.4,samples=80]{-2/x};
+\addplot[main,line width=1.3pt,domain=0.42:5.4,samples=160]{1/x^2-2/x};
+\addplot[other]coordinates{(0.458,0.4)(5.4,0.4)};\addplot[other]coordinates{(0.586,-0.5)(3.414,-0.5)};
+\node[dot]at(axis cs:1,-1){};
+\foreach\x/\y in{0.458/0.4,0.586/-0.5,3.414/-0.5}{\edef\tmp{\noexpand\node[circle,draw=mbblue,fill=white,inner sep=0pt,minimum size=1.7mm]at(axis cs:\x,\y){};}\tmp}
+\node[anchor=south,font=\small]at(axis cs:4.0,0.41){$E>0$: comes from far away and leaves again};
+\node[anchor=west,font=\small]at(axis cs:3.5,-0.80){$-\frac{GMm}r$};\draw[black!50](axis cs:3.5,-0.78)--(axis cs:2.95,-0.7);
+\node[anchor=south west,font=\small,inner sep=1pt]at(axis cs:1.15,0.78){$\frac{L^2}{2mr^2}$};
+\node[anchor=north,font=\small]at(axis cs:0.95,-1.05){circle};
+\node[anchor=south,font=\small,fill=white,inner sep=1pt]at(axis cs:2.35,-0.47){$E<0$: to and fro};
+\node[anchor=west,font=\small,mbblue,inner sep=1pt]at(axis cs:0.53,0.2){$U_{\text{eff}}$};
+\end{axis}
+\end{tikzpicture}
+\caption{The effective potential (thick) is the sum of the two dashed curves. White points mark the nearest and the farthest distance.}\label{fig:88eff}
+\end{figure}
+
+The lowest point is the only place where $r$ can stay constant. There $-\frac{L^2}{mr^3}+\frac{GMm}{r^2}=0$, which is the circular orbit $v^2=\frac{GM}r$ again. A small push gives an oscillation of $r$ around this value, so circular orbits are stable.
+
+\quickq{A probe leaves the Earth's surface with 12.2~km/s. How fast is it far away from the Earth? (No air. Leave the Sun out.)}
+
+\section{Conic orbits}
+
+\keyidea{Under an inverse-square force every orbit is an ellipse, a parabola or a hyperbola with the center of force at a focus. The sign of the energy decides which.}
+
+In 1684 Halley visited Newton and asked which curve a planet follows if the Sun attracts it with the inverse square of the distance. Newton had the answer, and Halley pressed him to write the proof down and paid for the printing of the book that came of it, the \emph{Principia}. The proof here is a shorter, modern one. As in Volume~7, Chapter~16, $e$ is the \emph{eccentricity}. The number $\ell$ below was $ep$ there.
+
+\begin{theorem}{Orbits under gravitation}\label{thm:88orbit}\index{orbit!from the law of gravitation}\index{eccentricity!and energy}
+A body moves under the attraction of a mass $M$ that stays at rest. Suppose that $h=\frac Lm=r^2\dot\theta$ isn't 0. Then its path is a conic with $M$ at a focus,
+\[r=\frac\ell{1+e\cos\theta},\qquad\ell=\frac{h^2}{GM},\qquad e^2-1=\frac{2Eh^2}{m\,(GM)^2}.\]
+It is an ellipse for $E<0$ (a circle if $e=0$), a parabola for $E=0$, and a branch of a hyperbola for $E>0$. The angle $\theta$ is measured from the point closest to $M$.
+\end{theorem}
+\begin{proof}
+Choose the direction of $\theta$ so that $h>0$. Newton's law is $\dot{\vc v}=-\frac{GM}{r^2}\vc e_r$. Ask how $\vc v$ changes with the \emph{angle} and not with the time. Divide by $\dot\theta=\frac h{r^2}$, and the distance cancels:
+\[\frac{d\vc v}{d\theta}=-\frac{GM}h\,\vc e_r=\frac{GM}h\,\frac{d\vc e_\theta}{d\theta},\qquad\text{so}\qquad\vc v=\frac{GM}h\,(\vc e_\theta+\vc c)\]
+with a constant vector $\vc c$. Turn the axes so that $\vc c=e\,\vc j$ with $e\ge0$. Now take the component along $\vc e_\theta$. On the left it is $r\dot\theta=\frac hr$. On the right $\vc j\cdot\vc e_\theta=\cos\theta$. So
+\[\frac hr=\frac{GM}h\,(1+e\cos\theta),\]
+which is the conic. Finally $v^2=\left(\frac{GM}h\right)^2(1+2e\cos\theta+e^2)$, and $\frac{GM}r=\left(\frac{GM}h\right)^2(1+e\cos\theta)$. So
+\[\frac Em=\tfrac12v^2-\frac{GM}r=\left(\frac{GM}h\right)^2\frac{e^2-1}2.\qedhere\]
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.9]
+\draw[main]plot[domain=0:360,samples=145,variable=\t]({\t}:{1.5/(1+0.5*cos(\t))});
+\draw[-latex](-3.5,0)--(2.6,0)node[anchor=west]{$\theta=0$};\fill(0,0)circle(3pt);\node[anchor=north west,inner sep=2pt]at(0.02,-0.05){$M$};
+\foreach\t/\n in{0/1,70/2,130/3,180/4,250/5}{
+\coordinate(Q)at({\t}:{1.5/(1+0.5*cos(\t))});
+\draw[-latex,line width=1.2pt,mbblue](Q)--++({-0.9*sin(\t)},{0.9*(cos(\t)+0.5)});\fill[mbblue](Q)circle(1.8pt);}
+\node[anchor=north east,inner sep=2pt]at(0:1.0){1};\node[anchor=north east,inner sep=3pt]at(70:1.28){2};\node[anchor=south,inner sep=3pt]at(128:2.21){3};\node[anchor=south east,inner sep=2pt]at(-3.0,0){4};\node[anchor=north,inner sep=4pt]at(250:1.81){5};
+\end{scope}
+\begin{scope}[xshift=76mm,yshift=-6mm,scale=1.4]
+\draw[main](0,0.5)circle(1);\draw[helper](-1.35,0)--(1.35,0);
+\foreach\t/\n/\p in{0/1/south,70/2/east,130/3/north east,180/4/north,250/5/west}{
+\draw[-latex,line width=1.2pt,mbblue](0,0)--({-sin(\t)},{cos(\t)+0.5});\node[anchor=\p]at({-sin(\t)},{cos(\t)+0.5}){\n};}
+\fill(0,0)circle(1.6pt);\draw[black](-0.05,0.5)--(0.05,0.5);\draw[other](0,0.5)--(1,0.5)node[pos=0.6,anchor=south east,inner sep=1pt]{$\frac{GM}h$};
+\node[anchor=west,align=left]at(1.35,0.75){center at\\height $\frac{GM}h\,e$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: an orbit with $e=0.5$ and the velocity at five places. Right: the same velocities drawn from one point. By the proof, their tips always lie on a circle.}\label{fig:88hodo}
+\end{figure}
+
+For $h=0$ the body moves on a straight line through $M$. That $M$ stays at rest is a good approximation if the body is much lighter (see the next section).
+
+At the closest point $\vc v$ is perpendicular to $\vc r$, so $h=rv$ and $\ell=(1+e)\,r$. This gives a handy rule: there $v^2=(1+e)\frac{GM}r$. In the same way $v^2=(1-e)\frac{GM}r$ at the farthest point of an ellipse.
+
+\begin{method}{From one moment to the whole orbit}\label{met:88state}\index{orbit!from position and velocity}
+Given are the distance $r$, the speed $v$ and the angle $\alpha$ between the velocity and the direction perpendicular to $\vc r$.
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Find $\frac Em=\frac12v^2-\frac{GM}r$ and $h=rv\cos\alpha$.
+\item Find $\ell=\frac{h^2}{GM}$ and $e=\sqrt{1+\frac{2Eh^2}{m(GM)^2}}$.
+\item The nearest distance is $\frac\ell{1+e}$ and, for $e<1$, the farthest is $\frac\ell{1-e}$.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Will it stay up?}\label{ex:88state}
+The engine of a rocket stops 7,000~km from the Earth's center. The speed is 8.5~km/s, and the path rises at $10\dg$ against the horizontal. Find the orbit. ($GM=3.986\cdot10^5$~km$^3$/s$^2$, Earth's radius 6,371~km)
+
+\solution
+\step{Constants} $\frac Em=36.1-56.9=-20.8$~km$^2$/s$^2$, and $h=7{,}000\cdot8.5\cos10\dg\approx58{,}600$~km$^2$/s.
+
+\step{Shape} $\ell=\frac{58{,}600^2}{3.986\cdot10^5}\approx8{,}614$~km, and $e=\sqrt{1-\frac{2\cdot20.8\cdot58{,}600^2}{(3.986\cdot10^5)^2}}\approx0.317$.
+
+\step{Distances} Nearest $\frac{8{,}614}{1.317}\approx6{,}540$~km, farthest $\frac{8{,}614}{0.683}\approx12{,}600$~km.
+
+The lowest height is only about 170~km, where thin air already brakes a satellite. With the same speed at $15\dg$ the nearest distance would be 6,060~km. Then the rocket falls back to the ground.
+\end{example}
+
+\quickq{At its closest point, 7,000~km from the Earth's center, a satellite has 1.2 times the speed of a circular orbit. Find $e$ and the farthest distance.}
+
+\section{Kepler derived}
+
+\keyidea{The energy alone fixes the semi-major axis, and the semi-major axis alone fixes the period. All three laws of Kepler follow from the inverse-square law.}
+
+\begin{property}{Energy and size}\label{prop:88vis}\index{vis-viva equation}\index{semi-major axis!and energy}
+On an ellipse with the semi-major axis $a$
+\[E=-\frac{GMm}{2a}\qquad\text{and}\qquad v^2=GM\left(\frac2r-\frac1a\right).\]
+The second formula is the \term{vis-viva equation}. For a parabola replace $\frac1a$ by 0, and for a hyperbola by $-\frac1a$, where $a>0$ is again half the distance between the vertices.
+\end{property}
+\begin{proof}
+The sum of the nearest and the farthest distance is $2a=\frac\ell{1+e}+\frac\ell{1-e}=\frac{2\ell}{1-e^2}$. Theorem~\ref{thm:88orbit} says $\frac Em=-\frac{GM(1-e^2)}{2\ell}$, since $\left(\frac{GM}h\right)^2=\frac{GM}\ell$. So $\frac Em=-\frac{GM}{2a}$. Put this into $\frac12v^2-\frac{GM}r=\frac Em$. For a hyperbola $a=\frac\ell{e^2-1}$, and the sign changes.
+\end{proof}
+
+\begin{theorem}{Kepler's laws}\label{thm:88kepler}\index{Kepler's laws!derivation}
+Let a small body move around a mass $M$ at rest, with $E<0$ and $L\ne0$.
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item The orbit is an ellipse with $M$ at one focus.
+\item The line from $M$ to the body sweeps out the area $\frac12h$ per second, always the same.
+\item The period satisfies $T^2=\dfrac{4\pi^2}{GM}\,a^3$. It doesn't depend on $e$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first is Theorem~\ref{thm:88orbit}. The second is the conservation of $L$ (Chapter~7), because the area grows at the rate $\frac12r^2\dot\theta$. In one period the whole ellipse is swept out, so $\frac12hT=\pi ab$. Here $b^2=a^2(1-e^2)=a\ell=\frac{ah^2}{GM}$. So $T^2=\frac{4\pi^2a^2b^2}{h^2}=\frac{4\pi^2a^3}{GM}$.
+\end{proof}
+
+\textbf{Two bodies that both move.}\index{two-body problem} If $m$ isn't small, both bodies run around their center of mass on similar ellipses. Each is accelerated by the other, so the vector from $M$ to $m$ has the acceleration $-\frac{G(M+m)}{r^2}\vc e_r$. For this vector all formulas stay right if you replace $GM$ by $G(M+m)$, for example $T^2=\frac{4\pi^2a^3}{G(M+m)}$. In years, AU and solar masses this is $M+m=\frac{a^3}{T^2}$. That is how double stars are weighed.
+
+\begin{example}{Halley's comet}\label{ex:88halley}\index{Halley's comet}
+From 1531 to 1682 the comet went around twice, so take $T=75.5$~years. Its nearest distance is 0.59~AU. Find its farthest distance and both speeds. How much must its energy change to delay the next return by 618 days? ($GM=1.327\cdot10^{11}$~km$^3$/s$^2$, $1\text{ AU}=1.496\cdot10^8$~km)
+
+\solution
+\step{Size} $a=75.5^{2/3}\approx17.9$~AU, so the farthest distance is $2a-0.59\approx35.1$~AU, beyond Neptune at 30~AU.
+
+\step{Speeds} $\frac{GM}{1\text{ AU}}\approx887$~km$^2$/s$^2$. Vis-viva gives $\sqrt{887\bigl(\frac2{0.59}-\frac1{17.9}\bigr)}\approx54.4$~km/s near the Sun. Far out $rv$ has the same value, so there it is $54.4\cdot\frac{0.59}{35.1}\approx0.91$~km/s.
+
+\step{Delay} 618 days are 2.2\% of $T$. Since $T\sim a^{3/2}$, $a$ grows by $\frac23$ of this, 1.5\%. The energy per kilogram, $-\frac{GM}{2a}\approx-24.8$~km$^2$/s$^2$, changes by 1.5\% or 0.37~km$^2$/s$^2$.
+
+\step{What this means} If the change came near the Sun, $v\,\Delta v=0.37$ gives $\Delta v\approx0.007$~km/s. So 7~m/s more, on top of 54~km/s, delay the comet by 20 months.
+\end{example}
+
+The comet is bound so weakly that small pushes from the planets shift its return by months. Since 240~BC its period has varied between about 74 and 79~years.
+
+\quickq{A comet has the nearest distance 0.5~AU and the farthest 7.5~AU. Find its period and its speed at the nearest point. (A circle at 1~AU has 29.8~km/s.)}
+
+\section{Transfers between orbits}
+
+\keyidea{A spacecraft coasts almost all the way. A short burn changes the speed, and so the energy and the size of the orbit. The cheapest way between two circles with only two burns is half an ellipse that touches both.}
+
+Walter Hohmann published this path in 1925. Among all paths with two short burns between two circles in one plane it needs the smallest total change of speed. (We don't prove this.)
+
+\begin{method}{Hohmann transfer}\label{met:88hoh}\index{Hohmann transfer}
+To go from a circular orbit with the radius $r_1$ to one with $r_2$ around the same mass $M$:
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item The transfer ellipse has $a=\frac{r_1+r_2}2$. On the circles the speeds are $\sqrt{\frac{GM}{r_1}}$ and $\sqrt{\frac{GM}{r_2}}$. On the ellipse they are $\sqrt{GM\bigl(\frac2{r_1}-\frac1a\bigr)}$ and $\sqrt{GM\bigl(\frac2{r_2}-\frac1a\bigr)}$ at the two ends.
+\item The differences are the two burns $\Delta v_1$ and $\Delta v_2$. Both are forward if $r_2>r_1$, and both backward if $r_2<r_1$.
+\item The flight takes half a period, $t=\pi\sqrt{\frac{a^3}{GM}}$.
+\end{enumerate}
+\end{method}
+
+\begin{example}{The flight to Mars}\label{ex:88mars}\index{Mars!flight to}
+Take circles with the radii $149.6\cdot10^6$~km for the Earth and $228.0\cdot10^6$~km for Mars, and $GM=1.327\cdot10^{11}$~km$^3$/s$^2$ for the Sun. Mars needs 687.0 days for one turn.
+
+\solution
+\step{Speeds} $a=188.8\cdot10^6$~km. At the Earth's orbit the circle has 29.78~km/s and the ellipse 32.73, so $\Delta v_1\approx2.95$~km/s. At the orbit of Mars the ellipse has only 21.48~km/s and the circle 24.13, so $\Delta v_2\approx2.65$~km/s.
+
+\step{Time} $t=\pi\sqrt{\frac{a^3}{GM}}\approx2.24\cdot10^7$~s, or 259 days.
+
+\step{When to start} In 259 days Mars moves by $360\dg\cdot\frac{259}{687}\approx136\dg$. The ship arrives opposite its start, so at the start Mars must be $180\dg-136\dg=44\dg$ ahead of the Earth. (Figure~\ref{fig:88mars}; this happens every 780 days.)
+
+\step{Leaving a low orbit} The 2.95~km/s must be left when the ship is far from the Earth. Say it starts from a circle 300~km up, $r=6{,}671$~km, where it moves with 7.73~km/s and the escape speed is 10.93~km/s. It needs $\sqrt{10.93^2+2.95^2}\approx11.32$~km/s. So the burn is only $11.32-7.73\approx3.59$~km/s.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=1.0]
+\draw[black!55,line width=0.7pt](0,0)circle(1.9);\draw[black!55,line width=0.7pt](0,0)circle(2.895);
+\draw[main,line width=1.4pt]plot[domain=0:180,samples=90,variable=\t]({\t}:{2.294/(1+0.2075*cos(\t))});
+\draw[helper]plot[domain=180:360,samples=90,variable=\t]({\t}:{2.294/(1+0.2075*cos(\t))});
+\fill(0,0)circle(3.4pt);\node[anchor=north]at(0,-0.1){Sun};
+\draw[helper](0,0)--(1.9,0)(0,0)--(44.3:2.895);
+\coordinate(O)at(0,0);\coordinate(E)at(1,0);\coordinate(M)at(44.3:1);\pic[ang,angle radius=8mm,"$44\dg$",angle eccentricity=1.45]{angle=E--O--M};
+\fill[mbblue](1.9,0)circle(2.6pt);\node[anchor=west,inner sep=4pt]at(1.9,-0.02){\textbf{E}$_1$};
+\fill[black!65](44.3:2.895)circle(2.6pt);\node[anchor=west,inner sep=4pt]at(44.3:2.895){\textbf{M}$_1$};
+\fill[black!65](-2.895,0)circle(2.6pt);\node[anchor=east,inner sep=4pt]at(-2.895,0){\textbf{M}$_2$};
+\fill[mbblue](255.2:1.9)circle(2.6pt);\node[anchor=north,inner sep=4pt]at(255.2:1.9){\textbf{E}$_2$};
+\draw[-latex,line width=1.2pt,mbblue](1.9,0)--(1.9,1.0);\draw[-latex,line width=1.2pt,mbblue](-2.895,0)--(-2.895,-0.72);
+\node[anchor=west,align=left,text width=62mm]at(4.35,1.2){start: the Earth at E$_1$, Mars at M$_1$\\burn 2.95 km/s forward};
+\node[anchor=west,align=left,text width=62mm]at(4.35,-0.1){259 days without engines};
+\node[anchor=west,align=left,text width=62mm]at(4.35,-1.4){arrival: Mars at M$_2$, the Earth at E$_2$\\burn 2.65 km/s forward};
+\end{tikzpicture}
+\caption{The transfer to Mars, to scale. All move counterclockwise.}\label{fig:88mars}
+\end{figure}
+
+The project of this volume simulates this flight and compares it with these numbers. In reality Mars has an ellipse with $e=0.09$ in a slightly tilted plane, so each launch window is different.
+
+\textbf{Burn deep in the well.}\index{Oberth effect} First escaping and then burning would cost $3.20+2.95=6.15$~km/s in the last step, and not 3.59. The reason is $\Delta K\approx mv\,\Delta v$: the same burn gives more energy to a ship that is already fast.
+
+\begin{mistake}
+``To catch up with a space station ahead of me on the same circle, I speed up.'' A forward burn raises the energy, so $a$ and the period grow, and after one turn you are farther behind. To catch up, brake a little. You drop to a lower, shorter orbit, gain on the station, and burn forward when you meet it (Problem~14). A burn always changes above all the \emph{opposite} side of the orbit.
+\end{mistake}
+
+\quickq{How long would a Hohmann flight take from the Earth's orbit to that of Jupiter, at 5.20~AU?}
+
+\section{Tides}
+
+\keyidea{A distant mass pulls different parts of a body differently. The difference stretches the body along the line to the mass, and squeezes it with half the strength from the sides.}
+
+The Earth as a whole falls toward the Moon. What we notice on it is only the difference between the Moon's pull at our place and at the center. Volume~5 calculated it on the line to the Moon. With vectors we get it everywhere.
+
+\begin{theorem}{Tidal field}\label{thm:88tide}\index{tide!tidal field}
+A mass $M$ is at the distance $d$ on the $x$-axis. Its pull per kilogram at the point $(x,y,z)$, minus its pull at the origin, is for points much closer than $d$ about
+\[\vc a_{\text{tide}}\approx\frac{GM}{d^3}\,(2x,\ -y,\ -z).\]
+\end{theorem}
+\begin{proof}
+The vector from $\vc r=(x,y,z)$ to $M$ is $d\,\vc i-\vc r$. Its length $s$ has $s^2=d^2-2dx+r^2$. With $(1+u)^{-3/2}\approx1-\frac32u$ we get $s^{-3}\approx d^{-3}\left(1+\frac{3x}d\right)$. So the pull is
+\[\frac{GM}{s^3}(d\,\vc i-\vc r)\approx\frac{GM}{d^2}\,\vc i+\frac{GM}{d^3}\,(3x\,\vc i-\vc r).\]
+The first term is the pull at the origin. The second is $\frac{GM}{d^3}(2x,-y,-z)$.
+\end{proof}
+
+At both ends of the axis the tidal field points \emph{away} from the center, so there are two bulges. The sea isn't lifted off, because the field is only about $10^{-7}g$. It flows until its surface is level in the combined field.
+
+\begin{property}{Height of an ideal tide}\label{prop:88height}\index{tide!height}
+Let a ball of mass $M_E$ and radius $R$ be covered with water that has come to rest in the tidal field of $M$. In the direction at the angle $\psi$ from the line to $M$ it then stands higher than without $M$ by
+\[\eta(\psi)=H\left(\tfrac32\cos^2\psi-\tfrac12\right),\qquad H=\frac M{M_E}\left(\frac Rd\right)^3R.\]
+So high and low water differ by $\frac32H$. (The pull of the bulges themselves is neglected.)
+\end{property}
+\begin{proof}
+In the tidal field each component depends only on its own coordinate, so it has the potential $-\frac{GM}{d^3}\left(x^2-\frac{y^2}2-\frac{z^2}2\right)$. On the sphere $x=R\cos\psi$ and $y^2+z^2=R^2-x^2$, so this is $-\frac{GMR^2}{d^3}\left(\frac32\cos^2\psi-\frac12\right)$. Water at rest feels no force along its surface, so $g\eta$ plus this potential is constant. The constant is 0, because the volume of the water stays the same and the average of $\frac32\cos^2\psi-\frac12$ over the sphere is 0. (The averages of $x^2$, $y^2$ and $z^2$ are equal and add to $R^2$, so $\cos^2\psi$ has the average $\frac13$.) Divide by $g=\frac{GM_E}{R^2}$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\begin{scope}
+\fill[mbblue!16]plot[domain=0:360,samples=120,variable=\t]({\t}:{1.5+0.34*(1.5*cos(\t)*cos(\t)-0.5)})--cycle;
+\draw[main]plot[domain=0:360,samples=120,variable=\t]({\t}:{1.5+0.34*(1.5*cos(\t)*cos(\t)-0.5)});
+\fill[black!10](0,0)circle(1.22);\draw[black!55](0,0)circle(1.22);\node at(0,0){Earth};
+\foreach\t in{0,30,60,90,120,150,180,210,240,270,300,330}{
+\draw[-latex,line width=1.1pt,black]({\t}:{1.5+0.34*(1.5*cos(\t)*cos(\t)-0.5)})--++({1.0*cos(\t)},{-0.5*sin(\t)});}
+\draw[main,fill=black!15](5.3,0)circle(0.3);\node[anchor=north]at(5.3,-0.35){Moon};\draw[helper](2.9,0)--(5.0,0);
+\end{scope}
+\begin{scope}[xshift=7.5cm,yshift=-1.25cm]
+\begin{axis}[mbaxis,width=6.2cm,height=4.4cm,xmin=0,xmax=26,ymin=-0.45,ymax=0.68,xtick={6,12,18,24},ytick={-0.2,0.2,0.4},xlabel={$t$ (h)},ylabel={$\eta$ (m)},ticklabel style={font=\scriptsize,fill=white,inner sep=1pt},xticklabel style={yshift=-1pt}]
+\addplot[main,domain=0:25,samples=120]{0.357*(1.5*cos(360*x/24.84)^2-0.5)+0.164*(1.5*cos(360*x/24)^2-0.5)};
+\addplot[helper,domain=0:25,samples=120]{0.357*(1.5*cos(360*x/24.84)^2-0.5)+0.164*(1.5*sin(360*x/24)^2-0.5)};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the tidal field at the surface of the sea, with bulges that are drawn far too high. Right: the ideal tide at the equator during one day, with the Moon and the Sun in line (solid) and at a right angle (dashed). Both stand above the equator.}\label{fig:88tide}
+\end{figure}
+
+\begin{example}{Moon and Sun}\label{ex:88tide}
+Find the ideal difference between high and low water. The mass ratios are $\frac{M_{\text{Moon}}}{M_E}=0.0123$ and $\frac{M_{\text{Sun}}}{M_E}=333{,}000$, the distances 384,400~km and $1.496\cdot10^8$~km.
+
+\solution
+\step{Moon} $\frac32\cdot0.0123\cdot\left(\frac{6{,}371}{384{,}400}\right)^3\cdot6.371\cdot10^6\approx0.54$~m.
+
+\step{Sun} In the same way 0.25~m, 46\% of the Moon's.
+
+\step{Together} In line, at new and full moon, 0.78~m. At a right angle 0.29~m.
+\end{example}
+
+In the open ocean the range of the tide is typically about 1~m. That is the right size, but the real sea never comes to rest under the bulges. The Earth turns, and the tide must run as a wave around the continents, more slowly than the Moon moves across the sky. In some bays the water swings in step with the tide and builds up (a resonance, Chapter~9). In the Bay of Fundy in Canada the average range reaches 11.7~m.
+
+\quickq{How large would the Moon's ideal tide be if the Moon were at half its distance?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+shell theorem & Outside a ball: like a point. Inside a shell: no force. So $g(r)=\frac{GM(r)}{r^2}$.\\[3pt]
+potential & $U=-\frac{GMm}r$. Far away $v_\infty^2=v^2-v_e^2$.\\[3pt]
+effective potential & $U_{\text{eff}}=\frac{L^2}{2mr^2}-\frac{GMm}r$ governs the distance. Lowest point: circle.\\[3pt]
+orbit & $r=\frac\ell{1+e\cos\theta}$, $\ \ell=\frac{h^2}{GM}$, $\ h=r^2\dot\theta$. $E<0$: ellipse. $E>0$: hyperbola.\\[3pt]
+energy and size & $E=-\frac{GMm}{2a}$, $\ v^2=GM\left(\frac2r-\frac1a\right)$.\\[3pt]
+Kepler & Ellipse. Area $\frac12h$ per second. $T^2=\frac{4\pi^2a^3}{GM}$, with $M+m$ if both move.\\[3pt]
+Hohmann transfer & Half an ellipse with $2a=r_1+r_2$. Mars: 259 days, start with Mars $44\dg$ ahead.\\[3pt]
+tides & $\frac{GM}{d^3}(2x,-y,-z)$. Ideal range $\frac32\frac M{M_E}\left(\frac Rd\right)^3R$: Moon 0.54~m, Sun 0.25~m.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+Use these values of $GM$ in km$^3$/s$^2$: Sun $1.327\cdot10^{11}$, Earth $3.986\cdot10^5$, Moon $4.90\cdot10^3$, Jupiter $1.267\cdot10^8$. The Earth's radius is 6,371~km, and $1\text{ AU}=1.496\cdot10^8$~km. Leave out the air.
+
+\problemgroup{Check the ideas}
+
+\begin{problem}A planet consists of a ball of mass $M$ and radius $R$, then empty space up to $2R$, and then a layer of constant density from $2R$ to $3R$ with the mass $3M$. Express $g$ in terms of $g_0=\frac{GM}{R^2}$ at the distances
+\begin{rowparts}\item $R$ \item $1.5R$ \item $2.5R$ \item $3R$ \item $6R$\end{rowparts}\end{problem}
+
+\begin{problem}\begin{parts}\item A probe leaves the Earth's surface with 12.5~km/s. How fast is it far away? \item A rocket goes straight up from the surface with 8~km/s. How high does it come? What would $\frac{v^2}{2g}$ give? \item A meteoroid has 20~km/s relative to the Earth while it is far away. How fast does it hit? What is the least speed for something from far away?\end{parts}\end{problem}
+
+\begin{problem}The figure shows the effective potential $U_{\text{eff}}(r)=\frac2{r^2}-\frac4r$ of a body of mass $m=1$. All numbers are in suitable units.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=11.5cm,height=4.4cm,xmin=0,xmax=5.6,ymin=-2.4,ymax=1.6,xtick={1,2,3,4,5},ytick={-2,-1,1},xlabel={$r$},ylabel={$U_{\text{eff}}$},ticklabel style={fill=white,inner sep=1pt}]
+\addplot[main,line width=1.2pt,domain=0.42:5.4,samples=160]{2/x^2-4/x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{parts}\item Between which distances does it move for $E=-1.5$? Read off, then calculate. \item At which distance is the orbit a circle, and what is $E$ then? \item How close does it come for $E=0$? \item Find $GM$, $L$ and the eccentricity for (a).\end{parts}\end{problem}
+
+\begin{problem}A satellite of the Earth has the orbit $r=\frac{12{,}000}{1+0.5\cos\theta}$, in km. Find (a) the nearest and the farthest distance and $a$, (b) $h$ and the speeds at these two points, (c) the energy per kilogram, and (d) the period.\end{problem}
+
+\begin{problem}Four satellites are launched horizontally at 8,000~km from the Earth's center, with 0.9, 1, 1.3 and 1.5 times the speed of a circle there. Find $e$ for each, say what kind of orbit it is, and find the distance on the opposite side where there is one. Which one crashes?\end{problem}
+
+\begin{problem}\begin{parts}\item Mars's moon Phobos has $a=9{,}378$~km and $T=0.3189$~days. Find the mass of Mars. \item The Moon has $a=384{,}400$~km and $T=27.32$~days. Which $GM$ follows? Compare with the value above. What did Volume~5 leave out?\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item In a hollow ball you float only at the center. \item Two satellites with the same $a$ have the same period, also if $e$ is different. \item At the nearest point of an orbit $\dot r=0$, so the total force on the planet is 0 there. \item If the Earth didn't rotate, there would be no tidal bulges. \item If a satellite on a circle brakes briefly, it needs less time for a turn afterward.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}(A deep mine.) Let $\rho$ be the density of the rock near the surface, and $\bar\rho$ the average density of the whole Earth.
+\begin{parts}\item Differentiate $g(r)=\frac{GM(r)}{r^2}$ and show that $g'(r)=4\pi G\left(\rho-\frac23\bar\rho\right)$ at the surface. \item With $\rho=2{,}700$ and $\bar\rho=5{,}510$~kg/m$^3$, does $g$ grow or fall on the way down? By how much in a gold mine 4~km deep?\end{parts}\end{problem}
+
+\begin{problem}(Could gravity make the Sun shine?) Build a ball of constant density from shells of matter that fall in from far away.
+\begin{parts}\item Show that its potential energy is $U=-\int_0^R\frac{GM(r)}r\cdot4\pi r^2\rho\,dr=-\frac{3GM^2}{5R}$. \item Find it for the Sun, with $M=1.99\cdot10^{30}$~kg and $R=6.96\cdot10^8$~m. \item The Sun radiates $3.83\cdot10^{26}$~W. How long could this energy last? Compare with the Sun's age, 4.6~billion years.\end{parts}\end{problem}
+
+\begin{problem}(Straight down.) A body is let go from rest at the distance $d$ from a mass $M$ and falls straight in. Think of the fall as half of a very thin ellipse.
+\begin{parts}\item What is its semi-major axis? Show that the fall takes $\frac T{4\sqrt2}$, where $T$ is the period of a circle with the radius $d$. \item How long would the Earth fall to the Sun if it were stopped, and the Moon to us?\end{parts}\end{problem}
+
+\begin{problem}The star S2 goes around the center of our galaxy in 16.05~years, on an ellipse with $e=0.885$. Its semi-major axis appears to us under the angle 0.1254$''$, and the distance is about 8,280~parsecs. (From 1~parsec, 1~AU appears under the angle $1''$.)
+\begin{parts}\item Find $a$ in AU and the mass at the center in solar masses. \item How close does the star come to it, and how fast is it there? \item Compare the nearest distance with the radius $\frac{2GM}{c^2}$ of a black hole ($c=299{,}800$~km/s).\end{parts}\end{problem}
+
+\begin{problem}The object `Oumuamua came from interstellar space with $v_\infty=26.3$~km/s, and passed the Sun at 0.256~AU in September 2017.
+\begin{parts}\item Find its speed at the nearest point. \item Find $e$ from $v^2=(1+e)\frac{GM}r$. \item By which angle did the Sun change its direction? \emph{Hint}: far away $1+e\cos\theta=0$.\end{parts}\end{problem}
+
+\begin{problem}A satellite is to go from a circle 300~km up to the orbit where one turn takes 86,164~s, one rotation of the Earth.
+\begin{parts}\item Find the radius of the target orbit, both burns and the time of the Hohmann transfer. \item Compare the total with the burn that starts the flight to Mars (Example~\ref{ex:88mars}). Explain the result.\end{parts}\end{problem}
+
+\begin{problem}(Catching up.) A space station flies on a circle at the height of 400~km. A supply ship is on the same circle, 500~km behind.
+\begin{parts}\item The ship is to gain 100~km in each turn and meet the station after five. By how many seconds must its period be shorter? \item By how much must $a$ change, and how low does the ship go? \item How large is the burn, and in which direction? What must happen when it arrives?\end{parts}\end{problem}
+
+\begin{problem}(A quiet place for a telescope.) A body at the distance $x$ from the Earth, on the side away from the Sun, goes around the Sun in exactly one year, always in line with the Sun and the Earth. Both pull on it.
+\begin{parts}\item Write down the condition for this circle, and use $x\ll d$ to show that $x\approx d\sqrt[3]{\frac{M_E}{3M_{\text{Sun}}}}$. \item Find $x$. The James Webb telescope is near this point. Why is there such a point on the sunny side too?\end{parts}\end{problem}
+
+\begin{problem}(A moon that is kneaded.) Io (radius 1,820~km, mass $8.93\cdot10^{22}$~kg) is 422,000~km from Jupiter ($1.90\cdot10^{27}$~kg) and always shows it the same side.
+\begin{parts}\item How high would the ideal tide be that Jupiter raises on Io? Since Io doesn't turn under it, this bulge stands still. \item Io's orbit has $e=0.004$. By what percentage does $\frac1{d^3}$ change on each orbit, and by how many meters the tide? Where does the heat for Io's many volcanoes come from?\end{parts}\end{problem}
+
+\begin{problem}(The first planet found around a star like the Sun.) In 1995 Michel Mayor and Didier Queloz saw that the star 51~Pegasi moves to and fro with a speed of 56~m/s and a period of 4.23~days. Its mass is about 1.1~times the Sun's ($1.99\cdot10^{30}$~kg).
+\begin{parts}\item How far away from the star is the planet, and how fast does it move? Take a circle. \item Find the planet's mass from the momenta, and compare with Jupiter ($1.90\cdot10^{27}$~kg). We see only the velocity toward us. Is the true mass larger or smaller?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Take the program of Chapter~7, Problem~19 again, now with steps of 0.01: $GM=1$, start at $(1,0)$ with the velocity $(0,1.2)$, first the new velocity with $\vc a=-\frac{\vc r}{r^3}$, then the position with the \emph{new} velocity.
+\begin{parts}\item Calculate $e$, the farthest distance and the period, and compare. \item Check $E$ and $h$ along the way. \item Now replace the force by $\frac1{r^{2.1}}$, so $\vc a=-\frac{\vc r}{r^{3.1}}$. What happens? By which angle does the nearest point move per turn? \item The planets' nearest points hardly move. What does that say about the exponent 2?\end{parts}\end{problem}
+
+\begin{problem}Catalogs on the web list the lowest height, the highest height and the period of satellites. Choose ten with very different orbits.
+\begin{parts}\item Find $a$ for each and plot $\log T$ against $\log a$. Which slope and which $GM$ do you get? \item Which one is fastest at its lowest point? \item Look up one with a lowest height below 300~km again two weeks later. Which of its two heights has fallen more, and why?\end{parts}\end{problem}
+
+\begin{problem}Halley's comet passed the Sun in the years 1531, 1607, 1682, 1759, 1835, 1910 and 1986.
+\begin{parts}\item Find the intervals. Halley knew only the first two. Is their difference a problem? \item In the last 2,200 years the shortest interval was 74.4~years and the longest 79.3. Find $a$ for both. By what percentage did the energy change? \item What result in 1759 would have spoken against Newton's law? What did the return show, and what didn't it show?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Only this law?) Two points at the distance $s$ have the potential energy $u(s)$. A shell of mass 1 and radius $R$ acts on a body at the distance $r$ from its center.
+\begin{parts}\item Use zones (Theorem~\ref{thm:88shell}) to show that $U(r)=\frac1{2Rr}\int_{|r-R|}^{r+R}s\,u(s)\,ds$. \item Take $u(s)=-\frac ks$ and get the shell theorem in two lines. \item If the particles that carry a force have a mass, the potential energy is $u(s)=-\frac ks\,e^{-\mu s}$ with $\mu>0$. Show that outside the shell still acts like a point, but with a changed strength. Is a body inside this shell still free of force?\end{parts}\end{starproblem}
+
+\begin{starproblem}(An ellipse that turns.) Let the force per kilogram toward the center be $\frac{GM}{r^2}+\frac\beta{r^3}$ with a small $\beta$, $0<\beta<h^2$.
+\begin{parts}\item Write the equation for $\ddot r$. Show that $r(t)$ is the same as for pure gravitation with the constant $h'=\sqrt{h^2-\beta}$ in place of $h$. \item Show that the orbit is $r=\frac{\ell'}{1+e\cos\gamma\theta}$ with $\gamma=\sqrt{1-\frac\beta{h^2}}$, and that its nearest point moves on by about $\frac{\pi\beta}{h^2}$ in each turn. \item Einstein's theory of gravitation (Volume~64) gives for the planets the same shift as $\beta=6\left(\frac{GM}c\right)^2$. Show that this is $\frac{6\pi GM}{c^2a(1-e^2)}$ per turn. \item Find it for Mercury in seconds of arc per century ($a=57.9\cdot10^6$~km, $e=0.206$, $T=87.97$ days, $c=299{,}800$~km/s).\end{parts}\end{starproblem}
+
+\begin{starproblem}(Speed from a planet.) A probe reaches Jupiter's orbit (5.20~AU) on a Hohmann ellipse from the Earth. It passes Jupiter at 350,000~km from the center of the planet.
+\begin{parts}\item Find the speeds of Jupiter and of the probe around the Sun at the meeting, and the speed $w$ of the probe relative to Jupiter before it is attracted. \item Seen from Jupiter the path is a hyperbola. Show that $e=1+\frac{r_{\min}w^2}{GM_J}$ and that the direction turns by $\delta$ with $\sin\frac\delta2=\frac1e$. Find $\delta$. \item The probe passes behind the planet, so that it is turned toward Jupiter's direction of motion. How fast is it around the Sun afterward? Is it free of the Sun? \item Which burn would do the same without Jupiter? Who pays for the energy?\end{parts}\end{starproblem}
+
+\begin{starproblem}(When a detour is cheaper.) A ship goes from a circle with the radius $r_1$ to one with $r_2=\rho r_1$, $\rho>1$. Measure speeds in units of $\sqrt{GM/r_1}$.
+\begin{parts}\item Show that the Hohmann transfer needs $D_H=\sqrt{\frac{2\rho}{1+\rho}}-1+\frac1{\sqrt\rho}\left(1-\sqrt{\frac2{1+\rho}}\right)$. \item Another way: escape on a parabola, turn around very far away with a tiny burn, fall back to $r_2$, and brake there. Show that this needs $D_P=(\sqrt2-1)\left(1+\frac1{\sqrt\rho}\right)$. \item Compare both for $\rho=4$ and $\rho=20$. For which $\rho$ are they equal? (Computer) \item Which $\rho$ is the most expensive for Hohmann? Explain why $D_H$ can fall although the target is higher. Why doesn't one fly the detour in practice?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The Roche limit.)\index{Roche limit} A small moon with the radius $s$ and mass $m$ goes around a planet of mass $M$ on a circle with the radius $d\gg s$ and always shows it the same side. Only its own gravity holds it together.
+\begin{parts}\item A stone lies on the moon at the point closest to the planet. Which acceleration does it need to stay there? Show that it stays only if $\frac{Gm}{s^2}\ge\frac{3GMs}{d^3}$. Volume~5 had 2 in place of 3. Why? \item Show that the moon loses stones for $d<R\sqrt[3]{\frac{3\rho_P}{\rho_m}}$, where $R$ is the planet's radius and $\rho_P,\rho_m$ are the densities. \item In July 1992 a comet passed Jupiter (radius 69,900~km, density 1,330~kg/m$^3$) at about 110,000~km from its center. The comet's density was about 500~kg/m$^3$. It broke into at least 21 pieces. Compare. \item Is Phobos safe ($d=9{,}378$~km, 1,900~kg/m$^3$; Mars 3,390~km, 3,930~kg/m$^3$)? For a liquid moon the factor $\sqrt[3]3$ becomes 2.44. What does this say about Phobos?\end{parts}\end{starproblem}
+\countproblems

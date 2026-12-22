@@ -1,0 +1,499 @@
+\chapter{Systems and Momentum}
+
+\begin{opening}
+How can a rocket push against nothing?
+\end{opening}
+
+\bigpicture
+
+It pushes against its own gas. The engine throws the gas backward, and the gas pushes the engine forward. No air is needed for this, and no ground. In January 1920 the \emph{New York Times} doubted it and wrote that a rocket couldn't be driven on once it had left the air. The paper corrected itself in July 1969, on the day after Apollo~11 had set off for the Moon.
+
+To see what happens, don't look at the rocket alone. Look at the \emph{system} of the rocket and all the gas that it has thrown out. The forces between the parts of a system come in opposite pairs, so they can't change its total momentum. Only forces from outside can. In empty space the center of mass of rocket and gas therefore stays where it was, while the parts move away from it in both directions.
+
+The whole chapter follows from this. You choose a system, count its total momentum, and ask which forces come from outside. With calculus you can do it even when mass flows from one part to the other all the time, as in a rocket or a falling chain. And if you move along with the center of mass, a collision becomes so simple that you can draw it.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=2.3cm,y=0.95cm]
+\newcommand{\rkt}[3]{\begin{scope}[shift={(#1,#2)}]\fill[mbmid](-0.24,-0.17)rectangle({-0.24+0.42*#3/3},0.17);\draw[main](-0.24,-0.17)--(0.18,-0.17)--(0.33,0)--(0.18,0.17)--(-0.24,0.17)--cycle;\end{scope}}
+\newcommand{\gas}[2]{\fill[black!45](#1,#2)circle(2.6pt);\fill[black!45]($(#1,#2)+(0.06,0.08)$)circle(1.7pt);\fill[black!45]($(#1,#2)+(-0.06,-0.07)$)circle(1.7pt);}
+\draw[helper](0,0.45)--(0,-3.75);
+\rkt{0}{0}{3}
+\rkt{0.25}{-1}{2}\gas{-0.75}{-1}
+\rkt{0.8333}{-2}{1}\gas{-1.5}{-2}\gas{-0.1667}{-2}
+\rkt{1.9167}{-3}{0}\gas{-2.25}{-3}\gas{-0.5833}{-3}\gas{0.9167}{-3}
+\foreach\t in{0,1,2,3}{\node[anchor=east]at(-2.55,-\t){time \t};}
+\node[anchor=north]at(0,-3.75){center of mass of rocket and gas};
+\draw[maparrow](2.35,-3)--(2.85,-3);\draw[maparrow](-0.95,-1)--(-1.35,-1);
+\end{tikzpicture}
+\caption{A rocket in empty space throws out its fuel in three equal portions. The empty rocket has the mass of one portion. The center of mass of everything never moves.}\label{fig:85map}
+\end{figure}
+
+\section{Center of mass}
+
+\keyidea{The center of mass of a system moves like a single body that has the whole mass and feels only the forces from outside. The forces between the parts have no influence on it.}
+
+Volume~5, Chapter~6 defined the center of mass for a few bodies, and Volume~7, Chapter~12 for rods and plates. In vectors it is one definition.
+
+\begin{definition}{Center of mass}\label{def:85com}
+A system has the parts $m_1,\dots,m_n$ at the positions $\vc r_1,\dots,\vc r_n$ and the total mass $M=\sum m_i>0$. Its \term{center of mass} is
+\[\vc R=\frac1M\sum_{i=1}^nm_i\vc r_i,\qquad\text{and for a solid body}\quad\vc R=\frac1M\int\vc r\,dm.\]
+The integral stands for one integral in each coordinate, such as $X=\frac1M\int x\,dm$. It is the limit of the sum for smaller and smaller pieces of mass $dm$.
+\end{definition}
+
+You may replace a part of the system by its own center of mass with the mass of this part, because the sum can be added up in groups. So slices, cubes and balls count like points. A hole counts as a negative mass.
+
+\begin{example}{Half a ball}\label{ex:85half}
+Find the center of mass of a solid half ball with the radius $a$ and the same density $\rho$ everywhere.
+
+\solution
+\step{Slice} By symmetry it lies on the axis. The slice at the distance $x$ from the flat side is a disk with the radius $\sqrt{a^2-x^2}$, so $dm=\rho\pi(a^2-x^2)\,dx$.
+
+\step{Integrate} With $M=\frac23\pi a^3\rho$,
+\[X=\frac1M\int_0^ax\,\rho\pi(a^2-x^2)\,dx=\frac{\rho\pi\,a^4/4}{\frac23\pi a^3\rho}=\frac38a.\]
+It is less than half of $a$, because most of the mass is near the flat side.
+\end{example}
+
+\begin{theorem}{Motion of the center of mass}\label{thm:85com}\index{center of mass!motion of}\index{outside force}
+Let $\vc F_{\text{out}}$ be the sum of all forces that act on the parts of a system from outside. If the parts stay the same,
+\[M\ddot{\vc R}=\vc F_{\text{out}}.\]
+\end{theorem}
+\begin{proof}
+Differentiate $M\vc R=\sum m_i\vc r_i$ twice: $M\ddot{\vc R}=\sum m_i\ddot{\vc r}_i$. By Newton's second law, $m_i\ddot{\vc r}_i$ is the sum of all forces on part $i$, from outside and from the other parts. Add over all parts. If part 1 pulls part 2 with $\vc F$, then part 2 pulls part 1 with $-\vc F$, and both are in the sum. So all inner forces cancel in pairs.
+\end{proof}
+
+So it was right to treat cars and boxes as points, although their parts shake and turn. It also doesn't matter \emph{where} on the body a force acts. The place decides only about the turning (Chapter~6). In a uniform field $\vc g$, gravity gives $M\vc g$ on the whole system, and the potential energy is $MgZ$ with the height $Z$ of the center.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=1.42cm,y=1.42cm]
+\draw[main]plot[domain=0:3,samples=40](\x,{1.7*(1-(\x-3)*(\x-3)/9)});
+\draw[helper]plot[domain=3:6,samples=40](\x,{1.7*(1-(\x-3)*(\x-3)/9)});
+\draw[other]plot[domain=3:7.5,samples=40](\x,{1.7*(1-(\x-3)*(\x-3)/20.25)});
+\draw[other](3,1.7)--(3,0);
+\draw[line width=0.6pt](-0.2,0)--(8,0);
+\foreach\x/\l in{0/0,3/300 m,6/600 m,7.5/750 m}{\draw(\x,-0.06)--(\x,0.06);\node[anchor=north]at(\x,-0.08){\l};}
+\fill[black!65](3,0.661)circle(2.2pt);\fill[black!65](6.517,0.661)circle(3.2pt);\node[dot]at(5.345,0.661){};
+\draw[black!45,line width=0.4pt](3,0.661)--(6.517,0.661);
+\node[anchor=east]at(2.92,0.66){2 kg};\node[anchor=west]at(6.64,0.72){4 kg};
+\node[anchor=south]at(3,1.74){breaks here};\node[anchor=south east]at(1.5,1.3){6 kg};
+\node[anchor=north,inner sep=3pt]at(4.6,0.62){center of mass};
+\end{tikzpicture}
+\caption{The two pieces of Example~\ref{ex:85shell}. Their center of mass stays on the old parabola (dashed).}\label{fig:85shell}
+\end{figure}
+
+\begin{example}{A shell breaks}\label{ex:85shell}
+A shell of 6~kg would land 600~m away on level ground. At the highest point an explosion breaks it in two. The piece of 2~kg stands still for a moment and falls straight down. Where does the other piece land? (Ignore the air.)
+
+\solution
+\step{Center of mass} Outside there is only gravity, before and after. So the center continues on the old parabola, toward 600~m.
+
+\step{Same time} The explosion gave the small piece no vertical velocity, and therefore the large one none either. Both pieces fall for the same time and land together.
+
+\step{At the landing} The small piece is at 300~m. So $2\cdot300+4x=6\cdot600$, and $x=750$~m.
+
+\checkit The large piece takes over all the momentum, so $4v'=6v$ and $v'=1.5v$. From the top it goes 1.5 times as far as planned: $300+450=750$~m.
+
+\end{example}
+
+\quickq{Two equal disks lie on smooth ice. A string pulls the first at its center, and a string wound around the rim pulls the second one, both with the same force. The second disk also starts to spin. Does one of the centers speed up more than the other?}
+
+\section{Momentum}
+
+\keyidea{The total momentum of a system is $M\dot{\vc R}$. An outside force changes it by the impulse $\int\vc F\,dt$. In each direction without outside force it is conserved.}
+
+\begin{theorem}{Momentum and impulse}\label{thm:85mom}\index{momentum!of a system}\index{impulse}\index{conservation of momentum}
+The total momentum of a system is $\vc P=\sum m_i\vc v_i=M\dot{\vc R}$. It satisfies
+\[\frac{d\vc P}{dt}=\vc F_{\text{out}},\qquad\vc P(t_2)-\vc P(t_1)=\int_{t_1}^{t_2}\vc F_{\text{out}}\,dt.\]
+The integral is the \emph{impulse} $\vc J$ of the outside forces. If a component of $\vc F_{\text{out}}$ is zero all the time, the same component of $\vc P$ is constant.
+\end{theorem}
+\begin{proof}
+Differentiate $M\vc R=\sum m_i\vc r_i$ once, and you get $\vc P=M\dot{\vc R}$. Once more gives Theorem~\ref{thm:85com}. Then integrate each component.
+\end{proof}
+
+Work is force summed over the \emph{distance}, and impulse is force summed over the \emph{time}: the area under the graph of the force against $t$.
+
+\begin{example}{A jump on a force plate}\label{ex:85jump}
+A person of 60~kg crouches on a plate that measures the force $N$ of the feet. During the push-off the plate shows, in newtons, $N(t)=588+900\sin\frac{\pi t}{0.3}$ for $0\le t\le0.3$~s. How high does the center of mass rise after the feet have left the plate?
+
+\solution
+\step{Net impulse} The weight $588$~N is an outside force as well. The net force is $900\sin\frac{\pi t}{0.3}$, and
+\[J=\int_0^{0.3}900\sin\frac{\pi t}{0.3}\,dt=900\cdot\frac{2\cdot0.3}\pi\approx172\text{ N\,s}.\]
+
+\step{Velocity} $\frac{172}{60}\approx2.87$~m/s upward.
+
+\step{Height} $\frac{v^2}{2g}\approx0.42$~m.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=9.6cm,height=4.2cm,xmin=-0.12,xmax=0.56,ymin=0,ymax=1750,xlabel={$t$ (s)},ylabel={$N$ (N)},axis lines=left,xtick={0,0.1,0.2,0.3,0.4},ytick={0,500,1000,1500},scaled ticks=false,yticklabel style={/pgf/number format/fixed,/pgf/number format/1000 sep={,}},font=\small]
+\addplot[draw=none,fill=mbmid!60,domain=0:0.3,samples=60]{588+900*sin(600*x)}--cycle;
+\addplot[main,line width=1.2pt,domain=0:0.3,samples=60]{588+900*sin(600*x)};
+\addplot[main,line width=1.2pt]coordinates{(-0.12,588)(0,588)};\addplot[main,line width=1.2pt]coordinates{(0.3,588)(0.3,0)(0.56,0)};
+\addplot[helper]coordinates{(0,588)(0.3,588)};
+\node[fill=mbmid!60,inner sep=1pt]at(axis cs:0.15,980){$J$};
+\node[anchor=north,fill=white,inner sep=1.5pt]at(axis cs:0.15,540){weight 588 N};\node[anchor=south,fill=white,inner sep=1.5pt]at(axis cs:0.44,90){in the air};
+\end{axis}
+\end{tikzpicture}
+\caption{The force of the feet on the plate. The area above the weight counts.}\label{fig:85jump}
+\end{figure}
+
+In a hit the force is huge and the time tiny. The impulse of the weight is then negligible. But floors, walls and axles push back as hard as they must, and friction grows with this push. A lump of clay that lands on a heavy cart gives its \emph{horizontal} momentum to the cart and the vertical one to the floor.
+
+\quickq{The net force on a body of 2~kg is $F(t)=12t-6t^2$ (in N, for $0\le t\le2$~s). It starts from rest. How fast is it after 2~s?}
+
+\section{Rockets with changing mass}
+
+\keyidea{A rocket gets the thrust $u\cdot|\dot m|$ from its gas. Without other forces its speed grows by $u\ln\frac{m_0}{m_1}$. The logarithm makes high speeds expensive, and dropping empty stages helps.}
+
+$M\ddot{\vc R}=\vc F_{\text{out}}$ holds only for a fixed set of parts. A rocket loses parts all the time. So take a system that stays the same for a short time $dt$: the rocket \emph{and} the gas that leaves it.
+
+\begin{theorem}{Motion with changing mass}\label{thm:85mass}\index{changing mass}\index{thrust}
+A body has the mass $m(t)$ and the velocity $\vc v(t)$, and $\vc F$ is the outside force on it. It takes in mass ($\dot m>0$) or loses mass ($\dot m<0$). Let $\vc u$ be the velocity of this mass \emph{relative to the body}, just before it joins or just after it leaves. Then
+\[m\,\dot{\vc v}=\vc F+\dot m\,\vc u.\]
+\end{theorem}
+\begin{proof}
+Let the body lose the small mass $\delta$ in the time $dt$. Before, the momentum is $m\vc v$. After, it is $(m-\delta)(\vc v+d\vc v)+\delta(\vc v+\vc u)$. The difference is $m\,d\vc v+\delta\vc u$, without the tiny product $\delta\,d\vc v$, and it equals the impulse $\vc F\,dt$. Divide by $dt$ and use $\dot m=-\frac{\delta}{dt}$. For a body that takes in mass, the same count with before and after exchanged gives the same equation.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\newcommand{\rk}{\draw[main,fill=mbtint](0,-0.32)--(1.9,-0.32)--(2.5,0)--(1.9,0.32)--(0,0.32)--cycle;}
+\begin{scope}\rk\node at(1.0,0){$m$};\draw[-latex,line width=1pt](2.65,0)--(3.6,0)node[anchor=south]{$\vc v$};\node[anchor=north]at(1.3,-0.4){time $t$};\end{scope}
+\begin{scope}[xshift=82mm]\rk\node at(1.0,0){$m-\delta$};\draw[-latex,line width=1pt](2.65,0)--(3.85,0)node[anchor=south]{$\vc v+d\vc v$};
+\foreach\a/\b in{-0.75/0.08,-0.95/-0.08,-0.6/-0.12,-1.1/0.1,-0.85/0.0}\fill[black!50](\a,\b)circle(1.8pt);\node[anchor=south]at(-0.85,0.15){$\delta$};
+\draw[-latex,line width=1pt](-1.25,0)--(-2.0,0)node[anchor=south]{$\vc v+\vc u$};\node[anchor=north]at(1.0,-0.4){time $t+dt$};\end{scope}
+\end{tikzpicture}
+\caption{The same system twice. Seen from the rocket, the gas flies backward with $\vc u$.}\label{fig:85step}
+\end{figure}
+
+For a rocket $\vc u$ points backward and $\dot m<0$. So $\dot m\,\vc u$ points forward. It is the \emph{thrust}.
+
+\begin{theorem}{Rocket equation}\label{thm:85rocket}\index{rocket equation}\index{rocket}
+The gas of a rocket leaves with the constant speed $u$ relative to it, straight backward. While its mass falls from $m_0$ to $m_1$ in the time $T$, the speed changes by
+\[\Delta v=u\ln\frac{m_0}{m_1}\quad\text{in empty space, and by}\quad\Delta v=u\ln\frac{m_0}{m_1}-gT\]
+if it flies straight up in the constant field $g$ without air.
+\end{theorem}
+\begin{proof}
+Along the line of flight $m\dot v=-u\dot m-mg$, so $\dot v=-u\,\frac{\dot m}m-g$. Integrate from $0$ to $T$, with $\int\frac{\dot m}m\,dt=\ln m$.
+\end{proof}
+
+In empty space only $\frac{m_0}{m_1}$ and $u$ matter, not how fast the fuel burns. Against gravity it does matter: the term $gT$ is called the \term{gravity loss}, and a short burn makes it small. The speed may become larger than $u$. The gas then moves \emph{forward}, seen from the ground, just more slowly than the rocket. William Moore found the equation by 1813, and Konstantin Tsiolkovsky, who thought of space travel, published it in 1903.
+
+\begin{example}{The first stage of Saturn V}\label{ex:85saturn}\index{Saturn V}
+The Moon rocket had about 2,900~tons at the start. The first stage burned about 2,070~tons, with a thrust of 33~MN and $u\approx2{,}550$~m/s. Find its burning time, the acceleration at the start and at the end, and the speed it would reach straight up without air.
+
+\solution
+\step{Time} $|\dot m|=\frac{33\cdot10^6}{2{,}550}\approx12{,}900$~kg/s, so $T\approx160$~s.
+
+\step{Acceleration} At the start $\frac{33\cdot10^6}{2.9\cdot10^6}-9.8\approx1.6$~m/s$^2$. At the end 830~tons are left, and it is $39.8-9.8\approx30$~m/s$^2$.
+
+\step{Speed} $2{,}550\ln\frac{2{,}900}{830}-9.8\cdot160\approx3{,}190-1{,}570=1{,}620$~m/s.
+\end{example}
+
+The real rocket had about 2.8~km/s at this point. It soon tilted toward the east. In horizontal flight gravity doesn't work against the motion, the rotation of the Earth adds up to 0.4~km/s, and high up the gas leaves the engines faster.
+
+\begin{mistake}
+Don't use $\vc F=\frac{d(m\vc v)}{dt}$ for a body that loses or gains mass. Think of a wagon that rolls without friction while sand trickles out through a hole in its floor. That formula with $\vc F=\vc 0$ says that it speeds up. But the sand leaves with $\vc u=\vc 0$ relative to the wagon, so nothing pushes it, and $\vc v$ stays constant. The \emph{total} momentum of wagon and sand is conserved, and the sand takes its part with it.
+\end{mistake}
+
+\begin{example}{One stage or two}\label{ex:85stages}\index{rocket!stages}
+A rocket of 100~tons is to carry a satellite of 1~ton. The gas has $u=3.3$~km/s, and the empty tanks and engines of each stage make up 10\% of the stage. Find $\Delta v$ in empty space (a) with one stage of 99~tons, (b) with a first stage of 90~tons and a second one of 9~tons.
+
+\solution
+\step{(a) One stage} $9.9+1=10.9$~tons are left: $3.3\ln\frac{100}{10.9}\approx7.3$~km/s.
+
+\step{(b) Two stages} The first one burns 81~tons: $3.3\ln\frac{100}{19}\approx5.48$~km/s. Drop its empty 9~tons. Then 10~tons fly on, and 8.1~tons of it is fuel: $3.3\ln\frac{10}{1.9}\approx5.48$~km/s. Together about 11.0~km/s.
+\end{example}
+
+A low orbit needs about 9.4~km/s with all losses (Volume~5, Chapter~6). So the first rocket can't reach it, and the second one can. Even without any satellite, one stage of this kind can't give more than $3.3\ln10\approx7.6$~km/s.
+
+\quickq{A ship of 100~tons in a low orbit must gain 3.6~km/s to leave for Mars. Its gas has $u=4.4$~km/s. How many tons are left after the burn? (The project of this volume uses this.)}
+
+\section{Collisions in two dimensions}
+
+\keyidea{Two smooth balls push each other only along the line through their centers. Along this line it is a collision in one dimension with a coefficient of restitution $e$. Across the line nothing changes.}
+
+Real collisions lie between ``elastic'' and ``sticking together''. One measured number tells how much bounce there is.
+
+\begin{definition}{Coefficient of restitution}\label{def:85e}
+Two bodies move on a line with the velocities $v_1\ne v_2$ and collide. Afterward they have $v_1'$ and $v_2'$. The \term{coefficient of restitution} is the ratio of the relative speeds,
+\[e=\frac{v_2'-v_1'}{v_1-v_2}.\]
+$e=1$ is an elastic collision, $e=0$ a perfectly inelastic one, and usually $0\le e\le1$.
+\end{definition}
+
+For a ball that falls on the floor, $e$ is speed after divided by speed before. Since $v^2=2gh$, this is $e=\sqrt{h'/h}$ for the heights. It depends on both materials and a little on the speed.
+
+\begin{property}{Collision on a line}\label{prop:85line}\index{collision!on a line}
+Let $M=m_1+m_2$, and let $V=\frac{m_1v_1+m_2v_2}M$ be the velocity of the center of mass. Then
+\[v_1'=V-e\,\frac{m_2}M(v_1-v_2),\qquad v_2'=V+e\,\frac{m_1}M(v_1-v_2).\]
+\end{property}
+\begin{proof}
+The difference $v_2'-v_1'$ is $e(v_1-v_2)$, as the definition demands. And $m_1v_1'+m_2v_2'=MV$, since the other terms cancel. Two linear equations have only one solution.
+\end{proof}
+
+So the bodies come toward the center of mass and leave it again with $e$ times the speed.
+
+In a plane there are four unknowns, two components for each body. Momentum gives two equations and energy (or $e$) a third. The fourth piece of information is \emph{how} the bodies meet. A head-on hit and a light touch have different results.
+
+\begin{method}{Smooth balls in the plane}\label{met:85plane}\index{collision!in two dimensions}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Draw the balls at the moment of contact and the line through their centers.
+\item Split each velocity into a component along this line and one across it.
+\item Across: each ball keeps its component, because there is no force in this direction.
+\item Along: use Property~\ref{prop:85line}. Then put the components together again.
+\end{enumerate}
+\end{method}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\coordinate(A)at(0,0);\coordinate(B)at(30:1.6);
+\draw[helper](30:-1.7)--(30:3.9);
+\draw[main,fill=mbtint](A)circle(0.8);\draw[main,fill=mbmid!60](B)circle(0.8);
+\draw[helper](-0.95,0)--(3.6,0);\draw[mbblue](2.6,0)arc[start angle=0,end angle=30,radius=2.6];\node[anchor=west,inner sep=3pt]at(15:2.6){$30\dg$};
+\draw[-latex,line width=1pt](-3.4,0)--(-0.95,0)node[pos=0.4,anchor=south]{5 m/s};
+
+\draw[-latex,line width=1.3pt,mbblue](B)--(30:4.0)node[anchor=west,text=black]{$4.20$ m/s};
+\draw[-latex,line width=1.3pt,mbblue](A)--(-57:1.95)node[anchor=west,text=black]{$2.50$ m/s};
+\fill(A)circle(1.5pt);\fill(B)circle(1.5pt);
+\node[anchor=east]at(-1.5,-0.9){line of centers};
+\end{tikzpicture}
+\caption{A hit that isn't head-on (Example~\ref{ex:85billiard}). The struck ball can only leave along the line of centers.}\label{fig:85contact}
+\end{figure}
+
+\begin{example}{Billiards}\label{ex:85billiard}\index{billiards}
+A ball with 5.0~m/s hits an equal ball at rest. The line of centers is at $30\dg$ to its velocity, and $e=0.94$. Find both velocities, the angle between them, and the energy lost. (No friction, no rolling.)
+
+\solution
+\step{Split} Along the line $5\cos30\dg\approx4.33$, across it $5\sin30\dg=2.50$ (in m/s).
+
+\step{Along} Equal masses, so $V=2.165$. The first ball keeps $2.165(1-0.94)\approx0.13$, the second gets $2.165(1+0.94)\approx4.20$.
+
+\step{Together} The second ball leaves at 4.20~m/s along the line. The first has the components $0.13$ and $2.50$, so 2.50~m/s, at $\arctan\frac{2.50}{0.13}\approx87\dg$ to the line. The balls separate at $87\dg$.
+
+\step{Energy} The fraction that is lost is $1-\frac{4.20^2+2.50^2}{25}\approx4\%$.
+\end{example}
+
+For $e=1$ the first ball keeps nothing along the line, and the angle is exactly $90\dg$, as you proved in Volume~5, Chapter~6.
+
+\quickq{The rules of basketball demand that a ball dropped from 1.80~m bounces back to between 1.035 and 1.085~m. Between which values must $e$ lie?}
+
+\section{Center-of-mass frame}
+
+\keyidea{Move along with the center of mass, and the total momentum is zero. An elastic collision then only turns the velocities. The energy of the center's own motion can never be used up in the collision.}
+
+The laws of mechanics are the same for every observer with a constant velocity (Chapters~1 and~2). Choose the best one.
+
+\begin{theorem}{Splitting the kinetic energy}\label{thm:85split}\index{center-of-mass frame}\index{kinetic energy!splitting}\index{reduced mass}
+Let $\vc V=\dot{\vc R}$, and let $\vc w_i=\vc v_i-\vc V$ be the velocities in the \term{center-of-mass frame}. Then $\sum m_i\vc w_i=\vc0$, and
+\[K=\tfrac12MV^2+K_{\text{in}}\qquad\text{with}\qquad K_{\text{in}}=\sum\tfrac12m_iw_i^2.\]
+For two bodies with the relative velocity $\vc v_{\text{rel}}=\vc v_1-\vc v_2$,
+\[K_{\text{in}}=\tfrac12\mu\,v_{\text{rel}}^2\qquad\text{with the \emph{reduced mass}}\qquad\mu=\frac{m_1m_2}{m_1+m_2}.\]
+\end{theorem}
+\begin{proof}
+First $\sum m_i\vc w_i=\sum m_i\vc v_i-M\vc V=\vc0$. Now multiply out $v_i^2=(\vc V+\vc w_i)\cdot(\vc V+\vc w_i)$ and add: the middle terms give $\vc V\cdot\sum m_i\vc w_i=0$. For two bodies $\vc w_1=\frac{m_2}M\vc v_{\text{rel}}$ and $\vc w_2=-\frac{m_1}M\vc v_{\text{rel}}$. Put this into $K_{\text{in}}$.
+\end{proof}
+
+(The letter $\mu$ has nothing to do with friction here.) Without outside forces $\vc V$ stays the same, so a collision can change only $K_{\text{in}}$. With the coefficient $e$ on a line it loses $\frac12\mu(1-e^2)v_{\text{rel}}^2$. If the collision is elastic, $K_{\text{in}}$ is conserved, so $|\vc v_{\text{rel}}|$ is too. In the center-of-mass frame each body keeps its speed, and only the direction changes, in the same way for both.
+
+This gives a picture. Let $m_1$ come with $\vc v$ and $m_2$ be at rest. Then $V=\frac{m_1}Mv$, and $\vc v_1'=\vc V+\vc w_1'$, where $\vc w_1'$ has the length $\frac{m_2}Mv$ and \emph{any} direction. So the tip of $\vc v_1'$ lies on a circle around the tip of $\vc V$ (Figure~\ref{fig:85circle}).
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\begin{scope}
+\coordinate(O)at(0,0);\coordinate(C)at(2,0);\coordinate(P)at($(C)+(70:2)$);\coordinate(Q)at($(C)+(250:2)$);
+\draw[main,fill=mbtint](C)circle(2);\draw[helper](P)--(Q);
+\draw[-latex,line width=1pt](O)--(4,0);\node[anchor=west]at(4.05,0){$\vc v$};
+\draw[-latex,line width=1.3pt,mbblue](O)--(P);\node[anchor=south]at(2.75,1.95){$\vc v_1'$};
+\draw[-latex,line width=1.3pt,mbblue](O)--(Q);\node[anchor=north]at(1.2,-1.95){$\vc v_2'$};
+\pic[rt]{right angle=Q--O--P};\node[dot]at(C){};\node[anchor=north west]at(2.0,-0.02){$\vc V$};
+\node[anchor=north]at(2.9,-2.25){$m_1=m_2$};
+\end{scope}
+\begin{scope}[xshift=70mm]
+\coordinate(O)at(0,0);\coordinate(C)at(2.93,0);\coordinate(P)at($(C)+(120:1.465)$);
+\draw[main,fill=mbtint](C)circle(1.465);\draw[helper](C)--(P);
+\pic[ang,angle radius=6mm]{angle=C--O--P};\node at(14.5:1.08){$30\dg$};
+\draw[-latex,line width=1pt](O)--(4.395,0);\node[anchor=west]at(4.45,0){$\vc v$};
+\draw[-latex,line width=1.3pt,mbblue](O)--(P);\node[anchor=south east]at(P){$\vc v_1'$};
+\draw[helper](P)--($(O)!1.45!(P)$);
+\pic[rt]{right angle=O--P--C};\node[dot]at(C){};\node[anchor=north]at(2.93,-0.05){$\vc V$};
+\node[anchor=west]at(2.75,0.72){$w_1'$};
+\node[anchor=north]at(2.93,-2.25){$m_1=2m_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{All elastic collisions with a body at rest. Left: equal masses. The tips of $\vc v_1'$ and $\vc v_2'$ are the ends of a diameter, so the angle at the start is $90\dg$ (Thales). Right: a heavier body can only be turned up to the tangent.}\label{fig:85circle}
+\end{figure}
+
+\begin{property}{Largest deflection}\label{prop:85max}\index{deflection!largest}
+In an elastic collision with a body at rest, a body with $m_1>m_2$ is deflected by at most the angle $\theta$ with $\sin\theta=\frac{m_2}{m_1}$. If $m_1<m_2$, every angle up to $180\dg$ is possible. For $m_1=m_2$ every angle below $90\dg$ is.
+\end{property}
+\begin{proof}
+For $m_1>m_2$ the radius $\frac{m_2}Mv$ is smaller than $V=\frac{m_1}Mv$, and the starting point lies outside the circle. The steepest arrow is the tangent, with $\sin\theta=\frac{\text{radius}}V$. For $m_1<m_2$ the starting point is inside, and for $m_1=m_2$ it is on the circle.
+\end{proof}
+
+\begin{example}{Why atoms must have a heavy part}\label{ex:85alpha}\index{Rutherford scattering}
+In 1909 Geiger and Marsden shot alpha particles at metal foils. About 1 in 8,000 came back. An alpha particle has 7,294 times the mass of an electron. Can electrons do this?
+
+\solution
+\step{One electron} $\sin\theta=\frac1{7{,}294}$, so at most $\theta\approx0.008\dg$.
+
+\step{To turn around} For $90\dg$ more than 10,000 such hits would be needed, all to the same side. So something heavier than an alpha particle did it, in one hit. In 1911 Rutherford concluded that an atom has a tiny, heavy nucleus.
+\end{example}
+
+If a reaction swallows the energy $Q$, it must come from $K_{\text{in}}$. For a target at rest, $K_{\text{in}}=\frac{m_2}{m_1+m_2}K_1$, so the first body needs at least $K_1=\frac{m_1+m_2}{m_2}\,Q$, the \term{threshold energy}. For example, a proton that hits a lithium-7 nucleus at rest can produce a neutron and beryllium-7. This reaction swallows 1.64~MeV (1~MeV~$\approx1.6\cdot10^{-13}$~J). The masses are as 1 to 7, so the proton needs $\frac87\cdot1.64\approx1.87$~MeV. The other 0.23~MeV stay with the motion of the center. If two equal bodies meet head-on with equal speeds, $V=0$ and \emph{all} the energy is available. So large accelerators let two beams collide.
+
+\quickq{A truck of 3~tons at 10~m/s hits a parked car of 1~ton, and they stick together. What fraction of the kinetic energy is lost?}
+
+\section{Chains and ropes}
+
+\keyidea{Where a chain is picked up or laid down, mass changes its speed all the time. That needs the extra force $\lambda v^2$, with the mass $\lambda$ per meter. If links are jerked into motion, energy is lost.}
+
+A piece of chain with the length $dx=v\,dt$ has the mass $\lambda v\,dt$. If it goes from rest to the speed $v$, or back to rest, in the time $dt$, its momentum changes by $\lambda v\,dt\cdot v$. The force is $\lambda v^2$.
+
+\begin{example}{A chain falls on a scale}\label{ex:85scale}\index{falling chain}
+A thin chain of 0.50~kg and 1.0~m hangs so that its lower end just touches a scale. You let it go. What does the scale show while it falls? (The links on it lie still, in a flat heap.)
+
+\solution
+\step{Speed} The links in the air don't push each other and fall freely. When the length $x$ lies on the scale, the upper end has fallen by $x$, so $v^2=2gx$.
+
+\step{Force} Stopping the links takes $\lambda v^2=2\lambda gx$, and the heap weighs $\lambda gx$. Together the scale shows $3\lambda gx$, three times the weight of what lies on it.
+
+\step{Numbers} With the last link it shows $3\cdot0.50\cdot9.8\cdot1.0=14.7$~N, and right after it 4.9~N.
+
+\checkit Look at the whole chain with $\dot P=F_{\text{out}}$, downward positive. $P=\lambda(L-x)v$ gives $\dot P=\lambda(L-x)g-\lambda v^2$, since $\dot x=v$ and $\dot v=g$. And $\dot P=\lambda Lg-N$. So $N=\lambda gx+\lambda v^2$ again.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[line width=2.2pt,mbblue,dash pattern=on 3pt off 1.4pt](0,0.42)--(0,2.35);\draw[helper](0,2.35)--(0,3.3);\draw[helper](-0.3,3.3)--(0.3,3.3);
+\draw[line width=2.2pt,mbblue,dash pattern=on 3pt off 1.4pt](-0.42,0.27)--(0.42,0.27)(-0.25,0.38)--(0.3,0.38);
+\draw[main,fill=mbtint](-0.9,0)rectangle(0.9,0.17);\draw[main,fill=black!10](-0.55,-0.5)rectangle(0.55,0);
+\draw[latex-latex](0.55,2.35)--(0.55,3.3)node[midway,anchor=west]{$x$};\draw[-latex,line width=1pt](-0.35,1.9)--(-0.35,1.1)node[midway,anchor=east]{$v$};
+\end{scope}
+\begin{scope}[xshift=30mm,yshift=-6mm]
+\begin{axis}[width=6.6cm,height=4.2cm,axis lines=left,xmin=0,xmax=0.72,ymin=0,ymax=17.5,xtick={0,0.2,0.4,0.6},ytick={0,4.9,14.7},xlabel={$t$ (s)},ylabel={scale (N)},font=\small,ticklabel style={font=\scriptsize},clip=false]
+\addplot[main,line width=1.2pt,domain=0:0.4518,samples=40]{72.03*x*x};\addplot[helper]coordinates{(0.4518,14.7)(0.4518,4.9)};\addplot[main,line width=1.2pt]coordinates{(0.4518,4.9)(0.68,4.9)};
+\addplot[helper]coordinates{(0,14.7)(0.4518,14.7)};
+\end{axis}
+\end{scope}
+\begin{scope}[xshift=113mm]
+\draw[line width=2.2pt,mbblue,dash pattern=on 3pt off 1.4pt](0,0.12)--(0,2.6);
+\draw[line width=2.2pt,mbblue,dash pattern=on 3pt off 1.4pt](-0.62,0.05)--(0.62,0.05)(-0.5,0.16)--(0.45,0.16)(-0.32,0.27)--(0.28,0.27);
+\draw[line width=0.6pt](-1.1,-0.05)--(1.5,-0.05);\draw[-latex,line width=1.3pt](0,2.6)--(0,3.5)node[anchor=west]{$F$};
+\draw[latex-latex](0.8,0)--(0.8,2.6)node[midway,anchor=west]{$y$};\draw[-latex,line width=1pt](-0.35,1.1)--(-0.35,1.9)node[midway,anchor=east]{$v$};
+\end{scope}
+\end{tikzpicture}
+\caption{A chain falls on a scale, what the scale shows, and a chain pulled from a heap.}\label{fig:85chains}
+\end{figure}
+
+\begin{example}{A crane lifts a chain}\label{ex:85crane}
+A crane pulls a heavy chain, 12~kg per meter, straight up from a heap with the constant speed 1.5~m/s. Find the force when 5.0~m are in the air. Where does the crane's work go?
+
+\solution
+\step{Force} In Theorem~\ref{thm:85mass} the hanging part has $m=\lambda y$, $\dot m=\lambda v$, $\dot{\vc v}=\vc0$, and the new links come with the relative velocity $v$ \emph{downward}. So $0=F-\lambda yg-\lambda v^2$, and $F=\lambda gy+\lambda v^2=588+27=615$~N.
+
+\step{Power} The crane gives $Fv\approx922$~W. Of this, $\lambda gyv=882$~W go into height and $\frac12\lambda v^2\cdot v\approx20$~W into motion. The last 20~W heat the chain, because each link starts with a jerk, a small inelastic collision.
+\end{example}
+
+The same happens to sand on a conveyor belt (Volume~5, Chapter~6, Problem~25). Energy is conserved only if no link is jerked, as when a chain slides over a smooth edge (Problem~16).
+
+\quickq{A freight car of 20~tons rolls at 3~m/s without friction, and 10~tons of sand fall straight down into it. How fast is it then? And after all the sand has run out through a hole?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{114mm}@{}}\toprule
+Idea & What it says\\\midrule
+center of mass & $\vc R=\frac1M\int\vc r\,dm$, and $M\ddot{\vc R}=\vc F_{\text{out}}$. Inner forces cancel.\\[3pt]
+momentum & $\vc P=M\dot{\vc R}$, and $\Delta\vc P=\int\vc F_{\text{out}}\,dt$. Conserved in each direction without outside force.\\[3pt]
+changing mass & $m\dot{\vc v}=\vc F+\dot m\,\vc u$, with $\vc u$ relative to the body.\\[3pt]
+rocket & $\Delta v=u\ln\frac{m_0}{m_1}-gT$ (straight up). Drop empty stages.\\[3pt]
+restitution & Relative speed after $=e\,\cdot$ relative speed before, along the line of centers. Across it nothing changes.\\[3pt]
+center-of-mass frame & $K=\frac12MV^2+K_{\text{in}}$, and $K_{\text{in}}=\frac12\mu v_{\text{rel}}^2$ for two bodies. Only $K_{\text{in}}$ can be lost or used. Elastic collisions only turn the velocities.\\[3pt]
+chains & Picking up or laying down a chain needs the extra force $\lambda v^2$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Bodies of 1~kg, 2~kg and 5~kg are at $(0,0)$, $(4,0)$ and $(0,8)$ (in m). Their velocities are $(8,0)$, $(0,4)$ and $(0,0)$ (in m/s).
+Find $\vc R$, $\vc P$ and $\dot{\vc R}$. Where is the center of mass 3~s later, if there are no outside forces?\end{problem}
+
+\begin{problem}A flat disk has the radius 10~cm. A round hole with the radius 4~cm is cut out, with its center 5~cm from the center of the disk. Where is the center of mass of the rest?\end{problem}
+
+\begin{problem}A tennis ball of 58~g arrives at 20~m/s and flies back at 30~m/s. During the contact of 5~ms the force is $F(t)=c\,t\,(T-t)$ with $T=5$~ms. Find the impulse, the average force and the largest force.\end{problem}
+
+\begin{problem}A rocket in empty space has the gas speed $u$. What fraction of its mass at the start must be fuel, so that it gains the speed
+\begin{rowparts}\item $\frac u2$ \item $u$ \item $3u$\,?\end{rowparts}\end{problem}
+
+\begin{problem}A body of 3~kg with 4~m/s meets a body of 1~kg with $-2$~m/s on a line. The coefficient of restitution is 0.5. Find both velocities afterward and the energy lost.\end{problem}
+
+\begin{problem}A body of 2~kg with 6~m/s runs toward a body of 4~kg at rest.
+\begin{parts}\item Find both velocities in the center-of-mass frame. \item Split the kinetic energy into its two parts. \item The collision is elastic and on a line. Find the velocities afterward by turning them around in the center-of-mass frame.\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item In empty space a rocket can become faster than its own gas flies out. \item In empty space it is better to burn the fuel quickly than slowly. \item If two bodies hit each other, the center of mass gets a jerk. \item In the center-of-mass frame a perfectly inelastic collision leaves both bodies at rest. \item In a hit on a line, a body can give a heavier body at rest all its momentum.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A toy consists of a solid half ball with the radius $a$ and, on its flat side, a solid cone of the same material with the same radius and the height $h$. The center of mass of a cone is at $\frac h4$ above its base.
+\begin{parts}\item Find the height $h$ for which the center of mass of the toy lies exactly in the flat side. \item The toy stands on the round part. For smaller $h$ it always stands up again when you tip it. Explain why. (The center of the ball is always vertically above the point of contact.)\end{parts}\end{problem}
+
+\begin{problem}A bullet of 8~g goes through a block of wood of 1.2~kg that hangs on long cords. It enters at 400~m/s and leaves at 150~m/s.
+\begin{parts}\item How high does the block swing, and how much energy became heat? \item Why may you use the conservation of momentum although the cords pull on the block?\end{parts}\end{problem}
+
+\begin{problem}A small research rocket has 1,000~kg at the start, of which 700~kg is fuel. The gas leaves at 2,200~m/s, 35~kg each second. It flies straight up. Ignore the air.
+\begin{parts}\item Find the acceleration at the start and just before the engine stops. \item How fast is it at the end of the burn? \item How fast would it be if the engine burned the same fuel at 7~kg per second?\end{parts}\end{problem}
+
+\begin{problem}The space probe \emph{Dawn}, launched in 2007 toward two bodies in the asteroid belt, had about 1,218~kg at launch. Of this, 425~kg was xenon for ion engines with $u\approx30.4$~km/s.
+\begin{parts}\item How much could it change its speed with all the xenon? \item One engine gives a thrust of about 0.090~N. How many years does the xenon last? \item Which start mass would the same 793~kg have needed with a chemical engine with $u=3.1$~km/s?\end{parts}\end{problem}
+
+\begin{problem}(Spreadsheet or Python.) A rocket of 100~tons carries 1~ton with two stages. The first stage has the mass $s$ (in tons) and the second $99-s$. The empty part of each stage is 10\% of the stage. The first engine has $u_1=2.8$~km/s and the second $u_2=4.4$~km/s.
+\begin{parts}\item Write $\Delta v$ in empty space as a function of $s$. \item Calculate it for $s=50$ to $98$ and find the best $s$ to the nearest ton. How much is lost if $s$ is 5~tons away from it?\end{parts}\end{problem}
+
+\begin{problem}On an air table a puck of 50~g slides to the east at 2.4~m/s and hits a puck of 80~g at rest. Afterward the first moves at 1.2~m/s in a direction $60\dg$ north of east.
+\begin{parts}\item Find the velocity of the second puck and the fraction of the kinetic energy that is lost. \item The pucks are smooth. In which direction was the line of centers, and what was $e$?\end{parts}\end{problem}
+
+\begin{problem}Two billiard balls have a diameter of 57~mm. You want the resting ball to leave at $40\dg$ to the direction of your shot of 3.0~m/s.
+\begin{parts}\item By how much must the path of your ball's center miss the center of the resting ball? \item Find the speeds and directions of both balls for $e=1$. \item You aim 3~mm too far to the side. By how many degrees does the direction of the struck ball change?\end{parts}\end{problem}
+
+\begin{problem}In a tube with mercury vapor, electrons hit mercury atoms at rest. An atom has about $3.66\cdot10^5$ times the mass of an electron, and it can take in the energy 4.9~eV inside (1~eV~$=1.6\cdot10^{-19}$~J).
+\begin{parts}\item What fraction of its energy can an electron lose at most in an elastic collision? \item Which kinetic energy does it need at least to bring an atom to the state with 4.9~eV? \item A mercury atom hits a mercury atom at rest instead. Which kinetic energy does it need?\end{parts}\end{problem}
+
+\begin{problem}A chain of the length $L=1.2$~m, with the mass $\lambda$ per meter, lies stretched out on a smooth table. A part of $x_0=0.30$~m hangs over the edge, which guides the chain downward, and you let it go. For the length $x(t)$ that hangs, Chapter~2, Problem~24 found $\ddot x=\frac gLx$.
+\begin{parts}\item Use the energy to find the speed as a function of $x$. How fast is the chain when its end leaves the table? \item Only the edge pushes the chain horizontally. Find this force from the horizontal momentum $\lambda(L-x)\dot x$. \item For which $x$ is the force 0? What would the chain do from then on at a plain edge without a guide?\end{parts}\end{problem}
+
+\begin{problem}A drone of 1.2~kg hovers. It pulls in air at rest from above and pushes it down, 2.0~kg each second, with the speed $w$.
+\begin{parts}\item Find $w$ and the smallest power that this needs. \item Show that the power is $\frac{(mg)^2}{2\dot m}$, where $\dot m$ is the air per second. Why do helicopters have large rotors? \item A rocket wants a large $u$, but a drone does better with a small $w$. Explain the difference.\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Drop a table tennis ball on a hard floor and record the sound of its bounces with a phone. (The app phyphox has the experiment \emph{(In)elastic collision} for this.)
+\begin{parts}\item Let $T_1$ be the time between the first and the second bounce and $T_2$ the time between the second and the third. Show that $e=\frac{T_2}{T_1}$, if $e$ is the same at every bounce. \item Show that the ball fell from the height $h=\frac g8\left(\frac{T_1}e\right)^2$. \item Someone measures 0.451~s, 0.410~s and 0.372~s. Find $e$ from each pair, and $h$. \item Do it yourself and compare $h$ with a ruler. Is $e$ really constant?\end{parts}\end{problem}
+
+\begin{problem}In September 2022 the space probe DART was steered into Dimorphos, a small moon of an asteroid, with about 580~kg and 6.1~km/s. The orbital speed of the moon fell by 2.7~mm/s. Its mass isn't known well. Take values between $2.5\cdot10^9$ and $4.5\cdot10^9$~kg.
+\begin{parts}\item By how much should the speed have changed if the probe had just stuck to it? (Treat the hit as head-on.) \item Compare with the measured value. Where did the additional momentum come from? \item Why is this good news for anyone who wants to push an asteroid out of its way?\end{parts}\end{problem}
+
+\begin{problem}Only outside forces can accelerate the center of mass.
+\begin{parts}\item A car speeds up, although its engine is inside. Which outside force accelerates it? What happens on ice? \item On a calm lake someone puts a strong fan on a sailboat and lets it blow into the sail. Will the boat move forward, if all the air stops at the sail? What if the sail throws the air back? \item When you jump, the floor pushes you up. How much work does this force do on you, if your feet don't move while it acts? Where does your kinetic energy come from?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(How high?) A rocket starts straight up from rest. The gas speed $u$ and $|\dot m|$ are constant, and after the time $T$ its mass has fallen from $m_0$ to $m_1$. Let $q=\frac{m_0}{m_1}$. Ignore the air, and take $g$ as constant.
+\begin{parts}\item Show that at the end of the burn it has the height
+\[h=uT\left(1-\frac{\ln q}{q-1}\right)-\frac12gT^2.\]
+\item Find $h$ for the first stage of Saturn~V (Example~\ref{ex:85saturn}). The real stage was dropped at a height of about 66~km. \item Which condition must $u$, $T$ and $q$ satisfy, so that the rocket lifts off at once? Check it for Saturn~V.\end{parts}\end{starproblem}
+
+\begin{starproblem}(A chain through a hole.) A long chain lies in a heap beside a hole in a table. One end hangs down a little and pulls more and more links into motion. Let $x$ be the length that hangs, with $x\approx0$ and $\dot x\approx0$ at the start.
+\begin{parts}\item Show that $\frac d{dt}(x\dot x)=gx$. \item Multiply by $x\dot x$ and integrate. Show that $\dot x^2=\frac23gx$. \item Show that the chain falls with the constant acceleration $\frac g3$. \item What fraction of the potential energy is lost? Why is this different from the chain in Problem~16?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A ball in between.) Three balls lie in a line. The first, $m_1$, comes with the speed $v$ and hits the second, $m$, at rest. The second then hits the third, $m_3$, also at rest. All collisions are elastic and on a line.
+\begin{parts}\item Find the speed of the third ball. \item Which mass $m$ makes it largest? \item Let $m_1=4m_3$. Compare the best case with a direct hit without a ball in between.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Two atoms on a spring.) Two bodies $m_1$ and $m_2$ on a line are joined by a spring with the constant $k$ and the natural length $\ell$. No outside forces act.
+\begin{parts}\item Let $x=x_2-x_1-\ell$ be the stretch. Show that $\mu\ddot x=-kx$ with the reduced mass $\mu$. So the two bodies vibrate like one body with the mass $\mu$ on a fixed spring, at the frequency $\frac1{2\pi}\sqrt{k/\mu}$ (Volume~5, Chapter~12). \item In hydrogen chloride the masses are 1.008 and 34.97 (in atomic units). In deuterium chloride a heavy hydrogen atom with 2.014 takes the place of the light one, and the bond is just as stiff. Find the ratio of the two frequencies. \item Spectra give 2,990.9 and 2,145.2 for the two frequencies, in the unit that is usual there. Compare. What would you get if you took the chlorine atom as fixed?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Many stages.) A rocket has the total mass $m_0$ and the payload $\pi m_0$, with $0<\pi<1$ (here $\pi$ is just a number, such as 0.01). It has $n$ stages. The empty part of each stage is the fraction $s$ of the stage, and all engines have the same $u$. Let $p_i$ be the fraction of the mass before burn $i$ that remains after stage $i$ is burned and dropped. So $p_1p_2\cdots p_n=\pi$.
+\begin{parts}\item Show that burn $i$ gives $\Delta v_i=-u\ln\bigl(s+(1-s)p_i\bigr)$. \item Show for $n=2$ that $p_1=p_2$ is best. \item Take all $p_i$ equal. Calculate $\Delta v$ for $n=1,2,3,4$ with $\pi=0.01$, $s=0.1$ and $u=3.3$~km/s. \item What is the limit for $n\to\infty$? Why do real rockets have only two or three stages?\end{parts}\end{starproblem}
+\countproblems

@@ -1,0 +1,460 @@
+\chapter{Angular Momentum}
+
+\begin{opening}
+Why does a falling cat land on its feet?
+\end{opening}
+
+\bigpicture
+
+You hold a cat with its feet up and let go. It isn't turning at that moment, and nothing outside can start it turning, since gravity has no torque about its center of mass. All the same its feet soon point down. The cat manages this because it isn't rigid. It pulls in its front legs and turns the front half by a large angle, while the rear half, with its legs stretched out, turns back by a small one. Then it changes the roles. At every moment the two turning motions balance, and after the two steps the whole cat has turned.
+
+What balances is the \emph{angular momentum}, $\vc L=\vc r\times\vc p$ for a single body. Torque changes angular momentum in the same way as force changes momentum. In a system the forces between the parts have no total torque, so only torques from outside count. If there are none, $\vc L$ stays constant, in size and direction.
+
+This law works where energy is of little help: in collisions, and for bodies that change their shape. For a planet it gives you Kepler's law of equal areas, because the pull of the Sun has no torque about the Sun.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\newcommand{\half}[4]{\begin{scope}[shift={(#1,#2)},rotate=#4]
+\foreach\s in{-0.13,0.13}\draw[main,line width=2pt](\s,0.25)--(\s,{0.34+#3});
+\draw[main,fill=mbtint](0,0)circle(0.34);\end{scope}}
+\foreach\x/\fa/\fl/\ra/\rl/\l in{0/0/0.3/0/0.3/start,2.75/90/0.1/-10/0.42/step 1,5.5/80/0.42/80/0.1/step 2,8.25/170/0.1/70/0.42/step 1 again,11/160/0.42/160/0.1/step 2 again}{
+\half{\x}{0}{\fl}{\fa}\half{\x}{-1.6}{\rl}{\ra}\node[anchor=base]at(\x,0.85){\l};}
+\node[anchor=east]at(-0.75,0){front half};\node[anchor=east]at(-0.75,-1.6){rear half};
+\foreach\x in{1.37,4.12,6.87,9.62}\draw[maparrow](\x-0.25,-0.8)--(\x+0.25,-0.8);
+\begin{scope}[yshift=-3.75cm,xshift=-0.75cm,mapbox/.append style={text width=26.5mm,minimum height=15mm,inner sep=1.5mm}]
+\node[mapbox](a)at(0,0){\textbf{One body}\\$\vc L=\vc r\times\vc p$\\$\dot{\vc L}=\vc r\times\vc F$};
+\node[mapbox](b)at(3.9,0){\textbf{System}\\only outside\\torques count};
+\node[mapbox](c)at(7.8,0){\textbf{No torque}\\$\vc L$ is constant};
+\node[mapbox](d)at(11.7,0){\textbf{Uses}\\skaters, stars\\collisions, orbits};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);\draw[maparrow](c)--(d);
+\end{scope}
+\end{tikzpicture}
+\caption{The two halves of a falling cat, seen along its back. The short lines are the legs, stretched out or pulled in.}\label{fig:87map}
+\end{figure}
+
+\section{Cross products in physics}
+
+\keyidea{Angular momentum is $\vc r\times\vc p$ and torque is $\vc r\times\vc F$, both measured from the same fixed point. The torque is the rate at which the angular momentum changes.}
+
+In Chapter~6 the axis was given. In space the cross product (Volume~4, Chapter~10) also tells its direction.
+
+\begin{definition}{Angular momentum and torque}\label{def:87L}\index{torque!as a vector}\index{cross product!in physics}
+Choose a point $O$. A body with the momentum $\vc p=m\vc v$ is at the position $\vc r$, measured from $O$, and the force $\vc F$ acts on it. Its \term{angular momentum} about $O$ and the torque of $\vc F$ about $O$ are
+\[\vc L=\vc r\times\vc p\ \text{ (in kg\,m$^2$/s)}\qquad\text{and}\qquad\boldsymbol\tau=\vc r\times\vc F\ \text{ (in N\,m)}.\]
+\end{definition}
+
+Point the fingers of your right hand along $\vc r$ and curl them toward $\vc p$. Then the thumb shows the direction of $\vc L$: a motion around $O$ that looks counterclockwise to you has $\vc L$ pointing at you. The size is $L=mvr\sin\varphi$, where $\varphi$ is the angle between $\vc r$ and $\vc v$. This is momentum times lever arm, $L=mv\,b$, where $b$ is the distance from $O$ to the line of the motion.
+
+If the motion stays in the $xy$-plane, only the $z$-component is left. Insert $\vc r=r\,\vc e_r$ and $\vc v=\dot r\,\vc e_r+r\dot\theta\,\vc e_\theta$ from Chapter~1:
+\[L_z=m(x\dot y-y\dot x)=mr^2\dot\theta.\]
+
+\begin{theorem}{Torque changes angular momentum}\label{thm:87tau}\index{angular momentum!and torque}
+Let $O$ be a fixed point in an inertial frame and $\boldsymbol\tau$ the sum of the torques of all forces on a body of constant mass, about $O$. Then
+\[\frac{d\vc L}{dt}=\boldsymbol\tau.\]
+\end{theorem}
+\begin{proof}
+By the product rule $\frac d{dt}(\vc r\times m\vc v)=\vc v\times m\vc v+\vc r\times m\vc a$. The first term is $\vc0$, and $m\vc a=\vc F$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\coordinate(O)at(0,0);\coordinate(P)at(3.2,1.5);\coordinate(Q)at(0,1.5);
+\draw[helper](-0.9,1.5)--(5.6,1.5);\draw[-latex,other](O)--(P)node[pos=0.55,anchor=north west,inner sep=1.5pt]{$\vc r$};
+\draw[-latex,line width=1.6pt,mbblue](P)--++(1.6,0)node[anchor=south]{$\vc p$};\node[dot]at(P){};
+\draw[latex-latex,black!65](O)--(Q)node[midway,anchor=east]{$b$};\coordinate(X1)at(4.6,1.5);\coordinate(Y1)at(4.48,2.1);\draw[helper](P)--(Y1);\pic[ang,angle radius=7mm]{angle=X1--P--Y1};\node[inner sep=0pt]at($(P)+(1.0,0.23)$){$\varphi$};
+\fill(O)circle(1.7pt)node[anchor=north]{$O$};
+\node[anchor=north]at(2.6,-0.35){$L=mvr\sin\varphi=mvb$};
+\end{scope}
+\begin{scope}[xshift=8.4cm,yshift=-0.2cm]
+\draw[main,line width=1.2pt](-0.5,0)--(5.2,0);\draw[main,fill=mbtint](-0.35,0)rectangle(0,2.5);
+\draw[main,domain=0:4.2,samples=40]plot(\x,{2.5-2.5*(\x/4.2)^2});
+\coordinate(P)at(2.52,1.6);\node[dot]at(P){};\draw[-latex,other](0,0)--(P)node[pos=0.5,anchor=south east,inner sep=1.5pt]{$\vc r$};
+\draw[-latex,line width=1.6pt,black!65](P)--++(0,-1.1)node[anchor=west]{$m\vc g$};
+\draw[helper](2.52,0.35)--(2.52,0);\draw[latex-latex,black!65](0,-0.3)--(2.52,-0.3);\node[fill=white,inner sep=1.5pt]at(1.26,-0.3){$vt$};\draw[helper](2.52,0)--(2.52,-0.4)(0,0)--(0,-0.4);
+\fill(0,0)circle(1.7pt);\node[anchor=north east]at(-0.02,-0.02){$O$};\draw[-latex,line width=1.6pt,mbblue](0,2.5)--(1.1,2.5)node[anchor=west]{$v$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a body that flies past $O$ in a straight line has an angular momentum about $O$, and it stays the same. Right: the stone of Example~\ref{ex:87stone}. The lever arm of its weight grows with time.}\label{fig:87def}
+\end{figure}
+
+\begin{example}{A stone from a tower}\label{ex:87stone}
+A stone of 0.50~kg is thrown horizontally at 12~m/s from a tower of 20~m. Find its angular momentum about the foot $O$ of the tower, and check the theorem. (No air.)
+
+\solution
+\step{Motion} $x=vt$ and $y=h-\frac12gt^2$, so $\dot x=v$ and $\dot y=-gt$.
+
+\step{Angular momentum} Insert this into $m(x\dot y-y\dot x)$: $L_z=-mv\left(h+\frac12gt^2\right)$. It is negative because the stone turns clockwise around $O$. At the start $L_z=-120$~kg\,m$^2$/s. At the landing $\frac12gt^2=h$, so it is twice as much, $-240$.
+
+\checkit The weight has the lever arm $vt$, so $\tau_z=-mg\cdot vt$, and this is exactly $\dot L_z$.
+\end{example}
+
+\begin{property}{Turning about an axis}\label{prop:87axis}\index{angular momentum!about a fixed axis}
+If all parts of a system turn about the $z$-axis with the same angular velocity $\omega$, then $L_z=I\omega$. This also holds while parts move toward the axis, away from it or along it, with the value that $I$ has at this moment. The $z$-component of a torque is $\tau_z=rF_t$, as in Chapter~6.
+\end{property}
+\begin{proof}
+A piece at the distance $r_i$ from the axis contributes $m_ir_i^2\omega$, since only the part of its velocity along the circle, $r_i\omega$, enters $L_z$. Add up. Do the same with $\vc F$ in place of $\vc p$.
+\end{proof}
+
+So $\tau_z=\frac d{dt}(I\omega)$, and for a rigid body $\tau=I\alpha$. $\vc L$ can have other components too (Chapter~10).
+
+\quickq{A car of 1,200~kg drives at 20~m/s on a straight road that passes a tree at a distance of 15~m. Find its angular momentum about the tree. Does it change while the car drives past?}
+
+\section{Conservation}
+
+\keyidea{Only torques from outside change the total angular momentum of a system. This also holds about the center of mass, even if it is accelerated.}
+
+\begin{theorem}{Angular momentum of a system}\label{thm:87sys}\index{angular momentum!of a system}\index{internal torque}\index{conservation of angular momentum}
+Let $\vc L=\sum\vc r_i\times m_i\vc v_i$ be the total angular momentum of a system about a fixed point $O$ of an inertial frame, and $\boldsymbol\tau_{\text{out}}$ the sum of the torques of the \emph{outside} forces about $O$. If any two parts act on each other with opposite forces along the line that joins them, then
+\[\frac{d\vc L}{dt}=\boldsymbol\tau_{\text{out}}.\]
+If a component of $\boldsymbol\tau_{\text{out}}$ is zero all the time, the same component of $\vc L$ is constant.
+\end{theorem}
+\begin{proof}
+Add Theorem~\ref{thm:87tau} for all parts. If part 2 acts on part 1 with the force $\vc f$, then part 1 acts on part 2 with $-\vc f$. Together their torques are
+\[\vc r_1\times\vc f+\vc r_2\times(-\vc f)=(\vc r_1-\vc r_2)\times\vc f=\vc0,\]
+because $\vc f$ is parallel to the joining line $\vc r_1-\vc r_2$. So all inner torques cancel in pairs.
+\end{proof}
+
+The proof also works for two bodies that touch and rub, since then $\vc r_1=\vc r_2$ at the point of contact, and $\vc f$ may have any direction.
+
+A car, a ball or a cat is accelerated, so no point of it is a fixed point of an inertial frame. This doesn't matter if you choose the right point.
+
+\begin{theorem}{Angular momentum about the center of mass}\label{thm:87cm}\index{center of mass!angular momentum about}\index{angular momentum!about the center of mass}
+Let $\vc R$ be the center of mass of a system with the total momentum $\vc P$, and let $\vc r_i'=\vc r_i-\vc R$ and $\vc v_i'=\vc v_i-\dot{\vc R}$ (called $\vc w_i$ in Chapter~5). Put $\vc L_c=\sum\vc r_i'\times m_i\vc v_i'$. Then
+\[\vc L=\vc R\times\vc P+\vc L_c\qquad\text{and}\qquad\frac{d\vc L_c}{dt}=\boldsymbol\tau_c,\]
+where $\boldsymbol\tau_c$ is the sum of the torques of the outside forces, measured from the center of mass. The second formula holds however the center of mass moves.
+\end{theorem}
+\begin{proof}
+Seen from the center of mass, $\sum m_i\vc r_i'=\vc0$ and $\sum m_i\vc v_i'=\vc0$. Multiply out $\sum(\vc R+\vc r_i')\times m_i(\dot{\vc R}+\vc v_i')$. The two mixed terms contain these sums and vanish. This leaves the first formula.
+
+For the second, differentiate $\vc L_c$. Since $\vc v_i'\times\vc v_i'=\vc0$,
+\[\frac{d\vc L_c}{dt}=\sum\vc r_i'\times m_i\bigl(\vc a_i-\ddot{\vc R}\bigr)=\sum\vc r_i'\times m_i\vc a_i-\Bigl(\sum m_i\vc r_i'\Bigr)\times\ddot{\vc R}.\]
+The last term is $\vc0$ again. In the first one $m_i\vc a_i$ is the force on part $i$, and the inner torques cancel as before.
+\end{proof}
+
+The Earth's yearly motion around the Sun is in $\vc R\times\vc P$, and its daily rotation in $\vc L_c$. It follows:
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item If a rigid body turns about an axis through its center of mass, and this axis keeps its direction, then the component of $\boldsymbol\tau_c$ along it is $\tau_c=I_c\alpha$, even while the center is accelerated.\index{torque!about the center of mass} Chapter~6 needed this for the ball that slides and rolls.
+\item Uniform gravity has no torque about the center of mass: $\sum\vc r_i'\times m_i\vc g=\left(\sum m_i\vc r_i'\right)\times\vc g=\vc0$. So a diver, a thrown hammer or a falling cat keeps its $\vc L_c$ until it touches something, as long as the air doesn't matter.
+\end{itemize}
+
+\begin{example}{How to turn a telescope in space}\label{ex:87wheel}\index{reaction wheel}
+A space telescope floats without turning. It has $I=80{,}000$~kg\,m$^2$ about a certain axis. Inside sits a wheel with $I_w=0.80$~kg\,m$^2$ about the same axis. A motor quickly brings the wheel to 1,500 turns a minute. How long does it take until the telescope has turned by $90\dg$? What happens when the motor stops the wheel?
+
+\solution
+\step{Conservation} No outside torque, so always $I\Omega+I_w\omega=0$. With $\omega=157$~rad/s, $\Omega=-\frac{0.80\cdot157}{80{,}000}\approx-1.57\cdot10^{-3}$~rad/s. This is $0.09\dg$ a second, the opposite way.
+
+\step{Time} $\frac{90}{0.09}=1{,}000$~s, about 17 minutes.
+
+\step{Stop} When $\omega=0$, also $\Omega=0$. The telescope rests in its new direction.
+\end{example}
+
+Such \emph{reaction wheels} point the Hubble and James Webb space telescopes. The angular momentum was always zero, and still the whole has a new direction.
+
+\quickq{You sit at rest on a chair that turns easily and hold a wheel with a vertical axle. You set the wheel spinning counterclockwise with your hand, and later you stop it with your hand. What does the chair do?}
+
+\section{Central forces}
+
+\keyidea{A force that always points to one fixed center, or away from it, has no torque about this center. So $\vc L$ is constant, the motion stays in a plane, and $r^2\dot\theta$ never changes.}
+
+\begin{definition}{Central force}
+A force on a body is a \term{central force} with the center $O$ if it always acts along the line through $O$ and the body: $\vc F=F_r\,\vc e_r$, with $F_r<0$ for attraction and $F_r>0$ for repulsion.
+\end{definition}
+
+Examples are the gravity of the Sun, the electric force of a nucleus and a string that runs through a small hole.
+
+\begin{theorem}{Motion under a central force}\label{thm:87central}\index{central force!motion under}\index{conservation of angular momentum!central force}
+If a body moves under a central force alone, its angular momentum $\vc L$ about the center is constant. If $\vc L\ne\vc0$, the body stays in the plane through the center perpendicular to $\vc L$, and there
+\[mr^2\dot\theta=L,\qquad m\ddot r=F_r+\frac{L^2}{mr^3}.\]
+If $\vc L=\vc0$, it moves on a straight line through the center.
+\end{theorem}
+\begin{proof}
+$\boldsymbol\tau=\vc r\times F_r\,\vc e_r=\vc0$, since the two are parallel. So $\vc L$ is constant. The cross product $\vc r\times\vc p$ is perpendicular to $\vc r$. Therefore $\vc r\cdot\vc L=0$ at every moment, and this is the equation of the plane. In the plane the radial part of Newton's law is $m(\ddot r-r\dot\theta^2)=F_r$ (Chapter~1). Insert $\dot\theta=\frac L{mr^2}$. If $\vc L=\vc0$, then $\dot\theta=0$ as long as $r>0$, and the direction from the center never changes.
+\end{proof}
+
+The second equation contains only $r$. It is motion on a line with an additional outward term $\frac{L^2}{mr^3}$, and Chapter~8 uses it for the orbits of planets. For small $r$ it grows faster than gravity, which goes only like $\frac1{r^2}$. That is why a planet doesn't fall into the Sun.
+
+At the nearest and at the farthest point of the path $\dot r=0$. The velocity is perpendicular to $\vc r$ there, and $L=mrv$. Together with energy this is often all you need.
+
+\begin{example}{How close does an alpha particle come}\label{ex:87alpha}\index{Rutherford scattering}\index{impact parameter}
+An alpha particle with the energy 5.0~MeV flies toward a gold nucleus. Without a force it would miss the center of the nucleus by $b=30$~fm (1~fm~$=10^{-15}$~m). The nucleus repels it with a force $\frac c{r^2}$, where $c=227$~MeV\,fm, and stays at rest. How close do they come?
+
+\solution
+\step{Two conserved quantities} Let $v$ be the speed far away and $w$ the speed at the nearest distance $d$. Angular momentum: $mvb=mwd$. The potential energy of the force is $\frac cr$, because $-\frac d{dr}\frac cr=\frac c{r^2}$. So with $E=\frac12mv^2$ energy gives $E=\frac12mw^2+\frac cd$.
+
+\step{Remove $w$} Since $w=\frac{vb}d$, we have $E=E\,\frac{b^2}{d^2}+\frac cd$. Multiply by $\frac{d^2}E$:
+\[d^2-\frac cE\,d-b^2=0.\]
+
+\step{Numbers} $\frac cE=45.4$~fm, so $d=22.7+\sqrt{22.7^2+30^2}\approx60$~fm. In a head-on flight, with $b=0$, it would be 45~fm.
+\end{example}
+
+The distance $b$ is called the \term{impact parameter}. Problem~25 asks for the angle of the deflection.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.031]
+\begin{scope}[rotate=127.18]
+\coordinate(N)at(0,0);
+\draw[main,line width=1.2pt]plot[domain=-35:44.5,samples=80,variable=\t]({39.6*cos(\t)/(1.6568*cos(\t)-1)},{39.6*sin(\t)/(1.6568*cos(\t)-1)});
+\coordinate(D)at(60.3,0);
+\end{scope}
+\fill[black](N)circle(2.6)node[anchor=north,yshift=-2mm]{nucleus};
+\draw[helper](-172,30)--(90,30);\draw[helper](-172,0)--(-4,0);
+\draw[latex-latex,black!65](-140,0)--(-140,29.6);\node[anchor=west]at(-139,14){$b$};
+\draw[latex-latex,black!65](N)--(D)node[pos=0.33,anchor=south west,inner sep=1.5pt,text=black]{$d$};
+\end{tikzpicture}
+\caption{The path of Example~\ref{ex:87alpha}, drawn to scale. The dashed line at the height $b$ is the path without the force.}\label{fig:87alpha}
+\end{figure}
+
+\quickq{A puck slides without friction around a fixed point under a central force. At its nearest point it is 0.20~m away and has 3.0~m/s. At the farthest point it is 0.50~m away. How fast is it there?}
+
+\section{Skaters and stars}
+
+\keyidea{A body that turns freely and pulls its mass toward the axis turns faster, since $I\omega$ stays constant. The energy $\frac{L^2}{2I}$ grows, and the body itself does the work. With $L=0$ it can still turn itself around by changing its shape.}
+
+\begin{property}{Spinning up}\label{prop:87spin}\index{kinetic energy!and angular momentum}
+A system turns about an axis with $\omega$, and no outside torque acts along this axis. If its moment of inertia changes from $I_1$ to $I_2$, and its parts are at rest relative to each other before and after, then
+\[\omega_2=\frac{I_1}{I_2}\,\omega_1,\qquad K=\frac{L^2}{2I},\quad\text{so}\quad K_2=\frac{I_1}{I_2}\,K_1.\]
+\end{property}
+\begin{proof}
+$L=I\omega$ is constant, and $K=\frac12I\omega^2=\frac{(I\omega)^2}{2I}$.
+\end{proof}
+
+Where does the energy come from? Take a mass $m$ at the distance $r$ from the axis. To keep it on its circle needs the inward force $m\omega^2r=\frac{L^2}{mr^3}$. If you pull it in slowly from $r_1$ to $r_2$, you do the work
+\[\int_{r_2}^{r_1}\frac{L^2}{mr^3}\,dr=\frac{L^2}{2mr_2^2}-\frac{L^2}{2mr_1^2}.\]
+This is exactly the growth of $\frac{L^2}{2I}$ with $I=mr^2$. A skater feels it in the arms.\index{skater} The fastest spin in the record books, by Olivia Oliver in 2015, had 342 turns a minute.
+
+When a heavy star has burned its fuel, its iron core collapses, and a \term{neutron star}\index{star!collapse} remains. It has about 1.4 times the mass of the Sun in a ball with a radius of 10 to 12~km.
+
+\begin{example}{The star in the Crab Nebula}\label{ex:87crab}\index{Crab Nebula}
+In the middle of the Crab Nebula, the remains of a star that people saw explode in the year 1054, a neutron star turns once in 33.4~ms. Take a radius of 12~km. How slowly did the core turn before the collapse, if its radius was 3,000~km and it lost no mass and no angular momentum? By which factor did the energy of rotation grow?
+
+\solution
+\step{Moments of inertia} Both have $I=cMR^2$. If $c$ is about the same, $\frac{I_1}{I_2}=\left(\frac{3{,}000}{12}\right)^2=62{,}500$.
+
+\step{Before} One turn took $62{,}500\cdot0.0334\text{ s}\approx2{,}090$~s, about 35 minutes.
+
+\step{Energy} It grew by the same factor, 62,500. Gravity did the work when the core fell together.
+\end{example}
+
+How fast real cores turn isn't well known, so the example shows only how strong the effect is. The fastest neutron star that is known turns 716 times a second.
+
+\textbf{The cat.}\index{cat, falling} In 1894 Étienne-Jules Marey photographed a falling cat many times a second and showed that it isn't turning at the start. Some scientists found this hard to believe. Their argument was about a rigid body: $I\omega=0$ means $\omega=0$. In 1969 Thomas Kane and M.\,P.\ Scher solved the equations for a model cat of two cylinders, a front and a rear half, that are bent against each other. The next example uses a simpler cat with a straight back.
+
+\begin{example}{Two halves of a cat}\label{ex:87cat}
+Both halves turn about the same axis along the back. With the legs pulled in, a half has the moment of inertia $a$. With the legs stretched out, it has $9a$. In step 1 the front half pulls its legs in and turns by $90\dg$. In step 2 the halves change roles. Follow the angles.
+
+\solution
+\step{First} $L=0$ means $a\,\omega_{\text{front}}+9a\,\omega_{\text{rear}}=0$ at every moment. So the angles have the ratio $9:(-1)$. The front turns by $90\dg$, the rear by $-10\dg$.
+
+\step{Then} Now the front stretches its legs, and the rear pulls them in. The rear turns by $90\dg$, the front by $-10\dg$. Both halves have turned by $80\dg$, and the cat is straight again.
+
+\step{Again} After two more steps it has turned by $160\dg$, and the feet are almost down (Figure~\ref{fig:87map}).
+\end{example}
+
+A real cat does it in one flowing motion. Its back is very flexible, and it also bends in the middle, so that the two halves turn about different axes. This makes the turning easier.
+
+\quickq{A trampoline jumper turns once in 1.2~s with a stretched body, with $I=16$~kg\,m$^2$. Curled up, $I=4$~kg\,m$^2$. How long does one turn take now, and what happens to the kinetic energy?}
+
+\section{Collisions with rotation}
+
+\keyidea{In a collision with a body that turns about an axis, use the angular momentum about this axis. The axis pushes too, but this push has no torque about the axis. If the hit is at the center of percussion, the axis feels nothing.}
+
+Integrate $\dot L=\tau$ over the short time of a collision. A blow with the impulse $J$ (Chapter~5) at the lever arm $x$ changes the angular momentum by
+\[\Delta L=\int\tau\,dt=x\,J.\]
+This is called \term{angular impulse}. The weight has no time to matter. But a stiff hinge can answer a blow with a large force of its own.
+
+\begin{example}{A ball hits a door}\label{ex:87door}
+A door of 18~kg and 0.80~m width stands open and turns freely. A soccer ball of 0.45~kg hits it at a right angle with 12~m/s, 0.70~m from the hinges, and flies straight back with 6.0~m/s. How fast does the door turn? What does the hinge do?
+
+\solution
+\step{Moment of inertia} Seen from above, the door is a rod that turns about its end: $I=\frac13\cdot18\cdot0.80^2=3.84$~kg\,m$^2$.
+
+\step{Angular momentum about the hinge} $0.45\cdot12\cdot0.70=3.84\,\omega-0.45\cdot6.0\cdot0.70$. So $\omega=\frac{3.78+1.89}{3.84}\approx1.48$~rad/s.
+
+\step{Momentum} Before the hit it was $0.45\cdot12=5.4$~N\,s. Afterward the ball has $-2.7$, and the door has $18\cdot0.40\cdot1.48\approx10.6$, together 7.9~N\,s. The difference of 2.5~N\,s came from the hinge. It was jerked, and it pushed the door \emph{forward}.
+\end{example}
+
+\begin{mistake}
+Don't use the conservation of momentum for a body on a hinge or an axle. The axis gives an impulse of unknown size, and it isn't small. Angular momentum about \emph{the axis} is safe, because there this impulse has the lever arm 0. 
+\end{mistake}
+
+\begin{theorem}{Center of percussion}\label{thm:87perc}\index{sweet spot}
+A rigid body can turn about a fixed axis. It is symmetric about the plane through its center of mass perpendicular to the axis, and everything below happens in this plane. The body has the mass $M$, the moment of inertia $I$ about the axis, and its center of mass at the distance $d>0$ from it. It is at rest and gets a short blow with the impulse $J$, at the distance $x$ from the axis on the side of the center of mass, at a right angle to the line from the axis through this center. Then the axis gives the impulse
+\[J_{\text{axis}}=J\left(\frac x\ell-1\right)\quad\text{with}\quad\ell=\frac I{Md},\]
+counted in the direction of $J$. For $x=\ell$ it is zero. This point is the \term{center of percussion}.
+\end{theorem}
+\begin{proof}
+Angular momentum about the axis: $I\omega=xJ$. Momentum: the center of mass gets the speed $d\omega$, so $Md\omega=J+J_{\text{axis}}$. Therefore $J_{\text{axis}}=\frac{Md}I\,xJ-J$.
+\end{proof}
+
+You know $\ell=\frac I{Md}$ from Chapter~6: the body swings about this axis like a simple pendulum of the length $\ell$. So hang up a bat or a hammer by its handle, measure the period, and you have the center of percussion. For a uniform rod or a door it is at $\frac23$ of the length. A doorstop belongs there.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\newcommand{\rod}[4]{\begin{scope}[xshift=#1cm]
+\draw[helper](0,0)--(0,-3.3);\draw[main,line width=3.2pt](0,0)--(0,-3);\fill(0,0)circle(2.6pt);
+\draw[-latex,line width=1.7pt,mbblue](-1.1,-#2)--(-0.08,-#2);\node[anchor=south]at(-0.75,-#2){$J$};
+#3
+\node[anchor=north]at(0,-3.4){#4};\end{scope}}
+\rod{0}{0.9}{\draw[-latex,line width=1.7pt,black!65](0.9,0)--(0.1,0);\node[anchor=west]at(0.9,0){axis};}{$x<\ell$}
+\rod{4.2}{2.0}{\draw[helper](0,-2)--(0.75,-2);\draw[latex-latex,black!65](0.65,0)--(0.65,-2)node[midway,anchor=west]{$\ell$};\draw[helper](0,0)--(0.75,0);}{$x=\ell$: no push}
+\rod{8.6}{2.85}{\draw[-latex,line width=1.7pt,black!65](-0.9,0)--(-0.1,0);\node[anchor=east]at(-0.9,0){axis};}{$x>\ell$}
+\begin{scope}[xshift=12.2cm]
+\draw[helper](0,0)--(0,-3.2);\draw[main,line width=1.1pt,fill=mbtint](-0.09,0.25)--(0.09,0.25)--(0.11,-1.2)..controls(0.13,-1.7)and(0.22,-2.0)..(0.22,-2.5)--(0.2,-3.0)--(-0.2,-3.0)--(-0.22,-2.5)..controls(-0.22,-2.0)and(-0.13,-1.7)..(-0.11,-1.2)--cycle;
+\fill(0,-0.15)circle(2.2pt);\node[anchor=west]at(0.2,-0.15){hands};\node[dot]at(0,-2.35){};\node[anchor=west,align=left]at(0.35,-2.35){center of\\percussion};
+\end{scope}
+\end{tikzpicture}
+\caption{A hanging rod is struck at three places. Gray: the push of the axis on the rod. Right: a baseball bat, where the hands are the axis.}\label{fig:87perc}
+\end{figure}
+
+A batter who hits the ball there feels no kick in the hands from the turning of the bat. The \emph{sweet spot} of a real bat also depends on how the wood vibrates, so it isn't exactly this point.
+
+\quickq{A uniform rod of 1.2~m hangs from its upper end. How far below the axis must you strike it so that the axis feels no blow? In which direction does the axis push if you strike the lower end?}
+
+\section{Equal areas}
+
+\keyidea{The line from the center to a moving body sweeps out area at the rate $\frac L{2m}$. So equal areas in equal times and a central force are the same thing.}
+
+\begin{theorem}{The area law}\label{thm:87area}\index{Kepler's laws!second law}\index{area!swept by an orbit}
+A body moves in a plane around a point $O$, with $r>0$. The line from $O$ to the body sweeps out the area $A$ at the rate
+\[\frac{dA}{dt}=\tfrac12r^2\dot\theta=\frac L{2m}.\]
+This rate is constant during the motion if and only if the force on the body is a central force with the center $O$ (or zero).
+\end{theorem}
+\begin{proof}
+In polar coordinates the area is $\int\frac12r^2\,d\theta$ (Volume~7, Chapter~16). Its rate is $\frac12r^2\dot\theta$, and $L=mr^2\dot\theta$. The rate is constant exactly if $\dot L=0$, which means that the torque $\vc r\times\vc F$ is $\vc0$ all the time. This happens exactly if $\vc F$ is parallel to $\vc r$ or zero.
+\end{proof}
+
+Nothing here depends on how strong the force is or how it changes with the distance. Kepler found the area law for the planets from data. Newton read it in the other direction: since the planets sweep out equal areas around the Sun, the force on them points to the Sun. He proved both directions right at the beginning of the first book of his \emph{Principia} (1687). His proof needs no calculus, only triangles (Figure~\ref{fig:87newton}).
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\coordinate(S)at(0,0);\coordinate(A)at(4.9,0);\coordinate(B)at(4.45,1.75);\coordinate(c)at(4.0,3.5);
+\coordinate(C)at($(c)-0.27*(4.45,1.75)$);
+\fill[mbtint](S)--(A)--(B)--cycle;\fill[mbmid!75](S)--(B)--(C)--cycle;
+\draw[main](A)--(B)--(C);\draw[main](S)--(A)(S)--(B)(S)--(C);\draw[helper](B)--(c)--(S);
+\draw[-latex,line width=1.6pt,black!65](c)--(C);
+\fill(S)circle(2pt)node[anchor=north east]{$S$};\node[anchor=north west]at(A){$A$};\node[anchor=west]at(B){$B$};\node[anchor=west]at(c){$c$};\node[anchor=south east]at(C){$C$};
+\end{scope}
+\begin{scope}[xshift=10.6cm,yshift=1.75cm]
+% true ellipse e=0.35 to show the idea; sun at focus right
+\def\a{2.7}\def\b{2.529}\def\f{0.945}
+\fill[mbtint](\f,-2.369)--plot[domain=-69.51:69.51,samples=50,variable=\t]({\a*cos(\t)},{\b*sin(\t)})--cycle;
+\draw[main](0,0)ellipse(\a cm and \b cm);\draw[helper](\f,-2.369)--(\f,2.369);\fill(\f,0)circle(3pt)node[anchor=north west]{Sun};
+\node[dot]at(\f,2.369){};\node[dot]at(\f,-2.369){};\node[anchor=south west]at(\f,2.369){March};\node[anchor=north west]at(\f,-2.369){September};
+\node[align=center]at(-1.0,0.1){northern\\spring and\\summer};\node[anchor=west]at(2.75,0.9){January};\draw[black!60](2.72,0.75)--(2.7,0);\node[dot]at(\a,0){};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: Newton's idea. A body goes from $A$ to $B$ in one second and would go on to $c$. A short pull toward $S$ at $B$ makes it arrive at $C$ instead, with $cC$ parallel to $BS$. Triangles $SAB$ and $SBc$ have equal bases $AB=Bc$ and the same height. $SBc$ and $SBC$ share the base $SB$ and have equal heights. So $SAB$ and $SBC$ have equal areas. Right: the Earth's orbit, drawn far too oval (Example~\ref{ex:87year}).}\label{fig:87newton}
+\end{figure}
+
+\begin{example}{Why summer is longer}\label{ex:87year}\index{seasons}
+The Earth's orbit has the eccentricity $e=0.0167$. The Earth is nearest to the Sun in early January, only about two weeks after the start of winter in the north. So the line from the March equinox through the Sun to the September equinox is almost perpendicular to the long axis. By how many days is the half year with northern spring and summer longer than the other half?
+
+\solution
+\step{Areas} The ellipse has the area $\pi ab$, and the Sun lies $ea$ beside its center. The equinox line cuts off a smaller piece on the side of January. Between this line and the center lies a strip that is $ea$ wide and almost $2b$ long. The two pieces differ by twice this strip, $4eab$.
+
+\step{Times} Equal areas need equal times, so the difference in time is the fraction $\frac{4eab}{\pi ab}=\frac{4e}\pi\approx0.0213$ of a year, or 7.8~days.
+
+\checkit The equinoxes were on March~20, 2026, 14:46 and September~23, 0:06, and the next one is on March~20, 2027, 20:25 (UT). The half years last 186.39 and 178.85 days, a difference of 7.5~days.
+\end{example}
+
+\quickq{Earth moves on a nearly circular orbit with $r=1.50\cdot10^8$~km at 29.8~km/s. Which area does the line to the Sun sweep out in one day?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{112mm}@{}}\toprule
+Idea & What it says\\\midrule
+one body & $\vc L=\vc r\times\vc p$, $\boldsymbol\tau=\vc r\times\vc F$, $\dot{\vc L}=\boldsymbol\tau$ about a fixed point. In a plane $L=mr^2\dot\theta=mvb$.\\[3pt]
+axis & $L_z=I\omega$, also while $I$ changes.\\[3pt]
+system & Inner torques cancel: $\dot{\vc L}=\boldsymbol\tau_{\text{out}}$. No outside torque: $\vc L$ is constant.\\[3pt]
+center of mass & $\vc L=\vc R\times\vc P+\vc L_c$ and $\dot{\vc L}_c=\boldsymbol\tau_c$, however the center moves. Gravity has $\boldsymbol\tau_c=\vc0$.\\[3pt]
+central force & Motion in a plane, $mr^2\dot\theta=L$ constant, $m\ddot r=F_r+\frac{L^2}{mr^3}$.\\[3pt]
+changing shape & $\omega_2=\frac{I_1}{I_2}\omega_1$, $K=\frac{L^2}{2I}$. A body with $L=0$ can still turn around.\\[3pt]
+collisions & $\Delta L=xJ$ about the axis. No push of the axis if $x=\ell=\frac I{Md}$.\\[3pt]
+equal areas & $\frac{dA}{dt}=\frac L{2m}$, constant exactly for central forces.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A body of 2.0~kg is at $\vc r=(3,1,0)$~m and has the velocity $\vc v=(-1,2,4)$~m/s. The force $\vc F=(0,6,-5)$~N acts on it. Find $\vc L$ and $\boldsymbol\tau$ about the origin. How large is $L_z$ approximately 0.1~s later?\end{problem}
+
+\begin{problem}An airplane flies straight past a control tower at 80~m/s. Its smallest distance from the observer is 400~m.
+\begin{parts}\item At which rate $\dot\theta$ must the observer turn the head when the plane is nearest? \item And when it is 1,000~m away? Use the angular momentum.\end{parts}\end{problem}
+
+\begin{problem}A potter's wheel, a solid disk of 12~kg and radius 20~cm, turns freely 120 times a minute. A lump of clay of 2.0~kg falls straight down on it and sticks 10~cm from the axis. (Treat the lump as a point.)
+\begin{parts}\item How fast does the wheel turn now? \item What fraction of its kinetic energy is lost? \item The clay slides off over the rim. Does the wheel become faster again?\end{parts}\end{problem}
+
+\begin{problem}A diver leaves the platform with 0.40 turns a second and $I=15$~kg\,m$^2$. During the 1.6~s in the air the body is stretched for 0.25~s at the start and 0.35~s at the end, and tucked with $I=4.0$~kg\,m$^2$ in between. (Leave out the short times for changing the position.) How many turns does the diver make? By which factor does the energy of rotation grow in the tuck, and who does the work?\end{problem}
+
+\begin{problem}A body of mass $m$ moves on the ellipse $x=a\cos\omega t$, $y=b\sin\omega t$. Show that its angular momentum about the center is constant. Find the rate at which area is swept out, check it with the area of the ellipse, and find the force.\end{problem}
+
+\begin{problem}A uniform rod of 1.5~kg and 1.0~m hangs from its upper end and is hit horizontally with an impulse of 3.0~N\,s. Find $\omega$ and the impulse that the axis gives, if the hit is 0.25~m, $\frac23$~m or 1.0~m below the axis.\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item A body that moves in a straight line has no angular momentum. \item If the forces on a system add to zero, its angular momentum is constant. \item About the center of mass of a thrown hammer gravity has no torque. \item A body whose angular momentum is always zero can't change the direction in which it points. \item Under every central force a body is fastest where it is nearest to the center.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A ball of 0.20~kg on a string circles on a smooth table with the radius 0.60~m at 3.0~m/s.
+\begin{parts}\item The string runs through a small hole in the center, and you pull it until the radius is 0.30~m. How fast is the ball, and how much work did you do? \item Instead the string is tied to a post in the center and winds around it until only 0.30~m is free. How fast is the ball now? \emph{Hint}: at which angle does the string pull? \item Why isn't the angular momentum about the center of the post conserved in (b)?\end{parts}\end{problem}
+
+\begin{problem}Two ice skaters of 60~kg each glide toward each other on parallel lines that are 1.6~m apart, each at 2.0~m/s. When they pass, they take each other's hands and hold on.
+\begin{parts}\item How fast do they turn now, and how strongly must the arms pull? \item They pull themselves together. Show that the force grows like $\frac1{r^3}$, where $r$ is the distance of each from the middle. How close do they come if the arms can give at most 900~N? \item How fast do they turn then, and how much work have the arms done?\end{parts}\end{problem}
+
+\begin{problem}The length of the day isn't quite constant. A part that repeats every year makes the day 0.34~ms longer than its mean in early February. The Earth has $I=8.0\cdot10^{37}$~kg\,m$^2$, and the air has a mass of $5.1\cdot10^{18}$~kg.
+\begin{parts}\item How much angular momentum has the Earth lost then? \emph{Hint}: for small changes $\frac{\Delta\omega}\omega\approx-\frac{\Delta T}T$. \item The winds have it. Take the air as a thin hollow ball with the radius 6,371~km. How much faster must it turn as a whole, as a speed at the equator? \item In which direction are the winds stronger in February, eastward or westward?\end{parts}\end{problem}
+
+\begin{problem}The neutron star in the Crab Nebula has the period $T=33.4$~ms, and $T$ grows by 38~ns each day. Take a uniform ball with the mass $2.8\cdot10^{30}$~kg and the radius 12~km.
+\begin{parts}\item Find its moment of inertia and its energy of rotation. \item How much power does it lose? Show first that $\dot K=-\frac{4\pi^2I\,\dot T}{T^3}$. \item The nebula around it shines about 148,000 times as strongly as the Sun, which gives $3.8\cdot10^{26}$~W. Where does the light get its energy? \item How long would the energy last at this rate?\end{parts}\end{problem}
+
+\begin{problem}A puck of 0.40~kg on a smooth table is tied to a spring that is fixed at a point $O$ and pulls with the force $kr$ toward it, $k=10$~N/m. The puck starts 0.50~m from $O$ at 2.0~m/s, at $30\dg$ to the line from $O$ through the puck. Find $L$ about $O$ and the energy. Then find the smallest and the largest distance from $O$, and the speeds there.\end{problem}
+
+\begin{problem}A uniform rod of 1.2~kg and 1.0~m hangs from its upper end. A lump of clay of 50~g hits the lower end horizontally at 15~m/s and sticks.
+\begin{parts}\item By which angle does the rod swing out? \item What fraction of the energy becomes heat? \item Where must the clay hit, so that the axis feels nothing?\end{parts}\end{problem}
+
+\begin{problem}A baseball bat of 0.90~kg and 84~cm hangs from an axis 15~cm from the end of its handle, where the hands would be. It makes 20 small swings in 30.0~s. Its center of mass is 40~cm below the axis.
+\begin{parts}\item How far is the center of percussion from the thick end of the bat? Find $I$ about the axis. \item In a game the bat turns about this axis at 45~rad/s and hits a ball of 145~g, which comes at 38~m/s, at the center of percussion. The ball flies straight back at 40~m/s. How fast does the bat turn after the hit? Find the coefficient of restitution.\end{parts}\end{problem}
+
+\begin{problem}A cue hits a resting billiard ball (mass $M$, radius $R$) with a horizontal impulse $J$, at the height $h$ above its center and in the vertical plane through the center.
+\begin{parts}\item Find the speed $v_0$ and the angular velocity $\omega_0$ just after the hit. For which $h$ does the ball roll at once without slipping? \item For $h=0$ it slides at first. Friction acts along the table. Explain why the angular momentum about a point of the table on the path of the ball is conserved, and find the speed when it rolls. (Chapter~6, Problem~22 found it in another way.) Do it for any $h$, too.\end{parts}\end{problem}
+
+\begin{problem}The Parker Solar Probe passed the Sun on December~24, 2024 at the distance $6.9\cdot10^6$~km from its center, at 192~km/s. At the farthest point of this orbit it is $1.09\cdot10^8$~km away.
+\begin{parts}\item How fast is it there? \item At which rate does the line from the Sun sweep out area, in km$^2$/s? \item The orbit is an ellipse with the Sun at a focus. Find its half axes ($b^2=r_{\min}r_{\max}$) and the time for one orbit. \item What fraction of the time does it spend in the half of the ellipse that is nearer to the Sun, cut along the short axis?\end{parts}\end{problem}
+
+\begin{problem}Wheel A ($I=0.40$~kg\,m$^2$, radius 20~cm) turns at 60~rad/s. Wheel B ($I=0.10$~kg\,m$^2$, radius 10~cm) is at rest. Both turn freely on fixed axles.
+\begin{parts}\item The wheels sit on the same axle and are pressed together side by side, like a clutch. Find the common angular velocity and the energy lost. \item Instead the axles are parallel, and the rims are pressed together until they no longer slip. Find both angular velocities. \emph{Hint}: use the same impulse $J$ of friction for both wheels. \item Is the total angular momentum conserved in (b)? Which outside forces have changed it?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(The cat on a chair.) Sit on an office chair that turns easily, at rest, with a heavy book in each hand and your feet off the floor.
+\begin{parts}\item Stretch both arms out, swing them to the right, pull the books close to your body, bring them back to the left in front of your chest, and stretch the arms out again. Repeat. In which direction do you turn, and why? \item Suppose that your body and the chair have $I=4.0$~kg\,m$^2$, that the books and arms add 3.5~kg\,m$^2$ when they are stretched out and 0.5~kg\,m$^2$ when they are close, and that the arms swing through $120\dg$ relative to your body. By which angle do you turn in one round? \item Measure it. Why is friction in the chair a problem, and how can you tell its effect from the real one?\end{parts}\end{problem}
+
+\begin{problem}(Python or a spreadsheet.) A body moves in a plane under a central force, with the acceleration $-\frac{\vc r}{r^3}$. Start at $\vc r=(1,0)$ with $\vc v=(0,1.2)$, and use steps of $h=0.05$: first $\vc v'=\vc v+h\,\vc a(\vc r)$, then $\vc r'=\vc r+h\,\vc v'$.
+\begin{parts}\item Print $x\,v_y-y\,v_x$ after 100, 200 and 300 steps. What do you see? \item Show that $\vc r'\times\vc v'=\vc r\times\vc v$ for every step size and every central force. What does this have to do with Figure~\ref{fig:87newton}? \item Now move with the old velocity instead, $\vc r'=\vc r+h\,\vc v$, and look again.\end{parts}\end{problem}
+
+\begin{problem}Explain with angular momentum.
+\begin{parts}\item Why does a helicopter with one large rotor need a small one at its tail? \item A motorcyclist jumps over a hill, and in the air the front of the motorcycle sinks too low. Should the rider brake the rear wheel or let the engine turn it faster? \item An astronaut floats in the middle of a cabin and can't reach a wall. Can the astronaut turn around and look the other way? And get to the wall?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Hanging by a circle.) A puck of mass $m$ slides without friction on a table. A light string leads from it through a small hole in the table to a body of mass $M$ that hangs below.
+\begin{parts}\item With which speed must the puck circle at the distance $r_0$, so that the hanging body stays at its height? \item Let $r$ change, and let $L$ be the angular momentum of the puck. Show that $(M+m)\,\ddot r=\frac{L^2}{mr^3}-Mg$. \item Now you push the hanging body down a very little and let it go. Show that it moves up and down with the angular frequency $\sqrt{\frac{3Mg}{(M+m)r_0}}$. \emph{Hint}: Chapter~4 for small oscillations, or put $r=r_0+s$ and keep only the terms with $s$. \item For which ratio of the masses does the hanging body make exactly one oscillation while the puck goes around once? What does its path look like then?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A bouncing ball that comes back.) A very elastic rubber ball, solid and with the radius $R$, hits the floor. During the short contact the floor pushes up and along. Let $v$ be the horizontal velocity, and count the angular velocity $\omega$ positive in the direction of forward rolling. The bounce keeps the energy, and the vertical velocity is only reversed. (Leave out gravity between the bounces.)
+\begin{parts}\item Show that $v+\frac25R\omega$ and $v^2+\frac25R^2\omega^2$ don't change in the bounce. \item Conclude that the velocity of the lowest point, $v-R\omega$, is reversed (if friction acts at all), and that $v'=\frac{3v+4R\omega}7$ and $R\omega'=\frac{10v-3R\omega}7$. \item You throw the ball without spin at $45\dg$ against the floor. In which direction does it leave? What happens at the next bounce on the floor? \item You throw it without spin under a table, so that it hits the floor, then the underside of the table, then the floor again. Show that it comes back with 97\% of its horizontal speed.\end{parts}\end{starproblem}
+
+\begin{starproblem}(A walk that turns the ground.) A horizontal disk of 60~kg and radius 2.0~m turns freely about its axis. A person of 60~kg (a point) stands on it, and everything is at rest. Then the person walks on the disk.
+\begin{parts}\item The person walks at the distance $r$ from the axis through the angle $\varphi$, measured on the disk. By which angle does the disk turn? Take one full round at $r=1.0$~m and one at $r=2.0$~m. \item The person walks half around at $r=2.0$~m, then straight in to $r=1.0$~m, back half around the opposite way at $r=1.0$~m and straight out to the start. The person stands on the same spot of the disk as before. By how much has everything turned? What does this have to do with the cat?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A puck hits a stick.) A uniform stick of the mass $M$ and the length $\ell$ lies on smooth ice. A puck of the mass $m$ hits it with the speed $v$ at a right angle, at the distance $x$ from its middle. The collision is elastic, and the puck moves on along its line.
+\begin{parts}\item Show that the stick answers the hit like a free body with the smaller mass $m_{\text e}$, where $\frac1{m_{\text e}}=\frac1M+\frac{x^2}{I_c}$: the puck has $v'=\frac{m-m_{\text e}}{m+m_{\text e}}\,v$ afterward. How large is $m_{\text e}$ at the end of the stick? \item Take $M=0.60$~kg, $\ell=1.2$~m, $m=0.17$~kg and $v=10$~m/s. Where must the puck hit, so that it stops dead? \item Find the motion of the stick in this case. Which point of it is at rest just after the hit? Check the energy.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Rutherford's angle.)\index{Rutherford scattering} A light particle of mass $m$ comes from far away with the speed $v$ and the impact parameter $b$. A heavy nucleus at rest repels it with the force $\frac c{r^2}$. Far away it has the speed $v$ again, and its direction has changed by $\theta$. Let $\varphi$ be the angle of its position, seen from the nucleus and measured from the direction of the nearest point.
+\begin{parts}\item Draw the momentum before and after. Show that its change has the size $2mv\sin\frac\theta2$ and points in the direction $\varphi=0$. \item Write this change as an integral of the force over time. With $L=mr^2\dot\varphi$ turn it into an integral over $\varphi$, and show that
+\[\tan\frac\theta2=\frac c{mv^2\,b}.\]
+\item Find $\theta$ for Example~\ref{ex:87alpha}. For which $b$ is $\theta=90\dg$? \item A gold foil of 1~\textmu m has $5.9\cdot10^{28}$ nuclei per m$^3$. What fraction of the alpha particles of 5.0~MeV is turned back by more than $90\dg$? Compare with the 1 in 8,000 of Chapter~5.\end{parts}\end{starproblem}
+\countproblems

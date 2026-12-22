@@ -1,0 +1,506 @@
+\chapter{Rotation About an Axis}
+
+\begin{opening}
+Which reaches the bottom first, a hoop or a disk?
+\end{opening}
+
+\bigpicture
+
+The disk wins, and it wins against every hoop, heavy or light, large or small. On the way down gravity gives each body energy in proportion to its mass. A rolling body has to spend this energy on two things: its center moves, and the body turns. In a hoop all the mass is out at the rim, where it moves fast around the center. So the turning takes a larger share, and less is left for the way down. If both start together, the hoop has covered only three quarters of the disk's distance at every moment.
+
+Volume~5, Chapter~7 gave you a dictionary: angle for position, torque for force, moment of inertia for mass. The moments of inertia were only listed there. Now you calculate them, as integrals of $r^2$ over the mass, and you use torque and energy to solve for a motion.
+
+In this chapter the axis keeps its direction, and usually it is fixed in the room. Then one number, the angle $\theta(t)$, describes the whole body, and every tool for motion on a line works again.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.95,rotate=-8]
+\draw[main,line width=1.2pt](-0.7,0)--(12.4,0);
+\draw[helper](0,0)--(0,1.0);\node[anchor=south]at(0,0.95){start};
+\draw[main,line width=2.4pt](5.0,0.52)circle(0.47);\draw[mbblue](5.0,0.52)--++(50:0.45);
+\draw[main,fill=mbmid](6.67,0.5)circle(0.49);\draw[mbblue](6.67,0.5)--++(-20:0.49);
+\draw[main,fill=mbtint](9.55,0)rectangle(10.45,0.7);
+\node[anchor=south]at(5.0,1.05){hoop};\node[anchor=south]at(6.67,1.05){disk};\node[anchor=south]at(10,0.8){block, no friction};
+\foreach\x/\l/\h in{5/{$\frac12s$}/-0.35,6.67/{$\frac23s$}/-0.85,10/{$s$}/-1.35}{\draw[latex-latex,black!65](0,\h)--(\x,\h);\draw[helper](\x,-0.05)--(\x,\h);}
+\draw[helper](0,-0.05)--(0,-1.4);
+\node[fill=white,inner sep=1.5pt]at(2.5,-0.35){$\frac12s$};\node[fill=white,inner sep=1.5pt]at(3.4,-0.85){$\frac23s$};\node[fill=white,inner sep=1.5pt]at(4.4,-1.35){$s$};
+\end{scope}
+\begin{scope}[yshift=-4.1cm,mapbox/.append style={text width=26.5mm,minimum height=15.5mm,inner sep=1.5mm}]
+\node[mapbox](a)at(0.85,0){\textbf{Angle}\\$\theta$, $\omega=\dot\theta$, $\alpha=\ddot\theta$};
+\node[mapbox](b)at(4.75,0){\textbf{Mass}\\$I=\int r^2\,dm$};
+\node[mapbox](c)at(8.65,0){\textbf{Two laws}\\$\tau=I\alpha$\\$K=\frac12I\omega^2$};
+\node[mapbox](d)at(12.55,0){\textbf{Uses}\\rolling bodies\\pendulums};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);\draw[maparrow](c)--(d);
+\end{scope}
+\end{tikzpicture}
+\caption{A race down a slope, some time after a common start, and the way through the chapter.}\label{fig:86map}
+\end{figure}
+
+\section{Angular quantities}
+
+\keyidea{When a rigid body turns about a fixed axis, all its points have the same angular velocity and the same angular acceleration. Speeds and accelerations along the circle are $r$ times as large.}
+
+A \term{rigid body} keeps its shape: the distance between any two of its points never changes. If it turns about a fixed axis, each point runs on a circle around the axis, and all of them turn through the same angle in the same time.
+
+\begin{definition}{Angular velocity and acceleration}\label{def:86ang}
+Let $\theta(t)$ be the angle, in radians and counted counterclockwise, by which a rigid body has turned about a fixed axis. Its \term{angular velocity} and its \term{angular acceleration} are
+\[\omega=\dot\theta\ \text{ (in rad/s)}\qquad\text{and}\qquad\alpha=\dot\omega=\ddot\theta\ \text{ (in rad/s$^2$)}.\]
+\end{definition}
+
+A point at the distance $r$ from the axis has moved along the arc $r\theta$. Here $r$ stays constant, so the polar formulas of Chapter~1 become short:
+\[v=r\omega,\qquad a_t=r\alpha\ \text{ (along the circle)},\qquad a_n=r\omega^2=\frac{v^2}r\ \text{ (toward the axis)}.\]
+They need radians, since only then is an arc equal to $r\theta$.
+
+The functions $\theta,\omega,\alpha$ are connected like $x,v,a$. If $\alpha$ changes, integrate. If it is constant,
+\[\omega=\omega_0+\alpha t,\qquad\theta=\theta_0+\omega_0t+\tfrac12\alpha t^2,\qquad\omega^2-\omega_0^2=2\alpha(\theta-\theta_0).\]
+\begin{example}{A washing machine speeds up}\label{ex:86drum}
+The drum of a washing machine starts to spin and reaches 1,200 turns a minute after 20~s. Its angular acceleration falls evenly from $\alpha_0$ to 0 in this time. How many turns does it make? How large is the acceleration of the laundry at the end, 25~cm from the axis?
+
+\solution
+\step{Find $\alpha_0$} With $T=20$~s we have $\alpha=\alpha_0\left(1-\frac tT\right)$ and
+\[\omega(t)=\int_0^t\alpha_0\left(1-\frac{t'}T\right)dt'=\alpha_0\left(t-\frac{t^2}{2T}\right),\qquad\omega(T)=\tfrac12\alpha_0T.\]
+At the end $\omega=1{,}200\cdot\frac{2\pi}{60}\approx125.7$~rad/s, so $\alpha_0\approx12.6$~rad/s$^2$.
+
+\step{Integrate again} $\theta(T)=\alpha_0\left(\frac{T^2}2-\frac{T^2}6\right)=\frac13\alpha_0T^2\approx1{,}676$~rad. Divide by $2\pi$: about 267 turns.
+
+\step{Acceleration} At the end $a_t=0$, and $a_n=r\omega^2\approx0.25\cdot125.7^2\approx3{,}950$~m/s$^2$. This is about 400 times $g$. The wall of the drum gives the laundry this acceleration. The water finds no wall at the holes and leaves.
+\end{example}
+
+\quickq{A wheel starts from rest and reaches 600 turns a minute in 5~s, with constant $\alpha$. How many turns does it make in this time?}
+
+\section{Moment of inertia}
+
+\keyidea{The moment of inertia is the integral of $r^2$ over the mass, with $r$ measured from the axis. Know it about an axis through the center of mass, and one extra term gives it about any parallel axis.}
+
+\begin{definition}{Moment of inertia}\label{def:86I}
+A body consists of small pieces with the masses $m_i$ at the distances $r_i$ from an axis. Its \term{moment of inertia} about this axis is
+\[I=\sum m_ir_i^2,\qquad\text{and for a body with spread-out mass}\qquad I=\int r^2\,dm,\]
+with the unit kg\,m$^2$. Here $r$ is the perpendicular distance from the \emph{axis}, not from a point.
+\end{definition}
+
+The integral is found with the recipe of Volume~7, Chapter~12: write down one thin piece. \emph{All its mass must have the same distance} $r$ from the axis, or it is a slice whose moment of inertia you already know. Moments about the same axis add.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[main,fill=mbtint](-2,-0.1)rectangle(2,0.1);\fill[mbblue](1.1,-0.1)rectangle(1.28,0.1);
+\draw[helper](0,-1.15)--(0,1.15);\node[anchor=south]at(0,1.15){axis};
+\draw[-latex](0,-0.42)--(1.19,-0.42)node[midway,anchor=north]{$x$};\node[anchor=south]at(1.19,0.12){$dx$};
+\node[anchor=north]at(0,-1.5){rod: $dm=\frac ML\,dx$};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+\draw[main,fill=mbtint](0,0)circle(1.2);\draw[main,fill=mbmid](0,0)circle(0.85);\draw[main,fill=mbtint](0,0)circle(0.68);\fill(0,0)circle(1.6pt);
+\draw[-latex](0,0)--(35:0.74);\node at(0.1,0.32){$r$};
+\node[anchor=north]at(0,-1.5){disk: $dm=\sigma\cdot2\pi r\,dr$};
+\end{scope}
+\begin{scope}[xshift=10.2cm]
+\draw[main,fill=mbtint](0,0)circle(1.2);
+\begin{scope}\clip(0,0)circle(1.2);\fill[mbmid](-1.3,0.5)rectangle(1.3,0.68);\end{scope}\draw[main](0,0)circle(1.2);
+\draw[main](-1.091,0.5)--(1.091,0.5)(-0.989,0.68)--(0.989,0.68);
+\draw[helper](0,-1.4)--(0,1.4);\draw[-latex](0,0)--(1.05,0.56)node[midway,anchor=north west,inner sep=1.5pt]{$R$};\draw[-latex](0,0)--(0,0.5);\node[anchor=east]at(0,0.24){$z$};
+\node[anchor=west]at(1.2,0.62){$dz$};
+\node[anchor=north]at(0,-1.5){ball: $dm=\rho\,\pi(R^2-z^2)\,dz$};
+\end{scope}
+\end{tikzpicture}
+\caption{One thin piece of a rod, a disk and a ball. The disk is seen along its axis, the ball from the side.}\label{fig:86pieces}
+\end{figure}
+
+\begin{example}{Rod, disk and ball}\label{ex:86three}
+Find $I$ about the axes of Figure~\ref{fig:86pieces} for a thin rod of length $L$, a disk and a ball of radius $R$, each of uniform density and mass $M$.
+
+\solution
+\step{Rod} $\displaystyle I=\int_{-L/2}^{L/2}x^2\,\frac ML\,dx=\frac ML\cdot\frac23\left(\frac L2\right)^3=\frac1{12}ML^2.$
+
+\step{Disk} Cut it into rings. With the mass per area $\sigma=\frac M{\pi R^2}$,
+\[I=\int_0^Rr^2\cdot\sigma\,2\pi r\,dr=\frac{2M}{R^2}\cdot\frac{R^4}4=\frac12MR^2.\]
+A solid cylinder is a pile of disks, so it has the same formula, however long it is.
+
+\step{Ball} Cut it into disks across the axis. The slice at the height $z$ has the radius $\sqrt{R^2-z^2}$ and contributes $\frac12(R^2-z^2)\,dm$. With $\rho=\frac{3M}{4\pi R^3}$,
+\[I=\int_{-R}^R\frac12\rho\pi(R^2-z^2)^2\,dz=\frac{\rho\pi}2\cdot\frac{16R^5}{15}=\frac25MR^2.\]
+\end{example}
+
+So a formula $I=cMR^2$ separates the size from the shape. The number $c$ is large when much of the mass is far out.
+
+\begin{theorem}{Parallel axes}\label{thm:86steiner}\index{parallel axis theorem}
+Let $I_c$ be the moment of inertia of a body of mass $M$ about an axis through its center of mass, and $I$ the one about a parallel axis at the distance $d$. Then
+\[I=I_c+Md^2.\]
+\end{theorem}
+\begin{proof}
+Look along the axes and put the origin at the center of mass. Let $\vc r_i$ be the position of the piece $m_i$ in this plane and $\vc d$ that of the new axis. Then
+\[\sum m_i|\vc r_i-\vc d|^2=\sum m_ir_i^2-2\vc d\cdot\sum m_i\vc r_i+d^2\sum m_i=I_c-0+Md^2.\]
+The middle sum is $M$ times the position of the center of mass, which is the origin.
+\end{proof}
+
+Of all axes with the same direction, the one through the center of mass has the smallest moment of inertia. For a rod about its end, $d=\frac L2$ and $I=\frac1{12}ML^2+\frac14ML^2=\frac13ML^2$. The theorem starts at the center of mass. To go from one end to another axis, first go back to the center.
+
+\begin{theorem}{Flat bodies}\label{thm:86perp}\index{perpendicular axis theorem}
+A thin flat plate lies in the $xy$-plane. Then its moments of inertia about the three coordinate axes satisfy $I_z=I_x+I_y$.
+\end{theorem}
+\begin{proof}
+A piece at $(x,y)$ has the distance $|y|$ from the $x$-axis, $|x|$ from the $y$-axis and $\sqrt{x^2+y^2}$ from the $z$-axis. Now add $m(x^2+y^2)=mx^2+my^2$ over all pieces.
+\end{proof}
+
+A disk has the same moment about every diameter, so this must be half of $\frac12MR^2$, which is $\frac14MR^2$.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lc@{\hspace{7mm}}lc@{}}\toprule
+Body and axis & $I$ & Body and axis & $I$\\\midrule
+hoop, thin tube: its axis & $MR^2$ & rod: the middle & $\frac1{12}ML^2$\\[3pt]
+disk, solid cylinder: its axis & $\frac12MR^2$ & rod: one end & $\frac13ML^2$\\[3pt]
+disk: a diameter & $\frac14MR^2$ & solid ball: the center & $\frac25MR^2$\\[3pt]
+thick tube, $R_1$ and $R_2$: its axis & $\frac12M(R_1^2+R_2^2)$ & hollow thin ball: the center & $\frac23MR^2$\\[3pt]
+solid cone: its axis & $\frac3{10}MR^2$ & plate $a\times b$: middle, across & $\frac1{12}M(a^2+b^2)$\\\bottomrule
+\end{tabular}
+\caption{Moments of inertia of uniform bodies. ``Across'' means perpendicular to the plate.}\label{tab:86I}
+\end{table}
+
+In Table~\ref{tab:86I} the plate follows from two rods and Theorem~\ref{thm:86perp}. For the hollow ball use Archimedes' zones (Volume~7, Chapter~12). Zones of the same height have the same area, so $z$ is spread evenly over $[-R,R]$, and the average of $r^2=R^2-z^2$ is $R^2-\frac13R^2$.
+
+\begin{example}{The pendulum of a clock}\label{ex:86clock}
+A thin rod of 1.00~m and 0.20~kg hangs from its upper end. A disk of 1.00~kg and radius 8.0~cm is fixed to it, with its center 95~cm below the axis. The axis is perpendicular to the disk. Find $I$.
+
+\solution
+\step{Rod} $\frac13\cdot0.20\cdot1.00^2\approx0.0667$~kg\,m$^2$.
+
+\step{Disk} $\frac12\cdot1.00\cdot0.080^2+1.00\cdot0.95^2=0.0032+0.9025$~kg\,m$^2$.
+
+\step{Add} $I\approx0.972$~kg\,m$^2$. The disk's own $\frac12MR^2$ hardly matters: seen from the axis, the disk is almost a point.
+\end{example}
+
+\quickq{Two small balls of 3~kg sit at the ends of a light rod of 1~m. Find $I$ about the middle, and about an axis through one ball, both perpendicular to the rod. Check with the parallel axis theorem.}
+
+\section{Torque}
+
+\keyidea{The total torque of the outside forces is $I$ times the angular acceleration. For most problems this is one more equation, next to $F=ma$ for the parts that move in a line.}
+
+Only the part $F_t$ of a force along the circle speeds up the rotation. Its \term{torque} is $\tau=rF_t=rF\sin\varphi$, where $\varphi$ is the angle between the force and the line from the axis. It is positive if it turns counterclockwise. You also get it as $F$ times its lever arm (Volume~5, Chapter~7).
+
+\begin{theorem}{Rotation about a fixed axis}\label{thm:86rot}\index{torque!and angular acceleration}
+A rigid body turns about a fixed axis. If $\tau$ is the sum of the torques of all \emph{outside} forces about this axis, then
+\[\tau=I\alpha.\]
+\end{theorem}
+\begin{proof}
+The piece $m_i$ has the acceleration $r_i\alpha$ along its circle, so the force on it along the circle is $m_ir_i\alpha$ and has the torque $m_ir_i^2\alpha$. Add over all pieces: the sum of all torques is $I\alpha$. This sum also contains the forces that the pieces put on each other. They come in opposite pairs, and the torques of each pair cancel, which is proved in Chapter~7. The outside torques remain.
+\end{proof}
+
+The bearing pushes at the axis itself, so without friction it has no torque. Gravity acts on every piece. Its torques $m_igx_i$ add up to $MgX$, where $X$ is the horizontal distance of the center of mass from the axis. So the whole weight may act at the center of mass.
+
+\begin{example}{A bucket runs away}\label{ex:86bucket}
+A bucket of $m=10$~kg hangs on a light rope that is wound around a wooden drum, a solid cylinder of $M=20$~kg and $R=15$~cm (Figure~\ref{fig:86bucket}). You let go of the crank. How fast does the bucket hit the water 8.0~m below? How strongly does the rope pull? (Without friction and crank.)
+
+\solution
+\step{Bucket} Let $S$ be the tension ($T$ is the period in this chapter), and count the direction of the fall as positive: $mg-S=ma$.
+
+\step{Drum} Count its turning in Figure~\ref{fig:86bucket} as positive too, although it is clockwise. The tension is the only force with a torque: $SR=\frac12MR^2\alpha$.
+
+\step{Constraint} The rope doesn't slip, so $a=R\alpha$. The second equation becomes $S=\frac12Ma$.
+
+\step{Solve} Add: $mg=\left(m+\frac12M\right)a$, so $a=\frac{98}{20}=4.9$~m/s$^2$ and $S=\frac12\cdot20\cdot4.9=49$~N. The speed is $\sqrt{2\cdot4.9\cdot8.0}\approx8.9$~m/s.
+\end{example}
+
+The radius has dropped out. A solid drum acts like an extra mass of $\frac12M$ at the rim.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[main,fill=mbtint](0,0)circle(1);\fill(0,0)circle(2pt);\node[anchor=north]at(0,-0.08){$M$};
+\draw[-latex](0,0)--(150:1)node[midway,anchor=south west,inner sep=1pt]{$R$};
+\draw[other](1,0)--(1,-1.7);\draw[main,fill=mbmid](0.62,-2.35)--(1.38,-2.35)--(1.5,-1.7)--(0.5,-1.7)--cycle;\node at(1,-2.03){$m$};
+\draw[maparrow](60:1.3)arc[start angle=60,end angle=10,radius=1.3];\node at(35:1.6){$\alpha$};
+\draw[maparrow](1.9,-1.6)--(1.9,-2.5)node[midway,anchor=west]{$a$};
+\end{scope}
+\begin{scope}[xshift=4.8cm]
+\draw[main,fill=mbtint](0,0)circle(1);\fill(0,0)circle(2pt);
+\draw[-latex,line width=1.6pt,mbblue](1,0)--(1,-0.75)node[anchor=west]{$S=49$ N};
+\draw[main,fill=mbmid](0.62,-2.35)--(1.38,-2.35)--(1.5,-1.7)--(0.5,-1.7)--cycle;
+\draw[-latex,line width=1.6pt,mbblue](1,-1.7)--(1,-0.95);
+\draw[-latex,line width=1.6pt,black!65](1,-2.35)--(1,-3.35)node[anchor=west]{$mg=98$ N};
+\end{scope}
+\begin{scope}[xshift=10.4cm,yshift=-2.7cm]
+\draw[main,line width=1.2pt](-1.2,0)--(3.6,0);\fill(0,0)circle(2.4pt);
+\draw[helper](0,0)--(0,3.0);\draw[main,line width=3pt](0,0)--(50:3.0);
+
+\draw[-latex,line width=1.6pt,black!65](50:1.7)--++(0,-0.95)node[anchor=west]{$Mg$};
+\draw[-latex,line width=1.6pt,mbblue](50:3.0)--++(-40:0.95)node[anchor=west]{$v$};
+\node[dot]at(50:1.7){};\draw[helper](0,3.0)arc[start angle=90,end angle=0,radius=3.0];
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the bucket and the drum. Middle: the forces that count. Right: the falling mast of Example~\ref{ex:86mast}.}\label{fig:86bucket}
+\end{figure}
+
+\begin{mistake}
+The rope doesn't pull on the drum with the weight $mg$ of the bucket. If it did, no force would be left to accelerate the bucket. The tension $S$ is unknown, and you need an equation for each body to find it. In the same way, a rope over a heavy pulley has different tensions on the two sides while the pulley speeds up.
+\end{mistake}
+
+\quickq{In Example~\ref{ex:86bucket} you take the bucket off and pull the rope down by hand. Which force gives the drum the same angular acceleration?}
+
+\section{Energy of rotation}
+
+\keyidea{A turning body has the kinetic energy $\frac12I\omega^2$. The work of a torque is $\int\tau\,d\theta$, and its power is $\tau\omega$.}
+
+\begin{theorem}{Energy, work and power of a rotation}\label{thm:86energy}\index{kinetic energy!of rotation}\index{power!of a torque}
+A rigid body turns about a fixed axis under the total outside torque $\tau$. Then
+\[K=\tfrac12I\omega^2,\qquad P=\tau\omega,\qquad\int_{\theta_1}^{\theta_2}\tau\,d\theta=\tfrac12I\omega_2^2-\tfrac12I\omega_1^2.\]
+\end{theorem}
+\begin{proof}
+Each piece has the speed $r_i\omega$, so $K=\sum\frac12m_ir_i^2\omega^2=\frac12I\omega^2$. Its rate of change is $\dot K=I\omega\dot\omega=\tau\omega$. A force $F_t$ along the circle has the power $F_tr\omega=\tau\omega$ too, so this is the power that the torque supplies. Integrate over the time, with $\omega\,dt=d\theta$.
+\end{proof}
+
+Gears change $\tau$ and $\omega$ but not their product, apart from losses.
+
+\begin{example}{A bus without fuel}\label{ex:86gyro}\index{flywheel}\index{gyrobus}
+In the 1950s a few towns in Switzerland, Belgium and the Belgian Congo had buses that ran on a flywheel. At some stops an electric motor brought it up to 3,000 turns a minute, and one charge was enough for up to 6~km. Take a solid steel disk of 1,500~kg and 1.60~m diameter. How much energy does it hold? How much of it does the bus get until the wheel turns at half the speed?
+
+\solution
+\step{Data} $I=\frac12\cdot1{,}500\cdot0.80^2=480$~kg\,m$^2$ and $\omega=3{,}000\cdot\frac{2\pi}{60}\approx314$~rad/s.
+
+\step{Energy} $K=\frac12\cdot480\cdot314.2^2\approx2.37\cdot10^7$~J, or 6.6~kWh.
+
+\step{Half speed} $K$ falls to $\frac14$ of this. So the bus gets three quarters, about 4.9~kWh. The rim moves at 250~m/s, and the strength of the steel forbids much more.
+\end{example}
+
+\begin{example}{A falling mast}\label{ex:86mast}
+A mast of the length $L=12$~m stands upright and is hinged at its foot. It tips over (Figure~\ref{fig:86bucket}, right). How fast is its tip when it hits the ground?
+
+\solution
+\step{Energy} The center of mass falls by $\frac L2$. The hinge does no work: $Mg\frac L2=\frac12\cdot\frac13ML^2\omega^2$.
+
+\step{Solve} $\omega=\sqrt{\frac{3g}L}$, so the tip has the speed $L\omega=\sqrt{3gL}\approx18.8$~m/s, about 68~km/h.
+
+A stone that falls from 12~m reaches only $\sqrt{2gL}\approx15.3$~m/s.
+\end{example}
+
+\quickq{A drill turns 400 times a minute against a torque of 8~N\,m. What is its power?}
+
+\section{Rolling}
+
+\keyidea{A wheel that rolls without slipping has $v=R\omega$, and its lowest point is at rest for a moment. Its energy is $\frac12Mv^2+\frac12I_c\omega^2$, so a body with $I_c=cMR^2$ behaves like a sliding mass that is $1+c$ times as large.}
+
+Now the axis moves along, but it keeps its direction. In one turn a wheel that doesn't slip covers its circumference. So its center moves by $x=R\theta$, and differentiating gives $v=R\omega$ and $a=R\alpha$. This is called \term{rolling without slipping}. Each point of the wheel has the velocity of the center plus the one of the rotation (Figure~\ref{fig:86roll}). At the ground they cancel, at the top they add to $2v$. The path of a point on the rim is the cycloid of Volume~7, Chapter~16.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.92]
+\begin{scope}
+\draw[main,fill=mbtint](0,0)circle(1);\draw[main](-1.4,-1)--(1.9,-1);
+\foreach\y in{1,0,-1}\draw[-latex,line width=1.4pt,mbblue](0,\y)--(1.0,\y);\node[anchor=north]at(0,-1.2){center: $v$};\node at(1.95,0){\Large$+$};
+\end{scope}
+\begin{scope}[xshift=3.9cm]
+\draw[main,fill=mbtint](0,0)circle(1);\draw[main](-1.4,-1)--(1.9,-1);\fill(0,0)circle(1.6pt);
+\draw[-latex,line width=1.4pt,black!65](0,1)--(1.0,1);\draw[-latex,line width=1.4pt,black!65](0,-1)--(-1.0,-1);\node[anchor=north]at(0,-1.2){turning: $R\omega=v$};\node at(1.95,0){\Large$=$};
+\end{scope}
+\begin{scope}[xshift=7.8cm]
+\draw[main,fill=mbtint](0,0)circle(1);\draw[main](-1.4,-1)--(2.4,-1);\draw[helper](0,-1)--(2.0,1);\draw[helper](0,-1)--(0,1);
+\draw[-latex,line width=1.4pt,mbblue](0,1)--(2.0,1)node[anchor=west]{$2v$};\draw[-latex,line width=1.4pt,mbblue](0,0)--(1.0,0);\node[anchor=south]at(0.5,-0.02){$v$};\fill(0,-1)circle(2.2pt);\node[anchor=north]at(0.2,-1.2){rolling: at rest below};
+\end{scope}
+\begin{scope}[xshift=12.3cm,yshift=-0.35cm,rotate=-20]
+\draw[main,fill=mbtint](0,0)circle(0.8);\draw[main](-1.3,-0.8)--(1.7,-0.8);\fill(0,0)circle(1.6pt);
+\draw[-latex,line width=1.6pt,mbblue](0,-0.8)--(-0.9,-0.8);\node[anchor=north]at(-0.75,-0.88){$f$};
+\draw[-latex,line width=1.6pt,black!65](0,0)--++(-70:1.35)node[anchor=north]{$Mg$};
+\draw[-latex,line width=1.6pt,black!65](0,-0.8)--(0,0.75);\node[anchor=south]at(0,0.82){$N$};
+\end{scope}
+\end{tikzpicture}
+\caption{The velocities of a rolling wheel. Right: the forces on a body that rolls down a slope.}\label{fig:86roll}
+\end{figure}
+
+\begin{theorem}{Energy of a rolling body}\label{thm:86roll}
+If the center of mass moves with the speed $v$ and the body turns about an axis through the center of mass with the angular velocity $\omega$, then
+\[K=\tfrac12Mv^2+\tfrac12I_c\omega^2.\]
+\end{theorem}
+\begin{proof}
+A piece has the velocity $\vc v+\vc w_i$, where $\vc w_i$ comes from the turning. Then
+\[\sum\tfrac12m_i|\vc v+\vc w_i|^2=\tfrac12Mv^2+\vc v\cdot\sum m_i\vc w_i+\sum\tfrac12m_iw_i^2.\]
+Seen from the center of mass, the momentum $\sum m_i\vc w_i$ is $\vc0$ (Chapter~5). The last sum is $\frac12I_c\omega^2$.
+\end{proof}
+
+\begin{theorem}{The race down the slope}\label{thm:86race}\index{rolling down a slope}
+A round body with $I_c=cMR^2$ rolls from rest, without slipping, down a slope with the angle $\beta$. Then its acceleration and its speed after the height $h$ are
+\[a=\frac{g\sin\beta}{1+c},\qquad v=\sqrt{\frac{2gh}{1+c}}.\]
+It needs a coefficient of static friction $\mu_s\ge\frac c{1+c}\tan\beta$.
+\end{theorem}
+\begin{proof}
+The static friction $f$ acts at a point that is at rest, so it does no work. After the distance $s$, with $\omega=\frac vR$,
+\[\tfrac12Mv^2+\tfrac12cMv^2=Mgs\sin\beta.\]
+This gives $v$. Differentiate with respect to $t$: $(1+c)Mv\,a=Mgv\sin\beta$. That is the first formula. Newton's law for the center says $Mg\sin\beta-f=Ma$, so $f=\frac c{1+c}Mg\sin\beta$, and this must be at most $\mu_sMg\cos\beta$.
+\end{proof}
+
+Neither the mass nor the radius counts, only the number $c$. This answers the opening question.
+
+\begin{example}{The race with numbers}\label{ex:86race}
+A board of 2.0~m is raised at one end, to an angle of $10\dg$. How long do a solid ball, a disk and a hoop take to roll down? How rough must the board be?
+
+\solution
+\step{Without rolling} A block that slides without friction has $a_0=g\sin10\dg\approx1.70$~m/s$^2$ and needs $\sqrt{\frac{2\cdot2.0}{1.70}}\approx1.53$~s.
+
+\step{Rolling} The times grow with $\sqrt{1+c}$: ball $1.53\sqrt{1.4}\approx1.81$~s, disk $1.53\sqrt{1.5}\approx1.88$~s, hoop $1.53\sqrt2\approx2.17$~s.
+
+\step{Friction} The hoop needs the most, $\mu_s\ge\frac12\tan10\dg\approx0.09$. Almost every dry board is rough enough.
+\end{example}
+
+Without friction nothing would start to turn. Friction points up the slope here because it must turn the body. At the driven wheel of a car that speeds up it points forward and pushes the car. A real wheel also flattens a little at the ground, and this costs some energy (\emph{rolling resistance}). It is left out here.
+
+\quickq{A thin hollow ball and a disk race down a slope. Which one wins, and how do their speeds at the bottom compare?}
+
+\section{Pendulums}
+
+\keyidea{Any body that hangs from an axis swings like a simple pendulum of the length $\frac I{Md}$. The famous formula for the period is the limit for small swings. At $20\dg$ the true period is 0.8\% longer.}
+
+A \term{physical pendulum} is a rigid body that can turn about a horizontal axis above its center of mass. Let $d$ be the distance between the two and $\theta$ the angle from the lowest position. The weight has the lever arm $d\sin\theta$ and turns the body back: $I\ddot\theta=-Mgd\sin\theta$.
+
+\begin{theorem}{Small swings of a physical pendulum}\label{thm:86pend}\index{pendulum!physical}
+A body of mass $M$ swings about a horizontal axis without friction. $I$ is its moment of inertia about this axis, and $d>0$ the distance of its center of mass from it. If it is let go at a small angle $\theta_0$, the motion is close to
+\[\theta(t)=\theta_0\cos\omega_0t\quad\text{with}\quad\omega_0=\sqrt{\frac{Mgd}I},\qquad T_0=2\pi\sqrt{\frac I{Mgd}}.\]
+It has the period of a simple pendulum of the length $\ell=\frac I{Md}$.
+\end{theorem}
+\begin{proof}
+For small angles $\sin\theta\approx\theta$, so the equation becomes $\ddot\theta=-\omega_0^2\theta$. Put the cosine in: $\ddot\theta=-\omega_0^2\,\theta_0\cos\omega_0t$, and also $\theta(0)=\theta_0$, $\dot\theta(0)=0$. (Position and velocity at the start decide the motion, Chapter~2.) A simple pendulum is a small ball on a light string, with $I=M\ell^2$ and $d=\ell$. It has $T_0=2\pi\sqrt{\frac\ell g}$.
+\end{proof}
+
+A rod that hangs from its end has $\ell=\frac{ML^2/3}{ML/2}=\frac23L$. Don't confuse $\omega_0$ with the angular velocity $\dot\theta$ of the body. $\omega_0$ is constant and only says how often it swings.
+
+\begin{theorem}{Larger swings}\label{thm:86large}\index{pendulum!large swings}
+If the pendulum is let go at the angle $\theta_0$ (in radians, $0<\theta_0<\pi$), its period is, with $k=\sin\frac{\theta_0}2$,
+\[T=T_0\cdot\frac2\pi\int_0^{\pi/2}\frac{du}{\sqrt{1-k^2\sin^2u}}\approx T_0\left(1+\frac{\theta_0^2}{16}\right).\]
+\end{theorem}
+\begin{proof}
+Energy gives $\frac12I\dot\theta^2=Mgd(\cos\theta-\cos\theta_0)$. With $\cos\theta=1-2\sin^2\frac\theta2$ this becomes
+\[\dot\theta^2=4\omega_0^2\left(k^2-\sin^2\tfrac\theta2\right).\]
+Describe the way up from $\theta=0$ to $\theta_0$ by $\sin\frac\theta2=k\sin u$, where $u$ runs from 0 to $\frac\pi2$. Then $\dot\theta=2\omega_0k\cos u$. Differentiating $\sin\frac\theta2=k\sin u$ gives $\frac12\cos\frac\theta2\;\dot\theta=k\cos u\;\dot u$, so $\dot u=\omega_0\cos\frac\theta2=\omega_0\sqrt{1-k^2\sin^2u}$. Separate and integrate over this quarter of the period. With $\frac4{\omega_0}=\frac{2T_0}\pi$ this is the formula.
+
+For small $k$ the integrand is about $1+\frac12k^2\sin^2u$. The integral of $\sin^2u$ is $\frac\pi4$, so $T\approx T_0\left(1+\frac{k^2}4\right)$, and $k\approx\frac{\theta_0}2$.
+\end{proof}
+
+The integral has no elementary antiderivative. It is called an \term{elliptic integral}. Figure~\ref{fig:86pend} shows its value.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[yshift=4.1cm]
+\coordinate(O)at(0,0);\coordinate(D)at(0,-1);\begin{scope}[rotate=28]
+\draw[main,fill=mbtint](-0.35,0.35)..controls(-1.1,-0.9)and(-0.9,-3.3)..(0.1,-3.3)..controls(1.2,-3.2)and(0.9,-1.4)..(0.35,0.35)..controls(0.2,0.55)and(-0.2,0.55)..(-0.35,0.35)--cycle;
+\coordinate(C)at(0,-1.9);\end{scope}
+\draw[helper](O)--(0,-3.6);\draw(O)--(C);\pic[ang,"$\theta$",angle radius=8mm]{angle=D--O--C};
+\fill(O)circle(2.4pt);\node[anchor=east]at(-0.5,0.3){axis};\draw[black!60](-0.52,0.28)--(-0.1,0.05);\node[dot]at(C){};
+\node[anchor=south west,inner sep=1pt]at($(O)!0.6!(C)$){$d$};
+\draw[-latex,line width=1.6pt,black!65](C)--++(0,-1.5)node[anchor=west]{$Mg$};
+\end{scope}
+\begin{axis}[mbaxis,xshift=44mm,width=88mm,height=60mm,xmin=0,xmax=172,ymin=0.95,ymax=2.05,axis x line=bottom,axis y line=left,xtick={30,60,...,150},ytick={1,1.2,...,2},xlabel={$\theta_0$ in degrees},ylabel={$T/T_0$},every axis x label/.style={at={(axis description cs:0.5,-0.14)},anchor=north},every axis y label/.style={at={(axis description cs:0.02,1.02)},anchor=south west}]
+\addplot[main,line width=1.2pt,smooth]coordinates{(0,1.0000)(10,1.0019)(20,1.0077)(30,1.0174)(40,1.0313)(50,1.0498)(60,1.0732)(70,1.1021)(80,1.1375)(90,1.1803)(100,1.2322)(110,1.2953)(120,1.3729)(130,1.4698)(140,1.5944)(150,1.7622)(155,1.8715)(159,1.9776)(161,2.0390)};
+\addplot[other,densely dashed,domain=0:168]{1+(x*pi/180)^2/16};
+\node[anchor=south east,inner sep=2pt]at(axis cs:138,1.6){exact};\node[anchor=north west,fill=white,inner sep=1.5pt]at(axis cs:112,1.19){$1+\frac{\theta_0^2}{16}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: a physical pendulum. Right: how the period grows with the swing. Close to $180\dg$ it grows beyond every bound.}\label{fig:86pend}
+\end{figure}
+
+\begin{example}{How exact is the clock}\label{ex:86clock2}
+Find the period of the pendulum in Example~\ref{ex:86clock} for small swings. The clock is set right while it swings $3.0\dg$ to each side. Then the oil gets old, and it swings only $2.5\dg$. How wrong is it after a day?
+
+\solution
+\step{Period} $Md=0.20\cdot0.50+1.00\cdot0.95=1.05$~kg\,m, so $\ell=\frac{0.972}{1.05}\approx0.926$~m and $T_0\approx1.93$~s.
+
+\step{Corrections} $3.0\dg=0.0524$~rad gives $\frac{\theta_0^2}{16}\approx1.71\cdot10^{-4}$. A day has 86,400~s, so this is 14.8~s a day. For $2.5\dg$ it is 10.3~s.
+
+\step{Difference} The swings are now shorter, and the clock runs ahead by about 4.5~s a day.
+\end{example}
+
+\quickq{A thin hoop of 90~cm diameter hangs on a nail and swings in its own plane. Show that it swings like a simple pendulum whose length is the diameter, and find $T_0$.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{112mm}@{}}\toprule
+Idea & What it says\\\midrule
+angular quantities & $\omega=\dot\theta$, $\alpha=\dot\omega$. At the distance $r$: $v=r\omega$, $a_t=r\alpha$, $a_n=r\omega^2$.\\[3pt]
+moment of inertia & $I=\int r^2\,dm$. Rod $\frac1{12}ML^2$, disk $\frac12MR^2$, ball $\frac25MR^2$.\\[3pt]
+moving the axis & $I=I_c+Md^2$. For flat bodies $I_z=I_x+I_y$.\\[3pt]
+torque & Outside torques: $\tau=I\alpha$. One equation for each body.\\[3pt]
+energy & $K=\frac12I\omega^2$, $W=\int\tau\,d\theta$, $P=\tau\omega$.\\[3pt]
+rolling & $v=R\omega$, $K=\frac12Mv^2+\frac12I_c\omega^2$, $a=\frac{g\sin\beta}{1+c}$ for $I_c=cMR^2$.\\[3pt]
+pendulum & $T_0=2\pi\sqrt{\frac I{Mgd}}$, and $T\approx T_0\left(1+\frac{\theta_0^2}{16}\right)$ for larger swings.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A record turns $33\frac13$ times a minute. After the motor is switched off it stops in 8.0~s, with constant $\alpha$. Find
+\begin{parts}\item $\alpha$ and the number of turns until it stops, \item the two parts $a_t$ and $a_n$ of the acceleration of a point 15~cm from the axis, just after the motor is off.\end{parts}\end{problem}
+
+\begin{problem}A wheel turns by the angle $\theta(t)=6t^2-t^3$ (in rad, with $t$ in s).
+\begin{parts}\item Find $\omega$ and $\alpha$. \item When does it turn fastest in the positive direction, and when does it reverse? \item Through which total angle, both directions counted as positive, does it move in the first 5~s?\end{parts}\end{problem}
+
+\begin{problem}Find the moment of inertia of
+\begin{parts}\item a rod of 1.2~kg and 90~cm about its end, \item a disk of 5.0~kg and radius 15~cm about its axis, about a diameter, and about an axis through a point of its rim, parallel to its axis, \item a solid ball of 7.0~kg and radius 11~cm about an axis through its center.\end{parts}\end{problem}
+
+\begin{problem}Four small balls of mass $m$ sit at the corners of a light square frame with the side $a$. Find $I$ about
+\begin{parts}\item the axis through the center, perpendicular to the square, \item a diagonal, \item one side. \item Check (a) with (b) and the theorem on flat bodies, and find $I$ about the axis through one corner, perpendicular to the square.\end{parts}\end{problem}
+
+\begin{problem}A grindstone is a solid disk of 30~kg and radius 25~cm and turns freely at 90 turns a minute. You press an ax against its rim with 20~N, toward the axis. The coefficient of kinetic friction is 0.60.
+\begin{parts}\item Which torque brakes the stone? \item When does it stop, and after how many turns? \item How much heat is produced?\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item A car engine gives 110~kW at 5,500 turns a minute. Find its torque. \item An electric motor gives a constant 300~N\,m from rest up to 110~kW. At which number of turns a minute does it reach this power? \item What is its power at the moment when it starts to turn?\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item All points of a rigid body that turns about a fixed axis have the same acceleration. \item If all lengths of a body are doubled and the material stays the same, $I$ becomes 32 times as large. \item Among all parallel axes, the one through the center of mass gives the smallest $I$. \item When a ball rolls down a slope without slipping, friction turns part of its energy into heat. \item If a rope runs over a heavy pulley without slipping, its tension is always the same on both sides.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A ceiling fan turns 200 times a minute. After it is switched off, the drag of the air gives $\alpha=-k\omega$ with a constant $k$, and the fan needs 9.0~s to slow down to half its speed.
+\begin{parts}\item Find $\omega(t)$ and $k$. \item When does it turn only 10 times a minute? \item According to this law it never stops. Show that it still makes only a finite number of turns, and find this number.\end{parts}\end{problem}
+
+\begin{problem}A roll of paper is a thick tube with the mass $M$, the inner radius $R_1$ and the outer radius $R_2$.
+\begin{parts}\item Show with rings that $I=\frac12M(R_1^2+R_2^2)$. \item Why is it wrong to subtract, $\frac12M(R_2^2-R_1^2)$? \item A roll has 150~g and the radii 2.0 and 6.0~cm. Which rolls down a slope faster, this roll or a solid cylinder?\end{parts}\end{problem}
+
+\begin{problem}The region under the graph of $f\ge0$ for $0\le x\le h$ turns around the $x$-axis and gives a solid of uniform density $\rho$.
+\begin{parts}\item Show that its moment of inertia about the $x$-axis is $I=\frac12\pi\rho\int_0^hf(x)^4\,dx$. \item Find $I$ for a cone with the base radius $R$ and the height $h$, in terms of its mass $M$. \item Do the same for the solid with $f(x)=R\sqrt{\frac xh}$.\end{parts}\end{problem}
+
+\begin{problem}(Weighing the inside of the Earth.) From its gravity field and the slow motion of its axis one knows the moment of inertia of the Earth: $I=0.3307\,MR^2$. Its average density is 5.515~g/cm$^3$ and $R=6{,}371$~km. Earthquake waves show a border at the depth 2,890~km between the core and the mantle.
+\begin{parts}\item What does the number 0.3307 tell you at once? \item Suppose that the mantle and the core each have a constant density, $\rho_1$ and $\rho_2$. Let $x$ be the radius of the core divided by $R$. Show that the average density is $\rho_1+(\rho_2-\rho_1)x^3$ and that $\frac I{MR^2}\cdot\frac52$ times the average density is $\rho_1+(\rho_2-\rho_1)x^5$. \item Find both densities. Why can the core not be ordinary rock?\end{parts}\end{problem}
+
+\begin{problem}Masses of 3.0~kg and 2.0~kg hang on the two ends of a light cord. The cord runs over a pulley, a solid disk of 4.0~kg, without slipping. The axle has no friction.
+\begin{parts}\item Find the acceleration and both tensions. \item Check that the difference of the tensions gives the pulley the right angular acceleration. \item What would the acceleration be with a light pulley?\end{parts}\end{problem}
+
+\begin{problem}A small solid ball rolls from rest down a track without slipping and then through a loop with the radius $R$. The ball is much smaller than the loop.
+\begin{parts}\item From which height above the bottom of the loop must it start to stay on the track at the top? \item Volume~5, Chapter~5 found $\frac52R$ for a car that slides without friction. Why does the ball need more? \item Which height does a small hoop need?\end{parts}\end{problem}
+
+\begin{problem}When you walk calmly, the free leg swings forward almost like a pendulum. Take the leg as a uniform rod of the length $L$ that hangs from the hip.
+\begin{parts}\item Find the time of half a swing for $L=0.90$~m. \item A step has the length $0.8L$. Which walking speed do you get for $L=0.90$~m, and for a child with $L=0.50$~m? \item Runners bend the knee of the leg that swings forward. Why?\end{parts}\end{problem}
+
+\begin{problem}A car has a mass of 1,300~kg, with its four wheels. Each wheel has 20~kg and the radius $R$, and $I_c=0.8MR^2$ with the mass $M$ of the wheel.
+\begin{parts}\item What fraction of the kinetic energy of the moving car is in the turning of the wheels? \item Which force on the car as a whole is needed for the acceleration 2.0~m/s$^2$? Which power must the engine supply for this at 20~m/s, with the turning of the wheels included? \item Show that 1~kg taken away from the tread of the tires helps the acceleration as much as 2~kg taken away from the seats.\end{parts}\end{problem}
+
+\begin{problem}A yo-yo is a disk of 60~g and radius 3.0~cm. Its thin string is wound around an axle with the radius 4.0~mm, whose mass doesn't count. You hold the end of the string still and let the yo-yo fall.
+\begin{parts}\item Find its acceleration with the energy, as in the proof of the race theorem. \item How long does it take for 1.0~m, and how many turns a second does it make then? \item What fraction of its energy is in the turning? \item How strongly does it pull at your finger while it falls?\end{parts}\end{problem}
+
+\begin{problem}A meter stick has small holes, and it can hang on a nail through any of them.
+\begin{parts}\item Find its period when the hole is at the distance $d$ from the middle. \item Calculate $T_0$ for $d=50$, 40, 20 and 10~cm. \item For which $d$ is the period shortest, and how short is it? \item What happens for $d\to0$?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Lay a meter stick with one end on the edge of a table, hold the other end level with a finger, and put small coins on it all along. Then take the finger away quickly. The end on the table acts as a hinge.
+\begin{parts}\item Find the angular acceleration of the stick at the first moment. Which points of the stick begin to fall faster than $g$? \item What do you expect for the coins? Try it, and film it in slow motion with a phone. \item A tall chimney of brick that tips over can break in two while it is still in the air. Explain why it bends.\end{parts}\end{problem}
+
+\begin{problem}Put a spool of thread on a table, so that the thread comes off at the lower side of the inner cylinder (radius $r$). The outer rims (radius $R$) stand on the table. Pull the thread gently, so that the spool doesn't slip.
+\begin{parts}\item Pull almost horizontally, and then steeply upward. Which way does the spool roll? \item At one angle it doesn't roll at all. Explain with the lever arm about the point where the spool touches the table: this angle to the table satisfies $\cos\varphi=\frac rR$. \item Measure $r$ and $R$, calculate $\varphi$ and test it.\end{parts}\end{problem}
+
+\begin{problem}(Python or a spreadsheet.) Let a simple pendulum with $L=1.00$~m start at rest at the angle $\theta_0$. In each step of $\Delta t=0.001$~s first change $\omega$ by $-\frac gL\sin\theta\,\Delta t$, and then $\theta$ by $\omega\,\Delta t$.
+\begin{parts}\item Take the time until $\theta$ first reaches 0, times 4, as the period. Find it for $\theta_0=10\dg$, $60\dg$, $90\dg$ and $150\dg$. \item Compare with $T_0\left(1+\frac{\theta_0^2}{16}\right)$. Up to about which angle is the error below 1\%? \item Plot $\theta(t)$ for $20\dg$ and for $179\dg$. What is different about the second curve, and why?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Moments of inertia without integrals.) Bodies of the same shape have $I=cML^2$ with the same number $c$, where $L$ is their length.
+\begin{parts}\item Cut a rod into two equal halves. Write $I$ about the middle as the sum of the two halves, with the parallel axis theorem, and find $c$. \item An equilateral triangle of sheet metal with the side $L$ consists of four equal triangles with the side $\frac L2$. Find $c$ for the axis through its center, perpendicular to the plate. \item Take the middle one of the four triangles away, then the middle one of each of the three that remain, and so on without end. The mass that is left at each stage is always scaled up to the same $M$. Find $c$ for the limit figure.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Bowling.) At the foul line a solid ball begins to slide along the lane with the speed $v_0$ and doesn't turn yet. The coefficient of kinetic friction is $\mu$. The law $\tau=I_c\alpha$ also holds about an axis through the center of mass that moves along with the ball (Chapter~7).
+\begin{parts}\item Find $v(t)$ and $\omega(t)$ while it slides. \item When does it begin to roll, and how fast is it then? \item How far has it slid? The pins are 18.3~m from the foul line. Does it still slide when it hits them, for $v_0=8.0$~m/s and $\mu=0.10$? \item What fraction of the energy is lost? Check with the work of friction, which is the force times the distance that the lowest point slides over the lane.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Kater's pendulum.)\index{Kater's pendulum}\index{pendulum!reversible} To find $g$ with a physical pendulum you need $I$ and the center of mass, and both are hard to measure. In 1817 Henry Kater used a bar with two knife edges as axes, on opposite sides of the center of mass and at the distances $d$ and $d'$ from it, with $d\ne d'$. A small mass on the bar is moved until the periods about both edges are the same, $T$.
+\begin{parts}\item Write $I_c=M\kappa^2$. ($\kappa$ is called the \term{radius of gyration}.) Show that equal periods mean $dd'=\kappa^2$. \item Show that $T=2\pi\sqrt{\frac{d+d'}g}$. So only the distance between the edges is needed. \item In a laboratory class the edges are 99.40~cm apart, and $T=2.0010$~s. Find $g$. The errors are at most 0.1~mm and 0.1~ms. How exact is the result? \item Why is $d\ne d'$ needed?\end{parts} Christiaan Huygens published the underlying fact in 1673: axis and ``center of oscillation'' can be exchanged.\end{starproblem}
+
+\begin{starproblem}A small round body with $I_c=cMr^2$ rests on top of a large ball that is fixed. It gets a tiny push and rolls down without slipping. Let $D$ be the distance between the two centers and $\theta$ the angle that the line between them has turned from the vertical.
+\begin{parts}\item Find the speed $v$ of its center as a function of $\theta$. \item Show that it leaves the ball at $\cos\theta=\frac2{3+c}$. Find the angle for a solid ball, and for a body that slides without friction. \item Show that the assumption ``without slipping'' must fail a little before this point, for every coefficient of friction.\end{parts}\end{starproblem}
+
+\begin{starproblem}(The period more exactly.)
+\begin{parts}\item Use $(1-z)^{-1/2}\approx1+\frac z2+\frac38z^2$ and $\int_0^{\pi/2}\sin^4u\,du=\frac{3\pi}{16}$ to show that $T\approx T_0\left(1+\frac14k^2+\frac9{64}k^4\right)$. \item Expand $k^2=\sin^2\frac{\theta_0}2$ up to $\theta_0^4$, and conclude
+\[T\approx T_0\left(1+\frac{\theta_0^2}{16}+\frac{11\,\theta_0^4}{3{,}072}\right).\]
+\item One can prove that exactly $T=\frac{T_0}M$, where $M$ is found like this: begin with $a=1$ and $b=\cos\frac{\theta_0}2$, and replace them again and again by $\frac{a+b}2$ and $\sqrt{ab}$, until both agree. Do this for $\theta_0=90\dg$ and compare with (b) and with the formula of the text. \item What do the integral and the rule in (c) say for $\theta_0\to180\dg$? What does this mean for the pendulum?\end{parts}\end{starproblem}
+\countproblems

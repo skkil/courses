@@ -1,0 +1,479 @@
+\chapter{Forces of Nature and Friction}
+
+\begin{opening}
+Why does a mouse survive a fall that would hurt a horse?
+\end{opening}
+
+\bigpicture
+
+Air stops the mouse from getting fast. The weight of an animal grows with its volume, but the drag of the air grows with its area. Make an animal ten times longer, and it has 1,000 times the weight and only 100 times the area. So small animals have a lot of area for each kilogram, and the air soon balances their weight. In a fall from 50~m a mouse arrives with about 14~m/s and a horse with about 30~m/s. The landing is also harder on a large body, as you will see in Section~\ref{sec:83term}.
+
+To get such numbers you need two things. The first is a \emph{force law}, a formula that tells how strong a force is. Gravity you know. The other forces of daily life, from springs, surfaces, ropes, air and water, all come from electric forces between atoms. You use simple laws that were found by measuring, and you have to know where they stop being true.
+
+The second is a way to get from the force to the motion. Newton's law $m\ddot x=F$ gives the acceleration, but if $F$ changes with the speed, you can't integrate at once, because the speed is what you are looking for. The way out is a method called \emph{separation of variables}. Later chapters use it too.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[anchor=base]at(0,1.95){\textbf{Force law}};\node[anchor=base]at(5.4,1.95){\textbf{What to do with} $m\dot v=F$};\node[anchor=base]at(10.9,1.95){\textbf{Typical result}};
+\node[mapbox,text width=35mm,minimum height=10mm,inner ysep=1.2mm](a)at(0,1.3){a given push $F(t)$};
+\node[mapbox,text width=35mm,minimum height=10mm,inner ysep=1.2mm](b)at(0,0.05){drag: $bv$ or $\frac12C\rho Av^2$};
+\node[mapbox,text width=35mm,minimum height=10mm,inner ysep=1.2mm](c)at(0,-1.2){spring: $-kx$};
+\node[mapbox,text width=35mm,minimum height=10mm,inner ysep=1.2mm](d)at(0,-2.45){dry friction: at rest $\le\mu_sN$, sliding $\mu_kN$};
+\node[mapbox,text width=44mm,minimum height=10mm,inner ysep=1.2mm,fill=mbtint](A)at(5.4,1.3){integrate over $t$};
+\node[mapbox,text width=44mm,minimum height=10mm,inner ysep=1.2mm,fill=mbtint](B)at(5.4,0.05){divide by $F(v)$, then integrate};
+\node[mapbox,text width=44mm,minimum height=10mm,inner ysep=1.2mm,fill=mbtint](C)at(5.4,-1.2){write $\dot v=v\,\frac{dv}{dx}$, then integrate over $x$};
+\node[mapbox,text width=44mm,minimum height=10mm,inner ysep=1.2mm,fill=mbtint](D)at(5.4,-2.45){first ask: does it stick or slide?};
+\node[mapbox,text width=32mm,minimum height=10mm,inner ysep=1.2mm](E)at(10.9,1.3){$v(t)$, then $x(t)$};
+\node[mapbox,text width=32mm,minimum height=10mm,inner ysep=1.2mm](F)at(10.9,0.05){terminal speed};
+\node[mapbox,text width=32mm,minimum height=10mm,inner ysep=1.2mm](G)at(10.9,-1.2){$v$ at each place $x$};
+\node[mapbox,text width=32mm,minimum height=10mm,inner ysep=1.2mm](H)at(10.9,-2.45){ropes: factor $e^{\mu\varphi}$};
+\foreach\p/\q in{a/A,b/B,c/C,d/D,A/E,B/F,C/G,D/H}\draw[maparrow](\p)--(\q);
+\end{tikzpicture}
+\caption{The variable in the force law decides how you solve the equation.}\label{fig:83map}
+\end{figure}
+
+\section{Springs}
+
+\keyidea{A spring pulls back with the force $-kx$. Side by side, spring constants add. One behind the other, their reciprocals add.}
+
+\begin{law}{Hooke's law}\index{Hooke's law}\index{spring constant}
+If a spring is changed in length by $x$ from its relaxed length, it exerts the force
+\[F=-kx\]
+along its axis. The minus sign says that the force points back toward the relaxed length. The law is good as long as $|x|$ is small enough that the spring returns to its old length.
+\end{law}
+
+Robert Hooke published this in 1678 in the words \emph{ut tensio, sic vis}: as the extension, so the force. It holds for more than coiled wire. Any smooth force that is 0 at $x=0$ and pushes back toward 0 has a Taylor polynomial (Volume~7, Chapter~15) that begins with $F'(0)\,x$. If $F'(0)\ne0$, this is Hooke's law with $k=-F'(0)$, for small $x$. So beams, rubber feet and the bonds between atoms act like springs too.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,spr/.style={mbblue,line width=0.9pt,line join=round}]
+% helper: vertical zigzag of length L from (x,y) down
+\newcommand{\zig}[3]{\draw[spr](#1,#2)--++(0,-0.15*#3)\foreach\s in{1,-1,1,-1,1,-1,1}{--++(0.16*\s,-0.05*#3)--++(-0.16*\s,-0.05*#3)}--++(0,-0.15*#3);}
+\begin{scope}
+\fill[pattern=north east lines,pattern color=black!60](-0.4,0)rectangle(2.4,0.18);\draw[main](-0.4,0)--(2.4,0);
+\zig{0.4}{0}{1.6}\zig{1.6}{0}{1.6}
+\draw[main,fill=mbtint](0,-1.6)rectangle(2,-1.85);\draw[-latex,line width=1.4pt,mbblue](1,-1.85)--(1,-2.75)node[anchor=west]{$F$};
+\node[anchor=west]at(-0.38,-0.8){$k_1$};\node[anchor=west]at(1.85,-0.8){$k_2$};
+\node[anchor=north,align=center]at(1,-3.0){\textbf{parallel}: same $x$\\$k=k_1+k_2$};
+\end{scope}
+\begin{scope}[xshift=60mm]
+\fill[pattern=north east lines,pattern color=black!60](-0.6,0)rectangle(1.6,0.18);\draw[main](-0.6,0)--(1.6,0);
+\zig{0.5}{0}{1.1}\fill[mbblue](0.5,-1.1)circle(1.6pt);\zig{0.5}{-1.1}{1.0}
+\draw[-latex,line width=1.4pt,mbblue](0.5,-2.1)--(0.5,-2.8)node[anchor=west]{$F$};
+\node[anchor=west]at(0.8,-0.55){$k_1$, stretch $x_1$};\node[anchor=west]at(0.8,-1.6){$k_2$, stretch $x_2$};
+\node[anchor=north,align=center]at(0.8,-3.0){\textbf{series}: same $F$\\$\frac1k=\frac1{k_1}+\frac1{k_2}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two ways to combine springs.}\label{fig:83springs}
+\end{figure}
+
+\begin{property}{Combined springs}\index{spring!in series}\index{spring!in parallel}
+Two light springs with the constants $k_1$ and $k_2$ act together like one spring. If they share the same stretch (parallel), it has $k=k_1+k_2$. If they carry the same force one behind the other (series), it has $\frac1k=\frac1{k_1}+\frac1{k_2}$.
+\end{property}
+\begin{proof}
+Parallel: the forces add, $F=k_1x+k_2x$. Series: a light spring pulls equally hard at both ends, so both carry $F$, and the stretches add: $x=\frac F{k_1}+\frac F{k_2}$.
+\end{proof}
+
+A long spring is a series of short ones. So half of a spring is twice as stiff as the whole.
+
+\begin{example}{Sitting down}\label{ex:83seat}
+A seat has five springs of 3{,}000~N/m side by side, and on top of them a cushion that acts like a spring of 10{,}000~N/m. How far does a person of 60~kg sink in? And what happens after a small push down? (Leave out the mass of the seat and all friction.)
+
+\solution
+\step{One spring for all} The five have $15{,}000$ N/m. In series with the cushion, $\frac1k=\frac1{15{,}000}+\frac1{10{,}000}=\frac1{6{,}000}$, so $k=6{,}000$ N/m.
+
+\step{Rest position} $mg=kx_0$ gives $x_0=\frac{588}{6{,}000}\approx0.098$ m, almost 10~cm.
+
+\step{Motion around it} Count $x$ downward. Then $m\ddot x=mg-kx$. With $y=x-x_0$ the weight drops out, and $m\ddot y=-ky$, or $\ddot y=-100\,y$.
+
+\step{Try a cosine} $y=A\cos10t$ has $\ddot y=-100A\cos10t=-100y$. So it fits: the person bobs up and down with the period $\frac{2\pi}{10}\approx0.63$~s.
+\end{example}
+
+For any $k$ and $m$ the same trial gives the angular frequency $\omega_0=\sqrt{k/m}$. Gravity only shifts the middle of the motion. Chapter~9 goes on from here.
+
+\quickq{You cut a spring with $k=80$~N/m into two equal halves. Which spring constant has each half? And both halves side by side?}
+
+\section{Drag}
+
+\keyidea{A fluid holds a slow, tiny body back with a force proportional to $v$, and a large or fast one with a force proportional to $v^2$. The Reynolds number tells which case you have.}
+
+Two things cost force when a body moves through air or water. The fluid sticks to the surface, and its layers rub on each other. How strongly they do this is measured by the \term{viscosity} $\eta$ of the fluid. The body must also push the fluid out of its way and set it moving. In each second it meets the mass $\rho Av$ of fluid, where $\rho$ is the density of the fluid and $A$ the front area. It gives this mass a speed of about $v$, and that takes a force of about $\rho Av\cdot v$. The first effect grows like $v$, the second like $v^2$.
+
+\begin{law}{Drag}\index{drag!linear}\index{drag!quadratic}\index{Stokes' law}\index{drag coefficient}
+Let a body move with the speed $v$ relative to a fluid. The drag points against this relative velocity.
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item \textbf{Linear drag}, for very slow flow around small bodies: $F=bv$. For a ball of radius $r$ Stokes found $b=6\pi\eta r$.
+\item \textbf{Quadratic drag}, for fast flow around larger bodies: $F=\frac12C\rho Av^2$. The \term{drag coefficient} $C$ depends on the shape. For a ball it is about 0.5, and for a person who stands upright about 1.
+\end{itemize}
+\end{law}
+
+As vectors, $\vc F=-b\,\vc v$ and $\vc F=-\frac12C\rho A\,|\vc v|\,\vc v$. If the air moves too, $\vc v$ is the velocity of the body minus that of the wind.
+
+\begin{definition}{Reynolds number}\index{Reynolds number}
+For a body of size $d$ (the diameter of a ball) with the speed $v$ in a fluid of density $\rho$ and viscosity $\eta$, the \term{Reynolds number} is
+\[\mathrm{Re}=\frac{\rho vd}\eta.\]
+It has no unit. For a ball, Stokes' formula is good for $\mathrm{Re}<1$, and the quadratic law with a nearly constant $C$ for $\mathrm{Re}$ above about 1{,}000.
+\end{definition}
+
+It compares the two effects: up to a constant factor, $\mathrm{Re}$ is the quadratic drag divided by the linear one. Between 1 and 1{,}000 both matter, and one uses measured curves. At very high values, above 100{,}000 or so, $C$ can change once more. Both laws are only good models.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.6cm,height=5.4cm,xmode=log,ymode=log,xmin=0.005,xmax=2e5,ymin=0.004,ymax=5e10,axis lines=left,axis line style={-latex},xlabel={$\mathrm{Re}$},ylabel={drag},every axis x label/.style={at={(1.01,0)},anchor=west},every axis y label/.style={at={(0,1.02)},anchor=south},ytick=\empty,minor tick style={draw=none},xtick={0.01,1,100,1e4},ticklabel style={font=\scriptsize},clip=false]
+\fill[mbtint](axis cs:1,0.004)rectangle(axis cs:1000,5e10);
+\addplot[main,line width=1.3pt,domain=0.005:1,samples=2]{24*x};
+\addplot[helper,domain=1:1e5,samples=2]{24*x};
+\addplot[main,line width=1.3pt,domain=1000:1.8e5,samples=2]{0.47*x^2};
+\addplot[helper,domain=1:1000,samples=2]{0.47*x^2};
+\node[dot]at(axis cs:0.016,0.384){};\node[font=\small,anchor=north west,inner sep=2pt]at(axis cs:0.019,0.25){fog droplet};
+\node[dot]at(axis cs:1668,1.307e6){};\node[font=\small,anchor=south east,inner sep=2pt]at(axis cs:800,2.2e6){raindrop};
+\node[font=\small,anchor=south east]at(axis cs:0.6,60){$F=6\pi\eta rv$};
+\node[font=\small,anchor=south east]at(axis cs:7000,2.5e8){$F=\frac12C\rho Av^2$};
+\node[font=\small]at(axis cs:36,0.04){measured curves};
+\end{axis}
+\end{tikzpicture}
+\caption{The two laws for a ball, with logarithmic scales. The slope of the line is 1 on the left and 2 on the right.}\label{fig:83re}
+\end{figure}
+
+\begin{example}{Why fog hangs in the air}\label{ex:83fog}
+How fast does a fog droplet of radius $r=0.010$~mm sink in calm air? For air take $\eta=1.8\cdot10^{-5}$~Pa\,s and $\rho=1.2$~kg/m$^3$.
+
+\solution
+\step{Drag} Suppose that Stokes' law holds. Then $b=6\pi\eta r\approx3.4\cdot10^{-9}$ kg/s.
+
+\step{Balance} $m=\frac43\pi r^3\cdot1{,}000\approx4.2\cdot10^{-12}$ kg. When drag and weight are equal, $v=\frac{mg}b\approx0.012$ m/s.
+
+\step{Was Stokes allowed} $\mathrm{Re}=1.2\cdot0.012\cdot(2.0\cdot10^{-5})/(1.8\cdot10^{-5})\approx0.016$. Yes.
+
+For one meter it needs more than a minute, and the lightest wind carries it up again.
+\end{example}
+
+\quickq{You cycle at 5~m/s. Compare the drag in calm air with the drag (a) with a wind of 5~m/s from behind, (b) with a wind of 5~m/s from the front.}
+
+\section{Friction in detail}
+
+\keyidea{Static friction takes the value that prevents sliding, anywhere up to $\mu_sN$. Kinetic friction has a fixed size and points against the sliding. With a rope around a post you can hold $e^{\mu\varphi}$ times the force of your hand.}
+
+The basic rules are in Volume~5, Chapter~4. No formula gives the static friction. It is an unknown force like the tension in a rope, and only its largest value is known.
+
+\begin{method}{Does it stick or slide?}\index{friction!static}\index{friction!kinetic}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Assume that it sticks. Calculate from $\vc F=m\vc a$ the friction $f$ that is needed for this, with its direction.
+\item If $|f|\le\mu_sN$, the assumption was right, and $f$ is the friction.
+\item If not, it slides. Start again with friction of the size $\mu_kN$ against the relative velocity of the surfaces.
+\end{enumerate}
+\end{method}
+
+\begin{example}{A crate held on a ramp}\label{ex:83ramp}
+A crate of 50~kg stands on a ramp of $20\dg$ with $\mu_s=0.40$. A rope pulls it up along the ramp with the force $P$. For which $P$ does it stay at rest?
+
+\solution
+\step{Friction needed} Downhill the weight pulls with $490\sin20\dg\approx168$~N. With $f$ counted uphill, rest needs $P+f=168$~N, so $f=168-P$.
+
+\step{Limit} $N=490\cos20\dg\approx460$ N, so $|f|\le184$ N.
+
+\step{Result} $168-184\le P\le168+184$. The crate stays for every pull from 0 to 352~N, and also without the rope. For $P<168$~N friction holds it back from sliding down, and for $P>168$~N from sliding up.
+\end{example}
+
+Kinetic friction points against the \emph{relative velocity}, and this has a surprising effect. Drag a heavy crate forward. Friction now points backward, and hardly anything is left to resist a small push from the side. That is why a car with locked wheels can't steer, and why you turn a cork while you pull it (Problem~10).
+
+\textbf{Why proportional to $N$?} Even polished surfaces touch only at a tiny part of their area, at the tips of their roughness. Press harder, and the tips flatten and the true contact area grows in proportion to $N$. Its size doesn't depend on how large the surfaces look. The rule fails when the surfaces stick to each other, like tape, or are so soft that nearly everything touches.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[-latex,line width=0.7pt](0,0)--(5.6,0)node[anchor=north,xshift=-1mm]{pull $P$};\draw[-latex,line width=0.7pt](0,0)--(0,3.1)node[anchor=west]{friction};
+\draw[main,line width=1.3pt](0,0)--(2.4,2.4)--(2.4,1.8)--(5.2,1.8);
+\draw[helper](0,2.4)--(2.4,2.4);\draw[helper](0,1.8)--(2.4,1.8);
+\node[anchor=east]at(0,2.4){$\mu_sN$};\node[anchor=east]at(0,1.8){$\mu_kN$};
+\node[anchor=west]at(1.05,0.75){rest};\node[anchor=south]at(4.0,1.85){sliding};
+\end{scope}
+\begin{scope}[xshift=100mm,yshift=-1mm]
+\draw[fill=black!7,draw=black!55](50:2)arc(50:130:2)--(0,0)--cycle;
+\draw[mbblue,line width=2.6pt](65:2.07)arc(65:115:2.07);
+\draw[helper](0,0)--(65:2);\draw[helper](0,0)--(115:2);\draw[mbblue](65:0.75)arc(65:115:0.75);\node at(0,1.05){$d\varphi$};
+\draw[-latex,line width=1.4pt,mbblue](115:2.07)--++(205:1.5)node[anchor=north]{$T$};
+\draw[-latex,line width=1.4pt,mbblue](65:2.07)--++(-25:2.0)node[anchor=north]{$T+dT$};
+\draw[-latex,line width=1.4pt,black!65](0,2.12)--(0,3.1)node[anchor=west]{$N=T\,d\varphi$};
+\draw[-latex,line width=1.4pt,black!65](-0.15,2.25)--(-1.3,2.25)node[anchor=south]{$\mu N$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: friction follows the pull until the body breaks loose. Right: a small piece of a rope on a round post, about to slide to the right.}\label{fig:83fric}
+\end{figure}
+
+\begin{theorem}{Rope around a post}\index{capstan equation}\label{th:83rope}
+A light, flexible rope touches a round post along the angle $\varphi$, in radians, with the static coefficient $\mu_s$. It holds as long as neither tension is larger than $e^{\mu_s\varphi}$ times the other. If it slides at constant speed, the tension on the side toward which it slides is
+\[T_2=T_1\,e^{\mu_k\varphi}.\]
+The radius of the post doesn't matter.
+\end{theorem}
+\begin{proof}
+Take a piece with the small angle $d\varphi$ (Figure~\ref{fig:83fric}). The tensions at its ends are each turned inward by $\frac{d\varphi}2$, so they press it on the post with $2T\sin\frac{d\varphi}2\approx T\,d\varphi$. That is $N$. The friction $\mu T\,d\varphi$ balances the difference of the tensions, so $\frac{dT}{d\varphi}=\mu T$. This is the growth law of Volume~7, Chapter~6, with the angle in place of the time. So $T=T_1e^{\mu\varphi}$. At rest the friction can also be smaller, and then $T$ grows less.
+\end{proof}
+
+This is the \term{capstan equation}, named after the drum on which ships wind their ropes. Euler wrote about it in 1769, and Eytelwein in 1808.
+
+\begin{example}{Down the cliff and up again}
+Rescuers let a person of 80~kg down a cliff, with the rope wound one and a half times around a smooth tree trunk, $\mu_k=0.25$. Which force do they need at the other end? And which force if they pull the person up over the same tree?
+
+\solution
+\step{Factor} $\varphi=3\pi$, so $e^{0.25\cdot3\pi}\approx10.6$. The load is 784~N.
+
+\step{Down} The rope slides toward the load, so the load side has the larger tension: $\frac{784}{10.6}\approx74$ N. One hand is enough.
+
+\step{Up} Now it slides toward the rescuers: $784\cdot10.6\approx8{,}300$ N. That is too much for a rescue team. For pulling up they need a pulley.
+\end{example}
+
+\quickq{A rope goes half around a railing, $\mu_s=0.3$. You hold one end with 100~N. Which load can hang on the other end?}
+
+\section{Falling through air}
+
+\keyidea{If the force depends on the speed, bring everything with $v$ to one side and everything with $t$ to the other, and integrate both. A body falling from rest then follows $v_t(1-e^{-t/\tau})$ or $v_t\tanh\frac{gt}{v_t}$.}
+
+A tiny droplet falls with $m\dot v=mg-bv$. You can't integrate the right side over $t$, since it contains the unknown $v$. But you can divide by it.
+
+\begin{method}{Separation of variables}\index{separation of variables}\label{me:83sep}
+To solve $\dot v=f(v)\,h(t)$ with $v(0)=v_0$, where $f$ has a continuous derivative and $h$ is continuous:
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Look for zeros of $f$. If $f(v_0)=0$, the solution is the constant $v=v_0$, and you are done.
+\item Otherwise divide by $f(v)$ and integrate both sides from the start to the time $t$:
+\[\int_{v_0}^{v}\frac{du}{f(u)}=\int_0^th(s)\,ds.\]
+\item Solve for $v$, if you can. Check the start value and the equation.
+\end{enumerate}
+\end{method}
+\begin{proof}[Why it works]
+Along the solution $\frac{\dot v(s)}{f(v(s))}=h(s)$. Integrate from $s=0$ to $s=t$, and substitute $u=v(s)$, $du=\dot v(s)\,ds$ on the left (Volume~7, Chapter~11). People write this as $\frac{dv}{f(v)}=h(t)\,dt$, as if $dv$ and $dt$ were numbers.
+\end{proof}
+
+The division is allowed because a solution that doesn't start at a zero of $f$ never reaches one. (Volume~12 proves this.) It may come as close as you like, and that is what happens at terminal speed.
+
+\begin{theorem}{Falling from rest with drag}\index{terminal speed}\label{th:83fall}
+Count the velocity $v$ and the distance $s$ downward from the start.
+\begin{itemize}[itemsep=3pt,topsep=1pt]
+\item With the linear drag $bv$, let $\tau=\frac mb$ and $v_t=\frac{mg}b=g\tau$. Then
+\[v=v_t\left(1-e^{-t/\tau}\right),\qquad s=v_tt-v_t\tau\left(1-e^{-t/\tau}\right).\]
+\item With the quadratic drag $cv^2$, where $c=\frac12C\rho A$, let $v_t=\sqrt{\frac{mg}c}$. Then
+\[v=v_t\tanh\frac{gt}{v_t},\qquad s=\frac{v_t^2}g\ln\cosh\frac{gt}{v_t}.\]
+\end{itemize}
+In both cases $v_t$ is the \emph{terminal speed}: $v$ grows toward it and never reaches it.
+\end{theorem}
+\begin{proof}
+\emph{Linear.} $\dot v=\frac{v_t-v}\tau$. Separate: $\int_0^v\frac{du}{v_t-u}=\frac t\tau$. The left side is $-\ln\frac{v_t-v}{v_t}$, so $\frac{v_t-v}{v_t}=e^{-t/\tau}$.
+
+\emph{Quadratic.} $\dot v=g\left(1-\frac{v^2}{v_t^2}\right)$. Separate, and put $u=v_tw$:
+\[gt=\int_0^v\frac{du}{1-u^2/v_t^2}=v_t\int_0^{v/v_t}\frac{dw}{1-w^2}=v_t\operatorname{artanh}\frac v{v_t}.\]
+(Volume~7, Chapter~6 has the last integral.) Solve for $v$. Integrate $v$ once more for $s$, with $(\ln\cosh x)'=\tanh x$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=11.5cm,height=5cm,xmin=0,xmax=4.4,ymin=0,ymax=1.28,xtick={1,2,3,4},xticklabels={$\frac{v_t}g$,$\frac{2v_t}g$,$\frac{3v_t}g$,$\frac{4v_t}g$},ytick={1},yticklabels={$v_t$},xlabel={$t$},ylabel={$v$},ticklabel style={font=\small}]
+\addplot[helper,domain=0:4.3,samples=2]{1};
+\addplot[other,black!55,domain=0:1.22,samples=2]{x};
+\addplot[main,line width=1.3pt,domain=0:4.3]{tanh(x)};
+\addplot[main,black!70,domain=0:4.3]{1-exp(-x)};
+\node[font=\small,anchor=west]at(axis cs:1.25,1.17){no air: $gt$};
+\node[font=\small,anchor=west]at(axis cs:1.86,0.59){quadratic: $v_t\tanh\frac{gt}{v_t}$};\draw[black!60](axis cs:1.85,0.62)--(axis cs:1.36,0.862);
+\node[font=\small,anchor=west]at(axis cs:1.63,0.29){linear: $v_t\left(1-e^{-t/\tau}\right)$};\draw[black!60](axis cs:1.62,0.33)--(axis cs:1.04,0.632);
+\end{axis}
+\end{tikzpicture}
+\caption{Two bodies with the same terminal speed. Both start with the acceleration $g$. The natural unit of time is $v_t/g$.}\label{fig:83fall}
+\end{figure}
+
+After the time $\frac{v_t}g$ a body has reached 63\% of $v_t$ with linear and 76\% with quadratic drag. For the fog droplet this time is about 1~ms.
+
+\begin{example}{Ten seconds of a skydiver}\label{ex:83sky}
+A skydiver has the terminal speed 55~m/s. When does she reach 95\% of it, and how far has she fallen by then?
+
+\solution
+\step{Time} $\tanh\frac{gt}{v_t}=0.95$ gives $t=\frac{55}{9.8}\operatorname{artanh}0.95\approx5.61\cdot1.83\approx10.3$ s.
+
+\step{Distance} $\cosh1.832\approx3.20$, so $s=\frac{55^2}{9.8}\ln3.20\approx359$ m.
+
+\checkit Without air she would reach 101~m/s in this time. With 55~m/s from the beginning she would cover 565~m. So 359~m is possible.
+\end{example}
+
+\begin{mistake}
+Writing $-cv^2$ for the drag in every direction. The square loses the sign of $v$. If a ball flies up and you count upward as positive, the drag is $-cv^2$ on the way up and $+cv^2$ on the way down. Write $-c\,|v|\,v$, or treat the two parts separately (Problem~21). The linear drag $-bv$ has the right sign by itself.
+\end{mistake}
+
+\quickq{A body coasts with $\dot v=-0.5\,v^2$ (in SI units) and $v(0)=10$~m/s. Find $v(t)$.}
+
+\section{Terminal speed}\label{sec:83term}
+
+\keyidea{With quadratic drag $v_t=\sqrt{2mg/(C\rho A)}$. Among bodies of the same shape and material $v_t$ grows like the square root of the size.}
+
+You don't need the whole motion to find the terminal speed. Set the drag equal to the weight.
+
+\begin{property}{Terminal speed and size}\index{terminal speed!and size}\index{scaling}\label{pr:83scale}
+Let bodies have the same shape and density and the length $L$, and let them fall in the same air.
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item Quadratic drag: $v_t=\sqrt{\frac{2mg}{C\rho A}}$ is proportional to $\sqrt L$, and so to $m^{1/6}$.
+\item Linear drag: $v_t=\frac{mg}b$ is proportional to $L^2$. For a ball of density $\rho_b$ it is $\frac{2\rho_b\,g\,r^2}{9\eta}$.
+\end{itemize}
+In a dense fluid subtract the density of the fluid from $\rho_b$, because the fluid also pushes the body up (buoyancy).
+\end{property}
+\begin{proof}
+$m$ grows like $L^3$ and $A$ like $L^2$, so $\frac mA$ grows like $L$, and $L$ like $m^{1/3}$. With linear drag $b$ grows like $L$. For the ball put $m=\frac43\pi r^3\rho_b$ and $b=6\pi\eta r$.
+\end{proof}
+
+\begin{example}{Rain}\label{ex:83rain}
+How fast does a raindrop with a diameter of 3~mm fall? Take $C=0.47$, the value for a ball.
+
+\solution
+\step{Formula for a ball} $\frac mA=\frac{\frac43\pi r^3\rho_w}{\pi r^2}=\frac43r\rho_w=\frac43\cdot0.0015\cdot1{,}000=2.0$ kg/m$^2$.
+
+\step{Speed} $v_t=\sqrt{\frac{2\cdot2.0\cdot9.8}{0.47\cdot1.2}}\approx8.3$ m/s.
+
+Measured drops of this size fall at about 8~m/s. From a cloud 1~km up a drop without air would arrive with 140~m/s, about 500~km/h.
+\end{example}
+
+Now back to the mouse. A skydiver of 80~kg who lies flat in the air reaches 55~m/s. Suppose that all animals fall in roughly this shape. Then $v_t$ is proportional to $m^{1/6}$.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & mouse, 20 g & cat, 4 kg & person, 80 kg & horse, 500 kg\\\midrule
+terminal speed $v_t$ & 14 m/s & 33 m/s & 55 m/s & 75 m/s\\
+fall without air that gives this speed & 10 m & 57 m & 154 m & 284 m\\
+speed after a fall of 50 m in air & 14 m/s & 26 m/s & 29 m/s & 30 m/s\\\bottomrule
+\end{tabular}
+\caption{Rough values from scaling. The last line uses a formula from Section~\ref{sec:83int}.}\label{tab:83animals}
+\end{table}
+
+However deep the fall, for the mouse it is never worse than one from about 10~m without air. That is one half of the answer. The other half is the landing. To stop within the distance $d$ a body needs the average force $\frac{mv^2}{2d}$ on top of its weight, and its bones carry this force with a cross-section that grows like $L^2$. So the load on each square centimeter grows like $\frac{Lv^2}d$. The horse is about 29 times as long as the mouse. After 50~m its $v^2$ is almost 5 times as large. If both stop within the same few centimeters of soft ground, the load on its bones is well over 100 times as large. (J.~B.~S.\ Haldane's essay ``On Being the Right Size'' from 1926 tells what else size does to animals.)
+
+\textbf{Thin air.} $v_t$ is proportional to $1/\sqrt\rho$. On October 14, 2012, Felix Baumgartner jumped from a balloon at a height of 39~km. Near 28~km the air has only about 2\% of its density at the ground, so $v_t$ is about seven times as large. He reached 1{,}357.6~km/h, or 377~m/s, faster than sound. Then the air got denser and \emph{slowed him down} (Problem~19).
+
+\quickq{A steel ball (7{,}800~kg/m$^3$) and an aluminum ball (2{,}700~kg/m$^3$) of the same size fall through air. Find the ratio of their terminal speeds.}
+
+\section{Motion solved with integrals}\label{sec:83int}
+
+\keyidea{If the force depends on only one of $t$, $v$ and $x$, integrals solve the motion. For a force that depends on the place, use $\dot v=v\,\frac{dv}{dx}$.}
+
+\begin{theorem}{Three kinds of forces}\index{equation of motion!solving}\label{th:83three}
+A body of mass $m$ moves along a line and has the velocity $v_0$ at $t=0$, $x=x_0$.
+\begin{itemize}[itemsep=3pt,topsep=1pt]
+\item $F=F(t)$: $\displaystyle\quad m(v-v_0)=\int_0^tF(s)\,ds$.
+\item $F=F(v)$: $\displaystyle\quad t=m\int_{v_0}^v\frac{du}{F(u)}\quad$ and $\displaystyle\quad x-x_0=m\int_{v_0}^v\frac{u\,du}{F(u)}$, as long as $F\ne0$.
+\item $F=F(x)$: $\displaystyle\quad\tfrac12mv^2-\tfrac12mv_0^2=\int_{x_0}^xF(u)\,du$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The first is $m\dot v=F$, integrated over $t$. The formula for $t$ is separation. For the other two, use the chain rule: as long as the body moves in one direction, $v$ is a function of $x$, and $\dot v=\frac{dv}{dx}\cdot\frac{dx}{dt}=v\,\frac{dv}{dx}$. So $mv\,\frac{dv}{dx}=F$. If $F=F(v)$, separate: $\frac{mv\,dv}{F(v)}=dx$. If $F=F(x)$, integrate over $x$. The left side is $\frac d{dx}\left(\frac12mv^2\right)$. (After a turn start again from the turning point. The last formula stays the same.)
+\end{proof}
+
+The last formula says that work changes the kinetic energy, and Chapter~4 builds on it. It gives $v$ at each place. If you need the time, integrate $dt=\frac{dx}{v(x)}$.
+
+\begin{example}{Rolling out}\label{ex:83coast}
+A cyclist (80~kg with the bicycle) stops pedaling at 10~m/s on a level road. The drag is $cv^2$ with $c=0.20$~kg/m. Leave out the friction in the wheels. How far does she roll until she has 5~m/s, and how long does it take?
+
+\solution
+\step{Distance} $mv\,\frac{dv}{dx}=-cv^2$, so $\frac{dv}v=-\frac cm\,dx$ and $v=v_0\,e^{-cx/m}$. With $\frac mc=400$ m, half the speed is reached at $x=400\ln2\approx277$ m.
+
+\step{Time} $m\dot v=-cv^2$ gives $\frac1v-\frac1{v_0}=\frac cm\,t$, so $t=400\left(\frac15-\frac1{10}\right)=40$ s.
+\end{example}
+
+With linear drag $mv\,\frac{dv}{dx}=-bv$ gives $v=v_0-\frac x\tau$, with $\tau=\frac mb$. The body never quite stops, but it stays within the distance $v_0\tau$. With quadratic drag alone it would go on without any limit, since $x=\frac mc\ln\left(1+\frac{cv_0t}m\right)$ grows forever. In reality other friction takes over when it is slow.
+
+\begin{example}{The last line of the table}\label{ex:83depth}
+Find the speed after falling the distance $s$ from rest with quadratic drag, and compare a mouse ($v_t=13.8$~m/s) with a horse ($v_t=74.6$~m/s) after 50~m.
+
+\solution
+\step{Equation in $s$} $v\,\frac{dv}{ds}=g\left(1-\frac{v^2}{v_t^2}\right)$. Let $w=\frac{v^2}{v_t^2}$. Then $\frac{dw}{ds}=\frac{2v}{v_t^2}\frac{dv}{ds}=\frac{2g}{v_t^2}(1-w)$.
+
+\step{Solve} As with linear drag, $w=1-e^{-2gs/v_t^2}$, so $v=v_t\sqrt{1-e^{-2gs/v_t^2}}$.
+
+\step{Numbers} For the mouse the exponent is $-\frac{980}{190}\approx-5.1$ and $v\approx13.8$ m/s, already terminal. For the horse it is $-0.176$ and $v\approx30$ m/s, hardly less than the 31.3~m/s without air.
+\end{example}
+
+If the force depends on several of $t$, $v$ and $x$ at once, there is often no formula. Then let a computer go in small steps, with the method ``Motion step by step'' of Chapter~2.
+
+\quickq{A ball of 0.5~kg starts at $x=0$ with 6~m/s and feels the force $F=-3x^2$ (in N, with $x$ in m). Where does it stop for the first time?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+springs & $F=-kx$. Parallel: $k_1+k_2$. Series: $\frac1k=\frac1{k_1}+\frac1{k_2}$. $m\ddot x=-kx$ gives oscillations with $\omega_0=\sqrt{k/m}$.\\[2pt]
+drag & $bv$ (ball: $6\pi\eta rv$) for $\mathrm{Re}<1$, $\ \frac12C\rho Av^2$ for $\mathrm{Re}>1{,}000$, with $\mathrm{Re}=\frac{\rho vd}\eta$.\\[2pt]
+friction & Assume sticking, find $f$, compare with $\mu_sN$. Sliding: $\mu_kN$ against the relative velocity. Rope on a post: $T_2=T_1e^{\mu\varphi}$.\\[2pt]
+separation & $\dot v=f(v)h(t)$: $\ \int\frac{dv}{f(v)}=\int h(t)\,dt$. Zeros of $f$ are constant solutions.\\[2pt]
+falling from rest & Linear: $v_t(1-e^{-t/\tau})$, $\tau=\frac mb$. Quadratic: $v_t\tanh\frac{gt}{v_t}$, and $v_t\sqrt{1-e^{-2gs/v_t^2}}$ after the distance $s$.\\[2pt]
+terminal speed & $\sqrt{2mg/(C\rho A)}$, proportional to $\sqrt L$ and to $m^{1/6}$. For tiny bodies $\frac{mg}b$, proportional to $L^2$.\\[2pt]
+three kinds of forces & $F(t)$: integrate. $F(v)$: separate. $F(x)$: $\dot v=v\frac{dv}{dx}$, so $\frac12mv^2$ changes by $\int F\,dx$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Two springs have 200~N/m and 300~N/m. Find the constant of the combination (a) in parallel, (b) in series. How far does each combination stretch under 30~N? In (b), how far does each spring stretch?\end{problem}
+
+\begin{problem}Find the Reynolds number, and decide whether the drag is linear or quadratic.
+\begin{parts}\item A pollen grain of 0.03~mm sinks through air at 3~cm/s. \item A steel ball of 4~mm sinks through glycerol ($\rho=1{,}260$~kg/m$^3$, $\eta=1.4$~Pa\,s) at 2~cm/s. \item A swimmer of 1.8~m swims at 2~m/s in water ($\eta=1.0\cdot10^{-3}$~Pa\,s).\end{parts}\end{problem}
+
+\begin{problem}A box of 10~kg stands on the bed of a truck, $\mu_s=0.5$, $\mu_k=0.4$. The truck accelerates forward with (a) 3~m/s$^2$, (b) 4.5~m/s$^2$, (c) 6~m/s$^2$. Find the friction on the box, with its direction, and the acceleration of the box over the ground.\end{problem}
+
+\begin{problem}A rope around a post must hold 50 times the force at its free end, and $\mu_s=0.30$. How many turns do you need at least? How many times the force does twice this angle hold?\end{problem}
+
+\begin{problem}Solve by separation, and say for which $t\ge0$ the solution holds.
+\begin{parts}\item $\dot v=6-2v$, $v(0)=0$ \item $\dot y=y^2$, $y(0)=1$ \item $\dot y=\frac ty$, $y(0)=2$\end{parts}\end{problem}
+
+\begin{problem}By which factor does the terminal speed change with quadratic drag, if
+\begin{parts}\item the mass is doubled and the shape and size stay, \item all lengths are doubled and the density stays, \item the density of the air is halved?\end{parts} What are the three factors with linear drag? (The viscosity of air hardly depends on its density.)\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item The friction on a body at rest is $\mu_sN$. \item Two springs in series are softer than each of them alone. \item A rope around a thicker post holds better, with the same number of turns. \item After the time $\frac{v_t}g$ a body falling from rest has reached its terminal speed. \item A body that falls slower than $v_t$ always speeds up.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A spring with $k=60$~N/m and a relaxed length of 30~cm is cut into a piece of 10~cm and one of 20~cm. Find both spring constants. Then both pieces are hung side by side and carry a plate of 0.5~kg together. (The longer one is fixed 10~cm higher, so that both would be relaxed at the same position of the plate.) How far do they stretch?\end{problem}
+
+\begin{problem}You press a book of 1.2~kg flat against a wall with a horizontal force $P$, and $\mu_s=0.35$.
+\begin{parts}\item How large must $P$ be at least? \item With $P=50$~N, how large is the friction? \item With $P=50$~N somebody also pulls the book along the wall, straight down or straight up. Which force moves it in each case?\end{parts}\end{problem}
+
+\begin{problem}A crate of 40~kg stands on a level floor with $\mu_s=\mu_k=0.5$.
+\begin{parts}\item Which sideways force moves it from rest? \item A winch now drags it forward at a constant 1.0~m/s. Which steady sideways force lets it drift to the side at 0.1~m/s as well? \item Explain with this result why you turn a cork while you pull it out.\end{parts}\end{problem}
+
+\begin{problem}A parachutist (90~kg with equipment) hangs under a canopy with the area 25~m$^2$ and $C=1.4$. The air has 1.2~kg/m$^3$.
+\begin{parts}\item Find the terminal speed. \item From which height would you have to jump, without air, to land with this speed? \item Which area gives 5.0~m/s?\end{parts}\end{problem}
+
+\begin{problem}To measure the viscosity of glycerol ($\rho=1{,}260$~kg/m$^3$), a steel ball (7{,}800~kg/m$^3$, radius 1.0~mm) sinks through it. It needs 19.8~s for 20~cm. Find $\eta$, check that Stokes' law may be used, and estimate how long the ball takes to come close to its terminal speed.\end{problem}
+
+\begin{problem}A cyclist rides north at 8~m/s. The drag has the size $c\,v_r^2$ with $c=0.20$~kg/m, where $\vc v_r$ is the velocity relative to the air.
+\begin{parts}\item Find the drag in calm air. \item A wind of 6~m/s blows from the east. Find the size of the drag now, and its component against the riding direction. \item By how many percent has this component grown? Why does a wind exactly from the side slow you down?\end{parts}\end{problem}
+
+\begin{problem}A canoe with its crew (100~kg) glides at 2.0~m/s when they stop paddling. The water holds it back with 50~N at this speed. How long and how far does it glide until it has 0.20~m/s, if the drag is (a) linear, (b) quadratic? Which of the two canoes covers the larger distance in the end?\end{problem}
+
+\begin{problem}A box of 20~kg stands on the floor, with $\mu_s=0.5$ and $\mu_k=0.4$. From $t=0$ on it is pulled horizontally with the force $F=30t$ (in N, $t$ in s). When does it start to move, and with which acceleration? How fast is it at $t=6$~s?\end{problem}
+
+\begin{problem}A toy gun, held level, shoots a dart of 10~g. Its light spring has 400~N/m and is compressed by 6.0~cm, and the dart leaves it when the spring is relaxed. A constant friction of 2.0~N acts in the barrel.
+\begin{parts}\item Find the speed of the dart when it leaves the spring. \item Where was the dart fastest?\end{parts}\end{problem}
+
+\begin{problem}Hailstones are nearly balls of ice, with about 900~kg/m$^3$ and $C\approx0.47$. Find the terminal speed and the kinetic energy for diameters of 1~cm and 5~cm. With which power of the diameter does the energy grow?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Drop paper coffee filters or cupcake cups, open side up, from at least 2~m. Put 1, 2, 3, 4 and 6 of them into each other, so that the mass changes and the shape doesn't. Time the lower part of the fall with a video.
+\begin{parts}\item Plot $v_t$ against the number $n$ on logarithmic scales, or $v_t^2$ against $n$. What do you expect for quadratic drag, and what for linear drag? \item Estimate the Reynolds number and check that your answer fits. \item Why must you leave out the first part of the fall? Estimate how long it is from your $v_t$.\end{parts}\end{problem}
+
+\begin{problem}(Spreadsheet or Python.) Simulate Baumgartner's fall. Start at the height 39~km with $v=0$, use $g=9.8$~m/s$^2$, and let the air density be $e^{-h/7{,}000}$ times that at the ground ($h$ in m). At the ground his terminal speed would be 55~m/s.
+\begin{parts}\item Show that $\dot v=g\left(1-e^{-h/7{,}000}\,\frac{v^2}{55^2}\right)$, with $v$ counted downward. \item Go in steps of 1~s, and then of 0.1~s, down to 2.5~km. When, where and how large is the greatest speed? \item In reality he reached 377~m/s. What could be different from this model? \item What is his acceleration at the moment of greatest speed, and what is its direction after that?\end{parts}\end{problem}
+
+\begin{problem}Hang a small load on a string and lay the string over a smooth horizontal bar or a broomstick. Pull at the other end with a luggage scale, or hang a cup there and fill it slowly with water, until the load begins to move. Repeat with half a turn more each time.
+\begin{parts}\item Plot the logarithm of the ratio of the forces against the angle. What should you see, and how do you read off $\mu_s$? \item Try a bar that is twice as thick. \item Find $\mu_k$ from the force needed to let the load sink slowly.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}A ball is thrown straight up with the speed $v_0$. The drag is quadratic, and its terminal speed is $v_t$.
+\begin{parts}\item Use $\dot v=v\frac{dv}{dy}$ to show that it reaches the height $\frac{v_t^2}{2g}\ln\left(1+\frac{v_0^2}{v_t^2}\right)$. \item Show that it comes back with the speed $\frac{v_0v_t}{\sqrt{v_0^2+v_t^2}}$. \item Find the height, the final speed and the times up and down for $v_0=v_t=30$~m/s. Explain without a calculation why the way down always takes longer.\end{parts}\end{starproblem}
+
+\begin{starproblem}The belts in many machines run in a groove shaped like a V. The walls of the groove make the angle $\beta$ with its middle plane, and the belt touches only the walls. Show that for a light belt along the angle $\varphi$ the tension can grow by the factor $e^{\mu_s\varphi/\sin\beta}$. Compare this with a flat belt for $\beta=20\dg$, $\mu_s=0.30$ and half a turn.\end{starproblem}
+
+\begin{starproblem}A tiny body with linear drag is thrown with the horizontal velocity $u$ and the upward velocity $w$. Let $\tau=\frac mb$.
+\begin{parts}\item Why can the two components be solved separately? Find $x(t)$ and $y(t)$. \item Show that it never gets farther than $u\tau$ horizontally, however deep it falls. \item Eliminate $t$ to find the path $y(x)$, and expand the logarithm up to the third power of $x$. Which term is new compared with the parabola of Volume~5? \item Find the range on level ground numerically for $u=w=10$~m/s and $\tau=2$~s, and compare it with the range without air.\end{parts}\end{starproblem}
+
+\begin{starproblem}A parachute opens at the moment when the fall has the speed $v_0>v_t$, where $v_t$ is the \emph{new} terminal speed. Assume that it opens at once and that the drag is quadratic.
+\begin{parts}\item Separate the variables for $v>v_t$ and show that the time until the speed has dropped to $v$ is $t=\frac{v_t}{2g}\left(\ln\frac{v+v_t}{v-v_t}-\ln\frac{v_0+v_t}{v_0-v_t}\right)$. \item Find the distance as a function of $v$. \item Calculate both for $v_0=55$~m/s, $v_t=6.5$~m/s and $v=7.0$~m/s. \item What is the acceleration at the first moment, in multiples of $g$? What does it say about real parachutes?\end{parts}\end{starproblem}
+
+\begin{starproblem}A body of mass $m$ coasts on a level surface with the initial speed $v_0>0$ and is held back by the force $cv^n$, where $c>0$ and $n\ge0$ are constants. For which $n$ does it stop after a finite time? For which $n$ does it stay within a finite distance? Find both where they exist, and check dry friction, linear drag and quadratic drag.\end{starproblem}
+\countproblems

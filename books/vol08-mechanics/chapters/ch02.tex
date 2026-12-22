@@ -1,0 +1,462 @@
+\chapter{Newton's Laws Again}
+
+\begin{opening}
+Two people each pull one end of a rope with 100 newtons. Is the tension 100 or 200?
+\end{opening}
+
+\bigpicture
+
+It is 100~N. The tension at a place in the rope is the pull that the part on one side exerts on the part on the other side. Take the left half of the rope alone. One person pulls it to the left with 100~N, and it stays at rest, so the right half must pull it to the right with 100~N. If you tie one end to a tree instead, the tree pulls with 100~N as well, and the rope can't tell the difference.
+
+This is the method of the whole chapter: choose a body, even an imaginary one such as half a rope, find all forces on it from outside, and write down $\vc F=m\vc a$. In Volume~5 most forces were constant, and the acceleration was a number to calculate. Now the acceleration is a second derivative, and Newton's law becomes an equation for the \emph{motion}. Ropes, tracks and hinges add a second kind of equation, which comes from geometry. Together with the position and the velocity at one moment, these equations fix everything that happens later.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=43mm](f)at(-5.4,1.35){\textbf{Forces}\\one body, all forces on it from outside};
+\node[mapbox,text width=43mm](c)at(-5.4,-1.35){\textbf{Constraints}\\length of a rope, shape of a track};
+\node[mapbox,fill=mbtint,text width=35mm](e)at(-0.15,0){\textbf{Equations of motion}\\$m\ddot{\vc r}=\vc F$};
+\node[mapbox,text width=39mm](s)at(-0.15,-2.6){\textbf{State now}\\position and velocity};
+\node[mapbox,fill=mbtint,text width=31mm](m)at(4.95,0){\textbf{Motion}\\for all later times};
+\draw[maparrow](f.east)--(e.north west);\draw[maparrow](c.east)--(e.south west);\draw[maparrow](e)--(m);\draw[maparrow](s.east)--(m.south);
+\end{tikzpicture}
+\caption{From forces to motion. The laws give the equation, and the state picks one of its solutions.}\label{fig:82map}
+\end{figure}
+
+\section{Forces as causes}
+
+\keyidea{Newton's second law is an equation for the second derivative of the position. The forces, together with the position and the velocity at one moment, decide the whole future.}
+
+You know the three laws from Volume~5. Each has its own job. The first law says from where you may measure: there are frames of reference in which a body without a net force keeps its velocity. They are called \term[inertial frame]{inertial frames}. The second law holds in these frames and connects force and motion. The third law connects the forces on \emph{different} bodies: they come in pairs $\vc F$ and $-\vc F$.
+
+\begin{law}{Newton's second law as an equation of motion}\index{Newton's laws!as a differential equation}
+In an inertial frame, let a body of constant mass $m$ have the position $\vc r(t)$, and let $\vc F$ be the sum of all forces on it. Then
+\[m\,\ddot{\vc r}=\vc F(\vc r,\dot{\vc r},t).\]
+In coordinates these are three equations, $m\ddot x=F_x$, $m\ddot y=F_y$ and $m\ddot z=F_z$.
+\end{law}
+
+So a force may depend on where the body is (a spring), on how fast it moves (drag) and on the time (a motor that is switched on). An equation for an unknown function that contains its derivatives is called a \term{differential equation}.
+
+You can use the law in two directions. If the motion is known, differentiate twice, and you have the force. If the forces are known, you must find a function with the right second derivative. The first is always easy.
+
+\begin{example}{From the motion to the force}\label{ex:82piston}
+In a car engine at 6,000 turns a minute, a piston of 0.50~kg moves approximately as $x=A\cos\omega t$ with $A=4.0$~cm. Find the largest force on it.
+
+\solution
+\step{Differentiate twice} $\dot x=-A\omega\sin\omega t$ and $\ddot x=-A\omega^2\cos\omega t$.
+
+\step{Numbers} 6,000 turns a minute are 100 a second, so $\omega=2\pi\cdot100\approx628$ rad/s. The largest acceleration is $A\omega^2\approx15{,}800$~m/s$^2$.
+
+\step{Force} $0.50\cdot15{,}800\approx7{,}900$~N, the weight of about 800~kg, a hundred times a second in each direction.
+
+The force can also be written as $F=-m\omega^2x$. It is proportional to the distance from the middle and points back to it, like the force of a spring. Chapter~9 starts from such a force and goes the other way.
+\end{example}
+
+To predict a motion you need more than the forces. The equation gives $\ddot{\vc r}$. To find $\dot{\vc r}$ and $\vc r$ from it, you must know the velocity and the position at one moment. This pair, $\vc r(t)$ and $\dot{\vc r}(t)$, is called the \term{state} of the body at the time $t$. (For several bodies the state consists of all positions and all velocities.)
+
+\begin{theorem}{The state decides the future}\label{th:82state}\index{determinism}
+If the force changes smoothly with position, velocity and time, then for each state at a time $t_0$ there is exactly one motion that satisfies $m\ddot{\vc r}=\vc F$ and starts from this state. It continues as long as position and velocity stay finite and the body doesn't leave the region where the force is given.
+\end{theorem}
+
+``Smoothly'' means here that the derivatives of $\vc F$ with respect to each of its variables exist and are continuous. The proof is in Volume~12, Chapter~11. A computation makes the theorem plausible, because it builds the motion from the state in small steps.
+
+\begin{method}{Motion step by step}\index{numerical solution!equation of motion}
+Choose a short time step $\Delta t$ and start with the state $(x,v)$ at $t_0$. Then repeat:
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Calculate the acceleration $a=F(x,v,t)/m$ from the present state.
+\item Replace $v$ by $v+a\,\Delta t$.
+\item Replace $x$ by $x+v\,\Delta t$, with the \emph{new} $v$, and $t$ by $t+\Delta t$.
+\end{enumerate}
+Do it again with half the step. If the results hardly change, trust them.
+\end{method}
+
+In a spreadsheet this is one row for each step. It works for every force, also where no formula for the motion exists.
+
+If a body moves along one line, you can draw its state as a point in a plane, with the position on one axis and the velocity on the other. As time goes on, the point moves along a curve. If the force doesn't depend on the time, the theorem says that two different curves never cross, since from a common point only one future is possible. Figure~\ref{fig:82phase} shows this for a pendulum. The positions of $A$ and $B$ are the same, and only the velocities differ. $A$ swings back and forth forever, and $B$ goes over the top.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=11.6cm,height=5.2cm,xmin=-205,xmax=205,ymin=-2.5,ymax=2.7,xtick={-180,180},xticklabels={$-180\dg$,$180\dg$},ytick={-1,1},xlabel={angle $\theta$},ylabel={$\dot\theta$ in rad/s},x tick label style={fill=white,inner sep=1pt,yshift=-1pt},y tick label style={fill=white,inner sep=1pt}]
+\addplot[main,domain=-90:90,samples=241]{sqrt(max(0,2*cos(x)))};\addplot[main,domain=-90:90,samples=241]{-sqrt(max(0,2*cos(x)))};
+\addplot[main,black!50,domain=-45:45,samples=161]{sqrt(max(0,2*cos(x)-1.41421356))};\addplot[main,black!50,domain=-45:45,samples=161]{-sqrt(max(0,2*cos(x)-1.41421356))};
+\addplot[main,domain=-195:195]{sqrt(2.5+2*cos(x))};\addplot[main,black!50,domain=-195:195]{-sqrt(2.5+2*cos(x))};
+\addplot[only marks,mark=*,mark size=2.2pt,mbblue]coordinates{(-60,1)(-60,1.8708)};
+\node[anchor=north west,inner sep=2pt]at(axis cs:-59,0.98){$A$};\node[anchor=south east,inner sep=2.5pt]at(axis cs:-60,1.88){$B$};
+\draw[-{Latex[length=2.4mm]},mbblue,thick](axis cs:28,1.329)--(axis cs:33,1.295);\draw[-{Latex[length=2.4mm]},mbblue,thick](axis cs:100,1.467)--(axis cs:106,1.396);\draw[-{Latex[length=2.4mm]},mbblue,thick](axis cs:-28,-1.329)--(axis cs:-33,-1.295);
+\end{axis}
+\end{tikzpicture}
+\caption{States of a pendulum with a light rod of 9.8~m. $\theta=0$ is the lowest position and $\pm180\dg$ the highest. The curves never cross.}\label{fig:82phase}
+\end{figure}
+
+\quickq{A stone flies past a window, 5~m above the ground. A photograph shows exactly where it is. What else must you know to say where it will land?}
+
+\section{Free-body method}
+
+\keyidea{You are free to choose the body: one block, half a rope, or several bodies together. Forces inside the chosen system cancel. To find an inner force, choose a smaller system.}
+
+The free-body diagram of Volume~5 stays the most important tool. What is new is the freedom to choose the system. If all its parts have the same acceleration $\vc a$, add up their equations. Each force that one part exerts on another meets its partner from the third law, and the two cancel. What remains is
+\[\vc F_{\text{outside}}=m_{\text{total}}\,\vc a,\]
+counting only forces from outside.\index{system of bodies} (Chapter~5 treats parts with different accelerations.)
+
+\begin{method}{From a machine to its equations}\index{free-body diagram}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Choose the systems, as large as possible without hiding the force you want.
+\item For each one draw all forces from outside: weight, and a force from everything that touches it. Don't draw $m\vc a$, because it isn't a force.
+\item Choose axes that suit the acceleration and write one equation for each direction.
+\item Count. You need as many equations as unknowns. What is missing comes from geometry (Section~\ref{sec:82con}) or from a law for a force, such as $\mu_kN$.
+\item Solve with letters. Test the result in cases that you know, such as angle 0.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Lifting yourself}\label{ex:82chair}
+A painter of 70~kg stands on a platform of 15~kg. A light rope runs from the platform over a smooth pulley on the roof and back down to the painter's hands. How hard must the painter pull to rise with $a=0.5$~m/s$^2$? How hard do the feet press on the platform?
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.72]
+\begin{scope}
+\draw[line width=1pt,black!55](-1.1,4.95)--(1.1,4.95);\foreach\x in{-1.0,-0.7,...,1.0}\draw[black!55](\x,4.95)--++(0.18,0.2);\draw[line width=1pt](0,4.95)--(0,4.3);
+\draw[main,fill=mbblue!12](0,4.3)circle(0.42);\fill(0,4.3)circle(1.4pt);
+\draw[line width=1pt](-0.42,4.3)--(-0.42,0.3);\draw[line width=1pt](0.42,4.3)--(0.42,1.55);
+\draw[main,fill=mbblue!12](-1.2,0.1)rectangle(1.5,0.35);
+\draw[line width=1.6pt,black!65](0.95,1.0)--(0.95,1.75)(0.95,1.0)--(0.7,0.36)(0.95,1.0)--(1.2,0.36)(0.95,1.6)--(0.42,1.95)(0.95,1.6)--(0.42,1.65);\draw[line width=1.4pt,black!65,fill=white](0.95,2.0)circle(0.23);
+\draw[helper,rounded corners=3pt](-1.6,-0.25)rectangle(1.8,2.6);\draw[-latex,line width=1.5pt,mbblue](-0.42,2.6)--(-0.42,3.7)node[anchor=east]{$T$};\draw[-latex,line width=1.5pt,mbblue](0.42,2.6)--(0.42,3.7)node[anchor=west]{$T$};
+\draw[-latex,line width=1.5pt,mbblue](0,-0.25)--(0,-1.35)node[anchor=west]{$(M+m)g$};\node[anchor=north]at(0,-1.5){both together};
+\end{scope}
+\begin{scope}[xshift=56mm]
+\fill[black!65](0,1.5)circle(3.2pt);\draw[-latex,line width=1.5pt,mbblue](-0.12,1.55)--(-0.12,3.0)node[anchor=east]{$T$};\draw[-latex,line width=1.5pt,mbblue](0.12,1.55)--(0.12,2.5)node[anchor=west]{$N$};\draw[-latex,line width=1.5pt,mbblue](0,1.45)--(0,-0.75)node[anchor=west]{$Mg$};\node[anchor=north]at(0,-1.5){painter};
+\end{scope}
+\begin{scope}[xshift=95mm]
+\draw[main,fill=mbblue!12](-1.2,1.4)rectangle(1.2,1.65);\draw[-latex,line width=1.5pt,mbblue](-0.42,1.65)--(-0.42,3.1)node[anchor=east]{$T$};\draw[-latex,line width=1.5pt,mbblue](0.6,1.4)--(0.6,0.45)node[anchor=west]{$N$};\draw[-latex,line width=1.5pt,mbblue](0,1.4)--(0,0.9)node[anchor=east]{$mg$};\node[anchor=north]at(0,-1.5){platform};
+\end{scope}
+\end{tikzpicture}
+\end{center}\vspace{-5mm}
+
+\solution
+\step{The largest system} Painter and platform together, $M+m=85$~kg. The rope leaves this system at \emph{two} places, so $2T-85\cdot9.8=85\cdot0.5$ and $T\approx438$~N.
+
+\step{A smaller system} The force $N$ between feet and platform is hidden in the large system. For the painter alone $T+N-70\cdot9.8=70\cdot0.5$, so $N\approx283$~N.
+
+\checkit The third system must agree. For the platform $T-N-15\cdot9.8\approx438-283-147=8$~N, and $15\cdot0.5=7.5$~N. The rest is rounding.
+\end{example}
+
+\quickq{Three crates of 40, 30 and 20~kg touch in a row on smooth rollers. You push the first with 180~N. How hard does the second push the third?}
+
+\section{Constraints}\label{sec:82con}
+
+\keyidea{A constraint is a condition on the positions, such as ``this rope has a fixed length''. Differentiate it twice, and it becomes the missing equation between the accelerations.}
+
+You usually don't know the force that keeps a train on its rails, but you know its effect.
+
+\begin{definition}{Constraint}
+A \term{constraint} is an equation between the coordinates of the bodies (and perhaps the time) that holds during the whole motion. The unknown force that makes the bodies obey it is called a \term[constraint!force of]{force of constraint}. Examples are the normal force and the tension in a rope of fixed length.
+\end{definition}
+
+\begin{method}{Using constraints}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Measure coordinates from \emph{fixed} points. Write the constraint as an equation.
+\item Differentiate it twice with respect to $t$.
+\item Solve it together with $\vc F=m\vc a$ for each body. This also gives the unknown force.
+\item Check the sign of this force. A rope can only pull, and a surface can only push. If the solution asks for the opposite, the rope is slack or the body has left the surface, and the constraint no longer holds.
+\end{enumerate}
+\end{method}
+
+\begin{example}{A slope that slides away}\label{ex:82wedge}
+A block of mass $m=2$~kg slides down a wedge of mass $M=6$~kg and the angle $\alpha=30\dg$, which itself can slide on a level table. There is no friction. Find the accelerations and the normal force between block and wedge.
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\begin{scope}
+\draw[line width=1pt,black!55](-0.9,0)--(5.4,0);\draw[shape fill](0,0)--(4.4,0)coordinate(P)--(0,2.54)coordinate(H)--cycle;\coordinate(O)at(0,0);
+\pic[ang,angle radius=9mm,"$\alpha$",angle eccentricity=1.35]{angle=H--P--O};
+\begin{scope}[shift={(1.7,1.559)},rotate=-30]\draw[shape two](-0.45,0)rectangle(0.45,0.55);\node at(0,0.27){$m$};\end{scope}
+\node at(1.2,0.8){$M$};
+\draw[latex-latex,line width=0.8pt,black!60](-0.9,-0.35)--(0,-0.35)node[midway,below]{$X$};\draw[latex-latex,line width=0.8pt,black!60](-0.9,-1.0)--(1.85,-1.0)node[midway,below]{$x$};\draw[helper](1.85,-1.0)--(1.85,1.45);\draw[helper](-0.9,-1.15)--(-0.9,2.6)(0,-0.45)--(0,0);
+\draw[latex-latex,line width=0.8pt,black!60](4.9,0)--(4.9,1.47)node[midway,right]{$y$};\draw[helper](4.98,1.47)--(1.85,1.47);
+\end{scope}
+\begin{scope}[xshift=80mm,yshift=9mm]
+\fill[mbblue](0,0)circle(2.4pt);\draw[-latex,line width=1.5pt,mbblue](0,0)--(60:1.57)node[anchor=west]{$N$};\draw[-latex,line width=1.5pt,mbblue](0,0)--(0,-1.96)node[anchor=west]{$mg$};\draw[helper](0,0)--(0,1.5);\coordinate(o)at(0,0);\coordinate(u)at(0,1);\coordinate(n)at(60:1);\pic[ang,angle radius=7mm,"$\alpha$",angle eccentricity=1.45]{angle=n--o--u};\node[anchor=north]at(0,-2.15){block};
+\end{scope}
+\begin{scope}[xshift=107mm,yshift=9mm]
+\fill[mbblue](0,0)circle(2.4pt);\draw[-latex,line width=1.5pt,mbblue](0,0)--(240:1.4)node[anchor=east]{$N$};\draw[-latex,line width=1.5pt,mbblue](0,0)--(0,1.5)node[anchor=west]{table};\draw[-latex,line width=1.5pt,mbblue](0,0)--(0,-1.7)node[anchor=west]{$Mg$};\node[anchor=north]at(0,-2.15){wedge};
+\end{scope}
+\end{tikzpicture}
+\end{center}\vspace{-5mm}
+
+\solution
+\step{Constraint} Let $X$ be the position of the left edge of the wedge, and $x,y$ that of the block. The block stays on the slope: $y=h-(x-X)\tan\alpha$ with a constant $h$. Differentiate twice:
+\[\ddot y=-(\ddot x-\ddot X)\tan\alpha.\]
+
+\step{Newton} The block has $m\ddot x=N\sin\alpha$ and $m\ddot y=N\cos\alpha-mg$. The wedge has $M\ddot X=-N\sin\alpha$, by the third law.
+
+\step{Solve} Put the three accelerations into the constraint, multiply by $\cos\alpha$, and collect $N$:
+\[N\Bigl(\frac{\cos^2\alpha+\sin^2\alpha}m+\frac{\sin^2\alpha}M\Bigr)=g\cos\alpha,\qquad N=\frac{mg\cos\alpha}{1+\frac mM\sin^2\alpha}.\]
+
+\step{Numbers} $N\approx15.7$~N. So $\ddot X\approx-1.31$, $\ddot x\approx3.92$ and $\ddot y\approx-3.02$~m/s$^2$. The wedge is pushed back to the left.
+
+\checkit For a very heavy wedge the fraction $\frac mM$ goes to 0, and $N=mg\cos\alpha$, as on a fixed slope. Here $N$ is less than $mg\cos\alpha\approx17.0$~N, since the slope gives way.
+\end{example}
+
+If you differentiate a constraint only \emph{once}, you get a relation between velocities, as in the related rates of Volume~7, Chapter~5. In Volume~22 you will find a method that never needs the forces of constraint.
+
+\quickq{A winch on a high dock winds up a rope at 1~m/s and pulls a boat in. How fast is the boat when the rope makes an angle of $60\dg$ with the water?}
+
+\section{Pulleys}
+
+\keyidea{A light rope has the same tension everywhere, also around a smooth light pulley. Its fixed length ties the accelerations together. In a heavy rope the tension changes from place to place.}
+
+Cut a rope at some place in your mind. The \term{tension} $T$ there is the force with which each side pulls the other. Figure~\ref{fig:82rope} shows this for the opening question.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\begin{scope}\draw[line width=1.6pt,black!60](-3.2,0)--(-1.5,0);\draw[-latex,line width=1.6pt,mbblue](-3.2,0)--(-4.7,0)node[midway,above]{100 N};\draw[-latex,line width=1.6pt,mbblue](-1.5,0)--(-0.2,0)node[midway,above]{$T$};
+\draw[line width=1.6pt,black!60](1.5,0)--(3.2,0);\draw[-latex,line width=1.6pt,mbblue](3.2,0)--(4.7,0)node[midway,above]{100 N};\draw[-latex,line width=1.6pt,mbblue](1.5,0)--(0.2,0)node[midway,above]{$T$};\end{scope}
+\end{tikzpicture}
+\caption{The rope of the opening question, cut in the middle. Each half is at rest, so $T=100$~N. The two arrows $T$ are partners in the sense of the third law.}\label{fig:82rope}
+\end{figure}
+
+\begin{property}{Tension along a rope}\index{tension!in a heavy rope}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item If a straight piece of rope with the mass $\Delta m$ has the acceleration $a$ along its length and no other force acts along it, the tensions at its front and rear end differ by $\Delta m\,a$. So in a \emph{light} rope ($\Delta m\approx0$) the tension is the same everywhere, moving or not.
+\item A rope with the mass $\lambda$ per meter hangs straight down and carries a load $m$ at its lower end. If everything has the upward acceleration $a$, the tension at the height $y$ above the load is
+\[T(y)=(m+\lambda y)(g+a).\]
+\end{itemize}
+\end{property}
+\begin{proof}
+The first part is $\vc F=m\vc a$ for the piece. For the second, take the load and the lowest $y$ meters of the rope as the system. Its mass is $m+\lambda y$, and $T-(m+\lambda y)g=(m+\lambda y)a$.
+\end{proof}
+
+A mine hoist lifts 8,000~kg on 1,000~m of steel rope with 5~kg per meter, at $a=1$~m/s$^2$. The tension is $8{,}000\cdot10.8\approx86$~kN at the load and $13{,}000\cdot10.8\approx140$~kN at the top. A rope that is too long breaks at the top.
+
+A smooth pulley pushes on the rope only at right angles, so it doesn't change the tension. If the pulley is heavy, it needs a torque to start turning, and the two tensions differ (Chapter~6). With friction on a fixed post they can differ enormously (Chapter~3).
+
+\begin{theorem}{Atwood's machine}\index{Atwood machine}
+The masses $m_1\ge m_2$ hang at the ends of a light rope over a smooth, light, fixed pulley. Then $m_1$ moves down and $m_2$ up with
+\[a=\frac{m_1-m_2}{m_1+m_2}\,g,\qquad\text{and}\qquad T=\frac{2m_1m_2}{m_1+m_2}\,g.\]
+\end{theorem}
+\begin{proof}
+The rope has a fixed length, so the depths satisfy $x_1+x_2=\text{const}$ and $\ddot x_2=-\ddot x_1=-a$. Newton's law says $m_1g-T=m_1a$ and $T-m_2g=m_2a$. Add the two to get $a$, and put it into the second to get $T$.
+\end{proof}
+
+With nearly equal masses $a$ is a small fraction of $g$, so that a simple clock can measure it. George Atwood described the machine in a book of 1784, as a way to test the laws of motion. The hook of the pulley carries $2T$. For $m_1>m_2$ this is less than their total weight, because more mass is accelerated downward than upward.
+
+\begin{example}{A movable pulley}\label{ex:82mov}
+A load of 10~kg hangs from a light pulley that lies in a loop of rope. One end of the rope is tied to the ceiling. The other runs over a fixed pulley to a counterweight of 6~kg. What happens when you let go?
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.78]
+\draw[line width=1pt,black!55](-1.6,4)--(3.6,4);\foreach\x in{-1.5,-1.2,...,3.5}\draw[black!55](\x,4)--++(0.18,0.2);
+\draw[main,fill=mbblue!12](0,1.7)circle(0.45);\fill(0,1.7)circle(1.4pt);\draw[line width=1pt](-0.45,4)--(-0.45,1.7)(0.45,1.7)--(0.45,3.2);
+\draw[main,fill=mbblue!12](0.9,3.2)circle(0.45);\fill(0.9,3.2)circle(1.4pt);\draw[line width=1pt](0.9,3.2)--(0.9,4);\draw[line width=1pt](1.35,3.2)--(1.35,1.3);
+\draw[line width=1pt](0,1.7)--(0,0.75);\draw[shape two](-0.65,-0.15)rectangle(0.65,0.75);\node[font=\footnotesize]at(0,0.3){10 kg};\draw[shape two](0.85,0.5)rectangle(1.85,1.3);\node[font=\footnotesize]at(1.35,0.9){6 kg};
+\draw[latex-latex,line width=0.8pt,black!60](-1.15,4)--(-1.15,1.7)node[midway,left]{$x$};\draw[helper](-1.3,1.7)--(-0.45,1.7);\draw[latex-latex,line width=0.8pt,black!60](2.4,4)--(2.4,1.3)node[midway,right]{$y$};\draw[helper](1.85,1.3)--(2.55,1.3);
+\begin{scope}[xshift=65mm,yshift=8mm]\fill[mbblue](0,0.9)circle(2.6pt);\draw[-latex,line width=1.5pt,mbblue](-0.14,0.95)--(-0.14,2.3)node[anchor=east]{$T$};\draw[-latex,line width=1.5pt,mbblue](0.14,0.95)--(0.14,2.3)node[anchor=west]{$T$};\draw[-latex,line width=1.5pt,mbblue](0,0.85)--(0,-0.5)node[anchor=west]{98 N};\end{scope}
+\begin{scope}[xshift=95mm,yshift=8mm]\fill[mbblue](0,0.9)circle(2.6pt);\draw[-latex,line width=1.5pt,mbblue](0,0.95)--(0,2.3)node[anchor=west]{$T$};\draw[-latex,line width=1.5pt,mbblue](0,0.85)--(0,-0.2)node[anchor=west]{58.8 N};\end{scope}
+\end{tikzpicture}
+\end{center}\vspace{-5mm}
+
+\solution
+\step{Constraint} Let $x$ be the depth of the movable pulley and $y$ that of the counterweight. The rope covers $x$ twice, so $2x+y=\text{const}$ and $\ddot y=-2\ddot x$.
+
+\step{Newton, downward positive} Two strands pull the load up: $98-2T=10\ddot x$. For the counterweight $58.8-T=6\ddot y=-12\ddot x$.
+
+\step{Solve} Take twice the second equation away from the first: $98-117.6=34\ddot x$. So $\ddot x\approx-0.58$~m/s$^2$ and $\ddot y\approx1.15$~m/s$^2$. The \emph{heavier} load goes up. The tension is $58.8-6\cdot1.15\approx51.9$~N.
+\end{example}
+
+\quickq{A person of 70~kg hangs at rest on a light rope that runs over a pulley. A friend on the ground holds the other end. Which force does the hook of the pulley carry?}
+
+\section{Circular motion}
+
+\keyidea{On a circle, split the forces into radial and tangential parts. The radial sum is $\frac{mv^2}R$ and bends the path. The tangential sum is $m\dot v$ and changes the speed.}
+
+\begin{property}{Newton's law on a circle}\index{circular motion}
+A body of mass $m$ moves on a fixed circle of radius $R$ with the velocity $v=R\dot\theta$. Then
+\begin{align*}
+\text{sum of the forces toward the center}&=\frac{mv^2}R=mR\dot\theta^2,\\
+\text{sum of the forces along the circle}&=m\dot v=mR\ddot\theta.
+\end{align*}
+\end{property}
+
+This is $\vc F=m\vc a$ with the polar form of the acceleration from Chapter~1, for constant $r=R$.
+
+\begin{mistake}
+There is no extra ``centripetal force'' to draw. $\frac{mv^2}R$ is the right side of the equation. The left side is made of real forces: tension, weight, normal force, friction. In an inertial frame there is no extra ``centrifugal force'' outward either.
+\end{mistake}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.92]
+\begin{scope}[yshift=-3mm]
+\coordinate(P)at(0,3.6);\coordinate(B)at(1.9,0.9);\coordinate(C)at(0,0.9);\draw[line width=1pt,black!55](-0.7,3.6)--(0.7,3.6);\draw[helper](P)--(C)--(B);\draw[helper](0,0.9)ellipse(1.9 and 0.42);\draw[line width=1pt](P)--(B)node[pos=0.36,anchor=south west,inner sep=2pt]{$L$};
+\pic[ang,angle radius=8mm,"$\alpha$",angle eccentricity=1.4]{angle=C--P--B};\fill[mbblue](B)circle(3pt);
+\draw[-latex,line width=1.5pt,mbblue](B)--($(B)!0.5!(P)$)node[anchor=south west,inner sep=2pt]{$T$};\draw[-latex,line width=1.5pt,mbblue](B)--++(0,-1.35)node[anchor=west]{$mg$};\node[anchor=east]at(0,2.0){$h$};\node[anchor=north]at(0,-1.0){(a) ball on a string};
+\end{scope}
+\begin{scope}[xshift=49mm]
+\coordinate(I)at(0,0);\coordinate(E)at(3.4,2.04);\coordinate(F)at(3.4,0);\draw[shape fill](I)--(F)--(E)--cycle;\pic[ang,angle radius=7.5mm,"$\beta$",angle eccentricity=1.4]{angle=F--I--E};
+\coordinate(K)at(1.7,1.02);\begin{scope}[shift={(K)},rotate=30.96]\draw[shape two](-0.55,0.08)rectangle(0.55,0.5);\coordinate(Q)at(0,0.29);\end{scope}
+\draw[-latex,line width=1.5pt,mbblue](Q)--++(120.96:1.75)node[anchor=east]{$N$};\draw[-latex,line width=1.5pt,mbblue](Q)--++(0,-1.5)node[anchor=north east,inner sep=1pt]{$mg$};\draw[-latex,line width=1.2pt,black!55](-0.35,2.05)--(-1.25,2.05);\node[anchor=north,black]at(-0.75,1.95){center};\node[anchor=north]at(1.5,-1.3){(b) banked curve};
+\end{scope}
+\begin{scope}[xshift=122mm,yshift=13mm]
+\draw[main](0,0)circle(1.75);\coordinate(O)at(0,0);\coordinate(D)at(0,-1.75);\coordinate(W)at(0:1.75);\coordinate(S)at(-35:1.75);\draw[helper](O)--(D)(O)--(S);\pic[ang,angle radius=6mm,"$\theta$",angle eccentricity=1.5]{angle=D--O--S};\fill[mbblue](S)circle(3pt);\fill(O)circle(1.3pt);
+\draw[-latex,line width=1.5pt,mbblue](S)--(-35:0.35);\node at(-5:1.12){$N$};\draw[-latex,line width=1.5pt,mbblue](S)--++(0,-1.2)node[anchor=west]{$mg$};\draw[-latex,line width=1.2pt,black!55](S)++(55:0.12)--++(55:0.95)node[anchor=west]{$v$};\node[anchor=north]at(0,-2.6){(c) loop};
+\end{scope}
+\end{tikzpicture}
+\caption{Three circular motions. In (a) and (b) the circle is horizontal and the speed constant. In (c) both the speed and the normal force change.}\label{fig:82circ}
+\end{figure}
+
+\begin{property}{Conical pendulum and banked curve}\index{conical pendulum}\index{banked curve}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item A ball on a light string of length $L$ circles with the angular velocity $\omega$ while the string keeps the angle $\alpha>0$ with the vertical. This is possible only for $\omega^2>\frac gL$, and then
+\[\cos\alpha=\frac g{\omega^2L}.\]
+One turn takes the time $2\pi\sqrt{h/g}$, where $h=L\cos\alpha$ is the depth of the circle below the support.
+\item In a curve of radius $R$ that is banked at the angle $\beta$, no friction is needed at the speed $v$ with $\tan\beta=\frac{v^2}{Rg}$.
+\end{itemize}
+\end{property}
+\begin{proof}
+In both cases the acceleration is horizontal. For the ball, the vertical forces cancel, $T\cos\alpha=mg$, and toward the center $T\sin\alpha=m\omega^2L\sin\alpha$, so $T=m\omega^2L$. Divide. Since $\cos\alpha<1$, $\omega^2$ must be larger than $\frac gL$. The time is $\frac{2\pi}\omega$ with $\omega^2=\frac gh$. For the car, $N\cos\beta=mg$ and $N\sin\beta=\frac{mv^2}R$. Divide again.
+\end{proof}
+
+\begin{example}{A steep race track}\label{ex:82race}
+The turns of the speedway in Daytona are banked at $31\dg$. Take a radius of 300~m and a car at 80~m/s (288~km/h). Leave out the air, which also presses a race car onto the road. Which coefficient of friction does it need? Which would it need on a level road?
+
+\solution
+\step{Without friction} The speed would be $\sqrt{300\cdot9.8\tan31\dg}\approx42$~m/s. At 80~m/s the car tends to slide up, so friction $f$ points down the slope.
+
+\step{Axes along the slope} The horizontal acceleration is $\frac{80^2}{300}\approx21.3$~m/s$^2$. Split it into its parts down the slope and perpendicular to the road:
+\[\frac fm+g\sin31\dg=21.3\cos31\dg,\qquad\frac Nm-g\cos31\dg=21.3\sin31\dg.\]
+
+\step{Solve} $\frac fm\approx13.2$ and $\frac Nm\approx19.4$~m/s$^2$. The road needs $\mu_s\ge\frac{13.2}{19.4}\approx0.68$.
+
+\step{Level road} $\mu_s\ge\frac{21.3}{9.8}\approx2.2$, more than ordinary tires can give. The banking helps twice: it turns part of $N$ toward the center, and it doubles $N$.
+\end{example}
+
+\begin{theorem}{Smooth vertical loop}\index{loop}\label{th:82loop}
+A small body slides without friction inside a vertical circle of radius $R$. It has the speed $v_0$ at the lowest point, and $\theta$ is its angle from there. As long as it touches the track,
+\[v^2=v_0^2-2gR(1-\cos\theta),\qquad N=\frac{mv_0^2}R-mg(2-3\cos\theta).\]
+It goes all the way around without leaving the track exactly if $v_0^2\ge5gR$.
+\end{theorem}
+\begin{proof}
+Along the circle only gravity acts: $R\ddot\theta=-g\sin\theta$. So the derivative of $\frac12R\dot\theta^2-g\cos\theta$, which is $\dot\theta\,(R\ddot\theta+g\sin\theta)$, is 0. This quantity keeps its value from the start, $\frac{v_0^2}{2R}-g$. With $v=R\dot\theta$ this gives $v^2$. Toward the center $N-mg\cos\theta=\frac{mv^2}R$, and this gives $N$.
+
+$N$ is smallest at the top, where it is $\frac{mv_0^2}R-5mg$. The track can only push, so $N\ge0$ is needed there, which means $v_0^2\ge5gR$. Then $v^2\ge gR>0$ at the top, and the body gets there.
+\end{proof}
+
+The first formula is the conservation of energy from Volume~5, now derived from Newton's law. At the lowest possible speed the body is weightless at the top, but at the bottom $N=6mg$. A ball on a string obeys the same equations, with $T$ in place of $N$, and so does the pendulum of Figure~\ref{fig:82phase} (whose rod can also push).
+
+\quickq{A car of 1,000~kg drives at 15~m/s over the top of a round hill with the radius 40~m. How hard does it press on the road? At which speed would it lift off?}
+
+\section{Limits of the laws}
+
+\keyidea{Newton's laws hold in inertial frames, for speeds far below that of light, and for bodies much larger than atoms. You can calculate how large the error is.}
+
+\textbf{Frames.} The ground isn't exactly inertial, because the Earth turns. At the equator a point at rest on the ground has the acceleration $\omega^2R\approx0.034$~m/s$^2$ toward the Earth's axis, about 0.35\% of $g$. This matters for winds and long-range shells (Chapter~11), but not for a car.
+
+\textbf{High speeds.} Near the speed of light, $c\approx3.00\cdot10^8$~m/s, a push changes the velocity less and less. This is a result of special relativity (Volume~18).
+
+\begin{law}{Second law at high speed}\index{momentum!at high speed}
+For every speed $v<c$, in an inertial frame,
+\[\vc F=\frac{d\vc p}{dt}\qquad\text{with}\qquad\vc p=\frac{m\vc v}{\sqrt{1-v^2/c^2}}.\]
+For $v\ll c$ the root is nearly 1, and this is $\vc F=m\vc a$.
+\end{law}
+
+By the Taylor series, $(1-v^2/c^2)^{-1/2}\approx1+\frac{v^2}{2c^2}$ for small $\frac vc$. So $\frac{v^2}{2c^2}$ is the relative error of the momentum $m\vc v$. It is $5\cdot10^{-15}$ for a car at 30~m/s, $5\cdot10^{-9}$ for the Earth in its orbit (30~km/s), and 0.5\% at a tenth of the speed of light.
+
+\begin{example}{A year of constant push}\label{ex:82year}
+A probe starts from rest in empty space. A constant force pushes it so that $\frac Fm=9.8$~m/s$^2$. How fast is it after one year, by Newton and by relativity?
+
+\solution
+\step{Newton} $v=9.8\cdot3.16\cdot10^7\approx3.09\cdot10^8$~m/s, which is $1.03\,c$. That is impossible.
+
+\step{Relativity} The force is constant, so $p=Ft$. With $q=\frac{Ft}{mc}$, solve $\frac{v/c}{\sqrt{1-v^2/c^2}}=q$ for $v$:
+\[\frac vc=\frac q{\sqrt{1+q^2}}.\]
+Here $q\approx1.03$, so $v\approx0.72\,c$. After 5 years $q\approx5.2$ and $v\approx0.98\,c$. The momentum grows without limit, and the speed stays below $c$.
+\end{example}
+
+\textbf{Small things.} A particle has no exact position and exact velocity at the same time. In quantum mechanics their uncertainties satisfy $\Delta x\cdot m\,\Delta v\ge\frac\hbar2$ with $\hbar\approx1.05\cdot10^{-34}$~J\,s (Volume~18). For a grain of dust of $10^{-9}$~kg whose position is known within a nanometer, this allows $\Delta v\approx5\cdot10^{-17}$~m/s, far too small to notice. For an electron ($9.1\cdot10^{-31}$~kg) in an atom, with $\Delta x\approx10^{-10}$~m, $\Delta v$ is at least about 600~km/s. It has no exact state and no orbit in Newton's sense.
+
+\textbf{Prediction.} Even where the laws are exact, a motion can be impossible to predict for long. In the weather or in a double pendulum a tiny error in the state grows very fast. This is called \term{chaos} (Volume~12, Chapter~11).
+
+\quickq{Which of these need more than Newton's laws: a rocket to the Moon at 11~km/s, an electron at $0.9\,c$, the bond between two hydrogen atoms, a pollen grain in water?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+equation of motion & $m\ddot{\vc r}=\vc F(\vc r,\dot{\vc r},t)$. The state (position, velocity) at one moment decides the rest.\\[2pt]
+free-body method & Choose a system. Only outside forces count. Test special cases.\\[2pt]
+constraints & Equation between coordinates, differentiated twice. Ropes only pull, surfaces only push.\\[2pt]
+ropes and pulleys & Light: same $T$ everywhere. Heavy: $T(y)=(m+\lambda y)(g+a)$. Atwood: $a=\frac{m_1-m_2}{m_1+m_2}g$.\\[4pt]
+circle & Radial sum $\frac{mv^2}R$, tangential sum $m\dot v$. Bank: $\tan\beta=\frac{v^2}{Rg}$. Loop: $v_0^2\ge5gR$.\\[4pt]
+limits & Inertial frames, $v\ll c$, bodies much larger than atoms.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A body of 0.5~kg moves along a line with $x=3t^2-t^3$ (in m and s). Find the force on it at $t=0$ and at $t=2$~s. When is the force 0? Is the body at rest then?\end{problem}
+
+\begin{problem}What is the tension in a light rope if
+\begin{parts}\item two teams pull at its ends with 900~N each, \item one end is tied to a tree and a team pulls at the other with 900~N, \item two people pull at each end, each of the four with 100~N?\end{parts}\end{problem}
+
+\begin{problem}A ladder 5~m long leans against a wall. Its foot slides away from the wall at a constant 0.6~m/s. Differentiate the constraint $x^2+y^2=25$ once and twice, and find the velocity and the acceleration of the top when the foot is 3~m from the wall.\end{problem}
+
+\begin{problem}An Atwood machine has the masses 5.2~kg and 4.8~kg. Find the acceleration, the tension and the force on the hook of the pulley. Compare the last one with the total weight.\end{problem}
+
+\begin{problem}A climbing rope of 20~m with 0.40~kg per meter hangs from the ceiling and carries a load of 15~kg at its lower end. Find the tension at the bottom, in the middle and at the top.\end{problem}
+
+\begin{problem}A ball of 0.30~kg circles on a string of 1.2~m that makes an angle of $35\dg$ with the vertical. Find the tension, the time for one turn and the speed.\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If you know all forces on a body and where it is now, you can calculate its future. \item In a light rope the tension is the same at both ends even while the rope is accelerated. \item If a car goes through a loop at the lowest possible speed, the net force on it at the top is 0. \item A frame fixed to a braking train is inertial.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A puck of 0.50~kg glides on smooth ice with the velocity $(4,0)$~m/s. At $t=0$ it is at $(0,0)$ and enters the wind of a fan that is just starting. From then on the force is $(0,\,0.6t)$ in newtons, with $t$ in seconds. Find its velocity and position after 5~s, and the equation of its path.\end{problem}
+
+\begin{problem}Three crates of 40, 30 and 20~kg stand in this order in a row on smooth rollers and touch each other. Someone pushes the 20~kg crate toward the others with 180~N. Find the acceleration and the force at each of the two contacts. Compare them with the forces when the push comes from the other end.\end{problem}
+
+\begin{problem}A person of 60~kg stands on a platform of 20~kg and holds both at rest, as in Example~\ref{ex:82chair}.
+\begin{parts}\item Which force is needed, and how hard do the feet press on the platform? \item Which force would a helper on the ground need, who pulls the rope instead? \item Can a person of 60~kg lift a platform of 70~kg together with themselves in this way?\end{parts}\end{problem}
+
+\begin{problem}A strong steel wire holds 1,800~N for each square millimeter of its cross section. A cubic meter of steel has 7,850~kg. How long can such a wire hang before it breaks under its own weight? How long, if it is pulled up with an acceleration of 2~m/s$^2$? Why doesn't the thickness matter?\end{problem}
+
+\begin{problem}A block of 3~kg lies on a smooth table. A light rope runs from it over a fixed pulley at the edge, down around a light movable pulley, and up to a hook in the ceiling. A load of 4~kg hangs from the movable pulley. Find both accelerations and the tension.\end{problem}
+
+\begin{problem}A block lies on a smooth wedge with the angle $25\dg$, which stands on a smooth table. Together they have a mass of 12~kg. With which horizontal force must you push the wedge so that the block doesn't slide on it? Why doesn't it depend on how the 12~kg are divided?\end{problem}
+
+\begin{problem}The curves of an indoor bicycle track are banked at $42\dg$, and the radius is 22~m. Treat the rider and the bicycle as a point.
+\begin{parts}\item At which speed is no friction needed? \item How slowly can one ride there without slipping down, if $\mu_s=0.3$?\end{parts}\end{problem}
+
+\begin{problem}The seats of a carousel hang on chains 5.0~m long, which are fixed 4.0~m from the axis. While it turns, the chains make an angle of $30\dg$ with the vertical. How long does one turn take? Find the tension in the chains of a seat with a rider, 80~kg together. Do empty seats hang at the same angle?\end{problem}
+
+\begin{problem}A ball of 0.20~kg on a string of 0.80~m gets a speed of 5.0~m/s at the lowest point.
+\begin{parts}\item Find the tension right after the push and when the string is horizontal. \item At which angle from the lowest position does the string become slack? \item Which speed would be enough for a full circle?\end{parts}\end{problem}
+
+\begin{problem}A body of 1.0~kg slides on a smooth table between rubber bands that pull it back with the force $F=-(100x+10{,}000x^3)$ (in N, with $x$ in m). Use a spreadsheet or Python and the method ``Motion step by step'' with $\Delta t=0.001$~s. Let the body start at rest and find the time for one full swing back and forth from the starting points $x=1$~cm, 10~cm and 20~cm. (By symmetry it is four times the time until $x$ first reaches 0.)\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Build an Atwood machine from two equal plastic bottles, each with 500~g of water, a thin cord and a small pulley that turns very easily. Put 20~g more water into one of them and let it start 1.0~m above the floor.
+\begin{parts}\item Which time do you expect for the fall, without friction? \item Measure the time with a phone, several times, and calculate $g$. \item You will probably find too small a value. Give two reasons. How could you correct for the friction with a few more grams of water?\end{parts}\end{problem}
+
+\begin{problem}In 1656 Otto von Guericke let sixteen horses pull at two metal half-spheres about 50~cm in diameter, from which he had pumped out the air. Eight horses pulled on each side.
+\begin{parts}\item What would have changed with one half tied to a strong tree and only eight horses? \item The air presses with about $1.0\cdot10^5$~N/m$^2$. The force that holds the halves together is this pressure times the area of the circle in which they touch. Calculate it, for a perfect vacuum. How hard must each horse pull? \item Why do you think he used sixteen?\end{parts}\end{problem}
+
+\begin{problem}Loops on modern roller coasters aren't circles. They look like a drop standing on its head: strongly curved at the top and only slightly at the bottom.
+\begin{parts}\item A car goes through a circular loop as slowly as it can. How many times their weight do the riders feel at the bottom? \item Another loop is 16~m high. Its radius of curvature is 4~m at the top and 20~m at the bottom. The riders are weightless at the top again. What do they feel at the bottom? \item What would the riders notice at the place where a level track goes over into a circle, without a transition?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}A small smooth block rests on top of a smooth, fixed half-sphere with the radius $R$ that lies on the ground. A tiny push starts it. At which height does it leave the surface? Where does it hit the ground?\end{starproblem}
+
+\begin{starproblem}A rope over a fixed pulley carries 4~kg at one end. At the other end hangs a second pulley, and over it runs another rope with 3~kg at one end and 1~kg at the other. Both pulleys and ropes are light and smooth.
+\begin{parts}\item Is the machine in balance, since there are 4~kg on both sides? Find all three accelerations. \item Which single mass in place of the second pulley with its two masses would give the 4~kg the same acceleration?\end{parts}\end{starproblem}
+
+\begin{starproblem}A rope with the length $L$ and the mass $\lambda$ per meter turns with the angular velocity $\omega$ around one of its ends on smooth, level ice.
+\begin{parts}\item Look at the piece between $r$ and $r+\Delta r$. Show that the tension satisfies $\frac{dT}{dr}=-\lambda\omega^2r$, and find $T(r)$. \item A helicopter blade is 5.0~m long, has 60~kg and turns 400 times a minute. Treat it as such a rope. With which force does it pull at the hub? Compare it with its weight.\end{parts}\end{starproblem}
+
+\begin{starproblem}A chain of length $L$ and mass $\lambda$ per meter lies straight on a smooth table, and the length $x$ hangs over the edge. The edge is smooth and guides the chain downward.
+\begin{parts}\item Show that $\ddot x=\frac gL\,x$. \item Check that $x=x_0\cosh\bigl(\sqrt{g/L}\;t\bigr)$ is the motion that starts at rest with $x=x_0$. \item How long does it take until the end of a 1.0~m chain leaves the table, if 10~cm hang down at first? And with 1~cm? \item Find the tension at the edge. For which $x$ is it largest?\end{parts}\end{starproblem}
+
+\begin{starproblem}Suppose that a body of mass 1 feels the force $F(x)=6\sqrt[3]x$ along a line, in suitable units.
+\begin{parts}\item Show that $x=0$ and $x=t^3$ ($t\ge0$) satisfy $\ddot x=F(x)$ and have the same state at $t=0$. \item Find infinitely many other motions with this state. \emph{Hint}: let the body wait. \item Which condition of Theorem~\ref{th:82state} fails? \item For the force $F(x)=6x$ there is only one motion with this state. Which one?\end{parts}\end{starproblem}
+\countproblems

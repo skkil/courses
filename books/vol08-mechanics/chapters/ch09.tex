@@ -1,0 +1,494 @@
+\chapter{Oscillations}
+
+\begin{opening}
+Why must soldiers break step on a bridge?
+\end{opening}
+
+\bigpicture
+
+A bridge is a very stiff spring that carries a large mass. Give it a push, and it swings with a rhythm of its own. Soldiers who march in step push it about twice a second, all at the same moment. If the bridge likes to swing twice a second too, each step arrives when the bridge is already moving that way, and adds a little energy. The swing grows until friction takes away as much per swing as the steps bring. In a bridge with little friction this can be 50 times the sag that the same force would cause at rest. Soldiers who walk out of step push at different moments, and their pushes mostly cancel.
+
+On 12~April 1831 a troop of 74 men marched four abreast over the Broughton Suspension Bridge near Manchester and felt it swing in time with their steps. A bolt that held one of the chains snapped, and part of the bridge fell into the river. About 20 men were injured. The investigators concluded that the steps had set off the failure, and that this bolt would have broken sooner or later anyway. The British army then ordered its troops to break step on bridges.
+
+The chapter builds this up in four stages. A restoring force alone gives a cosine. Friction makes it die out. An outside force keeps it going, and at the right frequency it becomes large. Two oscillators that are connected pass their energy back and forth. All four equations are \emph{linear}. For the second and the third, try $e^{\lambda t}$ with a complex number $\lambda$. For the last, add and subtract the two equations.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[mapbox/.append style={text width=30mm,minimum height=21mm,inner sep=1.2mm,anchor=north}]
+\node[mapbox]at(0,0){\textbf{Free}\\$\ddot x+\omega_0^2x=0$\\cosine, any amplitude};
+\node[mapbox]at(3.95,0){\textbf{Damped}\\$\ddot x+2\gamma\dot x+\omega_0^2x=0$\\dies out like $e^{-\gamma t}$};
+\node[mapbox]at(7.9,0){\textbf{Driven}\\$\dots=\frac{F_0}m\cos\omega t$\\settles, large for $\omega\approx\omega_0$};
+\node[mapbox]at(11.85,0){\textbf{Coupled}\\two equations,\\two frequencies: energy wanders};
+\end{scope}
+\foreach\x in{1.72,5.67,9.62}\draw[maparrow](\x,-1.05)--++(0.51,0);
+\begin{scope}[yshift=-3.2cm]
+\foreach\x in{-1.6,2.35,6.3,10.25}\draw[-latex,black!60](\x,0)--++(3.35,0);
+\draw[main]plot[domain=0:3.1,samples=90](\x-1.6,{0.62*cos(\x*700)});
+\draw[main]plot[domain=0:3.1,samples=90](\x+2.35,{0.75*exp(-0.85*\x)*cos(\x*700)});
+\draw[main]plot[domain=0:3.1,samples=110](\x+6.3,{0.7*(1-exp(-0.95*\x))*sin(\x*820)});
+\draw[main]plot[domain=0:3.1,samples=150](\x+10.25,{0.68*cos(\x*116)*cos(\x*1200)});
+\end{scope}
+\end{tikzpicture}
+\caption{The four stages of this chapter, with the displacement against the time.}\label{fig:89map}
+\end{figure}
+
+\section{Springs everywhere}
+
+\keyidea{Near a stable equilibrium almost every restoring force is proportional to the displacement. Then the motion is a cosine. Its frequency depends on the system, and its amplitude and phase on how you start it.}
+
+Take a body on a line with the potential energy $U(x)$ and a minimum at $x=0$. Chapter~4 replaced $U$ near the minimum by its Taylor polynomial of degree 2, so $F\approx-kx$ with $k=U''(0)$, if this is not 0. With $\omega_0=\sqrt{\frac km}$, Newton's law $m\ddot x=-kx$ becomes
+\[\ddot x+\omega_0^2x=0.\]
+In Chapter~3 a cosine solved this equation. Now you get all solutions.
+
+\begin{theorem}{Free oscillation}\label{thm:89free}\index{harmonic oscillator}\index{initial value!of an oscillation}
+Let $\omega_0>0$. The solutions of $\ddot x+\omega_0^2x=0$ are exactly the functions
+\[x(t)=A\cos(\omega_0t+\varphi),\qquad A\ge0.\]
+The \term{amplitude} $A$ and the \term[phase!of an oscillation]{phase} $\varphi$ follow from the state $x_0=x(0)$, $v_0=\dot x(0)$:
+\[A=\sqrt{x_0^2+\frac{v_0^2}{\omega_0^2}},\qquad\cos\varphi=\frac{x_0}A,\quad\sin\varphi=-\frac{v_0}{\omega_0A}\quad(A\ne0).\]
+\end{theorem}
+\begin{proof}
+Differentiate twice to see that these functions are solutions. At $t=0$ they have $x_0=A\cos\varphi$ and $v_0=-\omega_0A\sin\varphi$. Read $\left(x_0,-\frac{v_0}{\omega_0}\right)$ as a point in the plane with the polar coordinates $(A,\varphi)$, and you see that every state can be reached. By Chapter~2 the state decides the motion, so there are no other solutions. (Volume~7, Chapter~6, Problem~21 proves this for $y''=-y$ without Chapter~2.)
+\end{proof}
+
+A motion of this form is called a \term{harmonic oscillation}. Its \term{angular frequency} is $\omega_0$ in s$^{-1}$, its frequency $f_0=\frac{\omega_0}{2\pi}$ in Hz, and its period $T_0=\frac{2\pi}{\omega_0}$. None of them depends on $A$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=12.6cm,height=4.9cm,xmin=-1.2,xmax=9.7,ymin=-1.35,ymax=1.5,xtick=\empty,ytick=\empty,xlabel={$t$},ylabel={$x$},samples=140]
+\addplot[main,line width=1.2pt,domain=-1.1:9.3]{cos(deg(x*1.05+0.9))};
+\addplot[helper]coordinates{(-0.857,1)(9.3,1)};\node[anchor=west,font=\small]at(axis cs:9.3,1){$A$};
+\addplot[helper]coordinates{(0,-1)(9.3,-1)};\node[anchor=east,font=\small]at(axis cs:0,-1){$-A$};
+\addplot[black,semithick,domain=-0.42:0.85]{0.6216-0.8225*x};\node[anchor=west,font=\small]at(axis cs:0.15,0.68){slope $v_0$};
+\fill[mbblue](axis cs:0,0.6216)circle(2.2pt);\node[anchor=east,font=\small]at(axis cs:-0.08,0.42){$x_0$};
+\draw[latex-latex](axis cs:5.127,1.17)--(axis cs:-0.857,1.17);\node[font=\small,fill=white,inner sep=2pt]at(axis cs:2.7,1.17){$T_0=\frac{2\pi}{\omega_0}$};
+\draw[helper](axis cs:-0.857,1)--(axis cs:-0.857,0);\draw(axis cs:-0.857,0.05)--(axis cs:-0.857,-0.05);\node[anchor=north,font=\small]at(axis cs:-0.8,-0.05){$-\frac\varphi{\omega_0}$};
+\draw[helper](axis cs:5.127,1)--(axis cs:5.127,0);
+\end{axis}
+\end{tikzpicture}
+\caption{The value $x_0$ and the slope $v_0$ at one moment fix the whole curve.}\label{fig:89free}
+\end{figure}
+
+The equation hides in many places. A pendulum has $\omega_0=\sqrt{\frac g\ell}$ for small angles, a rigid body on an axis $\sqrt{\frac{Mgd}I}$ (Chapter~6), and an atom in a molecule $\sqrt{\frac{U''}m}$. A constant extra force, such as the weight, only shifts the equilibrium.
+
+\begin{example}{A footbridge}\label{ex:89bridge}\index{bridge!oscillation of}
+The middle of a footbridge moves up and down like one body of 40,000~kg on one spring. A car of 1,600~kg that is parked there makes it sag by 2.5~mm. Find the natural frequency. Then ten people jump at the same moment and land with an impulse of 300~N\,s each. How large is the swing? (Leave out the people's own mass and weight.)
+
+\solution
+\step{Spring} $k=\frac{1{,}600\cdot9.8}{0.0025}\approx6.27\cdot10^6$ N/m.
+
+\step{Frequency} $\omega_0=\sqrt{\frac{6.27\cdot10^6}{40{,}000}}\approx12.5$ s$^{-1}$, so $f_0\approx2.0$~Hz. That is the rhythm of walking.
+
+\step{Jump} The bridge starts at $x_0=0$ with $v_0=\frac{10\cdot300}{40{,}000}=0.075$ m/s. The amplitude is $A=\frac{v_0}{\omega_0}\approx6.0$ mm.
+\end{example}
+
+\quickq{A body on a spring has $\omega_0=4$~s$^{-1}$. At $t=0$ it passes $x=0$ with $\dot x=-0.6$~m/s. Find $A$ and $\varphi$.}
+
+\section{Energy in oscillation}
+
+\keyidea{Kinetic and potential energy change into each other twice in every period. Their sum is $\frac12kA^2$. If you can write the energy of any system in the form $\frac12M\dot q^2+\frac12Kq^2$, you can read off its frequency.}
+
+\begin{property}{Energy of an oscillation}\label{prop:89energy}\index{oscillation!energy of}\index{energy!of an oscillation}
+A free oscillation has the constant energy $E=\frac12kA^2=\frac12m\omega_0^2A^2$. On average over a period, half of it is kinetic. The greatest speed is $\omega_0A$, at $x=0$.
+\end{property}
+\begin{proof}
+Put $x=A\cos(\omega_0t+\varphi)$ in and use $m\omega_0^2=k$. Then $U=\frac12kA^2\cos^2(\omega_0t+\varphi)$ and $K=\frac12kA^2\sin^2(\omega_0t+\varphi)$. The squares add to 1, and $\cos^2u=\frac12(1+\cos2u)$ has the average $\frac12$ over a period. So has $\sin^2$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=8.4cm,height=4.0cm,xmin=0,xmax=6.9,ymin=0,ymax=1.28,xtick={1.5708,3.1416,4.7124,6.2832},xticklabels={$\frac{T_0}4$,$\frac{T_0}2$,$\frac{3T_0}4$,$T_0$},ytick={0.5,1},yticklabels={$\frac E2$,$E$},xlabel={$t$},ylabel={energy},samples=120]
+\addplot[helper]coordinates{(0,0.5)(6.6,0.5)};\addplot[black,semithick]coordinates{(0,1)(6.6,1)};
+\addplot[main,line width=1.2pt,domain=0:6.6]{cos(deg(x))^2};\addplot[other,densely dashed,line width=0.9pt,domain=0:6.6]{sin(deg(x))^2};
+\node[anchor=south,font=\small]at(axis cs:3.14,1.0){$U$};\node[anchor=south,font=\small]at(axis cs:1.571,1.0){$K$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbsquare,grid=none,width=5.0cm,height=5.0cm,xmin=-1.35,xmax=1.4,ymin=-1.3,ymax=1.3,xtick=\empty,ytick=\empty,xlabel={$x$},ylabel={$\dot x/\omega_0$}]
+\addplot[main,line width=1.2pt,domain=0:360,samples=120]({cos(x)},{sin(x)});
+\addplot[black!65,semithick,domain=0:900,samples=260]({exp(-0.0022*x)*cos(x)},{-exp(-0.0022*x)*sin(x)});
+\draw[-{Latex[length=2.4mm]},mbblue,thick](axis cs:0.70,0.714)--(axis cs:0.731,0.682);
+\draw[-{Latex[length=2.4mm]},mbblue,thick](axis cs:-0.70,0.714)--(axis cs:-0.66,0.751);
+\draw[-{Latex[length=2.4mm]},mbblue,thick](axis cs:0.731,-0.682)--(axis cs:0.70,-0.714);
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the energy goes back and forth between $U$ and $K$. Right: the state $(x,\dot x/\omega_0)$ moves on a circle of radius $A$, and with friction it spirals into the center.}\label{fig:89energy}
+\end{figure}
+
+\begin{method}{Frequency from the energy}\label{met:89freq}\index{frequency!from the energy}
+Describe the position of a system without friction by one coordinate $q$ with $q=0$ at the equilibrium. If its energy for small $q$ is
+\[E=\tfrac12M\dot q^2+\tfrac12Kq^2+\text{constant}\]
+with positive constants $M$ and $K$, it oscillates with $\omega_0=\sqrt{\frac KM}$.
+\end{method}
+\begin{proof}[Why it works]
+$E$ is constant, so $0=\dot E=\dot q\,(M\ddot q+Kq)$. The bracket is 0 whenever $\dot q\ne0$, and at the turning points in between as well, because it is continuous.
+\end{proof}
+
+(Here $K$ is a constant and not the kinetic energy.) $M$ and $K$ don't have to be a mass and a spring constant. $q$ may be an angle, and then $M$ is a moment of inertia.
+
+\begin{example}{Water in a U}\label{ex:89utube}\index{U-tube}
+A U-shaped tube with the cross section $S$ holds a column of water of the length $L=0.80$~m. You blow into one side and let go. How fast does the water swing? (Leave out friction.)
+
+\solution
+\step{Coordinate} On one side the water stands $q$ higher than at rest, on the other $q$ lower. All of the water moves with the speed $|\dot q|$.
+
+\step{Kinetic energy} $\frac12\rho SL\,\dot q^2$, so $M=\rho SL$.
+
+\step{Potential energy} A piece of the length $q$ with the mass $\rho Sq$ was lifted from below the rest level to above it, by $q$. That is $\rho Sq\cdot gq=\frac12(2\rho Sg)\,q^2$, so $K=2\rho Sg$.
+
+\step{Frequency} $\omega_0=\sqrt{\frac{2g}L}=\sqrt{\frac{19.6}{0.80}}\approx4.95$ s$^{-1}$, and $T_0\approx1.27$ s. The density and the width of the tube don't matter.
+\end{example}
+
+\quickq{A body oscillates with the amplitude 6~cm. At which $x$ is its kinetic energy three times its potential energy?}
+
+\section{Damping}
+
+\keyidea{Friction proportional to the velocity gives three kinds of motion. With little friction the body swings and the amplitude falls like $e^{-\gamma t}$. With much friction it creeps back without swinging. In between lies the critical case.}
+
+A shock absorber, or slow motion through oil or air, brakes with the force $-b\dot x$ (Chapter~3). Newton's law is $m\ddot x=-kx-b\dot x$. Divide by $m$:
+\[\ddot x+2\gamma\dot x+\omega_0^2x=0,\qquad\gamma=\frac b{2m},\quad\omega_0^2=\frac km.\]
+
+Try $x=e^{\lambda t}$. Every derivative brings a factor $\lambda$, also for complex $\lambda$ (Volume~7, Chapter~15), and the differential equation becomes a quadratic one:
+\[\lambda^2+2\gamma\lambda+\omega_0^2=0,\qquad\lambda=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}.\]
+
+\begin{theorem}{Damped oscillation}\label{thm:89damp}\index{damping}\index{critical damping}\index{overdamped}\index{underdamped}
+Let $\omega_0>0$ and $\gamma\ge0$. The solutions of $\ddot x+2\gamma\dot x+\omega_0^2x=0$ are, with constants that follow from the state at $t=0$,
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $\gamma<\omega_0$ (underdamped): $\ x=Ae^{-\gamma t}\cos(\omega_dt+\varphi)$ with $\omega_d=\sqrt{\omega_0^2-\gamma^2}$,
+\item $\gamma=\omega_0$ (critically damped): $\ x=(C_1+C_2t)\,e^{-\gamma t}$,
+\item $\gamma>\omega_0$ (overdamped): $\ x=C_1e^{\lambda_1t}+C_2e^{\lambda_2t}$ with $\lambda_{1,2}=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}<0$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The equation is linear with real coefficients. So sums and multiples of solutions are solutions, and so is the real part of a complex solution. For $\gamma<\omega_0$ we have $\lambda=-\gamma\pm i\omega_d$. With $C=Ae^{i\varphi}$ the real part of $Ce^{(-\gamma+i\omega_d)t}$ is the function above. For $\gamma>\omega_0$ both $\lambda$ are real. For $\gamma=\omega_0$ there is only one $\lambda$, but $x=te^{-\gamma t}$ solves the equation too, as you can check by putting it in. In each case two constants can be fitted to any $x_0$ and $v_0$, and by Chapter~2 there are no other solutions.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=13cm,height=4.9cm,xmin=0,xmax=12.8,ymin=-0.85,ymax=1.15,xtick={3,6,9,12},ytick={-0.5,0.5,1},xticklabel style={fill=white,inner sep=1pt},xlabel={$\omega_0t$},ylabel={$x/x_0$},samples=160]
+\addplot[helper,domain=0:12.4]{exp(-0.12*x)};\addplot[helper,domain=0:12.4]{-exp(-0.12*x)};
+\addplot[main,line width=1.2pt,domain=0:12.4]{exp(-0.12*x)*(cos(deg(0.99277*x))+0.12087*sin(deg(0.99277*x)))};
+\addplot[black,line width=1pt,domain=0:12.4]{(1+x)*exp(-x)};
+\addplot[black,line width=1pt,densely dotted,domain=0:12.4]{1.03675*exp(-0.18826*x)-0.03675*exp(-5.3117*x)};
+\node[anchor=west,font=\small,mbblue]at(axis cs:6.7,0.66){$e^{-\gamma t}$};
+\node[anchor=north,font=\small,mbblue]at(axis cs:4.9,-0.62){$\gamma=0.12\,\omega_0$};
+\node[anchor=west,font=\small](c)at(axis cs:3.35,0.93){critical, $\gamma=\omega_0$};\draw[black!60](axis cs:3.4,0.88)--(axis cs:1.72,0.5);
+\node[anchor=west,font=\small]at(axis cs:9.4,0.66){$\gamma=2.75\,\omega_0$};\draw[black!60](axis cs:9.9,0.52)--(axis cs:9.6,0.18);
+\end{axis}
+\end{tikzpicture}
+\caption{Three bodies are let go from rest at $x_0$. They differ only in the friction.}\label{fig:89damp}
+\end{figure}
+
+With weak damping the energy falls like the square of the amplitude, $E\approx E_0e^{-2\gamma t}$. A number without a unit compares the damping with the swinging.
+
+\begin{definition}{Quality factor}\label{def:89Q}\index{Q factor}
+The \term{quality factor} of an oscillator is $Q=\frac{\omega_0}{2\gamma}=\frac{\sqrt{km}}b$.
+\end{definition}
+
+Critical damping is $Q=\frac12$. For large $Q$ the amplitude has fallen to $\frac1e\approx37\%$ after $\frac Q\pi$ swings, and to about 4\% after $Q$ swings, since $\gamma T_0=\frac\pi Q$. A door closer has $Q\approx\frac12$, a tuning fork about 1,000.
+
+\begin{example}{Good and bad shock absorbers}\label{ex:89car}\index{car!suspension}\index{shock absorber}
+One wheel of a car carries 300~kg on a spring with $k=20{,}000$~N/m. A new shock absorber has $b=1{,}500$~N\,s/m, a worn one 300. The body is pushed down and let go from rest. How far does it swing to the other side? And which $b$ would be critical?
+
+\solution
+\step{Without friction} $\omega_0=\sqrt{\frac{20{,}000}{300}}\approx8.16$ s$^{-1}$, or 1.3~Hz.
+
+\step{New} $\gamma=\frac{1{,}500}{600}=2.5$ s$^{-1}$ and $\omega_d=\sqrt{8.16^2-2.5^2}\approx7.77$ s$^{-1}$. From rest at $x_0$ the next turning point comes after $\frac\pi{\omega_d}$ (Problem~11), and there $x=-x_0e^{-\gamma\pi/\omega_d}\approx-0.36\,x_0$. After one full swing $0.13\,x_0$ is left.
+
+\step{Worn} $\gamma=0.5$ s$^{-1}$ gives $-0.82\,x_0$, and $0.68\,x_0$ after a full swing. The car keeps bouncing.
+
+\step{Critical} $\gamma=\omega_0$ means $b=2\sqrt{km}\approx4{,}900$~N\,s/m. The car wouldn't swing at all, but every bump would come through hard.
+\end{example}
+
+\begin{mistake}
+More friction doesn't always bring a body to rest sooner. For $\gamma>\omega_0$ the term with $\lambda_1=-\gamma+\sqrt{\gamma^2-\omega_0^2}$ is the slow one, and $\lambda_1$ comes \emph{closer} to 0 as $\gamma$ grows. A closer with too much friction shuts the door very slowly.
+\end{mistake}
+
+\quickq{After a jump, the swing of the bridge in Example~\ref{ex:89bridge} falls to half in 11 swings. Find $Q$.}
+
+\section{Driving}
+
+\keyidea{A force $F_0\cos\omega t$ makes the body oscillate, after some time, with the frequency of the \emph{force}. A calculation with complex numbers gives the amplitude and the delay.}
+
+Now somebody pushes with the force $F_0\cos\omega t$. The frequency $\omega$ belongs to the push and has nothing to do with $\omega_0$. Newton's law is
+\[\ddot x+2\gamma\dot x+\omega_0^2x=\frac{F_0}m\cos\omega t.\]
+The force is the real part of $F_0e^{i\omega t}$. So solve the equation with $\frac{F_0}me^{i\omega t}$ on the right for a complex $z(t)$, and take the real part at the end. Try $z=Ce^{i\omega t}$:
+\[(-\omega^2+2i\gamma\omega+\omega_0^2)\,C=\frac{F_0}m.\]
+Divide, and you have $C$.
+
+\begin{theorem}{Driven oscillation}\label{thm:89drive}\index{driven oscillation}
+Let $\gamma>0$ and $\omega>0$. Every solution of the driven equation has the form
+\[x(t)=A\cos(\omega t-\delta)+x_h(t),\qquad A=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+4\gamma^2\omega^2}}.\]
+The delay $\delta$ lies between 0 and $\pi$ and is the angle of the complex number $(\omega_0^2-\omega^2)+2i\gamma\omega$. The function $x_h$ is a solution of the equation \emph{without} the force. It dies out and is called the \term{transient}. What remains is the \term{steady state}.
+\end{theorem}
+\begin{proof}
+The number $(\omega_0^2-\omega^2)+2i\gamma\omega=re^{i\delta}$ has a positive imaginary part, so $0<\delta<\pi$. Hence $C=\frac{F_0}{mr}e^{-i\delta}$, and the real part of $Ce^{i\omega t}$ is $A\cos(\omega t-\delta)$. If $x$ is any other solution, subtract the two equations: the difference solves the equation of the last section, and all its solutions go to 0.
+\end{proof}
+
+The steady state has forgotten how the motion began. Three ranges are worth remembering.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \textbf{Slow} ($\omega\ll\omega_0$): $A\approx\frac{F_0}k$ and $\delta\approx0$. The spring just follows the force. We call $\frac{F_0}k$ the static deflection.
+\item \textbf{Equal} ($\omega=\omega_0$): $\delta=\frac\pi2$, and $A=\frac{F_0}{b\omega_0}=Q\cdot\frac{F_0}k$. Only friction holds the motion back.
+\item \textbf{Fast} ($\omega\gg\omega_0$): $A\approx\frac{F_0}{m\omega^2}$ and $\delta\approx\pi$. The mass is too lazy to follow and moves against the force. The spring hardly matters.
+\end{itemize}
+You can feel all three if you hold a rubber band with a weight and move your hand up and down, first slowly and then faster and faster.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=8.3cm,height=5.6cm,xmin=0,xmax=2.6,ymin=0,ymax=5.6,xtick={0.5,1,1.5,2,2.5},ytick={1,...,5},xlabel={$\frac\omega{\omega_0}$},ylabel={$A\,/\,\frac{F_0}k$},samples=150]
+\addplot[main,line width=1.2pt,domain=0:2.5]{1/sqrt((1-x^2)^2+(x/5)^2)};
+\addplot[main,mbblue!65,domain=0:2.5]{1/sqrt((1-x^2)^2+(x/2)^2)};
+\addplot[black,semithick,domain=0:2.5]{1/sqrt((1-x^2)^2+(x/1)^2)};
+\addplot[black,semithick,densely dotted,domain=0:2.5]{1/sqrt((1-x^2)^2+(x/0.5)^2)};
+\node[anchor=west,font=\small,fill=white,inner sep=1pt]at(axis cs:1.12,4.25){$Q=5$};\node[anchor=east,font=\small,fill=white,inner sep=1pt]at(axis cs:0.62,2.45){$Q=2$};\draw[black!60](axis cs:0.6,2.3)--(axis cs:0.84,1.95);
+\node[anchor=west,font=\small,fill=white,inner sep=1pt]at(axis cs:1.62,1.45){$Q=1$};\draw[black!60](axis cs:1.62,1.38)--(axis cs:1.2,0.8);
+\node[font=\small,inner sep=1pt]at(axis cs:0.53,0.34){$Q=0.5$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7.0cm,height=5.6cm,xmin=0,xmax=2.6,ymin=0,ymax=3.55,xtick={0.5,1,1.5,2,2.5},ytick={1.5708,3.1416},yticklabels={$\frac\pi2$,$\pi$},xlabel={$\frac\omega{\omega_0}$},ylabel={$\delta$},samples=150]
+\addplot[main,line width=1.2pt,domain=0.001:2.5]{rad(atan2(x/5,1-x^2))};
+\addplot[main,mbblue!65,domain=0.001:2.5]{rad(atan2(x/2,1-x^2))};
+\addplot[black,semithick,domain=0.001:2.5]{rad(atan2(x,1-x^2))};
+\addplot[black,semithick,densely dotted,domain=0.001:2.5]{rad(atan2(2*x,1-x^2))};
+\end{axis}
+\end{tikzpicture}
+\caption{Amplitude and delay of the steady state for four quality factors. In the right graph the curves have the same line styles.}\label{fig:89res}
+\end{figure}
+
+\begin{example}{A seismometer}\label{ex:89seis}
+In a \term{seismometer} a mass hangs in a frame on the ground, and the displacement $x$ of the mass \emph{relative to the frame} is recorded. Let $T_0=20$~s and $Q=\frac1{\sqrt2}$. The ground moves with $s=a\cos\omega t$. Which amplitude is recorded for waves with periods of 1~s, 20~s and 100~s?
+
+\solution
+\step{Driving} The mass is at $x+s$, so $m(\ddot x+\ddot s)=-kx-b\dot x$. Then $-\ddot s=a\omega^2\cos\omega t$ takes the place of $\frac{F_0}m\cos\omega t$. With $u=\frac\omega{\omega_0}$ and $2\gamma=\frac{\omega_0}Q$ this gives
+\[\frac Aa=\frac{u^2}{\sqrt{(1-u^2)^2+(u/Q)^2}}.\]
+\step{Numbers} For $Q=\frac1{\sqrt2}$ the root is $\sqrt{1+u^4}$. The values $u=20$, 1, 0.2 give 1.00, 0.71 and 0.04.
+
+\step{Meaning} In a fast wave the mass stands still in space while the frame moves around it, and the record shows the true motion of the ground, upside down. Slow waves are lost.
+\end{example}
+
+\quickq{A steady force stretches a system with $\omega_0=10$~s$^{-1}$ and weak damping by 2~mm. Now the force oscillates with the same size. About how large is the amplitude for $\omega=1$~s$^{-1}$ and for $\omega=100$~s$^{-1}$?}
+
+\section{Resonance}
+
+\keyidea{At $\omega\approx\omega_0$ the push always goes with the motion and the amplitude grows to $Q$ times the static deflection. High $Q$ means a tall and narrow peak, and a long time to reach it.}
+
+At $\omega=\omega_0$ the delay is $\frac\pi2$, so $x=A\sin\omega t$ and the velocity is $\omega A\cos\omega t$. It is exactly in step with the force $F_0\cos\omega t$. The power $F\dot x$ is never negative, and the force feeds energy in all the time. At other frequencies it works against the motion during a part of each swing.
+
+\begin{theorem}{Resonance}\label{thm:89res}\index{resonance}\index{resonance!width of}\index{power!at resonance}
+In the steady state the force supplies the average power
+\[\overline P=\frac12b\,\omega^2A^2=\frac{F_0^2}{2b}\cdot\frac1{1+\left(\dfrac{\omega_0^2-\omega^2}{2\gamma\omega}\right)^2}.\]
+It is greatest exactly at $\omega=\omega_0$. It is half as large at two frequencies that lie $2\gamma=\frac{\omega_0}Q$ apart. The amplitude at $\omega_0$ is $Q\frac{F_0}k$.
+\end{theorem}
+\begin{proof}
+In the steady state the energy after a period is the same as before, so the force supplies what friction takes: the average of $b\dot x^2=b\omega^2A^2\sin^2(\omega t-\delta)$, which is $\frac12b\omega^2A^2$. Put $A$ from Theorem~\ref{thm:89drive} in and divide above and below by $4\gamma^2\omega^2$, with $b=2\gamma m$. The fraction is $\frac12$ where $|\omega_0^2-\omega^2|=2\gamma\omega$. That is $\omega^2+2\gamma\omega-\omega_0^2=0$ below $\omega_0$ and $\omega^2-2\gamma\omega-\omega_0^2=0$ above. The positive solutions are $\mp\gamma+\sqrt{\gamma^2+\omega_0^2}$, with the difference $2\gamma$.
+\end{proof}
+
+The \emph{amplitude} has its peak a little lower, at $\sqrt{\omega_0^2-2\gamma^2}$, and only if $Q>\frac1{\sqrt2}$ (Problem~21). For $Q=10$ the shift is only 0.25\%.
+
+The amplitude needs time to grow. Start from rest at $\omega=\omega_0$ with weak damping. The transient must cancel the steady state at first, so
+\[x(t)\approx Q\,\frac{F_0}k\,\bigl(1-e^{-\gamma t}\bigr)\sin\omega_0t.\]
+Without friction the amplitude never stops growing: $x=\frac{F_0}{2m\omega_0}\,t\sin\omega_0t$, as you can check in the equation.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=13.4cm,height=4.3cm,axis x line=bottom,axis y line=left,xmin=0,xmax=26,ymin=-1.2,ymax=1.35,xtick={5,10,15,20,25},ytick={-1,1},yticklabels={$-Q$,$Q$},xticklabel style={fill=white,inner sep=1pt},xlabel={swings},ylabel={$x\,/\,\frac{F_0}k$},samples=500]
+\addplot[helper,domain=0:25]{1-exp(-0.20944*x)};\addplot[helper,domain=0:25]{-1+exp(-0.20944*x)};
+\addplot[main,domain=0:25]{(1-exp(-0.20944*x))*sin(360*x)};
+\end{axis}
+\end{tikzpicture}
+\caption{The displacement at the start of a resonance with $Q=15$. After $\frac Q\pi\approx5$ swings the oscillation has reached 63\% of its full size.}\label{fig:89build}
+\end{figure}
+
+\begin{example}{Soldiers on the footbridge}\label{ex:89march}\index{soldiers on a bridge}
+The bridge of Example~\ref{ex:89bridge} has $f_0=2.0$~Hz and $Q=50$. The steps of one walker give an up-and-down force with $F_0=250$~N. Find the amplitude for (a) one walker with 2.0 steps a second, (b) 20 soldiers in step, (c) 20 people with the same rhythm but not in step, (d) 20 soldiers in step with 1.7 steps a second.
+
+\solution
+\step{(a) One} The static deflection is $\frac{250}{6.27\cdot10^6}\approx0.040$~mm. Resonance makes it $50\cdot0.040\approx2.0$~mm.
+
+\step{(b) In step} The forces add to $20F_0$: 40~mm. The acceleration $\omega_0^2A\approx6.3$~m/s$^2$ is more than half of $g$.
+
+\step{(c) Out of step} The complex amplitudes are 20 arrows of equal length with random directions. Their sum has typically the length $\sqrt{20}\approx4.5$ and not 20, as with the random errors of Volume~6, Chapter~5. So about 9~mm.
+
+\step{(d) Off resonance} $\frac\omega{\omega_0}\approx0.85$, and the factor is 3.6 in place of 50. That gives 2.9~mm.
+
+\checkit The build-up takes $\frac1\gamma=\frac{2Q}{\omega_0}\approx8$~s. A troop needs longer than this to cross a bridge of 30~m, so there is time for the resonance.
+\end{example}
+
+Real steps aren't a pure cosine, but a periodic force can be written as a sum of cosines with the frequencies $\omega,2\omega,3\omega,\dots$ (Volume~14, Chapter~2), and the responses add.
+
+\textbf{When the motion makes its own force.} Two famous bridges are often named as examples of resonance, but no outside rhythm drove them. The \term{Millennium Bridge} in London opened on 10~June 2000, and up to 2,000 people at a time were on it. It began to sway \emph{sideways}, by up to about 7~cm, and was closed two days later. On a swaying floor people keep their balance by pushing sideways, on average in the direction in which the floor is moving. Such a force is proportional to $+\dot x$. It is a negative damping (Problem~22). As long as the crowd is small, friction wins. Above a critical number of people $\gamma$ becomes negative, and $e^{-\gamma t}$ \emph{grows}. Once the sway is large, many people also fall into step with it, and that makes it worse. The bridge got 37 dampers against the sway and opened again in February 2002.
+
+The \term{Tacoma Narrows Bridge} in the state of Washington was four months old when it broke on 7~November 1940, in a wind of about 65~km/h. It twisted back and forth 12 times a minute, or 0.2~Hz. Air that flows past a bridge sheds vortices in a rhythm, but here at about 1~Hz, far from the frequency of the twisting. So this wasn't simple resonance. The twisting itself changed the forces of the wind, and they fed the twisting. Engineers call this \term{flutter}. Again the damping had become negative.
+
+\quickq{At resonance a machine swings with 30~mm. You double the friction constant $b$. How do the amplitude and the average power at resonance change, for the same force?}
+
+\section{Coupled pendulums first look}
+
+\keyidea{Two connected oscillators have two special motions, the normal modes, in which both swing with one frequency. Every other motion is a sum of the two, and then the energy wanders from one oscillator to the other.}
+
+Two equal pendulums with the length $\ell$ and the mass $m$ hang side by side. A weak spring with the constant $k$ connects the masses (Figure~\ref{fig:89modes}). For small displacements $x_1$ and $x_2$,
+\[m\ddot x_1=-\frac{mg}\ell x_1-k(x_1-x_2),\qquad m\ddot x_2=-\frac{mg}\ell x_2+k(x_1-x_2).\]
+Each equation contains both unknowns. But add them, and the spring drops out. Subtract them, and only $x_1-x_2$ is left:
+\[\frac{d^2}{dt^2}(x_1+x_2)=-\frac g\ell(x_1+x_2),\qquad\frac{d^2}{dt^2}(x_1-x_2)=-\left(\frac g\ell+\frac{2k}m\right)(x_1-x_2).\]
+These are the equations of two free oscillators.
+
+\begin{theorem}{Two normal modes}\label{thm:89modes}\index{coupled oscillators}
+In a \term{normal mode} all parts of a system oscillate with the same frequency and in a fixed ratio. The two equal pendulums have two of them:
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item both together, $x_1=x_2$, with $\omega_1=\sqrt{\frac g\ell}$,
+\item against each other, $x_1=-x_2$, with $\omega_2=\sqrt{\frac g\ell+\frac{2k}m}$.
+\end{itemize}
+Every motion of the system for small displacements is a sum of the two modes.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:89free}, $x_1+x_2=2A_1\cos(\omega_1t+\varphi_1)$ and $x_1-x_2=2A_2\cos(\omega_2t+\varphi_2)$. Half the sum of both is $x_1$, and half the difference is $x_2$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,spr/.style={mbblue,line width=0.8pt,decorate,decoration={zigzag,segment length=1.7mm,amplitude=0.9mm,pre length=1.5mm,post length=1.5mm}}]
+\foreach\s/\a/\b/\n in{0/17/17/{together, $\omega_1$},4.7/-17/17/{against each other, $\omega_2$}}{\begin{scope}[xshift=\s cm]
+\fill[pattern=north east lines,pattern color=black!60](-0.7,0)rectangle(2.5,0.16);\draw[main](-0.7,0)--(2.5,0);
+\draw[helper](0,0)--(0,-2.1)(1.8,0)--(1.8,-2.1);
+\coordinate(P)at({2.1*sin(\a)},{-2.1*cos(\a)});\coordinate(R)at({1.8+2.1*sin(\b)},{-2.1*cos(\b)});
+\draw[main](0,0)--(P)(1.8,0)--(R);\draw[spr](P)--(R);\fill[mbblue](P)circle(3.6pt)(R)circle(3.6pt);
+\node[anchor=north]at(0.9,-2.45){\n};\end{scope}}
+\begin{scope}[xshift=8.9cm,yshift=-0.35cm]
+\draw[-latex,black!70](0,0)--(5.0,0)node[anchor=north east,yshift=-0.5mm,xshift=1mm]{};\draw[-latex,black!70](0,-1.75)--(5.0,-1.75)node[anchor=north,inner sep=3pt]{$t$};
+\draw[main]plot[domain=0:4.7,samples=300](\x,{0.55*cos(\x*76.6)*cos(\x*1100)});
+\draw[main]plot[domain=0:4.7,samples=300](\x,{0.55*sin(\x*76.6)*sin(\x*1100)-1.75});
+\node[anchor=east]at(-0.05,0){$x_1$};\node[anchor=east]at(-0.05,-1.75){$x_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the two normal modes. Right: only the first pendulum was pulled aside. Its swing goes over to the second one and comes back.}\label{fig:89modes}
+\end{figure}
+
+Now pull only the first pendulum aside by $a$ and let both go from rest. Then $x_1\pm x_2$ both start at $a$, so $x_{1,2}=\frac a2(\cos\omega_1t\pm\cos\omega_2t)$. The formulas for sums of cosines (Volume~4, Chapter~5) turn this into
+\[x_1=a\cos\left(\frac{\omega_2-\omega_1}2t\right)\cos\left(\frac{\omega_1+\omega_2}2t\right),\qquad x_2=a\sin\left(\frac{\omega_2-\omega_1}2t\right)\sin\left(\frac{\omega_1+\omega_2}2t\right).\]
+If the coupling is weak, $\omega_1$ and $\omega_2$ are close, and the first factor changes slowly. It is the amplitude of the fast swing. When the slow cosine is 0, the slow sine is $\pm1$, and the second pendulum has the whole motion.
+
+\begin{property}{Beats}\label{prop:89beats}\index{beats}
+Two oscillations with equal amplitudes and the nearby frequencies $f_1$ and $f_2$ add to one with the frequency $\frac{f_1+f_2}2$, whose strength rises and falls $|f_1-f_2|$ times a second. Two equal oscillators with a weak coupling, whose normal modes have the frequencies $f_1$ and $f_2$, exchange their energy completely, and it is back after the time $\frac1{|f_1-f_2|}$.
+\end{property} 
+
+Volume~5, Chapter~12 used the first sentence for two tones.
+
+\begin{example}{Handing over the swing}\label{ex:89two}
+Two pendulums with $\ell=1.00$~m and $m=0.50$~kg are connected by a weak spring with $k=0.50$~N/m. Only the first is pulled aside. When has it handed over its whole swing for the first time?
+
+\solution
+\step{Modes} $\omega_1=\sqrt{9.8}\approx3.13$ s$^{-1}$ and $\omega_2=\sqrt{9.8+2.0}\approx3.44$ s$^{-1}$.
+
+\step{Exchange} The slow cosine is 0 when $\frac{\omega_2-\omega_1}2t=\frac\pi2$, so $t=\frac\pi{0.305}\approx10.3$ s. That is a little more than 5 swings.
+\end{example}
+
+Three coupled bodies on a line have three modes, and $N$ bodies have $N$. A calculation with matrices finds them (Volume~13, Chapter~1). A footbridge or a guitar string has very many modes. Example~\ref{ex:89bridge} could treat the bridge as a single body because only one mode was near the rhythm of the steps.
+
+\quickq{Two equal coupled pendulums swing 50 times a minute when they move together, and 56 times when they move against each other. You pull only one aside. After how many seconds does it have all the energy again?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+free oscillation & $\ddot x+\omega_0^2x=0$ has the solutions $A\cos(\omega_0t+\varphi)$. The state fixes $A$ and $\varphi$.\\[2pt]
+energy & $E=\frac12kA^2$, half kinetic and half potential on average. From $\frac12M\dot q^2+\frac12Kq^2$ read off $\omega_0=\sqrt{K/M}$.\\[2pt]
+damping & Try $e^{\lambda t}$. $\gamma=\frac b{2m}$. Swings for $\gamma<\omega_0$ with $e^{-\gamma t}$, creeps for $\gamma\ge\omega_0$.\\[2pt]
+quality factor & $Q=\frac{\omega_0}{2\gamma}$. Amplitude down to 37\% after $\frac Q\pi$ swings.\\[2pt]
+driving & Steady state $A\cos(\omega t-\delta)$ with the frequency of the force. Transients die out.\\[2pt]
+resonance & At $\omega_0$: $A=Q\frac{F_0}k$, $\delta=\frac\pi2$, greatest power $\frac{F_0^2}{2b}$. Width at half power $\frac{\omega_0}Q$.\\[2pt]
+negative damping & A force along $+\dot x$ can make $\gamma<0$. Then the motion grows by itself.\\[2pt]
+coupling & Two oscillators, two normal modes. Sums of modes give beats.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A body of 0.40~kg hangs on a spring with $k=40$~N/m. At $t=0$ it is 3.0~cm above its equilibrium and moves down with 0.40~m/s.
+\begin{parts}\item Find $\omega_0$, $A$ and $\varphi$ with the $x$-axis pointing up. \item When does it first pass the equilibrium? Find its energy and its greatest speed.\end{parts}\end{problem}
+
+\begin{problem}The graph shows an oscillation of the form $x=Ae^{-\gamma t}\cos\omega_dt$. It has the values 8.0, 6.0 and 4.5~cm at $t=0$, 2 and 4~s.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=12cm,height=3.7cm,xmin=0,xmax=10.8,ymin=-8.8,ymax=9.5,xtick={1,...,10},ytick={-8,-4,4,8},xticklabel style={fill=white,inner sep=1pt},xlabel={$t$ (s)},ylabel={$x$ (cm)},samples=200]
+\addplot[main,line width=1.2pt,domain=0:10.5]{8*exp(-0.143841*x)*cos(180*x)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{parts}\item Find $\omega_d$, $\gamma$ and $Q$. What fraction of the energy is lost in each swing? \item When does the amplitude fall below 1~cm?\end{parts}\end{problem}
+
+\begin{problem}Solve with $x(0)=1$ and $\dot x(0)=0$, and name the kind of damping. Which one is closest to 0 at $t=2$?
+\begin{rowparts}\item $\ddot x+6\dot x+25x=0$ \item $\ddot x+6\dot x+9x=0$ \item $\ddot x+10\dot x+9x=0$\end{rowparts}\end{problem}
+
+\begin{problem}A body oscillates freely with the amplitude $A$.
+\begin{rowparts}\item Where is $K=U$? \item What fraction of the energy is kinetic at $x=\frac A2$? \item What fraction of the time is spent between $-\frac A2$ and $\frac A2$?\end{rowparts}\end{problem}
+
+\begin{problem}An oscillator has $m=0.50$~kg, $k=50$~N/m and $b=1.0$~N\,s/m. It is driven with $F_0=2.0$~N.
+\begin{parts}\item Find $\omega_0$, $\gamma$ and $Q$, and $A$ and $\delta$ in the steady state for $\omega=2$, 10 and 30~s$^{-1}$. \item Between which two frequencies is the average power at least half of its greatest value?\end{parts}\end{problem}
+
+\begin{problem}Two carts of 0.25~kg stand on a track without friction. Each is fixed to the wall on its side by a spring with $k=9.0$~N/m, and a spring with $k'=3.5$~N/m connects them.
+\begin{parts}\item Write down the equations of motion. Find both normal modes and their angular frequencies. \item Only the left cart is pushed aside and let go. When has it handed over its whole motion for the first time?\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item Twice the amplitude means twice the greatest speed. \item Twice the amplitude means twice the energy. \item In the steady state a driven oscillator swings with its own frequency $\omega_d$. \item Far above resonance the amplitude hardly depends on the spring constant. \item In a normal mode the amplitudes of both pendulums stay constant (without friction).\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A test tube with some sand in it floats upright in water and reaches to the depth $d$. It is pushed down a little and let go.
+\begin{parts}\item Show that it bobs up and down with $T_0=2\pi\sqrt{\frac dg}$, whatever its cross section. \item Find $T_0$ for $d=10$~cm. The tube also has to move some water. Does this make the true period longer or shorter?\end{parts}\end{problem}
+
+\begin{problem}In orbit a scale shows nothing. Astronauts can find their mass on a chair that is held by springs. An empty chair with $k=600$~N/m has the period 1.20~s, and with an astronaut in it 2.30~s.
+Find the mass of the astronaut. By about how much does the period change for 1~kg more?\end{problem}
+
+\begin{problem}(A heavy spring.) A spring with the constant $k$ has the mass $m_s$ itself. One end is fixed, and a body of mass $m$ is fixed to the other end. Suppose that the velocity along the spring grows in proportion to the distance from the fixed end.
+\begin{parts}\item Show with an integral that the spring has the kinetic energy $\frac12\cdot\frac{m_s}3\dot x^2$. \item Which $\omega_0$ follows? Find $T_0$ for $k=20$~N/m, $m=50$~g and $m_s=30$~g. How large is the error if you leave out $m_s$?\end{parts}\end{problem}
+
+\begin{problem}A car body of 1,200~kg rests on four springs, each with $k=20{,}000$~N/m and its own shock absorber.
+\begin{parts}\item How far does the car sink when 300~kg of people and bags get in, evenly spread? Find both frequencies. \item Show for $\gamma<\omega_0$: a body that is let go from rest at $x_0$ has its next turning point at $t=\frac\pi{\omega_d}$, with $x=-x_0e^{-\gamma\pi/\omega_d}$. \item The empty car is to swing to the other side by only 10\% after a bump. Which $b$ does each shock absorber need?\end{parts}\end{problem}
+
+\begin{problem}A tuning fork has $f_0=440$~Hz and $Q=1{,}000$.
+\begin{parts}\item After what time has its amplitude fallen to $\frac1e$, and its energy to $10^{-6}$ (by 60~dB)? \item It sounds together with a guitar string, and you hear 3 beats a second. Which frequencies can the string have? You tighten the string a little, and the beats get slower. Which was it?\end{parts}\end{problem}
+
+\begin{problem}A door with a closer obeys $\ddot\theta+2\gamma\dot\theta+\omega_0^2\theta=0$ with $\omega_0=1.5$~s$^{-1}$. It is let go from rest at $90\dg$.
+\begin{parts}\item When is the door only $1\dg$ open with critical damping, and when with $\gamma=2\omega_0$? (Try values with a calculator.) \item With $\gamma=0.8\,\omega_0$, how far would the door swing past the closed position if the frame weren't there?\end{parts}\end{problem}
+
+\begin{problem}A washing machine of 200~kg stands on rubber feet. In the spin cycle it makes 1,200 turns a minute, and laundry that isn't evenly spread gives a vertical force $F_0\cos\omega t$. Leave out friction.
+\begin{parts}\item Show that the feet press on the floor with an oscillating force of the amplitude $\frac{F_0}{|1-\omega^2/\omega_0^2|}$, besides the weight. Why does the machine shake for a moment each time it starts and stops? \item Only 5\% of $F_0$ is to reach the floor. Which $\omega_0$ do you need, and which spring constant of all feet together? How far does the machine sink on them? At how many turns a minute is the resonance?\end{parts}\end{problem}
+
+\begin{problem}A child on a swing is like a pendulum with $m=25$~kg and $\ell=2.5$~m. Nobody pushes, and the amplitude falls from $30\dg$ to $15\dg$ in 10 swings.
+\begin{parts}\item Find $Q$. How much energy does the child have at $30\dg$, and what fraction of it is lost in one swing? \item What average power do you need to keep the swing at $30\dg$? Treat the swing as a harmonic oscillator, so that the energy goes with the square of the angle.\end{parts}\end{problem}
+
+\begin{problem}A wine glass is driven by a loudspeaker with a tone of constant strength. It takes up the most power at 660.0~Hz, and half as much at 659.2 and 660.8~Hz.
+\begin{parts}\item Find $Q$ and $\gamma$. After you tap it, how long does the amplitude need to fall to $\frac1e$? \item What fraction of the greatest power does it take up at 663~Hz?\end{parts}\end{problem}
+
+\begin{problem}A road is made of concrete slabs 10~m long, and its surface is a gentle wave, $s=a\cos\omega t$ for a wheel that rolls along at constant speed. Use the car of Example~\ref{ex:89car}.
+\begin{parts}\item Find the speed with $\omega=\omega_0$. Let $y$ be the height of the car body. Show that $m\ddot y=-k(y-s)-b(\dot y-\dot s)$, and with complex amplitudes that the body moves with $\sqrt{1+Q^2}$ times the amplitude of the road at $\omega=\omega_0$. Find this factor for the new and for the worn shock absorber. \item What happens at 100~km/h? Which shock absorber gives the smoother ride there?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Hang a phone in a light bag from a rubber band or a soft spring, and record its acceleration (for example with phyphox) while it bounces.
+\begin{parts}\item Find $f_0$ and, with the mass of the phone, $k$. \item Plot the logarithm of the amplitude against the time. Which line do you expect if the friction is proportional to the velocity? Find $\gamma$ and $Q$. \item Fix a sheet of cardboard under the bag and measure again. Is the line still straight? What does that say about the drag?\end{parts}\end{problem}
+
+\begin{problem}(Python or a spreadsheet.) $N$ people walk with the same rhythm, but each starts at a random moment. Person $j$ contributes the arrow $(\cos\theta_j,\sin\theta_j)$ to the force, where $\theta_j$ is random between 0 and $2\pi$.
+\begin{parts}\item Let $L$ be the length of the sum of $N=20$ arrows. Calculate it 10,000 times. Compare the root of the mean of $L^2$ with $\sqrt{20}$. How often is $L>10$, half of the value in step? \item Repeat this for $N=5$ and $N=80$. Explain the law with $L^2=\left(\sum\cos\theta_j\right)^2+\left(\sum\sin\theta_j\right)^2$.\end{parts}\end{problem}
+
+\begin{problem}Stretch a string loosely between two chairs and hang two equal small bottles of water from it, on threads of about 50~cm, some 30~cm apart. Swing one bottle at a right angle to the string.
+\begin{parts}\item Measure the time until the first bottle has all the motion again. Then start both together, and then against each other, and measure 20 swings each. Does the difference of the frequencies agree? \item Make one thread 5~cm shorter. Is the energy still handed over completely? (Problem~25 explains it.)\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Which peak?) Let $0<\gamma<\frac{\omega_0}{\sqrt2}$, and let a force with a constant $F_0$ and a variable $\omega$ drive an oscillator.
+\begin{parts}\item Show that the amplitude $A$ of the displacement is greatest at $\omega_x=\sqrt{\omega_0^2-2\gamma^2}$ and that its value there is $\frac{F_0}{2m\gamma\omega_d}$. \item Show that the amplitude $\omega A$ of the velocity is greatest at $\omega_0$. Where is the amplitude $\omega^2A$ of the acceleration greatest? Compare the product of this frequency and $\omega_x$ with $\omega_0^2$. \item Find all three for $Q=2$, in units of $\omega_0$. What happens for $\gamma\ge\frac{\omega_0}{\sqrt2}$?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A crowd as negative friction.)\index{negative damping} One sideways swing of a footbridge moves like a body of 130,000~kg with $f_0=1.0$~Hz and the damping $\gamma=0.007\,\omega_0$. Suppose that each person pushes sideways on average with the force $+c\dot x$, where $c=150$~N\,s/m.
+\begin{parts}\item Write the equation of motion with $N$ people, and find the critical number $N_c$. \item With 100 people on the bridge a gust gives it a sway of 1~mm. How long does it take to grow to 10~mm, and to 50~mm? \item Why doesn't it help here to tell people to break step? \item Engineers want the bridge to be safe for 2,000 people. Which $\gamma$, as a multiple of $\omega_0$, is needed?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A second oscillator that calms the first.)\index{tuned mass damper} A bridge or tower with the mass $M$ on a spring $K$ is driven by $F_0\cos\omega t$. A smaller body of mass $m$ is fixed to it with a spring $k$. Leave out friction. Let $X$ and $x$ be the displacements of $M$ and $m$.
+\begin{parts}\item Write down both equations of motion. Look for a steady state in which both move with $\cos\omega t$, and show that the large mass stands still if $\frac km=\omega^2$. What does the small one do? \item Choose $\frac km=\frac KM=\omega_0^2$ and $m=0.05M$. Show that there are now two resonances, at $\omega^2=0.8\,\omega_0^2$ and $1.25\,\omega_0^2$. \item For the bridge of Example~\ref{ex:89march} with 20 soldiers in step, find $m$, $k$ and the amplitude of the small body. \item In the tower Taipei~101 a steel pendulum of 660~tons hangs near the top and works in this way. Such devices also have friction between the two bodies. Why is it useful, although the calculation in (a) needs none?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Step by step.) An oscillator with $\gamma<\omega_0$ gets short kicks. Each one adds the velocity $u$. The first kick meets it at rest at $x=0$, and the others follow after equal times $\tau$. Let $T_d=\frac{2\pi}{\omega_d}$ and $q=e^{-\gamma T_d}$.
+\begin{parts}\item Show for $\tau=T_d$ that the velocity just after kick number $n$ is $u(1+q+\dots+q^{n-1})$. Which value does it approach? Find it for $Q=50$. \item Show that the limit is $\frac u{1-q^2}$ for $\tau=2T_d$, and calculate it for $Q=50$. Which natural frequencies of a bridge can people with 2 steps a second excite with their up-and-down kicks? \item What happens for $\tau=\frac12T_d$? The \emph{sideways} kicks of a walker alternate, left and right. Why can they excite a bridge with a sideways frequency of 1~Hz?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Unequal pendulums.) Two pendulums with the same mass $m$ and the lengths $\ell_1>\ell_2$ are connected by a spring $k$. Put $\kappa=\frac km$, $p=\frac12\left(\frac g{\ell_1}+\frac g{\ell_2}\right)+\kappa$ and $\eta=\frac12\left(\frac g{\ell_2}-\frac g{\ell_1}\right)$.
+\begin{parts}\item Show that $\ddot x_1=-(p-\eta)x_1+\kappa x_2$ and $\ddot x_2=-(p+\eta)x_2+\kappa x_1$. Try $x_1=c_1\cos\omega t$, $x_2=c_2\cos\omega t$. Show that $\omega^2=p\mp R$ with $R=\sqrt{\eta^2+\kappa^2}$, and find $\frac{c_2}{c_1}$ for both modes. \item Only the first pendulum is pulled aside, by $a$, and let go. Show that $x_2=\frac{\kappa a}{2R}(\cos\omega_1t-\cos\omega_2t)$. \item So at most the fraction $\frac{\kappa^2}{\kappa^2+\eta^2}$ of the energy goes over, if the coupling is weak. Calculate it for $\ell_1=1.00$~m and $\ell_2=0.90$~m with $\kappa=1.0$~s$^{-2}$ and with $\kappa=0.1$~s$^{-2}$. What does this say about tuning?\end{parts}\end{starproblem}
+\countproblems

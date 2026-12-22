@@ -1,0 +1,490 @@
+\chapter{Motion with Calculus}
+
+\begin{opening}
+Can you find a car's whole journey from the push in your back?
+\end{opening}
+
+\bigpicture
+
+Yes, if you also know where the car was at the start and how fast it was moving. The push of the seat tells you the acceleration at every moment. Integrate it once and you have the velocity, integrate again and you have the position. Submarines and spacecraft find their way like this, with instruments that measure acceleration and rotation, and your phone helps itself in the same way for a short time in a tunnel. The two starting values are needed because the seat doesn't push your back at all if the car stands still, and it doesn't at a steady 100~km/h either.
+
+In Volume~5 you had formulas for constant acceleration. Now the acceleration may change from moment to moment, and derivatives and integrals replace the formulas. A real journey also has bends. So position, velocity and acceleration become vectors that depend on time, and you will learn to differentiate such vectors.
+
+A vector can be split into components in different ways. Choose the way that fits the motion. For a thrown ball use fixed axes. For a planet, split into \emph{away from the center} and \emph{around it}. For a car on a winding road, split into \emph{along the road} and \emph{across it}. The later chapters use these three descriptions again and again.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[mapbox/.append style={text width=30mm,minimum height=11mm}]
+\node[mapbox](a)at(0,0){\textbf{Position}\\$\vc r$ in m};\node[mapbox](b)at(5.45,0){\textbf{Velocity}\\$\vc v=\dot{\vc r}$ in m/s};\node[mapbox](c)at(10.9,0){\textbf{Acceleration}\\$\vc a=\dot{\vc v}$ in m/s$^2$};
+\end{scope}
+\draw[maparrow]([yshift=2mm]a.east)--([yshift=2mm]b.west)node[midway,above]{derivative};\draw[maparrow]([yshift=-2mm]b.west)--([yshift=-2mm]a.east)node[midway,below]{integral};
+\draw[maparrow]([yshift=2mm]b.east)--([yshift=2mm]c.west)node[midway,above]{derivative};\draw[maparrow]([yshift=-2mm]c.west)--([yshift=-2mm]b.east)node[midway,below]{integral};
+\begin{scope}[mapbox/.append style={text width=41mm,minimum height=21mm}]
+\node[mapbox](d)at(0,-3.0){\textbf{Fixed axes}\\[1mm]$v$: $\ \dot x$ and $\dot y$\\[0.5mm]$a$: $\ \ddot x$ and $\ddot y$};
+\node[mapbox](e)at(5.45,-3.0){\textbf{Around a center}\\[1mm]$v$: $\ \dot r$ and $r\dot\theta$\\[0.5mm]$a$: $\ \ddot r-r\dot\theta^2$, $\ r\ddot\theta+2\dot r\dot\theta$};
+\node[mapbox](f)at(10.9,-3.0){\textbf{Along the path}\\[1mm]$v$: $\ v$ and 0\\[0.5mm]$a$: $\ \dot v$ and $\frac{v^2}R$};
+\end{scope}
+\node at(5.45,-1.35){Three ways to split $\vc v$ and $\vc a$ into two perpendicular parts:};
+\end{tikzpicture}
+\caption{The chapter. A dot means a derivative with respect to time.}\label{fig:81map}
+\end{figure}
+
+\section{Velocity and acceleration as derivatives}
+
+\keyidea{Velocity is the derivative of position with respect to time, and acceleration is the derivative of velocity. In mechanics both are written with dots: $v=\dot x$ and $a=\dot v=\ddot x$.}
+
+\begin{definition}{Dots, velocity, acceleration, jerk}
+Let $x(t)$ be the position on a line. A dot is a derivative with respect to \emph{time}:
+\[\dot x=\frac{dx}{dt},\qquad\ddot x=\frac{d^2x}{dt^2}.\]
+This is the \term{dot notation}. Where the derivatives exist, $v=\dot x$ is the \term{velocity}, $a=\dot v=\ddot x$ the \term{acceleration} and $j=\dot a$ the \term{jerk}, in m/s, m/s$^2$ and m/s$^3$.
+\end{definition}
+
+The dots come from Newton and the fraction $\frac{dx}{dt}$ from Leibniz. We use both. Derivatives with respect to other variables never get a dot. Write $\frac{dv}{dx}$ or $U'(x)$.
+
+\begin{example}{A sprinter}\label{ex:81sprint}
+A good model for a fast sprinter is $x(t)=11.5\bigl(t-1.25(1-e^{-t/1.25})\bigr)$, in m, with $t$ in s from the first movement. Find $v$, $a$ and the time for 100~m.
+
+\solution
+\step{Differentiate} $v=\dot x=11.5\,(1-e^{-t/1.25})$ and $a=\dot v=9.2\,e^{-t/1.25}$.
+
+\step{Read the formulas} At the start $v=0$ and $a=9.2$~m/s$^2$, nearly as much as for a falling stone. After 3~s only 0.83~m/s$^2$ is left, and $v=10.5$~m/s is close to its limit.
+
+\step{100 m} After several seconds $e^{-t/1.25}$ is tiny, so $11.5(t-1.25)\approx100$ and $t\approx9.95$~s.
+\end{example}
+
+Here $a=\frac{11.5-v}{1.25}$. In mechanics such a rule is usually known first, and you look for the motion.
+
+\quickq{Let $x(t)=2\sin3t$. Find $\dot x$ and $\ddot x$, and express $\ddot x$ with $x$.}
+
+\section{Integrating back}
+
+\keyidea{The integral of $a$ is the change of velocity, and the integral of $v$ is the change of position. Two starting values, $x_0$ and $v_0$, complete the answer.}
+
+For a constant acceleration Volume~5 gave $v=v_0+at$ and $x=x_0+v_0t+\frac12at^2$. If $a$ changes, these formulas are wrong. The fundamental theorem of calculus says what replaces them.
+
+\begin{theorem}{From acceleration to position}\label{thm:81back}\index{integration!of motion}\index{initial value}
+Let $a(t)$ be continuous on an interval with $t=0$ in it. If $x(0)=x_0$ and $v(0)=v_0$, then
+\[v(t)=v_0+\int_0^ta(\tau)\,d\tau,\qquad x(t)=x_0+\int_0^tv(\tau)\,d\tau.\]
+No other motion has this acceleration and these starting values.
+\end{theorem}
+\begin{proof}
+By the fundamental theorem of calculus these functions have the right derivatives and starting values. If there were a second motion, the difference of the two positions would have the second derivative 0. So it would be $c_1+c_2t$, and since it starts at 0 with velocity 0, it is 0.
+\end{proof}
+
+The letter $\tau$ (tau) is only the name of the variable inside the integral, because $t$ is already the upper limit. The formulas also hold if $a$ jumps at a few moments. Then $v$ is still continuous, with corners there.
+
+\begin{example}{Brakes need time to grip}\label{ex:81brake}
+A car drives at 25~m/s. The driver hits the brake at $t=0$. The acceleration changes evenly from 0 to $-8$~m/s$^2$ within 0.4~s and then stays there. Find the braking distance.
+
+\solution
+\step{First 0.4 s} Here $a=-20t$. So $v=25-10t^2$ and $x=25t-\frac{10}3t^3$. At $t=0.4$ the car has $v=23.4$~m/s and $x\approx9.8$~m.
+
+\step{After that} The acceleration is constant: $\frac{23.4^2}{2\cdot8}\approx34.2$~m more.
+
+\step{Compare} Together 44.0~m. With the full 8~m/s$^2$ at once it would be $\frac{25^2}{16}\approx39.1$~m. The slow start costs about $0.2\text{ s}\cdot25\text{ m/s}=5$~m, as if the brakes came on 0.2~s late.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=70mm,height=44mm,xmin=0,xmax=4.2,ymin=-10,ymax=3,xtick=\empty,ytick={-8,-4},xlabel={$t$ (s)},ylabel={$a$ (m/s$^2$)}]
+\addplot[main]coordinates{(0,0)(0.4,-8)(3.325,-8)(3.325,0)(3.95,0)};
+\draw[helper](axis cs:0.4,0)--(axis cs:0.4,-8);\node[anchor=south,font=\scriptsize]at(axis cs:0.4,0){0.4};\node[anchor=south,font=\scriptsize]at(axis cs:3.325,0){3.3};
+\end{axis}
+\begin{axis}[mbaxis,xshift=78mm,width=70mm,height=44mm,xmin=0,xmax=4.2,ymin=0,ymax=30,xtick={1,2,3},ytick={10,20},xlabel={$t$ (s)},ylabel={$v$ (m/s)}]
+\addplot[draw=none,fill=mbblue!13,domain=0:0.4,samples=20]{25-10*x^2}--(axis cs:3.325,0)--(axis cs:0,0)--cycle;
+\addplot[main,domain=0:0.4,samples=20]{25-10*x^2};\addplot[main]coordinates{(0.4,23.4)(3.325,0)};\addplot[helper]coordinates{(0,25)(3.125,0)};
+\node[font=\small]at(axis cs:1.05,7){44 m};
+\end{axis}
+\end{tikzpicture}
+\caption{Braking with a soft start. The dashed line is braking with the full 8~m/s$^2$ from the beginning. At the end $a$ jumps back to 0, and you feel it as a jolt. Careful drivers let the brake go a little just before the car stops.}\label{fig:81brake}
+\end{figure}
+
+Often $a$ is known as a function of the \emph{place}, for example for a spring. Then there is a way without the time.
+
+\begin{property}{Acceleration that depends on the place}\label{prop:81place}\index{acceleration!as a function of position}
+If $\ddot x=a(x)$ with a continuous function $a$, then between any two moments of the motion
+\[\tfrac12v^2-\tfrac12v_0^2=\int_{x_0}^{x}a(s)\,ds.\]
+Where $v\ne0$ you may also write $a=v\,\frac{dv}{dx}$.
+\end{property}
+\begin{proof}
+Let $A$ be an antiderivative of $a$. By the chain rule $\frac d{dt}\bigl(\frac12v^2\bigr)=v\dot v=a(x)\,\dot x=\frac d{dt}A(x)$. So $\frac12v^2$ and $A(x)$ change by the same amount. For the second formula, $\dot v=\frac{dv}{dx}\dot x$.
+\end{proof}
+
+With constant $a$ this is $v^2=v_0^2+2a(x-x_0)$. In Chapter~4 you will multiply it by the mass and call it the work-energy theorem.
+
+\textbf{How errors grow.}\index{inertial navigation} Now back to the opening question. Suppose that an instrument shows an acceleration that is wrong by a constant $b$. After the time $t$ the velocity is wrong by $bt$ and the position by $\frac12bt^2$. With $b=0.02$~m/s$^2$ this is 36~m after one minute and 3.6~km after ten. So the journey can be found, but not for long without satellites or a map that correct the result.
+
+\quickq{A train starts from rest with $a=0.06\,t$ (in m/s$^2$). How fast is it after 10~s, and how far has it come?}
+
+\section{Vectors in time}
+
+\keyidea{Differentiate a vector component by component. The usual rules hold, also for the dot product and the cross product. A vector of constant length is always perpendicular to its derivative.}
+
+Write $\vc i=(1,0,0)$, $\vc j=(0,1,0)$, $\vc k=(0,0,1)$ for the unit vectors along the axes.\index{unit vector!along the axes} Then $\vc r=x\,\vc i+y\,\vc j+z\,\vc k$ is another way to write $\vc r=(x,y,z)$. For motion in a plane leave out $\vc k$.
+
+\begin{definition}{Derivative of a vector}\label{def:81vec}\index{derivative!of a vector}
+For a vector $\vc r(t)=x(t)\,\vc i+y(t)\,\vc j+z(t)\,\vc k$,
+\[\dot{\vc r}=\lim_{h\to0}\frac{\vc r(t+h)-\vc r(t)}h=\dot x\,\vc i+\dot y\,\vc j+\dot z\,\vc k,\]
+if the three derivatives exist. If $\vc r$ is the position, $\vc v=\dot{\vc r}$ is the velocity, $\vc a=\dot{\vc v}=\ddot{\vc r}$ the acceleration, and $v=|\vc v|$ the speed. Integrals are taken component by component too.
+\end{definition}
+
+The axes don't move, so $\vc i$, $\vc j$, $\vc k$ are constant and only the components are differentiated. If $\vc v\ne\vc0$, it points along the tangent of the path.
+
+Theorem~\ref{thm:81back} holds for each component. Near the ground, without air, $\vc a=\vc g$ is constant, and the whole theory of throws from Volume~5 is one line:
+\[\vc r=\vc r_0+\vc v_0t+\tfrac12\vc g\,t^2.\]
+
+\begin{theorem}{Rules for vectors in time}\label{thm:81rules}\index{product rule!for vectors}
+Let the vectors $\vc u(t)$, $\vc w(t)$ and the number $f(t)$ be differentiable. Then
+\begin{align*}
+\frac d{dt}(\vc u+\vc w)&=\dot{\vc u}+\dot{\vc w},&\frac d{dt}(f\vc u)&=\dot f\,\vc u+f\,\dot{\vc u},\\[1mm]
+\frac d{dt}(\vc u\cdot\vc w)&=\dot{\vc u}\cdot\vc w+\vc u\cdot\dot{\vc w},&\frac d{dt}(\vc u\times\vc w)&=\dot{\vc u}\times\vc w+\vc u\times\dot{\vc w}.
+\end{align*}
+In the last rule keep the order of the factors.
+\end{theorem}
+\begin{proof}
+Each component on the left is a sum or difference of products of ordinary functions. Use the ordinary product rule on each and sort the terms. For example $\frac d{dt}(u_1w_1+u_2w_2+u_3w_3)$ gives three terms with $\dot u_i$ and three with $\dot w_i$.
+\end{proof}
+
+\begin{property}{Three consequences}\label{prop:81cons}\index{speed!and direction}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item If $|\vc u|$ is constant, then $\vc u\cdot\dot{\vc u}=0$.
+\item $\frac d{dt}\bigl(\frac12v^2\bigr)=\vc v\cdot\vc a$. So the speed stays constant during a time interval exactly if $\vc a$ is perpendicular to $\vc v$ (or one of them is $\vc0$) all through it.
+\item $\frac d{dt}(\vc r\times\vc v)=\vc r\times\vc a$.
+\end{itemize}
+\end{property}
+\begin{proof}
+Differentiate $\vc u\cdot\vc u=|\vc u|^2$ to get $2\,\vc u\cdot\dot{\vc u}$, which is 0 if the length is constant. With $\vc u=\vc v$ the same step gives the second line. In the third, $\vc v\times\vc v=\vc0$ drops out.
+\end{proof}
+
+Chapter~7 is built on the third line. If the acceleration always points toward one fixed point and you measure $\vc r$ from there, $\vc r\times\vc a=\vc0$ and $\vc r\times\vc v$ never changes.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\coordinate(O)at(0,0);\coordinate(P)at(1.3,2.25);\coordinate(Q)at(3.3,2.55);
+\draw[main](0.75,1.72)..controls(0.92,1.93)and(1.1,2.11)..(P)..controls(1.9,2.6)and(2.7,2.75)..(Q)..controls(3.8,2.4)and(4.2,2.1)..(4.6,1.6);
+\draw[-latex,other](O)--(P)node[pos=0.4,anchor=south east,inner sep=1pt]{$\vc r(t)$};\draw[-latex,other](O)--(Q)node[pos=0.55,anchor=north west,inner sep=2pt]{$\vc r(t+h)$};
+\draw[-latex,line width=1.2pt,black!60](P)--(Q)node[pos=0.55,anchor=north,inner sep=3pt]{$\Delta\vc r$};
+\draw[-latex,line width=1.5pt,mbblue](P)--++(1.62,0.95)node[anchor=west]{$\vc v$};
+\fill(O)circle(1.7pt)node[anchor=north]{$O$};\fill[mbblue](P)circle(2pt)(Q)circle(2pt);
+\end{scope}
+\begin{scope}[xshift=88mm,yshift=11mm]
+\draw[helper](0,0)circle(1.75);\coordinate(P)at(35:1.75);\draw[-latex,line width=1.3pt](0,0)--(P)node[pos=0.5,anchor=north west,inner sep=1pt]{$\vc u$};
+\draw[-latex,line width=1.5pt,mbblue](P)--++(125:1.3)node[anchor=south]{$\dot{\vc u}$};\coordinate(O2)at(0,0);\coordinate(T)at($(P)+(125:1)$);\pic[rt]{right angle=T--P--O2};\fill(0,0)circle(1.7pt);
+\node[anchor=west,align=left]at(2.2,-0.5){constant\\length};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: for small $h$ the arrow $\Delta\vc r$ turns into the direction of the tangent, and $\frac{\Delta\vc r}h$ becomes $\vc v$. Right: a vector that keeps its length can only turn, so its tip moves on a circle or sphere, at a right angle to the vector.}\label{fig:81vec}
+\end{figure}
+
+\begin{example}{A spiral ramp}\label{ex:81ramp}
+In a parking garage a car drives up a ramp: $\vc r=12\cos(0.4t)\,\vc i+12\sin(0.4t)\,\vc j+0.19\,t\,\vc k$ (in m and s). Find the speed, the acceleration, and the height gained in one turn.
+
+\solution
+\step{Velocity} $\vc v=-4.8\sin(0.4t)\,\vc i+4.8\cos(0.4t)\,\vc j+0.19\,\vc k$. The speed is constant: $\sqrt{4.8^2+0.19^2}\approx4.8$~m/s.
+
+\step{Acceleration} $\vc a=-1.92\cos(0.4t)\,\vc i-1.92\sin(0.4t)\,\vc j$. It has the constant size 1.92~m/s$^2$ and points horizontally to the axis of the ramp.
+
+\step{One turn} It takes $\frac{2\pi}{0.4}\approx15.7$~s, and the car climbs $0.19\cdot15.7\approx3.0$~m.
+
+\checkit The speed is constant, so $\vc v\cdot\vc a$ must be 0: $4.8\cdot1.92\,(\sin\cos-\cos\sin)+0=0$.
+\end{example}
+
+\quickq{Let $\vc r=3t\,\vc i+2t^2\,\vc j+4t\,\vc k$ (in m and s). Find $\vc v$, $\vc a$, and the speeds at $t=0$ and $t=3$.}
+
+\section{Polar motion}
+
+\keyidea{For motion around a center use two unit vectors that turn with the body: $\vc e_r$ points away from the center and $\vc e_\theta$ across. Because they turn, the acceleration has four terms.}
+
+In polar coordinates a point is given by $r$ and $\theta$ (Volume~7, Chapter~16). Here $r\ge0$ is always the distance, and $\theta$ is in radians.
+
+\begin{definition}{Polar unit vectors}\index{polar unit vectors}\index{unit vector!polar}
+At a point in the direction $\theta$ the \term[radial direction]{radial} and the \term[transverse direction]{transverse} unit vector are
+\[\vc e_r=\cos\theta\,\vc i+\sin\theta\,\vc j,\qquad\vc e_\theta=-\sin\theta\,\vc i+\cos\theta\,\vc j.\]
+$\vc e_r$ points away from the center, and $\vc e_\theta$ is perpendicular to it, in the direction of growing $\theta$. The position is $\vc r=r\,\vc e_r$. The rate $\dot\theta$ is the \term{angular velocity}, in rad/s.
+\end{definition}
+
+At the center itself, $r=0$, there is no direction $\theta$, and the two vectors aren't defined.
+
+\begin{theorem}{Velocity and acceleration in polar form}\label{thm:81polar}\index{polar coordinates!velocity and acceleration}\index{velocity!in polar form}\index{acceleration!in polar form}
+Let $r>0$, and let $r(t)$ and $\theta(t)$ have second derivatives. Then
+\[\dot{\vc e}_r=\dot\theta\,\vc e_\theta,\qquad\dot{\vc e}_\theta=-\dot\theta\,\vc e_r,\]
+\[\vc v=\dot r\,\vc e_r+r\dot\theta\,\vc e_\theta,\qquad\vc a=\bigl(\ddot r-r\dot\theta^2\bigr)\vc e_r+\bigl(r\ddot\theta+2\dot r\dot\theta\bigr)\vc e_\theta.\]
+\end{theorem}
+\begin{proof}
+The chain rule gives $\dot{\vc e}_r=-\sin\theta\,\dot\theta\,\vc i+\cos\theta\,\dot\theta\,\vc j=\dot\theta\,\vc e_\theta$, and $\dot{\vc e}_\theta=-\cos\theta\,\dot\theta\,\vc i-\sin\theta\,\dot\theta\,\vc j=-\dot\theta\,\vc e_r$. Now use the product rule on $\vc r=r\,\vc e_r$:
+\[\vc v=\dot r\,\vc e_r+r\,\dot{\vc e}_r=\dot r\,\vc e_r+r\dot\theta\,\vc e_\theta,\]
+and once more on $\vc v$:
+\[\vc a=\ddot r\,\vc e_r+\dot r\dot\theta\,\vc e_\theta+\bigl(\dot r\dot\theta+r\ddot\theta\bigr)\vc e_\theta-r\dot\theta^2\,\vc e_r.\]
+Sort by $\vc e_r$ and $\vc e_\theta$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\coordinate(O)at(0,0);\coordinate(X)at(3,0);\coordinate(P)at(32:3.4);
+\draw[-latex](-0.3,0)--(4.6,0)node[anchor=west]{$x$};\draw[-latex](0,-0.3)--(0,3.6)node[anchor=south]{$y$};
+\draw[main](4.1,0.35)..controls(4.0,1.0)and(3.5,1.45)..(P)..controls(2.0,2.4)and(1.6,2.9)..(1.1,3.3);
+\draw[other](O)--(P)node[pos=0.55,anchor=south east,inner sep=2pt]{$r$};\pic[ang,"$\theta$"]{angle=X--O--P};
+\draw[-latex,line width=1.5pt,mbblue](P)--++(32:1.2)node[anchor=west]{$\vc e_r$};\draw[-latex,line width=1.5pt,mbblue](P)--++(122:1.2)node[anchor=south]{$\vc e_\theta$};
+\fill[mbblue](P)circle(2.2pt);\fill(O)circle(1.7pt);
+\end{scope}
+\begin{scope}[xshift=88mm,yshift=2mm]
+\coordinate(O)at(0,0);\draw[helper](20:2.7)arc(20:158:2.7);
+\coordinate(A)at(28:2.7);\coordinate(B)at(52:2.7);\coordinate(C)at(118:2.7);\coordinate(D)at(142:2.7);
+\draw[-latex,line width=1.3pt](O)--(A)node[pos=0.72,anchor=north west,inner sep=1pt]{$\vc e_r$};\draw[-latex,other](O)--(B);
+\draw[-latex,line width=1.3pt](O)--(C)node[pos=0.72,anchor=south west,inner sep=1pt]{$\vc e_\theta$};\draw[-latex,other](O)--(D);
+\draw[-latex,line width=1.5pt,mbblue](A)--(B);\draw[-latex,line width=1.5pt,mbblue](C)--(D);
+\node[anchor=west]at(42:2.8){$\Delta\vc e_r\approx\Delta\theta\,\vc e_\theta$};\node[anchor=south east]at(128:2.75){$\Delta\vc e_\theta\approx-\Delta\theta\,\vc e_r$};
+\pic[ang,angle radius=9mm,angle eccentricity=1.4,"$\Delta\theta$"]{angle=A--O--B};\pic[ang,angle radius=9mm,angle eccentricity=1.4]{angle=C--O--D};\fill(O)circle(1.7pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the two unit vectors belong to the place of the body. Right: when the body has turned by $\Delta\theta$, both have turned by $\Delta\theta$, and their tips have moved by arcs of about this length.}\label{fig:81polar}
+\end{figure}
+
+What the four terms of the acceleration mean:
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item $\ddot r$ is the change of the outward speed.
+\item $-r\dot\theta^2$ is the \emph{centripetal} acceleration of circular motion, toward the center.
+\item $r\ddot\theta$ appears if the turning itself becomes faster or slower.
+\item $2\dot r\dot\theta$ appears if the body turns \emph{and} changes its distance. One half comes from the outward velocity $\dot r\,\vc e_r$, which changes its direction. The other half comes from the transverse speed $r\dot\theta$, which grows with $r$.
+\end{itemize}
+
+On a circle $r=R$ is constant, and only $\vc v=R\dot\theta\,\vc e_\theta$ and $\vc a=-R\dot\theta^2\,\vc e_r+R\ddot\theta\,\vc e_\theta$ remain. With $v=R\dot\theta$ the first part has the size $\frac{v^2}R$, as you know it.
+
+\begin{example}{A crane}\label{ex:81crane}
+The arm of a tower crane turns at a steady 0.06~rad/s. A load hangs from a trolley that moves outward along the arm at a steady 1.0~m/s. Find the velocity and the acceleration of the trolley when it is 20~m from the axis.
+
+\solution
+\step{What is given} $r=20$, $\dot r=1.0$, $\ddot r=0$, $\dot\theta=0.06$, $\ddot\theta=0$.
+
+\step{Velocity} $\vc v=1.0\,\vc e_r+1.2\,\vc e_\theta$, with the size $\sqrt{1.0^2+1.2^2}\approx1.6$~m/s.
+
+\step{Acceleration} $-r\dot\theta^2=-0.072$ and $2\dot r\dot\theta=0.12$, so $\vc a=-0.072\,\vc e_r+0.12\,\vc e_\theta$ (in m/s$^2$), with the size 0.14~m/s$^2$.
+
+Both motors run steadily, and still the trolley is accelerated. The sideways part, 0.12, is the larger one, and it makes the load swing.
+\end{example}
+
+\begin{mistake}
+The radial part of the acceleration is not $\ddot r$. A body on a circle has $\ddot r=0$ and is accelerated toward the center all the same. The other way around, a body that flies past in a straight line at constant speed has no acceleration, but its distance has $\ddot r=r\dot\theta^2>0$. In polar form always write down all four terms, and then cross out those that are 0.
+\end{mistake}
+
+The transverse part can be written as one derivative:
+\[r\ddot\theta+2\dot r\dot\theta=\frac1r\,\frac d{dt}\bigl(r^2\dot\theta\bigr).\]
+So if the acceleration always points toward the center or away from it, $r^2\dot\theta$ is constant. This is Kepler's law of equal areas from Volume~7, and Chapters~7 and~8 build on it.
+
+\quickq{A beetle sits on a turntable, 0.5~m from the center. At this moment $\dot\theta=2$~rad/s and $\ddot\theta=3$~rad/s$^2$. Find both parts and the size of its acceleration.}
+
+\section{Curved paths}
+
+\keyidea{Along the path the acceleration is $\dot v$, the change of speed. Across it the acceleration is $\frac{v^2}R$, toward the inside of the bend, where $R$ is the radius of the circle that fits the path best at this point.}
+
+A driver feels two different things: being pressed into the seat or the belt, and being pressed to the side. To separate them, use unit vectors that belong to the path. Let $s$ be the length of the path measured from some point, so that $\dot s=v$ is the speed.
+
+\begin{definition}{Curvature}\label{def:81curv}
+Let $\varphi$ be the angle of the direction of motion against the $x$-axis, in radians, for a path in a plane with $v>0$. The \term{curvature}
+\[\kappa=\left|\frac{d\varphi}{ds}\right|\]
+says by which angle the direction turns per meter of path. Where $\kappa\ne0$, $R=\frac1\kappa$ is the \term{radius of curvature}. The \term[unit vector!tangential and normal]{tangential} unit vector is $\vc e_t=\frac{\vc v}v$. The \emph{normal} unit vector $\vc e_n$ is perpendicular to it, on the side to which the path bends.
+\end{definition}
+
+On a circle of radius $R$ the direction turns by $2\pi$ on the length $2\pi R$, so $\kappa=\frac1R$, as it should be. A straight line has $\kappa=0$, and there neither $R$ nor $\vc e_n$ is defined. In every other case the circle with the radius $R$ that touches the path at the point, with its center on the inner side, is the circle that fits best.
+
+\begin{theorem}{Tangential and normal acceleration}\label{thm:81tn}\index{acceleration!tangential and normal}\index{tangential acceleration}\index{normal acceleration}
+For a motion in a plane with $v>0$,
+\[\vc a=\dot v\,\vc e_t+\frac{v^2}R\,\vc e_n.\]
+(Where $\kappa=0$ the second part is 0.) The curvature can be calculated from
+\[\kappa=\frac{|\vc v\times\vc a|}{v^3}=\frac{|\dot x\ddot y-\dot y\ddot x|}{(\dot x^2+\dot y^2)^{3/2}},\qquad\text{and for a graph }y=f(x)\text{ from}\quad\kappa=\frac{|f''|}{(1+f'^2)^{3/2}}.\]
+\end{theorem}
+\begin{proof}
+Write $\vc v=v\,(\cos\varphi\,\vc i+\sin\varphi\,\vc j)$. Then
+\[\vc a=\dot v\,(\cos\varphi\,\vc i+\sin\varphi\,\vc j)+v\dot\varphi\,(-\sin\varphi\,\vc i+\cos\varphi\,\vc j).\]
+The first bracket is $\vc e_t$. The second is perpendicular to it, on the left. If the path bends to the left, $\dot\varphi>0$ and the bracket is $\vc e_n$. If it bends to the right, $\dot\varphi<0$ and the bracket is $-\vc e_n$. In both cases the second part is $v|\dot\varphi|\,\vc e_n$, and $|\dot\varphi|=\left|\frac{d\varphi}{ds}\right|\dot s=\kappa v$.
+
+Now $\vc v\times\vc a$ has the length $v\cdot\kappa v^2$, because only the normal part of $\vc a$ counts. This gives the formula with the cross product, and in components it is the second one. A graph is the motion $x=t$, $y=f(t)$.
+\end{proof}
+
+So $a_t=\dot v=\frac{\vc v\cdot\vc a}v$ and $a_n=\frac{v^2}R=\frac{|\vc v\times\vc a|}v$ are the two parts, and $|\vc a|=\sqrt{a_t^2+a_n^2}$. The speedometer and the clock give you the first part, the steering wheel and the speed the second.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\draw[helper](-0.25,2.75)circle(2.795);
+\draw[main,domain=-3.6:4.1,samples=80]plot(\x,{0.25*\x*\x});
+\coordinate(P)at(1,0.25);\coordinate(M)at(-0.25,2.75);
+\draw[other](M)--(P)node[pos=0.3,anchor=south west,inner sep=1pt]{$R$};
+\coordinate(T)at($(P)+(1.61,0.805)$);\coordinate(N)at($(P)+(-0.537,1.073)$);\coordinate(A)at($(P)+(1.073,1.878)$);
+\draw[-latex,line width=1.6pt,mbblue](P)--(A)node[anchor=south]{$\vc a$};
+\draw[-latex,line width=1.3pt,black!65](P)--(T)node[anchor=north west,inner sep=2pt]{$\dot v\,\vc e_t$};\draw[-latex,line width=1.3pt,black!65](P)--(N)node[anchor=east,inner sep=3pt]{$\frac{v^2}R\,\vc e_n$};
+\draw[helper](T)--(A)--(N);
+\fill(M)circle(1.6pt);\fill[mbblue](P)circle(2pt);
+\node[anchor=west,align=left]at(3.5,2.7){path};\node[anchor=east,align=right]at(-3.3,4.2){circle that\\fits best};\draw[black!50](-3.25,4.25)--(-2.45,4.45);
+\end{tikzpicture}
+\caption{A body moves to the right on the curve and gets faster. Its acceleration has a part along the path and a part toward the center of the circle that fits best.}\label{fig:81tn}
+\end{figure}
+
+\begin{example}{How sharply does a throw bend?}\label{ex:81throw}
+A ball leaves the ground at 20~m/s and $35\dg$. Find the two parts of its acceleration and the radius of curvature at the start and at the top. (No air, $g=9.8$~m/s$^2$.)
+
+\solution
+\step{Start} The acceleration is $g$ downward, and the path rises at $35\dg$. So $a_t=-g\sin35\dg\approx-5.6$~m/s$^2$ (the ball gets slower) and $a_n=g\cos35\dg\approx8.0$~m/s$^2$. Then $R=\frac{20^2}{8.03}\approx50$~m.
+
+\step{Top} The velocity is horizontal, $20\cos35\dg\approx16.4$~m/s. So $a_t=0$, $a_n=g$ and $R=\frac{16.4^2}{9.8}\approx27$~m. The path bends most sharply at the top, where the ball is slowest.
+\end{example}
+
+\textbf{Railways.}\index{transition curve} Let a level track, without banking, change directly from a straight line to a circle of 2,000~m. A train at 40~m/s then gets a sideways acceleration of $\frac{40^2}{2{,}000}=0.8$~m/s$^2$ from one instant to the next, and the passengers stagger. So engineers put a piece in between whose curvature grows in proportion to its length, the \term{Euler spiral}. On 200~m, or 5~s, the sideways acceleration grows evenly, with a jerk of only $\frac{0.8}5=0.16$~m/s$^3$.
+
+For curves in space the formula with the cross product stays the same. Volume~9, Chapter~1 shows this, and Volume~32 studies curvature for its own sake.
+
+\quickq{A car goes through a bend with $R=100$~m at 20~m/s and speeds up by 3~m/s every second. How large is its acceleration?}
+
+\section{Moving observers}
+
+\keyidea{Two observers who move past each other at constant velocity see different positions and velocities, but the same accelerations. To see how something moves relative to you, subtract your own velocity.}
+
+One observer stands on the ground at $O$. Another has the origin $O'$ and moves. Their axes stay parallel. Seen from $O$, let $O'$ be at $\vc s(t)$ with the velocity $\vc u=\dot{\vc s}$. We mark what the second observer measures by a prime. (Here the prime is only a label. In this volume time derivatives have dots.)
+
+\begin{law}{Galilean transformation}\label{law:81gal}\index{Galilean transformation}\index{relative velocity}\index{frame of reference}
+The two observers find
+\[\vc r=\vc s+\vc r',\qquad\vc v=\vc u+\vc v',\qquad\vc a=\dot{\vc u}+\vc a'.\]
+If $\vc u$ is constant, then $\vc a'=\vc a$: both measure the same acceleration.
+\end{law}
+
+The first equation adds arrows, and the other two are its derivatives. Hidden in it is the assumption that both observers use the same time $t$ and the same meters. That is a statement about nature. It fails for speeds near that of light (Volume~18), but for cars and planets it is as good as exact.
+
+Newton's laws speak about accelerations. That is why they hold in a smoothly moving train as well as on the platform. If $\vc u$ changes, the term $\dot{\vc u}$ gives rise to the strange forces that you feel in a braking bus. They wait until Chapter~11, together with observers who \emph{turn}.
+
+For two bodies $A$ and $B$ this means that seen from $A$, body $B$ is at $\vc r_B-\vc r_A$ and moves with $\vc v_B-\vc v_A$.
+
+\begin{method}{Closest approach}\index{closest approach}
+Two bodies move with constant velocities.
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Go to one of them. The other starts at $\vc d=\vc r_B-\vc r_A$ and moves in a straight line with $\vc w=\vc v_B-\vc v_A$. (For $\vc w=\vc0$ the distance never changes.)
+\item It is closest when $\vc d+t\vc w$ is perpendicular to $\vc w$, at $t=-\frac{\vc d\cdot\vc w}{|\vc w|^2}$. (If this is negative, they already move apart.)
+\item The least distance is the distance of a point from a line, $\frac{|\vc d\times\vc w|}{|\vc w|}$.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Two ships}\label{ex:81ships}
+Ship $A$ sails north at 8~m/s. Ship $B$ is 4.5~km farther east and 6.5~km farther north, and sails west at 6~m/s. How close will they come, and when?
+
+\solution
+\step{Go to $A$} With $x$ to the east and $y$ to the north, $\vc d=(4{,}500,\ 6{,}500)$ in m and $\vc w=(-6,0)-(0,8)=(-6,-8)$ in m/s. So $|\vc w|=10$~m/s.
+
+\step{When} $t=\frac{6\cdot4{,}500+8\cdot6{,}500}{100}=790$ s, about 13 minutes.
+
+\step{How close} $\frac{|4{,}500\cdot(-8)-6{,}500\cdot(-6)|}{10}=\frac{3{,}000}{10}=300$ m.
+
+That is much too close for ships, and one of them must give way.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.62]
+\begin{scope}
+\draw[helper](0,0)--(0,6.32);\draw[helper](4.5,6.5)--(-0.24,6.5);
+\foreach\k in{0,1,2,3}{\coordinate(A\k)at(0,1.6*\k);\coordinate(B\k)at(4.5-1.2*\k,6.5);\draw[black!45](A\k)--(B\k);\fill[mbblue](A\k)circle(3pt);\fill[black](B\k)circle(3pt);}
+\draw[-latex,line width=1.3pt,mbblue](A0)--++(0,1.2);\draw[-latex,line width=1.3pt](B0)--++(-0.9,0);
+\node[anchor=north]at(0,-0.1){$A$};\node[anchor=west]at(4.6,6.5){$B$};\node[anchor=north]at(2.2,-1.1){seen from the sea};
+\end{scope}
+\begin{scope}[xshift=11cm]
+\draw[main](4.5,6.5)--(-0.6,-0.3);\foreach\k in{0,1,2,3}\fill[black]({4.5-1.2*\k},{6.5-1.6*\k})circle(3pt);
+\draw[-latex,line width=1.3pt](4.5,6.5)--++(-0.9,-1.2);\node[anchor=west]at(4.0,5.5){$\vc w$};\fill[mbblue](0,0)circle(3.6pt)node[anchor=north west]{$A$, at rest};
+\draw[-latex,black!45](0,0)--(4.4,6.36);\node[anchor=north west]at(2.15,2.95){$\vc d$};\node[anchor=west]at(4.6,6.5){$B$};
+\draw[black](-0.24,0.18)--(0,0);\draw[black!60](-0.3,0.25)--(-1.3,1.1)node[anchor=south]{300 m};\node[anchor=north]at(1.8,-1.1){seen from $A$};
+\end{scope}
+\end{tikzpicture}
+\caption{The ships at $t=0$, 200, 400 and 600~s. Left: the lines of sight from $A$ to $B$ are nearly parallel. Right: seen from $A$, ship $B$ comes almost straight at it.}\label{fig:81ships}
+\end{figure}
+
+The two ships would collide exactly if $\vc w$ pointed from $B$ straight to $A$. Then the \emph{direction} in which $A$ sees $B$ wouldn't change at all while the distance shrinks. Sailors watch for this: another ship that stays in the same compass direction and comes closer is on a collision course.
+
+\quickq{Two cars start from rest on the same straight road with $a=2$~m/s$^2$, car $A$ 3~s before car $B$. How does $A$ move, seen from $B$, after both have started?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{114mm}@{}}\toprule
+Idea & What it says\\\midrule
+dots & $v=\dot x$, $\ a=\dot v=\ddot x$, $\ j=\dot a$. A dot is always $\frac d{dt}$.\\[3pt]
+integrating back & $v=v_0+\int_0^ta\,d\tau$, $\ x=x_0+\int_0^tv\,d\tau$. If $a$ depends on $x$: $\frac12v^2-\frac12v_0^2=\int_{x_0}^xa\,ds$.\rule[-2.4mm]{0pt}{0pt}\\[2pt]
+vectors in time & Component by component. Product rules for $f\vc u$, $\vc u\cdot\vc w$, $\vc u\times\vc w$. $\ \frac d{dt}\bigl(\frac12v^2\bigr)=\vc v\cdot\vc a$.\rule[-2.4mm]{0pt}{0pt}\\[2pt]
+polar form & $\dot{\vc e}_r=\dot\theta\vc e_\theta$, $\ \dot{\vc e}_\theta=-\dot\theta\vc e_r$, $\ \vc v=\dot r\vc e_r+r\dot\theta\vc e_\theta$, $\vc a=(\ddot r-r\dot\theta^2)\vc e_r+(r\ddot\theta+2\dot r\dot\theta)\vc e_\theta$.\\[3pt]
+along the path & $\vc a=\dot v\,\vc e_t+\frac{v^2}R\,\vc e_n$ with $\frac1R=\kappa=\frac{|\vc v\times\vc a|}{v^3}$.\\[3pt]
+moving observers & $\vc v=\vc u+\vc v'$, and $\vc a=\vc a'$ if $\vc u$ is constant.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A drawer with a damper closes so that its opening is $x(t)=0.30\,(1+6t)\,e^{-6t}$ (in m, $t\ge0$ in s).
+\begin{parts}\item Find $\dot x$ and $\ddot x$. \item When does the drawer move fastest, and how fast? \item Is it ever completely closed in this model?\end{parts}\end{problem}
+
+\begin{problem}A tram starts from rest at $x=0$ with $a(t)=1.2-0.1t$ (in m/s$^2$) for $0\le t\le12$~s. Find $v(t)$ and $x(t)$, and both at the end. What is the jerk?\end{problem}
+
+\begin{problem}A point moves with $\vc r=3t^2\,\vc i+(3t-t^3)\,\vc j$ (in m and s). This is the curve with the loop from Volume~7, Chapter~16. Find $\vc v$, $\vc a$, the speed, $a_t$, $a_n$, and the radius of curvature at the time $t\ge0$.\end{problem}
+
+\begin{problem}At some moment a body is at $\vc r=(3,4)$ m with the velocity $\vc v=(2,-1)$ m/s. How fast does its distance from the origin change? How fast does its direction $\theta$ change? \emph{Hint}: use the dot product with $\vc e_r$ and with $\vc e_\theta$.\end{problem}
+
+\begin{problem}At some moment $r=2$~m, $\dot r=0.5$~m/s, $\ddot r=0$, $\dot\theta=1.5$~rad/s and $\ddot\theta=0$. Find the two components and the sizes of the velocity and the acceleration.\end{problem}
+
+\begin{problem}A car goes through a bend with a radius of 80~m. At the moment it has 16~m/s and brakes with 2~m/s$^2$. Find the size of its acceleration and the angle between the acceleration and the direction of motion.\end{problem}
+
+\begin{problem}True or false? Give a reason.
+\begin{parts}\item If $\vc a$ is always perpendicular to $\vc v$, the speed is constant. \item $\dot r$ is the speed of a body. \item If $\ddot\theta=0$, a body has no transverse acceleration. \item On a winding road with constant speed, the acceleration is largest where the road is curved most. \item Two observers who move past each other at constant velocity agree on which bodies are at rest.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A subway train brakes from 20~m/s to rest. To spare the passengers, the acceleration goes evenly from 0 to $-1.2$~m/s$^2$ with a jerk of 0.6~m/s$^3$, stays there for a while, and returns evenly to 0 with the same jerk just as the train stops.
+\begin{parts}\item Draw $a(t)$. How long does the braking take? \item How long is the braking distance? \emph{Hint}: use the symmetry of the velocity graph. \item Compare it with constant braking at 1.2~m/s$^2$.\end{parts}\end{problem}
+
+\begin{problem}A railway wagon rolls against a buffer with 1.5~m/s. From the first contact at $x=0$ on, $\ddot x=-(64\text{ s}^{-2})\,x$.
+\begin{parts}\item How far is the buffer pressed in, and how large is the acceleration then? \item How fast is the wagon when the buffer is pressed in half as far?\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item A phone in a car should lie exactly level, but it is tilted by $0.1\dg$. So it takes the part $g\sin0.1\dg$ of gravity for a forward acceleration. How wrong is the position that it calculates after 1 minute, and after 10 minutes? \item The navigation system of a plane is to be at most 50~m wrong after 17 minutes without satellites. Which constant error of the acceleration is allowed? Compare it with $g$.\end{parts}\end{problem}
+
+\begin{problem}A firework bursts high in the air. All its pieces start at the same moment from the same point with the speed 30~m/s, in all directions. Leave out the air.
+\begin{parts}\item Show with $\vc r=\vc r_0+\vc v_0t+\frac12\vc g\,t^2$ that at every moment the pieces lie on a sphere. \item Find its radius after 2~s. How far has its center fallen? \item How does one piece see another move?\end{parts}\end{problem}
+
+\begin{problem}A drone films a statue and flies around it in a widening spiral: $r=4+0.5t$ and $\theta=0.4t$ (in m, rad and s). Find $\vc v$ and $\vc a$ in polar form at $t=4$~s, and their sizes.\end{problem}
+
+\begin{problem}A radar at the origin measures the distance $r$ and the angle $\theta$ above the ground of a plane. The plane flies toward the radar at the constant height of 3,000~m with a constant 200~m/s and will pass directly over it. At the moment $\theta=30\dg$.
+\begin{parts}\item Find $r$, $\dot r$ and $\dot\theta$. \item The plane isn't accelerated. Use this to find $\ddot r$ and $\ddot\theta$ without differentiating again. \item An assistant sees $\ddot r>0$ on the screen and says that the plane is accelerating. What do you answer?\end{parts}\end{problem}
+
+\begin{problem}You ride at 5~m/s on wheels with a radius of 34~cm. A stone is stuck in the tire.
+\begin{parts}\item Find the acceleration of the stone as you see it from the bicycle, in multiples of $g$. \item What is it as seen from the road, and why? \item The stone is at the top of the wheel. Find its speed over the road and the radius of curvature of its path there. Express this radius with the radius of the wheel.\end{parts}\end{problem}
+
+\begin{problem}A hilly road has the outline $y=2\cos\frac{\pi x}{40}$ (in m). A car can stay on the road at the top of a hill only if $\frac{v^2}R\le g$ there, because nothing pulls it down except gravity.
+\begin{parts}\item Find the radius of curvature at the top. \item At which speed does the car lose contact? \item Where else does the road have the same curvature, and what does the passenger feel there?\end{parts}\end{problem}
+
+\begin{problem}You drive a motorboat east at 10~m/s. A ferry is 2,400~m farther east and 1,000~m farther north, and moves with $(4,-3)$~m/s ($x$ to the east, $y$ to the north).
+\begin{parts}\item When and how close do you come together? \item At which speed, still heading east, would you collide, and when?\end{parts}\end{problem}
+
+\begin{problem}You cycle north on level ground. At 5~m/s the wind seems to come exactly from the west. At 10~m/s it seems to come exactly from the northwest. From where does the wind really blow, and how strong is it?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Put a phone flat on the floor of an elevator and record the vertical acceleration (without $g$) during a ride over several floors, for example with the app phyphox. Start the recording a few seconds before the ride and stop it a few seconds after it. Export the data to a spreadsheet.
+\begin{parts}\item Find $v$ step by step with trapezoids: $v_{k+1}=v_k+\frac{a_k+a_{k+1}}2\,\Delta t$. Find $x$ from $v$ in the same way. Plot all three. \item At the end $v$ should be 0. Usually it isn't. Assume that the sensor has a constant error, find it from the final $v$, subtract it and integrate again. \item Compare the height with the building (floors are often about 3~m apart). \item By which factor would the error of the height grow if the recording were ten times as long?\end{parts}\end{problem}
+
+\begin{problem}A road is to lead from a straight line into a circle of radius $R=500$~m. In between lies a piece of the length $L=100$~m whose curvature grows from 0 to $\frac1R$ in proportion to the length $s$.
+\begin{parts}\item Show that the direction is $\varphi(s)=\frac{s^2}{2RL}$. \item Let a computer or a spreadsheet find the points $x(s)=\int_0^s\cos\varphi\,d\sigma$, $y(s)=\int_0^s\sin\varphi\,d\sigma$ in steps of 1~m, and draw the curve. Where does it end, and in which direction? \item For small angles $\sin\varphi\approx\varphi$. Which formula for $y(L)$ do you get? Compare. \item How large is the sideways jerk at a constant 25~m/s?\end{parts}\end{problem}
+
+\begin{problem}A car at 15~m/s is 120~m from a crossing. On the road from the right a bicycle comes with 5~m/s and is 40~m from the same crossing. Neither brakes.
+\begin{parts}\item Show that the direction from the car to the bicycle doesn't change until they collide. How large is the angle to the car's direction of motion? \item The driver's eyes are 0.70~m from the frame of the windshield, which is 10~cm wide. If the frame hides the bicycle at the start, does it hide it later too? How wide is the hidden strip 2~s before the crash? \item Why does the driver easily miss the bicycle even if nothing hides it? What should drivers do at such crossings?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}An elevator is to go up by the height $H$. Its acceleration may be at most $A$ and its jerk at most $J$ in size. There is no limit for the speed. The best plan is symmetric: the acceleration rises with $J$ to $A$, stays there, falls with $J$ to 0 at half the height, and then the same follows in reverse.
+\begin{parts}\item Show that the ride takes the time $T=2\tau$, where $H=A\tau\left(\tau-\frac AJ\right)$. \emph{Hint}: first find the highest speed. \item For which $H$ is the plan possible? \item Find $T$ for $H=40$~m, $A=1$~m/s$^2$ and $J=1$~m/s$^3$. How much longer is it than with unlimited jerk?\end{parts}\end{starproblem}
+
+\begin{starproblem}A straight rod turns in a horizontal plane around one end with the constant angular velocity $\omega$. A ring slides on it without friction. It starts at the distance $r_0$ from the axis, at rest relative to the rod. The rod can push the ring only sideways, so the ring's acceleration has no radial part.
+\begin{parts}\item Write this as an equation for $r(t)$, and check that $r=r_0\cosh\omega t$ satisfies it with the right start. (See Volume~7, Chapter~6 for $\cosh$.) \item The rod is $\ell$ long. Show that the ring leaves it with the radial velocity $\omega\sqrt{\ell^2-r_0^2}$. \item Take $\omega=6$~rad/s, $r_0=0.10$~m and $\ell=1.0$~m. When does the ring leave, how fast, and how large is its acceleration just before? \item Nothing pulls the ring outward. Why does it move outward all the same?\end{parts}\end{starproblem}
+
+\begin{starproblem}(More dogs.) In Volume~5, Chapter~3 four dogs at the corners of a square ran after each other. Now $n\ge3$ dogs start at the corners of a regular polygon, at the distance $r_0$ from its center. Each runs with the constant speed $v$ straight toward the next one, counterclockwise.
+\begin{parts}\item Show that $\dot r=-v\sin\frac\pi n$ and $r\dot\theta=v\cos\frac\pi n$. When do they meet? \item Show that the path is $r=r_0e^{-k\theta}$ with $k=\tan\frac\pi n$, if $\theta=0$ at the start. How often does each dog run around the center? \item Show that the acceleration is always perpendicular to the path and has the size $\frac{v^2}r\cos\frac\pi n$. A dog's paws can give at most 8~m/s$^2$. How close to the center can four dogs with $v=5$~m/s follow the rule?\end{parts}\end{starproblem}
+
+\begin{starproblem}A race car can take an acceleration of at most $A$ across the track. On a closed track the best speed at each point would then be $\sqrt{AR}$, where $R$ is the radius of curvature.
+\begin{parts}\item Show that one lap takes at least the time $T=\frac1{\sqrt A}\int\sqrt\kappa\,ds$, taken once around the track. \item The track is the ellipse $x=60\cos t$, $y=30\sin t$ (in m), and $A=6$~m/s$^2$. Show that $\sqrt\kappa\,ds=\sqrt{ab}\,(a^2\sin^2t+b^2\cos^2t)^{-1/4}\,dt$ with $a=60$, $b=30$, and find $T$ numerically. What are the lowest and the highest speed? \item Among all tracks of the same length $L$ that bend to one side only and close after a single turn, the circle has the \emph{largest} $T$. Prove it. \emph{Hint}: $\sqrt{pq}\le\frac{p+q}2$ with $p=\kappa\sqrt{R_0}$ and $q=\frac1{\sqrt{R_0}}$, where $L=2\pi R_0$. \item Why can't a real car reach the time of (b)?\end{parts}\end{starproblem}
+
+\begin{starproblem}A river of the width $W$ flows with the speed $u$. A swimmer starts at one bank and wants to reach the point $O$ exactly opposite. She swims with the speed $c$ relative to the water, and at every moment she points straight at $O$. Use polar coordinates with the center $O$. Let $\theta=0$ be the direction from $O$ to the start and $\theta=\frac\pi2$ the direction in which the water flows.
+\begin{parts}\item Show that $\dot r=-c+u\sin\theta$ and $r\dot\theta=u\cos\theta$. \item Show that $\frac d{dt}\bigl(r(c+u\sin\theta)\bigr)=-(c^2-u^2)$. Conclude that for $u<c$ she arrives after $T=\frac{Wc}{c^2-u^2}$. (You may use that she reaches $O$.) \item Compare $T$ with the time for swimming along the straight line to $O$, for $W=90$~m, $c=2$~m/s and $u=1.2$~m/s. \item Let $u=c$. Show that her path is part of a parabola with the focus $O$. Where does she end up?\end{parts}\end{starproblem}
+\countproblems

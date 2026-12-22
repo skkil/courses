@@ -1,0 +1,525 @@
+\chapter{Rigid Bodies in Space}
+
+\begin{opening}
+Why does a spinning top not fall over?
+\end{opening}
+
+\bigpicture
+
+Gravity does pull the top over, whether it spins or not. A torque means that the angular momentum $\vc L$ changes, and it changes \emph{in the direction of the torque}. For a leaning top this direction is horizontal, at right angles to the axis.
+
+Without spin, $\vc L$ starts at zero. After a short time it is a small horizontal arrow, and a body with this angular momentum is a body that tips over. A top that spins fast already has a long arrow $\vc L$ along its axis. The same small horizontal piece, added at right angles, hardly makes it longer. It only turns it sideways. So the axis goes slowly around the vertical and keeps its tilt. The Moon is in a similar position: it falls toward the Earth all the time, but at right angles to its velocity, so it goes around.
+
+How do you describe a rotation whose axis changes? You need an arrow $\boldsymbol\omega$ for the angular velocity. And how does $\vc L$ follow from $\boldsymbol\omega$? The moment of inertia now depends on the direction, and $\vc L$ and $\boldsymbol\omega$ may even point in different directions. Then one law, $\dot{\vc L}=\boldsymbol\tau$, explains the gyroscope, the slow turning of the Earth's axis, and why a book thrown in the air flips over around one of its axes and not around the other two.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,topbody/.pic={\draw[main,fill=mbtint](0,0)--(-0.72,1.0)arc[start angle=180,end angle=360,x radius=0.72,y radius=0.17]--cycle;\draw[main,fill=mbmid!55](0,1.0)ellipse[x radius=0.72,y radius=0.17];\draw[main,line width=1.6pt](0,1.0)--(0,1.65);}]
+\begin{scope}[xshift=1.0cm]
+\draw[main](-1.2,0)--(2.2,0);\pic[rotate=-28]at(0,0){topbody};
+\draw[maparrow]([shift={(0,0)}]58:1.9)arc[start angle=58,end angle=20,radius=1.9];
+\node[anchor=north]at(0.5,-0.15){no spin: it tips over};
+\end{scope}
+\begin{scope}[xshift=6.3cm]
+\draw[main](-1.6,0)--(1.8,0);\draw[helper](0,0)--(0,2.1);\pic[rotate=-28]at(0,0){topbody};
+\draw[maparrow](0.775,1.457)arc[start angle=0,end angle=325,x radius=0.775,y radius=0.2];
+\node[anchor=north]at(0.1,-0.15){spin: the axis goes around};
+\end{scope}
+\begin{scope}[xshift=11.8cm,yshift=0.95cm]
+\draw[helper](0,0)circle(1.05);\fill(0,0)circle(1.6pt);
+\draw[-latex,line width=1.5pt,mbblue](0,0)--(-15:1.05);\node[anchor=north]at(-30:0.62){$\vc L$};
+\draw[-latex,line width=1.5pt,black!65](-15:1.05)--++(75:0.5);\node[anchor=west]at($(-15:1.05)+(75:0.32)+(0.05,0)$){$\boldsymbol\tau\,\Delta t$};
+\node[anchor=north]at(0.1,-1.1){the spinning top from above};
+\end{scope}
+\begin{scope}[yshift=-2.0cm,mapbox/.append style={text width=26.5mm,minimum height=16mm,inner sep=1.5mm}]
+\node[mapbox](a)at(0.95,0){\textbf{Rotation}\\$\boldsymbol\omega$ is a vector,\\$\vc v=\boldsymbol\omega\times\vc r$};
+\node[mapbox](b)at(4.85,0){\textbf{Moments}\\$\vc L$ from $\boldsymbol\omega$,\\principal axes};
+\node[mapbox](c)at(8.75,0){\textbf{One law}\\$\dot{\vc L}=\boldsymbol\tau$};
+\node[mapbox](d)at(12.65,0){\textbf{Uses}\\gyroscope, top, tumbling book};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);\draw[maparrow](c)--(d);
+\end{scope}
+\end{tikzpicture}
+\caption{The torque adds a small sideways piece to $\vc L$. Below: the way through the chapter.}\label{fig:810map}
+\end{figure}
+
+\section{Rotation as a vector}
+
+\keyidea{The angular velocity is an arrow $\boldsymbol\omega$ along the axis, and every point of the body has the velocity $\boldsymbol\omega\times\vc r$. Angular velocities add like vectors. Finite turns do not.}
+
+\begin{definition}{Angular velocity vector}\label{def:810om}
+A rigid body turns about an axis with the angular velocity $\omega\ge0$. The \term{angular velocity vector} $\boldsymbol\omega$ has the length $\omega$ and the direction of the axis, by the \term{right-hand rule}: if the fingers of your right hand curl in the sense of the rotation, your thumb points along $\boldsymbol\omega$.
+\end{definition}
+
+Put the origin $O$ on the axis. A point with the position $\vc r$ at the angle $\theta$ to the axis runs on a circle of the radius $r\sin\theta$. So its speed is $\omega r\sin\theta=|\boldsymbol\omega\times\vc r|$, and the right-hand rule gives the direction as well: $\vc v=\boldsymbol\omega\times\vc r$. This stays true when the axis itself moves about.
+
+\begin{theorem}{Velocities in a turning body}\label{thm:810v}\index{velocity!in a turning body}
+A rigid body moves with one of its points fixed at the origin $O$. Then there is at each moment exactly one vector $\boldsymbol\omega$ such that every point $\vc r$ of the body, and every arrow $\vc b$ that is fixed in the body, changes at the rate
+\[\vc v=\boldsymbol\omega\times\vc r,\qquad\dot{\vc b}=\boldsymbol\omega\times\vc b.\]
+\end{theorem}
+\begin{proof}
+Fix three perpendicular unit vectors $\vc e_1,\vc e_2,\vc e_3$ (right-handed) in the body. From $\vc e_1\cdot\vc e_1=1$ follows $\dot{\vc e}_1\cdot\vc e_1=0$, and from $\vc e_1\cdot\vc e_2=0$ follows $\dot{\vc e}_1\cdot\vc e_2=-\vc e_1\cdot\dot{\vc e}_2$. So of the nine numbers $\dot{\vc e}_i\cdot\vc e_k$ only three are free. Call them $\omega_1=\dot{\vc e}_2\cdot\vc e_3$, $\omega_2=\dot{\vc e}_3\cdot\vc e_1$, $\omega_3=\dot{\vc e}_1\cdot\vc e_2$. Then
+\[\dot{\vc e}_1=\omega_3\vc e_2-\omega_2\vc e_3=\boldsymbol\omega\times\vc e_1\qquad\text{with}\quad\boldsymbol\omega=\omega_1\vc e_1+\omega_2\vc e_2+\omega_3\vc e_3,\]
+and in the same way for $\vc e_2$ and $\vc e_3$. An arrow of the body has \emph{constant} components along the $\vc e_i$, so the rule holds for it too. Another $\boldsymbol\omega$ would give other numbers $\omega_i$.
+\end{proof}
+
+If no point is fixed, add the velocity $\vc V$ of the center of mass: $\vc v=\vc V+\boldsymbol\omega\times\vc r$, with $\vc r$ measured from the center of mass.
+
+\begin{example}{A stone that rolls in a circle}\label{ex:810mill}
+In an old kind of mill a round stone of radius 0.50~m rolls on a flat floor. Its horizontal axle, 1.0~m long, is joined to a post that turns once in 4.0~s. Find the angular velocity of the stone.
+
+\solution
+\step{Two rotations} The post carries the axle around with $\Omega\,\vc k$, $\Omega=\frac{2\pi}{4.0}\approx1.57$~rad/s. So the center of the stone moves at 1.57~m/s. The stone rolls without slipping, so it also spins about its axle with $\frac{1.57}{0.50}\approx3.14$~rad/s.
+
+\step{Add the arrows} Put $O$ at the joint and let the stone be at $x=1.0$~m just now. It moves in the $y$-direction and rolls forward, so its spin arrow points toward the post. Then $\boldsymbol\omega=(-3.14,\,0,\,1.57)$~rad/s.
+
+\step{Look at two points} Lowest point, $\vc r=(1.0,0,-0.50)$: $\boldsymbol\omega\times\vc r=\vc0$, since at this moment the stone turns about the line from the joint to its contact point. Highest point, $\vc r=(1.0,0,0.50)$: $\boldsymbol\omega\times\vc r=(0,\,3.14,\,0)$~m/s.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[shift={(0.35,-0.95)}]
+\draw[-latex,black!65](0,0)--(-0.516,-0.364);\node[anchor=north]at(-0.55,-0.36){$x$};\draw[-latex,black!65](0,0)--(0.971,-0.194);\node[anchor=north]at(1.0,-0.2){$y$};\draw[-latex,black!65](0,0)--(0,1.02);\node[anchor=south]at(0,1.0){$z$};
+\end{scope}
+\draw[mbblue,thick,fill=mbtint](2.957,-0.540)--(3.707,-0.690)--(3.707,0.445)--(2.957,0.594)--cycle;
+\fill[mbblue](3.088,0.256)--(3.576,0.159)--(3.576,0.329)--(3.088,0.426)--cycle;
+\draw[mbblue,thick,fill=white](3.843,-0.594)--(3.707,-0.690)--(3.707,0.445)--(3.843,0.540)--cycle;
+\draw[mbblue,thick,fill=white](3.093,0.690)--(2.957,0.594)--(3.707,0.445)--(3.843,0.540)--cycle;
+\draw[mbblue,thick,fill=mbtint](8.073,-0.549)--(8.073,0.239)--(6.992,0.454)--(6.992,-0.334)--cycle;
+\fill[mbblue](7.289,-0.255)--(7.289,0.257)--(7.127,0.289)--(7.127,-0.223)--cycle;
+\draw[mbblue,thick,fill=white](8.208,0.334)--(8.073,0.239)--(6.992,0.454)--(7.127,0.549)--cycle;
+\draw[mbblue,thick,fill=black!12](8.208,-0.454)--(8.073,-0.549)--(8.073,0.239)--(8.208,0.334)--cycle;
+\draw[mbblue,thick,fill=mbtint](12.215,-0.217)--(12.215,0.571)--(11.640,0.166)--(11.640,-0.622)--cycle;
+\fill[mbblue](11.798,-0.373)--(11.798,0.140)--(11.712,0.079)--(11.712,-0.433)--cycle;
+\draw[mbblue,thick,fill=white](11.960,0.622)--(12.215,0.571)--(11.640,0.166)--(11.385,0.217)--cycle;
+\draw[mbblue,thick,fill=white](11.385,-0.571)--(11.640,-0.622)--(11.640,0.166)--(11.385,0.217)--cycle;
+\draw[mbblue,thick,fill=mbtint](2.957,-2.490)--(3.707,-2.640)--(3.707,-1.505)--(2.957,-1.356)--cycle;
+\fill[mbblue](3.088,-1.694)--(3.576,-1.791)--(3.576,-1.621)--(3.088,-1.524)--cycle;
+\draw[mbblue,thick,fill=white](3.843,-2.544)--(3.707,-2.640)--(3.707,-1.505)--(3.843,-1.410)--cycle;
+\draw[mbblue,thick,fill=white](3.093,-1.260)--(2.957,-1.356)--(3.707,-1.505)--(3.843,-1.410)--cycle;
+\draw[mbblue,thick,fill=mbtint](7.528,-2.683)--(7.927,-2.402)--(7.927,-1.267)--(7.528,-1.549)--cycle;
+\fill[mbblue](7.598,-1.811)--(7.857,-1.629)--(7.857,-1.458)--(7.598,-1.641)--cycle;
+\draw[mbblue,thick,fill=mbblue!75](7.273,-2.633)--(7.528,-2.683)--(7.528,-1.549)--(7.273,-1.498)--cycle;
+\draw[mbblue,thick,fill=white](7.273,-1.498)--(7.528,-1.549)--(7.927,-1.267)--(7.672,-1.217)--cycle;
+\draw[mbblue,thick,fill=mbtint](12.141,-2.064)--(12.540,-1.783)--(11.459,-1.568)--(11.060,-1.849)--cycle;
+\fill[mbblue](11.427,-1.859)--(11.687,-1.676)--(11.524,-1.644)--(11.265,-1.827)--cycle;
+\draw[mbblue,thick,fill=mbblue!75](12.141,-2.332)--(12.141,-2.064)--(11.060,-1.849)--(11.060,-2.117)--cycle;
+\draw[mbblue,thick,fill=black!12](12.141,-2.332)--(12.141,-2.064)--(12.540,-1.783)--(12.540,-2.051)--cycle;
+\foreach\y/\p/\q in{0/x/z,-1.95/z/x}{\draw[maparrow](4.4,\y)--(6.4,\y)node[midway,anchor=south,black]{$90\dg$ about $\p$};\draw[maparrow](8.75,\y)--(10.75,\y)node[midway,anchor=south,black]{$90\dg$ about $\q$};}
+\end{tikzpicture}
+\caption{The same two turns of a book in both orders, about fixed axes.}\label{fig:810book}
+\end{figure}
+
+Don't try to add finite turns as arrows. The order counts (Figure~\ref{fig:810book}), while $\vc a+\vc b=\vc b+\vc a$. For \emph{small} angles the difference between the two orders is of second order: for $1\dg$ and $1\dg$ it is a turn by about $0.017\dg$ (Problem~22). Angular velocities belong to angles that go to zero, so they may be added. For finite turns you need matrices (Volume~11, Chapter~3).
+
+\quickq{A body turns about the $z$-axis at 5~rad/s, clockwise when seen from above. Write down $\boldsymbol\omega$ and the velocity of the point $(2,1,3)$ (in meters).}
+
+\section{Moments about three axes}
+
+\keyidea{In space one number is not enough for the moment of inertia. A symmetric table of nine sums turns $\boldsymbol\omega$ into $\vc L$, and in general the two arrows are not parallel.}
+
+Put $\vc v=\boldsymbol\omega\times\vc r$ into the angular momentum $\vc L=\sum m\,\vc r\times\vc v$ of Chapter~7.
+
+\begin{theorem}{Angular momentum in space}\label{thm:810table}\index{angular momentum!of a rigid body}
+A rigid body turns with the angular velocity $\boldsymbol\omega$ about a fixed point $O$, or about its center of mass, and $O$ is the origin. With $x,y,z$-axes through $O$, $\vc L$ is the matrix product
+\[\begin{pmatrix}L_1\\L_2\\L_3\end{pmatrix}=\begin{pmatrix}I_{11}&I_{12}&I_{13}\\I_{12}&I_{22}&I_{23}\\I_{13}&I_{23}&I_{33}\end{pmatrix}\begin{pmatrix}\omega_1\\\omega_2\\\omega_3\end{pmatrix},\]
+with the sums over all pieces $m$ of the body (integrals for spread-out mass)
+\begin{align*}
+I_{11}&=\textstyle\sum m(y^2+z^2),&I_{22}&=\textstyle\sum m(x^2+z^2),&I_{33}&=\textstyle\sum m(x^2+y^2),\\
+I_{12}&=-\textstyle\sum mxy,&I_{13}&=-\textstyle\sum mxz,&I_{23}&=-\textstyle\sum myz.
+\end{align*}
+\end{theorem}
+\begin{proof}
+A piece at $(x,y,z)$ has $\vc v=(\omega_2z-\omega_3y,\ \omega_3x-\omega_1z,\ \omega_1y-\omega_2x)$. It contributes to $L_1$
+\[m(yv_3-zv_2)=m\bigl(\omega_1(y^2+z^2)-\omega_2xy-\omega_3xz\bigr).\]
+The sum over all pieces is the first row, and the other rows follow in the same way.
+\end{proof}
+
+The table is called the \term{inertia tensor} of the body at $O$. On its diagonal are the moments of inertia of Chapter~6 about the three axes. The other three numbers are the \term[product of inertia]{products of inertia}. The kinetic energy is $K=\sum\frac12m\,\vc v\cdot(\boldsymbol\omega\times\vc r)=\sum\frac12m\,\boldsymbol\omega\cdot(\vc r\times\vc v)=\frac12\boldsymbol\omega\cdot\vc L$. (Multiply out to see the middle step.) For the axis in the direction of a unit vector $\vc n$ put $\boldsymbol\omega=\omega\,\vc n$ and compare with $K=\frac12I\omega^2$. Then $I=\vc n\cdot\frac{\vc L}\omega$, so six numbers give the moment about \emph{every} axis through $O$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[helper](0,-1.65)--(0,1.9);\draw[main,line width=2pt](-1.3,-1.0)--(1.3,1.0);\fill[mbblue](-1.3,-1.0)circle(5pt);\fill[mbblue](1.3,1.0)circle(5pt);
+\draw[-latex,line width=1.6pt,black!65](0,0)--(0,1.0);\node[anchor=west]at(0.05,0.8){$\boldsymbol\omega$};
+\draw[-latex,line width=1.6pt,mbblue](0,0)--(-1.0,1.3)node[anchor=south]{$\vc L$};
+\draw[helper](0,1.3)ellipse[x radius=1.0,y radius=0.22];
+\draw[mbblue](0.19,0.146)--(0.044,0.336)--(-0.146,0.19);\fill(0,0)circle(1.6pt);
+\node[anchor=north]at(0,-1.75){a slanted rod with two balls};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\draw[main,fill=mbtint](-0.42,-1.5)rectangle(0.42,1.5);\draw[main,line width=1.6pt](-2.0,0)--(2.4,0);
+\fill[mbblue](0.42,1.38)rectangle(0.62,1.12);\fill[mbblue](-0.42,-1.38)rectangle(-0.62,-1.12);
+\node[anchor=west]at(0.68,1.25){30 g};\node[anchor=east]at(-0.68,-1.25){30 g};
+\draw[-latex,line width=1.6pt,black!65](0,0)--(1.9,0)node[anchor=south]{$\boldsymbol\omega$};
+\node[anchor=north]at(0,-1.75){a car wheel, seen from the front};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: $\vc L$ is perpendicular to the rod, not parallel to $\boldsymbol\omega$, and is carried around on a cone. Right: a wheel that is balanced at rest but shakes when it turns.}\label{fig:810lump}
+\end{figure}
+
+If a body turns steadily about an axle and $\vc L$ is not parallel to $\boldsymbol\omega$, then $\vc L$ is carried around with the body. It changes at the rate $\boldsymbol\omega\times\vc L$. The bearings must supply this torque, and they feel it as shaking.
+
+\begin{example}{Balancing a car wheel}\label{ex:810wheel}\index{balancing a wheel}
+Two lumps of 30~g stick to a wheel of the radius 31~cm, on opposite sides, 20~cm from the axis (Figure~\ref{fig:810lump}, right). One is 9.0~cm to the right of the middle plane, the other 9.0~cm to the left. Which torque acts on the bearing at 30~m/s?
+
+\solution
+\step{Center of mass} It stays on the axis. A test at rest finds nothing.
+
+\step{Product of inertia} Let the axis of rotation be the $z$-axis and let the lumps lie in the $xz$-plane. The rest of the wheel is symmetric and adds nothing to $I_{13}=-\sum mxz=-2\cdot0.030\cdot0.20\cdot0.090=-1.08\cdot10^{-3}$~kg\,m$^2$.
+
+\step{Torque} $\boldsymbol\omega=\omega\,\vc k$ gives $\vc L=\omega(I_{13},0,I_{33})$, and $\boldsymbol\omega\times\vc L$ has the length $|I_{13}|\omega^2$. With $\omega=\frac{30}{0.31}\approx96.8$~rad/s this is 10.1~N\,m. It goes around with the wheel, 15 times a second, and the steering wheel trembles.
+\end{example}
+
+The cure is to put small weights on both rims, until $I_{13}=I_{23}=0$.
+
+\quickq{Two balls of 1~kg sit at $(1,1,0)$ and $(-1,-1,0)$ (in meters) on a light rod. Find $\vc L$ for $\boldsymbol\omega=(3,0,0)$~rad/s.}
+
+\section{Axes of symmetry}
+
+\keyidea{Every body has three perpendicular axes for which $\vc L$ and $\boldsymbol\omega$ are parallel. Axes of symmetry are among them. Along these axes the table has only three numbers, $I_1,I_2,I_3$.}
+
+\begin{theorem}{Principal axes}\label{thm:810pa}\index{principal axes!of a body}\index{principal moments of inertia}
+For every rigid body and every point $O$ there are three perpendicular directions $\vc e_1,\vc e_2,\vc e_3$, fixed in the body, for which all products of inertia are 0. They are the \emph{principal axes} at $O$, and $I_1,I_2,I_3$ are the moments of inertia about them. With the components of $\boldsymbol\omega$ along these axes,
+\[\vc L=I_1\omega_1\vc e_1+I_2\omega_2\vc e_2+I_3\omega_3\vc e_3,\qquad K=\tfrac12\bigl(I_1\omega_1^2+I_2\omega_2^2+I_3\omega_3^2\bigr).\]
+\end{theorem}
+
+This is a fact about symmetric tables, proved in Volume~11, Chapter~11. Often you can see the axes.
+
+\begin{property}{Finding principal axes}\label{prop:810find}\index{symmetric top}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If a plane through $O$ is a mirror plane of the body (with its mass), the axis through $O$ perpendicular to it is a principal axis.
+\item If the body looks the same after a turn by $\frac{360\dg}n$ with $n\ge2$ about an axis through $O$, this axis is a principal axis. For $n\ge3$ the body also has the same moment about all axes perpendicular to it. Such a body, with $I_1=I_2$, is a \emph{symmetric top}.
+\end{itemize}
+\end{property}
+\begin{proof}
+Let the axis be the $z$-axis. A mirror pairs each piece at $(x,y,z)$ with an equal one at $(x,y,-z)$, so $\sum mxz$ and $\sum myz$ are 0. A turn by $\frac{360\dg}n$ that leaves the body the same must also leave the arrow $\left(\sum mxz,\sum myz\right)$ in the $xy$-plane the same, so this arrow is $\vc0$ too. For $n\ge3$ suppose that $I_1>I_2$. By $I=I_1n_1^2+I_2n_2^2$ with $n_1^2+n_2^2=1$, only the axis along $\vc e_1$ has the largest moment. But the turn carries it to another axis with the same moment, a contradiction.
+\end{proof}
+
+A brick has three mirror planes, and so its axes are parallel to its edges (Figure~\ref{fig:810axes}). By the plate formula of Chapter~6, a uniform block with the edges $a,b,c$ has the moment $\frac1{12}M(b^2+c^2)$ about the axis along $a$, and so on. For a cube all three are equal, $\frac16Ma^2$. Then $\vc L=I\boldsymbol\omega$, and a cube has the same moment about \emph{every} axis through its center, also about a diagonal.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[mbblue,thick,fill=mbtint](-0.887,-1.094)--(0.734,-1.417)--(0.734,0.987)--(-0.887,1.309)--cycle;
+\fill[mbblue](-0.603,0.592)--(0.451,0.382)--(0.451,0.743)--(-0.603,0.953)--cycle;
+\draw[mbblue,thick,fill=white](0.887,-1.309)--(0.734,-1.417)--(0.734,0.987)--(0.887,1.094)--cycle;
+\draw[mbblue,thick,fill=white](-0.734,1.417)--(-0.887,1.309)--(0.734,0.987)--(0.887,1.094)--cycle;
+\draw[-latex,line width=1.2pt](0,1.202)--(0,2.0)node[anchor=west]{$\vc e_1$: smallest $I$};
+\draw[-latex,line width=1.2pt](0.811,-0.161)--(1.65,-0.328)node[anchor=west]{$\vc e_2$: middle};
+\draw[-latex,line width=1.2pt](-0.076,-0.054)--(-1.458,-1.027)node[anchor=north,xshift=-6mm]{$\vc e_3$: largest};
+\node[anchor=north]at(0.2,-1.6){book};
+\end{scope}
+\begin{scope}[xshift=5.7cm]
+\draw[main,fill=mbtint](-0.28,-1.0)--(-0.28,1.0)arc[start angle=180,end angle=0,x radius=0.28,y radius=0.08]--(0.28,-1.0)arc[start angle=0,end angle=-180,x radius=0.28,y radius=0.08];\draw[main](0,1.0)ellipse[x radius=0.28,y radius=0.08];
+\draw[-latex,line width=1.2pt](0,1.0)--(0,1.65)node[anchor=west]{$\vc e_3$};\node[anchor=north,align=center]at(0,-1.12){pencil\\$I_3<I_1=I_2$};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\draw[main,fill=mbtint](-1.05,0)--(-1.05,-0.22)arc[start angle=180,end angle=360,x radius=1.05,y radius=0.3]--(1.05,0);\draw[main,fill=mbtint](0,0)ellipse[x radius=1.05,y radius=0.3];
+\draw[-latex,line width=1.2pt](0,0)--(0,1.65)node[anchor=west]{$\vc e_3$};\node[anchor=north,align=center]at(0,-1.12){coin\\$I_3=2I_1=2I_2$};
+\end{scope}
+\begin{scope}[xshift=11.5cm,yshift=0.1cm]
+\draw[main,fill=mbtint](-0.75,-0.75)rectangle(0.45,0.45);\draw[main](-0.75,0.45)--(-0.35,0.85)--(0.85,0.85)--(0.45,0.45)(0.85,0.85)--(0.85,-0.35)--(0.45,-0.75);
+\node[anchor=north,align=center]at(0,-1.22){cube\\$I_1=I_2=I_3$};
+\end{scope}
+\end{tikzpicture}
+\caption{Principal axes at the center of mass. For the cube any three perpendicular axes will do.}\label{fig:810axes}
+\end{figure}
+
+\begin{example}{A book turned about a diagonal}\label{ex:810diag}
+A book has 0.90~kg and measures $24\times17\times3.0$~cm. A thin axle is put through its center, along a diagonal of the cover, and the book turns twice a second. Find its moments of inertia, the angle between $\vc L$ and $\boldsymbol\omega$, and the kinetic energy.
+
+\solution
+\step{Principal moments} Along the 24~cm edge $I_1=\frac{0.90}{12}(0.17^2+0.030^2)\approx0.00224$, along the 17~cm edge $I_2\approx0.00439$, through the covers $I_3\approx0.00649$~kg\,m$^2$.
+
+\step{Components} $\omega=4\pi\approx12.6$~rad/s. The diagonal is $\sqrt{24^2+17^2}\approx29.4$~cm, so $\omega_1=\frac{24}{29.4}\omega\approx10.25$ and $\omega_2=\frac{17}{29.4}\omega\approx7.26$~rad/s.
+
+\step{Angular momentum and energy} $L_1=I_1\omega_1\approx0.0229$ and $L_2=I_2\omega_2\approx0.0319$~kg\,m$^2$/s. The angle to $\vc e_1$ is $35.3\dg$ for $\boldsymbol\omega$ and $54.3\dg$ for $\vc L$. They are $19\dg$ apart. The energy is $K=\frac12(L_1\omega_1+L_2\omega_2)\approx0.233$~J.
+\end{example}
+
+\quickq{A square tile turns about a diagonal of the square. Is $\vc L$ parallel to $\boldsymbol\omega$?}
+
+\section{Gyroscopes}
+
+\keyidea{Without a torque a spinning body keeps the direction of its axis. A torque moves the axis toward the direction of the torque arrow, at right angles to the push.}
+
+\begin{property}{Angular momentum and torque}\label{law:810L}\index{torque!in space}
+Take $\vc L$ and the total torque $\boldsymbol\tau=\sum\vc r\times\vc F$ of the outside forces both about a fixed point, or both about the center of mass. Then $\dot{\vc L}=\boldsymbol\tau$.
+\end{property}
+
+Chapter~7 derives this from Newton's laws. A \term{gyroscope} is a symmetric wheel that spins fast about its axis. Hold it in rings with good bearings, so that no torque reaches it, and its axis keeps its direction in space. Léon Foucault used one in 1852 to show that the Earth turns, and gave it its name. With a mechanism that pushes the axis toward the horizontal, the same wheel finds true north (Problem~25).
+
+\begin{theorem}{Turning a gyroscope}\label{thm:810gyro}\index{gyroscope!torque}
+A symmetric wheel spins about its axis with $\omega_s$. To turn the axis steadily with the angular velocity $\boldsymbol\Omega$, where $\Omega\ll\omega_s$, you need the torque
+\[\boldsymbol\tau\approx\boldsymbol\Omega\times\vc L\qquad\text{with}\qquad\vc L\approx I_3\omega_s\vc e_3.\]
+If the axis is perpendicular to $\boldsymbol\Omega$, its size is $I_3\omega_s\Omega$.
+\end{theorem}
+\begin{proof}
+The slow turning adds little to $\vc L$. The arrow keeps its length and is carried around with $\boldsymbol\Omega$. By Theorem~\ref{thm:810v} it changes at the rate $\boldsymbol\Omega\times\vc L$, and this must be the torque.
+\end{proof}
+
+\begin{example}{A bicycle wheel in your hands}\label{ex:810bike}
+You hold a wheel by its axle, in front of you. It makes 5.0 turns a second, like the wheel of a bicycle that rolls away from you. Almost all of its 1.3~kg are in the rim, with the radius 31~cm. Turn the axle to the left, by a quarter turn in half a second. What do your hands feel?
+
+\solution
+\step{Angular momentum} $I_3\approx1.3\cdot0.31^2\approx0.125$~kg\,m$^2$ and $\omega_s\approx31.4$~rad/s, so $L\approx3.92$~kg\,m$^2$/s. Curl the fingers of your right hand forward over the wheel: the thumb points left. So $\vc L$ points to your left.
+
+\step{Change} You turn to the left, so the tip of $\vc L$ moves from ``left'' toward ``back to you'' (Figure~\ref{fig:810bike}). The torque on the wheel must point toward you.
+
+\step{Size} $\Omega=\pi$~rad/s and $\tau=L\Omega\approx12.3$~N\,m. By the right-hand rule, a torque toward you lifts the right end of the axle and presses the left end down. If your hands are 40~cm apart, each needs about 31~N. You feel the opposite: the axle presses your right hand down and lifts your left one.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[main,line width=1.6pt](-1.6,0)--(1.6,0);\draw[main,fill=mbtint](-0.13,-1.05)rectangle(0.13,1.05);
+\draw[-latex,line width=1.6pt,mbblue](-0.13,0)--(-2.5,0)node[anchor=south west]{$\vc L$};
+\draw[-latex,line width=1.6pt,black!65](-2.5,0)--(-2.5,-0.75)node[midway,anchor=east]{$\boldsymbol\tau\,\Delta t$};
+\draw[helper,-latex](-0.13,0)--(-2.38,-0.7);
+\draw[maparrow](20:1.95)arc[start angle=20,end angle=48,radius=1.95];\node[anchor=south west]at(35:1.95){$\Omega$};
+\fill[black!65](-1.35,0)circle(3pt);\fill[black!65](1.35,0)circle(3pt);
+\node[anchor=north]at(0,-1.12){you stand here};
+\node[anchor=north]at(1.35,-0.1){right hand};
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\draw[main,line width=1.6pt](-1.6,0)--(1.6,0);\draw[main,fill=mbtint](-0.13,-1.05)rectangle(0.13,1.05);
+\draw[-latex,line width=1.6pt,black!65](-1.35,0)--(-1.35,-0.95)node[anchor=east]{31 N};\draw[-latex,line width=1.6pt,black!65](1.35,0)--(1.35,0.95)node[anchor=west]{31 N};
+\node[anchor=north]at(0,-1.12){seen by you};
+\end{scope}
+\end{tikzpicture}
+\caption{The wheel of Example~\ref{ex:810bike}. Left: from above. Right: the forces of the hands go up and down, although the axle turns to the side.}\label{fig:810bike}
+\end{figure}
+
+If you press only one end down and don't guide the axle, the wheel turns to the side by itself. The same rule helps a bicycle: when it leans to the right, its front wheel turns to the right (Problem~6). The International Space Station holds its position in space with four heavy gyroscopes. Motors turn their axes, and the opposite torque turns the station.
+
+\quickq{A wheel has the angular momentum 6~kg\,m$^2$/s along the positive $x$-axis. For 0.1~s a torque of 10~N\,m acts on it, in the direction of the positive $y$-axis. By which angle does the axis turn, and toward which axis?}
+
+\section{Precession}
+
+\keyidea{The weight of a leaning top turns its angular momentum around the vertical at the rate $\Omega=\frac{Mgd}{I_3\omega_s}$. The faster the top spins, the more slowly its axis goes around.}
+
+When the axis of a spinning body moves around on a cone, this motion is called \term{precession}.
+
+\begin{theorem}{Precession of a fast top}\label{thm:810prec}\index{top}\index{precession!of a top}
+A symmetric top of the mass $M$ stands with its tip on a fixed point, without friction. Its center of mass is at the distance $d$ from the tip, and it spins with $\omega_s$ about its axis. The axis has the angle $\theta$ to the vertical, $0<\theta<180\dg$. Then the axis can go around the vertical at this constant angle with
+\[\Omega\approx\frac{Mgd}{I_3\omega_s},\]
+for $\theta<90\dg$ in the same sense as the spin, seen from above. The approximation is good if $\Omega\ll\omega_s$ and $I_1$ is not much larger than $I_3$.
+\end{theorem}
+\begin{proof}
+Take the tip as the point $O$. The force from the ground acts there and has no torque. The weight acts at the center of mass, with the torque $Mgd\sin\theta$ (Figure~\ref{fig:810top}). It is horizontal and perpendicular to the axis. So the tip of $\vc L$ moves on a horizontal circle of the radius $L\sin\theta$, with the speed $\Omega L\sin\theta$. This speed is $|\dot{\vc L}|=\tau$, so $\Omega L\sin\theta=Mgd\sin\theta$.
+\end{proof}
+
+The angle $\theta$ drops out. A larger tilt means more torque, but also a larger circle.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,topbody/.pic={\draw[main,fill=mbtint](0,0)--(-1.05,1.45)arc[start angle=180,end angle=360,x radius=1.05,y radius=0.24]--cycle;\draw[main,fill=mbmid!55](0,1.45)ellipse[x radius=1.05,y radius=0.24];\draw[main,line width=1.6pt](0,1.45)--(0,1.9);}]
+\begin{scope}
+\draw[main](-1.6,0)--(3.2,0);
+\pic[rotate=-35]at(0,0){topbody};\draw[helper](0,0)--(0,3.3);
+\coordinate(O)at(0,0);\coordinate(Z)at(0,1);\coordinate(A)at(55:1);
+\draw[-latex,line width=1.6pt,mbblue](55:1.45)--(55:3.4)node[anchor=west]{$\vc L$};
+\draw[helper](0,2.785)ellipse[x radius=1.95,y radius=0.36];
+\draw[-latex,line width=1.3pt,mbblue](0,2.785)--(1.95,2.785);\node[fill=white,anchor=north,inner sep=1.2pt]at(0.95,2.7){$L\sin\theta$};
+\coordinate(C)at(55:1.12);\node[dot]at(C){};\draw[-latex,line width=1.6pt,black!65](C)--++(0,-1.45)node[anchor=north]{$Mg$};
+\node at(0.17,0.72){$\theta$};\draw(0,0.5)arc[start angle=90,end angle=55,radius=0.5];
+\node[anchor=north]at(-0.1,-0.05){$O$};
+\draw[black!60](-0.75,2.0)--(-0.12,2.44);\node[anchor=north,align=center]at(-1.15,2.05){path of\\the tip of $\vc L$};
+\end{scope}
+\begin{scope}[xshift=8.8cm,yshift=1.55cm]
+\draw[helper](0,0)circle(1.09);\fill(0,0)circle(1.6pt);
+\draw[main]plot coordinates{(1.090,0.000)(1.094,0.000)(1.105,0.003)(1.123,0.011)(1.146,0.025)(1.173,0.048)(1.201,0.080)(1.229,0.122)(1.254,0.175)(1.273,0.238)(1.285,0.309)(1.288,0.387)(1.280,0.470)(1.261,0.556)(1.230,0.641)(1.188,0.724)(1.136,0.800)(1.076,0.870)(1.009,0.929)(0.939,0.978)(0.866,1.015)(0.795,1.041)(0.728,1.055)(0.665,1.060)(0.611,1.057)(0.565,1.047)(0.528,1.034)(0.500,1.019)(0.481,1.004)(0.470,0.993)(0.466,0.987)(0.465,0.986)(0.467,0.993)(0.469,1.009)(0.469,1.031)(0.463,1.062)(0.451,1.098)(0.429,1.140)(0.398,1.184)(0.356,1.229)(0.302,1.272)(0.238,1.311)(0.164,1.344)(0.082,1.368)(-0.006,1.383)(-0.097,1.386)(-0.190,1.378)(-0.280,1.359)(-0.366,1.329)(-0.445,1.290)(-0.515,1.244)(-0.574,1.192)(-0.623,1.138)(-0.659,1.083)(-0.685,1.030)(-0.701,0.981)(-0.709,0.939)(-0.709,0.903)(-0.706,0.875)(-0.700,0.856)(-0.695,0.845)(-0.693,0.841)(-0.695,0.843)(-0.704,0.850)(-0.720,0.859)(-0.745,0.868)(-0.779,0.875)(-0.821,0.876)(-0.871,0.872)(-0.927,0.858)(-0.988,0.834)(-1.050,0.799)(-1.113,0.752)(-1.172,0.694)(-1.227,0.626)(-1.274,0.548)(-1.311,0.464)(-1.339,0.375)(-1.355,0.285)(-1.359,0.195)(-1.353,0.109)(-1.336,0.029)(-1.311,-0.043)(-1.280,-0.105)(-1.244,-0.157)(-1.207,-0.198)(-1.170,-0.228)(-1.136,-0.249)(-1.106,-0.261)(-1.083,-0.267)(-1.066,-0.268)(-1.058,-0.268)(-1.057,-0.268)(-1.063,-0.270)(-1.076,-0.278)(-1.093,-0.293)(-1.112,-0.315)(-1.133,-0.347)(-1.151,-0.389)(-1.166,-0.441)(-1.174,-0.502)(-1.175,-0.570)(-1.165,-0.644)(-1.144,-0.721)(-1.112,-0.800)(-1.068,-0.878)(-1.013,-0.951)(-0.949,-1.018)(-0.877,-1.076)(-0.800,-1.124)(-0.720,-1.161)(-0.639,-1.187)(-0.561,-1.201)(-0.488,-1.204)(-0.422,-1.198)(-0.364,-1.185)(-0.315,-1.167)(-0.277,-1.145)(-0.248,-1.123)(-0.228,-1.103)(-0.216,-1.086)(-0.210,-1.075)(-0.209,-1.070)(-0.209,-1.072)(-0.209,-1.083)(-0.205,-1.100)(-0.197,-1.125)(-0.181,-1.155)(-0.157,-1.189)(-0.122,-1.224)(-0.077,-1.259)(-0.020,-1.290)(0.046,-1.317)(0.121,-1.336)(0.203,-1.346)(0.290,-1.345)(0.379,-1.333)(0.469,-1.310)(0.555,-1.275)(0.635,-1.231)(0.708,-1.178)(0.771,-1.118)(0.823,-1.055)(0.864,-0.990)(0.893,-0.926)(0.911,-0.865)(0.920,-0.810)(0.920,-0.762)(0.915,-0.721)(0.906,-0.690)(0.895,-0.667)(0.886,-0.653)(0.880,-0.646)(0.879,-0.645)(0.884,-0.648)(0.897,-0.653)(0.918,-0.657)(0.948,-0.658)(0.985,-0.654)(1.029,-0.642)(1.078,-0.622)(1.130,-0.591)(1.182,-0.548)(1.233,-0.494)(1.281,-0.430)(1.321,-0.355)(1.354,-0.273)(1.377,-0.184)(1.388,-0.093)(1.389,-0.000)};
+\node[dot]at(1.09,0){};\node[anchor=west]at(1.55,0){start, at rest};
+\draw[maparrow](20:1.75)arc[start angle=20,end angle=55,radius=1.75];
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the torque of the weight points into the page. Right: calculated path of the upper end of a small top, from above. It spins 25 times a second and is let go at $35\dg$ (dashed circle).}\label{fig:810top}
+\end{figure}
+
+What happens in the first moment, when you let go? The top really begins to fall. As it falls it is turned aside, rises again, and so on. This nodding is called \term{nutation}. With a fast spin it is small, and friction soon wipes it out. The formula gives the average motion.
+
+\begin{example}{A toy gyroscope}\label{ex:810toy}
+A toy gyroscope is a small disk of 50~g and radius 3.0~cm on a light axle. One end of the axle rests on a stand, 4.0~cm from the disk's center. The disk makes 3,000 turns a minute. How long does the axle take to go around once? What happens when friction has halved the spin?
+
+\solution
+\step{Angular momentum} $I_3=\frac12\cdot0.050\cdot0.030^2=2.25\cdot10^{-5}$~kg\,m$^2$, $\omega_s\approx314$~rad/s, so $L\approx7.07\cdot10^{-3}$~kg\,m$^2$/s.
+
+\step{Precession} $Mgd=0.050\cdot9.8\cdot0.040=0.0196$~N\,m, so $\Omega\approx2.77$~rad/s. One trip takes $\frac{2\pi}{2.77}\approx2.3$~s, while the disk turns 113 times. So $\Omega\ll\omega_s$ is fulfilled.
+
+\step{Half the spin} $\Omega$ is twice as large, and one trip takes 1.1~s. A toy that runs down goes around faster and faster, and finally the approximation fails and it falls.
+\end{example}
+
+\begin{mistake}
+Spin doesn't switch off gravity. The stand still carries the full weight $Mg$, and the torque is the same with and without spin. Only its effect differs, because it is added to an $\vc L$ that is already there.
+\end{mistake}
+
+The Earth is a top as well.\index{precession!of the Earth's axis} It bulges at the equator, and its axis is tilted by $23.4\dg$. The Moon and the Sun pull more strongly at the near side of the bulge than at the far side, and this torque tries to set the axis upright. Instead the axis goes around on a cone, once in about 25,800~years. In 3000~BC it pointed near the star Thuban. Problem~24 calculates the rate.
+
+\quickq{The toy gyroscope of Example~\ref{ex:810toy} is taken to the Moon, where $g$ is one sixth. How long does one trip around take there?}
+
+\section{Tumbling books}
+
+\keyidea{A free body can spin steadily about each of its three principal axes. About the axes with the largest and the smallest moment this is stable. About the middle one the smallest disturbance grows, and the body flips over.}
+
+Close a book with a rubber band and throw it up with a spin, about each of its axes in turn. Two of the throws look calm. In the third, about $\vc e_2$ of Figure~\ref{fig:810axes}, the book also makes a half twist. Gravity has no torque about the center of mass, so $\vc L$ is constant. But $\boldsymbol\omega$ needn't be. To follow it, use axes that turn with the body.
+
+\begin{theorem}{Euler's equations}\label{thm:810euler}\index{Euler's equations}
+Let $\omega_1,\omega_2,\omega_3$ and $\tau_1,\tau_2,\tau_3$ be the components of $\boldsymbol\omega$ and $\boldsymbol\tau$ along the principal axes, which turn with the body. Then
+\begin{align*}
+I_1\dot\omega_1&=(I_2-I_3)\,\omega_2\omega_3+\tau_1,\\
+I_2\dot\omega_2&=(I_3-I_1)\,\omega_3\omega_1+\tau_2,\\
+I_3\dot\omega_3&=(I_1-I_2)\,\omega_1\omega_2+\tau_3.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Differentiate $\vc L=\sum I_i\omega_i\vc e_i$ with the product rule. By Theorem~\ref{thm:810v}, $\dot{\vc e}_i=\boldsymbol\omega\times\vc e_i$, so
+\[\boldsymbol\tau=\dot{\vc L}=\sum I_i\dot\omega_i\vc e_i+\boldsymbol\omega\times\vc L.\]
+The first component of $\boldsymbol\omega\times\vc L$ is $\omega_2I_3\omega_3-\omega_3I_2\omega_2$. This gives the first line, and the others follow by moving each index on by one.
+\end{proof}
+
+If $\boldsymbol\tau=\vc0$, a steady spin about one principal axis solves the equations, since then all products are 0. But what does a small disturbance do?
+
+\begin{theorem}{Three axes, two of them stable}\label{thm:810mid}\index{intermediate axis theorem}\index{tennis racket theorem}
+A body with $I_1<I_2<I_3$ moves without outside torque. If it spins almost about $\vc e_1$ or almost about $\vc e_3$, the small other components of $\boldsymbol\omega$ stay small. If it spins with $\omega_0$ almost about $\vc e_2$, they grow at first like $e^{kt}$, with
+\[k=\omega_0\sqrt{\frac{(I_2-I_1)(I_3-I_2)}{I_1I_3}}.\]
+\end{theorem}
+\begin{proof}
+Spin about $\vc e_2$: let $\omega_1$ and $\omega_3$ be small. Then $\dot\omega_2$ contains their product and is negligible, so $\omega_2\approx\omega_0$ for some time. The other two equations are
+\[\dot\omega_1=-\frac{I_3-I_2}{I_1}\,\omega_0\,\omega_3,\qquad\dot\omega_3=-\frac{I_2-I_1}{I_3}\,\omega_0\,\omega_1.\]
+Differentiate the first and put in the second: $\ddot\omega_1=+k^2\omega_1$. Its solutions are sums of $e^{kt}$ and $e^{-kt}$, and only a very special start avoids the growing part.
+
+Spin about $\vc e_3$: the same steps give $\ddot\omega_1=-\frac{(I_3-I_1)(I_3-I_2)}{I_1I_2}\omega_0^2\,\omega_1$. The factor is negative, so $\omega_1$ oscillates and stays small. The same is true for $\vc e_1$. (Problem~23 proves this without neglecting anything.)
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,width=125mm,height=44mm,axis x line=bottom,axis y line=left,xmin=0,xmax=2.5,ymin=-1.35,ymax=1.45,xtick={0.5,1,1.5,2},ytick={-1,0,1},xlabel={$t$ in s},ylabel={component along the spin axis, divided by $\omega_0$},every axis y label/.style={at={(axis description cs:0.01,1.0)},anchor=south west}]
+\addplot[other,densely dashed,smooth]coordinates{(0.00,1.000)(0.10,0.997)(0.20,0.997)(0.30,1.000)(0.40,1.001)(0.50,0.998)(0.60,0.996)(0.70,0.999)(0.80,1.001)(0.90,0.999)(1.00,0.997)(1.10,0.998)(1.20,1.001)(1.30,1.001)(1.40,0.998)(1.50,0.997)(1.60,0.999)(1.70,1.001)(1.80,0.999)(1.90,0.996)(2.00,0.998)(2.10,1.001)(2.20,1.000)(2.30,0.997)(2.40,0.997)};
+\addplot[main,line width=1.3pt,smooth]coordinates{(0.00,1.000)(0.04,1.001)(0.08,1.001)(0.12,1.001)(0.16,1.001)(0.20,1.000)(0.24,0.998)(0.28,0.995)(0.32,0.989)(0.36,0.979)(0.40,0.962)(0.44,0.932)(0.48,0.882)(0.52,0.800)(0.56,0.673)(0.60,0.488)(0.64,0.246)(0.68,-0.031)(0.72,-0.304)(0.76,-0.534)(0.80,-0.706)(0.84,-0.822)(0.88,-0.896)(0.92,-0.940)(0.96,-0.966)(1.00,-0.982)(1.04,-0.991)(1.08,-0.996)(1.12,-0.999)(1.16,-1.000)(1.20,-1.001)(1.24,-1.001)(1.28,-1.001)(1.32,-1.001)(1.36,-1.000)(1.40,-0.998)(1.44,-0.994)(1.48,-0.988)(1.52,-0.978)(1.56,-0.960)(1.60,-0.928)(1.64,-0.876)(1.68,-0.790)(1.72,-0.658)(1.76,-0.467)(1.80,-0.220)(1.84,0.058)(1.88,0.328)(1.92,0.553)(1.96,0.719)(2.00,0.831)(2.04,0.901)(2.08,0.943)(2.12,0.968)(2.16,0.983)(2.20,0.991)(2.24,0.996)(2.28,0.999)(2.32,1.000)(2.36,1.001)(2.40,1.001)};
+\node[fill=white,inner sep=1.5pt]at(axis cs:1.27,-0.5){spin about $\vc e_2$: flips};
+\node[anchor=north,fill=white,inner sep=1.5pt]at(axis cs:1.27,0.8){spin about $\vc e_1$ or $\vc e_3$};
+\end{axis}
+\end{tikzpicture}
+\caption{The book of Example~\ref{ex:810diag}, spun twice a second. In each throw the two other components of $\boldsymbol\omega$ start at 5\% of $\omega_0$. (Euler's equations, solved by computer.)}\label{fig:810flip}
+\end{figure}
+
+\begin{example}{How fast does the book flip}\label{ex:810flip}
+The book of Example~\ref{ex:810diag} is thrown with 2.0 turns a second about $\vc e_2$. How high must you throw it to see one flip?
+
+\solution
+\step{Growth} With $\omega_0=4\pi$~rad/s, Theorem~\ref{thm:810mid} gives $k\approx0.558\,\omega_0\approx7.0$~s$^{-1}$. The disturbance doubles in each 0.1~s, since $e^{0.70}\approx2.0$. So even a careful throw hardly helps.
+
+\step{Time for one flip} With a disturbance of 5\%, Figure~\ref{fig:810flip} shows that $\omega_2$ passes 0 after about 0.68~s, and at 1.0~s the flip is complete. The time in the air is $2\sqrt{2h/g}$ for a throw of the height $h$, so you need $h\approx1.2$~m.
+\end{example}
+
+The cosmonaut Vladimir Dzhanibekov showed the effect in orbit in 1985 with a T-shaped nut. Nothing pushes it: $\vc L$ stays constant, and the \emph{body} turns over relative to $\vc L$. If $I_1=I_2$, the motion is simpler.
+
+\begin{property}{Free symmetric top}\label{prop:810free}\index{precession!without torque}
+A body with $I_1=I_2$ moves without outside torque. Then $\omega_3$ is constant. Seen from outside, its axis $\vc e_3$ goes around the fixed direction of $\vc L$ at a constant angle, with the rate $\frac L{I_1}$. Seen from the body, $\boldsymbol\omega$ goes around $\vc e_3$ with the rate $\frac{I_3-I_1}{I_1}\,\omega_3$.
+\end{property}
+\begin{proof}
+The third of Euler's equations says $\dot\omega_3=0$. From $\vc L=I_1\boldsymbol\omega+(I_3-I_1)\omega_3\vc e_3$ follows $\dot{\vc e}_3=\boldsymbol\omega\times\vc e_3=\frac{\vc L}{I_1}\times\vc e_3$, since $\vc e_3\times\vc e_3=\vc0$. So $\vc e_3$ turns about $\vc L$. With $\lambda=\frac{I_3-I_1}{I_1}\omega_3$ the first two equations are $\dot\omega_1=-\lambda\omega_2$ and $\dot\omega_2=\lambda\omega_1$, and $\omega_1=A\cos\lambda t$, $\omega_2=A\sin\lambda t$ solves them.
+\end{proof}
+
+For the Earth $\frac{I_3-I_1}{I_1}\approx\frac1{304}$. So the axis of rotation should wander around the pole of the Earth's shape once in about 304~days. Euler predicted this in 1765. In 1891 Seth Chandler found the motion: the pole moves by up to about 9~m, but one trip takes 433~days. This \term{Chandler wobble} is slower because the Earth isn't rigid.
+
+A real body also loses energy when it bends. $\vc L$ stays constant, and for a spin about one axis $K=\frac{L^2}{2I}$. This is least for the largest $I$. So in the end every free body that can lose energy spins about the axis with the \emph{largest} moment. The first American satellite, Explorer~1, showed this in 1958. It was a tube of 2.03~m by 15~cm, spun about its long axis. Its flexible parts took energy out of the motion, and the axis began to precess (Problem~16).
+
+\quickq{You throw a tennis racket so that it turns about an axis that lies in the plane of the strings and is perpendicular to the handle. Do you expect a flip?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{112mm}@{}}\toprule
+Idea & What it says\\\midrule
+rotation as a vector & $\vc v=\boldsymbol\omega\times\vc r$, and $\dot{\vc b}=\boldsymbol\omega\times\vc b$ for every arrow fixed in the body. Angular velocities add, finite turns don't.\\[3pt]
+inertia tensor & A symmetric table of nine sums turns $\boldsymbol\omega$ into $\vc L$. $K=\frac12\boldsymbol\omega\cdot\vc L$. A product of inertia means shaking bearings.\\[3pt]
+principal axes & Every body has three, perpendicular to each other. $L_i=I_i\omega_i$. Axes of symmetry are among them.\\[3pt]
+gyroscope & $\dot{\vc L}=\boldsymbol\tau$. To turn a fast wheel: $\boldsymbol\tau\approx\boldsymbol\Omega\times\vc L$, at right angles to what you expect.\\[3pt]
+precession & Fast top: $\Omega\approx\frac{Mgd}{I_3\omega_s}$, for every tilt.\\[3pt]
+free body & Euler's equations. Spin is stable about the axes of the largest and smallest $I$, unstable about the middle one.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A body turns about an axis through the origin with $\boldsymbol\omega=(2,-1,2)$~rad/s.
+\begin{parts}\item How fast does it turn, and which of its points are at rest? \item Find the velocity and the speed of the point $(1,2,3)$ (in meters). \item How far is this point from the axis?\end{parts}\end{problem}
+
+\begin{problem}The Earth turns once in 23.93~h relative to the stars. Its radius is 6,371~km.
+\begin{parts}\item Find $\omega$. Where does $\boldsymbol\omega$ point? \item At the latitude $40\dg$ north, split $\boldsymbol\omega$ into a vertical part and a horizontal one. Which way does the horizontal part point? \item How fast does a town at this latitude move because of the rotation?\end{parts}\end{problem}
+
+\begin{problem}A die lies in front of you. 1 is on top, 2 faces you, 3 is on the right. Opposite faces add up to 7. The $x$-axis points to the right, the $y$-axis away from you, the $z$-axis up. All turns are by $90\dg$ and follow the right-hand rule.
+\begin{parts}\item Turn it first about $x$ and then about $z$. Which numbers are on top, in front and on the right? \item Start again and use the other order.\end{parts}\end{problem}
+
+\begin{problem}Two balls of 2.0~kg sit at $(0.30,0.40,0)$ and $(-0.30,-0.40,0)$ (in meters) on a light rod.
+\begin{parts}\item Write down the inertia tensor at the origin. \item Find $\vc L$ and $K$ for $\boldsymbol\omega=(10,0,0)$~rad/s, and the angle between the two arrows. \item Check $K$ with the speeds of the balls. \item What are the principal axes, and what are the moments about them?\end{parts}\end{problem}
+
+\begin{problem}A phone is a uniform block of 190~g, $150\times72\times8$~mm.
+\begin{parts}\item Find its three principal moments of inertia. \item About which axis is a free spin unstable? Describe the axis in words. \item Show for a \emph{thin} plate $a\times b$ with $a>b$ that the middle moment always belongs to an axis in the plate, parallel to the shorter side.\end{parts}\end{problem}
+
+\begin{problem}Seen from the rider, the $x$-axis points to the right, the $y$-axis forward and the $z$-axis up.
+\begin{parts}\item Which direction has the angular momentum of the front wheel of a bicycle that rides forward? \item The bicycle begins to lean over to the right. Which direction has the torque on the wheel that does this? \item Show that the wheel begins to turn to the right by itself. How does this help the rider?\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item For every rigid body there is an axis through its center of mass for which $\vc L$ is parallel to $\boldsymbol\omega$. \item If no torque acts on a body, its angular velocity vector is constant. \item A cube has a larger moment of inertia about its space diagonal than about an axis through the centers of two faces. \item If a top spins twice as fast, its axis precesses twice as fast. \item Two rotations at the same time, given by $\boldsymbol\omega$ and $\boldsymbol\omega'$, are the same as one rotation with $\boldsymbol\omega+\boldsymbol\omega'$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}The stone of Example~\ref{ex:810mill} has the mass $m$ and the radius $r$, and its axle has the length $R$. It is a solid disk.
+\begin{parts}\item Which component of its angular momentum about the joint changes its direction? Show that it has the size $\frac12mrR\,\Omega$. \item The axle is light, and the floor pushes only vertically. It supplies the torque with an additional force. Show that the stone presses on the floor with $mg+\frac12mr\Omega^2$. \item By how many percent does the force grow in the example? How many turns a second would double it?\end{parts}\end{problem}
+
+\begin{problem}The blade of a circular saw is a disk of 1.2~kg and radius 15~cm. It is badly mounted, so that the line perpendicular to the blade makes an angle of $1.0\dg$ with the shaft. The saw makes 3,000 turns a minute.
+\begin{parts}\item Split $\boldsymbol\omega$ along the principal axes of the blade. Find the direction of $\vc L$: which angle does it make with the line perpendicular to the blade? \item Find the torque that the bearings supply, and say how its direction changes.\end{parts}\end{problem}
+
+\begin{problem}A uniform cube of mass $M$ and edge $a$ lies along the positive $x,y,z$-axes, with one corner at the origin.
+\begin{parts}\item Show that its inertia tensor at this corner has $\frac23Ma^2$ on the diagonal and $-\frac14Ma^2$ everywhere else. (For $I_{12}$ cut the cube into thin rods parallel to the $z$-axis.) \item The cube turns with $\omega$ about the edge on the $x$-axis. Find $\vc L$. \item Show that the space diagonal through the corner is a principal axis, and find the moment about it. Compare with the moment $\frac16Ma^2$ of the cube about axes through its center.\end{parts}\end{problem}
+
+\begin{problem}A satellite has the moment of inertia 500~kg\,m$^2$ about each axis through its center of mass. Inside are small wheels with motors, each with 0.050~kg\,m$^2$. At first nothing turns.
+\begin{parts}\item The satellite is to turn by $30\dg$ within 60~s, at constant speed. How fast must one wheel turn, and in which sense? \item Why are three wheels needed, and why do many satellites carry a fourth? \item Sunlight gives a constant torque of $1.0\cdot10^{-4}$~N\,m. How fast is a wheel after a day, if it alone keeps the satellite from turning? Why can this not go on forever, and what helps?\end{parts}\end{problem}
+
+\begin{problem}The turning part of a jet engine has the moment of inertia 20~kg\,m$^2$ and makes 10,000 turns a minute, clockwise if you look forward from behind. The airplane flies a level turn to the left at $3.0\dg$ a second.
+\begin{parts}\item Find the size and the direction of the torque on the engine. \item Does the engine push the nose of the airplane up or down?\end{parts}\end{problem}
+
+\begin{problem}A top of 100~g can be treated as a disk with the radius 2.5~cm and its center 3.0~cm above the tip. How long does its axis take to go around once if the top makes
+\begin{parts}\item 40 turns a second, \item 20 turns a second, \item 40 turns a second on the Moon, where $g=1.62$~m/s$^2$?\end{parts}\end{problem}
+
+\begin{problem}The Earth has the mass $5.972\cdot10^{24}$~kg, the equatorial radius $R=6{,}378$~km and the moment of inertia $0.3308\,MR^2$. Its axis is tilted by $23.44\dg$ and goes around once in 25,772~years. A day relative to the stars has 86,164~s, and a year 365.25 days of 86,400~s.
+\begin{parts}\item Find the angular momentum of the rotation. \item Which torque do the Sun and the Moon exert together, on average? \item By which angle does the axis go around in a century? What does this mean for the position of the pole among the stars?\end{parts}\end{problem}
+
+\begin{problem}(Spirals and plates.) A flat plate and an American football are thrown with a fast spin $\omega_3$ about their axis of symmetry, but the axis wobbles a little. Then $\vc L$ is almost parallel to the axis.
+\begin{parts}\item Use Property~\ref{prop:810free} to show that the axis goes around about $\frac{I_3}{I_1}\cdot\frac{\omega_3}{2\pi}$ times a second. \item How often does a plate wobble during one turn? Treat it as a flat disk. \item Take $\frac{I_3}{I_1}\approx0.6$ for a football. It spins 10 times a second. How often does it wobble in a second?\end{parts}\end{problem}
+
+\begin{problem}Treat Explorer~1 as a uniform cylinder of 14.0~kg with the length 2.03~m and the radius 7.6~cm. It was spun with 750 turns a minute about its long axis.
+\begin{parts}\item Find $I_3$ (long axis) and $I_1$, and the kinetic energy at the start. \item It loses energy but not angular momentum. In the end it spins about an axis across the tube. How many turns a minute are left? \item What fraction of the kinetic energy is left? Where is the rest?\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item Show with Euler's equations that a body turns steadily, with constant $\omega_1,\omega_2,\omega_3$, only if a torque $\boldsymbol\tau=\boldsymbol\omega\times\vc L$ acts on it. \item Find the size of this torque for the book in Example~\ref{ex:810diag}. Which direction has it? Do the forces of the axle increase or decrease the kinetic energy? \item The book is replaced by a square one. Which torque does it need?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(With a phone, over a bed.) Put the phone in a soft case and start an app that records the rotation sensor, such as phyphox. Throw it up with a spin of one or two turns a second, about each of the three axes.
+\begin{parts}\item Compare the recorded $\omega_x,\omega_y,\omega_z$ with Figure~\ref{fig:810flip}. During which time was the phone free? \item Use the moments from Problem~5 to calculate $K$ and $|\vc L|$ at a few moments of the flight. Which of the two should be constant, and how well is it? \item Try to throw so exactly that it doesn't flip.\end{parts}\end{problem}
+
+\begin{problem}Ask a friend to hold the front wheel of a bicycle by the two ends of the axle and to spin it fast. (Keep fingers, hair and sleeves away from the spokes.)
+\begin{parts}\item Predict with $\dot{\vc L}=\boldsymbol\tau$ what happens if one end of the axle is let go and the other hangs on a string. Which force carries the weight of the wheel? Then try it. \item Sit on a chair that turns easily, with the spinning wheel in your hands and the axle vertical, and turn the wheel upside down. What happens to you, and why?\end{parts}\end{problem}
+
+\begin{problem}(Python or a spreadsheet.) Take the book of Example~\ref{ex:810diag} with $I_1=0.002235$, $I_2=0.0043875$, $I_3=0.0064875$~kg\,m$^2$. Let it start with $\omega_2=12.57$~rad/s and $\omega_1=\omega_3=\varepsilon\,\omega_2$. Solve Euler's equations in steps of $\Delta t=0.0001$~s: calculate all three $\dot\omega_i$ and then change each $\omega_i$ by $\dot\omega_i\,\Delta t$.
+\begin{parts}\item Find the time $t_1$ when $\omega_2$ first passes 0, for $\varepsilon=0.1$, 0.01 and 0.001. \item By how much does $t_1$ grow each time? Explain this with $e^{kt}$. \item Start with $\omega_3=-\omega_1\sqrt{\frac{I_1(I_2-I_1)}{I_3(I_3-I_2)}}$ and small $\omega_1$, and then with the plus sign. What is special?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(The top without approximation.) A symmetric top precesses steadily with $\boldsymbol\omega=\Omega\,\vc k+s\,\vc e_3$, at the constant angle $\theta$ between $\vc k$ (up) and $\vc e_3$. $I_3$ belongs to its axis, $I_1$ to the axes through the tip perpendicular to it. Let $\omega_3=s+\Omega\cos\theta$.
+\begin{parts}\item Show that $\vc L=I_1\Omega\,\vc k+(I_3\omega_3-I_1\Omega\cos\theta)\,\vc e_3$. \item Conclude from $\dot{\vc L}=\boldsymbol\tau$ that $I_3\omega_3\Omega-I_1\Omega^2\cos\theta=Mgd$ for $0<\theta<180\dg$. \item Show that a top with $\theta<90\dg$ can precess steadily only if $\omega_3^2\ge\frac{4I_1Mgd\cos\theta}{I_3^2}$, and that there are then two rates $\Omega$ (in the case of equality one). What do they become for a very fast spin? \item For the top of Problem~13, find both rates at $\theta=30\dg$ and $\omega_3=2\pi\cdot40$~rad/s, and the least spin at which it can still stand almost upright.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Turns in space.) Let $A$ be the turn by $90\dg$ about the $x$-axis and $B$ the one about the $z$-axis, both by the right-hand rule. They send the point $(x,y,z)$ to $(x,-z,y)$ and to $(-y,x,z)$.
+\begin{parts}\item Where does the point $(x,y,z)$ go if you do first $A$ and then $B$? Which points stay where they are? Show that the result is a turn by $120\dg$, and give its axis. \item Do the same for first $B$ and then $A$. \item A turn by a small angle $\alpha$ about the unit vector $\vc n$ sends $\vc r$ to about $\vc r+\alpha\,\vc n\times\vc r$. Turn by $\alpha$ about $x$ and then by $\beta$ about $y$, and compare with the other order. Show that the two results differ by about $\alpha\beta\,\vc k\times\vc r$, so that the difference is a turn about the \emph{third} axis.\end{parts}\end{starproblem}
+
+\begin{starproblem}(The flip exactly.) A free body has $I_1<I_2<I_3$.
+\begin{parts}\item Show from Euler's equations that $2K=\sum I_i\omega_i^2$ and $L^2=\sum I_i^2\omega_i^2$ are constant. \item Write $2KI_3-L^2$ with $\omega_1$ and $\omega_2$ only. Conclude that a body that spins almost about $\vc e_3$ does so forever. Do the same for $\vc e_1$. Why does this argument fail for $\vc e_2$? \item Now let $L^2=2KI_2$ exactly. Show that $\dot\omega_2=\pm\frac k{\omega_0}(\omega_0^2-\omega_2^2)$ with $\omega_0=\sqrt{\frac{2K}{I_2}}$ and the $k$ of Theorem~\ref{thm:810mid}. \item Solve this with $\omega_2(0)=0$ and describe the whole motion, from the distant past to the distant future.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Why the pole star changes.) The Sun has the mass $m$ and is in the direction of the unit vector $\vc s$ at the distance $D$. To first order in $\frac rD$, its pull on a piece $\mu$ of the Earth at $\vc r$ from the center exceeds its pull at the center by $\frac{Gm\mu}{D^3}\bigl(3(\vc s\cdot\vc r)\,\vc s-\vc r\bigr)$. (With $\vc s=\vc i$ this is the tidal field $\frac{Gm}{D^3}(2x,-y,-z)$ of Chapter~8.) Let $I_3$ be the Earth's moment about its axis $\vc e_3$, and $I_1$ the one about axes in the plane of the equator.
+\begin{parts}\item Take $\vc s=(\cos\delta,0,\sin\delta)$ in the principal axes. Show that the torque on the Earth is $\frac{3Gm}{D^3}(I_3-I_1)(\vc s\cdot\vc e_3)(\vc s\times\vc e_3)$, with the size $\frac{3Gm}{D^3}(I_3-I_1)\sin\delta\cos\delta$. \item In a year the Sun runs around in the plane of the Earth's orbit, which is tilted by $\varepsilon$ to the equator: $\vc s=(\cos\lambda,\sin\lambda\cos\varepsilon,\sin\lambda\sin\varepsilon)$. Average the torque over $\lambda$. \item Show that the axis precesses with the rate $\Omega=\frac32\cdot\frac{Gm}{D^3\omega}\cdot\frac{I_3-I_1}{I_3}\cos\varepsilon$. Use $\frac{Gm}{D^3}=\left(\frac{2\pi}{1\text{ year}}\right)^2$ (Kepler), $\omega=7.292\cdot10^{-5}$~rad/s, $\varepsilon=23.44\dg$ and the measured value $\frac{I_3-I_1}{I_3}=0.003274$. How many years would one trip take with the Sun alone? \item The Moon moves in nearly the same plane, and its $\frac m{D^3}$ is 2.18 times that of the Sun. How long does one trip take with both?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A compass without a magnet.)\index{gyrocompass} The axis of a gyroscope is held horizontal by a mechanism, but it can turn freely about the vertical. $I_3$ is the moment about its axis and $I_1$ the one across it. The wheel spins with $\omega_s$, and its spin arrow has the angle $\alpha$ to the north, counted toward the west. At the latitude $\varphi$ the ground turns with the Earth's $\boldsymbol\omega$, which has the vertical part $\omega\sin\varphi$ and the part $\omega\cos\varphi$ to the north.
+\begin{parts}\item The mechanism carries the axis along with the ground. Show with Theorem~\ref{thm:810gyro} that for the part $\omega\cos\varphi$ alone a \emph{vertical} torque of the size $I_3\omega_s\,\omega\cos\varphi\sin\alpha$ would be needed to keep $\alpha$ constant. \item No vertical torque is there. Conclude, without the terms with $\omega^2$, that
+\[I_1\ddot\alpha=-I_3\omega_s\,\omega\cos\varphi\,\sin\alpha.\]
+\item Compare with the pendulum of Chapter~6. In which direction does the axis come to rest if there is a little friction? Find the period of small oscillations for a disk with 20,000 turns a minute at the latitude $50\dg$. \item Why doesn't it work at the poles? Does it matter that the wheel turns with the spin arrow toward the south at the start?\end{parts}\end{starproblem}
+\countproblems

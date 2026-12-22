@@ -1,0 +1,475 @@
+\chapter{Work and Energy}
+
+\begin{opening}
+Can you predict motion from a drawing of hills?
+\end{opening}
+
+\bigpicture
+
+Yes, if the force on a body depends only on its place along a line. Then the force has a \emph{potential energy} $U(x)$, and the graph of $U$ looks like a landscape of hills and valleys. Draw a horizontal line at the height of the total energy $E$. The body can move only where the line lies above the landscape. The gap between them is the kinetic energy, so you can read off where the body is fast and where it must turn back. It is pushed down the slope, it can rest at the bottom of a valley, and near the bottom it oscillates with a frequency that follows from the shape of the valley. All this comes without solving Newton's equation.
+
+Volume~5, Chapter~5 treated constant forces and springs, and wrote $E_k$ and $E_p$ for the two kinds of energy. Here we write $K$ and $U$, as is usual in mechanics. The new tools are the integral and the derivative: work is the integral of the force, and force is minus the derivative of the potential energy.
+
+Some forces don't fit into the drawing. Engines, friction and drag raise or lower the line $E$, and their power says how fast.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[yshift=7mm]
+\fill[mbtint](0,0)--(0,1.5)..controls(0.9,1.5)and(1.2,0.5)..(2.4,0.4)--(2.4,0)--cycle;
+\draw[main](0,1.5)..controls(0.9,1.5)and(1.2,0.5)..(2.4,0.4)--(2.9,0.36);\draw[helper](2.4,0)--(2.4,0.4);
+\draw[-latex](-0.1,0)--(3.2,0)node[anchor=west]{$x$};\draw[-latex](0,-0.1)--(0,2.1)node[anchor=south]{$F$};
+\node[align=center]at(0.72,0.5){work};
+\node[anchor=north,align=center]at(1.5,-0.25){area $=W=\Delta K$};
+\end{scope}
+\draw[maparrow](3.75,1.5)--(4.75,1.5);\node[anchor=south]at(4.25,1.55){$F=-U'$};
+\begin{scope}[xshift=84mm,yscale=0.92]
+\draw[main,line width=1.2pt]plot[domain=-3.02:2.82,samples=80](\x,{0.16*(\x*\x-4)^2+0.25*\x+1});
+\draw[-latex](-3.3,0)--(3.6,0)node[anchor=west]{$x$};\draw[-latex](-3.3,0)--(-3.3,4.5)node[anchor=south]{$U$};
+\draw[other,line width=1pt](-2.806,2.7)--(-0.752,2.7);\draw[helper](-3.3,2.7)--(-2.806,2.7)(-0.752,2.7)--(3.3,2.7);\node[anchor=west]at(3.3,2.7){$E$};
+\draw[latex-latex](-1.9,0.56)--(-1.9,2.7);\node[anchor=west,inner sep=2pt]at(-1.88,1.55){$K$};
+\foreach\p in{-2.806,-0.752}{\fill[white](\p,2.7)circle(2pt);\draw[mbblue,line width=0.8pt](\p,2.7)circle(2pt);}
+\node[dot]at(-2.06,0.49){};\node[dot]at(1.94,1.49){};\node[dot]at(0.1,3.572){};
+\node[anchor=south]at(0.1,3.65){at rest, unstable};\node[anchor=north,inner sep=3pt]at(-1.95,0.46){stable};\node[anchor=north]at(1.94,1.45){stable};
+\node[anchor=south west,inner sep=1pt]at(-2.62,2.78){turns back};
+\end{scope}
+\end{tikzpicture}
+\caption{The area under a force is work (left). For a force that depends only on the place, one drawing of $U$ shows the whole motion (right). With this $E$ a body can't leave the left valley.}\label{fig:84map}
+\end{figure}
+
+\section{Work as an integral}
+
+\keyidea{If the force changes on the way, add up force times distance over many short pieces. The work is the integral of the part of the force that points along the path.}
+
+On a short piece $\Delta\vc r$ of the path the force is nearly constant, so its work is nearly $\vc F\cdot\Delta\vc r$. In the short time $\Delta t$ the body moves by $\Delta\vc r\approx\vc v\,\Delta t$. The sum over all pieces is a Riemann sum.
+
+\begin{definition}{Work along a path}\label{def:84work}\index{work!along a path}
+A body moves with the velocity $\vc v(t)$ from the time $t_1$ to $t_2$, and the force $\vc F$ acts on it. If both change continuously, the \term{work} done by the force is
+\[W=\int_{t_1}^{t_2}\vc F\cdot\vc v\,dt,\qquad\text{the limit of the sums }\sum\vc F\cdot\Delta\vc r.\]
+If the body moves on the $x$-axis from $a$ to $b$ and the force along the axis is a continuous function $F(x)$ of the place, this becomes
+\[W=\int_a^bF(x)\,dx.\]
+\end{definition}
+
+The second form follows from the first by the substitution $x=x(t)$, $dx=v\,dt$. So the work of such a force doesn't depend on how fast the body moves. A short way to write the first form is $W=\int\vc F\cdot d\vc r$. Volume~9, Chapter~9 calls it a line integral and calculates it without the time.
+
+Three simple cases: a constant force can be taken out of the integral, so $W=\vc F\cdot(\vc r_2-\vc r_1)$, whatever the path. A force of constant size $F$ that always points \emph{against} the motion does the work $-F$ times the length of the path. And a force perpendicular to the motion, such as the normal force of a fixed surface, does no work at all.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\fill[mbtint](0,-0.55)rectangle(8.2,0);\draw[mbblue](0,0)--(8.2,0);
+\draw[main,fill=black!10](-1.5,-0.55)rectangle(0,2.4);
+\draw[other](0,2.4)--(6,0.25);\draw[main,fill=white](0,2.4)circle(0.16);
+\draw[main,fill=mbmid](5.5,0.3)--(7.9,0.3)--(7.5,-0.2)--(5.9,-0.2)--cycle;
+\draw[-latex,line width=1.6pt,mbblue](6,0.25)--(4.2,0.895);\node[anchor=south west,inner sep=1pt]at(4.75,0.85){$T$};
+\draw[-latex,line width=1.2pt,black](5.5,0.13)--(3.8,0.13);\node[anchor=north,fill=mbtint,inner sep=1.5pt]at(4.6,-0.06){$T\cos\theta$};
+\draw[latex-latex](0,-0.8)--(6,-0.8)node[midway,anchor=north]{$x$};\draw[helper](6,-0.25)--(6,-0.85);
+\draw[latex-latex](0.35,0.02)--(0.35,2.1);\node[anchor=west,inner sep=2pt]at(0.38,1.0){3 m};
+\end{tikzpicture}
+\caption{The winch pulls with a constant force, but only the part along the water does work on the boat.}\label{fig:84winch}
+\end{figure}
+
+\begin{example}{A boat on a winch}\label{ex:84winch}
+A winch on a quay is 3~m above the bow of a boat and pulls its rope with the constant force $T=200$~N (Figure~\ref{fig:84winch}). How much work does the rope do on the boat while it comes from $x=6$~m to $x=2$~m?
+
+\solution
+\step{Force along the path} The rope is $\sqrt{x^2+9}$ long, so its horizontal part is $T\cos\theta=\frac{Tx}{\sqrt{x^2+9}}$. It points toward smaller $x$, so $F(x)=-\frac{Tx}{\sqrt{x^2+9}}$.
+
+\step{Integrate from 6 to 2}
+\[W=-\int_6^2\frac{Tx}{\sqrt{x^2+9}}\,dx=T\Bigl[\sqrt{x^2+9}\,\Bigr]_2^6=200\,(\sqrt{45}-\sqrt{13})\approx621\text{ J}.\]
+
+\checkit At its other end the rope moves straight into the winch, with the force $T$ over the length that disappears, $\sqrt{45}-\sqrt{13}\approx3.10$~m. That gives the same work.
+\end{example}
+
+\quickq{The force $F(x)=6x-x^2$ (in N, with $x$ in m) acts on a body that moves from $x=0$ to $x=3$. Find the work.}
+
+\section{Kinetic energy}
+
+\keyidea{The total work on a body equals the change of $\frac12mv^2$. This holds for every force and every path, because it is Newton's second law integrated along the path.}
+
+\begin{theorem}{Work and kinetic energy}\label{thm:84wk}\index{work-energy theorem}
+Let $K=\frac12mv^2$ be the \term{kinetic energy} of a body with the constant mass $m$. If $W_{\text{total}}$ is the work of all forces on the body between two moments, then
+\[W_{\text{total}}=K_2-K_1.\]
+\end{theorem}
+\begin{proof}
+Write $v^2=\vc v\cdot\vc v$ and use the product rule for dot products (Chapter~1):
+\[\frac{dK}{dt}=\frac m2\cdot2\,\vc v\cdot\frac{d\vc v}{dt}=m\vc a\cdot\vc v=\vc F_{\text{total}}\cdot\vc v.\]
+Integrate over the time. On the left you get $K_2-K_1$, and on the right the work.
+\end{proof}
+
+In Volume~5 this was shown for constant forces only. Here ``body'' means a body that we may treat as a point. For a system with moving parts see Chapters~5 and 6. The French engineer Gaspard-Gustave de Coriolis gave the word \emph{work} its present meaning in a book on machines of 1829. The name \emph{kinetic energy} came later.
+
+When does energy help? If the force is known as a function of the \emph{place}, one integral gives the speed at every place. You don't have to find $x(t)$ first.
+
+\begin{example}{An emergency ramp}\label{ex:84ramp}\index{runaway truck ramp}
+Beside long downhill roads there are beds of deep gravel for trucks whose brakes have failed. A truck of 20~tons enters a level bed at 25~m/s. It sinks in more and more, and the resisting force grows with the distance: $F=40{,}000+800x$ (in N, $x$ in m). How far does it go?
+
+\solution
+\step{Energy} $K_1=\frac12\cdot20{,}000\cdot25^2=6.25\cdot10^6$~J, and $K_2=0$.
+
+\step{Work} The force acts against the motion, so its work over the distance $d$ is $-\int_0^d(40{,}000+800x)\,dx=-(40{,}000d+400d^2)$.
+
+\step{Solve} $400d^2+40{,}000d=6.25\cdot10^6$, or $d^2+100d-15{,}625=0$. The positive solution is $d=-50+\sqrt{18{,}125}\approx85$~m.
+\end{example}
+
+\quickq{A body of 2~kg moves at 3~m/s. The total force then does the work 16~J. How fast is the body now?}
+
+\section{Potential energy}
+
+\keyidea{If the work of a force depends only on where the path begins and ends, the work can be stored. The force is minus the slope of the stored energy.}
+
+Lift a stone and put it back. Gravity has done no work in total. Slide a box across the floor and back, and friction has done negative work both ways. Only forces of the first kind have a potential energy.
+
+\begin{definition}{Conservative force}
+A force that depends only on the place is called \term[conservative force]{conservative} if its work between two points is the same for every path. This is the same as saying that its work on every closed path is 0.
+\end{definition}
+
+The two sentences agree: go from $A$ to $B$ on one path and back on another. The total is 0 exactly if both paths give the same work from $A$ to $B$.
+
+\begin{definition}{Potential energy on a line}\label{def:84pot}
+Let the force $F(x)$ on the $x$-axis be continuous and depend only on the place. Choose a point $x_0$. The \term{potential energy} is
+\[U(x)=-\int_{x_0}^xF(s)\,ds,\qquad\text{so that}\qquad F(x)=-U'(x).\]
+\end{definition}
+
+Another choice of $x_0$ adds a constant to $U$ and changes no force. $U$ is the work that you would do against the force to bring the body slowly from $x_0$ to $x$. For the weight $F=-mg$ it gives $mgx$, and for a spring with $F=-kx$ it gives $\frac12kx^2$.
+
+\begin{theorem}{Conservation of energy}\index{conservation of energy}\index{mechanical energy}
+If only forces with a potential energy do work on a body, then $E=K+U$ stays constant, where $U$ is the sum of their potential energies.
+\end{theorem}
+\begin{proof}
+On a line, $\dot E=m\dot x\ddot x+U'(x)\,\dot x=\dot x\,(m\ddot x-F)=0$ by Newton's second law. In general $U$ falls by the work done, and by Theorem~\ref{thm:84wk} $K$ grows by the same amount.
+\end{proof}
+
+\begin{property}{Which forces have a potential energy}\label{prop:84cons}\index{central force!potential energy}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item On a line: every continuous force that depends only on the place.
+\item In space: every constant force, such as the weight near the ground, with $U=mgy$ if $y$ is the height.
+\item In space: every force $\vc F=f(r)\,\vc e_r$ that points to or from a fixed center and has a size that depends only on the distance $r$. Then $U(r)=-\int f(r)\,dr$.
+\item Not friction and not drag, because they depend on the motion. In the plane or in space, also not every force that depends only on the place.
+\end{itemize}
+\end{property}
+\begin{proof}
+On a line, a body that goes back over a piece undoes the work done there, since $F(x)$ is the same both times. For the third line use $\vc v=\dot r\,\vc e_r+r\dot\theta\,\vc e_\theta$ (Chapter~1). So $\vc F\cdot\vc v=f(r)\,\dot r$, and the work is $\int f(r)\,dr$ between the first and the last distance. Motion around the center adds no work.
+\end{proof}
+
+The third line covers gravity between planets (Chapter~8) and the electric force of a charge. Volume~9, Chapter~9 tests other forces in space.
+
+\begin{example}{A force without a potential energy}\label{ex:84stir}
+Water that is stirred around in a tub pushes a small float with the force $\vc F=c\,(-y,x)$, where $c=2$~N/m and the origin is the center of the tub. How much work does it do in one round on a circle with the radius $r=0.5$~m?
+
+\solution
+\step{Force along the path} The force is perpendicular to $(x,y)$, so it points along the circle. Its size is $cr=1$~N everywhere on it.
+
+\step{Work} Force times path: $cr\cdot2\pi r=2\pi cr^2=2\cdot2\pi\cdot0.25\approx3.1$~J.
+
+The path is closed, and the work isn't 0. So this force has no potential energy, although it depends only on the place. The energy comes from whatever keeps the water turning.
+\end{example}
+
+\textbf{Real hills.} A bead slides on a smooth wire, or a roller coaster on its track. Measure the length $s$ along the track, and let $h(s)$ be the height. The normal force does no work, so $U(s)=mg\,h(s)$, and the force along the track is $-mg\,h'(s)$. So here the drawing of hills is the track itself, with $s$ as the horizontal axis. For a pendulum of the length $\ell$ it gives $U(s)=mg\ell\left(1-\cos\frac s\ell\right)$.
+
+\quickq{A body on a line has $U(x)=3x^2-x^3$ (in J, $x$ in m). Find the force at $x=1$~m. Where is the force 0?}
+
+\section{Reading an energy graph}
+
+\keyidea{Draw the line $E$ across the graph of $U$. The gap is the kinetic energy, the crossings are turning points, and the force is minus the slope. A valley with the curvature $U''$ acts like a spring with the constant $U''$.}
+
+\begin{method}{Reading the graph of $U$}\label{met:84read}\index{energy graph}\index{turning point}
+Only the force $F=-U'$ acts, and $E=\frac12mv^2+U(x)$.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \textbf{Where?} Only where $U(x)\le E$, because $K$ can't be negative. A hill higher than $E$ is a wall.
+\item \textbf{How fast?} $v=\sqrt{\frac2m\,(E-U(x))}$, fastest above the lowest point that it reaches.
+\item \textbf{Turning points}: places with $U(x)=E$. There $v=0$, and if $U'(x)\ne0$ the body turns back.
+\item \textbf{Which way is it pushed?} Downhill on the graph, with the force $-U'(x)$.
+\item \textbf{Equilibrium}: places with $U'(x)=0$.
+\end{itemize}
+\end{method}
+
+An \term[equilibrium!stable or unstable]{equilibrium} is \emph{stable} if the body stays near it after every push that is small enough. Otherwise it is \emph{unstable}. At a strict minimum of $U$ it is stable, because with a little more energy the body is caught between two close walls.
+
+\begin{property}{Small oscillations}\label{prop:84small}\index{small oscillations}
+Let $U'(x_0)=0$, and let $U''$ be continuous.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If $U''(x_0)>0$, the equilibrium is stable. Small oscillations around it have nearly the angular frequency
+\[\omega=\sqrt{\frac{U''(x_0)}m},\qquad\text{so the period is about }T=\frac{2\pi}\omega.\]
+The smaller the amplitude, the better this is.
+\item If $U''(x_0)<0$, the equilibrium is unstable.
+\item If $U''(x_0)=0$, this test says nothing. Look at the graph.
+\end{itemize}
+\end{property}
+\begin{proof}
+By Taylor's formula $U(x)\approx U(x_0)+\frac12U''(x_0)\,(x-x_0)^2$ near $x_0$, since the linear term is 0. That is the energy of a spring with $k=U''(x_0)$, and a spring has $\omega=\sqrt{\frac km}$ (Chapter~3). On a hilltop the force $-U''(x_0)\,(x-x_0)$ pushes \emph{away} from $x_0$.
+\end{proof}
+
+The bottom of nearly every valley looks like a parabola if you zoom in. That is why springs are everywhere in physics, and Chapter~9 is about them.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=8.0cm,height=5.4cm,xmin=-1.8,xmax=1.8,ymin=-1.25,ymax=1.3,xtick={-1,1},ytick={-1,1},xlabel={$x$ (m)},ylabel={$U$ (J)},yticklabel style={fill=white,inner sep=1pt},clip=true]
+\addplot[main,line width=1.2pt,domain=-1.62:1.62]{x^4-2*x^2};
+\addplot[black,semithick]coordinates{(0.447,-0.36)(1.342,-0.36)};\addplot[black,semithick]coordinates{(-1.483,0.44)(1.483,0.44)};
+\node[anchor=west,font=\small,fill=white,inner sep=1pt]at(axis cs:1.46,-0.36){$E_1$};\node[anchor=south,font=\small,fill=white,inner sep=1pt]at(axis cs:0.72,0.5){$E_2$};
+\draw[latex-latex](axis cs:1,-0.98)--(axis cs:1,-0.37);\node[anchor=west,font=\small,inner sep=1pt]at(axis cs:1.02,-0.6){$K$};
+\foreach\x/\y in{0.447/-0.36,1.342/-0.36,-1.483/0.44,1.483/0.44}{\edef\tmp{\noexpand\node[circle,draw=mbblue,fill=white,inner sep=0pt,minimum size=1.5mm]at(axis cs:\x,\y){};}\tmp}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7.0cm,height=5.4cm,xmin=0.05,xmax=0.36,ymin=0,ymax=11,xtick={0.2,0.3},ytick={2,4,6,8,10},xlabel={$r$ (nm)},ylabel={$U$ ($10^{-19}$ J)},every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south west,xshift=-8mm},clip=true]
+\addplot[main,line width=1.2pt,domain=0.081:0.35,samples=140]{7.4*(1-exp(-18.68*(x-0.1275)))^2};
+\addplot[helper,domain=0.0893:0.1657,samples=40]{25.8*(x-0.1275)^2*100};
+\addplot[helper]coordinates{(0.05,7.4)(0.35,7.4)};
+\node[anchor=south,font=\small,fill=white,inner sep=1pt]at(axis cs:0.27,7.6){free};\node[anchor=west,font=\small]at(axis cs:0.21,3.2){bound};\draw(axis cs:0.1275,0)--(axis cs:0.1275,-0.4);\node[anchor=north,font=\small,inner sep=1pt]at(axis cs:0.1275,-0.45){$r_0$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the two valleys of Example~\ref{ex:84double}, with two energies. Right: the energy of an H atom at the distance $r$ from a Cl atom, with the parabola that fits its valley (dashed).}\label{fig:84double}
+\end{figure}
+
+\begin{example}{Two valleys}\label{ex:84double}
+A body of 2~kg on a line has $U(x)=x^4-2x^2$ (in J, $x$ in m; Figure~\ref{fig:84double}, left). Describe its motion near $x=1$, for $E_1=-0.36$~J and for $E_2=0.44$~J.
+
+\solution
+\step{Equilibria} $U'(x)=4x^3-4x=0$ at $x=0$ and $x=\pm1$. With $U''(x)=12x^2-4$ we get $U''(0)=-4$, unstable, and $U''(\pm1)=8$, stable.
+
+\step{Small oscillations} $\omega=\sqrt{\frac82}=2$~s$^{-1}$, so $T\approx\pi\approx3.1$~s.
+
+\step{Turning points} $x^4-2x^2=E$ gives $x^2=1\pm\sqrt{1+E}$. For $E_1$ this is $x^2=0.2$ or $1.8$. A body in the right valley moves between $0.45$ and $1.34$~m, and is fastest at $x=1$ with $\frac12\cdot2v^2=-0.36-(-1)$, so $v=0.8$~m/s.
+
+\step{Over the hill} For $E_2$ only $x^2=2.2$ is possible. The body swings through both valleys between $-1.48$ and $1.48$~m, and passes the hilltop with $v=\sqrt{0.44}\approx0.66$~m/s.
+\end{example}
+
+\begin{example}{How fast does a molecule vibrate?}\label{ex:84hcl}\index{molecule!vibration}
+The energy of the bond in hydrogen chloride is described well by
+\[U(r)=D\left(1-e^{-a(r-r_0)}\right)^2,\]
+the \term{Morse potential}, with $r_0=0.127$~nm, $D=7.40\cdot10^{-19}$~J and $a=1.87\cdot10^{10}$~m$^{-1}$. Find the frequency with which the H atom ($m=1.67\cdot10^{-27}$~kg) vibrates. The Cl atom is about 35~times heavier, so let it rest. What does $D$ mean?
+
+\solution
+\step{Curvature} Near $r_0$ we have $1-e^{-a(r-r_0)}\approx a(r-r_0)$, so $U\approx Da^2(r-r_0)^2$ and $U''(r_0)=2Da^2\approx518$~N/m. A spring like this gets 1~cm longer for each 5~N.
+
+\step{Frequency} $\omega=\sqrt{\frac{518}{1.67\cdot10^{-27}}}\approx5.57\cdot10^{14}$~s$^{-1}$, and $f=\frac\omega{2\pi}\approx8.9\cdot10^{13}$~Hz.
+
+\step{Meaning of $D$} For $r\to\infty$ the energy goes to $D$. With $E<D$ the atoms stay bound, and with $E\ge D$ they can fly apart.
+
+\checkit The value from measured spectra, for small vibrations, is $8.97\cdot10^{13}$~Hz, in the infrared. Most of the missing 1\% is the motion of the Cl atom (Chapter~5, Problem~24). Our calculation used the rules of Newton's mechanics. The energies that the molecule can really have come from quantum physics (Volume~18, Chapter~8).
+\end{example}
+
+The graph also contains the time. Solve $\frac12m\dot x^2=E-U(x)$ for $\dot x$, separate the variables (Chapter~3), and integrate.
+
+\begin{property}{Time from the energy graph}\label{prop:84time}\index{period!from the energy}
+If a body moves from $x_1$ to $x_2>x_1$ without turning, and $U<E$ in between, this takes the time
+\[t=\int_{x_1}^{x_2}\frac{dx}{\sqrt{\frac2m\bigl(E-U(x)\bigr)}}.\]
+Between two turning points the period is $T=2t$.
+\end{property}
+
+At a turning point the integrand is infinite. If $U'\ne0$ there, it grows only like $\frac1{\sqrt u}$ with the distance $u$ from the point, and the integral converges (Volume~7, Chapter~13). If the turning point is a hilltop with $U'=0$, the integral diverges: with exactly this energy the body creeps toward the top and never arrives (Problem~21).
+
+For a spring $E=\frac12kA^2$, and the integral can be done:
+\[T=2\sqrt{\frac mk}\int_{-A}^A\frac{dx}{\sqrt{A^2-x^2}}=2\sqrt{\frac mk}\left[\arcsin\frac xA\right]_{-A}^A=2\pi\sqrt{\frac mk}.\]
+The amplitude has canceled. For most other valleys it doesn't. In Example~\ref{ex:84double} a numerical integration for $E_1$ gives $T\approx3.8$~s, clearly more than the 3.1~s of small oscillations.
+
+\begin{mistake}
+The \emph{height} of the graph isn't the force. The force is minus the \emph{slope}. At a hilltop and at the bottom of a valley the force is 0, and at a place with $U=0$ it can be large. A turning point isn't an equilibrium either: the speed is 0 there, but the force pushes the body back.
+\end{mistake}
+
+\quickq{A body of 0.5~kg has $U(x)=x^2-6x$ (in J, $x$ in m). Where is its equilibrium, and what is the period of its oscillations?}
+
+\section{Power}
+
+\keyidea{The power of a force is $\vc F\cdot\vc v$. With a given power a fast body gets only a small force, and pushing air aside takes a power that grows with the cube of the speed.}
+
+\begin{definition}{Power}
+The \term{power} of a force is the rate at which it does work,
+\[P=\frac{dW}{dt}=\vc F\cdot\vc v.\]
+The power of all forces together is $\frac{dK}{dt}$.
+\end{definition}
+
+Suppose that an engine gives the constant power $P$ to a body that starts from rest, without resistance. Then $\frac12mv^2=Pt$, so $v=\sqrt{\frac{2Pt}m}$. The force $\frac Pv$ would be infinite at the start. In reality the tires limit it.
+
+\begin{example}{From 0 to 100}\label{ex:84car}
+An electric car of 1,800~kg has 150~kW at the wheels, and its tires can push with at most 9,000~N. How long does it need from 0 to 100~km/h (27.8~m/s), without drag?
+
+\solution
+\step{Where the limit changes} The full power needs $F=\frac Pv\le9{,}000$~N, so $v\ge\frac{150{,}000}{9{,}000}\approx16.7$~m/s.
+
+\step{Constant force} Up to there $a=\frac{9{,}000}{1{,}800}=5$~m/s$^2$, and it takes $\frac{16.7}5\approx3.33$~s.
+
+\step{Constant power} From there the engine must supply $\Delta K=\frac{1{,}800}2(27.8^2-16.7^2)\approx444{,}000$~J, which takes $\frac{444{,}000}{150{,}000}\approx2.96$~s.
+
+\step{Result} About 6.3~s. If the tires allowed full power from the start, it would take $\frac{mv^2}{2P}\approx4.6$~s.
+\end{example}
+
+At a constant speed on a road that rises by the angle $\alpha$, the engine or the rider works against three forces:
+\[P=\bigl(F_0+cv^2+mg\sin\alpha\bigr)\,v.\]
+$F_0$ is the rolling resistance, and $cv^2$ with $c=\frac12C\rho A$ is the drag of Chapter~3. When drag is the largest part, $P\approx cv^3$. Then 10\% more speed needs about 33\% more power, since $1.1^3\approx1.33$. With a headwind $w$ the drag depends on the speed through the \emph{air}, $c(v+w)^2$, but it is still multiplied by the speed over the ground.
+
+\begin{example}{A cyclist's 250 watts}\label{ex:84cyclist}\index{cyclist}
+A rider and bike have $m=80$~kg, $F_0=4$~N and $c=0.19$~kg/m. How fast does the rider go with 250~W on the level, against a wind of 5~m/s, with the same wind from behind, and up a slope of 6\% ($\sin\alpha\approx0.06$)?
+
+\solution
+\step{Level road} $0.19v^3+4v=250$. Newton's method (Volume~7, Chapter~8) from $v=10$ gives $v\approx10.3$~m/s, or 37~km/h. The air takes 209~W and the tires 41~W.
+
+\step{Wind} Solve $\bigl(4+0.19(v\pm5)^2\bigr)v=250$ in the same way. Against the wind $v\approx7.5$~m/s, or 27~km/h, and with it $v\approx13.7$~m/s, or 49~km/h.
+
+\step{Slope} Now $mg\sin\alpha\approx47$~N is added. The solution is $v\approx4.5$~m/s, or 16~km/h, and 214~W of the 250 lift the weight.
+\end{example}
+
+\quickq{A pump lifts 30~kg of water per second by 12~m and lets it out at 8~m/s. What power does it give to the water?}
+
+\section{Losses}
+
+\keyidea{Friction on a surface at rest and drag in still air always take mechanical energy away. The line $E$ sinks by the work done against them, and this energy turns up as heat.}
+
+\begin{theorem}{Energy balance}\label{thm:84loss}\index{energy balance}\index{friction!energy loss}
+Let $U$ belong to the conservative forces, and let $W_{\text{other}}$ be the work of all other forces on the body. Then
+\[(K_2+U_2)-(K_1+U_1)=W_{\text{other}}.\]
+Kinetic friction of the constant size $F_k$ on a surface at rest contributes $-F_k$ times the length of the path. Drag in air at rest contributes $-\int cv^3\,dt$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:84wk} the change of $K$ is the work of all forces. The conservative ones contribute $U_1-U_2$. Bring this to the other side.
+\end{proof}
+
+An engine makes $W_{\text{other}}$ positive, friction makes it negative. The lost energy becomes thermal energy, and the sum over all forms stays the same (Volume~5, Chapter~5).
+
+In an energy graph with constant friction, $\frac{dE}{dx}=-F_k$ on the way to the right and $+F_k$ on the way back. So the line $E$ falls with the slope $F_k$ in the direction of the motion, and the body turns where it hits the curve.
+
+\begin{example}{A block on a spring, with friction}\label{ex:84frict}\index{oscillation!with friction}
+A block on a table is fixed to a spring with $k=50$~N/m. Kinetic friction is 0.5~N, static friction at most 0.6~N. The block is pulled out by 9~cm and let go. What happens?
+
+\solution
+\step{One half swing} From the turning point $-A$ to the next one at $A'$ the energy balance is $\frac12kA'^2-\frac12kA^2=-F_k(A+A')$. The left side is $\frac12k(A'-A)(A'+A)$, so
+\[A'=A-\frac{2F_k}k.\]
+\step{The turning points} Each half swing loses the same 2~cm: 9, 7, 5, 3 and 1~cm, on alternating sides (Figure~\ref{fig:84frict}).
+
+\step{The end} At 1~cm the spring pulls with only 0.5~N. Static friction holds this, so the block stays there and not at the middle.
+
+\checkit The path is $16+12+8+4=40$~cm long, so friction takes $0.5\cdot0.4=0.2$~J. The spring had $\frac12\cdot50\cdot0.09^2=0.2025$~J and keeps $\frac12\cdot50\cdot0.01^2=0.0025$~J.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=10.5cm,height=4.5cm,xmin=-10.5,xmax=10.8,ymin=0,ymax=235,xtick={-9,-7,-5,-3,1,3,5,7,9},ytick={100},yticklabel style={fill=white,inner sep=1pt},grid=none,xlabel={$x$ (cm)},ylabel={energy (mJ)},clip=true]
+\addplot[main,line width=1.2pt,domain=-9.6:9.6]{2.5*x^2};
+\addplot[black,semithick,postaction={decorate,decoration={markings,mark=between positions 0.1 and 0.99 step 0.235 with{\arrow{latex}}}}]coordinates{(-9,202.5)(7,122.5)(-5,62.5)(3,22.5)(-1,2.5)};
+\foreach\x/\y in{-9/202.5,7/122.5,-5/62.5,3/22.5,-1/2.5}{\edef\tmp{\noexpand\node[circle,fill=mbblue,inner sep=0pt,minimum size=1.5mm]at(axis cs:\x,\y){};}\tmp}
+\node[anchor=west,font=\small,fill=white,inner sep=1pt]at(axis cs:1.2,205){$E$ falls, slope $F_k$};\node[anchor=west,font=\small]at(axis cs:8.4,140){$\frac12kx^2$};
+\end{axis}
+\end{tikzpicture}
+\caption{The energy of Example~\ref{ex:84frict} runs down between the walls of the parabola.}\label{fig:84frict}
+\end{figure}
+
+Drag behaves differently, because it gets weak when the body is slow. With drag alone $\frac{dK}{dx}=-cv^2=-\frac{2c}mK$, so $K$ falls exponentially with the \emph{distance}: $K=K_0\,e^{-2cx/m}$. At any speed, the air would take half of the cyclist's $K$ within $\frac{m\ln2}{2c}\approx146$~m of coasting.
+
+\quickq{A skater of 60~kg slides without pushing and slows down from 5~m/s to 3~m/s over 24~m. How large is the average resisting force?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+work & $W=\int\vc F\cdot\vc v\,dt$ along a path, $\int_a^bF(x)\,dx$ on a line.\\[2pt]
+kinetic energy & Total work $=\Delta K$ with $K=\frac12mv^2$, always.\\[2pt]
+conservative force & Work 0 on every closed path. Weight, springs, $f(r)\,\vc e_r$. Not friction.\\[2pt]
+potential energy & $U=-\int F\,dx$ and $F=-U'$. Then $E=K+U$ is constant.\\[2pt]
+energy graph & Motion where $U\le E$. It turns where $U=E$. At rest where $U'=0$.\\[2pt]
+small oscillations & $\omega=\sqrt{U''(x_0)/m}$ in a valley with $U''(x_0)>0$.\\[2pt]
+time & $t=\int\frac{dx}{\sqrt{2(E-U)/m}}$.\\[4pt]
+power & $P=\vc F\cdot\vc v=\frac{dK}{dt}$ for the total force. Against drag $P\approx cv^3$.\\[2pt]
+losses & $\Delta(K+U)=W_{\text{other}}$. Constant friction: $-F_k$ times the path.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}The total force on a body of 1~kg on the $x$-axis is $F(x)=6-2x$ (in N, $x$ in m). It starts from rest at $x=0$.
+\begin{parts}\item Find the work from $x=0$ to $x=5$, and the speed at $x=5$. \item Where is the body fastest? \item Where does it stop for a moment, and what does it do then?\end{parts}\end{problem}
+
+\begin{problem}Find the missing function.
+\begin{parts}\item $U(x)=\frac12kx^2+\frac14bx^4$. Find $F(x)$. \item $F(x)=-\frac A{x^2}$ for $x>0$, and $U\to0$ as $x\to\infty$. Find $U(x)$. \item $F(x)=F_0\cos\frac{\pi x}L$ and $U(0)=0$. Find $U(x)$.\end{parts}\end{problem}
+
+\begin{problem}The figure shows the potential energy of a body of 2~kg on a line. No other force does work.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=11cm,height=5.0cm,xmin=0,xmax=11.8,ymin=0,ymax=11,xtick={1,...,11},ytick={2,4,6,8,10},xlabel={$x$ (m)},ylabel={$U$ (J)}]
+\addplot[main,line width=1.2pt]coordinates{(0,10)(2,2)(4,2)(6,6)(8,1)(9,1)(11.4,10.6)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{parts}\item Find the force at $x=1$, 3, 5 and 7~m. \item With $E=4$~J the body is somewhere left of $x=6$. Where does it move, and what is its greatest speed? \item What energy does it need to get from the left valley into the right one? \item It starts from rest at $x=0$. Find its speed at $x=6$ and at $x=8.5$, and the place where it turns.\end{parts}\end{problem}
+
+\begin{problem}A body of 1~kg moves on a line. Find the equilibria, say which are stable, and give $\omega$ for small oscillations where it exists. $U(x)$, in J for $x$ in m, is
+\begin{rowparts}\item $x^3-3x$ \item $x+\frac4x$ for $x>0$ \item $2\cos x$ \item $x^4$\end{rowparts}\end{problem}
+
+\begin{problem}Find the power of
+\begin{parts}\item a winch that lifts 500~kg at a constant 0.4~m/s, \item a person who pulls a sled at 1.5~m/s with 80~N on a rope at $30\dg$ to the ground, \item gravity on a ball of 0.2~kg, 2~s after it was thrown horizontally from a cliff (without drag), \item the string on a ball that is whirled around in a circle.\end{parts}\end{problem}
+
+\begin{problem}A body moves from $(0,0)$ to $(1,1)$ on three paths: first along the $x$-axis and then up, first up and then parallel to the $x$-axis, and straight. (Forces in N, lengths in m.)
+\begin{parts}\item Find the work of $\vc F=(2y,0)$ on each path. \item Find the work of $\vc G=(2x,3)$ on each path. \item Which force can't be conservative? Find a potential energy for the other one.\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If the total work on a body is 0, its velocity doesn't change. \item A potential energy can be negative. \item Where $U=0$ there is no force. \item At a turning point the acceleration is 0. \item A body that gets constant power from rest has a constant acceleration.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}An archer draws a bow by 60~cm. The force was measured on the way:
+\begin{center}\small\begin{tabular}{@{}lccccccc@{}}\toprule
+draw (cm) & 0 & 10 & 20 & 30 & 40 & 50 & 60\\
+force (N) & 0 & 45 & 80 & 105 & 125 & 145 & 180\\\bottomrule
+\end{tabular}\end{center}
+\begin{parts}\item Find the stored energy with Simpson's rule. \item How much would a spring store with the same draw and the same final force? \item The arrow of 30~g gets 70\% of the energy. How fast does it leave?\end{parts}\end{problem}
+
+\begin{problem}The jumper of Volume~5, Chapter~5, Problem~23 has $m=70$~kg and an elastic cord with $L=20$~m and $k=100$~N/m, which pulls only when it is longer than $L$. Measure $x$ down from the bridge.
+\begin{parts}\item Write down $U(x)$ for $x\le L$ and for $x>L$, and sketch it with the line $E$ for a jump from rest. \item Where is the jumper fastest, and how fast? \item The lowest point is at $x\approx44.8$~m. How large is the acceleration there?\end{parts}\end{problem}
+
+\begin{problem}A bead slides without friction in a valley with straight sides, $U(x)=F_0|x|$.
+\begin{parts}\item Show with Property~\ref{prop:84time} that the period is $T=4\sqrt{\frac{2mA}{F_0}}$ for the amplitude $A$. \item Find $T$ for $m=0.5$~kg, $F_0=2$~N and $A=10$~cm, and again for $A=40$~cm. \item Why is Property~\ref{prop:84small} of no use here?\end{parts}\end{problem}
+
+\begin{problem}A small bead slides without friction on a wire with the shape $y=h(x)$, which has its lowest point at $x=0$ with $h(0)=0$ and $h''(0)>0$.
+\begin{parts}\item Near the lowest point the length along the wire is $s\approx x$. Show that small oscillations have $\omega=\sqrt{g\,h''(0)}$. \item Find the period for $y=0.4x^2$ (in m). \item Find $\omega$ for a circle of the radius $R$, and compare with a pendulum.\end{parts}\end{problem}
+
+\begin{problem}For two atoms of a noble gas one often uses the \term{Lennard-Jones potential}
+\[U(r)=\varepsilon\left[\left(\frac{r_0}r\right)^{12}-2\left(\frac{r_0}r\right)^6\right],\qquad\varepsilon,r_0>0.\]
+\begin{parts}\item Show that the minimum is at $r_0$, and that $\varepsilon$ is the energy needed to separate the atoms from there. \item Find $U''(r_0)$. \item At which distance do the atoms attract each other most strongly, and with which force?\end{parts}\end{problem}
+
+\begin{problem}A train of 400~tons starts from rest and gets the constant power 4~MW at the wheels, without resistance.
+\begin{parts}\item Show that the distance after the time $t$ is $\frac23vt$, where $v$ is the speed reached. \item How long and how far does it travel until 40~m/s? \item Compare with a train that reaches the same speed in the same time with constant acceleration. Why does that one get less far? \item The wheels can push with at most 800~kN. Up to which speed can the full power not be used?\end{parts}\end{problem}
+
+\begin{problem}A car of 1,500~kg has $F_0=180$~N, $c=0.4$~kg/m and 60~kW at the wheels.
+\begin{parts}\item Find its top speed on the level and on a slope of 6\% ($\sin\alpha\approx0.06$), with Newton's method or a spreadsheet. \item By what percentage must the power grow for 10\% more speed on the level?\end{parts}\end{problem}
+
+\begin{problem}A car of mass $m$ rolls in neutral on a level road. The resistance is $F_0+cv^2$.
+\begin{parts}\item Use $\frac{dK}{dx}=mv\frac{dv}{dx}$ to show that it goes the distance
+\[d=\frac m{2c}\ln\frac{F_0+cv_1^2}{F_0+cv_2^2}\]
+while it slows down from $v_1$ to $v_2$. \item Find $d$ from 100 to 50~km/h for $m=1{,}400$~kg, $F_0=150$~N and $c=0.4$~kg/m, and from 100~km/h to rest. \item What would the first distance be without the air?\end{parts}\end{problem}
+
+\begin{problem}An electric car of 1,800~kg goes down a mountain road at a constant 20~m/s. The road is 8~km long and falls by 400~m. Rolling resistance and drag are 360~N together.
+\begin{parts}\item How much energy must the brakes or the generator take? What is their average power? \item The generator puts 65\% of it into the battery. How many kWh is this? \item With 90\% of this energy at the wheels, how far does the car then go on a level road at the same speed?\end{parts}\end{problem}
+
+\begin{problem}A cyclist with $F_0=4$~N and $c=0.19$~kg/m rides 10~km out and 10~km back, always with 150~W.
+\begin{parts}\item Find the speed and the time without wind. \item Now a wind of 3~m/s blows, against the rider on the way out and from behind on the way back. Find both speeds and the total time. \item Why doesn't the wind cancel out?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Coast on a bicycle on a level road without wind, from a good speed down to walking speed, and record the speed with a phone (by GPS, for example with phyphox) once a second.
+\begin{parts}\item Why does the graph of the deceleration $-\frac{dv}{dt}$ against $v^2$ give a straight line if the resistance is $F_0+cv^2$? What are its slope and its intercept? \item Weigh yourself with the bike and find $F_0$ and $c$. \item What power do you need at 25~km/h? \item Which errors are likely, and how can you cancel a small slope of the road?\end{parts}\end{problem}
+
+\begin{problem}A computer moves a body on a spring in small time steps $h$, with $\ddot x=-\omega^2x$.
+\begin{parts}\item The simplest way takes $x_{\text{new}}=x+hv$ and $v_{\text{new}}=v-h\omega^2x$. Show that the energy grows by exactly the factor $1+h^2\omega^2$ in every step. \item Program it with $\omega=1$~s$^{-1}$, $h=0.1$~s, $x=1$, $v=0$, and take 1,000 steps. What factor does the energy grow by? \item Change one thing: calculate $v_{\text{new}}$ first, and use it in $x_{\text{new}}=x+hv_{\text{new}}$. What does the energy do now? \item Why is the energy a good test for a simulation? The project of this volume uses it.\end{parts}\end{problem}
+
+\begin{problem}A sled starts from rest on a hill, slides down over gentle slopes and bumps, and comes to rest on the other side. The coefficient of friction $\mu$ is the same everywhere. Neglect the extra normal force in the curves.
+\begin{parts}\item Show that on a straight slope the friction takes the energy $\mu mg$ times the \emph{horizontal} distance, whatever the angle. \item Draw the hills in profile, and from the starting point a straight line that falls with the slope $\mu$. Explain why the sled moves only where this line is above the hill, and what the gap tells you. \item A sled stops 20~m lower than its start and 250~m away, measured horizontally. Find $\mu$. \item How would you use this for the question how far an avalanche can come?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(A hill that is never reached.) The body of Example~\ref{ex:84double} has exactly the energy $E=0$, the height of the hill in the middle. It is let go from rest at $x=\sqrt2$~m.
+\begin{parts}\item Show that $\dot x=-x\sqrt{2-x^2}$ on the way to the hill. \item Check that $x(t)=\frac{\sqrt2}{\cosh(\sqrt2\,t)}$ solves this with the right start. (Numbers in SI units.) \item How long does it take to come within 1~cm of the top? And how much longer for each further factor of 10? \item What does this say about the period of motions with an energy slightly above or below 0?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A switch.) A small body of mass $m$ can slide on the $x$-axis without friction. Two equal springs with the constant $k$ and the natural length $\ell$ connect it with the fixed points $(0,d)$ and $(0,-d)$.
+\begin{parts}\item Show that $U(x)=k\left(\sqrt{x^2+d^2}-\ell\right)^2$. \item Find all equilibria and their stability for $d>\ell$ and for $d<\ell$. Sketch both graphs. \item For $d<\ell$ find the energy needed to push the body from one stable place to the other, and $\omega$ in a valley. Take $k=200$~N/m, $\ell=20$~cm, $d=12$~cm and $m=0.1$~kg. \item What is special about $d=\ell$? \item Where do you use such a device every day?\end{parts}\end{starproblem}
+
+\begin{starproblem}(Period and amplitude.) A body of mass $m$ moves in the valley $U(x)=b|x|^n$ with $b>0$ and $n\ge1$.
+\begin{parts}\item Show that its period for the amplitude $A$ is
+\[T=4\sqrt{\frac m{2b}}\;C_n\,A^{1-n/2},\qquad C_n=\int_0^1\frac{du}{\sqrt{1-u^n}}.\] \item For which $n$ doesn't the period depend on the amplitude? Check the known period of a spring and the result of Problem~10. \item What happens to the period for $n=4$ if the amplitude doubles? Explain it with the shape of the valley. \item The valley of a pendulum, $1-\cos\theta$, is flatter than its parabola. Does a wide swing take more or less time than a small one?\end{parts}\end{starproblem}
+
+\begin{starproblem}(How fast should a bird fly?) A bird or an airplane in level flight has the drag $D(v)=\alpha v^2+\frac\beta{v^2}$ with $\alpha,\beta>0$. The first part is the usual drag. The second comes from the wings that must push air down, which is harder at low speed.
+\begin{parts}\item Show that the energy per distance is $D$, and that it is least at $v_r=\sqrt[4]{\beta/\alpha}$. \item At which speed $v_t$ is the \emph{power} least, so that the bird can stay in the air for the longest time? Find $\frac{v_t}{v_r}$. \item A bird has $v_r=14$~m/s and $D(v_r)=0.25$~N. Find $v_t$, and the power at both speeds. \item Should a bird that crosses a sea fly faster than $v_r$ against a headwind, or slower? Give a reason with the graph of $P(v)=Dv$.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Friction in a curve.) A small block is let go from rest at the edge of a quarter circle with the radius $R$, where the track is vertical, and slides down to the lowest point. Let $\theta$ be the angle that it has covered.
+\begin{parts}\item Show that $w=\frac{v^2}{gR}$ satisfies $\frac{dw}{d\theta}+2\mu w=2\cos\theta-2\mu\sin\theta$. \item Solve it with $w=a\cos\theta+b\sin\theta+Ce^{-2\mu\theta}$. \item For $\mu=0.2$, what fraction of the energy $mgR$ is lost at the lowest point? Compare with the rule of Problem~20 and explain the difference. \item Find with a computer the $\mu$ above which the block doesn't reach the lowest point.\end{parts}\end{starproblem}
+\countproblems
