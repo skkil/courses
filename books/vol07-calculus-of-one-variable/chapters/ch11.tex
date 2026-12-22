@@ -1,0 +1,543 @@
+\chapter{Techniques of Integration}
+
+\begin{opening}
+Why can any formula be differentiated, but not every formula integrated?
+\end{opening}
+
+\bigpicture
+
+Every formula is built from a few basic functions by adding, multiplying, dividing and putting one function into another. For each of these steps there is a rule of differentiation, and each rule gives the new derivative as a formula in the old parts. So you can always work your way through, and the result is again a formula.
+
+For integrals, only sums and constant factors have such a rule. If you know $\int f(x)\,dx$ and $\int g(x)\,dx$, this doesn't tell you $\int f(x)g(x)\,dx$. What you can do is read the rules of differentiation \emph{backward}. The chain rule turns into substitution, and the product rule into integration by parts. Neither gives the answer at once. They exchange an integral for another one, and with a good choice the new one is easier.
+
+For some families of functions this always works, for example for all fractions of polynomials. For others it never does. The function $e^{-x^2}$ has an antiderivative, because the fundamental theorem of Chapter~10 gives one to every continuous function. But it has been \emph{proved} that no formula in the usual functions describes it.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[anchor=south]at(0,1.75){\textbf{Rewrite}};\node[anchor=south]at(5.3,1.75){\textbf{Read a rule backward}};\node[anchor=south]at(10.6,1.75){\textbf{Finish}};
+\node[mapbox,text width=36mm](A)at(0,1){powers of $\sin x$, $\cos x$:\\trig identities};
+\node[mapbox,text width=36mm](B)at(0,-0.65){roots of $a^2\pm x^2$:\\trig substitution};
+\node[mapbox,text width=36mm](C)at(0,-2.3){rational functions:\\partial fractions};
+\node[mapbox,text width=36mm,fill=mbtint](S)at(5.3,0.45){\textbf{Substitution}\\from the chain rule};
+\node[mapbox,text width=36mm,fill=mbtint](P)at(5.3,-1.75){\textbf{Parts}\\from the product rule};
+\node[mapbox,text width=32mm](T)at(10.6,0.45){a known integral\\(Chapter 10)};
+\node[mapbox,text width=32mm](N)at(10.6,-1.75){no formula: a new function, or numbers\\(Chapter 13)};
+\coordinate(m)at(2.65,-0.65);
+\draw[mbblue,line width=0.7pt](A.east)-|(m)(C.east)-|(m)(B.east)--(m);
+\draw[maparrow](m)|-(S.west);\draw[maparrow](m)|-(P.west);
+\draw[maparrow](S)--(T);\draw[maparrow](P)--(N);\draw[maparrow](S.south east)--(N.north west);\draw[maparrow](P.north east)--(T.south west);
+\draw[latex-latex,mbblue,line width=0.7pt](S)--(P);
+\end{tikzpicture}
+\caption{How the methods of this chapter work together.}\label{fig:711map}
+\end{figure}
+
+\section{Substitution}
+
+\keyidea{If the integrand contains an inner function and also the derivative of this inner function as a factor, give the inner function the name $u$. The integral in $u$ is simpler.}
+
+The chain rule says $\bigl(F(g(x))\bigr)'=f(g(x))\,g'(x)$ if $F'=f$. Read it from right to left.
+
+\begin{theorem}{Substitution}\index{substitution (integral)}
+Let $g$ have a continuous derivative on an interval $I$, and let $f$ be continuous on an interval that contains all values $g(x)$. If $F$ is an antiderivative of $f$, then on $I$
+\[\int f(g(x))\,g'(x)\,dx=F(g(x))+C,\]
+and for $a$ and $b$ in $I$
+\[\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du.\]
+\end{theorem}
+\begin{proof}
+The first line is the chain rule. For the second, both sides are equal to $F(g(b))-F(g(a))$ by the fundamental theorem.
+\end{proof}
+
+In practice you write $u=g(x)$ and $du=g'(x)\,dx$, and replace both. Figure~\ref{fig:711strips} shows why this is right. The factor $g'(x)$, which was part of the height of a strip, becomes part of its width. The area stays the same.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=6.9cm,height=4.5cm,xmin=-0.1,xmax=2.35,ymin=0,ymax=1.12,xtick={1,2},ytick={0.5,1},xlabel={$x$},title={\small $y=e^{-x^2}\cdot2x$}]
+\fill[mbblue!12](axis cs:0,0)--plot[domain=0:2,samples=50](axis cs:\x,{2*\x*exp(-\x*\x)})--(axis cs:2,0)--cycle;
+\fill[mbblue!45](axis cs:1,0)--plot[domain=1:1.41421,samples=20](axis cs:\x,{2*\x*exp(-\x*\x)})--(axis cs:1.41421,0)--cycle;
+\foreach\q in{1,1.41421,1.73205,2}{\edef\tmp{\noexpand\draw[mbblue](axis cs:\q,0)--(axis cs:\q,{2*\q*exp(-\q*\q)});}\tmp}
+\addplot[main,domain=0:2.25]{2*x*exp(-x*x)};
+\end{axis}
+\begin{axis}[xshift=7.6cm,mbaxis,grid=none,width=6.9cm,height=4.5cm,xmin=-0.17,xmax=4.7,ymin=0,ymax=1.12,xtick={1,2,3,4},ytick={0.5,1},xlabel={$u$},title={\small $y=e^{-u}$}]
+\fill[mbblue!12](axis cs:0,0)--plot[domain=0:4,samples=50](axis cs:\x,{exp(-\x)})--(axis cs:4,0)--cycle;
+\fill[mbblue!45](axis cs:1,0)--plot[domain=1:2,samples=20](axis cs:\x,{exp(-\x)})--(axis cs:2,0)--cycle;
+\foreach\q in{1,2,3,4}{\edef\tmp{\noexpand\draw[mbblue](axis cs:\q,0)--(axis cs:\q,{exp(-\q)});}\tmp}
+\addplot[main,domain=0:4.5]{exp(-x)};
+\end{axis}
+\end{tikzpicture}
+\caption{The substitution $u=x^2$. Each strip on the left becomes a strip on the right with the same area. So $\int_0^2e^{-x^2}\cdot2x\,dx=\int_0^4e^{-u}\,du=1-e^{-4}\approx0.98$.}\label{fig:711strips}
+\end{figure}
+
+\begin{example}{Three ways to use it}\label{ex:711sub}
+Find (a) $\displaystyle\int x\sqrt{x^2+9}\,dx$, (b) $\displaystyle\int x\sqrt{x+1}\,dx$, (c) $\displaystyle\int_1^e\frac{(\ln x)^2}x\,dx$.
+
+\solution
+\step{(a) A constant is missing} With $u=x^2+9$ we have $du=2x\,dx$, so $x\,dx=\frac12\,du$:
+\[\int x\sqrt{x^2+9}\,dx=\frac12\int\sqrt u\,du=\frac13u^{3/2}+C=\frac13(x^2+9)^{3/2}+C.\]
+
+\step{(b) An $x$ is left over} With $u=x+1$ we have $du=dx$, and the remaining $x$ is $u-1$:
+\[\int(u-1)\sqrt u\,du=\frac25u^{5/2}-\frac23u^{3/2}+C=\frac25(x+1)^{5/2}-\frac23(x+1)^{3/2}+C.\]
+
+\step{(c) New limits} With $u=\ln x$ we have $du=\frac1x\,dx$. When $x$ runs from 1 to $e$, $u$ runs from 0 to 1. So the integral is $\int_0^1u^2\,du=\frac13$.
+\end{example}
+
+Some patterns are so common that you should know them by heart.
+
+\begin{property}{Quick patterns}\label{prop:711quick}
+Let $F'=f$, $a>0$ and $k\ne0$. Where the functions are defined,
+\begin{align*}
+\int f(kx+c)\,dx&=\frac1k\,F(kx+c)+C, & \int\frac{g'(x)}{g(x)}\,dx&=\ln|g(x)|+C,\\
+\int\frac{dx}{x^2+a^2}&=\frac1a\arctan\frac xa+C, & \int\frac{dx}{\sqrt{a^2-x^2}}&=\arcsin\frac xa+C.
+\end{align*}
+\end{property}
+
+For example, $\int\tan x\,dx=-\int\frac{-\sin x}{\cos x}\,dx=-\ln|\cos x|+C$. The formulas with $a$ come from $u=\frac xa$.
+
+\begin{mistake}
+Only a \emph{constant} may be moved out of an integral. In $\int e^{-x^2}\,dx$ the substitution $u=x^2$ gives $dx=\frac{du}{2x}$, but you can't write $\frac1{2x}$ in front of the integral. And if you change to $u$, change the limits as well. In Example~\ref{ex:711sub}(c) the old limits would give $\int_1^eu^2\,du\approx6.4$ in place of $\frac13$.
+\end{mistake}
+
+\quickq{Calculate $\displaystyle\int_0^2\frac{x^2}{x^3+1}\,dx$.}
+
+\section{Integration by parts}
+
+\keyidea{The product rule, read backward, moves a derivative from one factor to the other. Use it when one factor gets simpler if you differentiate it.}
+
+\begin{theorem}{Integration by parts}\index{integration by parts}
+Let $u$ and $v$ have continuous derivatives on an interval. Then there
+\[\int u\,v'\,dx=u\,v-\int u'\,v\,dx,\qquad\int_a^bu\,v'\,dx=\bigl[u\,v\bigr]_a^b-\int_a^bu'\,v\,dx.\]
+A short way to write the first formula is $\int u\,dv=uv-\int v\,du$.
+\end{theorem}
+\begin{proof}
+The product rule says $(uv)'=u'v+uv'$. Integrate both sides and solve for $\int uv'\,dx$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\fill[mbblue!30](1.2,0)--(1.2,0.9)..controls(2.4,1.1)and(3.4,2.0)..(4.2,3)--(4.2,0)--cycle;
+\fill[mbblue!10](0,0.9)--(1.2,0.9)..controls(2.4,1.1)and(3.4,2.0)..(4.2,3)--(0,3)--cycle;
+\draw[-latex](0,0)--(5.1,0)node[anchor=west]{$u$};\draw[-latex](0,0)--(0,3.7)node[anchor=south]{$v$};
+\draw[semithick,mbblue](1.2,0)--(1.2,0.9)--(0,0.9)(4.2,0)--(4.2,3)--(0,3);
+\draw[main](1.2,0.9)..controls(2.4,1.1)and(3.4,2.0)..(4.2,3);
+\node[dot]at(1.2,0.9){};\node[dot]at(4.2,3){};
+\node at(3.25,0.75){$\int v\,du$};\node at(1.35,2.05){$\int u\,dv$};
+\node[anchor=north]at(1.2,-0.05){$u(a)$};\node[anchor=north]at(4.2,-0.05){$u(b)$};\node[anchor=east]at(-0.05,0.9){$v(a)$};\node[anchor=east]at(-0.05,3){$v(b)$};
+\end{tikzpicture}
+\caption{Parts as areas, for positive increasing $u$ and $v$. Together they are $u(b)v(b)-u(a)v(a)$, the large rectangle without the small one.}\label{fig:711parts}
+\end{figure}
+
+\begin{method}{Choosing the two factors}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item For $v'$ take a factor that you can integrate, for $u$ one with a simpler derivative.
+\item Make a logarithm or an inverse trig function $u$, even if only $v'=1$ is left.
+\item Next to $e^{kx}$, $\sin kx$ or $\cos kx$ take $u=x^n$. After $n$ rounds the power is gone.
+\end{itemize}
+\end{method}
+
+\begin{example}{Rain on its way to a reservoir}
+After a storm, water flows into a reservoir at the rate $r(t)=12\,t\,e^{-t/2}$, in thousand m$^3$ per hour, with $t$ in hours. How much arrives in the first 4 hours, and how much in total?
+
+\solution
+\step{Choose} $u=12t$ with $u'=12$, and $v'=e^{-t/2}$ with $v=-2e^{-t/2}$.
+
+\step{Parts} $\displaystyle\int12\,t\,e^{-t/2}\,dt=-24\,t\,e^{-t/2}+\int24\,e^{-t/2}\,dt=-(24t+48)\,e^{-t/2}+C$.
+
+\step{Limits} From 0 to $T$ this gives $48-(24T+48)\,e^{-T/2}$. For $T=4$ it is $48-144e^{-2}\approx28.5$, so 28,500~m$^3$. As $T$ grows, the second term tends to 0, and the total is 48,000~m$^3$.
+\end{example}
+
+\begin{example}{A logarithm, and an integral that comes back}\label{ex:711back}
+Find (a) $\displaystyle\int\ln x\,dx$ for $x>0$, (b) $\displaystyle\int e^x\cos x\,dx$.
+
+\solution
+\step{(a) The second factor is 1} With $u=\ln x$ and $v'=1$, $v=x$:
+\[\int\ln x\,dx=x\ln x-\int\frac1x\cdot x\,dx=x\ln x-x+C.\]
+
+\step{(b) Parts twice} Take $v'=e^x$ both times:
+\[\int e^x\cos x\,dx=e^x\cos x+\int e^x\sin x\,dx=e^x\cos x+e^x\sin x-\int e^x\cos x\,dx.\]
+The integral we want is on both sides. Solve for it as for an unknown:
+\[\int e^x\cos x\,dx=\frac{e^x(\cos x+\sin x)}2+C.\]
+\end{example}
+
+If an integral contains a whole number $n$, parts often leads from $n$ to a smaller number. The result is a \term{reduction formula}.
+
+\begin{theorem}{Reduction formula for powers of sine}\label{th:711red}
+For every whole number $n\ge2$,
+\[\int\sin^nx\,dx=-\frac{\sin^{n-1}x\,\cos x}n+\frac{n-1}n\int\sin^{n-2}x\,dx.\]
+\end{theorem}
+\begin{proof}
+Call the integral $I_n$. Take $u=\sin^{n-1}x$ and $v'=\sin x$. Then
+\[I_n=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2x\,dx.\]
+With $\cos^2x=1-\sin^2x$ the last integral is $I_{n-2}-I_n$. Solve for $I_n$.
+\end{proof}
+
+\quickq{Find $\displaystyle\int x\cos3x\,dx$.}
+
+\section{Powers of trig functions}
+
+\keyidea{If the power of sine or cosine is odd, split off one factor for $du$ and substitute. If both powers are even, the double angle formulas cut the powers in half.}
+
+\begin{method}{Integrals of $\sin^mx\cos^nx$}\index{sine!powers of}
+Let $m,n\ge0$ be whole numbers.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $n$ odd: keep one $\cos x$, write the rest with $\cos^2x=1-\sin^2x$, and put $u=\sin x$.
+\item $m$ odd: keep one $\sin x$, write the rest with $\sin^2x=1-\cos^2x$, and put $u=\cos x$.
+\item $m$ and $n$ even: $\sin^2x=\frac12(1-\cos2x)$, $\ \cos^2x=\frac12(1+\cos2x)$, $\ \sin x\cos x=\frac12\sin2x$.
+\end{itemize}
+\end{method}
+
+\begin{example}{Odd and even}
+Find (a) $\displaystyle\int\sin^2x\cos^3x\,dx$, (b) $\displaystyle\int\sin^2x\cos^2x\,dx$.
+
+\solution
+\step{(a) An odd power} Write $\cos^3x=(1-\sin^2x)\cos x$ and put $u=\sin x$:
+\[\int u^2(1-u^2)\,du=\frac{\sin^3x}3-\frac{\sin^5x}5+C.\]
+
+\step{(b) Two even powers} First $\sin^2x\cos^2x=\frac14\sin^22x$, and then $\sin^22x=\frac{1-\cos4x}2$:
+\[\int\frac{1-\cos4x}8\,dx=\frac x8-\frac{\sin4x}{32}+C.\]
+\end{example}
+
+The other trig functions follow the same idea, with $1+\tan^2x=\sec^2x$ and with $(\tan x)'=\sec^2x$ and $(\sec x)'=\sec x\tan x$ from Chapter~6. For example $\int\tan^2x\,dx=\int(\sec^2x-1)\,dx=\tan x-x+C$.
+
+\begin{theorem}{Integral of the secant}\label{th:711sec}\index{secant!integral}
+On every interval where $\cos x\ne0$,
+\[\int\sec x\,dx=\ln|\sec x+\tan x|+C.\]
+\end{theorem}
+\begin{proof}
+The derivative of $\sec x+\tan x$ is $\sec x\tan x+\sec^2x=\sec x\,(\sec x+\tan x)$. Divide by $\sec x+\tan x$ and use the pattern $\frac{g'}g$.
+\end{proof}
+
+Why would anyone want this integral? Look at a world map in Mercator's projection. On the globe, the circle of latitude $\varphi$ has the radius $R\cos\varphi$, but on the map it is as long as the equator. So it is stretched by the factor $\frac1{\cos\varphi}=\sec\varphi$. If the map is to show all angles correctly, it must stretch the north-south direction at this place by the same factor. A small step $R\,d\varphi$ to the north then becomes $R\sec\varphi\,d\varphi$, and the latitude $\varphi$ is drawn at the height
+\[y(\varphi)=R\int_0^\varphi\sec t\,dt=R\,\ln(\sec\varphi+\tan\varphi)\qquad(0\le\varphi<90\dg).\]
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=1.75cm,y=1.75cm]
+\begin{scope}
+\draw[main,fill=mbblue!7](1,0)arc(0:180:1)--cycle;
+\foreach\p in{15,30,45,60,75}\draw[mbmid,semithick]({-cos(\p)},{sin(\p)})--({cos(\p)},{sin(\p)});
+\foreach\l in{15,30,45,60,75}\draw[mbmid,semithick]plot[domain=0:90,samples=30]({cos(\x)*sin(\l)},{sin(\x)})plot[domain=0:90,samples=30]({-cos(\x)*sin(\l)},{sin(\x)});
+\draw[mbmid,semithick](0,0)--(0,1);
+\draw[main](1,0)arc(0:180:1)--cycle;
+\foreach\p in{0,15,30,45,60}\node[font=\scriptsize]at({1.19*cos(\p)},{1.19*sin(\p)}){$\p\dg$};
+\node[anchor=north]at(0,-0.08){globe};
+\end{scope}
+\begin{scope}[xshift=5.3cm]
+\fill[mbblue!7](0,0)rectangle(2.094,2.0276);
+\foreach\i in{1,...,7}\draw[mbmid,semithick]({\i*0.2618},0)--({\i*0.2618},2.0276);
+\foreach\p/\h in{15/0.2648,30/0.5493,45/0.8814,60/1.3170}\draw[mbmid,semithick](0,\h)--(2.094,\h);
+\foreach\p/\h in{0/0,15/0.2648,30/0.5493,45/0.8814,60/1.3170,75/2.0276}\node[anchor=west,font=\scriptsize]at(2.13,\h){$\p\dg$};
+\draw[main](0,0)rectangle(2.094,2.0276);
+\node[anchor=north]at(1.047,-0.08){Mercator map};
+\end{scope}
+\end{tikzpicture}
+\caption{Lines of latitude and longitude, 15 degrees apart. On the map the steps to the north grow like the secant, and the pole is infinitely far away.}\label{fig:711merc}
+\end{figure}
+
+A sailor who keeps a constant compass direction moves along a straight line on this map. Mercator drew it in 1569 without giving the exact rule. In 1599 Edward Wright published a table of the heights, found by adding secants in small steps. Around 1645 Henry Bond noticed that Wright's table looked like a table of logarithms of tangents (Problem~20). James Gregory proved it in 1668, and Isaac Barrow's shorter proof is in Section~\ref{sec:711pf}.
+
+\quickq{Calculate $\displaystyle\int_0^{\pi/2}\cos^3x\,dx$.}
+
+\section{Trigonometric substitution}
+
+\keyidea{A root such as $\sqrt{a^2-x^2}$ disappears if you put $x=a\sin\theta$, because $1-\sin^2\theta$ is a square. A right triangle leads you back to $x$.}
+
+Until now we named a part of the integrand $u$. Here we go the other way: the old variable $x$ becomes a function of a new one.
+
+\begin{method}{Trigonometric substitution}\index{trigonometric substitution}
+Let $a>0$.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+root & substitution & range & the root becomes\\\midrule
+$\sqrt{a^2-x^2}$ & $x=a\sin\theta,\ dx=a\cos\theta\,d\theta$ & $-\frac\pi2\le\theta\le\frac\pi2$ & $a\cos\theta$\\[3pt]
+$\sqrt{x^2+a^2}$ & $x=a\tan\theta,\ dx=a\sec^2\theta\,d\theta$ & $-\frac\pi2<\theta<\frac\pi2$ & $a\sec\theta$\\[3pt]
+$\sqrt{x^2-a^2}$, for $x\ge a$ & $x=a\sec\theta,\ dx=a\sec\theta\tan\theta\,d\theta$ & $0\le\theta<\frac\pi2$ & $a\tan\theta$\\\bottomrule
+\end{tabular}
+\end{center}
+Integrate in $\theta$. Then draw the triangle of Figure~\ref{fig:711tri} and read off the functions of $\theta$ that you need.
+\end{method}
+
+The ranges make sure that each $x$ belongs to one angle, and that the root is positive.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.92]
+\foreach\s/\h/\o/\b/\t in{0/a/x/{\sqrt{a^2-x^2}}/{x=a\sin\theta},5.2/{\sqrt{x^2+a^2}}/x/a/{x=a\tan\theta},10.4/x/{\sqrt{x^2-a^2}}/a/{x=a\sec\theta}}{
+\begin{scope}[xshift=\s cm]
+\coordinate(O)at(0,0);\coordinate(A)at(3,0);\coordinate(B)at(3,2);
+\pic[ang,"$\theta$",angle radius=7mm]{angle=A--O--B};\pic[rt]{right angle=B--A--O};
+\draw[main](O)--(A)--(B)--cycle;
+\node[anchor=south east,inner sep=1pt]at(1.42,1.02){$\h$};\node[anchor=west]at(3,1){$\o$};\node[anchor=north]at(1.5,0){$\b$};
+\node at(1.5,-0.95){$\t$};
+\end{scope}}
+\end{tikzpicture}
+\caption{The three triangles.}\label{fig:711tri}
+\end{figure}
+
+\begin{example}{Area under a circle}\label{ex:711circle}
+Find $\displaystyle\int\sqrt{a^2-x^2}\,dx$ for $a>0$, and the area of a quarter of a circle.
+
+\solution
+\step{Substitute} With $x=a\sin\theta$ the integral is
+\[\int a\cos\theta\cdot a\cos\theta\,d\theta=a^2\int\frac{1+\cos2\theta}2\,d\theta=\frac{a^2}2\bigl(\theta+\sin\theta\cos\theta\bigr)+C.\]
+
+\step{Go back} $\sin\theta=\frac xa$, $\ \cos\theta=\frac{\sqrt{a^2-x^2}}a$ and $\theta=\arcsin\frac xa$:
+\[\int\sqrt{a^2-x^2}\,dx=\frac{a^2}2\arcsin\frac xa+\frac{x\sqrt{a^2-x^2}}2+C.\]
+
+\step{Quarter circle} From 0 to $a$ this gives $\frac{a^2}2\cdot\frac\pi2=\frac{\pi a^2}4$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=1.05]
+\coordinate(O)at(0,0);\coordinate(P)at(50:3);\coordinate(Q)at({3*cos(50)},0);
+\fill[mbblue!28](O)--(P)arc(50:90:3)--cycle;\fill[mbblue!10](O)--(Q)--(P)--cycle;
+\draw[-latex](-0.3,0)--(3.6,0)node[anchor=west]{$x$};\draw[-latex](0,-0.3)--(0,3.55)node[anchor=south]{$y$};
+\draw[main](3,0)arc(0:90:3);\draw[semithick,mbblue](O)--(P)--(Q);
+\draw[mbblue](50:0.8)arc(50:90:0.8);\node at(70:1.05){$\theta$};
+\node[dot]at(P){};\node[anchor=north]at(Q){$x$};\node[anchor=north]at(3,0){$a$};
+\node[anchor=west]at(3.7,2.95){sector: $\frac12a^2\theta$ with $\sin\theta=\frac xa$};\node[anchor=west]at(3.7,1.2){triangle: $\frac12x\sqrt{a^2-x^2}$};
+\draw[helper](3.65,2.95)--(0.8,2.45);\draw[helper](3.65,1.2)--(1.45,0.75);
+\end{tikzpicture}
+\caption{The two terms of the formula are two areas.}\label{fig:711sector}
+\end{figure}
+
+\begin{example}{An integral from gravity}\label{ex:711rod}
+Find $\displaystyle\int\frac{dx}{(x^2+a^2)^{3/2}}$ for $a>0$.
+
+\solution
+\step{Substitute} With $x=a\tan\theta$ the bottom is $a^3\sec^3\theta$, so the integral is
+\[\int\frac{a\sec^2\theta}{a^3\sec^3\theta}\,d\theta=\frac1{a^2}\int\cos\theta\,d\theta=\frac{\sin\theta}{a^2}+C.\]
+
+\step{Go back} In the middle triangle $\sin\theta=\dfrac x{\sqrt{x^2+a^2}}$. The result is $\dfrac x{a^2\sqrt{x^2+a^2}}+C$.
+
+This integral gives the pull of a long thin rod on a point beside it, and in Volume~10 the electric field of a charged wire.
+\end{example}
+
+\begin{property}{Two more roots}\label{prop:711roots}\index{square root!integrals with}
+For $a>0$, and in the second formula for $|x|>a$,
+\[\int\frac{dx}{\sqrt{x^2+a^2}}=\ln\bigl(x+\sqrt{x^2+a^2}\bigr)+C,\qquad\int\frac{dx}{\sqrt{x^2-a^2}}=\ln\bigl|x+\sqrt{x^2-a^2}\bigr|+C.\]
+\end{property}
+
+With $x=a\tan\theta$ the first one becomes $\int\sec\theta\,d\theta$, which you know. The hyperbolic functions of Chapter~6 are even faster. Put $x=a\sinh t$: since $1+\sinh^2t=\cosh^2t$, the integral is $\int1\,dt=t+C$.
+
+Before you use any of this, look for a plain substitution. In $\int x\sqrt{x^2+9}\,dx$ the factor $x$ makes $u=x^2+9$ work, and no angle is needed.
+
+\quickq{Find $\displaystyle\int\frac x{\sqrt{9-x^2}}\,dx$. Do you need an angle?}
+
+\section{Partial fractions}\label{sec:711pf}
+
+\keyidea{Every fraction of polynomials splits into simple pieces, and each piece can be integrated. The answer contains only fractions, logarithms and arctangents.}
+
+How to split a fraction was shown in Volume~3, Chapter~4. If the top doesn't have a smaller degree than the bottom, divide first. Then factor the bottom into linear factors and quadratic factors without real roots, and give each factor its own terms with unknown numbers on top.
+
+\begin{theorem}{Integrals of rational functions}\index{rational function!integral}\index{partial fractions}
+Every rational function is a sum of a polynomial and of terms of the following kinds, where $k$ is a whole number and the quadratic has no real roots:
+\[\frac A{x-r}\,,\qquad\frac A{(x-r)^k}\ (k\ge2),\qquad\frac{Bx+D}{(x^2+px+q)^k}\ (k\ge1).\]
+Its antiderivative is a sum of a rational function, logarithms and arctangents.
+\end{theorem}
+
+The first two kinds give $A\ln|x-r|$ and $\frac A{1-k}(x-r)^{1-k}$. For the third with $k=1$, use part (b) of the next example. For larger $k$ there is a reduction formula, like the one for sine. The only thing that can stop you is the bottom: for a high degree you may not find its factors exactly.
+
+\begin{example}{Two real roots, and none}\label{ex:711pf}
+Find (a) $\displaystyle\int\frac{x+7}{x^2-x-6}\,dx$, (b) $\displaystyle\int\frac{3x+2}{x^2+4x+13}\,dx$.
+
+\solution
+\step{(a) Split} The bottom is $(x-3)(x+2)$. From $x+7=A(x+2)+B(x-3)$ we get $A=2$ with $x=3$, and $B=-1$ with $x=-2$. So the integral is $2\ln|x-3|-\ln|x+2|+C$.
+
+\step{(b) Get the derivative of the bottom on top} The quadratic has no real roots. Its derivative is $2x+4$, and $3x+2=\frac32(2x+4)-4$. The first part gives a logarithm.
+
+For the rest, complete the square: $x^2+4x+13=(x+2)^2+3^2$. Then the pattern for $\arctan$ applies:
+\[\frac32\ln(x^2+4x+13)-\frac43\arctan\frac{x+2}3+C.\]
+\end{example}
+
+\begin{example}{How fast does a rumor spread?}\label{ex:711rumor}
+Let $y$ be the fraction of a town that has heard a rumor. It spreads when someone who knows it meets someone who doesn't, so a simple model is $\frac{dy}{dt}=0.5\,y(1-y)$, with $t$ in hours. How long does it take from 1\% to 50\%, and from 1\% to 99\%?
+
+\solution
+\step{Turn the rate over} As long as $0<y<1$, $y$ is increasing, and $t$ is a function of $y$ with $\frac{dt}{dy}=\frac2{y(1-y)}$ (Chapter~5). So the time from $y_1$ to $y_2$ is an integral.
+
+\step{Split} $\dfrac1{y(1-y)}=\dfrac1y+\dfrac1{1-y}$, so $\displaystyle\int\frac{2\,dy}{y(1-y)}=2\ln\frac y{1-y}+C$.
+
+\step{Put in the limits} At $y=0.5$ the logarithm is 0, at $0.01$ it is $-\ln99$, and at $0.99$ it is $\ln99$. The times are $2\ln99\approx9.2$ hours and $4\ln99\approx18.4$ hours.
+\end{example}
+
+Turning the rate over is a first step into differential equations. Volume~12, Chapter~2 makes a method of it.
+
+Partial fractions also explain the logarithm in the integral of the secant. This is Barrow's idea in modern notation. Multiply top and bottom by $\cos x$ and put $u=\sin x$:
+\[\int\frac{\cos x}{1-\sin^2x}\,dx=\int\frac{du}{1-u^2}=\int\left(\frac{1/2}{1+u}+\frac{1/2}{1-u}\right)du=\frac12\ln\frac{1+\sin x}{1-\sin x}+C.\]
+It looks different from Theorem~\ref{th:711sec}, but it is the same function. Historians call it the first use of partial fractions in an integral.
+
+\quickq{Find $\displaystyle\int\frac2{x^2-1}\,dx$.}
+
+\section{Integrals with no formula}
+
+\keyidea{Every continuous function has an antiderivative. For $e^{-x^2}$ and many others it can be proved that this antiderivative isn't a formula in the usual functions.}
+
+First say exactly what a ``formula'' is.
+
+\begin{definition}{Elementary function}
+A function is \term[elementary function]{elementary} if it can be built in finitely many steps from constants and $x$ by adding, subtracting, multiplying, dividing, taking roots, and applying $e^x$, $\ln$, the trig functions and their inverses.
+\end{definition}
+
+The derivative of an elementary function is elementary, wherever it exists, since each step has its rule. In the 1830s Joseph Liouville found out how special an elementary function must be if its \emph{antiderivative} is elementary too. Here is a case of his theorem that you can use.
+
+\begin{theorem}{Liouville's test}\label{th:711liou}\index{Liouville's theorem!on integration}
+Let $f$ and $g$ be rational functions, $f\ne0$ and $g$ not constant. Then $f(x)\,e^{g(x)}$ has an elementary antiderivative exactly if there is a rational function $R$ with
+\[f=R'+R\,g'.\]
+In this case $R(x)\,e^{g(x)}+C$ is the antiderivative.
+\end{theorem}
+
+One direction is the product rule: $\bigl(Re^g\bigr)'=(R'+Rg')e^g$. The other direction says that nothing except such a product can work. Its proof needs the algebra of fields (Volume~23) with derivatives added to it, and this series doesn't give it. But the test itself is easy to use.
+
+\begin{theorem}{No formula for the bell curve}\index{normal curve!no elementary antiderivative}
+The antiderivatives of $e^{-x^2}$ aren't elementary.
+\end{theorem}
+\begin{proof}
+Here $f=1$ and $g=-x^2$. We need a rational function $R$ with $1=R'-2xR$.
+
+Suppose that $R$ is a polynomial. It isn't 0. If its degree is $n$, then $2xR$ has the degree $n+1\ge1$, and $R'$ has a smaller degree. So the right side isn't constant.
+
+Now suppose that $R$ isn't a polynomial. Then its reduced bottom has a root $c$, real or complex, so near $c$ the function $R$ grows like $A\,(x-c)^{-k}$ with $k\ge1$ and $A\ne0$. Its derivative grows like $-kA\,(x-c)^{-k-1}$, faster than anything in $2xR$. Nothing cancels it, and $1$ doesn't grow. Contradiction.
+\end{proof}
+
+So no substitution can help here. In the next table, small changes turn an integral with a formula into one without. All of these integrands are harmless on suitable intervals, and all have antiderivatives there.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{62mm}L{40mm}@{}}\toprule
+Function & Antiderivative ($+C$) & Close by, with no formula\\\midrule
+$x\,e^{-x^2}$ & $-\frac12e^{-x^2}$ & $e^{-x^2}$, $\ x^2e^{-x^2}$\\[3pt]
+$x\sin x$ & $\sin x-x\cos x$ & $\frac{\sin x}x$, $\ \sin(x^2)$\\[3pt]
+$\frac1{x\ln x}$ & $\ln|\ln x|$ & $\frac1{\ln x}$, $\ \frac{e^x}x$\\[3pt]
+$\sqrt{1-x^2}$ & $\frac12\arcsin x+\frac12x\sqrt{1-x^2}$ & $\sqrt{1-x^4}$, $\ \sqrt{1+x^3}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+What do you do with such an integral? If it comes up often, it gets a name, just as $\ln x$ is a name for $\int_1^x\frac{dt}t$. The function $\operatorname{erf}$ of Chapter~10 belongs to $e^{-x^2}$, and the \term{sine integral} $\operatorname{Si}(x)=\int_0^x\frac{\sin t}t\,dt$ to $\frac{\sin x}x$ (with the value 1 at 0). If you only need a number, Chapter~13 calculates definite integrals to any accuracy, and Chapter~15 writes the new functions as series.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=12.5cm,height=4.6cm,xmin=-0.3,xmax=15.6,ymin=-0.55,ymax=2.15,xmajorgrids=false,xtick={3.1416,6.2832,9.4248,12.5664},xticklabels={$\pi$,$2\pi$,$3\pi$,$4\pi$},xticklabel style={yshift=-2pt},ytick={1,2},extra y ticks={1.5708},extra y tick labels={$\frac\pi2$},extra y tick style={grid=none}]
+\addplot[helper,domain=0:15.3]{1.5708};
+\addplot[other,domain=0.01:15,samples=140]{sin(deg(x))/x};
+\addplot[main,smooth]coordinates{(0.00,0.0000) (0.25,0.2491) (0.50,0.4931) (0.75,0.7270) (1.00,0.9461) (1.25,1.1464) (1.50,1.3247) (1.75,1.4782) (2.00,1.6054) (2.25,1.7055) (2.50,1.7785) (2.75,1.8256) (3.00,1.8487) (3.25,1.8501) (3.50,1.8331) (3.75,1.8012) (4.00,1.7582) (4.25,1.7079) (4.50,1.6541) (4.75,1.6004) (5.00,1.5499) (5.25,1.5053) (5.50,1.4687) (5.75,1.4416) (6.00,1.4247) (6.25,1.4182) (6.50,1.4218) (6.75,1.4344) (7.00,1.4546) (7.25,1.4807) (7.50,1.5107) (7.75,1.5425) (8.00,1.5742) (8.25,1.6038) (8.50,1.6296) (8.75,1.6503) (9.00,1.6650) (9.25,1.6731) (9.50,1.6745) (9.75,1.6693) (10.00,1.6583) (10.25,1.6425) (10.50,1.6229) (10.75,1.6011) (11.00,1.5783) (11.25,1.5561) (11.50,1.5357) (11.75,1.5184) (12.00,1.5050) (12.25,1.4962) (12.50,1.4923) (12.75,1.4935) (13.00,1.4994) (13.25,1.5094) (13.50,1.5229) (13.75,1.5389) (14.00,1.5562) (14.25,1.5739) (14.50,1.5907) (14.75,1.6058) (15.00,1.6182)};
+\node[anchor=west,fill=white,inner sep=1.5pt]at(axis cs:3.3,0.45){\small$\frac{\sin x}x$};
+\node[anchor=west,fill=white,inner sep=1.5pt]at(axis cs:2.2,1.24){\small$\operatorname{Si}(x)$};
+\end{axis}
+\end{tikzpicture}
+\caption{The sine integral. It has no formula in the usual functions, but it is a smooth curve like any other.}\label{fig:711si}
+\end{figure}
+
+Computer algebra programs know these names. Some of them also use parts of a method that Robert Risch published in 1969. In principle it decides whether an elementary antiderivative exists, and finds it. No program covers every case. So a program can fail, or give an answer in an unexpected form.
+
+\begin{method}{Finding an integral}\index{integral!strategy}\index{computer algebra}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Simplify: multiply out, split a sum, divide polynomials, use an identity.
+\item Look for an inner function whose derivative is there, up to a constant. Substitute.
+\item A product of different kinds, a logarithm or an inverse function: try parts.
+\item Trig powers, roots of quadratics, fractions of polynomials: use their methods.
+\item Ask a computer algebra program. If it answers with names such as $\operatorname{erf}$ or $\operatorname{Si}$, there is probably no formula. Then calculate numbers.
+\item Differentiate the result, yours or the computer's, to see whether it is right.
+\end{enumerate}
+\end{method}
+
+Differentiating is safe, since you follow rules. Integrating is a search, because products and compositions have no rule.
+
+\quickq{Either $x^2e^{x^2}$ or $x^3e^{x^2}$ has an elementary antiderivative. Find it.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+substitution & $\int f(g(x))g'(x)\,dx=\int f(u)\,du$ with $u=g(x)$. Change the limits too.\\[3pt]
+parts & $\int uv'\,dx=uv-\int u'v\,dx$. Choose $u$ so that $u'$ is simpler.\\[3pt]
+$\sin^mx\cos^nx$ & An odd power: split off one factor. Both even: double angles.\\[3pt]
+secant & $\int\sec x\,dx=\ln|\sec x+\tan x|+C$.\\[3pt]
+roots & $x=a\sin\theta$, $a\tan\theta$, $a\sec\theta$ for $\sqrt{a^2-x^2}$, $\sqrt{x^2+a^2}$, $\sqrt{x^2-a^2}$.\\[3pt]
+rational functions & Divide, factor the bottom, split, integrate the pieces.\\[3pt]
+no formula & $e^{-x^2}$, $\frac{\sin x}x$, $\frac1{\ln x}$, $\frac{e^x}x$: antiderivatives exist but aren't elementary.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find the integrals by substitution.
+\begin{rowparts}\item $\int(3x-1)^5\,dx$ \item $\int\cos x\;e^{\sin x}\,dx$ \item $\int\frac x{x^2+5}\,dx$ \item $\int\frac{dx}{x\ln x}$\end{rowparts}\end{problem}
+
+\begin{problem}Calculate with new limits, without going back to $x$.
+\begin{rowparts}\item $\int_0^1x(1+x^2)^3\,dx$ \item $\int_0^{\pi/2}\frac{\cos x}{1+\sin x}\,dx$ \item $\int_0^4\frac{dx}{\sqrt{2x+1}}$\end{rowparts}\end{problem}
+
+\begin{problem}Integrate by parts.
+\begin{rowparts}\item $\int x\sin x\,dx$ \item $\int x^2\ln x\,dx$ \item $\int_0^1xe^{-x}\,dx$ \item $\int\arctan x\,dx$\end{rowparts}\end{problem}
+
+\begin{problem}Find
+\begin{rowparts}\item $\int\sin^3x\,dx$ \item $\int\cos^23x\,dx$ \item $\int_0^\pi\sin^4x\,dx$ \item $\int\tan x\sec^2x\,dx$\end{rowparts}\end{problem}
+
+\begin{problem}Find the integrals by partial fractions.
+\begin{rowparts}\item $\int\frac{dx}{x^2-9}$ \item $\int\frac{x^2}{x+1}\,dx$ \item $\int\frac{x^2+x+2}{x(x^2+2)}\,dx$ \item $\int\frac{x+3}{(x+1)^2}\,dx$\end{rowparts}\end{problem}
+
+\begin{problem}Which substitution removes the root? Write down the integral in the new variable. You don't have to solve it.
+\begin{rowparts}\item $\int\frac{dx}{x^2\sqrt{16-x^2}}$ \item $\int\sqrt{x^2+9}\,dx$ \item $\int x^3\sqrt{x^2+9}\,dx$ \item $\int\sqrt{5+4x-x^2}\,dx$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item $\int f(x)g(x)\,dx=\int f(x)\,dx\cdot\int g(x)\,dx$. \item If a continuous function has no elementary antiderivative, its definite integrals don't exist. \item If two correct answers to the same integral look different, they differ by a constant on each interval. \item $\int_0^\pi f(\sin x)\cos x\,dx=0$ for every continuous function $f$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Let $f$ be continuous on $[-a,a]$. Use the substitution $u=-x$ on the left half to show that $\int_{-a}^af(x)\,dx$ is 0 if $f$ is odd, and $2\int_0^af(x)\,dx$ if $f$ is even. Then find $\int_{-2}^2\bigl(x^3\cos x+x^2\bigr)\,dx$ without much work.\end{problem}
+
+\begin{problem}A float on a spring moves with the velocity $v(t)=5e^{-t}\cos2t$ (in m/s, $t$ in seconds). Find an antiderivative with parts, as in Example~\ref{ex:711back}(b). How far from its starting point is the float after $\pi$ seconds, and where does it come to rest in the end?\end{problem}
+
+\begin{problem}A heater with the resistance $53~\Omega$ runs on the voltage $U(t)=325\sin(\omega t)$ (in volts), so its power at the time $t$ is $\frac{U(t)^2}{53}$ in watts.
+\begin{parts}\item Find the average power over half a period, $0\le\omega t\le\pi$. \item A dimmer cuts off the beginning of every half-wave, so that the voltage is 0 until $\omega t=\alpha$. Show that the fraction $1-\frac\alpha\pi+\frac{\sin2\alpha}{2\pi}$ of the power is left. \item How much is left for $\alpha=\frac\pi3$ and for $\alpha=\frac\pi2$?\end{parts}\end{problem}
+
+\begin{problem}Areas under a circle.
+\begin{parts}\item Find the area of the ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ with an integral. \item An oil tank is a horizontal cylinder with the radius 1~m and the length 4~m. The oil is 0.5~m deep at the deepest place. Use the formula of Example~\ref{ex:711circle} to find how many cubic meters are in the tank.\end{parts}\end{problem}
+
+\begin{problem}On a Mercator map the equator is 40~cm long.
+\begin{parts}\item At which distance from the equator are the latitudes $40\dg$, $60\dg$ and $80\dg$ drawn? \item By which factor are \emph{areas} at the latitude $60\dg$ too large, compared with areas at the equator? \item Why can't the map show the North Pole?\end{parts}\end{problem}
+
+\begin{problem}A skydiver who falls flat, with arms and legs spread, approaches a speed of about 50~m/s. A good model for the speed is $\frac{dv}{dt}=9.8\,(1-v^2/2500)$, starting from $v=0$. Turn the rate over as in Example~\ref{ex:711rumor}. After what time is the speed 25~m/s, and 45~m/s? How long would it be at 45~m/s without air?\end{problem}
+
+\begin{problem}In a solution two substances react, one molecule with one molecule. At the beginning there are 3 and 2 units of them, and after $t$ minutes $x$ units of each have reacted. The rate is $\frac{dx}{dt}=0.1(3-x)(2-x)$. How long does it take until $x=1$? What happens as $x$ comes close to 2?\end{problem}
+
+\begin{problem}Find the mistake in each line.
+\begin{parts}\item $\int x\cos x\,dx=\frac{x^2}2\sin x+C$. \item $\int\frac{dx}{x^2+4}=\ln(x^2+4)+C$. \item $\int_0^3\frac x{\sqrt{x^2+16}}\,dx=\frac12\int_0^3\frac{du}{\sqrt u}=\sqrt3$. \item Parts with $u=\frac1x$ and $v'=1$ gives $\int\frac{dx}x=\frac1x\cdot x+\int\frac1{x^2}\cdot x\,dx=1+\int\frac{dx}x$, so $0=1$.\end{parts}\end{problem}
+
+\begin{problem}Use $x=\tan\theta$ and then parts for $\int\sec^3\theta\,d\theta=\int\sec\theta\cdot\sec^2\theta\,d\theta$ to show that
+\[\int\sqrt{1+x^2}\,dx=\frac12\Bigl(x\sqrt{1+x^2}+\ln\bigl(x+\sqrt{1+x^2}\bigr)\Bigr)+C.\]
+What is $\int_0^1\sqrt{1+x^2}\,dx$? (Chapter~12 needs this for the length of a parabola.)\end{problem}
+
+\begin{problem}Choose a method and find
+\begin{rowparts}\item $\int\frac{\sqrt x}{1+x}\,dx$ \item $\int(\ln x)^2\,dx$ \item $\int\frac{dx}{e^x+1}$ \item $\int\frac{x+1}{\sqrt{4-x^2}}\,dx$\end{rowparts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Give these functions to a computer algebra program, such as the free SymPy: $x^ne^{-x^2}$ for $n=0,1,2,3,4,5$, then $\sin(x^2)$, $x\sin(x^2)$, $\sqrt{1+x^3}$, $x^2\sqrt{1+x^3}$ and $\ln(\ln x)$.
+\begin{parts}\item Which antiderivatives are elementary? \item Look up one unknown name in an answer. How is this function defined? \item Which pattern do you see for $x^ne^{-x^2}$? Use parts with $v'=xe^{-x^2}$ to explain it.\end{parts}\end{problem}
+
+\begin{problem}Let $I_n=\int_0^1x^ne^{x-1}\,dx$.
+\begin{parts}\item Show that $I_0=1-\frac1e\approx0.632$ and $I_n=1-n\,I_{n-1}$. \item Start with the rounded value 0.632 and calculate $I_1,\dots,I_8$. Which values are certainly wrong, and how do you know? \item The rounding error of $I_0$ is about 0.00012. What has become of it in $I_8$? \item Now go backward with $I_{n-1}=\frac{1-I_n}n$, starting with the wrong value $I_{12}=0$. How good is $I_6$? Explain.\end{parts}\end{problem}
+
+\begin{problem}One integral, many answers.
+\begin{parts}\item Find $\int\sin x\cos x\,dx$ with $u=\sin x$, with $u=\cos x$, and with a double angle. Compare the three results. \item Henry Bond's guess was $\int\sec x\,dx=\ln\left|\tan\left(\frac x2+\frac\pi4\right)\right|+C$. Check it with a derivative. \item The function that is $\ln x$ for $x>0$ and $\ln(-x)+5$ for $x<0$ has the derivative $\frac1x$ everywhere except at 0. Does this contradict ``$+C$''? Compare with the theorem on functions with the same derivative in Chapter~7.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Let $S_n=\int_0^{\pi/2}\sin^nx\,dx$.
+\begin{parts}\item Show that $S_n=\frac{n-1}nS_{n-2}$ for $n\ge2$. Find $S_0,\dots,S_5$. \item Why is $S_{2k+1}\le S_{2k}\le S_{2k-1}$? Conclude that $\frac{S_{2k}}{S_{2k+1}}\to1$. \item Deduce the \term{Wallis product}
+\[\frac\pi2=\frac{2\cdot2}{1\cdot3}\cdot\frac{4\cdot4}{3\cdot5}\cdot\frac{6\cdot6}{5\cdot7}\cdots\]
+\item How close is the product of the first 10 fractions?\end{parts} Volume~31, Chapter~11 uses such products to estimate very large factorials.\end{starproblem}
+
+\begin{starproblem}Let $m,n\ge1$ be whole numbers.
+\begin{parts}\item Use the formulas for products of sines and cosines (Volume~4, Chapter~5) to show that $\int_0^{2\pi}\sin mx\cos nx\,dx=0$ always, and that $\int_0^{2\pi}\sin mx\sin nx\,dx$ is 0 for $m\ne n$ and $\pi$ for $m=n$. \item A sound is a mixture $f(x)=b_1\sin x+b_2\sin2x+\dots+b_N\sin Nx$. Show how an integral recovers each single $b_n$ from $f$. \item Find the numbers $b_n$ for $f(x)=\sin^3x$ without an integral, and check $b_3$ with one.\end{parts} This is the start of Fourier series (Volume~14, Chapter~2).\end{starproblem}
+
+\begin{starproblem}Put $t=\tan\frac x2$ for $-\pi<x<\pi$.
+\begin{parts}\item Show that $\sin x=\frac{2t}{1+t^2}$, $\cos x=\frac{1-t^2}{1+t^2}$ and $dx=\frac{2\,dt}{1+t^2}$. Why does every quotient of two polynomials in $\sin x$ and $\cos x$ then have an elementary antiderivative? \item Show that $\int\frac{dx}{5+4\cos x}=\frac23\arctan\left(\frac13\tan\frac x2\right)+C$ on $(-\pi,\pi)$. \item Someone puts the limits 0 and $2\pi$ into this formula and gets 0. Why is that impossible, and where is the mistake? Find the right value $\frac{2\pi}3$.\end{parts}\end{starproblem}
+
+\begin{starproblem}Let $B(m,n)=\int_0^1x^m(1-x)^n\,dx$ for whole numbers $m,n\ge0$.
+\begin{parts}\item Use parts to show that $B(m,n)=\frac n{m+1}B(m+1,n-1)$ for $n\ge1$, and conclude
+\[B(m,n)=\frac{m!\,n!}{(m+n+1)!}\,.\]
+\item Put $x=\sin^2\theta$ to show that $\int_0^{\pi/2}\sin^{2m+1}\theta\cos^{2n+1}\theta\,d\theta=\frac12B(m,n)$, and calculate $\int_0^{\pi/2}\sin^5\theta\cos^7\theta\,d\theta$. \item Show that $\frac{B(m+1,n)}{B(m,n)}=\frac{m+1}{m+n+2}$.\end{parts}
+(The numbers $B(m,n)$ return in statistics as the beta distribution. There (c) estimates the chance of heads after $m$ heads and $n$ tails.)\end{starproblem}
+
+\begin{starproblem}
+\begin{parts}\item Use Liouville's test (Theorem~\ref{th:711liou}) to show that $\frac{e^x}x$ has no elementary antiderivative. \item Deduce the same for $\frac1{\ln x}$ and for $\ln(\ln x)$, for $x>1$. \item Find all polynomials $p$ of degree at most 2 for which $p(x)\,e^{-x^2}$ has an elementary antiderivative. \item For which constants $c$ does $\left(\frac1x+\frac c{x^2}\right)e^x$ have one?\end{parts}\end{starproblem}
+\countproblems

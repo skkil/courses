@@ -1,0 +1,510 @@
+\chapter{Derivatives of Exponentials, Logs and Trig}
+
+\begin{opening}
+Which function is its own rate of change?
+\end{opening}
+
+\bigpicture
+
+The function $e^x$. Wherever its graph has the height 5, it also has the slope 5. Where the height is 100, the slope is 100. Apart from constant multiples such as $3e^x$, no other function does this.
+
+Such a function is what you need for things that grow or shrink by themselves. A population, a debt or the temperature difference between a pot of soup and the kitchen changes at a rate that is a fixed multiple $k$ of what is there at the moment. In the language of derivatives this is $y'=ky$, and all its solutions are $y=Ce^{kx}$.
+
+The rest of the chapter needs very little new work. Chapter~1 found limits at 0 for $e^x$, $\sin x$ and $\cos x$. Together with the laws of exponents and the addition formulas they give the slopes of $e^x$ and $\sin x$ \emph{everywhere}. The chain rule and the rule for inverse functions from Chapter~5 then deliver logarithms, all real powers, the arcsine and the arctangent, and the hyperbolic functions. At the end you can differentiate every function that is built from powers, exponentials, logarithms and trigonometric functions.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=33mm](a)at(-5.7,1.5){\textbf{Limit at 0}\\[5pt]$\dfrac{e^h-1}h\to1$};
+\node[mapbox,text width=33mm](b)at(-5.7,-1.6){\textbf{Limits at 0}\\[5pt]$\dfrac{\sin h}h\to1$\\[6pt]$\dfrac{1-\cos h}h\to0$};
+\node[mapbox,fill=mbtint,text width=28mm](e)at(-0.95,1.5){$(e^x)'=e^x$};
+\node[mapbox,fill=mbtint,text width=28mm](s)at(-0.95,-1.6){$(\sin x)'=\cos x$\\$(\cos x)'=-\sin x$};
+\node[mapbox,text width=46mm](p)at(4.75,2.25){chain rule: $b^x$, $\sinh x$, $\cosh x$};
+\node[mapbox,text width=46mm](q)at(4.75,0.75){inverse: $\ln x$, and with it $x^r$, $x^x$};
+\node[mapbox,text width=46mm](r)at(4.75,-0.75){quotient rule: $\tan x$};
+\node[mapbox,text width=46mm](t)at(4.75,-2.25){inverse: $\arcsin x$, $\arctan x$};
+\draw[maparrow](a)--(e);\draw[maparrow](b)--(s);
+\draw[maparrow](e.east)--(p.west);\draw[maparrow](e.east)--(q.west);\draw[maparrow](s.east)--(r.west);\draw[maparrow](s.east)--(t.west);
+\end{tikzpicture}
+\caption{Everything in this chapter comes from limits at the single place 0.}\label{fig:76map}
+\end{figure}
+
+\section{Why e is natural}
+
+\keyidea{The slope of $b^x$ is always the same multiple of its height. For the base $e$ this multiple is 1, so $e^x$ is its own derivative.}
+
+Take any base $b>0$ and write down the difference quotient of $b^x$. By the law $b^{x+h}=b^x\,b^h$,
+\[\frac{b^{x+h}-b^x}h=b^x\cdot\frac{b^h-1}h.\]
+The step $h$ appears only in the second factor, and this factor doesn't contain $x$. So its limit for $h\to0$ is a number $k_b$ that depends on the base alone. It is the slope of the curve at $x=0$, where the height is 1. At every other place the slope is $k_b$ times the height.
+
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+base $b$ & 2 & 2.5 & $e=2.718\ldots$ & 3 & 10\\
+slope at 0, $\;k_b$ & 0.693 & 0.916 & 1 & 1.099 & 2.303\\\bottomrule
+\end{tabular}
+\end{center}
+
+With the base 2 the slope is about 69\% of the height, and with the base 3 it is about 110\%. The limit $\frac{e^h-1}h\to1$ of Chapter~1 says that $e$ is the base for which it is exactly 100\%. The other numbers in the table are familiar too: they are $\ln2$, $\ln2.5$, $\ln3$ and $\ln10$.
+
+\begin{theorem}{Derivative of exponential functions}\index{exponential function!derivative}\label{th:76exp}
+For every base $b>0$ and every $x$,
+\[\frac d{dx}\,e^x=e^x,\qquad\frac d{dx}\,b^x=b^x\ln b,\qquad\text{and}\qquad\frac d{dx}\,e^{kx}=k\,e^{kx}\]
+for every number $k$.
+\end{theorem}
+\begin{proof}
+For $b=e$ the calculation above gives $e^x\cdot1$. The chain rule gives $e^{kx}\cdot k$. Finally $b^x=e^{x\ln b}$, which is the case $k=\ln b$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7.2cm,height=6.4cm,xmin=-1.7,xmax=1.75,ymin=0,ymax=4.4,xtick={-1,1},ytick={2,3,4},ylabel={}]
+\addplot[main,black!55,domain=-1.7:1.7]{2^x};\addplot[main,line width=1.3pt,domain=-1.7:1.45]{exp(x)};\addplot[main,black!55,domain=-1.7:1.22]{3^x};
+\addplot[helper,line width=0.8pt,domain=-1:1.6]{1+x};
+\node[dot]at(axis cs:0,1){};
+\node[font=\small,anchor=east,fill=white,inner sep=1pt]at(axis cs:1.05,3.9){$3^x$};
+\node[font=\small,anchor=south west,fill=white,inner sep=1pt]at(axis cs:1.4,3.75){$e^x$};
+\node[font=\small,anchor=south,fill=white,inner sep=1pt]at(axis cs:1.62,3.12){$2^x$};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:1.02,1.75){$1+x$};
+\end{axis}
+\begin{axis}[xshift=7.9cm,mbaxis,width=7.2cm,height=6.4cm,xmin=-1.7,xmax=1.75,ymin=0,ymax=4.4,xtick={-1,0.2,1.2},xticklabels={$-1$,$a-1$,$a$},ytick={2,3,4},grid=none,ylabel={}]
+\addplot[main,line width=1.3pt,domain=-1.7:1.45]{exp(x)};
+\draw[main](axis cs:0.2,0)--(axis cs:1.2,0)--(axis cs:1.2,3.3201);
+\addplot[other,domain=0.2:1.5]{3.3201*(x-0.2)};
+\node[dot]at(axis cs:1.2,3.3201){};
+\node[font=\small,anchor=south]at(axis cs:0.86,0){1};\node[font=\small,anchor=west]at(axis cs:1.22,1.6){$e^a$};
+\node[font=\small,anchor=east]at(axis cs:0.95,3.1){slope $e^a$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: all curves $b^x$ go through $(0,1)$, and $e^x$ has the slope 1 there. Right: slope equals height, so every tangent to $e^x$ meets the $x$-axis exactly 1 to the left of the point of contact.}\label{fig:76exp}
+\end{figure}
+
+If you calculated with the base 2, a factor 0.693 would follow you through every formula. The base $e$ is called natural because it needs no factor.
+
+Now turn the question around. If you know only that the rate is $k$ times the amount, what can the function be?
+
+\begin{theorem}{Growth law}\index{growth law}\index{exponential growth}
+Let $k$ be a number. On an interval, the differentiable functions that satisfy
+\[y'(x)=k\,y(x)\qquad\text{for all }x\]
+are exactly the functions $y=C\,e^{kx}$ with a constant $C$. If 0 is in the interval, $C=y(0)$.
+\end{theorem}
+\begin{proof}
+The derivative of $Ce^{kx}$ is $k\cdot Ce^{kx}$, so these functions satisfy the equation. Now let $y$ be \emph{any} solution, and look at the quotient $\frac y{e^{kx}}=y\,e^{-kx}$. By the product rule
+\[\bigl(y\,e^{-kx}\bigr)'=y'\,e^{-kx}-k\,y\,e^{-kx}=(y'-ky)\,e^{-kx}=0.\]
+A function whose slope is 0 on a whole interval is constant there. (This sounds clear, and Chapter~7 proves it.) So $y\,e^{-kx}=C$.
+\end{proof}
+
+The constant $k=\frac{y'}y$ is the relative rate of Chapter~4. For $k>0$ the amount doubles whenever $x$ grows by $\frac{\ln2}k$. For $k<0$ it halves whenever $x$ grows by $\frac{\ln2}{|k|}$, the half-life.
+
+\begin{example}{Soup in the kitchen}\label{ex:76soup}
+A pot of soup at $90\dg$C stands in a kitchen at $20\dg$C. After 10 minutes it has $62\dg$C. Assume that it cools at a rate proportional to the difference between the soup and the air (\term{Newton's law of cooling}). How fast does it cool at the start, and when does it reach $50\dg$C?
+
+\solution
+\step{A function with $y'=ky$} Let $y(t)=T(t)-20$ be the difference after $t$ minutes. Then $y'=T'=ky$ and $y(0)=70$, so $y=70e^{kt}$.
+
+\step{Find $k$} $y(10)=42$ gives $e^{10k}=0.6$ and $k=\frac{\ln0.6}{10}\approx-0.0511$ per minute.
+
+\step{Rate at the start} $y'(0)=k\cdot70\approx-3.6$. The soup loses about $3.6\dg$C per minute at first.
+
+\step{Time} $30=70e^{kt}$ gives $t=\frac{\ln(3/7)}k\approx16.6$ minutes.
+\end{example}
+
+\quickq{A culture of 200 bacteria grows at the relative rate 0.3 per hour. Write down the number $y(t)$ after $t$ hours. How fast is it growing at the moment when there are 1,000 bacteria?}
+
+\section{Exponentials and logarithms}
+
+\keyidea{The derivative of $\ln x$ is $\frac1x$. By the chain rule $e^{g(x)}$ has the derivative $g'(x)\,e^{g(x)}$, and $\ln g(x)$ has $\frac{g'(x)}{g(x)}$.}
+
+\begin{theorem}{Logarithms and real powers}\index{logarithm!derivative}\index{power rule!real exponents}\label{th:76ln}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item For $x>0$, $\;(\ln x)'=\frac1x$. For all $x\ne0$, $\;(\ln|x|)'=\frac1x$.
+\item For a base $b>0$ with $b\ne1$ and $x>0$, $\;(\log_bx)'=\frac1{x\ln b}$.
+\item For every real exponent $r$ and $x>0$, $\;(x^r)'=r\,x^{r-1}$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The logarithm is the inverse of $e^x$. At the point $(y,x)$ with $x=e^y$ the exponential curve has the slope $e^y=x$, so the inverse has the slope $\frac1x$ at the mirror point (Chapter~5). If $x<0$, then $|x|=-x$, and the chain rule gives $\frac1{-x}\cdot(-1)=\frac1x$. For the base $b$ use $\log_bx=\frac{\ln x}{\ln b}$. For the powers write $x^r=e^{r\ln x}$. The derivative is $e^{r\ln x}\cdot\frac rx=x^r\cdot\frac rx=r\,x^{r-1}$.
+\end{proof}
+
+So the power rule is now complete. For instance $x^{\sqrt2}$ has the derivative $\sqrt2\,x^{\sqrt2-1}$. The logarithm also fills a gap. Differentiating powers gives you $x^2$, $x$, $1$, $x^{-2}$ and so on, each with a factor, but never $x^{-1}$, because $x^0$ is constant. The function whose derivative is $x^{-1}$ is $\ln x$. Chapter~10 needs this.
+
+\begin{example}{Four derivatives}\label{ex:76four}
+Differentiate (a) $x^2e^{-3x}$, (b) $\ln(x^2+4x+5)$, (c) $5^{x^2}$, (d) $\ln\sqrt{\dfrac{1+x}{1-x}}$ for $-1<x<1$.
+
+\solution
+\step{(a) Product and chain rule} $2x\,e^{-3x}+x^2\cdot(-3)e^{-3x}=x(2-3x)\,e^{-3x}$.
+
+\step{(b) Inner derivative on top} $\dfrac{2x+4}{x^2+4x+5}$.
+
+\step{(c) Factor $\ln5$ and inner derivative} $5^{x^2}\cdot\ln5\cdot2x$.
+
+\step{(d) First the laws of logarithms} The function is $\frac12\bigl(\ln(1+x)-\ln(1-x)\bigr)$. Its derivative is
+\[\frac12\left(\frac1{1+x}+\frac1{1-x}\right)=\frac1{1-x^2}.\]
+Without the first step you would need the chain rule twice and the quotient rule.
+\end{example}
+
+The slope of $\ln x$ at $x=1$ is 1. This one fact leads back to the way $e$ was defined in Volume~3.
+
+\begin{property}{$e$ as a limit}\index{e (Euler's number)!as a limit}
+As $h\to0$, the number $(1+h)^{1/h}$ goes to $e$. For every real number $x$,
+\[\left(1+\frac xn\right)^n\to e^x\qquad\text{as }n\to\infty.\]
+\end{property}
+\begin{proof}
+The slope at 1 is the limit of $\frac{\ln(1+h)-\ln1}h=\ln\bigl((1+h)^{1/h}\bigr)$, so this logarithm goes to 1. The exponential function is continuous, so $(1+h)^{1/h}\to e^1$. For the second limit and $x\ne0$ put $h=\frac xn$. Then $\left(1+\frac xn\right)^n=\bigl((1+h)^{1/h}\bigr)^x\to e^x$.
+\end{proof}
+
+\begin{mistake}
+Using the power rule for an exponential. The derivative of $2^x$ is \emph{not} $x\,2^{x-1}$. In $x^2$ the base moves and the exponent is fixed, and in $2^x$ it is the other way round. A test at $x=0$ shows the error. The graph of $2^x$ clearly rises there, with the slope $\ln2\approx0.69$, but $x\,2^{x-1}$ would give 0.
+\end{mistake}
+
+\quickq{Differentiate $\ln(5x)$ and $\ln(x^5)$ for $x>0$. Why does the 5 disappear in the first derivative and not in the second?}
+
+\section{Sine and cosine}
+
+\keyidea{If angles are measured in radians, the slope of the sine is the cosine, and the slope of the cosine is minus the sine.}
+
+Figure~\ref{fig:76sin} shows this before any proof. Where the sine has a top or a bottom, its slope is 0, and so is the cosine. Where the sine rises most steeply, the cosine is 1.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=13cm,height=3.7cm,xmin=-0.3,xmax=6.9,ymin=-1.4,ymax=1.5,xtick={1.5708,3.1416,4.7124,6.2832},xticklabels=\empty,ytick={-1,1},yticklabel style={fill=white,inner sep=1pt},ylabel={$\sin x$},clip=false]
+\addplot[main,domain=0:6.7]{sin(deg(x))};
+\foreach\a in{0,0.7854,1.5708,2.3562,3.1416,3.927,4.7124,5.4978,6.2832}{\edef\t{\noexpand\draw[black,line width=1.3pt](axis cs:{\a-0.33/sqrt(1+4*cos(deg(\a))^2)},{sin(deg(\a))-0.33*cos(deg(\a))/sqrt(1+4*cos(deg(\a))^2)})--(axis cs:{\a+0.33/sqrt(1+4*cos(deg(\a))^2)},{sin(deg(\a))+0.33*cos(deg(\a))/sqrt(1+4*cos(deg(\a))^2)});\noexpand\fill[mbblue](axis cs:\a,{sin(deg(\a))})circle(1.7pt);}\t}
+\end{axis}
+\begin{axis}[yshift=-3.05cm,mbaxis,width=13cm,height=3.7cm,xmin=-0.3,xmax=6.9,ymin=-1.4,ymax=1.5,xtick={1.5708,3.1416,4.7124,6.2832},xticklabels=\empty,ytick={-1,1},yticklabel style={fill=white,inner sep=1pt},ylabel={slope},clip=false]
+\addplot[main,domain=0:6.7]{cos(deg(x))};
+\addplot[only marks,mark=*,mark size=1.7pt,mbblue]coordinates{(0,1)(0.7854,0.7071)(1.5708,0)(2.3562,-0.7071)(3.1416,-1)(3.927,-0.7071)(4.7124,0)(5.4978,0.7071)(6.2832,1)};
+\node[font=\small,anchor=north]at(axis cs:1.5708,-1.45){$\frac\pi2$};\node[font=\small,anchor=north]at(axis cs:3.1416,-1.45){$\pi$};\node[font=\small,anchor=north]at(axis cs:4.7124,-1.45){$\frac{3\pi}2$};\node[font=\small,anchor=north]at(axis cs:6.2832,-1.45){$2\pi$};
+\end{axis}
+\end{tikzpicture}
+\caption{Short tangents on the sine curve. Below, their slopes give the cosine curve.}\label{fig:76sin}
+\end{figure}
+
+\begin{theorem}{Derivatives of the trigonometric functions}\index{sine!derivative}\index{cosine!derivative}\index{tangent function!derivative}
+For $x$ in radians,
+\[(\sin x)'=\cos x,\qquad(\cos x)'=-\sin x,\qquad(\tan x)'=\frac1{\cos^2x}=1+\tan^2x,\]
+the last one wherever $\cos x\ne0$.
+\end{theorem}
+\begin{proof}
+With the addition formula $\sin(x+h)=\sin x\cos h+\cos x\sin h$ (Volume~4, Chapter~5),
+\[\frac{\sin(x+h)-\sin x}h=\cos x\cdot\frac{\sin h}h-\sin x\cdot\frac{1-\cos h}h\ \longrightarrow\ \cos x\cdot1-\sin x\cdot0,\]
+by the two limits of Chapter~1. For the cosine use $\cos x=\sin\left(x+\frac\pi2\right)$. Its derivative is $\cos\left(x+\frac\pi2\right)=-\sin x$. The quotient rule for $\tan x=\frac{\sin x}{\cos x}$ gives
+\[\frac{\cos x\cdot\cos x+\sin x\cdot\sin x}{\cos^2x}=\frac1{\cos^2x},\]
+and dividing $\cos^2x+\sin^2x$ by $\cos^2x$ gives the second form.
+\end{proof}
+
+The reciprocals have names too: $\sec x=\frac1{\cos x}$ (\term{secant}), $\csc x=\frac1{\sin x}$ (\term{cosecant}) and $\cot x=\frac{\cos x}{\sin x}$ (\term{cotangent}). By the quotient rule $(\sec x)'=\sec x\tan x$, $\;(\csc x)'=-\csc x\cot x\;$ and $\;(\cot x)'=-\frac1{\sin^2x}$.
+
+The radian does for angles what $e$ does for exponentials. In degrees every derivative would bring an extra factor $\frac\pi{180}$, because $x\dg$ is the angle $\frac{\pi x}{180}$ in radians (Problem~18).
+
+Differentiate the sine twice, and you get $-\sin x$. So $y=\sin x$ satisfies $y''=-y$, and so does $\cos x$. The acceleration always points back to the middle and grows with the distance. This is how a weight on a spring moves, and it is why springs swing in sine waves (Volume~8, Chapter~9).
+
+\begin{example}{How fast do the days get longer?}\label{ex:76day}
+In Volume~4, Chapter~4 the length of the day in Seoul was modeled by $L(d)=12.2+2.6\cos\left(\frac{2\pi}{365}(d-172)\right)$ hours, for day $d$ of the year. How fast does it change on March~1 ($d=60$)? When does it grow fastest?
+
+\solution
+\step{Chain rule} $L'(d)=-2.6\cdot\frac{2\pi}{365}\,\sin\left(\frac{2\pi}{365}(d-172)\right)\approx-0.0448\,\sin\left(\frac{2\pi}{365}(d-172)\right)$ hours per day.
+
+\step{March 1} The angle is $-1.928$ with the sine $-0.937$. So $L'(60)\approx0.042$ hours, about 2.5 minutes per day.
+
+\step{Fastest} The sine must be $-1$, so $\frac{2\pi}{365}(d-172)=-\frac\pi2$ and $d\approx81$, which is March~22. Then the day grows by $0.0448$ hours, or 2.7 minutes, per day.
+\end{example}
+
+\quickq{Find the slope of $\sin2x$ at $x=0$ and the derivative of $\cos^2x$.}
+
+\section{Inverse trig functions}
+
+\keyidea{The derivatives of $\arcsin x$ and $\arctan x$ contain no angles at all, only algebra: $\frac1{\sqrt{1-x^2}}$ and $\frac1{1+x^2}$.}
+
+\begin{theorem}{Derivatives of the inverse trigonometric functions}\index{arcsine!derivative}\index{arccosine!derivative}\index{arctangent!derivative}
+In radians,
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item $(\arcsin x)'=\frac1{\sqrt{1-x^2}}\;$ and $\;(\arccos x)'=-\frac1{\sqrt{1-x^2}}\;$ for $-1<x<1$,
+\item $(\arctan x)'=\frac1{1+x^2}\;$ for all $x$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Let $\theta=\arcsin x$, so $\sin\theta=x$ with $-\frac\pi2<\theta<\frac\pi2$. The sine has the slope $\cos\theta$ at $\theta$. This is positive, and therefore equal to $\sqrt{1-\sin^2\theta}=\sqrt{1-x^2}$. The inverse has the reciprocal slope. For $\theta=\arctan x$ the tangent has the slope $1+\tan^2\theta=1+x^2$, and again we take the reciprocal. Finally $\arccos x=\frac\pi2-\arcsin x$.
+\end{proof}
+
+You can read the roots off a right triangle, as in Figure~\ref{fig:76arc}. At $x=\pm1$ the arcsine has vertical tangents, because the sine is flat at $\pm\frac\pi2$. So there is no derivative at the ends.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.95]
+\coordinate(A)at(0,0);\coordinate(B)at(3.2,0);\coordinate(C)at(3.2,2.1);
+\draw[shape fill](A)--(B)--(C)--cycle;\pic[rt]{right angle=C--B--A};\pic[ang,"$\theta$"]{angle=B--A--C};
+\node[anchor=south east]at(1.55,1.1){1};\node[anchor=west]at(3.25,1.05){$x$};\node[anchor=north]at(1.6,-0.05){$\sqrt{1-x^2}$};
+\node[anchor=north]at(1.6,-0.85){$\theta=\arcsin x$};
+\end{scope}
+\begin{axis}[xshift=5.2cm,yshift=-1.5cm,mbaxis,width=9.8cm,height=5.2cm,xmin=-4.6,xmax=4.9,ymin=-2,ymax=2.2,xtick={-4,-2,2,4},ytick={-1.5708,1.5708},yticklabels={$-\frac\pi2$,$\frac\pi2$},ylabel={},yticklabel style={fill=white,inner sep=1pt}]
+\addplot[helper,domain=0:4.7]{1.5708};\addplot[helper,domain=-4.5:-0.8]{-1.5708};
+\addplot[main,domain=-4.5:4.7]{rad(atan(x))};
+\addplot[other,domain=-1:1.25]{x};\addplot[other,domain=0.7:3.6]{1.1071+0.2*(x-2)};
+\node[dot]at(axis cs:0,0){};\node[dot]at(axis cs:2,1.1071){};
+\node[font=\small,anchor=east,fill=white,inner sep=1.5pt]at(axis cs:-0.35,0.62){slope 1};
+\node[font=\small,anchor=north,fill=white,inner sep=1.5pt]at(axis cs:2.95,0.95){slope $\frac1{1+2^2}=\frac15$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the triangle behind $\cos(\arcsin x)=\sqrt{1-x^2}$. Right: the arctangent. Its slope $\frac1{1+x^2}$ falls quickly from 1 toward 0.}\label{fig:76arc}
+\end{figure}
+
+\begin{example}{A camera follows a rocket}
+A camera stands 500~m from the launch pad and turns upward to follow a rocket. After $t$ seconds the rocket is $h(t)=5t^2$ meters high. How fast does the camera turn after 10 and after 20 seconds?
+
+\solution
+\step{Angle} $\theta=\arctan\dfrac h{500}$.
+
+\step{Chain rule} $\dfrac{d\theta}{dt}=\dfrac1{1+\left(\frac h{500}\right)^2}\cdot\dfrac1{500}\cdot\dfrac{dh}{dt}=\dfrac{500\,h'}{500^2+h^2}\;$ with $h'=10t$.
+
+\step{After 10 s} $h=500$ and $h'=100$, so $\frac{500\cdot100}{500{,}000}=0.1$ radians per second, about $5.7\dg$ per second.
+
+\step{After 20 s} $h=2{,}000$ and $h'=200$, so $\frac{500\cdot200}{4{,}250{,}000}\approx0.024$ radians per second, about $1.3\dg$ per second. The rocket is twice as fast now, but the camera turns more slowly.
+\end{example}
+
+These rules are used even more often backward. When an integral in Chapter~11 leads to $\frac1{1+x^2}$ or $\frac1{\sqrt{1-x^2}}$, an angle appears in the answer although there was no angle in the question.
+
+\quickq{Find the slope of $\arctan3x$ at $x=0$, and the derivative of $\arcsin\frac x2$ for $-2<x<2$.}
+
+\section{Hyperbolic functions}
+
+\keyidea{$\cosh x$ and $\sinh x$ are the even and the odd part of $e^x$. They follow almost the same rules as cosine and sine, except for some signs. A hanging chain has the shape of a cosh.}
+
+\begin{definition}{Hyperbolic functions}\index{hyperbolic function}\index{hyperbolic cosine}\index{hyperbolic sine}\index{hyperbolic tangent}
+For every real $x$ let
+\[\cosh x=\frac{e^x+e^{-x}}2,\qquad\sinh x=\frac{e^x-e^{-x}}2,\qquad\tanh x=\frac{\sinh x}{\cosh x}.\]
+They are called the hyperbolic cosine, sine and tangent.
+\end{definition}
+
+So $\cosh$ is even, $\sinh$ is odd, and $\cosh x+\sinh x=e^x$. For large $x$ the part with $e^{-x}$ is tiny, and both are close to $\frac12e^x$. That is why $\tanh x$ goes to 1 for $x\to\infty$, and to $-1$ for $x\to-\infty$.
+
+\begin{theorem}{Rules for hyperbolic functions}
+For every real $x$,
+\[\cosh^2x-\sinh^2x=1,\quad\ (\sinh x)'=\cosh x,\quad\ (\cosh x)'=\sinh x,\quad\ (\tanh x)'=\frac1{\cosh^2x}.\]
+\end{theorem}
+\begin{proof}
+$\cosh^2x-\sinh^2x=(\cosh x+\sinh x)(\cosh x-\sinh x)=e^x\cdot e^{-x}=1$. The two derivatives follow from $(e^{-x})'=-e^{-x}$, and the third from the quotient rule and the first formula.
+\end{proof}
+
+The first formula gives the functions their name. The point $(\cosh t,\sinh t)$ lies on the hyperbola $x^2-y^2=1$, just as $(\cos t,\sin t)$ lies on the circle $x^2+y^2=1$. Note that $(\cosh x)'$ has \emph{no} minus sign.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7.4cm,height=6.2cm,xmin=-2.4,xmax=2.5,ymin=-3.4,ymax=4.4,xtick={-2,-1,1,2},ytick={-2,2,3,4},ylabel={}]
+\addplot[helper,domain=-2.4:2.13]{exp(x)/2};
+\addplot[main,line width=1.2pt,domain=-2.1:2.1]{cosh(x)};\addplot[main,black!55,domain=-1.94:2.14]{sinh(x)};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:-1.45,3.2){$\cosh x$};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:-1.35,-2.6){$\sinh x$};
+\node[font=\small,anchor=north west,fill=white,inner sep=1pt]at(axis cs:1.25,1.35){$\frac12e^x$};
+\draw[black!70](axis cs:1.25,1.1)--(axis cs:0.62,0.93);
+\end{axis}
+\begin{axis}[xshift=8cm,mbaxis,width=7.2cm,height=6.2cm,xmin=-3.3,xmax=3.5,ymin=-1.5,ymax=1.7,xtick={-3,-2,-1,1,2,3},ytick={-1,1},ylabel={},yticklabel style={anchor=south east}]
+\addplot[helper,domain=0:3.4]{1};\addplot[helper,domain=-3.2:0]{-1};
+\addplot[main,line width=1.2pt,domain=-3.2:3.4]{tanh(x)};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:1.05,0.62){$\tanh x$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: $\cosh$, $\sinh$ (grey) and their common neighbor $\frac12e^x$ (dashed). Right: $\tanh$ climbs from one level to another. The speed of a falling body with air resistance does this too (Problem~16).}\label{fig:76hyp}
+\end{figure}
+
+Hang a chain between two posts. It looks like a parabola, but it isn't one. Let $y$ be its height above a suitably chosen level. The balance of the forces on the chain leads to the equation $y''=\frac1a\sqrt{1+(y')^2}$, where the length $a>0$ depends on how tightly the chain is pulled (Problem~22). Now try $y=a\cosh\frac xa$. Then $y'=\sinh\frac xa$ and $y''=\frac1a\cosh\frac xa$, and since $\cosh^2=1+\sinh^2$, the equation is satisfied. This curve is called a \term{catenary}. (Volume~8, Chapter~12 returns to cables.)
+
+\begin{example}{A chain between two posts}\label{ex:76chain}
+A chain between two posts that are 4~m apart has the shape $y=2.5\cosh\frac x{2.5}$ for $-2\le x\le2$ (in m). How far does it sag, and at which angle does it meet the posts?
+
+\solution
+\step{Sag} $y(2)-y(0)=2.5\,(\cosh0.8-1)\approx2.5\cdot0.337\approx0.84$~m.
+
+\step{Slope at the end} $y'(2)=\sinh0.8\approx0.888$.
+
+\step{Angle} $\arctan0.888\approx41.6\dg$ above the horizontal.
+\end{example}
+
+The function $\sinh$ is increasing and takes every real value, so it has an inverse. Because $\sinh$ is built from $e^x$, this inverse can be written with a logarithm.
+
+\begin{property}{Inverse hyperbolic sine}\index{inverse hyperbolic function}
+The inverse function of $\sinh$ is
+\[\operatorname{arsinh}x=\ln\left(x+\sqrt{x^2+1}\right),\qquad\text{with}\qquad(\operatorname{arsinh}x)'=\frac1{\sqrt{x^2+1}}\]
+for all real $x$. It is also written $\sinh^{-1}x$.
+\end{property}
+\begin{proof}
+Let $x=\sinh y$ and $u=e^y$. Then $2x=u-\frac1u$, so $u^2-2xu-1=0$ and $u=x\pm\sqrt{x^2+1}$. Since $u>0$, only the plus sign is possible, and $y=\ln u$. The slope is the reciprocal of $\cosh y=\sqrt{1+\sinh^2y}=\sqrt{1+x^2}$.
+\end{proof}
+
+In the same way $\tanh$ has the inverse $\operatorname{artanh}x=\frac12\ln\frac{1+x}{1-x}$ for $-1<x<1$. Its derivative $\frac1{1-x^2}$ was found in Example~\ref{ex:76four}(d).
+
+\quickq{Find $\sinh(\ln3)$ as a fraction. What is the slope of $\cosh2x$ at the point where $2x=\ln3$?}
+
+\section{Logarithmic differentiation}
+
+\keyidea{For a complicated product or power, take the logarithm first. Products turn into sums and exponents into factors, and then $y'=y\cdot(\ln y)'$.}
+
+The chain rule gives $(\ln y)'=\frac{y'}y$ for every positive differentiable function $y$. So the derivative of the logarithm is the relative rate. Chapter~4 found that relative rates of factors add. Now you see the reason: $\ln(fg)=\ln f+\ln g$.
+
+\begin{method}{Logarithmic differentiation}\index{logarithmic differentiation}
+For a positive function $y=f(x)$:
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Take $\ln$ of both sides and simplify with the laws of logarithms.
+\item Differentiate. The left side gives $\frac{y'}y$.
+\item Multiply by $y$, and put in its formula.
+\end{enumerate}
+Where $y$ is negative, use $\ln|y|$. The steps stay the same.
+\end{method}
+
+\begin{example}{The function $x^x$}\label{ex:76xx}
+Differentiate $y=x^x$ for $x>0$. Where is the tangent horizontal?
+
+\solution
+\step{Logarithm} $\ln y=x\ln x$.
+
+\step{Differentiate} $\dfrac{y'}y=1\cdot\ln x+x\cdot\dfrac1x=\ln x+1$.
+
+\step{Multiply by $y$} $y'=x^x(\ln x+1)$.
+
+\step{Slope 0} $x^x$ is never 0, so $\ln x=-1$ and $x=\frac1e\approx0.368$. The height there is $e^{-1/e}\approx0.692$. The slope is negative before this point and positive after it.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=8.2cm,height=5.2cm,xmin=0,xmax=2.15,ymin=0,ymax=4.2,xtick={0.3679,1,2},xticklabels={$\frac1e$,1,2},ytick={1,2,3,4}]
+\draw[helper](axis cs:0.3679,0)--(axis cs:0.3679,0.6922);
+\addplot[main,line width=1.2pt,domain=0.002:2.02,samples=160]{exp(x*ln(x))};
+\addplot[other,domain=0.02:0.8]{0.6922};\addplot[other,domain=0.55:1.75]{x};
+\addplot[only marks,mark=*,mbblue,mark options={fill=white}]coordinates{(0,1)};
+\node[dot]at(axis cs:0.3679,0.6922){};\node[dot]at(axis cs:1,1){};
+\node[font=\small,anchor=north west,fill=white,inner sep=1pt]at(axis cs:1.08,0.9){slope 1};
+\node[font=\small,anchor=east,fill=white,inner sep=1pt]at(axis cs:1.72,3.3){$y=x^x$};
+\end{axis}
+\end{tikzpicture}
+\caption{The function $x^x$ of Example~\ref{ex:76xx} is lowest at $\frac1e$. It comes close to 1 for $x\to0^+$ (Chapter~8 shows why).}\label{fig:76xx}
+\end{figure}
+
+In $x^x$ both the base and the exponent move. Neither the power rule $x\cdot x^{x-1}$ nor the exponential rule $x^x\ln x$ is right alone. The true derivative is the sum of the two. This holds in general.
+
+\begin{property}{Three kinds of powers}\index{power!derivative}
+Let $b>0$ and $r$ be constants, and let $f$ and $g$ be differentiable with $f(x)>0$.
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+function to a constant & $f^{\,r}$ & $r\,f^{\,r-1}f'$\\
+constant to a function & $b^{\,g}$ & $b^{\,g}\ln b\cdot g'$\\
+function to a function & $f^{\,g}$ & $g\,f^{\,g-1}f'+f^{\,g}\ln f\cdot g'$
+\end{tabular}
+\end{center}
+\end{property}
+\begin{proof}
+For the last line $\ln y=g\ln f$, so $\frac{y'}y=g'\ln f+g\,\frac{f'}f$. Multiply by $y=f^{\,g}$. The other lines are special cases.
+\end{proof}
+
+\begin{example}{Many factors}
+Find the slope of $y=\dfrac{x^3e^{-2x}}{\sqrt{x^2+1}}$ at $x=1$.
+
+\solution
+\step{Logarithm} $\ln y=3\ln x-2x-\frac12\ln(x^2+1)$ for $x>0$.
+
+\step{Differentiate} $\dfrac{y'}y=\dfrac3x-2-\dfrac x{x^2+1}$, which is $3-2-\frac12=\frac12$ at $x=1$.
+
+\step{Multiply} $y(1)=\frac{e^{-2}}{\sqrt2}\approx0.0957$, so $y'(1)\approx0.048$.
+\end{example}
+
+For a power law $y=Cx^r$ the method gives $\frac{y'}y=\frac rx$. In words: if $x$ grows by 1\%, $y$ grows by about $r$~percent, and the constant $C$ plays no part. Chapter~8 uses this for errors in measurements.
+
+\quickq{In a light wind the power of a wind turbine is about proportional to $v^3$, where $v$ is the speed of the wind. By about how many percent does the power change if $v$ grows by 2\%?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{33mm}L{111mm}@{}}\toprule
+Idea & What it says\\\midrule
+exponentials & $(e^x)'=e^x$, $\;(b^x)'=b^x\ln b$, $\;\bigl(e^{g(x)}\bigr)'=g'(x)\,e^{g(x)}$.\\
+growth law & $y'=ky$ exactly for $y=Ce^{kx}$. Doubling time or half-life $\frac{\ln2}{|k|}$.\\
+logarithms & $(\ln|x|)'=\frac1x$, $\;(\log_bx)'=\frac1{x\ln b}$, $\;(\ln g)'=\frac{g'}g$ where $g>0$.\\
+powers & $(x^r)'=r\,x^{r-1}$ for every real $r$ and $x>0$.\\
+trig (radians) & $(\sin x)'=\cos x$, $\;(\cos x)'=-\sin x$, $\;(\tan x)'=\frac1{\cos^2x}=1+\tan^2x$.\\
+inverse trig & $(\arcsin x)'=\frac1{\sqrt{1-x^2}}$, $\;(\arccos x)'=-\frac1{\sqrt{1-x^2}}$, $\;(\arctan x)'=\frac1{1+x^2}$.\\
+hyperbolic & $(\sinh x)'=\cosh x$, $\;(\cosh x)'=\sinh x$, $\;(\tanh x)'=\frac1{\cosh^2x}$, $\;(\operatorname{arsinh}x)'=\frac1{\sqrt{x^2+1}}$.\\
+logarithm first & $y'=y\cdot(\ln y)'$. For example $(x^x)'=x^x(\ln x+1)$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Differentiate.
+\begin{rowparts}\item $e^{4x}$ \item $x\,e^{-x}$ \item $5^x$ \item $e^{x^2}$ \item $\frac{e^x}x$\end{rowparts}\end{problem}
+
+\begin{problem}Differentiate for $x>0$.
+\begin{rowparts}\item $\ln7x$ \item $\ln(x^2+9)$ \item $x\ln x-x$ \item $\log_2x$ \item $(\ln x)^2$\end{rowparts}\end{problem}
+
+\begin{problem}Differentiate.
+\begin{rowparts}\item $\sin3x$ \item $x\cos x$ \item $\sin^2x$ \item $\tan2x$ \item $e^{-x}\sin x$\end{rowparts}\end{problem}
+
+\begin{problem}Differentiate.
+\begin{rowparts}\item $\arctan5x$ \item $\arcsin\frac x3$ \item $x\arctan x$ \item $\arccos\sqrt x\;$ for $0<x<1$\end{rowparts}\end{problem}
+
+\begin{problem}Find $\sinh(\ln2)$, $\cosh(\ln2)$ and $\tanh(\ln2)$ as fractions, and check that $\cosh^2-\sinh^2=1$. What is the slope of $\cosh3x$ at the point where $3x=\ln2$?\end{problem}
+
+\begin{problem}A function satisfies $y'=-0.3y$ and $y(0)=50$. Find $y(x)$, $y(4)$ and the half-life.\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item The derivative of $e^{2x}$ is $e^{2x}$. \item If $y'=y$ for all $x$, then $y=e^x$. \item $\ln x$ and $\ln10x$ have the same derivative. \item The graph of $\arctan x$ has a horizontal tangent somewhere. \item The derivative of $\pi^x$ is $x\,\pi^{x-1}$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A culture grows from 500 to 3,200 bacteria in 4 hours, and its growth rate is always proportional to its size. Find the relative rate $k$, the doubling time, and how many bacteria are added per hour at the end of the 4 hours. When will there be 10,000?\end{problem}
+
+\begin{problem}An old piece of wood contains $6\cdot10^{10}$ atoms of carbon-14. Their number $y$ follows $y'=-ky$, and the half-life is 5,730 years.
+\begin{parts}\item Find $k$ per year. \item How many of these atoms decay per minute now? (A year has about 526,000 minutes.) \item After how many years will it be only 10 per minute?\end{parts}\end{problem}
+
+\begin{problem}A bottle of water comes out of the refrigerator at $5\dg$C into a room at $25\dg$C. After 20 minutes it has $10\dg$C. ``That is 5 degrees in 20 minutes, so it will have $20\dg$C after an hour,'' says Kim. Use Newton's law of cooling to find the true time. How fast does the water warm up at the start and at the moment when it reaches $20\dg$C?\end{problem}
+
+\begin{problem}The sound level is $L=10\log_{10}\frac I{I_0}$ decibels, where $I$ is the intensity and $I_0$ a constant.
+\begin{parts}\item Find $\frac{dL}{dI}$. \item Show that 1\% more intensity adds about 0.043~dB, no matter how loud the sound is. \item By how many percent does the intensity grow if the level rises by 1~dB? Compare with the answer that (b) suggests.\end{parts}\end{problem}
+
+\begin{problem}The depth of the water in a harbor is $h(t)=4.8+3.4\cos\left(\frac{2\pi}{12.4}(t-3)\right)$ meters, $t$ hours after midnight (Volume~4, Chapter~4).
+\begin{parts}\item How fast does the water fall at 4 o'clock? \item When does it fall fastest for the first time after midnight, and by how many centimeters per minute? \item How deep is it then?\end{parts}\end{problem}
+
+\begin{problem}The needle of an instrument swings back to zero. Its distance from zero is $y=e^{-t}\sin t$ for $t\ge0$.
+\begin{parts}\item Find all $t$ with $y'=0$. \item Show that the value of $y$ at each of these times is $-e^{-\pi}\approx-0.043$ times the one before. \item Show that $y''+2y'+2y=0$.\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item Find the tangent to $y=e^x$ that goes through the origin, and the tangent to $y=\ln x$ that does so. How are the two pictures related? \item Put $u=x-1$ into $e^u\ge1+u$ (Chapter~1) to show that $e^x\ge e\,x$ for all $x$. \item Which is larger, $e^\pi$ or $\pi^e$? Decide without a calculator. \emph{Hint}: use (b) with $x=\frac\pi e$.\end{parts}\end{problem}
+
+\begin{problem}A lighthouse stands 2~km from a straight coast, and its beam makes 3 full turns per minute. The beam lights a spot on the coast. Let $\theta$ be the angle between the beam and the shortest line to the coast, and $x$ the distance (in km) of the spot from the nearest point.
+\begin{parts}\item Show that $\frac{dx}{dt}=2(1+\tan^2\theta)\,\frac{d\theta}{dt}$. \item How fast does the spot move at the nearest point, and where $x=3$? \item What happens to its speed as $\theta\to90\dg$? Why does nothing really move so fast?\end{parts}\end{problem}
+
+\begin{problem}A skydiver falls with the speed $v(t)=V\tanh\frac{gt}V$, where $V$ and $g$ are positive constants.
+\begin{parts}\item Show that $v'=g\left(1-\frac{v^2}{V^2}\right)$. \item What is the acceleration at the start, and what happens to it for large $t$? What does $V$ mean? \item Let $V=55$~m/s and $g=9.8$~m/s$^2$. When does the skydiver reach 90\% of $V$?\end{parts}\end{problem}
+
+\begin{problem}Use logarithmic differentiation for $x>0$.
+\begin{parts}\item Differentiate $x^{1/x}$. Where is the tangent horizontal? \item Differentiate $x^{\sin x}$. \item Find the slope of $\frac{(x+1)^4\sqrt{2x+1}}{(x^2+1)^3}$ at $x=0$. (Here you may use $x>-\frac12$.)\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Set a calculator to degrees.
+\begin{parts}\item Find $\frac{\sin h}h$ for $h=1$ and $h=0.001$. Which number do you get in place of 1? Explain it. \item Let $S(x)$ be the sine of $x$ degrees. Find $S'(x)$ and $S''(x)$. \item Kim says: ``Degrees or radians, that is only a matter of taste, like meters or feet.'' What do you answer? Compare with the choice between the bases 10 and $e$.\end{parts}\end{problem}
+
+\begin{problem}Chain or parabola?
+\begin{parts}\item Compare $\cosh x-1$ on $[-1,1]$ with the parabola $cx^2$ that has the same lowest point and the same ends. Calculate both at $x=0.25$, 0.5 and 0.75. \item Do the same on $[-3,3]$ at $x=0.75$, 1.5 and 2.25. When is it hard to tell a chain from a parabola? \item Hang a thin chain or a necklace in front of squared paper and take a photo. Fit both curves to the lowest point and the ends, and compare them halfway to the ends.\end{parts}\end{problem}
+
+\begin{problem}Logarithms with the square root key. Type 2, press the root key ten times, subtract 1, and multiply by 1,024.
+\begin{parts}\item Which number do you get, and why? \emph{Hint}: $\sqrt{\sqrt2}=2^{1/4}$. \item Do the same with 3 and with 6. How are the three results related? \item Explain the relation in (b) with the product rule for $2^x\cdot3^x=6^x$. \item Shouldn't 40 roots, and the factor $2^{40}$, give an even better value? Try it on the calculator, and explain what happens.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(The equation of all springs.) Let $y$ satisfy $y''=-y$ for all $x$. You may use that a function with the derivative 0 everywhere is constant.
+\begin{parts}\item Show that $E=y^2+(y')^2$ is constant. \item Conclude: if $y(0)=0$ and $y'(0)=0$, then $y(x)=0$ for all $x$. \item Show that every solution is $y=A\cos x+B\sin x$ with $A=y(0)$ and $B=y'(0)$. \item Apply (c) to $y=\sin(x+c)$. Which formula do you get?\end{parts}
+(Volume~8, Chapter~9 and Volume~12, Chapter~5 build on this result.)\end{starproblem}
+
+\begin{starproblem}(The hanging chain.) A chain weighs $w$ newtons per meter. Its lowest point is at $x=0$, and there it is pulled horizontally with the force $H$. Look at the piece from the lowest point to the point above $x>0$, with the length $s(x)$. The pull at its upper end points along the chain.
+\begin{parts}\item Balance the horizontal and the vertical forces on this piece, and show that $y'=\frac{w}H\,s$. \item For a short piece of the chain, Pythagoras gives $s'=\sqrt{1+(y')^2}$ (Chapter~12). Show that $u=y'$ satisfies $u'=\frac1a\sqrt{1+u^2}$ with $a=\frac Hw$. \item Differentiate $\operatorname{arsinh}u(x)$ and conclude that $u=\sinh\frac xa$. Check that $y=a\cosh\frac xa+C$. \item The cable of a suspension bridge carries a heavy, level roadway. Its load is $w$ newtons per meter of \emph{horizontal} length, and the weight of the cable itself can be neglected. Which curve does it form?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A very flat function.) Let $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$.
+\begin{parts}\item Use $e^u\ge1+u>u$ to show that $t^ne^{-t^2}\to0$ as $t\to\infty$, for every whole number $n\ge0$. \emph{Hint}: $e^{t^2}=\bigl(e^{t^2/n}\bigr)^n$. \item Show by induction that for $x\ne0$ every derivative of $f$ has the form $f^{(n)}(x)=P_n\left(\frac1x\right)e^{-1/x^2}$ with a polynomial $P_n$. \item Show that $f^{(n)}(0)=0$ for every $n$.\end{parts}
+All derivatives of $f$ at 0 are 0, as for the constant function 0. So the derivatives at one point fix a polynomial (Chapter~4), but they don't fix every function. Chapter~15 and Volume~21, Chapter~9 come back to this example, and Volume~54 builds its bump functions from it.\end{starproblem}
+
+\begin{starproblem}(Means with weights.) Let $x_1,\dots,x_n>0$, and let $w_1,\dots,w_n>0$ be weights with $w_1+\dots+w_n=1$. Put $A=w_1x_1+\dots+w_nx_n$.
+\begin{parts}\item The line $y=e\,x$ is a tangent to $y=e^x$ (Problem~14). Show that $e^{\frac{x_i}A-1}\ge\frac{x_i}A$ for each $i$. \item Raise each inequality to the power $w_i$, multiply them all, and conclude that
+\[x_1^{w_1}x_2^{w_2}\cdots x_n^{w_n}\le w_1x_1+w_2x_2+\dots+w_nx_n.\]
+When are the two sides equal? Which inequality of Volume~3, Chapter~8 is the case $w_i=\frac1n$? \item Let $p,q>1$ with $\frac1p+\frac1q=1$. Show that $ab\le\frac{a^p}p+\frac{b^q}q$ for all $a,b>0$.\end{parts}
+(The inequality in (c) is called Young's inequality. Volume~50, Chapter~7 needs it to measure the size of functions.)\end{starproblem}
+
+\begin{starproblem}Let $y=e^{ax}\cos bx$ with $a,b$ not both 0. Write $a=r\cos\varphi$ and $b=r\sin\varphi$ with $r=\sqrt{a^2+b^2}$.
+\begin{parts}\item Show that $y'=r\,e^{ax}\cos(bx+\varphi)$. \item Find the $n$-th derivative. \item Find $y^{(8)}(0)$ for $y=e^x\cos x$. \item How does this fit with multiplying complex numbers (Volume~4, Chapter~11)?\end{parts}\end{starproblem}
+\countproblems

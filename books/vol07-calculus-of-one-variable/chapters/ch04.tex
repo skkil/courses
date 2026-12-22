@@ -1,0 +1,444 @@
+\chapter{Rules of Differentiation}
+
+\begin{opening}
+Both sides of a rectangle are growing. How fast does its area grow?
+\end{opening}
+
+\bigpicture
+
+Take a rectangle that is 5~cm wide and 3~cm high at this moment. The width grows by 2~cm per second and the height by 1~cm per second. The wider side adds a strip along the edge of height 3, which grows at $2\cdot3=6$~cm$^2$ per second. The higher side adds a strip along the edge of width 5, at $5\cdot1=5$~cm$^2$ per second. So the area grows at 11~cm$^2$ per second at this moment. A small corner between the strips is missing in this count, but in a short time it is far smaller than the strips, and it disappears in the limit.
+
+This is the \emph{product rule}. It belongs to a short list of rules that replace the work with limits from Chapter~3. You learn the derivatives of a few building blocks, and how a derivative behaves when functions are added, multiplied or divided. After that you can differentiate every polynomial and every fraction of polynomials without a new limit.
+
+Once derivatives are quick to find, you can do more with them. You can differentiate a derivative again, which leads from position to velocity to acceleration. And you can solve problems about tangent lines whose point of contact isn't known in advance.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=30mm](A)at(0,0){\textbf{Building blocks}\\[1mm]constants $c$\\powers $x^n$};
+\node[mapbox,text width=36mm](B)at(4.9,0){\textbf{Rules for combining}\\[1mm]$cf$ and $f+g$\\product $fg$\\quotient $\frac fg$};
+\node[mapbox,text width=34mm](C)at(10.1,0){\textbf{You can now do}\\[1mm]all polynomials\\all rational functions};
+\node[mapbox,text width=40mm](D)at(2.3,-3.0){differentiate again:\\$f''$, velocity, acceleration};
+\node[mapbox,text width=27mm](E)at(7.0,-3.0){tangent and\\normal lines};
+\node[mapbox,draw=black!50,densely dashed,text width=31mm](F)at(11.55,-3.0){Chapters 5 and 6:\\$f(g(x))$\\$e^x$, $\ln x$, $\sin x$};
+\draw[maparrow](A)--(B);\draw[maparrow](B)--(C);
+\draw[maparrow](C.south-|9.0,0)--(9.0,-1.6)-|(D.north);\draw[maparrow](9.0,-1.6)-|(E.north);
+\draw[maparrow,black!50,densely dashed](C.south-|11.55,0)--(F.north);
+\end{tikzpicture}
+\caption{A few blocks and four rules.}\label{fig:74map}
+\end{figure}
+
+\section{Constants, powers and sums}
+
+\keyidea{The derivative of $x^n$ is $nx^{n-1}$. Constant factors stay, and sums are differentiated term by term. So you can write down the derivative of any polynomial at once.}
+
+In Chapter~3 you found from the definition that $(x^2)'=2x$ and $(x^3)'=3x^2$. The pattern goes on: the exponent comes down as a factor, and the new exponent is one less.
+
+\begin{theorem}{Constants, powers and sums}\index{power rule}\index{sum rule}
+Let $f$ and $g$ be differentiable at $x$, let $c$ be a number and $n$ a positive whole number. Then
+\[(c)'=0,\qquad (x^n)'=nx^{n-1},\qquad (cf)'(x)=c\,f'(x),\qquad (f+g)'(x)=f'(x)+g'(x).\]
+The second is the \term{power rule}. (For $n=1$ read $x^0$ as 1, also at $x=0$: the derivative of $x$ is 1.)
+\end{theorem}
+\begin{proof}
+A constant has the difference quotient $\frac{c-c}h=0$. For the power, the binomial theorem (Volume~6, Chapter~2) gives
+\[(x+h)^n=x^n+nx^{n-1}h+h^2\cdot(\text{a polynomial in $x$ and $h$}).\]
+Subtract $x^n$ and divide by $h$: the difference quotient is $nx^{n-1}+h\cdot(\dots)$, and the last part goes to 0. For the other two rules, split the difference quotient. That of $f+g$ is the sum of the difference quotients of $f$ and $g$, and that of $cf$ is $c$ times the one of $f$. The laws of limits from Chapter~1 do the rest.
+\end{proof}
+
+A constant shifts a graph up or down and doesn't change its slope anywhere. A constant factor stretches the graph, and all slopes with it. Differences are included too, with $c=-1$.
+
+\begin{example}{A polynomial and its level points}\label{ex:74cubic}
+Differentiate $f(x)=x^3-6x^2+9x+1$. Where is the tangent horizontal?
+
+\solution
+\step{Term by term} $f'(x)=3x^2-6\cdot2x+9\cdot1+0=3x^2-12x+9$.
+
+\step{Slope 0} $3(x^2-4x+3)=3(x-1)(x-3)=0$, so $x=1$ or $x=3$.
+
+\step{Points} $f(1)=5$ and $f(3)=1$. The tangent is horizontal at $(1,5)$ and $(3,1)$.
+\end{example}
+
+The other two derivatives from Chapter~3 fit the pattern as well. $\frac1x=x^{-1}$ has the derivative $-x^{-2}=-\frac1{x^2}$, and $\sqrt x=x^{1/2}$ has $\frac12x^{-1/2}=\frac1{2\sqrt x}$ for $x>0$. Section~\ref{sec:74quot} proves the power rule for negative whole exponents. For fractions the proof comes in Chapter~5, and for all real exponents in Chapter~6.
+
+Look at an expression before you start. Often it can be written as a sum of powers. For instance $(x^2-3)^2=x^4-6x^2+9$ has the derivative $4x^3-12x$. And $\frac{x^3+4}{2x}=\frac12x^2+2x^{-1}$ has the derivative $x-\frac2{x^2}$.
+
+The power rule is for a \emph{fixed} exponent and a variable base. It says nothing about $2^x$, where the variable is in the exponent (Chapter~6). And $\pi^3$ is just a number, with the derivative 0.
+
+\quickq{Differentiate $f(x)=2x^5-\frac{x^4}4+7x-3$ and find the slope of the graph at $x=1$.}
+
+\section{The product rule as a growing rectangle}
+
+\keyidea{In a product each factor takes its turn: $(fg)'=f'g+fg'$. One factor changes while the other one is held fixed.}
+
+Think of $f(x)$ and $g(x)$ as the width and the height of a rectangle. When $x$ grows by $h$, the width changes by $\Delta f$ and the height by $\Delta g$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\draw[main,fill=mbblue!8](0,0)rectangle(5,2.8);
+\draw[main,fill=mbblue!30](5,0)rectangle(5.9,2.8);
+\draw[main,fill=mbblue!30](0,2.8)rectangle(5,3.4);
+\draw[main,fill=black!30](5,2.8)rectangle(5.9,3.4);
+\node at(2.5,1.4){$f(x)\,g(x)$};
+\node at(2.5,3.1){$f(x)\,\Delta g$};
+\draw[black!70](5.45,1.4)--(6.5,1.4)node[anchor=west,black]{$\Delta f\,g(x)$};
+\draw[black!70](5.45,3.1)--(6.5,3.1)node[anchor=west,black]{corner $\Delta f\,\Delta g$};
+\node[anchor=north]at(2.5,-0.05){$f(x)$};\node[anchor=north]at(5.45,-0.05){$\Delta f$};
+\node[anchor=east]at(-0.05,1.4){$g(x)$};\node[anchor=east]at(-0.05,3.1){$\Delta g$};
+\end{tikzpicture}
+\caption{The area grows by two strips and a corner. For small $h$ the corner is negligible.}\label{fig:74rect}
+\end{figure}
+
+\begin{theorem}{Product rule}
+If $f$ and $g$ are differentiable at $x$, then so is $fg$, and
+\[(fg)'(x)=f'(x)\,g(x)+f(x)\,g'(x).\]
+This is the \term{product rule}.
+\end{theorem}
+\begin{proof}
+Let $\Delta f=f(x+h)-f(x)$ and $\Delta g=g(x+h)-g(x)$. Then
+\[\frac{f(x+h)g(x+h)-f(x)g(x)}h=\frac{\Delta f}h\,g(x)+f(x)\,\frac{\Delta g}h+\frac{\Delta f}h\,\Delta g.\]
+(Multiply out $(f(x)+\Delta f)(g(x)+\Delta g)$ to check. This also holds if something shrinks and there is no picture.) For $h\to0$ the first two terms go to $f'(x)g(x)$ and $f(x)g'(x)$. In the last one $\frac{\Delta f}h$ goes to $f'(x)$ and $\Delta g$ goes to 0, because a differentiable function is continuous (Chapter~3). So the corner contributes nothing.
+\end{proof}
+
+\begin{example}{Water for a city}\label{ex:74water}
+A city has 50,000 inhabitants, who use 150 liters of water per person and day. The population grows by 1,200 people a year, and the use per person falls by 2 liters a year. How does the total use change?
+
+\solution
+\step{Name the factors} $W=P\cdot u$ with $P=50{,}000$, $P'=1{,}200$, $u=150$, $u'=-2$.
+
+\step{Product rule} $W'=P'u+Pu'=1{,}200\cdot150+50{,}000\cdot(-2)=80{,}000$.
+
+Each year the daily use grows by about 80,000 liters. The new inhabitants use more than the others save.
+\end{example}
+
+\begin{mistake}
+The derivative of a product is \emph{not} the product of the derivatives. Test it with $x\cdot x$: the product of the derivatives is $1\cdot1=1$, but $(x^2)'=2x$.
+\end{mistake}
+
+Divide the product rule by $fg$, and it says something that is easy to remember: \emph{relative} rates add.
+
+\begin{property}{Relative rates and more factors}\index{relative rate}\index{product rule!for three factors}
+If $f$, $g$, $k$ are differentiable at $x$, then
+\[(fgk)'=f'gk+fg'k+fgk'.\]
+Where $f(x)g(x)\ne0$, the \term[relative rate]{relative rate of change} of the product is
+\[\frac{(fg)'}{fg}=\frac{f'}f+\frac{g'}g.\]
+\end{property}
+\begin{proof}
+For three factors use the product rule twice, first on $(fg)\cdot k$. The second formula is the product rule divided by $fg$.
+\end{proof}
+
+In the city the population grows by 2.4\% a year and the use per person falls by about 1.33\%. The total grows by about 1.07\% a year, and 1.07\% of 7.5 million liters is about 80,000 liters.
+
+\quickq{Let $f(2)=3$, $f'(2)=-1$, $g(2)=5$ and $g'(2)=4$. Find $(fg)'(2)$.}
+
+\section{The quotient rule}\label{sec:74quot}
+
+\keyidea{$\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}$. For positive $f$ and $g$, a growing numerator pushes the fraction up and a growing denominator pushes it down. The rule also extends the power rule to negative exponents.}
+
+\begin{theorem}{Quotient rule}
+If $f$ and $g$ are differentiable at $x$ and $g(x)\ne0$, then $\frac1g$ and $\frac fg$ are differentiable at $x$, with
+\[\left(\frac1g\right)'=-\frac{g'}{g^2},\qquad\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}.\]
+The second formula is the \term{quotient rule}.
+\end{theorem}
+\begin{proof}
+Since $g$ is continuous at $x$ and $g(x)\ne0$, also $g(x+h)\ne0$ for all small $h$. The difference quotient of $\frac1g$ is
+\[\frac1h\left(\frac1{g(x+h)}-\frac1{g(x)}\right)=-\frac{g(x+h)-g(x)}h\cdot\frac1{g(x+h)\,g(x)}\ \longrightarrow\ -\frac{g'(x)}{g(x)^2}.\]
+Now use the product rule on $f\cdot\frac1g$. It gives $\frac{f'}g-\frac{fg'}{g^2}$, and this is the formula.
+\end{proof}
+
+In a sum the order doesn't matter, but here it does because of the minus sign. The term with $f'$ comes first. If you have forgotten the rule, call the fraction $q$, differentiate $f=qg$ with the product rule, and solve for $q'$.
+
+\begin{example}{A drug in the blood}\label{ex:74drug}
+The concentration of a drug $t$ hours after a tablet is modeled by $c(t)=\frac{20t}{t^2+4}$ (in mg/L). How fast does it change after 1, 2 and 4 hours?
+
+\solution
+\step{Quotient rule} $c'(t)=\dfrac{20(t^2+4)-20t\cdot2t}{(t^2+4)^2}=\dfrac{20(4-t^2)}{(t^2+4)^2}$.
+
+\step{Values} $c'(1)=\frac{60}{25}=2.4$, $\ c'(2)=0$, $\ c'(4)=\frac{20\cdot(-12)}{400}=-0.6$, all in mg/L per hour.
+
+After 1 hour it rises quickly. At 2 hours it is at its peak of $c(2)=5$~mg/L, and after 4 hours it falls slowly (Figure~\ref{fig:74drug}).
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=10.5cm,height=5.6cm,xmin=0,xmax=10.4,ymin=0,ymax=6.4,xlabel={$t$ (h)},ylabel={$c$ (mg/L)},xtick={2,4,6,8,10},ytick={2,4,6}]
+\addplot[main,domain=0:10.2]{20*x/(x^2+4)};
+\addplot[other,domain=0.35:1.65]{4+2.4*(x-1)};
+\addplot[other,domain=1:3]{5};
+\addplot[other,domain=2.6:5.4]{4-0.6*(x-4)};
+\node[dot]at(axis cs:1,4){};\node[dot]at(axis cs:2,5){};\node[dot]at(axis cs:4,4){};
+\node[font=\small,anchor=west,fill=white,inner sep=1.5pt]at(axis cs:1.35,3.45){slope 2.4};
+\node[font=\small,anchor=south,fill=white,inner sep=1.5pt]at(axis cs:2.75,5.15){slope 0};
+\node[font=\small,anchor=south west,fill=white,inner sep=1.5pt]at(axis cs:4.45,4.1){slope $-0.6$};
+\end{axis}
+\end{tikzpicture}
+\caption{The concentration $c(t)=\frac{20t}{t^2+4}$ with three tangents.}\label{fig:74drug}
+\end{figure}
+
+\begin{theorem}{Negative exponents}
+For every positive whole number $n$ and $x\ne0$, $(x^{-n})'=-n\,x^{-n-1}$. So the power rule holds for all whole exponents.
+\end{theorem}
+\begin{proof}
+Take $g=x^n$ in the rule for $\frac1g$: $\ -\frac{nx^{n-1}}{x^{2n}}=-n\,x^{n-1-2n}=-n\,x^{-n-1}$.
+\end{proof}
+
+You don't need the quotient rule when the denominator is a number or a single power. $\frac{x^2+5}3$ is $\frac13x^2+\frac53$, and $\frac7{x^4}$ is $7x^{-4}$ with the derivative $-28x^{-5}$.
+
+\quickq{Differentiate $\frac{2x-1}{x+3}$ and simplify.}
+
+\section{Higher derivatives}
+
+\keyidea{The derivative is a function, so it may have a derivative too. The second derivative $f''$ tells how fast the slope changes.}
+
+\begin{definition}{Higher derivatives}\index{higher derivative}
+If $f'$ is differentiable at $x$, its derivative there is the \term{second derivative} $f''(x)$, also written $\frac{d^2y}{dx^2}$. In the same way $f'''=(f'')'$, and in general the $n$-th derivative $f^{(n)}$ is the derivative of $f^{(n-1)}$, as long as it exists.
+\end{definition}
+
+The number in brackets is not an exponent: $f^{(4)}$ is the fourth derivative and $f^4$ the fourth power.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=5.7cm,height=5.2cm,xmin=-0.4,xmax=4.5,ymin=-1,ymax=7,xtick={1,2,3,4},ytick={1,3,5},title={\small $f$}]
+\addplot[main,domain=-0.12:4.2]{x^3-6*x^2+9*x+1};\node[dot]at(axis cs:1,5){};\node[dot]at(axis cs:3,1){};
+\end{axis}
+\begin{axis}[xshift=5.1cm,mbaxis,width=5.7cm,height=5.2cm,xmin=-0.4,xmax=4.5,ymin=-4.5,ymax=11,xtick={1,2,3,4},xticklabels={,2,,4},ytick={-3,3,6,9},ylabel={},title={\small $f'$}]
+\addplot[main,domain=-0.12:4.2]{3*x^2-12*x+9};\node[dot]at(axis cs:1,0){};\node[dot]at(axis cs:3,0){};
+\end{axis}
+\begin{axis}[xshift=10.2cm,mbaxis,width=5.7cm,height=5.2cm,xmin=-0.4,xmax=4.5,ymin=-14,ymax=16,xtick={1,3,4},ytick={-12,-6,6,12},ylabel={},title={\small $f''$}]
+\addplot[main,domain=0:4.2]{6*x-12};\node[dot]at(axis cs:2,0){};
+\end{axis}
+\end{tikzpicture}
+\caption{$f(x)=x^3-6x^2+9x+1$ with its first two derivatives $f'(x)=3x^2-12x+9$ and $f''(x)=6x-12$.}\label{fig:74three}
+\end{figure}
+
+In Figure~\ref{fig:74three} the slope of $f$ falls as long as $f''<0$, up to $x=2$. The graph bends to the right there, like a hill. After $x=2$ the slope grows, and the graph bends to the left, like a bowl. Chapter~7 makes this exact and uses it to sketch curves.
+
+Differentiate a polynomial again and again, and the degree drops by 1 each time, until nothing is left.
+
+\begin{property}{Derivatives of a polynomial}\index{polynomial!derivatives}
+The $n$-th derivative of $x^n$ is the constant $n!=n(n-1)\cdots2\cdot1$, and all later ones are 0. For $p(x)=c_0+c_1x+c_2x^2+\dots+c_nx^n$,
+\[p^{(k)}(0)=k!\,c_k\qquad(k=0,1,\dots,n),\]
+where $p^{(0)}$ means $p$ and $0!=1$.
+\end{property}
+\begin{proof}
+Each step brings the current exponent down as a factor. After $k$ steps the term $c_kx^k$ has become $k!\,c_k$. Lower terms have disappeared, and higher ones still contain $x$, so they are 0 at $x=0$.
+\end{proof}
+
+So the derivatives at one single point fix the whole polynomial.
+
+\begin{example}{A polynomial from its derivatives}
+Find the polynomial $p$ of degree 3 with $p(0)=4$, $p'(0)=-3$, $p''(0)=10$ and $p'''(0)=12$.
+
+\solution
+\step{Coefficients} $c_0=4$, $\ c_1=-3$, $\ c_2=\frac{10}{2!}=5$, $\ c_3=\frac{12}{3!}=2$.
+
+\step{Result} $p(x)=4-3x+5x^2+2x^3$.
+
+\checkit $p'(x)=-3+10x+6x^2$, $\ p''(x)=10+12x$, $\ p'''(x)=12$. At 0 they give $-3$, 10 and 12.
+\end{example}
+
+Chapter~15 uses the same idea for functions that aren't polynomials, such as $\sin x$, and so finds a polynomial that imitates them near 0.
+
+A function can have a derivative everywhere and still miss a second one. For $f(x)=x|x|$, which is $x^2$ for $x\ge0$ and $-x^2$ for $x<0$, you get $f'(x)=2|x|$ for all $x$, and this has a corner at 0.
+
+\quickq{Find the third derivative of $x^5-2x^2$. How many times must you differentiate until you get 0?}
+
+\section{Velocity and acceleration}
+
+\keyidea{Velocity is the derivative of the position, and acceleration is the derivative of the velocity. So acceleration is a second derivative.}
+
+\begin{definition}{Position, velocity, acceleration}\index{velocity}\index{acceleration}\index{speed}
+A point moves on a line, and $s(t)$ is its position at the time $t$. Its \term{velocity} is $v(t)=s'(t)$, and its \term{acceleration} is $a(t)=v'(t)=s''(t)$, where these derivatives exist. The \term{speed} is $|v(t)|$.
+\end{definition}
+
+If $s$ is in meters and $t$ in seconds, $v$ is in m/s and $a$ in m/s$^2$, that is, m/s per second. The sign of $v$ shows the direction. The formula for a throw from Volume~5, $s(t)=h_0+v_0t-\frac12gt^2$, now gives the other two at once: $v(t)=v_0-gt$ and $a(t)=-g$. With $g=9.8$~m/s$^2$ every second takes 9.8~m/s from the upward velocity.
+
+The sign of $a$ alone doesn't tell you whether a body gets faster. A stone on its way up slows down with $a=-g$, and on its way down it speeds up with the same $a=-g$.
+
+\begin{property}{Speeding up or slowing down}\index{speed!growing or falling}
+Let $v(t)\ne0$. If $v(t)$ and $a(t)$ have the same sign, the speed is growing at the time $t$. If they have opposite signs, the speed is falling.
+\end{property}
+\begin{proof}
+$v$ is continuous, so it keeps its sign for a while. If $v>0$, the speed is $v$ and changes at the rate $a$. If $v<0$, the speed is $-v$ and changes at the rate $-a$.
+\end{proof}
+
+\begin{example}{A cart on a rail}\label{ex:74cart}
+A cart in a printer has the position $s(t)=2t^3-15t^2+24t+10$ (in cm, $t$ in seconds) for $0\le t\le5$. When does it turn around, when does it speed up, and how far does it travel in all?
+
+\solution
+\step{Derivatives} $v(t)=6t^2-30t+24=6(t-1)(t-4)$ and $a(t)=12t-30$.
+
+\step{Turning} $v$ changes its sign at $t=1$ and $t=4$. There the cart turns around.
+
+\step{Speeding up} $a$ is negative before $t=2.5$ and positive after it. Compare the signs, as in Figure~\ref{fig:74cart}. The cart speeds up for $1<t<2.5$ and for $4<t<5$.
+
+\step{Distance} The positions at 0, 1, 4 and 5 seconds are 10, 21, $-6$ and 5. The cart covers $11+27+11=49$~cm, although it ends only 5~cm from where it started.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[at={(0,0)},anchor=origin,mbaxis,scale only axis,width=9.9cm,height=4.0cm,x=1.8cm,y=0.1cm,xmin=0,xmax=5.5,ymin=-10,ymax=27,xtick={1,...,5},xticklabels={1,2,,4,5},ytick={-10,10,20},xlabel={$t$ (s)},ylabel={$s$ (cm)},xticklabel style={anchor=north,fill=white,inner sep=1pt,yshift=-1pt}]
+\addplot[main,domain=0:5]{2*x^3-15*x^2+24*x+10};
+\node[dot]at(axis cs:0,10){};\node[dot]at(axis cs:1,21){};\node[dot]at(axis cs:4,-6){};\node[dot]at(axis cs:5,5){};
+\end{axis}
+\foreach\p in{1,4}\draw[helper](1.8*\p,-1.45)--(1.8*\p,-3.25);\draw[helper](4.5,-1.45)--(4.5,-3.25);
+\foreach\y in{-1.45,-2.05,-2.65,-3.25}\draw[black!40](0,\y)--(9,\y);
+\node[anchor=east]at(-0.15,-1.75){velocity};\node[anchor=east]at(-0.15,-2.35){acceleration};\node[anchor=east]at(-0.15,-2.95){speed};
+\node at(0.9,-1.75){$+$};\node at(3.15,-1.75){$-$};\node at(5.85,-1.75){$-$};\node at(8.1,-1.75){$+$};
+\node at(0.9,-2.35){$-$};\node at(3.15,-2.35){$-$};\node at(5.85,-2.35){$+$};\node at(8.1,-2.35){$+$};
+\node[anchor=base]at(0.9,-3.04){falls};\node[anchor=base,text=mbblue]at(3.15,-3.04){\textbf{grows}};\node[anchor=base]at(5.85,-3.04){falls};\node[anchor=base,text=mbblue]at(8.1,-3.04){\textbf{grows}};
+\end{tikzpicture}
+\caption{Position of the cart, and the signs of $v$ and $a$. Equal signs mean growing speed.}\label{fig:74cart}
+\end{figure}
+
+The derivative of the acceleration is called the \term{jerk}, $j(t)=a'(t)=s'''(t)$. You hardly feel a steady acceleration in a car, but a sudden change of it throws you forward or back. Engineers of elevators and trains keep the jerk small (Problem~12).
+
+\quickq{A ball has the height $s(t)=1+9.8t-4.9t^2$ (in m). Find its velocity and acceleration at the highest point.}
+
+\section{Tangent line problems}
+
+\keyidea{The tangent at $x=a$ is $y=f(a)+f'(a)(x-a)$. If the point of contact isn't known, call it $a$ and let the conditions of the problem find it.}
+
+\begin{definition}{Tangent and normal}\index{tangent line}\index{normal line}
+Let $f$ be differentiable at $a$. The \term[tangent line]{tangent} to the graph at $(a,f(a))$ is the line
+\[y=f(a)+f'(a)(x-a).\]
+The \term[normal line]{normal} is the line through the same point that is perpendicular to the tangent. Its slope is $-\frac1{f'(a)}$ if $f'(a)\ne0$. If $f'(a)=0$, it is the vertical line $x=a$.
+\end{definition}
+
+For example, $y=\frac4x$ has the slope $-\frac4{x^2}$, so $-4$ at $(1,4)$. The tangent there is $y=4-4(x-1)=8-4x$, and the normal is $y=4+\frac14(x-1)$.
+
+Often the point of contact is what you are looking for. A point $(p,q)$ lies on the tangent at $a$ exactly if $q=f(a)+f'(a)(p-a)$. This is an equation for $a$.
+
+\begin{method}{Tangents from a given point}\index{tangent line!from an outside point}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Call the unknown point of contact $(a,f(a))$. It need not be the given point.
+\item Write down the tangent at $a$, and put the given point $(p,q)$ into it.
+\item Solve for $a$. Each solution gives one tangent, and no solution means none.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Two tangents from one point}\label{ex:74outside}
+Find all lines through $(1,-3)$ that are tangent to $y=x^2$.
+
+\solution
+\step{Tangent at $a$} $y=a^2+2a(x-a)=2ax-a^2$.
+
+\step{Put in the point} $-3=2a-a^2$, so $a^2-2a-3=(a-3)(a+1)=0$ and $a=3$ or $a=-1$.
+
+\step{Lines} $y=6x-9$, touching at $(3,9)$, and $y=-2x-1$, touching at $(-1,1)$.
+
+\checkit At $x=1$ both lines have $y=-3$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=8.6cm,height=6.0cm,xmin=-3.3,xmax=4.4,ymin=-5.5,ymax=13,xtick={-3,-2,-1,2,3,4},xticklabels={$-3$,$-2$,$-1$,,3,4},ytick={-4,4,8,12}]
+\addplot[main,domain=-3.3:3.55]{x^2};
+\addplot[other,domain=0.63:3.6]{6*x-9};
+\addplot[other,domain=-3.1:2.2]{-2*x-1};
+\node[dot]at(axis cs:3,9){};\node[dot]at(axis cs:-1,1){};\node[dot,fill=black]at(axis cs:1,-3){};
+\node[font=\small,anchor=west,fill=white,inner sep=1.5pt]at(axis cs:3.12,8.9){$(3,9)$};
+\node[font=\small,anchor=east,inner sep=1pt]at(axis cs:-1.42,0.92){$(-1,1)$};
+\node[font=\small,anchor=west,fill=white,inner sep=1.5pt]at(axis cs:1.45,-2.55){$(1,-3)$};
+\end{axis}
+\end{tikzpicture}
+\caption{The two tangents to $y=x^2$ from $(1,-3)$.}\label{fig:74outside}
+\end{figure}
+
+From a point below the parabola you find two tangents, from a point on it one, and from a point above it none.
+
+\quickq{Find the tangent and the normal to $y=x^3$ at the point $(1,1)$.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{38mm}L{106mm}@{}}\toprule
+Idea & What it says\\\midrule
+powers and sums & $(x^n)'=nx^{n-1}$ for whole $n$. $(cf)'=cf'$ and $(f+g)'=f'+g'$.\\[2pt]
+product rule & $(fg)'=f'g+fg'$: two strips, and the corner vanishes. Relative rates add.\\[2pt]
+quotient rule & $\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}$ and $\left(\frac1g\right)'=-\frac{g'}{g^2}$, where $g\ne0$.\\[3pt]
+higher derivatives & $f''$ is the rate of change of the slope. For a polynomial, $p^{(k)}(0)=k!\,c_k$.\\[2pt]
+motion & $v=s'$, $a=v'=s''$. The speed grows if $v$ and $a$ have the same sign.\\[2pt]
+tangent, normal & $y=f(a)+f'(a)(x-a)$, and the perpendicular with slope $-\frac1{f'(a)}$. If the point of contact is unknown, solve for $a$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Differentiate.
+\begin{rowparts}\item $5x^4-3x^2+7$ \item $\frac{x^{10}}5$ \item $\frac4{x^3}$ \item $6\sqrt x$ \item $\pi^3$\end{rowparts}\end{problem}
+
+\begin{problem}Let $f(3)=2$, $f'(3)=5$, $g(3)=-4$ and $g'(3)=1$. Find the derivative at $x=3$ of
+\begin{rowparts}\item $f-2g$ \item $fg$ \item $\frac fg$ \item $\frac1g$\end{rowparts}\end{problem}
+
+\begin{problem}Use the quotient rule and simplify.
+\begin{rowparts}\item $\frac x{x+4}$ \item $\frac{x^2-1}{x^2+1}$ \item $\frac1{x^2-3x+5}$\end{rowparts}\end{problem}
+
+\begin{problem}Find all derivatives of $f(x)=x^4-2x^3+x$, until they are 0.\end{problem}
+
+\begin{problem}Find the tangent and the normal to $y=x^2-3x$ at $x=2$.\end{problem}
+
+\begin{problem}A point has the position $s(t)=t^3-12t$ (in m, $t\ge0$ in s). Find $v$ and $a$. When is it at rest? Is it speeding up or slowing down at $t=1$?\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $f'(x)=g'(x)$ for all $x$, then $f=g$. \item The derivative of a polynomial of degree 5 has degree 4. \item If the acceleration is negative, the body slows down. \item If the velocity is 0 at a moment, the acceleration is 0 at that moment.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A website has 80,000 visitors a day, and each of them brings in 0.05 dollars on average. The number of visitors grows by 3,000 a day each month, and the income per visitor falls by 0.002 dollars each month.
+\begin{parts}\item How fast does the daily income change? \item Check your result with relative rates.\end{parts}\end{problem}
+
+\begin{problem}Let $f(x)=x^3-3x^2-24x+5$.
+\begin{parts}\item At which points is the tangent horizontal? \item At which points does it have the slope 21?\end{parts}\end{problem}
+
+\begin{problem}A tank holds 100~L of water with 2~kg of salt. Salt water with 0.05~kg of salt per liter flows in at 10~L per minute, and it is stirred well. Nothing flows out.
+\begin{parts}\item Find the concentration $c(t)$ in kg/L after $t$ minutes. \item Show that $c'(t)=\frac{0.3}{(10+t)^2}$, and find the rate at the start. \item Where does $c(t)$ go for large $t$? Explain it without a calculation.\end{parts}\end{problem}
+
+\begin{problem}At the distance $r$ from the center of the Earth (outside it) the acceleration of gravity is $g(r)=\frac k{r^2}$ with a constant $k$.
+\begin{parts}\item Show that $g'(r)=-\frac{2g(r)}r$. \item At the surface $g=9.8$~m/s$^2$ and $r=6.37\cdot10^6$~m. About how much smaller is $g$ on top of a mountain of 4,000~m?\end{parts}\end{problem}
+
+\begin{problem}An elevator rises 20~m in 10~s. Its position is $s(t)=0.2t^3-0.03t^4+0.0012t^5$ (in m).
+\begin{parts}\item Show that $v(t)=0.006\,t^2(t-10)^2$ and $a(t)=0.024\,t(t-5)(t-10)$. \item What are the velocity and the acceleration at the start and at the end? Why is this comfortable? \item Find the highest speed. \item Find the jerk at the start.\end{parts}\end{problem}
+
+\begin{problem}On the Moon a ball is thrown straight up. Its height is $h(t)=1.5+8t-0.8t^2$ (in m, $t$ in s).
+\begin{parts}\item What is the acceleration of gravity there? \item When is the ball at its highest point, and how high is it? \item When does it land, and with which velocity?\end{parts}\end{problem}
+
+\begin{problem}A hill has the outline $y=40-\frac{x^2}{250}$ for $-100\le x\le100$ (in m), and the ground around it is flat, with $y=0$. A camera lies on the ground at $x=-125$.
+\begin{parts}\item Find the highest point of the hill that the camera can see. \item How tall must a mast on the top of the hill be so that the camera can see its tip?\end{parts}\end{problem}
+
+\begin{problem}A ramp joins two level floors. The lower one ends at $(0,0)$ and the higher one starts at $(10,2)$ (in m). The ramp is the graph of $y=ax^3+bx^2$ for $0\le x\le10$.
+\begin{parts}\item Find $a$ and $b$ so that the ramp meets the upper floor without a step and without a corner. Why is there no corner at the lower end? \item Where is the ramp steepest, and what is the slope there? \item Does $y''$ jump at the ends? Why would a railway engineer care?\end{parts}\end{problem}
+
+\begin{problem}Let $a\ne0$. Show that the tangent to $y=x^3$ at $x=a$ meets the curve again at $x=-2a$, and nowhere else. How does the slope of the curve there compare with the slope at $a$? \emph{Hint}: $x-a$ is a factor twice.\end{problem}
+
+\begin{problem}Let $p(x)=(x-1)(x-2)(x-3)(x-4)$. Find $p'(1)$ and $p'(2)$ without multiplying out. \emph{Hint}: the product rule for four factors.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Relative rates. Let $f$ and $g$ be positive.
+\begin{parts}\item Show that the relative rate of $\frac fg$ is $\frac{f'}f-\frac{g'}g$. \item The production of a country grows by 3\% a year and its population by 1\% a year. How fast does the production per person grow? \item The edge of an ice cube shrinks by 2\% per minute. How fast does its volume shrink, in percent per minute? \item $f$ grows by 3\% in a year while $g$ falls by 3\%. Is the product the same at the end of the year? Compare with the sum of the relative rates and explain the difference.\end{parts}\end{problem}
+
+\begin{problem}News in the language of derivatives.
+\begin{parts}\item Translate into signs of derivatives: ``Prices are still rising, but more slowly.'' ``The number of unemployed has stopped falling.'' ``The debt is growing faster and faster.'' \item Inflation is the relative rate $I=\frac{P'}P$ of the price level $P$. Find $I'$ with the quotient rule. \item Show with $P(t)=t^2$ for $t>0$ that inflation can fall although $P''>0$. \item Find a sentence in the news that speaks about a second derivative.\end{parts}\end{problem}
+
+\begin{problem}The wrong rule $(fg)'=f'g'$ is sometimes right.
+\begin{parts}\item Show that it fails for $f=x^2$ and $g=x^3$. \item Show that it holds for $f=x$, $g=\frac1{1-x}$ and also for $f=x^2$, $g=\frac1{(2-x)^2}$. \item Assume that $f'$ and $g'$ are never 0, and show that the wrong rule holds exactly if $\frac f{f'}+\frac g{g'}=1$. \item A friend says: ``I tested the rule on two examples and it worked.'' What do you answer?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Leibniz's rule.) Let $f$ and $g$ have derivatives of all orders.
+\begin{parts}\item Find $(fg)''$ and $(fg)'''$. Which numbers appear? \item Prove by induction that
+\[(fg)^{(n)}=\sum_{k=0}^n\binom nk f^{(k)}g^{(n-k)}.\]
+\item Let $p(x)=x^2g(x)$. Express $p^{(20)}(0)$ with a derivative of $g$.\end{parts}\end{starproblem}
+
+\begin{starproblem}A number $a$ is a \emph{double root} of a polynomial $p$ if $(x-a)^2$ is a factor of $p(x)$ (the root may also occur more often).
+\begin{parts}\item Show that $a$ is a double root exactly if $p(a)=0$ and $p'(a)=0$. \item For which $k$ does $x^3-12x+k$ have a double root? Factor the polynomial for these $k$. \item Show that $p(x)-\bigl(p(a)+p'(a)(x-a)\bigr)$ has the double root $a$. What does this say about the tangent?\end{parts}
+Volume~23 uses the test in (a) for polynomials over any field, where no graph can help.\end{starproblem}
+
+\begin{starproblem}Normals of the parabola $y=x^2$.
+\begin{parts}\item Where does the normal at the point $(a,a^2)$ with $a\ne0$ meet the $y$-axis? \item How many normals go through $(0,q)$, depending on $q$? \item A circle of radius $r$ is placed inside the parabola so that it goes through the origin and has its center at $(0,r)$. Show that it stays inside the parabola exactly if $r\le\frac12$. (In Volume~9 this $\frac12$ is the radius of curvature at the lowest point.)\end{parts}\end{starproblem}
+
+\begin{starproblem}\begin{parts}\item Differentiate $1+x+x^2+\dots+x^n=\frac{1-x^{n+1}}{1-x}$ to find a formula for $1+2x+3x^2+\dots+nx^{n-1}$, where $x\ne1$. \item Let $|x|<1$. Use $nx^n\to0$ to show that $1+2x+3x^2+\dots=\frac1{(1-x)^2}$. \item A trial succeeds with the probability $p$, where $0<p<1$. In Volume~6, Chapter~5 you read that the average waiting time $E(N)=\sum_{n\ge1}n(1-p)^{n-1}p$ is $\frac1p$. Prove it with (b).\end{parts}\end{starproblem}
+
+\begin{starproblem}Let $p(x)=(x-r_1)(x-r_2)\cdots(x-r_n)$ with $n\ge2$ different real roots.
+\begin{parts}\item Show that $\frac{p'(x)}{p(x)}=\frac1{x-r_1}+\dots+\frac1{x-r_n}$ where $p(x)\ne0$. \item Let $p$ be a cubic with the three roots $r$, $s$, $t$. Show that the tangent at the point halfway between $r$ and $s$ meets the $x$-axis at $t$. \item Differentiate the formula in (a) once more. Conclude: if $p'(c)=0$, then $p(c)$ and $p''(c)$ have opposite signs. What does this mean for the hills and valleys of the graph?\end{parts}\end{starproblem}
+\countproblems

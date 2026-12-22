@@ -1,0 +1,218 @@
+\chapter*{Project: A Calculator\\That Shows Its Error}
+\addcontentsline{toc}{chapter}{Project: A Calculator That Shows Its Error}
+\markboth{Project: a calculator that shows its error}{}
+
+\begingroup\AtBeginEnvironment{verbatim}{\par\topsep=0.5mm\partopsep=0pt\linespread{1}\small}% code a little smaller
+\titlespacing*{\section}{0pt}{5mm plus 2mm}{1.5mm}
+
+\textbf{What you will make.} A small Python library with three functions. They differentiate, integrate and find roots, and each returns \emph{two} numbers, the value and its error. Tests check every claim that you make about it, on your computer and automatically on another one. A one-page report says how far you would trust it.
+
+\textbf{Tools.} \emph{Python}. \emph{Git}, a program that remembers every version of your files, and \emph{GitHub}, a website that keeps a copy and runs your tests. \emph{pytest}, which finds and runs tests. \emph{\LaTeX}, the program with which this book and most papers in mathematics and physics are set. \textbf{Chapters used.} 2 (bisection), 8 (Newton's method), 13 (Simpson's rule and its error), 15 (the error of a difference quotient).
+
+\section*{Step 1: a folder with a memory}
+
+\begin{minipage}[t]{90mm}
+\vspace{0pt}
+\begin{verbatim}
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+mkdir errcalc
+cd errcalc
+git init -b main
+\end{verbatim}
+\end{minipage}\hfill\begin{minipage}[t]{62mm}\vspace{1mm}
+Install Git and type this in a terminal, with your own name and address. Everyone who sees the project can read the address. (GitHub's settings offer a \emph{noreply} substitute.)
+\end{minipage}
+\medskip
+
+The folder is now a \emph{repository}, a folder with a memory. Write two short files with a text editor. \texttt{README.md} says in one sentence what the project is. \texttt{.gitignore} lists what Git should leave alone, here the single line \verb|__pycache__/|. Then save the first version:
+\begin{verbatim}
+git add .
+git commit -m "Start the project"
+\end{verbatim}
+\texttt{add} chooses the files, and \texttt{commit} stores a snapshot of them with a message. Make a commit whenever a small piece works. \texttt{git log} lists them all.
+
+Now make a new, empty repository named \texttt{errcalc} on \texttt{github.com}, without a README, since you have one. Choose \emph{private} (only you and people you invite can see it) or \emph{public} (everybody can read it, old versions included). The project works the same way with both, and you can change it later. To let Git sign in, install GitHub's program \texttt{gh}, type \texttt{gh auth login} once, and choose HTTPS. Then send your work. (Later \texttt{git push} is enough.)
+\begin{verbatim}
+git remote add origin https://github.com/YOUR-NAME/errcalc.git
+git push -u origin main
+\end{verbatim}
+
+\section*{Step 2: the derivative}
+
+The central quotient has the error $\frac{h^2}6f'''(c)$ (Section~15.3). So halving $h$ divides the error by about 4. If $E$ is the error for $\frac h2$, the two quotients differ by about $4E-E=3E$, and a third of their difference estimates $E$. For very small $h$ the rounding of the computer takes over, and it grows like $\frac1h$ (Chapter~15, Problem~18). The program adds both parts and keeps the $h$ for which the sum is smallest. Save this as \texttt{errcalc.py}:
+\begin{verbatim}
+from math import copysign, fsum, inf
+
+EPS = 2.0 ** -52   # relative rounding error of a Python number
+
+def central(f, x, h):
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+def derivative(f, x, h=0.125):
+    best = (0.0, inf)
+    old = central(f, x, h)
+    for _ in range(30):
+        h = h / 2
+        new = central(f, x, h)
+        rounding = EPS * (abs(f(x)) + abs(x * new)) / h
+        error = abs(new - old) / 3 + rounding
+        if error < best[1]:
+            best = (new, error)
+        old = new
+    return best
+\end{verbatim}
+A test is a function whose name begins with \texttt{test}. It says with \texttt{assert} what must be true. Put these into \texttt{test\_errcalc.py}:
+\begin{verbatim}
+from math import cos, inf, sin
+import pytest
+from errcalc import central, derivative
+
+def close(result, exact):
+    value, error = result
+    return error < inf and abs(value - exact) <= error
+
+def test_known_derivatives():
+    assert close(derivative(sin, 1), cos(1))
+    assert close(derivative(lambda x: x ** 5, 3), 405)
+
+def test_order_of_the_central_quotient():
+    big = central(sin, 1, 0.1) - cos(1)
+    small = central(sin, 1, 0.05) - cos(1)
+    assert big / small == pytest.approx(4, rel=0.01)
+\end{verbatim}
+The function \texttt{close} doesn't ask whether the value is good. It asks whether the \emph{stated error} is honest. The second test checks the claim about the factor 4, up to 1\%. Install pytest once with \texttt{python -m pip install pytest}, and run the tests with \texttt{python -m pytest}. (Some systems want \texttt{py} or \texttt{python3}.) Then change a sign in \texttt{central} and see whether the tests notice. Repair it, and commit.
+
+\section*{Step 3: let another computer test it}
+
+Make the folders \texttt{.github/workflows} inside your repository and save this file in them, as \texttt{.github/workflows/tests.yml}. (It is also in our project folder.)
+
+\begin{minipage}[t]{76mm}
+\vspace{0pt}
+\begin{verbatim}
+name: tests
+on: [push]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - run: python -m pip install pytest
+      - run: python -m pytest
+\end{verbatim}
+\end{minipage}\hfill\begin{minipage}[t]{74mm}\setlength{\parskip}{0.5em}\vspace{1mm}
+In plain words: at every \texttt{push}, GitHub starts a fresh computer with Linux. This computer may read your files but not change them. It copies the repository, installs the newest Python~3 and pytest, and runs your tests. The indentation carries meaning, as in Python.
+
+The numbers after \texttt{@} are versions of ready-made steps, current in December 2026. If GitHub calls one outdated, look up the newest in its documentation.
+\end{minipage}
+\medskip
+
+Commit and push, and open the page \emph{Actions} of your repository. After a minute you see a green check mark or a red cross. (For public repositories this is free. Private ones have a free allowance every month, and this project uses very little of it.)
+
+\section*{Step 4: the integral}
+
+Bigger steps are safer on a \emph{branch}, a second line of versions beside \texttt{main}. The command \texttt{git switch -c integral} makes one with the name \texttt{integral} and moves you there. Write \texttt{simpson(f, a, b, n)} yourself, with the formula of Section~13.4. Collect the terms in a list and add them with \texttt{fsum}, which doesn't pile up rounding errors on the way. Then add Section~13.5: double the number of strips, compare three sums, and check the factor.
+\begin{verbatim}
+def integral(f, a, b, tol=1e-10):
+    n = 8
+    s1, s2 = simpson(f, a, b, 4), simpson(f, a, b, 8)
+    while True:
+        n = 2 * n
+        s3 = simpson(f, a, b, n)
+        rounding = 4 * EPS * abs(simpson(lambda x: abs(f(x)), a, b, n))
+        change, last = abs(s3 - s2), abs(s2 - s1)
+        error = change / 10 + rounding
+        trusted = change <= last / 12 or change <= rounding
+        if trusted and error <= tol:
+            return s3, error
+        if n >= 2 ** 16:
+            return s3, error if trusted else inf
+        s1, s2 = s2, s3
+\end{verbatim}
+The program accepts a factor of 12 or more in place of exactly 16, and to be on the safe side it divides by 10 and not by 15. If the factor never appears, it still gives a value, but states the error $\infty$. That means: don't rely on this.
+
+Test it with integrals that you know, such as $\int_0^\pi\sin x\,dx=2$, and test the factor 16 with \texttt{simpson} as you tested the factor 4 before. Commit, then send the branch with \texttt{git push -u origin integral}. When its tests are green on GitHub, bring it into \texttt{main} with \texttt{git switch main}, \texttt{git merge integral} and \texttt{git push}.
+
+\section*{Step 5: the root}
+
+On a new branch, write \texttt{root(f, a, b, df=None, tol=1e-12)}. If $f$ has the same sign at both ends, it must refuse the work with \texttt{raise ValueError("...")} and a message. Otherwise it repeats two moves until the interval is at most $2\cdot\texttt{tol}$ long, or until Python has no number between its ends (this happens near large roots).
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \textbf{Halve}, as in Section~2.6. This alone guarantees the result.
+\item \textbf{If the derivative \texttt{df} is given, try one Newton step}, as in Section~8.4, from an end of the interval. Use the new point only if it lies inside the interval (this is the \emph{safeguard}), and cut the interval there too.
+\end{enumerate}
+At the end it returns the middle of the interval and half of its length. Newton's points often come from one side only, and then the other end of the interval stays far away. So let each step go a tiny bit too far:
+\begin{verbatim}
+step = f(x) / df(x)
+new = x - step - copysign(tol / 2, step)
+\end{verbatim}
+\texttt{copysign} gives \texttt{tol / 2} the sign of \texttt{step}. As soon as $x$ is good enough, the next point lands just behind the root, and the root is caught between two points. For $x^3+x=3$ on $[1,2]$ our version needs 5 rounds with Newton steps and 39 without.
+
+Test the guarantee itself. For $x^2-2$, the square of value minus error must be below 2 and the square of value plus error above 2. Let plain Newton run from $x_0=0$ for $x^3-2x+2=0$ and assert that after 100 steps it is again at 0. Then assert that \texttt{root} finds the root in $[-3,3]$. And the line \texttt{with pytest.raises(ValueError):}, followed by an indented call for $(x-1)^2$ on $[0,3]$, checks that the function refuses when it should.
+
+{\renewcommand{\Needspace}[1]{}\section*{Step 6: try to fool it}}
+
+Look for functions for which your library is wrong, and write a test that describes each failure.
+
+\begin{figure}[H]\centering\captionsetup{width=0.98\textwidth}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=150mm,height=34mm,xmin=0,xmax=1.04,ymin=0,ymax=1.35,xtick={0.25,0.5,0.75,1},ytick={1},grid=none]
+\addplot[main,domain=0:1,samples=401]{sin(deg(8*pi*x))^2};
+\addplot[only marks,mark=*,mark size=2pt,black]coordinates{(0,0)(0.125,0)(0.25,0)(0.375,0)(0.5,0)(0.625,0)(0.75,0)(0.875,0)(1,0)};
+\addplot[only marks,mark=*,mark size=2pt,mark options={fill=white,draw=mbblue,thick}]coordinates{(0.0625,1)(0.1875,1)(0.3125,1)(0.4375,1)(0.5625,1)(0.6875,1)(0.8125,1)(0.9375,1)};
+\end{axis}
+\end{tikzpicture}
+\caption*{$\sin^2(8\pi x)$. The sums $S_4$ and $S_8$ meet only zeros (black). $S_{16}$ adds the tops (white).}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Let the program print $h$ and the two parts of \texttt{error} for the derivative of $\sin x$ at 1. Which $h$ wins? Compare it with your answer to Problem~18 of Chapter~15.
+\item What are $S_4$, $S_8$ and $S_{16}$ for $\int_0^1\sin^2(8\pi x)\,dx$? Why does \texttt{integral} find the right value $\frac12$ all the same? Now try $\int_0^1\bigl(1+\sin^2(16\pi x)\bigr)\,dx$. What goes wrong, and how does a cut at $x=0.3$ help?
+\item Which error does your library state for $\int_0^1\sqrt x\,dx$, and what is the true one? By which factor do the changes shrink? How would you calculate this integral better?
+\item \texttt{derivative(abs, 0)} gives the value 0 with the error 0. What is the truth? Which two extra numbers could the program calculate to notice it?
+\item What does \texttt{root} report for $\frac1x$ on $[-1,2]$? Which condition of the intermediate value theorem is missing, and how can you recognize such a case from the values of $f$?
+\item All your tests are green. Which of the three stated errors is a guarantee, and under which conditions? What are the others?
+\end{enumerate}
+
+\section*{Step 7: the report}
+
+\begin{minipage}[t]{82mm}
+\vspace{0pt}
+\begin{verbatim}
+\documentclass{article}
+\usepackage{booktabs}
+\begin{document}
+\section*{Result}
+The error of $\int_0^1 \sqrt{x}\,dx$
+can't be stated.
+
+\begin{tabular}{lll}\toprule
+Task & Stated & True\\\midrule
+$\sin'(1)$ & $4.1\cdot10^{-11}$
+           & $2.2\cdot10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{document}
+\end{verbatim}
+\end{minipage}\hfill\begin{minipage}[t]{68mm}\setlength{\parskip}{0.5em}\vspace{1mm}
+A \LaTeX\ file is plain text with commands. Formulas stand between dollar signs, \texttt{\&} separates the columns of a table, and \verb|\\| ends a row. Save it as \texttt{report.tex} and run \texttt{pdflatex report.tex}. Online editors such as Overleaf work too. Add \texttt{*.aux}, \texttt{*.log} and \texttt{*.pdf} to \texttt{.gitignore}, and commit the report.
+\end{minipage}
+\medskip
+
+Fill one page: the result in two sentences, one sentence for each method, one table with at least six tasks (value, stated error, true error; at least one failure), and a paragraph on when \emph{not} to trust the library.
+
+\textbf{How to know that it is right.} In another folder, type \texttt{git clone} and the address of your repository, and run the tests there. They should pass, and somebody else should be able to use the library after reading only the \texttt{README}.
+
+{\renewcommand{\Needspace}[1]{}\section*{Going further}}
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Let \texttt{integral} accept $\infty$ as an end. Cut off the tail and add a bound for it to the error, as in Section~13.5.
+\item Correct the central quotient $D(\frac h2)$ by adding $\frac13\bigl(D(\frac h2)-D(h)\bigr)$. By which factor does the error fall now when $h$ is halved? (Volume~28, Chapter~5 repeats this trick.)
+\end{itemize}
+
+Our version, with 17 tests, is in the folder \texttt{project/errcalc}. Look at it when your own tests are green.
+\endgroup

@@ -1,0 +1,558 @@
+\chapter{The Mean Value Theorem and Curve Shape}
+
+\begin{opening}
+Two cameras 10 km apart photograph your car 5 minutes later. Can they prove that you were speeding?
+\end{opening}
+
+\bigpicture
+
+Yes, if the limit is below 120~km/h. Ten kilometers in $\frac1{12}$ of an hour is an average speed of 120~km/h. The cameras never measured your speed at any instant. But the \emph{mean value theorem} says that at some moment between the two photos the speed was exactly 120~km/h. It doesn't say when, and for the fine that doesn't matter.
+
+The theorem connects two things that you know. One is the average slope of a function over a whole interval, and the other is the derivative, the slope at a single point. The average is always taken somewhere as a slope. This lets you go from what you know about $f'$ to what you want to know about $f$. If the slope is positive everywhere on an interval, the function rises there. If the slope is 0 everywhere, the function is constant. If two functions have the same slopes, they differ by a constant.
+
+The second derivative does for the slope what the first does for the height. It tells you whether the curve bends upward like a bowl or downward like a hill. Together, $f'$ and $f''$ give the complete shape of a graph, with every hill, valley and bend at its exact place.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=30mm](A)at(0,0){\textbf{Hilltops are level}\\inside an interval};
+\node[mapbox,text width=36mm](B)at(5.0,0){\textbf{Rolle's theorem}\\equal heights at the ends, slope 0 between};
+\node[mapbox,text width=36mm](C)at(10.7,0){\textbf{Mean value theorem}\\average slope $=f'(c)$};
+\node[mapbox,text width=30mm](D)at(0,-2.25){\textbf{Sign of $f'$}\\rising, falling,\\highest, lowest};
+\node[mapbox,text width=36mm](E)at(5.0,-2.25){\textbf{Sign of $f''$}\\bowl, hill,\\points where they join};
+\node[mapbox,text width=36mm](F)at(10.7,-2.25){\textbf{Same derivative}\\functions differ\\by a constant};
+\node[mapbox,fill=mbtint,text width=58mm,anchor=north](G)at(2.5,-3.45){\textbf{A complete sketch of the curve}};
+\draw[maparrow](A)--(B);\draw[maparrow](B)--(C);
+\draw[maparrow](C.south)--(F.north);\draw[maparrow](10.7,-1.1)-|(E.north);\draw[maparrow](5.0,-1.1)-|(D.north);
+\draw[maparrow](D.south)--(D.south|-G.north);\draw[maparrow](E.south)--(E.south|-G.north);
+\end{tikzpicture}
+\caption{One theorem in the middle, and what follows from it.}\label{fig:77map}
+\end{figure}
+
+\section{Rolle's theorem}
+
+\keyidea{At the top of a smooth hill the slope is 0. So if a smooth curve starts and ends at the same height, it is level somewhere between.}
+
+In Chapter~2 the maximum was the highest value on the whole set. But a mountain region has many tops, each the highest point only of its own neighborhood.
+
+\begin{definition}{Local maximum and minimum}
+Let $c$ be in the domain of $f$. If there is a $\delta>0$ such that $f(c)\ge f(x)$ for all $x$ in the domain with $|x-c|<\delta$, then $f$ has a \term{local maximum} at $c$. With $f(c)\le f(x)$ it is a \term{local minimum}. Both together are called \term[local extremum]{local extrema} (one extremum, two extrema).
+\end{definition}
+
+The maximum on the whole domain, if there is one, is also a local maximum. The other way around this is false. In this definition end points of the domain count, as in Figure~\ref{fig:77local}. Some books count only inner points.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\draw[-latex](-0.4,0)--(8.5,0)node[anchor=west]{$x$};
+\draw[helper](0,0)--(0,1.0)(1.4,0)--(1.4,2.2)(4.7,0)--(4.7,2.7)(6.3,0)--(6.3,1.5)(7.9,0)--(7.9,0.4);
+\draw[main,very thick](0,1.0)..controls(0.4,1.7)and(0.9,2.2)..(1.4,2.2)..controls(2.1,2.2)and(2.3,0.8)..(3.0,0.8)..controls(3.6,0.8)and(4.1,1.7)..(4.7,2.7)..controls(5.0,1.9)and(5.5,1.5)..(6.3,1.5)..controls(7.0,1.5)and(7.4,1.1)..(7.9,0.4);
+\draw[black,line width=1.1pt](0.95,2.2)--(1.85,2.2)(2.55,0.8)--(3.45,0.8)(5.85,1.5)--(6.75,1.5);
+\foreach\x/\y in{0/1.0,1.4/2.2,3.0/0.8,4.7/2.7,6.3/1.5,7.9/0.4}\node[dot]at(\x,\y){};
+\foreach\x/\l in{0/a,1.4/c_1,3.0/c_2,4.7/c_3,6.3/c_4,7.9/b}\node[anchor=base]at(\x,-0.38){$\l$};
+\node[anchor=south]at(1.4,2.3){local maximum};\node[anchor=south]at(4.7,2.8){maximum (a corner)};
+\node[anchor=south west]at(6.15,1.6){level, no extremum};
+\node at(3.0,0.42){local minimum};
+\node[anchor=west]at(8.02,0.55){minimum};
+\end{tikzpicture}
+\caption{A function on $[a,b]$. The slope is 0 at $c_1$, $c_2$ and $c_4$. At $c_3$ there is no derivative. At the end point $a$ there is a local minimum.}\label{fig:77local}
+\end{figure}
+
+\begin{theorem}{Fermat's lemma: the slope at a local extremum}\index{Fermat's lemma}\label{th:77fermat}
+Let $f$ have a local extremum at $c$, let $c$ be an inner point of an interval in the domain, and let $f$ be differentiable at $c$. Then $f'(c)=0$.
+\end{theorem}
+\begin{proof}
+Say it is a local maximum. For small $h$ we have $f(c+h)-f(c)\le0$. Divide by $h$. For $h>0$ the difference quotient is $\le0$, so its limit is $\le0$. For $h<0$ it is $\ge0$, so its limit is $\ge0$. Both limits are $f'(c)$, so $f'(c)=0$. For a minimum use $-f$.
+\end{proof}
+
+\begin{definition}{Critical point}
+An inner point $c$ of the domain of $f$ is a \term{critical point} if $f'(c)=0$ or if $f'(c)$ doesn't exist.
+\end{definition}
+
+So local extrema can lie only at critical points and at end points. That reduces the search from infinitely many places to a few. But a critical point is only a \emph{candidate}. The function $x^3$ has the slope 0 at 0 and rises on both sides, like the curve in the figure at $c_4$.
+
+\begin{theorem}{Rolle's theorem}\index{Rolle's theorem}\label{th:77rolle}
+Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$, with $f(a)=f(b)$. Then there is a $c$ in $(a,b)$ with $f'(c)=0$.
+\end{theorem}
+\begin{proof}
+By the extreme value theorem of Chapter~2, $f$ has a maximum and a minimum on $[a,b]$. If one of them is at an inner point $c$, then $f'(c)=0$ by Theorem~\ref{th:77fermat}. If both are at the ends, they are equal, because $f(a)=f(b)$. Then $f$ is constant, and $f'(c)=0$ for every $c$ in $(a,b)$.
+\end{proof}
+
+Michel Rolle published this for polynomials in 1691. A few years later he became known as an opponent of the new calculus. A first use is to count roots. Between two roots of $f$ there is always a root of $f'$, so $f$ has at most one root more than $f'$ (if $f$ is differentiable on an interval).
+
+\begin{example}{How many solutions?}\label{ex:77roots}
+How many solutions does $e^x=4x$ have?
+
+\solution
+\step{At most} Let $f(x)=e^x-4x$. Then $f'(x)=e^x-4$ is 0 only at $x=\ln4$. So $f$ has at most two roots.
+
+\step{At least} $f(0)=1$, $f(1)=e-4\approx-1.28$ and $f(3)=e^3-12\approx8.09$. The signs change twice, so by the intermediate value theorem there is a root in $(0,1)$ and another in $(1,3)$.
+
+There are exactly two. Bisection gives $x\approx0.357$ and $x\approx2.153$.
+\end{example}
+
+\quickq{Find the point $c$ of Rolle's theorem for $f(x)=x^3-4x$ on $[0,2]$.}
+
+\section{The mean value theorem}
+
+\keyidea{Somewhere between $a$ and $b$ the slope of the curve equals the average slope from $a$ to $b$.}
+
+Tilt the picture of Rolle's theorem. The line through the end points is no longer level, but there is still a tangent that is parallel to it.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[-latex](-0.2,0)--(5.4,0)node[anchor=west]{$x$};\draw[-latex](0,-0.2)--(0,3.6)node[anchor=south]{$y$};
+\draw[helper](0.6,0)--(0.6,1.0)(4.6,0)--(4.6,1.0)(3.0305,0)--(3.0305,2.352);
+\draw[other](0.6,1.0)--(4.6,1.0);
+\draw[main,very thick]plot[domain=0:4,samples=60]({\x+0.6},{1.0+0.08*\x*(4-\x)*(\x+2)});
+\draw[black,line width=1.1pt](1.9,2.352)--(4.15,2.352);
+\foreach\x/\y in{0.6/1.0,4.6/1.0,3.0305/2.352}\node[dot]at(\x,\y){};
+\node[anchor=base]at(0.6,-0.38){$a$};\node[anchor=base]at(3.03,-0.38){$c$};\node[anchor=base]at(4.6,-0.38){$b$};
+\node[anchor=south]at(3.03,2.42){slope 0};
+\end{scope}
+\begin{scope}[xshift=75mm]
+\draw[-latex](-0.2,0)--(5.4,0)node[anchor=west]{$x$};\draw[-latex](0,-0.2)--(0,3.6)node[anchor=south]{$y$};
+\draw[helper](0.6,0)--(0.6,0.5)(4.6,0)--(4.6,2.1)(3.0305,0)--(3.0305,2.8243);
+\draw[other](0.6,0.5)--(4.6,2.1);
+\draw[main,very thick]plot[domain=0:4,samples=60]({\x+0.6},{0.5+0.4*\x+0.08*\x*(4-\x)*(\x+2)});
+\draw[black,line width=1.1pt](1.9,2.3721)--(4.15,3.2721);
+\foreach\x/\y in{0.6/0.5,4.6/2.1,3.0305/2.8243}\node[dot]at(\x,\y){};
+\node[anchor=base]at(0.6,-0.38){$a$};\node[anchor=base]at(3.03,-0.38){$c$};\node[anchor=base]at(4.6,-0.38){$b$};
+\node[anchor=west,align=left]at(4.2,3.2){slope\\$f'(c)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: Rolle's theorem. Right: the mean value theorem. The tangent at $c$ is parallel to the line through the end points.}\label{fig:77mvt}
+\end{figure}
+
+\begin{theorem}{Mean value theorem}\index{mean value theorem}\label{th:77mvt}
+Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then there is a $c$ in $(a,b)$ with
+\[f'(c)=\frac{f(b)-f(a)}{b-a}.\]
+\end{theorem}
+\begin{proof}
+Call the average slope $m=\frac{f(b)-f(a)}{b-a}$ and subtract the line with this slope: $g(x)=f(x)-mx$. Then
+\[g(b)-g(a)=f(b)-f(a)-m(b-a)=0,\]
+so $g(a)=g(b)$. Rolle's theorem gives a $c$ in $(a,b)$ with $0=g'(c)=f'(c)-m$.
+\end{proof}
+
+The theorem says that at least one $c$ exists. There may be several, and usually you can't find them. You need both conditions. The function $|x|$ on $[-1,2]$ has the average slope $\frac{2-1}3=\frac13$, but its slopes are only $-1$ and $1$.
+
+\begin{example}{The speed cameras}\label{ex:77camera}
+On a road with a limit of 100~km/h, two cameras stand exactly 10~km apart. They photograph a car at 14:02:00 and at 14:07:00.
+(a) Was the car too fast? (b) What if the clocks could be wrong by 1~s together, and the distance by 10~m?
+
+\solution
+\step{(a) Average speed} Let $s(t)$ be the distance driven, in km, with $t$ in hours. It is differentiable, since a real car has a speed at every moment. The average is $\frac{10}{5/60}=120$~km/h. By the mean value theorem there was a moment $c$ with $s'(c)=120$~km/h.
+
+\step{(b) Worst case for the police} At least 9{,}990~m in at most 301~s gives an average of at least 33.18~m/s, about 119.5~km/h. That is still far above the limit.
+\end{example}
+
+Austria and the Netherlands, for example, check speeds in this way. In Austria the method is called \emph{section control}. A driver who brakes only at the cameras gains nothing. But an average \emph{below} the limit doesn't prove that the driver kept to it all the time.
+
+If you know limits for the slope, you get limits for the change.
+
+\begin{property}{Bounds for a change}\label{pr:77bounds}
+Let $f$ be as in the theorem, and let $m\le f'(x)\le M$ for all $x$ in $(a,b)$. Then
+\[m\,(b-a)\le f(b)-f(a)\le M\,(b-a).\]
+\end{property}
+
+\begin{example}{Bounds for a root}
+Between which bounds does $\sqrt{102}$ lie?
+
+\solution
+\step{Slope} $f(x)=\sqrt x$ has $f'(x)=\frac1{2\sqrt x}$. For $100<x<102$ the root lies between 10 and 10.1, because $10.1^2=102.01$. So $\frac1{20.2}<f'(x)<\frac1{20}$.
+
+\step{Change} Multiply by 2: $\ 10+\frac1{10.1}<\sqrt{102}<10+\frac1{10}$. So $\sqrt{102}$ lies between 10.0990 and 10.1000.
+\end{example}
+
+\quickq{Find the point $c$ of the mean value theorem for $f(x)=\sqrt x$ on $[0,4]$. Why does it do no harm that $f'(0)$ doesn't exist?}
+
+\section{Rising and falling}
+
+\keyidea{Where $f'$ is positive, $f$ rises. Where $f'$ is negative, $f$ falls. Where $f'$ changes its sign, $f$ has a local extremum.}
+
+A function is \term[increasing function]{increasing} (it rises) on an interval if $x_1<x_2$ always gives $f(x_1)<f(x_2)$, and \term[decreasing function]{decreasing} (it falls) if it always gives $f(x_1)>f(x_2)$. Books that also allow $f(x_1)=f(x_2)$ say \emph{strictly} increasing for our word.
+
+\begin{theorem}{Sign of the derivative}\index{increasing function!sign of the derivative}\label{th:77sign}
+Let $f$ be continuous on an interval $I$ and differentiable at all its inner points.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If $f'(x)>0$ at all inner points, $f$ is increasing on $I$.
+\item If $f'(x)<0$ at all inner points, $f$ is decreasing on $I$.
+\end{itemize}
+Both stay true if $f'$ is 0 at finitely many points.
+\end{theorem}
+\begin{proof}
+Take $x_1<x_2$ in $I$. The mean value theorem on $[x_1,x_2]$ gives $f(x_2)-f(x_1)=f'(c)(x_2-x_1)$. The second factor is positive, so the sign of $f'(c)$ decides. If $f'$ is 0 at a few points, cut $I$ there. $f$ is increasing on each closed piece, and so on all of $I$.
+\end{proof}
+
+``On an interval'' is essential. The derivative of $\frac1x$ is $-\frac1{x^2}$, negative wherever it exists, and yet $\frac1{-1}<\frac11$. The function falls on $(-\infty,0)$ and on $(0,\infty)$, but not on both together, because of the break at 0.
+
+\begin{theorem}{First derivative test}\index{first derivative test}\label{th:77first}
+Let $c$ be a critical point of $f$. Let $f$ be continuous at $c$ and differentiable at all other points of an open interval around $c$.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If $f'$ changes from $+$ to $-$ at $c$, there is a local maximum.
+\item If $f'$ changes from $-$ to $+$ at $c$, there is a local minimum.
+\item If $f'$ has the same sign close to $c$ on both sides, there is no local extremum at $c$.
+\end{itemize}
+\end{theorem}
+
+This follows from the last theorem: $f$ rises up to $c$ and falls after it, and so on. To find the signs, mark all critical points and all breaks on a line. Between two marks $f'$ usually keeps its sign, because a continuous $f'$ would need a zero to change it. So one test value for each piece is enough.
+
+\begin{example}{Three kinds of critical points}\label{ex:77cusp}
+Find the local extrema of $f(x)=x-3\sqrt[3]x$.
+
+\solution
+\step{Derivative} $f'(x)=1-x^{-2/3}$ for $x\ne0$. At 0 the function is continuous with a vertical tangent, so $f'(0)$ doesn't exist.
+
+\step{Critical points} $f'(x)=0$ needs $x^2=1$. So they are $-1$, $0$ and $1$.
+
+\step{Signs} $f'(-8)=\frac34$, $\ f'\!\left(-\frac18\right)=-3$, $\ f'\!\left(\frac18\right)=-3$, $\ f'(8)=\frac34$.
+
+\step{Result} At $-1$ there is a local maximum with the value 2, and at 1 a local minimum with the value $-2$. At 0 the sign doesn't change, so there is no extremum (Figure~\ref{fig:77cusp}).
+\end{example}
+
+The sign of the derivative also proves inequalities. If one function starts at least as high as another and always rises faster, it stays ahead.
+
+\begin{property}{Comparing two functions}\label{pr:77exp}\index{inequality!proved with derivatives}
+Let $f$ and $g$ be continuous on an interval that begins at $a$, and differentiable at its inner points. If $f(a)\ge g(a)$ and $f'(x)>g'(x)$ at all inner points, then $f(x)>g(x)$ for all $x>a$ in the interval.
+\end{property}
+
+The reason is that $f-g$ is increasing. Use this several times in a row. We know that $e^x>1$ for $x>0$. The left side is the derivative of $e^x$ and the right side that of $1+x$. Both functions are 1 at 0, so $e^x>1+x$. Now $e^x$ and $1+x$ are the derivatives of $e^x$ and $1+x+\frac{x^2}2$, and so on:
+\[e^x>1+x+\frac{x^2}2,\qquad e^x>1+x+\frac{x^2}2+\frac{x^3}6\qquad(x>0).\]
+Chapter~15 goes on with this until the inequality becomes an equation.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=10.8cm,height=5.4cm,xmin=-6.9,xmax=6.9,ymin=-3.1,ymax=3.1,xtick={-6,-4,-2,2,4,6},xticklabels={,$-4$,,2,,6},ytick={-2,-1,1,2},yticklabels={},clip=false]
+\foreach\y in{1,2}{\edef\t{\noexpand\node[font=\noexpand\scriptsize,anchor=west]at(axis cs:0.02,\y){$\y$};}\t}\foreach\y in{-1,-2}{\edef\t{\noexpand\node[font=\noexpand\scriptsize,anchor=east]at(axis cs:-0.02,\y){$\y$};}\t}
+\addplot[main,very thick,domain=-1.87:1.87,samples=120]({x^3},{x^3-3*x});
+\node[dot]at(axis cs:-1,2){};\node[dot]at(axis cs:1,-2){};\node[dot]at(axis cs:0,0){};
+\foreach\x/\s in{-4/+,-0.5/-,0.5/-,4/+}{\edef\t{\noexpand\node[mbblue]at(axis cs:\x,-3.95){$\s$};}\t}
+\draw[black!50](axis cs:-6.7,-3.5)--(axis cs:6.7,-3.5)(axis cs:-6.7,-4.4)--(axis cs:6.7,-4.4);
+\foreach\x in{-1,0,1}{\edef\t{\noexpand\draw[black!50](axis cs:\x,-3.5)--(axis cs:\x,-4.4);}\t}
+\node[font=\small,anchor=east]at(axis cs:-6.8,-3.95){$f'$};
+\end{axis}
+\end{tikzpicture}
+\caption{The curve $y=x-3\sqrt[3]x$ and the signs of its derivative between the critical points $-1$, $0$ and $1$.}\label{fig:77cusp}
+\end{figure}
+
+\quickq{$f'(x)=(x+1)\,x^2\,(x-4)$. Where does $f$ have local extrema, and of which kind?}
+
+\section{Concavity}
+
+\keyidea{Where $f''>0$, the slopes grow and the curve bends like a bowl. Where $f''<0$, it bends like a hill. An inflection point is where one kind of bending changes into the other.}
+
+A curve can rise in two ways. It can become steeper and steeper, or it can level off. Prices that ``rise faster and faster'' and prices that ``still rise, but more slowly'' both have $f'>0$. The difference is in $f''$.
+
+\begin{definition}{Concavity and inflection point}
+Let $f$ be differentiable on an open interval $I$. It is \term{concave up} on $I$ if $f'$ is increasing on $I$, and \term{concave down} if $f'$ is decreasing on $I$. If $f$ is continuous at $c$, concave up close to $c$ on one side and concave down on the other, then $(c,f(c))$ is an \term{inflection point}.
+\end{definition}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[main,very thick]plot[domain=0.1:3.9,samples=50](\x,{0.55*(\x-2)*(\x-2)+0.5});
+\draw[other](0.5,1.7375)--(3.4,1.578);
+\draw[black!65,line width=1pt](1.9,-0.105)--(3.75,1.93);
+\node[dot]at(0.5,1.7375){};\node[dot]at(3.4,1.578){};\node[dot]at(2.8,0.852){};
+\node[anchor=south]at(1.95,1.68){chord};\node[anchor=west]at(2.25,-0.02){tangent};
+\node[anchor=north,align=center]at(2,-0.5){concave up, $f''>0$};
+\end{scope}
+\begin{scope}[xshift=51mm]
+\draw[main,very thick]plot[domain=0.1:3.9,samples=50](\x,{2.1-0.55*(\x-2)*(\x-2)});
+\draw[other](0.5,0.8625)--(3.4,1.022);
+\draw[black!65,line width=1pt](0.25,0.67)--(2.1,2.705);
+\node[dot]at(0.5,0.8625){};\node[dot]at(3.4,1.022){};\node[dot]at(1.2,1.748){};
+\node[anchor=north]at(1.95,0.9){chord};\node[anchor=west]at(2.12,2.6){tangent};
+\node[anchor=north,align=center]at(2,-0.5){concave down, $f''<0$};
+\end{scope}
+\begin{scope}[xshift=102mm]
+\draw[black!65,line width=1pt](0.75,-0.05)--(3.25,2.7);
+\draw[main,very thick]plot[domain=0.1:3.9,samples=50](\x,{1.325+1.1*(\x-2)-0.12*(\x-2)^3});
+\draw[main,line width=0pt](0,0);
+\node[dot]at(2,1.325){};\node[anchor=north west]at(2.1,1.35){inflection point};
+\node[anchor=north,align=center]at(2,-0.5){concave up, then down};
+\end{scope}
+\end{tikzpicture}
+\caption{Bowl, hill, and a change from one to the other. At an inflection point the tangent crosses the curve.}\label{fig:77concave}
+\end{figure}
+
+\begin{theorem}{What concavity looks like}\label{th:77conc}\index{concave up!and tangents}\index{second derivative!sign}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If $f''(x)>0$ for all $x$ in an open interval, $f$ is concave up there. If $f''(x)<0$, it is concave down.
+\item If $f$ is concave up on $I$, its graph lies above each of its tangents, except at the point of contact. Between any two of its points it lies below the chord that joins them. For concave down exchange ``above'' and ``below''.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The first part is Theorem~\ref{th:77sign} for the function $f'$. For the tangent at $a$, let $x>a$. Then $f(x)-f(a)=f'(c)(x-a)$ with $a<c<x$. The slopes grow, so $f'(c)>f'(a)$ and $f(x)>f(a)+f'(a)(x-a)$. For $x<a$ we have $f'(c)<f'(a)$ and $x-a<0$, which gives the same result.
+
+For the chord, take a point $x$ between $a$ and $b$. The average slope from $a$ to $x$ is some $f'(c_1)$, and from $x$ to $b$ it is some $f'(c_2)$ with $c_1<x<c_2$. So the average slope from $a$ to $x$ is smaller than the one from $x$ to $b$. The slope of the whole chord lies between the two. So on the way from $a$ to $x$ the graph gains less than the chord, and at $x$ it lies below it.
+\end{proof}
+
+\begin{theorem}{Second derivative test}\index{second derivative test}\label{th:77second}
+Let $f'(c)=0$, and let $f''(c)$ exist.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If $f''(c)>0$, $f$ has a local minimum at $c$.
+\item If $f''(c)<0$, $f$ has a local maximum at $c$.
+\item If $f''(c)=0$, the test says nothing.
+\end{itemize}
+If $f$ has an inflection point at $c$ and $f''(c)$ exists, then $f''(c)=0$.
+\end{theorem}
+\begin{proof}
+Since $f'(c)=0$, we have $f''(c)=\lim_{h\to0}\frac{f'(c+h)}h$. If this is positive, $f'(c+h)$ has the same sign as $h$ for small $h$. So $f'$ changes from $-$ to $+$, and the first derivative test gives a minimum. At an inflection point $f'$ rises on one side and falls on the other. It is also continuous at $c$, because $f''(c)$ exists. So $f'$ has a local extremum at $c$, and Theorem~\ref{th:77fermat} for $f'$ gives $f''(c)=0$.
+\end{proof}
+
+\begin{mistake}
+$f'(c)=0$ doesn't make $c$ a local extremum, and $f''(c)=0$ doesn't make it an inflection point. For $x^4$ the second derivative $12x^2$ is 0 at 0, but it is positive on both sides. The curve is a bowl with its minimum at 0. Always check that the \emph{sign changes}.
+\end{mistake}
+
+\begin{example}{A beam between two walls}\label{ex:77beam}
+A steel beam of 6~m is fixed firmly in a wall at each end. Under its own weight it sags a little, and its shape is $y=-k\,x^2(6-x)^2$ with a small constant $k>0$ and $0\le x\le6$. Where does it bend like a bowl, and where like a hill?
+
+\solution
+\step{Two derivatives} $x^2(6-x)^2=x^4-12x^3+36x^2$, so
+\[y''=-k(12x^2-72x+72)=-12k\,(x^2-6x+6).\]
+
+\step{Zeros} $x=3\pm\sqrt3$, so $x\approx1.27$ and $x\approx4.73$.
+
+\step{Signs} $y''$ is negative at 0, positive in the middle and negative at 6. So the beam bends like a hill near the walls and like a bowl in the middle. It has two inflection points, 1.27~m from each wall.
+
+At the inflection points the beam isn't bent at all. They are good places for a joint between two pieces.
+\end{example}
+
+\quickq{Where is $f(x)=x^4-4x^3$ concave up, where is it concave down, and what are its inflection points?}
+
+\section{Sketching a full curve}
+
+\keyidea{Six steps give the complete picture of a curve: domain, zeros, ends, first derivative, second derivative, drawing.}
+
+A computer draws a curve faster than you do. But it shows only the window that you choose, and it doesn't know what lies outside or between two pixels. The calculation tells you where to look and when you have seen everything.
+
+\begin{method}{Curve sketching}\index{curve sketching}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item \textbf{Domain.} Find the domain and the breaks. Is the function even or odd?
+\item \textbf{Axes.} Find $f(0)$, and the zeros if you can solve $f(x)=0$.
+\item \textbf{Ends.} Find the limits at $\pm\infty$ and at each break, and so the asymptotes.
+\item \textbf{First derivative.} Find the critical points and the signs of $f'$ between them.
+\item \textbf{Second derivative.} Find where $f''$ changes its sign.
+\item \textbf{Drawing.} Mark all points found, draw the asymptotes, then join the pieces with the right bending.
+\end{enumerate}
+\end{method}
+
+\begin{example}{A curve with an exponential}\label{ex:77sketch}
+Sketch $f(x)=x^2e^{-x}$.
+
+\solution
+\step{Domain and axes} It is defined for all $x$ and never negative. The only zero is $x=0$.
+
+\step{Ends} For $x\to-\infty$ both factors grow, so $f(x)\to\infty$. For $x>0$ we have $e^x>\frac{x^3}6$ by the inequalities after Property~\ref{pr:77exp}, so $0<f(x)<\frac6x$. So $f(x)\to0$ for $x\to\infty$, and the $x$-axis is an asymptote on the right.
+
+\step{First derivative} $f'(x)=(2x-x^2)e^{-x}=x(2-x)e^{-x}$, with zeros 0 and 2.
+
+\step{Second derivative} $f''(x)=(x^2-4x+2)e^{-x}$, with zeros $2-\sqrt2\approx0.59$ and $2+\sqrt2\approx3.41$.
+
+\step{Table} Put the signs together.
+\begin{center}\small
+\begin{tabular}{@{}l|ccccccccc@{}}
+$x$&&0&&0.59&&2&&3.41&\\\hline
+$f'$&$-$&0&$+$&$+$&$+$&0&$-$&$-$&$-$\\
+$f''$&$+$&$+$&$+$&0&$-$&$-$&$-$&0&$+$\\\hline
+$f$&falls&0, min&rises&0.19, infl.&rises&0.54, max&falls&0.38, infl.&falls
+\end{tabular}
+\end{center}
+The maximum at 2 is only a local one, since $f$ is unbounded on the left (Figure~\ref{fig:77two}).
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=8.2cm,height=6.2cm,xmin=-1.2,xmax=7.4,ymin=-0.12,ymax=1.35,xtick={-1,1,2,3,4,5,6,7},ytick={0.5,1},yticklabel style={anchor=west,xshift=1.2mm}]
+\addplot[main,very thick,domain=-0.79:7.2,samples=120]{x^2*exp(-x)};
+\node[dot]at(axis cs:0,0){};\node[dot]at(axis cs:2,0.5413){};\node[dot]at(axis cs:0.5858,0.1910){};\node[dot]at(axis cs:3.4142,0.3835){};
+\node[font=\small,anchor=south,fill=white,inner sep=1.5pt]at(axis cs:2.45,0.6){local maximum};
+\node[font=\small,anchor=south west,fill=white,inner sep=1.5pt]at(axis cs:3.6,0.4){inflection};
+\end{axis}
+\begin{axis}[mbaxis,xshift=7.9cm,width=7.6cm,height=6.2cm,xmin=-5.3,xmax=6.6,ymin=-5.6,ymax=9.6,xtick={-4,-2,2,4,6},xticklabels={$-4$,,2,4,6},ytick={-4,-2,2,4},yticklabels={$-4$,$-2$,2,4},yticklabel style={fill=white,inner sep=0.8pt}]
+\addplot[other,black!55,domain=-5.2:6.4]{x};
+\addplot[main,very thick,domain=-5.2:-0.6,samples=80,restrict y to domain=-6:9.5]{x+4/x^2};
+\addplot[main,very thick,domain=0.655:6.4,samples=100,restrict y to domain=-6:9.5]{x+4/x^2};
+\node[dot]at(axis cs:2,3){};\node[dot]at(axis cs:-1.5874,0){};
+\node[font=\small,anchor=north west,fill=white,inner sep=1.5pt]at(axis cs:3.7,2.4){$y=x$};
+\node[font=\small,anchor=south,fill=white,inner sep=1.5pt]at(axis cs:2.4,3.95){$(2,3)$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: $y=x^2e^{-x}$. Right: $y=x+\frac4{x^2}$ with its slant asymptote $y=x$ and the vertical asymptote $x=0$.}\label{fig:77two}
+\end{figure}
+
+\begin{example}{A curve with a break}
+Sketch $f(x)=x+\frac4{x^2}$.
+
+\solution
+\step{Domain and axes} $x\ne0$. The zero is where $x^3=-4$, so $x=-\sqrt[3]4\approx-1.59$.
+
+\step{Ends} For $x\to0$ the values go to $\infty$ on both sides. For $x\to\pm\infty$ the difference $f(x)-x=\frac4{x^2}$ goes to 0. So $y=x$ is a slant asymptote, and the curve always lies above it.
+
+\step{First derivative} $f'(x)=1-\frac8{x^3}$. It is positive for $x<0$, negative for $0<x<2$ and positive for $x>2$. At the break the function doesn't exist, so the only extremum is the local minimum $f(2)=3$.
+
+\step{Second derivative} $f''(x)=\frac{24}{x^4}>0$. Both pieces are concave up, and there is no inflection point.
+\end{example}
+
+\quickq{Let $f(x)=\frac{e^x}x$ for $x\ne0$. Find its asymptotes and its local extremum. On which side does the curve run away to $\infty$ without an asymptote?}
+
+\section{Functions with the same derivative}
+
+\keyidea{If $f'=0$ on an interval, $f$ is constant there. So two functions with the same derivative on an interval differ only by a constant.}
+
+A constant has the derivative 0. The other direction is what you need when you want to go back from a derivative to the function, and it is true because of the mean value theorem.
+
+\begin{theorem}{Same derivative}\index{constant function}\index{derivative!equal derivatives}\label{th:77same}
+Let $f$ and $g$ be continuous on an interval $I$ and differentiable at its inner points.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If $f'(x)=0$ at all inner points, $f$ is constant on $I$.
+\item If $f'(x)=g'(x)$ at all inner points, there is a number $C$ with $f(x)=g(x)+C$ for all $x$ in $I$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+For $x_1<x_2$ in $I$, $f(x_2)-f(x_1)=f'(c)(x_2-x_1)=0$. So all values are equal. For the second part, $f-g$ has the derivative 0.
+\end{proof}
+
+The derivative together with \emph{one} value fixes the function. If $f'(x)=3x^2-4x$ and $f(1)=5$, you know one function with this derivative, $x^3-2x^2$. So $f(x)=x^3-2x^2+C$, and $f(1)=5$ gives $C=6$. Chapter~10 builds on this idea.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=6.9cm,height=5.4cm,xmin=-2.4,xmax=2.5,ymin=-2.6,ymax=3.6,xtick=\empty,ytick=\empty,grid=none]
+\foreach\C in{-1.3,0,1.3}{\addplot[main,domain=-2.15:2.15]{x^3/3-x+\C};
+\edef\t{\noexpand\draw[black,line width=1.1pt](axis cs:1.05,{1.5^3/3-1.5+\C-0.45*1.25})--(axis cs:1.95,{1.5^3/3-1.5+\C+0.45*1.25});}\t}
+\draw[helper](axis cs:1.5,-1.675)--(axis cs:1.5,0.925);
+\end{axis}
+\begin{axis}[mbaxis,xshift=7.6cm,width=7.6cm,height=5.4cm,xmin=-5.4,xmax=5.6,ymin=-2.4,ymax=2.6,xtick={-4,-2,2,4},ytick={-1.5708,1.5708},yticklabels={,$\frac\pi2$},grid=none]
+\node[font=\scriptsize,anchor=west]at(axis cs:0.1,-1.5708){$-\frac\pi2$};
+\addplot[main,very thick,domain=-5.2:0]{-1.5708};\addplot[main,very thick,domain=0:5.2]{1.5708};
+\addplot[other,black!55,domain=-5.2:5.2]{rad(atan(x))};
+\draw[mbblue,fill=white,thick](axis cs:0,1.5708)circle(1.8pt);\draw[mbblue,fill=white,thick](axis cs:0,-1.5708)circle(1.8pt);
+\node[font=\small,anchor=north west]at(axis cs:1.3,0.85){$\arctan x$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: functions with the same derivative have parallel tangents above the same $x$. Right: $\arctan x+\arctan\frac1x$ has the derivative 0, but two different values.}\label{fig:77same}
+\end{figure}
+
+\begin{example}{Two results in a few lines}\label{ex:77fall}
+(a) Show that a body with the constant acceleration $-g$ \emph{must} move by $s(t)=h_0+v_0t-\frac12gt^2$. (b) Simplify $\arctan x+\arctan\frac1x$.
+
+\solution
+\step{(a) Velocity, then position} $v'(t)=-g$ is also the derivative of $-gt$. So $v(t)=-gt+C$, and $C=v(0)=v_0$. Now $s'(t)=v_0-gt$ is the derivative of $v_0t-\frac12gt^2$. So $s(t)$ is this plus a constant, and the constant is $s(0)=h_0$.
+
+\step{(b) Derivative} For $x\ne0$ the chain rule gives
+\[\frac1{1+x^2}+\frac1{1+\frac1{x^2}}\cdot\left(-\frac1{x^2}\right)=\frac1{1+x^2}-\frac1{x^2+1}=0.\]
+On the interval $x>0$ the function is constant, and $x=1$ gives $\frac\pi4+\frac\pi4=\frac\pi2$. On $x<0$ it is constant too, but $x=-1$ gives $-\frac\pi2$.
+\end{example}
+
+In (a) you see that the formula from Volume~5 isn't only one possible motion with this acceleration. It is the only one. The growth law of Chapter~6 rests on the same theorem. And (b) shows why the theorem speaks of an \emph{interval}. A domain with a gap allows a different constant on each piece.
+
+\quickq{Find the function $f$ with $f'(x)=2x+\cos x$ and $f(0)=3$.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+critical points & $f'(c)=0$, or $f'(c)$ doesn't exist. Local extrema lie only there or at end points.\\[2pt]
+Rolle & Continuous on $[a,b]$, differentiable on $(a,b)$, $f(a)=f(b)$: then $f'(c)=0$ somewhere in $(a,b)$.\\[2pt]
+mean value theorem & Without $f(a)=f(b)$: $\ f'(c)=\frac{f(b)-f(a)}{b-a}$ for some $c$ in $(a,b)$.\\[3pt]
+first derivative & On an interval: $f'>0$ rising, $f'<0$ falling. Change $+$ to $-$: local maximum. Change $-$ to $+$: local minimum.\\[2pt]
+second derivative & $f''>0$ concave up, $f''<0$ concave down, a change of sign gives an inflection point. If $f'(c)=0$: $f''(c)>0$ minimum, $f''(c)<0$ maximum.\\[2pt]
+sketching & Domain, axes, ends, $f'$, $f''$, drawing.\\[2pt]
+same derivative & On an interval, $f'=g'$ means $f=g+C$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Does Rolle's theorem apply to the function on the interval? If it does, find all possible $c$. If not, say which condition fails.
+\begin{rowparts}\item $x^2-6x+5$, $[1,5]$ \item $1-|x|$, $[-1,1]$ \item $\sin x$, $[0,2\pi]$ \item $\tan x$, $[0,\pi]$\end{rowparts}\end{problem}
+
+\begin{problem}Find the $c$ of the mean value theorem.
+\begin{rowparts}\item $x^2+x$ on $[0,4]$ \item $\frac1x$ on $[1,4]$ \item $\ln x$ on $[1,e^2]$\end{rowparts}\end{problem}
+
+\begin{problem}Where does the function rise and fall? Find all local extrema with their values.
+\begin{rowparts}\item $x^3-3x^2-9x+2$ \item $x^4-4x^3$ \item $x\ln x$ for $x>0$\end{rowparts}\end{problem}
+
+\begin{problem}Where is the function concave up and concave down? Find the inflection points.
+\begin{rowparts}\item $x^3-6x^2+4$ \item $x^4-6x^2$ \item $xe^{-x}$ \item $x^4+x^2$\end{rowparts}\end{problem}
+
+\begin{problem}The figure shows the graph of the \emph{derivative} $f'$. Where does $f$ rise? Where does $f$ have local extrema and inflection points? Where is $f$ concave up?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=8.4cm,height=4.7cm,xmin=-1.2,xmax=4.9,ymin=-1.6,ymax=3.6,xtick={-1,1,2,3,4},ytick={-1,1,2,3},yticklabels={,1,2,3},ylabel={$f'(x)$}]
+\addplot[main,very thick,domain=-0.25:4.22,samples=80]{0.5*x*(x-3)^2};
+\end{axis}
+\end{tikzpicture}
+\end{center}\end{problem}
+
+\begin{problem}Find the critical points and use the second derivative test where it helps.
+\begin{rowparts}\item $2x^3-9x^2+12x-1$ \item $x+\frac9x$ \item $(x-1)^4$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $f'(c)=0$, then $f$ has a local maximum or a local minimum at $c$. \item If $f$ is continuous on $[a,b]$, its maximum there is at a critical point. \item If $f'(x)<0$ for all $x$ in the domain of $f$, then $f(-1)>f(1)$, if both values exist. \item If $f$ and $g$ are concave up on an open interval, so is $f+g$. \item A polynomial of degree 3 has exactly one inflection point.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}On a toll road the limit is 130~km/h. Each ticket shows where and when you entered and left.
+\begin{parts}\item Driver A needs 1 hour and 50 minutes for 255~km. What does the ticket prove? \item What is the shortest time for this distance that proves nothing? \item Driver B drives 250~km in exactly 2 hours. A camera at a rest stop shows the car parked there for 12 minutes of this time. Show that B was too fast. \item Driver C has an average of 118~km/h. What can you conclude?\end{parts}\end{problem}
+
+\begin{problem}Use bounds for the derivative.
+\begin{parts}\item Show that $|\cos a-\cos b|\le|a-b|$ for all $a$ and $b$. \item Show that $3.036<\sqrt[3]{28}<3.038$ with $f(x)=\sqrt[3]x$. (For the lower bound use $3.04^3>28$.) \item The temperature in an oven changes by at most $4\dg$C per minute. Now it is $180\dg$C. What do you know about the temperature in 15 minutes?\end{parts}\end{problem}
+
+\begin{problem}Let $f(x)=\frac{\ln x}x$ for $x>0$.
+\begin{parts}\item Find where $f$ rises and falls, and its maximum. \item Use $f$ to show that $2^4=4^2$ is the only solution of $m^n=n^m$ in positive whole numbers with $m<n$. \item How many solutions does $\ln x=kx$ have, depending on $k$? (You may use that $\frac{\ln x}x\to0$ for $x\to\infty$.)\end{parts}\end{problem}
+
+\begin{problem}Sketch $f(x)=\frac{x^3}{x^2-3}$ with all six steps. \emph{Hint}: $f(x)=x+\frac{3x}{x^2-3}$ and $f''(x)=\frac{6x(x^2+9)}{(x^2-3)^3}$.\end{problem}
+
+\begin{problem}Let $f(x)=e^{-\frac12x^2}$.
+\begin{parts}\item Sketch it with all six steps. \item The bell curve of Volume~6 is $k\,e^{-\frac12\left(\frac{x-\mu}\sigma\right)^2}$ with $k,\sigma>0$. Volume~6 said that it changes its bending exactly at $\mu-\sigma$ and $\mu+\sigma$. Prove this. \item How high is the bell at these places, compared with the top?\end{parts}\end{problem}
+
+\begin{problem}A rumor spreads in a school with 1{,}200 pupils. The number $N(t)$ of those who know it after $t$ hours satisfies $N'=0.5\,N\left(1-\frac N{1200}\right)$. At the beginning $N=12$, and $N$ always stays between 0 and 1{,}200. (Treat $N$ as a smooth function.)
+\begin{parts}\item Show that $N$ rises all the time. \item Find $N''$ with the chain rule. Show that the inflection point is at $N=600$. \item When does the rumor spread fastest, and how fast? \item A newspaper writes about an illness: ``Fewer new cases every day.'' What does this say about $N'$ and $N''$, if $N$ counts all cases so far?\end{parts}\end{problem}
+
+\begin{problem}Two atoms at the distance $r>0$ have, in suitable units, the energy $V(r)=\frac1{r^{12}}-\frac2{r^6}$. The force between them is $F(r)=-V'(r)$. For $F<0$ they attract each other.
+\begin{parts}\item Find the distance at which the force is 0, and show that the energy has its minimum there. \item At which distances do the atoms attract each other, and at which do they push each other away? \item Find the inflection point. What does it mean for the force?\end{parts}\end{problem}
+
+\begin{problem}Differentiate $\arctan\frac{1+x}{1-x}$ for $x\ne1$ and simplify. Use the result to write the function with $\arctan x$ (a)~for $x<1$ and (b)~for $x>1$.\end{problem}
+
+\begin{problem}\begin{parts}\item Let $f''(x)=0$ on an interval. Show that the graph of $f$ is a straight line there. \item Find $f$ with $f''(x)=6x-4$, $f(0)=1$ and $f'(0)=-2$. \item Two functions have the same second derivative on $[a,b]$, and they agree at $a$ and at $b$. Show that they are equal.\end{parts}\end{problem}
+
+\begin{problem}Let $f(x)=ax^3+bx^2+cx+d$ with $a\ne0$.
+\begin{parts}\item Show that the only inflection point is at $x_0=-\frac b{3a}$. \item For which coefficients does $f$ have two local extrema? Show that $x_0$ lies halfway between them. \item Show that $f(x_0+h)+f(x_0-h)=2f(x_0)$ for all $h$. What does this say about the graph?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Plot $f(x)=3x^4-0.4x^3-18.6x^2+26.4x$ with a graphing program for $-3\le x\le3$.
+\begin{parts}\item How many hills and valleys do you see? \item Check that $f'(x)=12(x+2)(x-1)(x-1.1)$. How many are there really? \item How deep is the hidden valley, measured from the hill next to it? Find a window that shows it. \item What do you do when a computer drawing and a calculation disagree?\end{parts}\end{problem}
+
+\begin{problem}How far does the mean value theorem reach?
+\begin{parts}\item Two runners start together and finish together. Show that at some moment they ran at the same speed. \emph{Hint}: look at the difference of their positions. \item A cyclist rides one lap on a round track at constant speed. Her average velocity \emph{vector} is $\vc0$. Was her velocity ever $\vc0$? \item Apply the theorem to each coordinate of her position. Why doesn't this contradict (b)? \item A car covers 10~km in 5~minutes, its speed is continuous, and it is not always 120~km/h. Show that it was faster than 120~km/h for some time.\end{parts}\end{problem}
+
+\begin{problem}Which operations keep a curve concave up? Let $f$ and $g$ have second derivatives that are positive on an open interval.
+\begin{parts}\item Show that $f+g$ and $3f$ are concave up. What about $-f$? \item Show that $x^2$ and $(x-3)^2$ are concave up, but that their product isn't concave up on $(0,3)$. \item Let $g$ be concave up and increasing on the whole line, with $g'>0$ and $g''>0$. Show that $g(f(x))$ is concave up. (Problem~21 of Chapter~5 has the second derivative.) \item Conclude: if $f$ is positive and $\ln f$ has a positive second derivative, then $f$ is concave up. Is the other direction true? Try $f(x)=x^2$ for $x>0$.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(The mean value theorem of Cauchy.)\index{mean value theorem!of Cauchy} Let $f$ and $g$ be continuous on $[a,b]$ and differentiable on $(a,b)$, with $g'(x)\ne0$ for all $x$ in $(a,b)$.
+\begin{parts}\item Show that $g(a)\ne g(b)$. \item Show that there is a $c$ in $(a,b)$ with
+\[\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}.\]
+\emph{Hint}: use Rolle's theorem on $h(x)=f(x)-k\,g(x)$ with a suitable number $k$. \item ``Use the mean value theorem on $f$ and on $g$ and divide.'' Why is this not a proof? \item Which theorem do you get for $g(x)=x$?\end{parts} Chapter~8 needs (b) for L'H\^opital's rule.\end{starproblem}
+
+\begin{starproblem}(Jensen's inequality.)\index{Jensen's inequality} Let $f$ be concave up on an open interval $I$, let $x_1,\dots,x_n$ lie in $I$, and let $w_1,\dots,w_n>0$ with $w_1+\dots+w_n=1$. Put $A=w_1x_1+\dots+w_nx_n$.
+\begin{parts}\item Use the tangent at $A$ to show that
+\[f(w_1x_1+\dots+w_nx_n)\le w_1f(x_1)+\dots+w_nf(x_n),\]
+with equality only if all $x_i$ are equal. What changes if $f$ is concave down? \item What does this say for $f(x)=x^2$ and probabilities $w_i$ (Volume~6, Chapter~5)? \item Take $f(x)=\ln x$ and $w_i=\frac1n$. Which inequality do you get? \item A triangle is drawn in a circle of radius $R$. Its sides are $2R\sin\alpha$, $2R\sin\beta$ and $2R\sin\gamma$ (Volume~4, Chapter~6). Which triangle has the largest perimeter, and how large is it?\end{parts} Volume~50, Chapter~7 proves (a) for integrals.\end{starproblem}
+
+\begin{starproblem}(A derivative skips no value.) Let $f$ be differentiable on $[a,b]$, and let $k$ lie strictly between $f'(a)$ and $f'(b)$. We don't assume that $f'$ is continuous.
+\begin{parts}\item Say $f'(a)<k<f'(b)$, and let $g(x)=f(x)-kx$. Show that the minimum of $g$ on $[a,b]$ is neither at $a$ nor at $b$. \item Conclude that $f'(c)=k$ for some $c$ in $(a,b)$. What do you change if $f'(a)>k>f'(b)$? \item Let $s(x)=-1$ for $x<0$ and $s(x)=1$ for $x\ge0$. Show that $s$ isn't the derivative of any function on an open interval around 0.\end{parts} This is Darboux's theorem\index{Darboux's theorem} (Volume~21, Chapter~6).\end{starproblem}
+
+\begin{starproblem}(Rolle again and again.)
+\begin{parts}\item Let $f$ have $n$ derivatives on an interval and $n+1$ different roots there. Show that $f^{(n)}$ has at least one root there. \item Let $q$ be a polynomial of degree $n$. Show that $e^x=q(x)$ has at most $n+1$ solutions. \item Let $f$ have a second derivative on $[a,b]$, let $\ell$ be the line through $(a,f(a))$ and $(b,f(b))$, and let $a<x_0<b$. Show that there is a $c$ in $(a,b)$ with
+\[f(x_0)-\ell(x_0)=\tfrac12f''(c)(x_0-a)(x_0-b).\]
+\emph{Hint}: let $h(x)=f(x)-\ell(x)-k(x-a)(x-b)$, with $k$ chosen so that $h(x_0)=0$. \item A table lists $\sin x$ in steps of $1\dg$, and you join its values by straight lines. How large can the error be?\end{parts} Chapter~13 estimates the error of the trapezoid rule with (c).\end{starproblem}
+
+\begin{starproblem}(Repeating a function.) Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$, with values in $[a,b]$ and with $|f'(x)|\le q$ for a number $q<1$.
+\begin{parts}\item Show that $f$ has a \emph{fixed point}\index{fixed point}, a number $p$ in $[a,b]$ with $f(p)=p$. \item Show that there is only one. \item Start with any $x_0$ in $[a,b]$ and let $x_{n+1}=f(x_n)$. Show that $|x_n-p|\le q^n\,|x_0-p|$, so $x_n\to p$. \item Let $f(x)=\cos x$ on $[0,1]$. Which $q$ can you take? How many steps are enough for an error of at most $10^{-6}$ from any start in $[0,1]$? Find $p$ with a calculator.\end{parts} In Volume~21, Chapter~11 the same argument shows that differential equations have solutions.\end{starproblem}
+\countproblems

@@ -1,0 +1,483 @@
+\chapter{Limits by Intuition}
+
+\begin{opening}
+How fast is a car going at one instant, when no time passes in an instant?
+\end{opening}
+
+\bigpicture
+
+Speed is distance divided by time. In a single instant the car covers no distance in no time, and $\frac00$ says nothing. So don't look at the instant alone. Look at short stretches of time around it. The average speed over one second, over a tenth of a second, over a hundredth: these are ordinary quotients, and for a real car they settle down near one number. That number is what we call the speed at the instant.
+
+The number that values settle down to is called a \emph{limit}. It says where a function is heading as $x$ comes close to a place, and it doesn't ask what happens at the place itself. You know limits of sequences from Volume~3, Chapter~11. Now the variable moves along the number line, so it can come from two sides, and it can also run off to infinity.
+
+Slopes, areas and infinite sums are all limits of things that you can calculate directly. In this chapter you learn to find limits by looking, by algebra and by squeezing. Chapter~2 then says exactly what ``close'' means.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,fill=mbtint,text width=30mm](L)at(0,0){\textbf{Limit}\\where the values\\are heading};
+\node[mapbox,text width=36mm](a)at(-5.6,1.6){tables and graphs\\(Sections 1.1 to 1.3)};
+\node[mapbox,text width=36mm](b)at(-5.6,0){algebra and laws\\(Sections 1.4 and 1.5)};
+\node[mapbox,text width=36mm](c)at(-5.6,-1.6){squeezing\\(Section 1.6)};
+\node[mapbox,text width=42mm](p)at(5.55,2.1){no jumps:\\continuity (Chapter 2)};
+\node[mapbox,text width=42mm](q)at(5.55,0.7){speed and slope:\\the derivative (Chapter 3)};
+\node[mapbox,text width=42mm](r)at(5.55,-0.7){area:\\the integral (Chapter 9)};
+\node[mapbox,text width=42mm](s)at(5.55,-2.1){endless sums:\\series (Chapter 14)};
+\foreach\n in{a,b,c}\draw[maparrow](\n.east)--(L);
+\foreach\n in{p,q,r,s}\draw[maparrow](L)--(\n.west);
+\end{tikzpicture}
+\caption{On the left, how to find a limit. On the right, what limits are for.}\label{fig:71map}
+\end{figure}
+
+\section{Speed at an instant}
+
+\keyidea{The speed at an instant is the number that the average speeds approach when the stretch of time around the instant shrinks.}
+
+A car starts at a traffic light. After $t$ seconds it has gone $s(t)=1.5t^2$ meters. How fast is it at $t=4$? The average speed between the times 4 and $4+h$ is
+\[\frac{s(4+h)-s(4)}h.\]
+A negative $h$ means a stretch that ends at $t=4$.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$h$ (s) & $-1$ & $-0.1$ & $-0.01$ & $0.01$ & $0.1$ & $1$\\\midrule
+average speed (m/s) & 10.5 & 11.85 & 11.985 & 12.015 & 12.15 & 13.5\\\bottomrule
+\end{tabular}
+\caption{Average speeds over shorter and shorter stretches next to $t=4$.}\label{tab:71speed}
+\end{table}
+
+The numbers point to 12. Algebra shows that this is no accident. For every $h\ne0$
+\[\frac{1.5(4+h)^2-1.5\cdot4^2}h=\frac{12h+1.5h^2}h=12+1.5h,\]
+and this comes as close to 12 as you like when $h$ is close enough to 0. So the car has the speed 12~m/s, about 43~km/h, at the instant $t=4$.
+
+We never put $h=0$ into the first fraction. Dividing by $h$ is allowed because $h\ne0$. The result $12+1.5h$ then shows where the values are heading.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=88mm,height=66mm,xmin=0,xmax=5.5,ymin=0,ymax=46,xtick={1,...,5},ytick={10,20,30,40},xlabel={$t$ (s)},ylabel={$s$ (m)},clip=false,every axis x label/.append style={anchor=north west}]
+\addplot[other,domain=0:5.5]{6*x};
+\addplot[other,domain=1.4:5.5]{24+9*(x-4)};
+\addplot[helper,line width=0.9pt,domain=2.1:5.5]{24+12*(x-4)};
+\addplot[main,line width=1.3pt,domain=0:5.45]{1.5*x^2};
+\addplot[only marks,mark=*,mbblue]coordinates{(0,0)(2,6)(4,24)};
+\node[font=\small,anchor=south east]at(axis cs:3.95,24.6){$P$};
+\node[font=\footnotesize,anchor=west]at(axis cs:5.55,32.5){from 0 to 4: average 6};
+\node[font=\footnotesize,anchor=west]at(axis cs:5.55,37){from 2 to 4: average 9};
+\node[font=\footnotesize,anchor=west]at(axis cs:5.55,42.5){at the instant 4: speed 12};
+\end{axis}
+\end{tikzpicture}
+\caption{An average speed is the slope of a line through two points of the curve. As the second point moves to $P$, the line turns toward the dashed one.}\label{fig:71chords}
+\end{figure}
+
+\begin{definition}{Velocity at an instant}\index{velocity!at an instant}
+Let $s(t)$ be the position of something that moves on a line. If the average velocities $\frac{s(t_0+h)-s(t_0)}h$ approach one number $v$ as $h$ approaches 0 from both sides, then $v$ is the \term{instantaneous velocity} at the time $t_0$. Its absolute value is the speed.
+\end{definition}
+
+\begin{example}{A falling stone}
+A stone falls $s(t)=4.9t^2$ meters in $t$ seconds. How fast is it when it has fallen for 2 seconds?
+
+\solution
+\step{Average} For $h\ne0$ it is \[\frac{4.9(2+h)^2-4.9\cdot2^2}h=\frac{19.6h+4.9h^2}h=19.6+4.9h.\]
+
+\step{Shrink the stretch} As $h$ approaches 0, this approaches 19.6. The speed is 19.6~m/s.
+
+\checkit Volume~5 has the rule $v=gt$, and $9.8\cdot2=19.6$.
+\end{example}
+
+\quickq{A tank holds $3t^2$ liters after $t$ minutes. Find the average inflow between the times 5 and $5+h$, and the inflow at the instant $t=5$.}
+
+\section{Getting closer without arriving}
+
+\keyidea{A limit describes the values of a function near a place. The value at the place plays no part, and there may be none.}
+
+\begin{definition}{Limit of a function, first version}\index{limit!of a function}
+Let $f(x)$ be defined for all $x$ near $a$, except perhaps for $x=a$. The number $L$ is the \term{limit} of $f$ as $x$ approaches $a$, if $f(x)$ is as close to $L$ as anyone may ask for \emph{all} $x\ne a$ that are close enough to $a$. We write
+\[\lim_{x\to a}f(x)=L\qquad\text{or}\qquad f(x)\to L\ \text{ as }x\to a.\]
+If there is no such number, the limit doesn't exist.
+\end{definition}
+
+A function can't have two limits at the same place. Its values can't all be within 0.1 of the number 3 and at the same time within 0.1 of the number 4.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\foreach\k/\t in{0/{$f(a)=L$},1/{$f(a)$ is another number},2/{$f(a)$ doesn't exist}}{
+\begin{axis}[mbaxis,xshift=\k*52mm,width=54mm,height=43mm,xmin=-0.3,xmax=4.4,ymin=-0.4,ymax=3.5,grid=none,xtick={2},xticklabels={$a$},ytick={1.6},yticklabels={$L$},xlabel={},ylabel={},title={\small\t},title style={yshift=-1mm}]
+\draw[helper](axis cs:2,0)--(axis cs:2,1.6)--(axis cs:0,1.6);
+\addplot[main,domain=0.35:3.9]{1.6+0.45*(x-2)+0.12*(x-2)^2};
+\ifnum\k=0\addplot[only marks,mark=*,mbblue]coordinates{(2,1.6)};\else\addplot[only marks,mark=*,mbblue,mark options={fill=white}]coordinates{(2,1.6)};\fi
+\ifnum\k=1\addplot[only marks,mark=*,mbblue]coordinates{(2,2.8)};\fi
+\end{axis}}
+\end{tikzpicture}
+\caption{In all three cases $\lim_{x\to a}f(x)=L$. A white dot is a missing point.}\label{fig:71three}
+\end{figure}
+
+This is why limits can deal with $\frac00$. Take $f(x)=\frac{x^2-3x+2}{x-2}$. At $x=2$ it has no value. For every other $x$ you may cancel:
+\[\frac{x^2-3x+2}{x-2}=\frac{(x-1)(x-2)}{x-2}=x-1\qquad(x\ne2).\]
+Two functions that agree for all $x\ne2$ near 2 have the same limit there. So $\lim_{x\to2}f(x)=\lim_{x\to2}(x-1)=1$.
+
+\begin{example}{A function that never settles}\label{ex:71sin}
+Does $\sin\frac1x$ have a limit as $x\to0$?
+
+\solution
+\step{Where it is 1} $\frac1x=\frac\pi2+2\pi n$ gives $\sin\frac1x=1$. The places $x=\frac1{\pi/2+2\pi n}$ come as close to 0 as you like.
+
+\step{Where it is $-1$} The same is true for $\frac1x=\frac{3\pi}2+2\pi n$.
+
+\step{Conclusion} However close to 0 you look, there are both the values 1 and $-1$. They can't all be close to one number $L$. The limit doesn't exist.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=125mm,height=47mm,xmin=-0.55,xmax=0.55,ymin=-1.35,ymax=1.4,xtick={-0.4,-0.2,0.2,0.4},ytick={-1,1},yticklabels={},samples=1100]
+\node[font=\scriptsize,anchor=east]at(axis cs:-0.56,1){$1$};\node[font=\scriptsize,anchor=east]at(axis cs:-0.56,-1){$-1$};
+\addplot[main,line width=0.6pt,domain=1.95:80,variable=\u]({1/u},{sin(deg(u))});
+\addplot[main,line width=0.6pt,domain=1.95:80,variable=\u]({-1/u},{-sin(deg(u))});
+\end{axis}
+\end{tikzpicture}
+\caption{$y=\sin\frac1x$ swings between $-1$ and 1 infinitely often on the way to 0.}\label{fig:71osc}
+\end{figure}
+
+\begin{mistake}
+Trusting a table. For $\sin\frac\pi x$ the places $x=0.1$, 0.01, 0.001 give $\sin10\pi$, $\sin100\pi$, $\sin1{,}000\pi$, which are all 0. It looks like a safe limit 0. But at $x=\frac2{401}$ the value is $\sin200.5\pi=1$, and the function has no limit at 0. A table can suggest a limit, but it can't prove one.
+\end{mistake}
+
+\quickq{Let $f(x)=x+1$ for $x\ne3$, and $f(3)=10$. What is $\lim_{x\to3}f(x)$?}
+
+\section{One-sided limits}
+
+\keyidea{Coming from the left and coming from the right are two separate questions. The limit exists exactly when both have the same answer.}
+
+Jumps are common where people make rules. A parking garage takes 3 dollars for every hour that has begun. The price $P(t)$ after $t$ hours is a staircase (Figure~\ref{fig:71park}). If you come close to $t=2$ from below, you pay 6 dollars. If you come from above, you pay 9.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=88mm,height=52mm,xmin=0,xmax=4.5,ymin=0,ymax=13.5,xtick={1,2,3,4},ytick={3,6,9,12},xlabel={$t$ (h)},ylabel={price (dollars)}]
+\addplot[main,line width=1.3pt]coordinates{(0,3)(1,3)};\addplot[main,line width=1.3pt]coordinates{(1,6)(2,6)};\addplot[main,line width=1.3pt]coordinates{(2,9)(3,9)};\addplot[main,line width=1.3pt]coordinates{(3,12)(4,12)};
+\addplot[only marks,mark=*,mbblue]coordinates{(1,3)(2,6)(3,9)(4,12)};
+\addplot[only marks,mark=*,mbblue,mark options={fill=white}]coordinates{(0,3)(1,6)(2,9)(3,12)};
+\end{axis}
+\end{tikzpicture}
+\caption{$\lim_{t\to2^-}P(t)=6$ and $\lim_{t\to2^+}P(t)=9$. So $\lim_{t\to2}P(t)$ doesn't exist, although $P(2)=6$ does.}\label{fig:71park}
+\end{figure}
+
+\begin{definition}{One-sided limits}\index{limit!one-sided}\index{one-sided limit}
+In the \term{right-hand limit} $\displaystyle\lim_{x\to a^+}f(x)$ only the values $x>a$ count, and in the \term{left-hand limit} $\displaystyle\lim_{x\to a^-}f(x)$ only the values $x<a$. Otherwise they are defined like the limit.
+\end{definition}
+
+\begin{theorem}{Two sides make a limit}
+Let $f$ be defined on both sides of $a$. Then
+\[\lim_{x\to a}f(x)=L\qquad\text{exactly when}\qquad\lim_{x\to a^-}f(x)=L\ \text{ and }\ \lim_{x\to a^+}f(x)=L.\]
+\end{theorem}
+\begin{proof}
+If $f(x)$ is close to $L$ for all $x\ne a$ near $a$, it is so on each side. If it is so on each side, choose the smaller of the two distances from $a$ that are close enough. Then it works for both sides at once.
+\end{proof}
+
+\begin{example}{An absolute value}
+Find the one-sided limits of $f(x)=\dfrac{|x^2-4|}{x-2}$ at 2.
+
+\solution
+\step{From the right} For $x>2$ we have $x^2-4>0$, so $f(x)=\frac{(x-2)(x+2)}{x-2}=x+2\to4$.
+
+\step{From the left} For $x$ a little below 2, $x^2-4<0$. So $f(x)=-(x+2)\to-4$.
+
+The two differ, and $\lim_{x\to2}f(x)$ doesn't exist.
+\end{example}
+
+Use one-sided limits whenever the formula changes at $a$: for piecewise functions, absolute values, and the ends of a domain. $\sqrt x$ has only a right-hand limit at 0, since it is defined on one side only.
+
+\quickq{Let $f(x)=4-x$ for $x<1$, $f(1)=0$ and $f(x)=x^2+2$ for $x>1$. Find both one-sided limits at 1. Does the limit exist?}
+
+\section{Laws of limits}
+
+\keyidea{Limits respect addition, multiplication, division and roots. So for most formulas you put in the number, and if that gives $\frac00$, you rewrite first.}
+
+\begin{theorem}{Limit laws}\index{limit laws}
+Suppose that $\lim_{x\to a}f(x)=L$ and $\lim_{x\to a}g(x)=M$ exist, and let $c$ be a number and $n$ a positive integer. Then
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $f(x)+g(x)\to L+M$, $\;f(x)-g(x)\to L-M$, $\;c\,f(x)\to cL$, $\;f(x)\,g(x)\to LM$;
+\item $\frac{f(x)}{g(x)}\to\frac LM$, if $M\ne0$;
+\item $f(x)^n\to L^n$, and $\sqrt[n]{f(x)}\to\sqrt[n]L$, where for even $n$ we need $L>0$.
+\end{itemize}
+The laws hold for one-sided limits too, and for $x\to\infty$ and $x\to-\infty$ (Section~1.5).
+\end{theorem}
+\begin{proof}[Why it is plausible]
+Write $f(x)=L+p$ and $g(x)=M+q$ with small errors $p$ and $q$. Then $f(x)+g(x)$ has the error $p+q$, and
+\[f(x)\,g(x)=LM+Lq+Mp+pq.\]
+All the errors shrink to nothing with $p$ and $q$. Chapter~2 makes the word ``small'' exact, and Volume~21 proves all the laws with it.
+\end{proof}
+
+Since $x\to a$ and $c\to c$, the laws give the limit of every polynomial and of every quotient of polynomials.
+
+\begin{property}{Putting in the number}\index{limit!of a rational function}
+If $p$ and $q$ are polynomials and $q(a)\ne0$, then
+\[\lim_{x\to a}p(x)=p(a)\qquad\text{and}\qquad\lim_{x\to a}\frac{p(x)}{q(x)}=\frac{p(a)}{q(a)}.\]
+\end{property}
+
+If top and bottom both go to 0, the law for quotients says nothing. The form $\frac00$ isn't a result. It is called \term[indeterminate form]{indeterminate}, because every answer is possible: $\frac{5x}x\to5$, $\;\frac{x^2}x\to0$, and $\frac x{x^2}$ has no limit as $x\to0$.
+
+\begin{method}{Limits of the form $\frac00$}
+Rewrite the function for $x\ne a$ until a factor $x-a$ cancels. Then put in $a$.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item Polynomials: factor top and bottom.
+\item A difference with square roots: multiply top and bottom by the \term{conjugate}, the same expression with the other sign, and use $(u-v)(u+v)=u^2-v^2$.
+\item Fractions inside a fraction: write them over one denominator.
+\end{itemize}
+\end{method}
+
+\begin{example}{Three ways to cancel}\label{ex:71cancel}
+Find (a) $\displaystyle\lim_{x\to3}\frac{x^2-x-6}{x^2-9}$, (b) $\displaystyle\lim_{x\to0}\frac{\sqrt{x+9}-3}x$, (c) $\displaystyle\lim_{h\to0}\frac1h\left(\frac1{3+h}-\frac13\right)$.
+
+\solution
+\step{(a) Factor} $\dfrac{(x-3)(x+2)}{(x-3)(x+3)}=\dfrac{x+2}{x+3}\to\dfrac56$.
+
+\step{(b) Conjugate} $\dfrac{\sqrt{x+9}-3}x\cdot\dfrac{\sqrt{x+9}+3}{\sqrt{x+9}+3}=\dfrac{(x+9)-9}{x(\sqrt{x+9}+3)}=\dfrac1{\sqrt{x+9}+3}\to\dfrac16$.
+
+\step{(c) One denominator} $\dfrac1h\cdot\dfrac{3-(3+h)}{3(3+h)}=\dfrac{-1}{3(3+h)}\to-\dfrac19$.
+
+\checkit For (b) with $x=0.01$ a calculator gives 0.16662, close to $\frac16$.
+\end{example}
+
+Limits also keep inequalities. If $f(x)\le g(x)$ for all $x\ne a$ near $a$ and both limits exist, then $\lim_{x\to a}f(x)\le\lim_{x\to a}g(x)$. A strict sign $<$ can turn into equality, though: $0<x^2$ for all $x\ne0$, and the limit at 0 is 0.
+
+\quickq{Find $\displaystyle\lim_{x\to4}\frac{x^2-4x}{x^2-16}$.}
+
+\section{Infinite limits and limits at infinity}
+
+\keyidea{$f(x)\to\infty$ means that the values grow beyond every bound, which gives a vertical asymptote. $x\to\infty$ asks for the behavior far away, which can give a horizontal one.}
+
+\begin{definition}{Limits with infinity}\index{limit!infinite}\index{limit!at infinity}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item $\displaystyle\lim_{x\to a}f(x)=\infty$ means: $f(x)$ is larger than any number that anyone may name, for all $x\ne a$ close enough to $a$. For $-\infty$ replace ``larger'' by ``smaller''.
+\item $\displaystyle\lim_{x\to\infty}f(x)=L$ means: $f(x)$ is as close to $L$ as anyone may ask, for all $x$ that are large enough. For $x\to-\infty$ take all $x$ far enough on the negative side.
+\end{itemize}
+\end{definition}
+
+If a one-sided limit at $a$ is $\infty$ or $-\infty$, the line $x=a$ is a \term{vertical asymptote}. If $f(x)\to L$ as $x\to\infty$ or as $x\to-\infty$, the line $y=L$ is a \term{horizontal asymptote}. The symbol $\infty$ isn't a number. A function with $f(x)\to\infty$ has \emph{no} limit in the sense of Section~1.2, and the laws of limits don't apply to it. The symbol only says in which way the limit fails. One-sided limits such as $\lim_{x\to a^+}f(x)=\infty$ and limits such as $\lim_{x\to\infty}f(x)=\infty$ are meant in the same way.
+
+When does this happen? Suppose that in a quotient the bottom goes to 0 and the top to a number $L\ne0$. Then the size of the quotient grows beyond every bound. Only the sign has to be found, on each side.
+
+\begin{example}{Both kinds of asymptote}\label{ex:71asym}
+Find the asymptotes of $f(x)=\dfrac{x+1}{x-2}$ and of $g(x)=\dfrac{3x}{\sqrt{x^2+4}}$.
+
+\solution
+\step{Near $x=2$} The top of $f$ is close to 3. The bottom is small, positive on the right and negative on the left. So $\lim_{x\to2^+}f(x)=\infty$ and $\lim_{x\to2^-}f(x)=-\infty$.
+
+\step{Far away, $f$} Divide top and bottom by $x$: $f(x)=\dfrac{1+1/x}{1-2/x}\to1$ for $x\to\infty$ and for $x\to-\infty$.
+
+\step{Far away, $g$} Take the largest power out of the root: $\sqrt{x^2+4}=|x|\sqrt{1+4/x^2}$. For $x>0$ this gives $g(x)=\dfrac3{\sqrt{1+4/x^2}}\to3$. For $x<0$ we have $|x|=-x$, so $g(x)\to-3$.
+
+$f$ has the asymptotes $x=2$ and $y=1$. $g$ has no vertical one, since its bottom is never 0, but two horizontal ones, $y=3$ and $y=-3$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=74mm,height=58mm,xmin=-5.5,xmax=8.5,ymin=-6,ymax=8,xtick={-4,-2,4,6,8},ytick={-4,-2,2,4,6},extra x ticks={2},extra x tick style={xticklabel style={anchor=north east}},restrict y to domain=-12:14,ylabel={}]
+\draw[helper](axis cs:2,-6)--(axis cs:2,8);\draw[helper](axis cs:-5.5,1)--(axis cs:8.5,1);
+\addplot[main,domain=-5.4:1.57]{(x+1)/(x-2)};\addplot[main,domain=2.43:8.3]{(x+1)/(x-2)};
+\node[font=\small,anchor=west]at(axis cs:3.3,5){$f(x)=\frac{x+1}{x-2}$};
+\end{axis}
+\begin{axis}[mbaxis,xshift=82mm,width=74mm,height=58mm,xmin=-11,xmax=11,ymin=-4.2,ymax=4.6,xtick={-10,-5,5,10},ytick={-2,-1,1,2},yticklabels={,,1,2},ylabel={}]
+\draw[helper](axis cs:-11,3)--(axis cs:11,3);\draw[helper](axis cs:-11,-3)--(axis cs:11,-3);
+\addplot[main,domain=-10.8:10.8]{3*x/sqrt(x^2+4)};
+\node[font=\small,anchor=south]at(axis cs:7,3.05){$y=3$};\node[font=\small,anchor=north]at(axis cs:-7,-3.05){$y=-3$};
+\end{axis}
+\end{tikzpicture}
+\caption{The two functions of Example~\ref{ex:71asym} with their asymptotes.}\label{fig:71asym}
+\end{figure}
+
+For a quotient of polynomials, divide by the highest power of $x$ in the bottom. Everything of the form $\frac c{x^k}$ with $k>0$ goes to 0, and the degrees decide, as you saw in Volume~3, Chapter~4.
+
+$\infty-\infty$ is also indeterminate. In $\sqrt{x^2+8x}-x$ both parts grow beyond every bound as $x\to\infty$. The conjugate helps again:
+\[\sqrt{x^2+8x}-x=\frac{8x}{\sqrt{x^2+8x}+x}=\frac8{\sqrt{1+\frac8x}+1}\to4\qquad(x\to\infty).\]
+
+\quickq{Find $\displaystyle\lim_{x\to-3^+}\frac{x-1}{x+3}$ and $\displaystyle\lim_{x\to-\infty}\frac{4x-1}{2x+7}$.}
+
+\section{Two limits everyone needs}
+
+\keyidea{Near 0, $\sin x$ and $e^x-1$ are both almost equal to $x$: their quotients with $x$ go to 1. Neither can be found by canceling. We catch them between simpler functions.}
+
+\begin{theorem}{Squeeze theorem}\index{squeeze theorem}
+If $g(x)\le f(x)\le h(x)$ for all $x\ne a$ near $a$, and $g$ and $h$ have the same limit $L$ at $a$, then $\displaystyle\lim_{x\to a}f(x)=L$. The same holds for one-sided limits and for $x\to\infty$ and $x\to-\infty$.
+\end{theorem}
+\begin{proof}
+When $g(x)$ and $h(x)$ are both within some small distance of $L$, everything between them is too.
+\end{proof}
+
+For example, $-|x|\le x\sin\frac1x\le|x|$, because a sine lies between $-1$ and 1. Both ends go to 0, so $x\sin\frac1x\to0$, although $\sin\frac1x$ alone has no limit.
+
+\begin{theorem}{Sine and cosine near 0}\label{th:71sin}\index{sine!limit of $\frac{\sin x}x$}
+If $x$ is measured in radians,
+\[\lim_{x\to0}\frac{\sin x}x=1\qquad\text{and}\qquad\lim_{x\to0}\frac{1-\cos x}x=0.\]
+\end{theorem}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=4.1]
+\coordinate(O)at(0,0);\coordinate(A)at(1,0);\coordinate(P)at(40:1);\coordinate(T)at(1,{tan(40)});\coordinate(F)at({cos(40)},0);
+\fill[mbtint](O)--(A)--(T)--cycle;\fill[mbmid!55](O)--(A)arc(0:40:1)--cycle;\fill[mbmid](O)--(A)--(P)--cycle;
+\draw[main](A)arc(0:40:1);
+\draw[main](O)--(A)--(T)--cycle;\draw[main](A)--(P);\draw[helper](P)--(F);
+\draw(0.17,0)arc(0:40:0.17);\node at(20:0.24){$x$};
+\node[anchor=north east]at(O){$O$};\node[anchor=north west]at(A){$A$};\node[anchor=south east]at(P){$P$};\node[anchor=south]at(T){$T$};
+\node[anchor=west]at(1.01,0.42){$\tan x$};\node[anchor=north]at(0.5,-0.01){1};\node[fill=mbmid,inner sep=1pt,anchor=east]at(0.755,0.25){$\sin x$};
+\end{scope}
+\begin{scope}[xshift=68mm,yshift=-3mm]
+\begin{axis}[mbaxis,width=80mm,height=52mm,xmin=-0.36,xmax=0.36,ymin=-0.36,ymax=0.4,xtick=\empty,ytick=\empty,grid=none,samples=900]
+\addplot[main,line width=0.6pt,domain=2.95:80,variable=\u]({1/u},{sin(deg(u))/u});\addplot[main,line width=0.6pt,domain=2.95:80,variable=\u]({-1/u},{sin(deg(u))/u});
+\addplot[other,domain=-0.34:0.34,samples=2]{x};\addplot[other,domain=-0.34:0.34,samples=2]{-x};
+\node[font=\small,anchor=east]at(axis cs:0.24,0.31){$y=|x|$};\node[font=\small,anchor=east]at(axis cs:0.235,-0.31){$y=-|x|$};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{Left, three areas in the unit circle, each inside the next: $\triangle OAP$, the sector, $\triangle OAT$. Right, $x\sin\frac1x$ is squeezed to 0.}\label{fig:71unit}
+\end{figure}
+
+\begin{proof}
+Let $0<x<\frac\pi2$. In Figure~\ref{fig:71unit} the triangle $OAP$ has the base 1 and the height $\sin x$. The sector has the area $\frac12x$ (Volume~4, Chapter~3; this is where radians are needed). The triangle $OAT$ has the height $\tan x$. So
+\[\tfrac12\sin x<\tfrac12x<\tfrac12\tan x.\]
+The left part gives $\frac{\sin x}x<1$. The right part, multiplied by $\frac{2\cos x}x$, gives $\cos x<\frac{\sin x}x$. Together
+\[\cos x<\frac{\sin x}x<1.\]
+All three are even functions, so this is true for $-\frac\pi2<x<0$ as well. It remains to see that $\cos x\to1$. Since $|\sin x|<|x|$ and $0<\cos x\le1$, we have $1\ge\cos x\ge\cos^2x=1-\sin^2x\ge1-x^2$, and $1-x^2\to1$. Now squeeze. Also $\sin x\to0$, since $|\sin x|<|x|$.
+
+For the second limit, multiply by $1+\cos x$ at top and bottom:
+\[\frac{1-\cos x}x=\frac{\sin^2x}{x(1+\cos x)}=\frac{\sin x}x\cdot\frac{\sin x}{1+\cos x}\to1\cdot\frac02=0.\qedhere\]
+\end{proof}
+
+\begin{theorem}{The exponential function near 0}\label{th:71exp}\index{exponential function!limit of $\frac{e^x-1}x$}
+The function $e^x$ satisfies
+\[e^x\ge1+x\quad\text{for every }x,\qquad\text{and}\qquad\lim_{x\to0}\frac{e^x-1}x=1.\]
+\end{theorem}
+\begin{proof}
+We use what $e$ means (Volume~3, Chapter~6): $\left(1+\frac xn\right)^n\to e^x$ as $n\to\infty$, for $x>0$. We also need \term[Bernoulli's inequality]{Bernoulli's inequality} $(1+u)^n\ge1+nu$ for $u\ge-1$. It follows by induction, since $(1+nu)(1+u)=1+(n+1)u+nu^2\ge1+(n+1)u$.
+
+Let $0<x<1$. Bernoulli gives $\left(1+\frac xn\right)^n\ge1+x$ and $\left(1-\frac xn\right)^n\ge1-x$. The product of the two powers is $\left(1-\frac{x^2}{n^2}\right)^n\le1$. Since the second power is at least $1-x>0$, the first is at most $\frac1{1-x}$. Let $n\to\infty$:
+\[1+x\le e^x\le\frac1{1-x},\qquad\text{and so}\qquad1\le\frac{e^x-1}x\le\frac1{1-x}.\]
+As $x\to0^+$, both ends of the second chain go to 1. The first chain also gives $e^x\to1$. For the left side put $-x$ in place of $x$: $\frac{e^{-x}-1}{-x}=\frac{e^x-1}x\cdot\frac1{e^x}\to1\cdot1$.
+
+Finally $e^x\ge1+x$. For $x\ge0$ this is Bernoulli again. For $-1<x<0$ it is $e^{-x}\le\frac1{1+x}$, which is shown above. For $x\le-1$ the right side isn't positive.
+\end{proof}
+
+So close to 0 the graphs of $\sin x$ and $e^x-1$ can hardly be told from the line $y=x$. Chapter~6 finds the derivatives of all trigonometric and exponential functions from these limits. You may also rename what is small. If $x\to0$ and $x\ne0$, then $u=3x\to0$ and $u\ne0$, so $\frac{\sin3x}{3x}=\frac{\sin u}u\to1$.
+
+\begin{example}{Using the two limits}
+Find the limits for $x\to0$ of (a) $\dfrac{\sin3x}x$, (b) $\dfrac{e^{2x}-1}{\sin5x}$, (c) $\dfrac{1-\cos x}{x^2}$.
+
+\solution
+\step{(a) Make the bottom fit} $\dfrac{\sin3x}x=3\cdot\dfrac{\sin3x}{3x}\to3$.
+
+\step{(b) Divide top and bottom by $x$} $2\cdot\dfrac{e^{2x}-1}{2x}\to2$ and $5\cdot\dfrac{\sin5x}{5x}\to5$, so we get $\frac25$.
+
+\step{(c) As in the proof} $\dfrac{\sin^2x}{x^2(1+\cos x)}=\left(\dfrac{\sin x}x\right)^2\cdot\dfrac1{1+\cos x}\to\dfrac12$. So $\cos x\approx1-\frac12x^2$ for small $x$.
+\end{example}
+
+\quickq{Find the limits of $\dfrac{\sin5x}{2x}$ and $\dfrac{e^{-x}-1}x$ as $x\to0$.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+speed at an instant & The limit of $\frac{s(t_0+h)-s(t_0)}h$ as $h\to0$.\\[3pt]
+limit at $a$ & $f(x)$ is as close to $L$ as anyone may ask for all $x\ne a$ close enough to $a$. $f(a)$ plays no part.\\[2pt]
+two sides & The limit exists exactly when the left-hand and the right-hand limit exist and are equal.\\[2pt]
+laws & Sums, products, quotients (bottom not $\to0$) and roots. Polynomials: put in $a$.\\[2pt]
+$\frac00$ & Factor, use the conjugate, or one denominator. Then cancel $x-a$.\\[2pt]
+infinity & $f(x)\to\pm\infty$ at $a$: vertical asymptote $x=a$. $f(x)\to L$ far away: horizontal asymptote $y=L$.\\[2pt]
+squeeze & Between two functions with the same limit $L$, the limit is $L$.\\[2pt]
+two limits at 0 & $\frac{\sin x}x\to1$ (radians), $\ \frac{e^x-1}x\to1$. Also $\frac{1-\cos x}x\to0$ and $\frac{1-\cos x}{x^2}\to\frac12$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A cyclist has gone $s(t)=t^2+2t$ meters after $t$ seconds. Find the average speed between the times 3 and $3+h$ for $h=1$, 0.1 and 0.01, then for every $h\ne0$. What is the speed at $t=3$?\end{problem}
+
+\begin{problem}The graph of $f$ is drawn below. For $a=-1$, $a=2$ and $a=4$ give $f(a)$, both one-sided limits and the limit, if they exist.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=88mm,height=54mm,xmin=-3.4,xmax=5.6,ymin=-1.7,ymax=4.4,xtick={-3,-2,-1,1,2,3,4,5},ytick={-1,1,2,3,4}]
+\addplot[main,line width=1.2pt]coordinates{(-3,0)(-1,2)(2,-1)};\addplot[main,line width=1.2pt]coordinates{(2,1)(4,3)(5,3.5)};
+\addplot[only marks,mark=*,mbblue]coordinates{(-3,0)(-1,1)(2,1)(5,3.5)};
+\addplot[only marks,mark=*,mbblue,mark options={fill=white}]coordinates{(-1,2)(2,-1)(4,3)};
+\end{axis}
+\end{tikzpicture}
+\end{center}\end{problem}
+
+\begin{problem}Find the limits.
+\begin{rowparts}\item $\displaystyle\lim_{x\to2}(x^3-3x+1)$ \item $\displaystyle\lim_{x\to-1}\frac{x^2+4}{x+3}$ \item $\displaystyle\lim_{x\to4}\sqrt{x^2+9}$\end{rowparts}\end{problem}
+
+\begin{problem}Find the limits.
+\par\vspace{1mm}\makebox[62mm][l]{(a) $\displaystyle\lim_{x\to-2}\frac{x^2+5x+6}{x+2}$}\makebox[62mm][l]{(b) $\displaystyle\lim_{x\to3}\frac{x^2-9}{x^2-4x+3}$}\par\vspace{1.5mm}\makebox[62mm][l]{(c) $\displaystyle\lim_{h\to0}\frac{(2+h)^3-8}h$}\makebox[62mm][l]{(d) $\displaystyle\lim_{x\to1}\frac{x^4-1}{x-1}$}\end{problem}
+
+\begin{problem}Find the limits. Write $\infty$ or $-\infty$ where it applies.
+\par\vspace{1mm}\makebox[62mm][l]{(a) $\displaystyle\lim_{x\to\infty}\frac{3x^2-x}{5x^2+8}$}\makebox[62mm][l]{(b) $\displaystyle\lim_{x\to\infty}\frac{x+7}{x^2+1}$}\par\vspace{1.5mm}\makebox[62mm][l]{(c) $\displaystyle\lim_{x\to\infty}\frac{2x^3+1}{x^2+x}$}\makebox[62mm][l]{(d) $\displaystyle\lim_{x\to-\infty}\frac{6-x}{2x+1}$}\end{problem}
+
+\begin{problem}Find the limits for $x\to0$.
+\begin{rowparts}\item $\displaystyle\frac{\sin4x}x$ \item $\displaystyle\frac{\sin2x}{\sin7x}$ \item $\displaystyle\frac{e^{3x}-1}x$ \item $\displaystyle\frac{\tan x}x$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $f(a)$ isn't defined, $\lim_{x\to a}f(x)$ doesn't exist. \item If $\lim_{x\to a}f(x)=5$, then $f(a)=5$. \item If both one-sided limits at $a$ exist, the limit at $a$ exists. \item If $f(x)<3$ for all $x\ne a$ and the limit $L$ at $a$ exists, then $L<3$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A sensor follows a cart. Its positions are rounded to a centimeter.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$t$ (s) & 5 & 5.0001 & 5.001 & 5.01 & 5.1 & 6\\
+$s$ (m) & 15.00 & 15.00 & 15.01 & 15.06 & 15.61 & 21.60\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}\item Find the average speed from $t=5$ to each of the later times. \item Which of these would you trust for the speed at $t=5$? Why do the shortest stretches fail? \item Each position can be wrong by 0.005~m. How large can the error of the average speed be over a stretch of 0.01~s, and over 0.1~s?\end{parts}\end{problem}
+
+\begin{problem}Find the limits.
+\par\vspace{1mm}\makebox[62mm][l]{(a) $\displaystyle\lim_{x\to0}\frac{\sqrt{x+16}-4}x$}\makebox[62mm][l]{(b) $\displaystyle\lim_{x\to5}\frac{\sqrt{x+4}-3}{x-5}$}\par\vspace{1.5mm}\makebox[62mm][l]{(c) $\displaystyle\lim_{x\to2}\frac{\frac1x-\frac12}{x-2}$}\makebox[62mm][l]{(d) $\displaystyle\lim_{x\to9}\frac{x-9}{\sqrt x-3}$}\end{problem}
+
+\begin{problem}A shop charges 6 dollars for shipping if the goods cost less than 50 dollars. From 50 dollars on, shipping is free.
+\begin{parts}\item Write the total $T(x)$ for goods of $x$ dollars as a piecewise function. \item Find both one-sided limits at 50. What does the difference mean for somebody whose goods cost 46 dollars? \item For which $x<50$ is it cheaper to add goods until they cost 50 dollars? \item Change the shipping rule for $44<x<50$ so that $T$ has no jump.\end{parts}\end{problem}
+
+\begin{problem}Let $f(x)=x^2+k$ for $x<2$ and $f(x)=kx-1$ for $x>2$. For which $k$ does $\lim_{x\to2}f(x)$ exist? What is it then? Does the answer change if you also set $f(2)=0$?\end{problem}
+
+\begin{problem}Let $f(x)=\frac{2x^2-8}{x^2-x-2}$. Find the hole of the graph and all its asymptotes. How does $f$ behave on both sides of the vertical one? Sketch the graph.\end{problem}
+
+\begin{problem}Find the limits.
+\par\vspace{1mm}\makebox[62mm][l]{(a) $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+6x}-x\right)$}\makebox[62mm][l]{(b) $\displaystyle\lim_{x\to-\infty}\left(\sqrt{x^2+6x}-x\right)$}\par\vspace{1.5mm}\makebox[62mm][l]{(c) $\displaystyle\lim_{x\to\infty}\frac{\sqrt{9x^2+x}}{2x-1}$}\makebox[62mm][l]{(d) $\displaystyle\lim_{x\to-\infty}\frac{\sqrt{9x^2+x}}{2x-1}$}\end{problem}
+
+\begin{problem}A camera lens has the focal length 50~mm. An object at the distance $a>50$ (in mm) in front of the lens has a sharp image at the distance $b$ behind it, where $\frac1a+\frac1b=\frac1{50}$ (Volume~5, Chapter~12).
+\begin{parts}\item Solve for $b$. \item Find $\lim_{a\to\infty}b$. What does it mean for a photo of the stars? \item Find $\lim_{a\to50^+}b$. What does it mean for a photo of an insect? \item How far does the lens have to move when you change from the stars to an object 1~m away?\end{parts}\end{problem}
+
+\begin{problem}Find the limits for $x\to0$.
+\begin{rowparts}\item $\displaystyle\frac{1-\cos4x}{x^2}$ \item $\displaystyle\frac{x\sin x}{1-\cos x}$ \item $\displaystyle\frac{\sin(x^2)}x$ \item $\displaystyle\frac{e^x-e^{-x}}x$\end{rowparts}\end{problem}
+
+\begin{problem}Use the squeeze theorem.
+\begin{rowparts}\item $\displaystyle\lim_{x\to0}x^2\cos\frac1x$ \item $\displaystyle\lim_{x\to\infty}\frac{\sin x}x$ \item $\displaystyle\lim_{x\to\infty}\frac{3x+\cos x}{x+1}$\end{rowparts}\end{problem}
+
+\begin{problem}\begin{parts}\item Write $2^x=e^{x\ln2}$ and find $\lim_{x\to0}\frac{2^x-1}x$. What is the limit with $b>0$, $b\ne1$, in place of 2? \item Use $e^{u}>u$ with $u=\frac x2$ to show that $e^x>\frac{x^2}4$ for $x>0$. Conclude that $\frac x{e^x}\to0$ as $x\to\infty$. \item Show in the same way that $\frac{x^3}{e^x}\to0$.\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Let $f(x)=\frac{1-\cos x}{x^2}$. You know that $f(x)\to\frac12$ as $x\to0$.
+\begin{parts}\item Calculate $f(x)$ with a computer or a calculator for $x=0.1$, 0.01, 0.0001, $10^{-7}$ and $10^{-8}$. What goes wrong? \item Computers usually keep about 16 digits. Explain what happens to $1-\cos x$. \item Show that $f(x)=\frac12\left(\frac{\sin(x/2)}{x/2}\right)^2$, and calculate the values again with this formula. Why is it better?\end{parts}\end{problem}
+
+\begin{problem}A bicycle computer has a magnet on a spoke and a sensor on the fork. The way around the wheel is 2.1~m. The computer measures the time between two passes of the magnet.
+\begin{parts}\item The time is 0.35~s. Which speed does it show, in km/h? Is this a speed at an instant? \item You stop suddenly. Why can't the computer know this at once? After 3 seconds without a signal, what can it say about your speed? \item Somebody mounts ten magnets, evenly spaced. What gets better? The clock has an error of up to 0.001~s for each time that it measures. What gets worse?\end{parts}\end{problem}
+
+\begin{problem}Look at $\sin\frac1x$ and $x\sin\frac1x$ with a graphing program.
+\begin{parts}\item How often does $\sin\frac1x$ take the value 1 for $0.01<x<0.1$? Count with a formula. \item What happens to both functions for $x\to\infty$? \emph{Hint}: put $u=\frac1x$.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}\begin{parts}\item Conclude from $e^x\ge1+x$ that $\frac x{1+x}\le\ln(1+x)\le x$ for all $x>-1$. \item Find $\lim_{x\to0}\frac{\ln(1+x)}x$. \item Put $x=\frac1k$ and add up to show that
+\[\ln(n+1)\le1+\frac12+\frac13+\dots+\frac1n\le1+\ln n.\]
+Between which numbers does the sum of the first million terms lie? (Chapter~14 finds such estimates with integrals.)\end{parts}\end{starproblem}
+
+\begin{starproblem}\begin{parts}\item Use $\sin2u=2\sin u\cos u$ again and again to show that
+\[\sin x=2^n\sin\frac x{2^n}\cdot\cos\frac x2\cdot\cos\frac x4\cdots\cos\frac x{2^n}.\]
+\item Let $n\to\infty$ and find what the product of all the cosines approaches for $x\ne0$. \item Put $x=\frac\pi2$ and derive the formula that Fran\c cois Vi\`ete published in 1593, an endless product of nested roots. Which value for $\pi$ do its first five factors give?
+\[\frac2\pi=\frac{\sqrt2}2\cdot\frac{\sqrt{2+\sqrt2}}2\cdot\frac{\sqrt{2+\sqrt{2+\sqrt2}}}2\cdots\]\end{parts}\end{starproblem}
+
+\begin{starproblem}Let $f(x)=x$ if $x$ is rational, and $f(x)=0$ if $x$ is irrational. Every interval, however short, contains rational and irrational numbers. Show that $f$ has a limit at $a=0$ and at no other place. Then change the definition so that the function has a limit nowhere. (Volume~21 studies such functions.)\end{starproblem}
+
+\begin{starproblem}How well does $x$ replace $\sin x$? Let $g(x)=\frac{x-\sin x}{x^3}$.
+\begin{parts}\item Use $\sin3u=3\sin u-4\sin^3u$ to show that $g(3u)=\frac19g(u)+\frac4{27}\left(\frac{\sin u}u\right)^3$. \item Suppose that $L=\lim_{x\to0}g(x)$ exists. Find $L$. \item Show that \[0<g(x)<\frac{\sin x}x\cdot\frac{1-\cos x}{x^2}\cdot\frac1{\cos x}\qquad\text{for }0<|x|<\tfrac\pi2,\] so $g$ stays bounded near 0. Use this and (a) to prove that the limit really exists. \emph{Hint}: look at $D(x)=g(x)-\frac16$. How does a bound for $|D|$ improve when you go from $\frac x3$ to $x$? (In Chapter~15 this number gives the second term of the Taylor series of $\sin x$.)\end{parts}\end{starproblem}
+
+\begin{starproblem}\begin{parts}\item Show that $\sqrt[n]n\to1$ as $n\to\infty$. \emph{Hint}: write $\sqrt[n]n=1+d$ and keep three terms of the binomial theorem for $(1+d)^n$. (Chapter~14 needs this limit for the root test.) \item Find $\displaystyle\lim_{n\to\infty}\sqrt[n]{3^n+5^n}$ by squeezing. \item Which number does $\sqrt[n]{a^n+b^n}$ approach for $a,b>0$?\end{parts}\end{starproblem}
+\countproblems

@@ -1,0 +1,541 @@
+\chapter{Using Derivatives}
+
+\begin{opening}
+What shape of can uses the least metal for a given volume?
+\end{opening}
+
+\bigpicture
+
+One that is exactly as high as it is wide. A thin, tall can has too much side wall, and a flat, wide one has too much lid and bottom. Between them the amount of metal has a lowest point, and at the lowest point of a smooth curve the slope is 0. So write the metal as a function of the radius, set its derivative to 0, and solve.
+
+Close to the best shape a small change costs almost nothing, because the curve is level there. A can that is 1.4 times as high as it is wide needs only about 1\% more metal than the best one. This leaves room for other wishes: how the can lies in the hand, how thick the lid must be, how the metal is cut.
+
+All the uses of the derivative in this chapter come from one fact. Near a point $a$ a smooth curve is almost its tangent, $f(a+h)\approx f(a)+f'(a)h$. Where the slope isn't 0, a small step in the right direction improves $f$, so the best place must have the slope 0 or lie at the edge. The tangent also gives quick estimates. The root of the tangent is a good guess for the root of the curve, and this idea, repeated, is Newton's method. And two functions that both go to 0 can be compared by their slopes, which is L'H\^opital's rule.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=70mm,fill=mbtint](C)at(0,0){\textbf{Near $a$ the curve is almost its tangent}\\[3pt]$f(a+h)\approx f(a)+f'(a)\,h$};
+\node[mapbox,text width=28mm,minimum height=17mm](A)at(-5.7,-2.6){\textbf{Best values}\\slope 0, or\\at the edge};
+\node[mapbox,text width=28mm,minimum height=17mm](B)at(-1.9,-2.6){\textbf{Estimates}\\$\Delta y\approx f'(a)\Delta x$,\\with error bound};
+\node[mapbox,text width=28mm,minimum height=17mm](D)at(1.9,-2.6){\textbf{Roots}\\solve the tangent,\\repeat};
+\node[mapbox,text width=28mm,minimum height=17mm](E)at(5.7,-2.6){\textbf{Limits $\frac00$}\\compare the\\slopes};
+\draw[maparrow]([xshift=-30mm]C.south)--(A.north);\draw[maparrow]([xshift=-12mm]C.south)--(B.north);
+\draw[maparrow]([xshift=12mm]C.south)--(D.north);\draw[maparrow]([xshift=30mm]C.south)--(E.north);
+\end{tikzpicture}
+\caption{Four uses of the tangent.}\label{fig:78map}
+\end{figure}
+
+\section{Setting up an optimization problem}
+
+\keyidea{Write the quantity that you care about as a function of one variable. Find where its derivative is 0, and then show that this place really is the best.}
+
+\begin{method}{Optimization}\index{optimization}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Draw the situation and give letters to the quantities. Which one should be largest or smallest?
+\item Write it as a formula. If there are two variables, use the condition in the problem to remove one. Say which values of the other are possible.
+\item Differentiate and find the critical points, where the derivative is 0 or doesn't exist.
+\item Show that you have the best value, by the theorem below or by the closed interval method of the next section. Then answer the question, with units.
+\end{enumerate}
+\end{method}
+
+\begin{theorem}{One valley}\label{thm:78valley}
+Let $f$ be continuous on an interval $I$ of any kind, and let $c$ be a point inside $I$. If $f'(x)<0$ for all inner points $x<c$ of $I$ and $f'(x)>0$ for all inner points $x>c$, then $f(c)$ is the minimum of $f$ on the whole of $I$. This holds in particular if $f'(c)=0$ and $f''>0$ on all of $I$. For a maximum, turn all the signs around.
+\end{theorem}
+\begin{proof}
+By Chapter~7, $f$ falls on the part of $I$ up to $c$ and rises from there on. So every other value is larger than $f(c)$. If $f''>0$ on $I$, then $f'$ increases, so it is negative before its zero $c$ and positive after it. (The second derivative test of Chapter~7 looks only at the neighborhood of $c$. For the word ``best'' you must look at all of $I$.)
+\end{proof}
+
+\begin{example}{The can}\label{ex:78can}
+A closed can is a cylinder with the volume $V$. Which radius $r$ and height $h$ need the least metal? What are they for 425~cm$^3$?
+
+\solution
+\step{Formula} Lid, bottom and side have the area $A=2\pi r^2+2\pi rh$.
+
+\step{One variable} From $V=\pi r^2h$ we get $h=\frac V{\pi r^2}$, so
+\[A(r)=2\pi r^2+\frac{2V}r,\qquad r>0.\]
+
+\step{Differentiate} $A'(r)=4\pi r-\frac{2V}{r^2}$, and this is 0 exactly for $r^3=\frac V{2\pi}$.
+
+\step{It is the minimum} $A''(r)=4\pi+\frac{4V}{r^3}>0$ for all $r>0$, so Theorem~\ref{thm:78valley} applies.
+
+\step{The shape} With $V=2\pi r^3$ the height is $h=\frac{2\pi r^3}{\pi r^2}=2r$. The height equals the diameter, whatever the volume. For $V=425$~cm$^3$ this gives $r\approx4.07$~cm, $h\approx8.15$~cm and $A\approx313$~cm$^2$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,width=8.6cm,height=4.8cm,xmin=0,xmax=8.4,ymin=250,ymax=520,xtick={2,4,6,8},ytick={300,400,500},xlabel={$r$ (cm)},ylabel={$A$ (cm$^2$)},every axis x label/.style={at={(axis description cs:1,-0.13)},anchor=north east}]
+\addplot[main,very thick,domain=1.75:7.9]{2*pi*x^2+850/x};
+\addplot[other,domain=2.9:5.3]{312.93};
+\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(2.5,379.3)(4.074,312.93)(6,367.9)};
+\node[anchor=south west,inner sep=3pt]at(axis cs:2.5,381){1};\node[anchor=south,inner sep=4pt]at(axis cs:4.074,313){2};\node[anchor=south east,inner sep=3pt]at(axis cs:5.95,369){3};
+\end{axis}
+\newcommand{\onecan}[4]{\begin{scope}[xshift=#1cm]\draw[main,fill=mbblue!12](-#2,0)arc(180:360:#2 and 0.22*#2)--(#2,#3)arc(0:180:#2 and 0.22*#2)--cycle;\draw[main,fill=mbblue!5](0,#3)ellipse(#2 and 0.22*#2);\node[anchor=north]at(0,-0.35){#4};\end{scope}}
+\onecan{8.7}{0.3}{2.597}{1}\onecan{10.1}{0.489}{0.978}{2}\onecan{11.9}{0.72}{0.451}{3}
+\end{tikzpicture}
+\caption{Three cans with the volume 425~cm$^3$ and the metal that they need. The best one is as high as it is wide.}\label{fig:78can}
+\end{figure}
+
+The minimum is flat: a can of the same volume with $r=3.65$~cm needs only 1.2\% more metal (Section~\ref{sec:78eco}).
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.82]
+\fill[mbblue!12](-0.6,0)rectangle(6.8,-2.1);\draw[line width=0.8pt](-0.6,0)--(6.8,0);
+\coordinate(A)at(0,2);\coordinate(P)at(3.6,0);\coordinate(B)at(5.6,-1.9);
+\draw[helper](A)--(0,0)(B)--(5.6,0)(3.6,1.75)--(3.6,-1.75);
+\coordinate(U)at(3.6,1.5);\coordinate(W)at(3.6,-1.5);
+\pic[ang,angle radius=8mm]{angle=U--P--A};\pic[ang,angle radius=9mm]{angle=W--P--B};
+\draw[main,very thick](A)--(P)--(B);
+\node at(3.0,1.15){$\theta_1$};\node at(4.22,-1.45){$\theta_2$};
+\node[dot]at(A){};\node[dot]at(B){};\node[anchor=south]at(0,2.1){$A$};\node[anchor=west]at(5.7,-1.9){$B$};
+\node[anchor=east]at(-0.05,1.0){$p$};\node[anchor=west]at(5.65,-0.95){$q$};
+\draw[latex-latex](0,-0.28)--(3.55,-0.28)node[midway,below]{$x$};\draw[latex-latex](3.65,0.28)--(5.6,0.28)node[midway,above]{$d-x$};
+\node[anchor=west]at(6.95,0.9){air, speed $v_1$};\node[anchor=west]at(6.95,-0.9){water, speed $v_2<v_1$};
+\end{tikzpicture}
+\caption{A longer way through the air saves time in the water.}\label{fig:78snell}
+\end{figure}
+
+\begin{example}{The fastest path bends}\label{ex:78snell}
+Light goes from $A$ in air to $B$ in water, with the speeds $v_1$ and $v_2$. Where does it cross the surface if it takes the least \emph{time}?
+
+\solution
+\step{Function} With the letters of Figure~\ref{fig:78snell}, the time is
+\[T(x)=\frac{\sqrt{p^2+x^2}}{v_1}+\frac{\sqrt{q^2+(d-x)^2}}{v_2}\qquad(0\le x\le d).\]
+
+\step{Differentiate} By the chain rule
+\[T'(x)=\frac x{v_1\sqrt{p^2+x^2}}-\frac{d-x}{v_2\sqrt{q^2+(d-x)^2}}=\frac{\sin\theta_1}{v_1}-\frac{\sin\theta_2}{v_2}.\]
+
+\step{One valley} If $x$ grows, $\theta_1$ grows and $\theta_2$ shrinks, so $T'$ increases. It is negative at $x=0$ and positive at $x=d$. So $T'$ has exactly one zero, and there $T$ is smallest.
+
+\step{The law} At the fastest crossing $\frac{\sin\theta_1}{v_1}=\frac{\sin\theta_2}{v_2}$. With $n=\frac cv$ for each material this is Snell's law $n_1\sin\theta_1=n_2\sin\theta_2$ (Volume~5, Chapter~12). That light takes such paths is \term{Fermat's principle}. Volume~22 builds mechanics on a similar idea.
+\end{example}
+
+\quickq{Find the smallest value of $f(x)=x^2+\frac{16}x$ for $x>0$.}
+
+\section{Closed intervals}
+
+\keyidea{A continuous function on $[a,b]$ takes its highest and lowest values at critical points or at the ends. Make a list of these places and compare the values.}
+
+\begin{method}{The closed interval method}\index{closed interval method}
+Let $f$ be continuous on $[a,b]$, with only finitely many critical points in $(a,b)$.
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Find all points in $(a,b)$ where $f'(x)=0$ or where $f'(x)$ doesn't exist.
+\item Calculate $f$ at these points and at $a$ and $b$.
+\item The largest of these values is the maximum on $[a,b]$, the smallest the minimum.
+\end{enumerate}
+\end{method}
+\begin{proof}[Why it works]
+By the extreme value theorem (Chapter~2) there is a maximum. If it isn't at an end, it lies inside, and by Fermat's lemma (Chapter~7) it is at a critical point. So it is on your list. The same is true of the minimum.
+\end{proof}
+
+\begin{example}{A box from a sheet of paper}\label{ex:78box}
+Cut a square with side $x$ from each corner of a sheet of A4 paper (21~cm by 29.7~cm) and fold up the sides. Which $x$ gives the box with the largest volume?
+
+\solution
+\step{Function} $V(x)=x(21-2x)(29.7-2x)$ for $0\le x\le10.5$.
+
+\step{Critical points} Multiplied out, $V(x)=4x^3-101.4x^2+623.7x$, so $V'(x)=12x^2-202.8x+623.7$. Of its zeros 4.04 and 12.86 (rounded) only the first lies in the interval.
+
+\step{Compare} $V(0)=0$, $V(4.04)\approx1{,}128$ and $V(10.5)=0$. So cut 4.04~cm. The box holds about 1.13~liters.
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.135,yshift=22mm]
+\fill[mbtint](0,0)rectangle(29.7,21);
+\foreach\x/\y in{0/0,25.66/0,0/16.96,25.66/16.96}\fill[black!18](\x,\y)rectangle++(4.04,4.04);
+\draw[main](0,0)rectangle(29.7,21);\draw[helper](4.04,0)--(4.04,21)(25.66,0)--(25.66,21)(0,4.04)--(29.7,4.04)(0,16.96)--(29.7,16.96);
+\node at(2.02,2.02){$x$};\node at(14.85,10.5){bottom};
+\node[anchor=north]at(14.85,-0.4){29.7 cm};\node[anchor=east]at(-0.4,10.5){21 cm};
+\end{scope}
+\begin{axis}[mbaxis,xshift=7.2cm,width=7.4cm,height=4.2cm,xmin=0,xmax=11.4,ymin=0,ymax=1350,xtick={2,4,6,8,10},ytick={500,1000},yticklabels={500,{1,000}},xlabel={$x$ (cm)},ylabel={$V$ (cm$^3$)},every axis x label/.style={at={(axis description cs:1,-0.14)},anchor=north east}]
+\addplot[main,very thick,domain=0:10.5]{x*(21-2*x)*(29.7-2*x)};\addplot[other,domain=2.7:5.4]{1128.5};
+\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(0,0)(4.042,1128.5)(10.5,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{The box from an A4 sheet. The three marked points are the candidates.}\label{fig:78box}
+\end{figure}
+
+\begin{example}{The end wins}\label{ex:78row}
+You are in a boat 3~km from a straight coast. Your camp lies on the coast, 2~km from the nearest point. You row at 4~km/h and walk at 6~km/h. Where should you land?
+
+\solution
+\step{Function} Land $x$~km from the nearest point, $0\le x\le2$. The time in hours is $T(x)=\frac{\sqrt{9+x^2}}4+\frac{2-x}6$.
+
+\step{Critical points} $T'(x)=\frac x{4\sqrt{9+x^2}}-\frac16=0$ gives $6x=4\sqrt{9+x^2}$, so $x^2=\frac{36}5$ and $x\approx2.68$. This isn't in $[0,2]$, so there is no critical point. (If the camp were 5~km away, it would be allowed, and best.)
+
+\step{Compare the ends} $T(0)\approx1.083$ and $T(2)=\frac{\sqrt{13}}4\approx0.901$. Row straight to the camp. It takes about 54 minutes.
+\end{example}
+
+\begin{mistake}
+Setting $f'(x)=0$ and stopping there. The solution may be a minimum when you wanted a maximum, it may lie outside the interval, or an end point or a corner may be better. For $f(x)=|x-1|$ on $[0,3]$ the derivative is never 0. The minimum is at the corner $x=1$ and the maximum at the end $x=3$.
+\end{mistake}
+
+\quickq{Find the maximum and the minimum of $f(x)=x^3-3x$ on $[0,3]$.}
+
+\section{Linear approximation}
+
+\keyidea{Near $a$ you may replace $f$ by its tangent. The error is at most $\frac M2(x-a)^2$, where $M$ is a bound for $|f''|$.}
+
+\begin{definition}{Linear approximation and differential}\index{linear approximation}
+Let $f$ be differentiable at $a$. The \emph{linear approximation} of $f$ at $a$ is the tangent
+\[L(x)=f(a)+f'(a)(x-a).\]
+For a step $dx=\Delta x$ the \term{differential} $dy=f'(a)\,dx$ is the change along the tangent. The true change is $\Delta y=f(a+\Delta x)-f(a)$, and $\Delta y\approx dy$ for small steps.
+\end{definition}
+
+By Chapter~3 the error $\Delta y-dy$ is small compared with $\Delta x$. The second derivative tells how small.
+
+\begin{theorem}{Error of the linear approximation}\label{thm:78error}
+Let $f$ be twice differentiable on an interval that contains $a$ and $x$, and let $|f''|\le M$ there. Then
+\[|f(x)-L(x)|\le\frac M2\,(x-a)^2.\]
+\end{theorem}
+\begin{proof}
+Take $x>a$. (The other side is its mirror image.) Let $g(t)=f(t)-L(t)$. Then $g(a)=0$, $g'(a)=f'(a)-f'(a)=0$ and $g''=f''$. By the mean value theorem for $g'$ we have $|g'(t)|\le M(t-a)$ for $a\le t\le x$. So the function $g(t)-\frac M2(t-a)^2$ has a derivative $g'(t)-M(t-a)\le0$. It starts at 0 and never rises (Property~\ref{pr:77bounds}), so $g(x)\le\frac M2(x-a)^2$. In the same way $g(t)+\frac M2(t-a)^2$ never falls, so $g(x)\ge-\frac M2(x-a)^2$.
+\end{proof}
+
+If the step is 10 times smaller, the bound is 100 times smaller. The sign of $f''$ also tells the direction: where $f''>0$, the curve lies above its tangent, and the estimate is too small.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=1.6cm,y=0.95cm]
+\draw[-latex](0,0)--(4.7,0)node[anchor=west]{$x$};\draw[-latex](0,0)--(0,3.6)node[anchor=south]{$y$};
+\draw[helper](1.2,0)--(1.2,0.892)(3.2,0)--(3.2,0.892);
+\draw[other](0.4,0.303)--(3.9,2.880)node[anchor=west]{$y=L(x)$};
+\draw[main,very thick]plot[domain=0.2:3.55,samples=60](\x,{0.45+0.3068*\x*\x});
+\draw[black!60,semithick](1.2,0.892)--node[anchor=north,text=black]{$dx=\Delta x$}(3.2,0.892);
+\draw[latex-latex,line width=0.8pt](3.2,0.892)--(3.2,2.364);\node[anchor=west]at(3.24,1.5){$dy$};
+\draw[latex-latex,line width=0.8pt,mbblue](2.98,0.892)--(2.98,3.592);\draw[helper](2.9,3.592)--(3.2,3.592);\node[anchor=east]at(2.95,1.3){$\Delta y$};
+\draw[helper](3.2,2.364)--(3.2,3.592);\node[anchor=west]at(3.42,3.35){error};\draw[-latex,black!60](3.42,3.3)--(3.23,3.05);
+\node[dot]at(1.2,0.892){};\node[dot]at(3.2,3.592){};\node[anchor=north]at(1.2,-0.05){$a$};\node[anchor=north]at(3.2,-0.05){$a+\Delta x$};
+\end{tikzpicture}
+\caption{The change along the tangent and along the curve.}\label{fig:78diff}
+\end{figure}
+
+\begin{property}{For small $h$}\index{small number approximations}
+These are the linear approximations at 0. In the table $n$ is any fixed real number.
+\begin{center}\small
+\begin{tabular}{@{}l|ccccc@{}}
+ & $(1+h)^n$ & $\sqrt{1+h}$ & $e^h$ & $\ln(1+h)$ & $\sin h$\\\hline
+\rule{0pt}{2.7ex}approximately & $1+nh$ & $1+\frac h2$ & $1+h$ & $h$ & $h$\\
+for $h=0.1$ & ($n=-1$) 0.9 & 1.05 & 1.1 & 0.1 & 0.1\\
+true value & 0.90909 & 1.04881 & 1.10517 & 0.09531 & 0.09983
+\end{tabular}
+\end{center}
+\end{property}
+
+\begin{example}{The root of 102 again}
+Chapter~7 found bounds for $\sqrt{102}$. Now estimate it with a tangent, and say how good the estimate is.
+
+\solution
+\step{Choose $a$} Take $f(x)=\sqrt x$ and $a=100$, where value and slope are easy: $f(100)=10$ and $f'(100)=\frac1{2\cdot10}=0.05$.
+
+\step{Tangent} $\sqrt{102}\approx10+0.05\cdot2=10.1$.
+
+\step{Error} $f''(x)=-\frac14x^{-3/2}$, so $|f''|\le\frac1{4{,}000}$ for $x\ge100$. The error is at most $\frac12\cdot\frac1{4{,}000}\cdot2^2=0.0005$. Since $f''<0$, the estimate is too large. So $10.0995\le\sqrt{102}\le10.1$. (To six decimals it is 10.099505.)
+\end{example}
+
+The same idea tells you how measurement errors travel through a formula. If $x$ is off by $dx$, then $y$ is off by about $f'(x)\,dx$. For $y=cx^n$ divide $dy=ncx^{n-1}dx$ by $y$:
+\[\frac{dy}y=n\,\frac{dx}x.\]
+A power multiplies the \emph{relative} error\index{relative error} by its exponent. For example, you drop a stone into a well and hear it hit the water after $2.0\pm0.1$~s. Without air, and if the sound took no time, the depth would be $s=\frac12gt^2=19.6$~m. The possible error is $ds=gt\,dt=9.8\cdot2.0\cdot0.1\approx2$~m. In percent, 5\% in the time become $2\cdot5\%=10\%$ in the depth.
+
+\quickq{Estimate $\dfrac1{1.03}$ and $1.03^5$ without a calculator.}
+
+\section{Newton's method}
+
+\keyidea{To solve $f(x)=0$, follow the tangent to the $x$-axis and start again from there. Close to a root with $f'\ne0$ the number of correct digits roughly doubles in each step.}
+
+\begin{method}{Newton's method}\index{Newton's method}\index{root!by Newton's method}
+Write the equation as $f(x)=0$ and choose a start $x_0$ near the root. Set the tangent at $x_n$, $y=f(x_n)+f'(x_n)(x-x_n)$, to 0 and solve for $x$. This gives
+\[x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}\qquad(n=0,1,2,\dots),\]
+as long as $f'(x_n)\ne0$. Stop when the numbers no longer change in the digits that you need, and test the result: $f$ should change its sign close to it.
+\end{method}
+
+\begin{example}{The equation of Chapter 2 again}\label{ex:78newton}
+Solve $x^3+x=3$.
+
+\solution
+\step{Formula} $f(x)=x^3+x-3$ and $f'(x)=3x^2+1$, so $x_{n+1}=x_n-\dfrac{x_n^3+x_n-3}{3x_n^2+1}$.
+
+\step{Steps} Start with $x_0=1$. The table keeps 13 decimals.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}\toprule
+$n$ & $x_n$ & error $x_n-r$\\\midrule
+0 & 1 & $-0.21$\\
+1 & 1.25 & $\phantom-0.037$\\
+2 & 1.2142857142857 & $\phantom-0.00087$\\
+3 & 1.2134121757828 & $\phantom-5.1\cdot10^{-7}$\\
+4 & 1.2134116627624 & $\phantom-1.8\cdot10^{-13}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\step{Test} $f(1.213411)<0<f(1.213412)$, so by the intermediate value theorem there is a root between.
+\end{example}
+
+Bisection needed 19 halvings for an error below $10^{-6}$. Here three steps are enough. You met one case of the method long ago. For $x^2-a=0$ it gives
+\[x_{n+1}=x_n-\frac{x_n^2-a}{2x_n}=\frac12\left(x_n+\frac a{x_n}\right).\]
+This is the average of the two sides of a rectangle with the area $a$, the Babylonian method of Volume~1, Chapter~4.\index{Babylonian method}
+
+\begin{theorem}{Why the digits double}\label{thm:78quad}\index{quadratic convergence}
+Let $r$ be a root of $f$. On an interval $J$ that contains $r$, let $|f''|\le M$ and $|f'|\ge m>0$. If $x_n$ lies in $J$, the next Newton step satisfies
+\[|x_{n+1}-r|\le C\,|x_n-r|^2\qquad\text{with }C=\frac M{2m}.\]
+If $r$ is inside $J$ and the start is close enough to $r$, all steps stay in $J$ and $x_n\to r$.
+\end{theorem}
+\begin{proof}
+Let $L$ be the tangent at $x_n$. By Theorem~\ref{thm:78error}, $|f(r)-L(r)|\le\frac M2(r-x_n)^2$, and $f(r)=0$. The tangent has the slope $f'(x_n)$ and the root $x_{n+1}$, so $L(r)=f'(x_n)(r-x_{n+1})$. Therefore $|f'(x_n)|\,|r-x_{n+1}|\le\frac M2(r-x_n)^2$. Divide by $|f'(x_n)|\ge m$.
+
+If all points within the distance $\delta$ of $r$ lie in $J$ and $C\delta\le\frac12$, then a start in this zone has an error that at least halves in every step. So the steps never leave it, and the errors go to 0.
+\end{proof}
+
+An error of about $10^{-k}$ becomes one of about $C\cdot10^{-2k}$. In the example the factor near the root is $\frac{f''(r)}{2f'(r)}\approx0.67$, and indeed $0.67\cdot(0.00087)^2\approx5.1\cdot10^{-7}$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7.3cm,height=5.4cm,xmin=1.02,xmax=2.14,ymin=-1.6,ymax=7.8,axis y line=none,ytick=\empty,xtick=\empty,grid=none,xlabel={$x$}]
+\addplot[main,very thick,domain=1.05:2.05]{x^3+x-3};
+\addplot[other,domain=1.4615:2.1]{7+13*(x-2)};
+\addplot[other,domain=1.2478:1.62]{1.5836+7.4083*(x-1.46154)};
+\addplot[helper]coordinates{(2,0)(2,7)};\addplot[helper]coordinates{(1.46154,0)(1.46154,1.5836)};
+\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(2,7)(1.46154,1.5836)};
+\addplot[only marks,mark=*,mark size=1.5pt,black]coordinates{(2,0)(1.46154,0)(1.24778,0)};
+\node[anchor=north]at(axis cs:2,-0.1){\small$x_0$};\node[anchor=north]at(axis cs:1.48,-0.1){\small$x_1$};\node[anchor=north west,inner sep=2pt]at(axis cs:1.245,-0.2){\small$x_2$};
+\node[anchor=south east,inner sep=2pt]at(axis cs:1.2,0.1){\small$r$};
+\end{axis}
+\begin{axis}[xshift=7.6cm,mbaxis,width=7.3cm,height=5.4cm,xmin=-2.2,xmax=1.9,ymin=-2.4,ymax=4.2,xtick={-1,1},ytick=\empty,grid=none]
+\addplot[main,very thick,domain=-2.05:1.55]{x^3-2*x+2};
+\addplot[other,domain=-0.6:1.35]{2-2*x};\addplot[other,domain=-0.5:1.6]{x};
+\addplot[helper]coordinates{(1,0)(1,1)};
+\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(0,2)(1,1)};
+\node[anchor=west,inner sep=3pt]at(axis cs:0.3,3.1){\small$0$ leads to $1$};\draw[-latex,black!60](axis cs:0.35,2.85)--(axis cs:0.07,2.12);\node[anchor=west,inner sep=2pt]at(axis cs:0.45,-1.7){\small$1$ leads to $0$};\draw[-latex,black!60](axis cs:0.45,-1.55)--(axis cs:-0.24,-0.4);
+\end{axis}
+\end{tikzpicture}
+\caption{Left: two steps for $x^3+x-3=0$ from $x_0=2$. Right: for $x^3-2x+2=0$ the start 0 leads to 1, and 1 leads back to 0, although there is a root at about $-1.77$.}\label{fig:78newton}
+\end{figure}
+
+A bad start or a bad root can spoil the method:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item If $f'(x_n)$ is 0, there is no next step. If it is almost 0, the next step goes far away.
+\item The steps can go around in a cycle, as on the right of Figure~\ref{fig:78newton}.
+\item They can run away. For $\arctan x=0$ the start 1.5 gives $-1.69$, $2.32$, $-5.11$, \dots, while the start 1 leads quickly to the root 0.
+\item If $f'(r)=0$, the theorem doesn't apply. For $(x-1)^2=0$ each step only halves the error (Problem~24).
+\end{itemize}
+Programs therefore often keep an interval with a change of sign. If a Newton step leaves it, they do one bisection instead. Volume~28 builds such a solver.
+
+\quickq{Do one step of Newton's method for $x^2=10$ from $x_0=3$. How far is the result from $\sqrt{10}$?}
+
+\section{L'H\^opital's rule}
+
+\keyidea{If $f$ and $g$ both go to 0, or both to infinity, then $\frac fg$ has the same limit as the quotient of the derivatives $\frac{f'}{g'}$, if that one exists.}
+
+Take $f(a)=g(a)=0$ and look at a point close to $a$. The heights of the curves there are about $f'(a)h$ and $g'(a)h$. In their quotient the step $h$ cancels, and only the slopes are left.
+
+\begin{theorem}{L'H\^opital's rule}\index{L'Hopital's rule@L'H\^opital's rule}
+Let $f$ and $g$ be differentiable near $a$, except perhaps at $a$ itself, with $g'(x)\ne0$ there. For $x\to a$ suppose that
+\[\text{either}\quad f(x)\to0\ \text{and}\ g(x)\to0,\qquad\text{or}\quad f(x)\to\pm\infty\ \text{and}\ g(x)\to\pm\infty.\]
+If $\displaystyle\lim_{x\to a}\frac{f'(x)}{g'(x)}=L$, where $L$ is a number, $\infty$ or $-\infty$, then also $\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)}=L$. The rule holds for one-sided limits too, and for $x\to\infty$ and $x\to-\infty$.
+\end{theorem}
+\begin{proof}[Why it is true in the simplest case]
+Let $f(a)=g(a)=0$, let $f$ and $g$ be differentiable at $a$, and let $g'(a)\ne0$. Then
+\[\frac{f(x)}{g(x)}=\frac{f(x)-f(a)}{g(x)-g(a)}=\frac{\frac{f(x)-f(a)}{x-a}}{\frac{g(x)-g(a)}{x-a}}\ \longrightarrow\ \frac{f'(a)}{g'(a)}.\]
+The general case $\frac00$ follows from Cauchy's mean value theorem, a starred problem of Chapter~7. The case $\frac\infty\infty$ is proved in Volume~21.
+\end{proof}
+
+\begin{example}{Two quotients}\label{ex:78hop}
+Find (a) $\displaystyle\lim_{x\to0}\frac{e^{2x}-1}{\sin x}$ and (b) $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$.
+
+\solution
+\step{(a) One use} The form is $\frac00$. The derivatives give $\frac{2e^{2x}}{\cos x}\to\frac21=2$.
+
+\step{(b) Two uses} The form is $\frac00$, and $\frac{\sin x}{2x}$ is again $\frac00$. A second use gives $\frac{\cos x}2\to\frac12$.
+\end{example}
+
+\begin{property}{Who grows faster}\label{prop:78grow}\index{growth!comparison}
+For every fixed power $p>0$,
+\[\lim_{x\to\infty}\frac{\ln x}{x^p}=0\qquad\text{and}\qquad\lim_{x\to\infty}\frac{x^p}{e^x}=0.\]
+\end{property}
+\begin{proof}
+The form is $\frac\infty\infty$. For the first limit the derivatives give $\frac{1/x}{p\,x^{p-1}}=\frac1{p\,x^p}\to0$. For the second, $\frac x{e^{x/p}}$ has the quotient of derivatives $\frac p{e^{x/p}}\to0$. So $\frac x{e^{x/p}}\to0$, and its $p$-th power is $\frac{x^p}{e^x}$.
+\end{proof}
+
+Before each use check two things: the form must be $\frac00$ or $\frac\infty\infty$, and you differentiate top and bottom \emph{separately}, without the quotient rule. The quotient $(x^2+1)/(x+1)$ has the limit 1 for $x\to1$, because you just put in 1, but the derivatives would give 2. If $\frac{f'}{g'}$ has no limit, the rule says nothing. For example, $\frac{x+\sin x}x=1+\frac{\sin x}x\to1$ for $x\to\infty$, although $\frac{1+\cos x}1$ swings forever.
+
+\begin{method}{Other indeterminate forms}\index{indeterminate form}
+Turn the expression into $\frac00$ or $\frac\infty\infty$ first.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $0\cdot\infty$: move one factor into the denominator, $f\cdot g=\dfrac f{1/g}$.
+\item $\infty-\infty$: use a common denominator, or take out a factor.
+\item $1^\infty$, $0^0$, $\infty^0$: find the limit $L$ of the logarithm. Then the answer is $e^L$.
+\end{itemize}
+\end{method}
+
+\begin{example}{A product and two powers}
+Find (a) $\displaystyle\lim_{x\to0^+}x\ln x$, (b) $\displaystyle\lim_{x\to0^+}x^x$, (c) $\displaystyle\lim_{x\to0}(\cos x)^{1/x^2}$.
+
+\solution
+\step{(a) Form $0\cdot\infty$} $\dfrac{\ln x}{1/x}$ gives $\dfrac{1/x}{-1/x^2}=-x\to0$.
+
+\step{(b) Form $0^0$} The logarithm is $x\ln x\to0$ by (a), so $x^x\to e^0=1$.
+
+\step{(c) Form $1^\infty$} The logarithm is $\dfrac{\ln\cos x}{x^2}$, with the quotient of derivatives $\dfrac{-\tan x}{2x}\to-\dfrac12$. So the limit is $e^{-1/2}\approx0.607$.
+\end{example}
+
+\quickq{Find $\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}-1}{e^{2x}-1}$. Why may you not use the rule for $\displaystyle\lim_{x\to0}\frac{\cos x}{x+1}$?}
+
+\section{Optimization in economics and design}\label{sec:78eco}
+
+\keyidea{Produce more as long as the next piece brings in more than it costs. The profit is largest where marginal revenue equals marginal cost.}
+
+\begin{definition}{Marginal cost and marginal revenue}\index{marginal cost}\index{marginal revenue}
+Let $C(q)$ be the cost of producing $q$ pieces, and $R(q)$ the money that they bring in when sold (the \term{revenue}). We treat $q$ as a real number. $C'(q)$ is the \emph{marginal cost}, $R'(q)$ the \emph{marginal revenue}, and $P(q)=R(q)-C(q)$ is the \term{profit}.
+\end{definition}
+
+By linear approximation, $C(q+1)-C(q)\approx C'(q)$, so the marginal cost is about the cost of one more piece. At a maximum of the profit inside the possible range $P'(q)=0$, which means $R'(q)=C'(q)$.
+
+\begin{example}{What should a T-shirt cost?}\label{ex:78shirt}
+A club prints T-shirts. The fixed cost is 1,500 dollars, and each shirt costs 10 dollars more. From earlier years it expects to sell $q=800-20p$ shirts at a price of $p$ dollars. Which price is best?
+
+\solution
+\step{Revenue and cost} $p=40-\frac q{20}$, so $R(q)=40q-\frac{q^2}{20}$ for $0\le q\le800$, and $C(q)=1{,}500+10q$.
+
+\step{Marginal quantities} $R'(q)=40-\frac q{10}$ and $C'(q)=10$. They are equal for $q=300$.
+
+\step{Price and profit} $p=40-15=25$ dollars, and $P(300)=7{,}500-4{,}500=3{,}000$ dollars. Since $P''=-\frac1{10}<0$ everywhere, this is the maximum.
+\end{example}
+
+The fixed cost disappears when you differentiate, so it has no influence on the best price.
+
+The second problem is about storage. A shop needs $D$ pieces a year at an even rate. Each delivery costs $K$ dollars, whatever its size $Q$, and it costs $H$ dollars to store one piece for a year. Large deliveries fill the store, small ones cost many trips. There are $\frac DQ$ deliveries a year, and on average $\frac Q2$ pieces are in store.
+
+\begin{theorem}{The best order size}\index{inventory}\index{order size}
+For $D,K,H>0$ the yearly cost
+\[T(Q)=\frac{DK}Q+\frac{HQ}2\qquad(Q>0)\]
+is smallest for $Q^*=\sqrt{\dfrac{2DK}H}$. There the two parts are equal, and $T(Q^*)=\sqrt{2DKH}$.
+\end{theorem}
+\begin{proof}
+$T'(Q)=-\frac{DK}{Q^2}+\frac H2$ is 0 exactly for $Q^2=\frac{2DK}H$, and $T''(Q)=\frac{2DK}{Q^3}>0$. At this $Q$ both parts are $\sqrt{\frac{DKH}2}$. (Volume~3, Chapter~8 solved a case of this by comparing two means.)
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=6.8cm,height=5cm,xmin=0,xmax=880,ymin=0,ymax=9800,xtick={300,600},ytick={3000,6000},yticklabels={{3,000},{6,000}},scaled ticks=false,xlabel={$q$},ylabel={dollars}]
+\addplot[main,very thick,domain=0:800]{40*x-x^2/20};\addplot[main,black!60,very thick,domain=0:760]{1500+10*x};
+\addplot[other,domain=70:480]{7500+10*(x-300)};\addplot[helper]coordinates{(300,4500)(300,7500)};
+\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(300,7500)(300,4500)};
+\node[fill=white,inner sep=1.5pt]at(axis cs:705,5300){\small$R$};\node[fill=white,inner sep=1.5pt]at(axis cs:745,8100){\small$C$};
+\end{axis}
+\begin{axis}[mbaxis,xshift=7.7cm,width=6.8cm,height=5cm,xmin=0,xmax=440,ymin=0,ymax=1450,xtick={100,200,300,400},ytick={300,600,900,1200},yticklabels={300,600,900,{1,200}},scaled ticks=false,xlabel={$Q$},ylabel={dollars a year}]
+\addplot[main,very thick,domain=36:415]{45000/x+2*x};\addplot[other,domain=36:415]{45000/x};\addplot[other,black!60,domain=0:415]{2*x};
+\addplot[helper]coordinates{(150,0)(150,600)};\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(150,600)};
+\node[fill=white,inner sep=1.5pt]at(axis cs:235,840){\small total};\node[fill=white,inner sep=1.5pt]at(axis cs:345,480){\small storage};\node[fill=white,inner sep=1.5pt]at(axis cs:350,275){\small deliveries};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the profit is the gap between $R$ and $C$. It is widest where the slopes are equal. Right: the cost of storage and deliveries for Example~\ref{ex:78order}.}\label{fig:78eco}
+\end{figure}
+
+\begin{example}{Bicycle helmets}\label{ex:78order}
+A shop sells 900 helmets a year. A delivery costs 50 dollars, and storing a helmet for a year costs 4 dollars. How many should it order at a time? What does it lose with boxes of 200?
+
+\solution
+\step{Best size} $Q^*=\sqrt{\frac{2\cdot900\cdot50}4}=\sqrt{22{,}500}=150$. That is 6 orders a year, with the cost $300+300=600$ dollars.
+
+\step{Boxes of 200} $\frac{45{,}000}{200}+2\cdot200=225+400=625$ dollars, only 4.2\% more for an order that is a third too large.
+\end{example}
+
+The reason for the flat bottom is this. Where $f'(c)=0$, the linear part of the change is gone, and by Theorem~\ref{thm:78error} the loss is at most $\frac M2(x-c)^2$. So in practice it is enough to get close to the optimum, and round numbers are fine.
+
+What about the can? The metal of lid and bottom may have to be thicker than the side, say $k$ times as thick. Then the amount of metal is proportional to $2\pi r^2k+2\pi rh$. The calculation of Example~\ref{ex:78can} gives $r^3=\frac V{2\pi k}$ and $h=2kr$. So the best can is $k$ times as high as it is wide. The can with $r=3.65$~cm and $h\approx10.2$~cm is the best one if its ends are 1.4 times as thick as its side.
+
+\quickq{A factory makes 500 lamps a week. At this number the marginal revenue is 12 dollars and the marginal cost 9 dollars. Should it make a few more or a few fewer? What does one more lamp a week bring, about?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+optimization & One variable, $f'=0$, then prove it is the best: $f'$ changes its sign only once, or $f''>0$ everywhere (minimum).\\[2pt]
+closed interval & Compare $f$ at the critical points and at both ends.\\[2pt]
+linear approximation & $f(x)\approx f(a)+f'(a)(x-a)$, with an error of at most $\frac M2(x-a)^2$ if $|f''|\le M$. For $y=cx^n$: $\ \frac{dy}y=n\frac{dx}x$.\\[3pt]
+Newton's method & $x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$. Near a root with $f'(r)\ne0$ the error is roughly squared in each step.\\[3pt]
+L'H\^opital's rule & For $\frac00$ and $\frac\infty\infty$: $\lim\frac fg=\lim\frac{f'}{g'}$ if the right side exists. Rewrite the other forms first.\\[3pt]
+economics & Largest profit: $R'=C'$. Best order size $\sqrt{2DK/H}$. Minima are flat.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find the maximum and the minimum on the given interval.
+\begin{rowparts}\item $x^3-12x+5$, $[0,3]$ \item $x+\frac4x$, $[1,8]$ \item $xe^{-x}$, $[0,3]$ \item $|x^2-4|$, $[-1,3]$\end{rowparts}\end{problem}
+
+\begin{problem}Estimate with a linear approximation, without a calculator. Then compare with the true value.
+\begin{rowparts}\item $\sqrt{98}$ \item $e^{0.03}$ \item $\frac1{1.02^2}$ \item $\ln0.97$ \item $\sqrt[3]{8.1}$\end{rowparts}\end{problem}
+
+\begin{problem}The edge of a cube is measured as 12.0~cm, with an error of up to 0.1~cm. Use differentials to find the possible error of its surface and of its volume, in cm$^2$ or cm$^3$ and in percent.\end{problem}
+
+\begin{problem}Do two steps of Newton's method for $x^3=20$ from $x_0=3$. Between which two numbers with three decimals does the root lie?\end{problem}
+
+\begin{problem}Find the limits.
+\begin{rowparts}\item $\lim\limits_{x\to0}\frac{e^{3x}-1}{\sin x}$ \item $\lim\limits_{x\to1}\frac{\ln x}{x-1}$ \item $\lim\limits_{x\to\infty}\frac{x^2}{e^x}$ \item $\lim\limits_{x\to0}\frac{x-\sin x}{x^3}$\end{rowparts}\end{problem}
+
+\begin{problem}Producing $q$ chairs costs $C(q)=200+5q+0.02q^2$ dollars.
+\begin{parts}\item Find the marginal cost at $q=100$, and compare it with the exact cost of the 101st chair. \item For which $q$ is the average cost $\frac{C(q)}q$ smallest? Compare it there with the marginal cost.\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If a differentiable function on $[a,b]$ has its maximum at $c$, then $f'(c)=0$. \item If $f''>0$ everywhere, every linear approximation (away from $a$) is too small. \item If $\frac{f'}{g'}$ has no limit, then $\frac fg$ has no limit. \item If $f(x_n)=0$, Newton's method stays at $x_n$, provided that $f'(x_n)\ne0$. \item If the marginal revenue is larger than the marginal cost, producing a little more raises the profit.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A rectangular pen of 500~m$^2$ is divided into two parts by a fence parallel to one of its sides. The outer fence costs 20 dollars per meter and the inner one 10 dollars per meter. Which dimensions are cheapest, and what does the fence cost?\end{problem}
+
+\begin{problem}Two variations of the can.
+\begin{parts}\item A cup is a cylinder with a bottom and no lid. Show that it needs the least material if $h=r$. How large are they for 250~cm$^3$? Give a reason why real cups don't look like this. \item For a closed can, lid and bottom are cut from square pieces with the side $2r$, and the corners are thrown away. Which ratio of height to diameter needs the least metal now, counting the waste?\end{parts}\end{problem}
+
+\begin{problem}A poster needs a printed area of 240~cm$^2$. The margins are 1.5~cm at the left and the right, and 2.5~cm at the top and the bottom. Which size of the whole poster needs the least paper?\end{problem}
+
+\begin{problem}The load that a wooden beam with a rectangular cross section can carry is proportional to $bh^2$, where $b$ is its width and $h$ its height. Find the strongest beam that can be cut from a round log with a diameter of 30~cm. How much more does it carry than a beam with a square cross section from the same log?\end{problem}
+
+\begin{problem}The lower edge of a painting is 0.4~m above your eyes and the upper edge 2.5~m above your eyes. You stand at the distance $x$ from the wall and see the painting under the angle $\theta=\arctan\frac{2.5}x-\arctan\frac{0.4}x$. From which distance is the angle largest, and how large is it? (Volume~4, Chapter~1 found such a place with a circle.)\end{problem}
+
+\begin{problem}A cargo ship at the speed $v$ (in knots, nautical miles per hour) uses $10+0.005v^3$ tonnes of fuel per day. The first part is for light, cooling and other machines.
+\begin{parts}\item Find the fuel per nautical mile as a function of $v$. \item At which speed is it smallest? \item How much more fuel per mile does the ship need at 14 knots? Why do ships still often go faster than the speed in (b)?\end{parts}\end{problem}
+
+\begin{problem}A wooden ball with the radius 1~dm and the density 0.6 times that of water floats. By Volume~5, Chapter~9 the part under water has 60\% of its volume. A ball of radius 1 that is under water up to the depth $x$ has the volume $\frac\pi3x^2(3-x)$ below the surface.
+\begin{parts}\item Show that $x^3-3x^2+2.4=0$. \item Solve the equation with Newton's method to four decimals, from $x_0=1$. \item The equation has two more roots. Show where they lie, and why they don't matter here.\end{parts}\end{problem}
+
+\begin{problem}When a liquid flows smoothly through a narrow tube, the flow for a given pressure is proportional to $r^4$, where $r$ is the radius of the tube.
+\begin{parts}\item A deposit makes the tube 5\% narrower. By how many percent does the flow fall? Use a differential, and compare with the exact value. \item Which narrowing halves the flow, by the linear estimate and exactly? \item Why does the linear estimate give too large a loss?\end{parts}\end{problem}
+
+\begin{problem}Find the limits.
+\begin{rowparts}\item $\lim\limits_{x\to0^+}\sqrt x\,\ln x$ \item $\lim\limits_{x\to0}\left(\frac1x-\frac1{e^x-1}\right)$ \item $\lim\limits_{x\to\infty}\left(1+\frac2x\right)^{3x}$ \item $\lim\limits_{x\to\infty}x^{1/x}$\end{rowparts}
+With (d) you can answer the question about $n^{1/n}$ in Volume~3, Chapter~5.\end{problem}
+
+\begin{problem}A small cinema has 300 seats. At a ticket price of 10 dollars 200 people come, and each dollar less brings 25 more.
+\begin{parts}\item Which price gives the largest revenue from tickets? \item Each visitor also brings a profit of 2 dollars on snacks. Which price is best now? \item And if the profit on snacks is 8 dollars per visitor? Watch the number of seats.\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Measure at least three cans at home (food, drinks, paint), height $h$ and diameter $2r$.
+\begin{parts}\item Calculate the ratio $\frac h{2r}$ for each. \item Show that a can with $h=2kr$ needs $\frac{1+2k}{3k^{2/3}}$ times the metal of the best can with the same volume, if the metal has the same thickness everywhere. How much is wasted by your cans? \item Which other reasons can you find for their shapes?\end{parts}\end{problem}
+
+\begin{problem}The equation $x^3-x=0$ has the roots $-1$, 0 and 1. Which one does Newton's method find?
+\begin{parts}\item Show that $x_{n+1}=\frac{2x_n^3}{3x_n^2-1}$. \item With a program or a spreadsheet try the starts 0.4, 0.44, 0.45, 0.46, 0.47 and 0.5. \item Show that $x_0=\frac1{\sqrt5}$ leads to $-x_0$ and back. For which start value between 0 and 1 is there no first step? \item Try many starts between 0.447 and 0.466. What do you see? Why is it hard to predict the result there?\end{parts}
+The complicated pattern of the starts is studied in Volume~35.\end{problem}
+
+\begin{problem}Let $Q=sQ^*$, where $Q^*$ is the best order size.
+\begin{parts}\item Show that $\frac{T(Q)}{T(Q^*)}=\frac12\left(s+\frac1s\right)$. \item Which orders cost at most 2\% more than the best one? \item A shop estimates its yearly sales $D$ and is wrong by a factor of 2. How much does this cost? \item Explain in two sentences to a shop owner what follows from this.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(An inequality with many uses.)
+\begin{parts}\item Show that $\ln x\le x-1$ for all $x>0$, with equality only for $x=1$. \item Let $p_1,\dots,p_n$ and $q_1,\dots,q_n$ be positive with $\sum p_i=\sum q_i=1$. Show that $\sum p_i\ln\frac{p_i}{q_i}\ge0$. When are the two sides equal?\end{parts}
+The sum in (b) measures how different two distributions are, and Volume~16, Chapter~14 uses it.\end{starproblem}
+
+\begin{starproblem}(Dividing without division.) Let $a>0$.
+\begin{parts}\item Show that Newton's method for $f(x)=\frac1x-a$ is $x_{n+1}=x_n(2-ax_n)$. It finds $\frac1a$ with multiplications and subtractions alone. \item Let $e_n=1-ax_n$ be the relative error. Show that $e_{n+1}=e_n^2$. For which $x_0$ does the method find $\frac1a$? \item Find $\frac17$ from $x_0=0.1$. After how many steps is the relative error below $10^{-16}$?\end{parts}\end{starproblem}
+
+\begin{starproblem}(A case in which Newton's method can't fail.) Let $f'>0$ and $f''>0$ on an open interval $I$, and let $r$ in $I$ be a root of $f$.
+\begin{parts}\item Show that the graph lies above each of its tangents. \item Let $x_0$ be in $I$ with $x_0>r$. Show that $r<x_{n+1}<x_n$ for all $n$. \item Conclude that $x_n\to r$. (A decreasing sequence that stays above a number has a limit. Volume~21, Chapter~2 proves this.) \item Show that for $x^k=a$ with $a>0$ and a whole number $k\ge2$ every start $x_0>0$ works.\end{parts}\end{starproblem}
+
+\begin{starproblem}(Newton's method at a double root.) Let $f$ have a continuous second derivative near $r$, with $f(r)=f'(r)=0$ and $f''(r)\ne0$.
+\begin{parts}\item Show with L'H\^opital's rule that $\displaystyle\lim_{x\to r}\frac{f(x)}{(x-r)f'(x)}=\frac12$. \item Conclude that close to $r$ each Newton step only about halves the error. \item Take steps of double length, $x_{n+1}=x_n-2\frac{f(x_n)}{f'(x_n)}$. What happens to the error now? Do three steps with each method for $x^3-3x+2=(x-1)^2(x+2)$ from $x_0=2$. \item How can you see from the numbers $x_n$ alone that a root is probably double?\end{parts}\end{starproblem}
+
+\begin{starproblem}Two corridors with the widths $a$ and $b$ meet at a right angle. A ladder is carried around the corner, held level.
+\begin{parts}\item Let a straight line touch the inner corner and end at the two outer walls, and let $\theta$ be its angle with the outer wall of the corridor with the width $a$. Show that it has the length $L(\theta)=\frac a{\sin\theta}+\frac b{\cos\theta}$. \item Find the smallest value of $L$ for $0<\theta<90\dg$. \item Why is this \emph{smallest} length the \emph{longest} ladder that fits around the corner? How long is it for $a=1.2$~m and $b=1.8$~m? \item Compare the result with the astroid in Problem~22 of Chapter~5, and explain.\end{parts}\end{starproblem}
+\countproblems

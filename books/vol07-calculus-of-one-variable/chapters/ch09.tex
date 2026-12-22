@@ -1,0 +1,517 @@
+\chapter{The Integral}
+
+\begin{opening}
+Your speedometer works but your odometer is broken. How far did you drive?
+\end{opening}
+
+\bigpicture
+
+Write down the speed every few seconds. During a short time the speed hardly changes, so speed times time is nearly the distance of that stretch. Add up all the stretches. If you read the speedometer more often, the result gets better, and the sums approach one number. That number is the distance.
+
+In the graph of the speed each product is the area of a thin rectangle, and the sum is the area of a staircase. As the steps get finer, the staircase turns into the region under the curve. So the distance is an \emph{area}, and both are the same limit of sums. This limit is called the \emph{integral}.
+
+Nothing here depends on cars. Whenever a total is made of small pieces ``rate times width'', it is an integral: flow times time gives water, power times time gives energy, height times width gives area. This chapter defines the integral, calculates the first ones directly from sums, and shows how large the error is if you stop early. Chapter~10 then finds a shortcut that makes most of these sums unnecessary.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=0.115cm,y=0.092cm]
+\foreach\k/\n/\w in{0/6/5,1/24/1.25}{\begin{scope}[xshift=\k*50mm]
+\pgfmathtruncatemacro{\m}{\n-1}
+\foreach\i in{0,...,\m}{\pgfmathsetmacro{\l}{\i*\w}\pgfmathsetmacro{\r}{\l+\w}\pgfmathsetmacro{\a}{1.8*\l-0.03*\l*\l}\pgfmathsetmacro{\b}{1.8*\r-0.03*\r*\r}
+\draw[black!45,line width=0.3pt,fill=mbmid!75](\l,0)rectangle(\r,\a);\draw[black!45,line width=0.3pt,fill=mbtint](\l,\a)rectangle(\r,\b);}
+\draw[main,line width=1.1pt]plot[domain=0:30,samples=40](\x,{1.8*\x-0.03*\x*\x});
+\draw[-latex](0,0)--(34,0)node[anchor=west]{$t$};\draw[-latex](0,0)--(0,33)node[anchor=south]{$v$};\end{scope}}
+\begin{scope}[xshift=100mm]
+\fill[mbmid!75]plot[domain=0:30,samples=40](\x,{1.8*\x-0.03*\x*\x})--(30,0)--cycle;\draw[main](30,0)--(30,27);
+\draw[main,line width=1.1pt]plot[domain=0:30,samples=40](\x,{1.8*\x-0.03*\x*\x});
+\draw[-latex](0,0)--(34,0)node[anchor=west]{$t$};\draw[-latex](0,0)--(0,33)node[anchor=south]{$v$};\end{scope}
+\foreach\k/\a/\b/\c in{0/{7 readings}/{between 468 and}/{604 m (Section 9.1)},1/{25 readings}/{between 522 and}/{557 m (every 1.25 s)},2/{the limit}/{exactly 540 m}/{(Sections 9.3 and 9.4)}}{
+\node[anchor=north,align=center]at($(15,-2)+(\k*50mm,0)$){\textbf{\a}\\\b\\\c};}
+\draw[maparrow](38.5,14)--(42,14);\draw[maparrow]($(38.5,14)+(50mm,0)$)--($(42,14)+(50mm,0)$);
+\end{tikzpicture}
+\caption{A car joins a highway. The speed $v$ grows for 30 seconds. Dark: distance covered at least. Dark and light together: at most. With more readings the two come together.}\label{fig:79map}
+\end{figure}
+
+\section{Distance from speed}
+
+\keyidea{Cut the time into short pieces, multiply each piece by a speed that occurs in it, and add. Where the speed only grows or only falls, the smallest and the largest speed of each piece give safe bounds.}
+
+A car speeds up on the ramp of a highway. A passenger reads the speedometer every 5 seconds. The speed doesn't fall during these 30 seconds.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+$t$ (s) & 0 & 5 & 10 & 15 & 20 & 25 & 30\\\midrule
+$v$ (m/s) & 0 & 8.25 & 15 & 20.25 & 24 & 26.25 & 27\\\bottomrule
+\end{tabular}
+\caption{Readings on the ramp. The last speed is about 97~km/h.}\label{tab:79ramp}
+\end{table}
+
+\begin{example}{How long is the ramp?}\label{ex:79ramp}
+Between which bounds does the distance lie? How often must the passenger read to know it within 10~m?
+
+\solution
+\step{Two sums} In each piece the car is at least as fast as at its beginning, and never faster than at its end. So the distance in meters is at least the first sum and at most the second:
+\begin{align*}
+5\,(0+8.25+15+20.25+24+26.25)&=468.75,\\
+5\,(8.25+15+20.25+24+26.25+27)&=603.75.
+\end{align*}
+
+\step{Look at the gap} The two sums share all numbers except 0 and 27. So the gap is $5\cdot(27-0)=135$~m. With pieces of the length $\Delta t$ it is $27\,\Delta t$. For a gap of 10~m we need $\Delta t\le\frac{10}{27}\approx0.37$~s, about three readings a second.
+\end{example}
+
+If the speed sometimes grows and sometimes falls, cut the trip where it turns, and treat each part alone. If you have no idea what happens between two readings, no sum gives you a guarantee. You can only expect a good result.
+
+The same calculation answers many other questions. The unit of the total is the product of the two units.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}llll@{}}\toprule
+Rate or height & Small width & Total & Unit\\\midrule
+speed & time & distance & m/s $\cdot$ s $=$ m\\
+flow of water & time & volume & L/min $\cdot$ min $=$ L\\
+electric power & time & energy & kW $\cdot$ h $=$ kWh\\
+force & distance & work & N $\cdot$ m $=$ J\\
+height of a curve & width & area & m $\cdot$ m $=$ m$^2$\\\bottomrule
+\end{tabular}
+\caption{Totals that are a rate times a width.}\label{tab:79totals}
+\end{table}
+
+\quickq{A tap is slowly closed. At the times 0, 1, 2, 3, 4 minutes the flow is 12, 10, 7, 3, 0 liters per minute. Give bounds for the volume of the water.}
+
+\section{Sums of rectangles}
+
+\keyidea{A Riemann sum replaces a curve by $n$ steps of equal width. In each strip you may take the height at the left end, at the right end, in the middle, or anywhere else.}
+
+\begin{definition}{Riemann sum}
+Let $f$ be defined on $[a,b]$, where $a<b$. Cut $[a,b]$ into $n$ strips of the width $\Delta x=\frac{b-a}n$, with the cuts at $x_i=a+i\,\Delta x$ for $i=0,1,\dots,n$. In each strip $[x_{i-1},x_i]$ choose a point $x_i^*$. Then
+\[S_n=f(x_1^*)\,\Delta x+f(x_2^*)\,\Delta x+\dots+f(x_n^*)\,\Delta x=\sum_{i=1}^nf(x_i^*)\,\Delta x\]
+is a \term{Riemann sum} of $f$ on $[a,b]$. With $x_i^*=x_{i-1}$ it is the \term{left sum} $L_n$, with $x_i^*=x_i$ the \term{right sum} $R_n$, and with $x_i^*=\frac{x_{i-1}+x_i}2$ the \term{midpoint sum} $M_n$.
+\end{definition}
+
+The name honors Bernhard Riemann. The sign $\sum$ is explained in Volume~3, Chapter~10. A negative value $f(x_i^*)$ gives a negative term, because $\Delta x$ is positive. For now look at positive functions.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=3.4cm,y=3.0cm]
+\foreach\k/\t/\s in{0/{left, $L_4$}/0,1/{right, $R_4$}/1,2/{middle, $M_4$}/0.5}{\begin{scope}[xshift=\k*51mm]
+\foreach\i in{0,1,2,3}{\draw[black!55,line width=0.4pt,fill=mbmid!60]({\i/4},0)rectangle({(\i+1)/4},{((\i+\s)/4)^2});}
+\draw[main,line width=1.1pt]plot[domain=0:1.04,samples=40](\x,{\x*\x});
+\foreach\i in{0,1,2,3}{\fill[mbblue]({(\i+\s)/4},{((\i+\s)/4)^2})circle(1.7pt);}
+\draw[-latex](0,0)--(1.18,0)node[anchor=west]{$x$};\draw[-latex](0,0)--(0,1.15)node[anchor=south]{$y$};
+\draw(-0.02,1)--(0.02,1);\node[anchor=east]at(-0.02,1){1};
+\foreach\x/\l in{0.25/{\frac14},0.5/{\frac12},0.75/{\frac34},1/1}\node[anchor=base]at(\x,-0.14){$\l$};
+\node[anchor=north]at(0.55,-0.24){\t};\end{scope}}
+\end{tikzpicture}
+\caption{Three Riemann sums for $f(x)=x^2$ on $[0,1]$ with $n=4$. The dots show where the height is taken.}\label{fig:79three}
+\end{figure}
+
+\begin{example}{Four strips under a parabola}\label{ex:79four}
+Calculate $L_4$, $R_4$ and $M_4$ for $f(x)=x^2$ on $[0,1]$.
+
+\solution
+\step{Strips} $\Delta x=\frac14$, and the cuts are $0,\frac14,\frac12,\frac34,1$.
+
+\step{Left} $L_4=\frac14\left(0+\frac1{16}+\frac4{16}+\frac9{16}\right)=\frac{14}{64}\approx0.219$.
+
+\step{Right} $R_4=\frac14\left(\frac1{16}+\frac4{16}+\frac9{16}+1\right)=\frac{30}{64}\approx0.469$.
+
+\step{Middle} The middles are $\frac18,\frac38,\frac58,\frac78$. $M_4=\frac14\cdot\frac{1+9+25+49}{64}=\frac{84}{256}\approx0.328$.
+\end{example}
+
+A computer does the same for more strips.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}rlll@{}}\toprule
+$n$ & $L_n$ & $R_n$ & $M_n$\\\midrule
+4 & 0.21875 & 0.46875 & 0.328125\\
+10 & 0.285 & 0.385 & 0.3325\\
+100 & 0.32835 & 0.33835 & 0.333325\\
+1{,}000 & 0.3328335 & 0.3338335 & 0.33333325\\\bottomrule
+\end{tabular}
+\caption{Riemann sums for $x^2$ on $[0,1]$. All three columns head for the same number.}\label{tab:79sums}
+\end{table}
+
+They seem to approach $\frac13$. The next section shows that they do. The middle does much better than the ends, because in each strip it is a little too low on one side and too high on the other.
+
+\quickq{Calculate $L_4$ and $R_4$ for $f(x)=\frac1x$ on $[1,3]$. Which one is too large, and why?}
+
+\section{The definite integral}
+
+\keyidea{The integral $\int_a^bf(x)\,dx$ is the number that all Riemann sums approach as the strips get thinner. Area above the $x$-axis counts as positive, area below as negative.}
+
+\begin{definition}{Definite integral}\label{def:79int}\index{integral!definite}
+Let $f$ be defined on $[a,b]$, where $a<b$. If there is one number $I$ that the Riemann sums $S_n$ approach as $n\to\infty$, however the points $x_i^*$ are chosen, then $f$ is \term[integrable function]{integrable} on $[a,b]$. The number $I$ is the \term{definite integral} of $f$ from $a$ to $b$, written
+\[\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*)\,\Delta x.\]
+In the language of Chapter~2: for every $\varepsilon>0$ there is an $N$ such that $|S_n-I|<\varepsilon$ for all $n>N$ and \emph{all} choices of the points.
+\end{definition}
+
+The sign $\int$ is a long letter S for ``sum''. It was introduced by Leibniz. The numbers $a$ and $b$ are the \term[limits of integration]{limits of integration}, $f(x)$ is the \term{integrand}, and $dx$ reminds you of the width $\Delta x$ and names the variable. The integral is a number. It doesn't depend on $x$, so you may use any letter: $\int_0^1x^2\,dx=\int_0^1t^2\,dt$.
+
+\begin{theorem}{Which functions have an integral}\label{thm:79which}\index{integrable function}
+On a closed interval $[a,b]$ a function is integrable
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item if it is continuous there, or
+\item if it is bounded (its values stay between two fixed numbers) and has only finitely many breaks, or
+\item if it only rises or only falls.
+\end{itemize}
+\end{theorem}
+
+In a very thin strip a continuous function hardly changes. So it doesn't matter much where you take the height, and different sums nearly agree. Volume~21, Chapter~7 turns this into a proof. The third case is short, and we prove it in Section~9.6. Not every function has an integral. Let $f(x)=1$ if $x$ is a fraction and $f(x)=0$ otherwise. Every strip contains both kinds of numbers, so on $[0,1]$ you can make every $S_n$ equal to 1 or equal to 0.
+
+If you already know that $f$ is integrable, one convenient choice of the points is enough to find the number.
+
+\begin{example}{The area under a parabola}\label{ex:79par}
+Find $\displaystyle\int_0^bx^2\,dx$ for $b>0$.
+
+\solution
+\step{Set up the right sum} $\Delta x=\frac bn$ and $x_i=\frac{ib}n$. So
+\[R_n=\sum_{i=1}^n\left(\frac{ib}n\right)^2\frac bn=\frac{b^3}{n^3}\left(1^2+2^2+\dots+n^2\right).\]
+
+\step{Use the formula for the squares} By Volume~3, Chapter~10 the bracket is $\frac{n(n+1)(2n+1)}6$. So
+\[R_n=\frac{b^3}6\cdot\frac{n+1}n\cdot\frac{2n+1}n=\frac{b^3}6\left(1+\frac1n\right)\left(2+\frac1n\right).\]
+
+\step{Take the limit} $\displaystyle\int_0^bx^2\,dx=\frac{b^3}6\cdot1\cdot2=\frac{b^3}3$.
+
+\checkit For $b=1$ this is $\frac13$, as Table~\ref{tab:79sums} suggested. Also, $\frac{b^3}3$ is a third of the box with the sides $b$ and $b^2$ around the region.
+\end{example}
+
+With $1+2+\dots+n=\frac{n(n+1)}2$ you find in the same way $R_n=\frac{b^2}2\left(1+\frac1n\right)$ for $f(x)=x$, and $\int_0^bx\,dx=\frac{b^2}2$. This is the area of a triangle. The new definition agrees with the old formula.
+
+In fact, what \emph{is} the area of a region with a curved edge? Before now we had no definition, only a feeling. From here on, for an integrable $f\ge0$, the area under the graph \emph{is} the integral.\index{area!under a curve}
+
+\begin{property}{Signed area}\index{signed area}
+Let $f$ be integrable on $[a,b]$. Let $A_+$ be the area between the graph and the $x$-axis where $f\ge0$, and $A_-$ the area where $f\le0$, both counted as positive numbers. Then
+\[\int_a^bf(x)\,dx=A_+-A_-.\]
+\end{property}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[x=1.25cm,y=1cm]
+\fill[mbmid!65]plot[domain=0.25:1.6,samples=40](\x,{1.45*sin(180*(1.6-\x)/2.1)+0.1*(\x-1.6)*(\x-3.7)})--(0.25,0)--cycle;\fill[black!14]plot[domain=1.6:3.7,samples=40](\x,{1.45*sin(180*(1.6-\x)/2.1)+0.1*(\x-1.6)*(\x-3.7)})--cycle;\fill[mbmid!65](3.7,0)--plot[domain=3.7:4.5,samples=30](\x,{1.45*sin(180*(1.6-\x)/2.1)+0.1*(\x-1.6)*(\x-3.7)})--(4.5,0)--cycle;
+\draw[main]plot[domain=0.25:4.5,samples=90](\x,{1.45*sin(180*(1.6-\x)/2.1)+0.1*(\x-1.6)*(\x-3.7)});
+\draw[-latex](-0.1,0)--(5.0,0)node[anchor=west]{$x$};\draw[-latex](0,-1.9)--(0,2.6)node[anchor=south]{$y$};
+\draw(0.25,0.07)--(0.25,-0.07)(4.5,0.07)--(4.5,-0.07);\node[anchor=north]at(0.25,-0.07){$a$};\node[anchor=north]at(4.5,-0.07){$b$};
+\node at(0.85,0.55){$+$};\node at(2.75,-0.7){$-$};\node at(4.27,0.5){$+$};
+\end{scope}
+\begin{scope}[xshift=88mm,x=0.95cm,y=0.75cm]
+\fill[black!14](0,0)--(0,-2)--(2,0)--cycle;\fill[mbmid!65](2,0)--(5,3)--(5,0)--cycle;
+\draw[main](0,-2)--(5,3);\draw[helper](5,0)--(5,3);
+\draw[-latex](-0.1,0)--(5.7,0)node[anchor=west]{$x$};\draw[-latex](0,-2.4)--(0,3.4)node[anchor=south]{$y$};
+\node[anchor=north]at(5,-0.05){5};\node[anchor=north west]at(2,-0.05){2};\node[anchor=east]at(0,-2){$-2$};
+\node at(0.62,-0.62){2};\node at(4.0,0.85){4.5};\node[anchor=east]at(3.7,2.1){$y=x-2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the integral adds the areas marked $+$ and subtracts the one marked $-$. Right: $\int_0^5(x-2)\,dx=4.5-2=2.5$.}\label{fig:79signed}
+\end{figure}
+
+For a velocity this is what you want. A negative velocity means driving back, and the integral gives the change of the position.
+
+If the region has a simple shape, you don't need sums. The graph of $\sqrt{4-x^2}$ on $[-2,2]$ is a half circle with the radius 2, so $\int_{-2}^2\sqrt{4-x^2}\,dx=2\pi$.
+
+\begin{mistake}
+``The integral is the area.'' Only if $f\ge0$. The two halves of a sine wave cancel, so $\int_0^{2\pi}\sin x\,dx=0$, although the curve and the axis enclose a real region. For the total area, integrate $|f(x)|$: find where $f$ changes its sign, and add the sizes of the parts.
+\end{mistake}
+
+\quickq{Sketch $y=4-x$ and find $\displaystyle\int_0^6(4-x)\,dx$ from triangles.}
+
+\section{Rules for integrals}
+
+\keyidea{Integrals of sums split, constant factors come out, intervals can be joined, and a larger function has a larger integral. With these rules a few known integrals give many others.}
+
+First two agreements, so that every pair of limits has a meaning:
+\[\int_a^af(x)\,dx=0\qquad\text{and}\qquad\int_b^af(x)\,dx=-\int_a^bf(x)\,dx\quad(a<b).\]
+Going backward, the width of each step is negative.
+
+Symmetry often saves a calculation (Figure~\ref{fig:79sym}).
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[x=1.15cm,y=0.8cm]
+\fill[mbmid!65]plot[domain=-1.7:1.7,samples=50](\x,{0.35+0.62*\x*\x-0.04*\x*\x*\x*\x})--(1.7,0)--(-1.7,0)--cycle;
+\draw[main]plot[domain=-2:2,samples=50](\x,{0.35+0.62*\x*\x-0.04*\x*\x*\x*\x});
+\draw[-latex](-2.4,0)--(2.5,0)node[anchor=west]{$x$};\draw[-latex](0,-0.3)--(0,2.9)node[anchor=south]{$y$};
+\node[anchor=north]at(-1.7,-0.02){$-c$};\node[anchor=north]at(1.7,-0.05){$c$};
+\node[anchor=north,align=center]at(0,-0.75){even: $\int_{-c}^cf(x)\,dx=2\int_0^cf(x)\,dx$};
+\end{scope}
+\begin{scope}[xshift=78mm,yshift=11mm,x=1.15cm,y=0.8cm]
+\fill[mbmid!65](0,0)--plot[domain=0:1.7,samples=40](\x,{1.35*\x-0.3*\x*\x*\x})--(1.7,0)--cycle;\fill[black!14](0,0)--plot[domain=0:-1.7,samples=40](\x,{1.35*\x-0.3*\x*\x*\x})--(-1.7,0)--cycle;
+\draw[main]plot[domain=-1.95:1.95,samples=60](\x,{1.35*\x-0.3*\x*\x*\x});
+\draw[-latex](-2.4,0)--(2.5,0)node[anchor=west]{$x$};\draw[-latex](0,-1.45)--(0,1.65)node[anchor=south]{$y$};
+\node[anchor=south]at(-1.7,0.02){$-c$};\node[anchor=north]at(1.7,-0.05){$c$};\node at(1.1,0.5){$+$};\node at(-1.1,-0.5){$-$};
+\node[anchor=north,align=center]at(0,-2.1){odd: $\int_{-c}^cf(x)\,dx=0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Even functions such as $x^2$ or $\cos x$ count twice, and odd ones such as $x$ or $\sin x$ cancel.}\label{fig:79sym}\index{even function!integral}\index{odd function!integral}
+\end{figure}
+
+\begin{theorem}{Rules for integrals}\label{thm:79rules}\index{integral!rules}
+Let $f$ and $g$ be integrable on an interval that contains $a$, $b$ and $c$, and let $k$ be a number. Then
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item \textbf{Sums}: $\displaystyle\int_a^b\bigl(f(x)+g(x)\bigr)dx=\int_a^bf(x)\,dx+\int_a^bg(x)\,dx$.
+\item \textbf{Constant factors}: $\displaystyle\int_a^bk\,f(x)\,dx=k\int_a^bf(x)\,dx$.
+\item \textbf{Joining}: $\displaystyle\int_a^bf(x)\,dx+\int_b^cf(x)\,dx=\int_a^cf(x)\,dx$, in whatever order $a,b,c$ lie.
+\item \textbf{Comparing}: if $a\le b$ and $f(x)\le g(x)$ on $[a,b]$, then $\displaystyle\int_a^bf(x)\,dx\le\int_a^bg(x)\,dx$. In particular, if $m\le f(x)\le M$ on $[a,b]$, then
+\[m(b-a)\le\int_a^bf(x)\,dx\le M(b-a).\]
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Riemann sums have these properties, and limits keep them. For the same points, $\sum\bigl(f(x_i^*)+g(x_i^*)\bigr)\Delta x$ is the sum of the two single sums, and a common factor $k$ comes out. If $f\le g$, every term on the left is at most the one on the right. The bounds with $m$ and $M$ are the areas of two rectangles.
+
+For joining with $a<b<c$, two regions side by side make one region. In a Riemann sum on $[a,c]$ at most one strip has $b$ inside. Its term goes to 0 with $\Delta x$, so it does no harm (Volume~21 has the details). The other orders follow with $\int_b^a=-\int_a^b$.
+\end{proof}
+
+There is no such rule for products. $\int_0^1x\cdot x\,dx=\frac13$, but $\int_0^1x\,dx\cdot\int_0^1x\,dx=\frac14$.
+
+Joining turns integrals from 0 to $b$ into integrals from $a$ to $b$, since $\int_a^b=\int_0^b-\int_0^a$. For negative numbers use the symmetry of the graphs (Figure~\ref{fig:79sym}). The result is the same formula for all $a$ and $b$.
+
+\begin{property}{Three integrals to start with}\label{prop:79first}
+For all numbers $a$, $b$ and $c$,
+\[\int_a^bc\,dx=c\,(b-a),\qquad\int_a^bx\,dx=\frac{b^2-a^2}2,\qquad\int_a^bx^2\,dx=\frac{b^3-a^3}3.\]
+\end{property}
+
+\begin{example}{The length of the ramp, exactly}\label{ex:79exact}
+The readings in Table~\ref{tab:79ramp} belong to $v(t)=1.8t-0.03t^2$ (in m/s). How far did the car go in the 30 seconds? How far in the last 10 of them?
+
+\solution
+\step{Split the integral} $\displaystyle\int_0^{30}(1.8t-0.03t^2)\,dt=1.8\int_0^{30}t\,dt-0.03\int_0^{30}t^2\,dt$.
+
+\step{Put in the known integrals} $1.8\cdot\frac{30^2}2-0.03\cdot\frac{30^3}3=810-270=540$~m.
+
+\step{Last 10 seconds} $1.8\cdot\frac{30^2-20^2}2-0.03\cdot\frac{30^3-20^3}3=450-190=260$~m.
+
+\checkit 540 lies between the bounds 468.75 and 603.75 of Example~\ref{ex:79ramp}. In the last 10 seconds the speed was between 24 and 27~m/s, so the distance must be between 240 and 270~m.
+\end{example}
+
+The comparing rule helps even where you can't find an integral. Replace the function by simpler ones above and below it.
+
+\begin{example}{Bounds without a sum}\label{ex:79cos}
+Show that $\displaystyle\frac56\le\int_0^1\cos x\,dx\le1$.
+
+\solution
+\step{Above} $\cos x\le1$, and $\int_0^11\,dx=1$.
+
+\step{Below} $1-\cos x=2\sin^2\frac x2\le2\left(\frac x2\right)^2=\frac{x^2}2$, because $|\sin u|\le|u|$ (Chapter~1). So $\cos x\ge1-\frac{x^2}2$.
+
+\step{Integrate the lower function} $\int_0^1\left(1-\frac{x^2}2\right)dx=1-\frac16=\frac56\approx0.833$. (The true value is about 0.841.)
+\end{example}
+
+\quickq{Let $\int_0^3f(x)\,dx=5$ and $\int_0^7f(x)\,dx=2$. Find $\int_3^7f(x)\,dx$. Then find $\int_3^7\bigl(2f(x)+1\bigr)dx$.}
+
+\section{Average value}
+
+\keyidea{The average of a function on $[a,b]$ is its integral divided by $b-a$. It is the height of the rectangle with the same area, and a continuous function takes this value somewhere.}
+
+How do you average infinitely many values? Take $n$ of them, one from each strip, and calculate their ordinary average. Since $\frac1n=\frac{\Delta x}{b-a}$,
+\[\frac{f(x_1^*)+\dots+f(x_n^*)}n=\frac1{b-a}\sum_{i=1}^nf(x_i^*)\,\Delta x\;\to\;\frac1{b-a}\int_a^bf(x)\,dx.\]
+
+\begin{definition}{Average value}
+The \term{average value} of an integrable function $f$ on $[a,b]$, with $a<b$, is
+\[\overline f=\frac1{b-a}\int_a^bf(x)\,dx.\]
+\end{definition}
+
+For a velocity this is the old definition, distance divided by time. On the ramp it is $\frac{540}{30}=18$~m/s. It isn't the average of the first and the last speed, which is 13.5~m/s.
+
+\begin{theorem}{Mean value theorem for integrals}\label{thm:79mvt}\index{mean value theorem!for integrals}
+If $f$ is continuous on $[a,b]$, there is at least one $c$ in $[a,b]$ with
+\[f(c)=\overline f,\qquad\text{that is,}\qquad\int_a^bf(x)\,dx=f(c)\,(b-a).\]
+\end{theorem}
+\begin{proof}
+By the extreme value theorem (Chapter~2) $f$ has a minimum $m$ and a maximum $M$ on $[a,b]$. The comparing rule gives $m(b-a)\le\int_a^bf(x)\,dx\le M(b-a)$. Divide by $b-a$: the average lies between $m$ and $M$. By the intermediate value theorem $f$ takes every value between $m$ and $M$, so also this one.
+\end{proof}
+
+\begin{example}{The average temperature of a day}\label{ex:79temp}
+From 6 a.m.\ to 6 p.m.\ the temperature is $T(t)=6+3t-\frac{t^2}6$ (in $\dg$C), $t$ hours after 6 a.m. Find the average. When is it exactly this warm?
+
+\solution
+\step{Integrate} $\displaystyle\int_0^{12}\left(6+3t-\frac{t^2}6\right)dt=6\cdot12+3\cdot\frac{12^2}2-\frac16\cdot\frac{12^3}3=72+216-96=192$.
+
+\step{Divide by the length} $\overline T=\frac{192}{12}=16\dg$C.
+
+\step{Solve $T(t)=16$} $t^2-18t+60=0$ gives $t=9\pm\sqrt{21}$. Only $9-\sqrt{21}\approx4.42$ lies in $[0,12]$. This is about 10:25 a.m.
+
+\checkit The temperature runs from $6\dg$ up to $19.5\dg$ at 3 p.m.\ and back to $18\dg$. The average lies between the lowest and the highest value.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=100mm,height=56mm,xmin=0,xmax=13.2,ymin=0,ymax=23,xtick={2,4,...,12},ytick={5,10,15,20},xlabel={$t$ (h)},ylabel={$T$ ($\dg$C)},grid=none]
+\fill[mbmid!45](axis cs:0,0)rectangle(axis cs:12,16);
+\draw[other](axis cs:0,16)--(axis cs:12,16)--(axis cs:12,0);
+\addplot[main,line width=1.2pt,domain=0:12]{6+3*x-x^2/6};
+\draw[helper](axis cs:4.417,0)--(axis cs:4.417,16);
+\addplot[only marks,mark=*,mbblue]coordinates{(4.417,16)};
+\node[font=\small,anchor=south east]at(axis cs:4.3,16.2){$c\approx4.42$};\node[font=\small,anchor=north]at(axis cs:8.3,15.4){average 16};
+\end{axis}
+\end{tikzpicture}
+\caption{The rectangle with the height 16 has the same area as the region under the curve. What the curve lacks on the left it has too much on the right.}\label{fig:79avg}
+\end{figure}
+
+The theorem needs continuity. A function that is 0 on the first half of an interval and 10 on the second has the average 5, and never takes this value.
+
+\quickq{Find the average value of $x^2$ on $[0,3]$ and the point $c$ of the theorem.}
+
+\section{Estimating with error bounds}
+
+\keyidea{For a function that only rises or only falls, the integral lies between $L_n$ and $R_n$, and these differ by exactly $\frac{(b-a)\,|f(b)-f(a)|}n$. So you know in advance how many strips you need.}
+
+A function is \term[monotone function]{monotone} on $[a,b]$ if it never falls there, or never rises there.
+
+\begin{theorem}{Error bound for monotone functions}\label{thm:79err}\index{error bound!of a Riemann sum}
+If $f$ is monotone on $[a,b]$, it is integrable. For every $n$ the integral and every Riemann sum $S_n$ lie between $L_n$ and $R_n$, and
+\[\left|\int_a^bf(x)\,dx-S_n\right|\le|R_n-L_n|=\frac{(b-a)\,|f(b)-f(a)|}n.\]
+The middle $\frac{L_n+R_n}2$ is off by at most half of this.
+\end{theorem}
+\begin{proof}
+Let $f$ never fall. (Otherwise use $-f$.) In each strip $f(x_{i-1})\le f(x_i^*)\le f(x_i)$, so $L_n\le S_n\le R_n$. In the difference
+\[R_n-L_n=\bigl(f(x_1)-f(x_0)\bigr)\Delta x+\dots+\bigl(f(x_n)-f(x_{n-1})\bigr)\Delta x=\bigl(f(b)-f(a)\bigr)\Delta x\]
+all inner values cancel. In Figure~\ref{fig:79gap} the light boxes slide into one column.
+
+If you cut each strip further, left sums can only grow and right sums can only fall. So $L_n\le L_{nm}\le R_{nm}\le R_m$ for all $n$ and $m$: every left sum is at most every right sum. The real numbers have no gaps (Chapter~2), so some number $I$ lies between all left sums and all right sums. $I$ and $S_n$ are both between $L_n$ and $R_n$, whose distance goes to 0. So $S_n\to I$ for every choice of the points, and $I$ is the integral.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=1.15cm,y=0.95cm]
+\foreach\i in{0,...,5}{\pgfmathsetmacro{\a}{0.45+3.6*(\i/6)-1.2*(\i/6)^2}\pgfmathsetmacro{\b}{0.45+3.6*((\i+1)/6)-1.2*((\i+1)/6)^2}
+\draw[black!50,line width=0.4pt,fill=mbmid!75](\i,0)rectangle(\i+1,\a);\draw[black!50,line width=0.4pt,fill=mbtint](\i,\a)rectangle(\i+1,\b);
+\draw[black!50,line width=0.4pt,fill=mbtint](8,\a)rectangle(9,\b);}
+\draw[main,line width=1.1pt]plot[domain=0:6,samples=40](\x,{0.45+3.6*(\x/6)-1.2*(\x/6)^2});
+\draw[helper](6,2.85)--(8,2.85);\draw[helper](0,0.45)--(8,0.45);
+\draw[-latex](-0.2,0)--(10.2,0);
+\node[anchor=north]at(0,-0.05){$a$};\node[anchor=north]at(6,-0.05){$b$};
+\draw[latex-latex](9.25,0.45)--(9.25,2.85)node[midway,anchor=west]{$f(b)-f(a)$};
+\draw[latex-latex](8,3.05)--(9,3.05)node[midway,anchor=south]{$\Delta x$};
+\draw[maparrow](6.35,1.75)--(7.6,1.75);
+\end{tikzpicture}
+\caption{Dark: the left sum. Dark and light: the right sum. The light boxes together fill one column.}\label{fig:79gap}
+\end{figure}
+
+\begin{example}{An integral with a guarantee}\label{ex:79guar}
+Estimate $\displaystyle\int_1^2\frac{dx}x$ with $n=10$, and give the error. How many strips guarantee an error of at most 0.001?
+
+\solution
+\step{Ten strips} The cuts are $1.0,\ 1.1,\dots,2.0$. So
+\[L_{10}=\tfrac1{10}\left(\tfrac1{1.0}+\tfrac1{1.1}+\dots+\tfrac1{1.9}\right)\approx0.7188,\qquad R_{10}=\tfrac1{10}\left(\tfrac1{1.1}+\dots+\tfrac1{2.0}\right)\approx0.6688.\]
+The function falls, so $R_{10}$ is the smaller one.
+
+\step{Middle and error} $\frac{L_{10}+R_{10}}2\approx0.694$. The gap is $\frac{1\cdot\frac12}{10}=0.05$, so the error is at most $0.025$.
+
+\step{Plan ahead} The middle is off by at most $\frac12\cdot\frac{1/2}n=\frac1{4n}$. We want $\frac1{4n}\le0.001$, so 250 strips are enough. They give $0.69315$.
+\end{example}
+
+The number is $\ln2=0.693147\dots$, for a reason that you find in Problem~22 and in Chapter~10. The true error with 250 strips is only about $10^{-6}$. But you know the bound before you calculate, and it always holds.
+
+If $f$ rises and falls, cut $[a,b]$ at the turning points, use the theorem on each part and add the bounds. For a function with a bounded slope there is also a bound that doesn't need this (Problem~25). Ten times as many strips give one more decimal place with $L_n$ or $R_n$, but about two more with $M_n$, as you see in Table~\ref{tab:79sums}. Chapter~13 explains why, and builds better rules.
+
+\quickq{How many strips guarantee that $L_n$ and $R_n$ for $\int_0^4\sqrt x\,dx$ differ by at most 0.01?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+total from a rate & Cut into short pieces, multiply rate by width, add.\\[2pt]
+Riemann sum & $S_n=\sum_{i=1}^nf(x_i^*)\,\Delta x$ with $\Delta x=\frac{b-a}n$. Left $L_n$, right $R_n$, middle $M_n$.\\[3pt]
+integral & $\int_a^bf(x)\,dx=\lim_{n\to\infty}S_n$, for every choice of the points. It exists if $f$ is continuous on $[a,b]$.\\[3pt]
+signed area & Area above the axis minus area below. Total area: integrate $|f|$.\\[2pt]
+first integrals & $\int_a^bx\,dx=\frac{b^2-a^2}2$, $\ \int_a^bx^2\,dx=\frac{b^3-a^3}3$.\\[3pt]
+rules & Sums and constant factors split off, intervals join, $f\le g$ gives $\int_a^bf\le\int_a^bg$ for $a\le b$. Even: double. Odd: 0.\\\addlinespace[4pt]
+average value & $\overline f=\frac1{b-a}\int_a^bf(x)\,dx$. A continuous $f$ takes this value.\\[3pt]
+error & $f$ monotone: the integral lies between $L_n$ and $R_n$, and $|R_n-L_n|=\frac{(b-a)|f(b)-f(a)|}n$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}A train brakes until it stops. Its speed falls all the time.
+\begin{center}\small\begin{tabular}{l|cccccc}$t$ (s)&0&10&20&30&40&50\\\hline$v$ (m/s)&30&27&22&15&7&0\end{tabular}\end{center}
+\begin{parts}\item Between which bounds does the braking distance lie? \item How often would you have to read the speed for a gap of at most 30~m?\end{parts}\end{problem}
+
+\begin{problem}Calculate $L_4$, $R_4$ and $M_4$ for $f(x)=\sqrt x$ on $[0,4]$ to two decimals. The integral is $\frac{16}3$ (Chapter~10 shows this). Which of the three sums are too small, and which is the best?\end{problem}
+
+\begin{problem}Each limit is an integral. Write it down, and find the value for (b) and (c).
+\begin{rowparts}\item $\displaystyle\lim_{n\to\infty}\frac1n\sum_{i=1}^n\sqrt{\tfrac in}$ \item $\displaystyle\lim_{n\to\infty}\frac3n\sum_{i=1}^n\left(2+\tfrac{3i}n\right)^2$ \item $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\frac i{n^2}$\end{rowparts}\end{problem}
+
+\begin{problem}The graph of $f$ consists of line segments and a half circle. Find
+\begin{rowparts}\item $\int_0^4f(x)\,dx$ \item $\int_4^8f(x)\,dx$ \item $\int_0^{10}f(x)\,dx$ \item $\int_0^{10}|f(x)|\,dx$\end{rowparts}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis equal image,width=112mm,xmin=0,xmax=10.8,ymin=-2.5,ymax=2.8,xtick={1,...,10},ytick={-2,-1,1,2}]
+\addplot[main,line width=1.2pt]coordinates{(0,0)(2,2)(3,2)(5,-2)(6,-2)(8,0)};
+\addplot[main,line width=1.2pt,domain=0:180,samples=60]({9-cos(x)},{sin(x)});
+\end{axis}
+\end{tikzpicture}
+\end{center}\end{problem}
+
+\begin{problem}Find the integrals with a sketch and known areas.
+\begin{rowparts}\item $\int_{-3}^3\sqrt{9-x^2}\,dx$ \item $\int_0^6|x-2|\,dx$ \item $\int_{-1}^4(2x-3)\,dx$ \item $\int_0^1\bigl(1-\sqrt{1-x^2}\bigr)dx$\end{rowparts}\end{problem}
+
+\begin{problem}$\int_1^4f(x)\,dx=6$, $\int_1^9f(x)\,dx=4$ and $\int_1^4g(x)\,dx=-2$. Find
+\begin{rowparts}\item $\int_4^1f(x)\,dx$ \item $\int_4^9f(x)\,dx$ \item $\int_1^4\bigl(3f(x)-2g(x)\bigr)dx$ \item $\int_1^4\bigl(g(x)+5\bigr)dx$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $\int_a^bf(x)\,dx=0$, then $f(x)=0$ on $[a,b]$. \item $\int_0^1x^2\,dx<\int_0^1x\,dx$. \item The average value of $f$ on $[a,b]$ is always $\frac{f(a)+f(b)}2$. \item If $f$ is decreasing, then $R_n\le\int_a^bf(x)\,dx\le L_n$. \item $\int_{-5}^5(x^3+x)\cos x\,dx=0$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Calculate with the rules of Section~9.4.
+\begin{rowparts}\item $\int_1^4(x^2-2x+3)\,dx$ \item $\int_{-2}^2(3x^2+5x)\,dx$ \item $\int_0^3x(3-x)\,dx$ \item $\int_2^0(1-x)^2\,dx$\end{rowparts}\end{problem}
+
+\begin{problem}Sketch $f(x)=x^2-2x-3$ on $[0,4]$. Find $\int_0^4f(x)\,dx$ and the total area between the curve and the $x$-axis on this interval.\end{problem}
+
+\begin{problem}Water flows into a tank at the rate $12-3t$ liters per minute, where a negative rate means that water flows out. At $t=0$ there are 10~liters in it.
+\begin{parts}\item How much is in the tank after 6 minutes? \item When is the amount largest, and how large is it? \item When are there 10~liters again?\end{parts}\end{problem}
+
+\begin{problem}The table shows the power of the solar panels on a house on a clear day. It rises until noon and then falls.
+\begin{center}\small\begin{tabular}{l|ccccccccccccc}hour&6&7&8&9&10&11&12&13&14&15&16&17&18\\\hline kW&0&0.4&1.3&2.4&3.4&4.1&4.4&4.2&3.5&2.5&1.4&0.5&0\end{tabular}\end{center}
+\begin{parts}\item Give safe bounds for the energy of the day in kWh. \item Give a good estimate and its largest possible error. \item How large would the gap between the bounds be with a reading every 15 minutes?\end{parts}\end{problem}
+
+\begin{problem}The point $c$ of the mean value theorem for integrals.
+\begin{parts}\item Find it for $f(x)=x^2$ on $[0,b]$. Is it left or right of the middle? Explain this with the shape of the curve. \item Show that for a straight line $f(x)=mx+k$ on $[a,b]$ the middle of the interval always works.\end{parts}\end{problem}
+
+\begin{problem}In a socket the voltage is $u(t)=U\sin(\omega t)$. A heater with the resistance $R$ takes the power $\frac{u(t)^2}R$.
+\begin{parts}\item Explain with the graphs why $\sin^2(\omega t)$ and $\cos^2(\omega t)$ have the same average over a whole period. What is their sum? Conclude that this average is $\frac12$. \item Which steady voltage gives the same average power? \item Volume~5, Chapter~10 says that a socket of 220~V reaches 311~V in each swing. Check this. What is the highest voltage in a socket of 120~V?\end{parts}\end{problem}
+
+\begin{problem}A river is 28~m wide. Its depth is measured every 4~m from bank to bank:
+\begin{center}\small 0,\quad 1.2,\quad 2.1,\quad 2.8,\quad 3.0,\quad 2.5,\quad 1.4,\quad 0\quad (in m).\end{center}
+\begin{parts}\item Estimate the area of the cross-section. \item The water flows at 0.8~m/s on average. How many cubic meters pass in a second? \item Why do the left and the right sum agree here? Does this mean that the estimate has no error?\end{parts}\end{problem}
+
+\begin{problem}Show without finding the integrals:
+\begin{rowparts}\item $2\le\int_0^2\sqrt{1+x^3}\,dx\le6$ \item $0\le\int_0^1x\sin x\,dx\le\frac13$ \item $\int_0^1e^{x^2}dx\ge\frac43$\end{rowparts}\end{problem}
+
+\begin{problem}Let $I=\int_0^2\sqrt{1+x^3}\,dx$.
+\begin{parts}\item Calculate $L_4$ and $R_4$. What do you know about $I$ now? \item How many strips do you need so that the middle of $L_n$ and $R_n$ is off by at most 0.01? Do it with a computer or a spreadsheet.\end{parts}\end{problem}
+
+\begin{problem}Use $1^3+2^3+\dots+n^3=\left(\frac{n(n+1)}2\right)^2$ to find $\int_0^bx^3\,dx$ from right sums ($b>0$). Then find $\int_a^bx^3\,dx$ for $0<a<b$, and the average value of $x^3$ on $[0,2]$.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Write a program or a spreadsheet for $L_n$, $R_n$ and $M_n$.
+\begin{parts}\item For $x^2$ on $[0,1]$ calculate the errors for $n=10,20,40,80$. By which factor do they shrink from line to line, for $R_n$ and for $M_n$? \item Do the same for $\sqrt{1-x^2}$ on $[0,1]$. What is the exact value? \item In (b) the errors of $M_n$ shrink more slowly than in (a). Look at the graph near $x=1$ and give a reason.\end{parts}\end{problem}
+
+\begin{problem}Be a passenger on a real trip of a few minutes. (Never do this as the driver.) Read the speedometer every 15 seconds.
+\begin{parts}\item Calculate the distance with left and right sums, in kilometers. Watch the units. \item Compare with a map. \item List what can go wrong: which errors come from the sums, which from the readings, and which from the instrument? Which of them become smaller if you read more often?\end{parts}\end{problem}
+
+\begin{problem}Functions at the edge of the definition.
+\begin{parts}\item Let $f(1)=5$ and $f(x)=0$ for all other $x$ in $[0,2]$. Show that every Riemann sum has $0\le S_n\le\frac{20}n$. What is the integral? What happens to an integral if you change a function at one point? \item Let $g(x)=\frac1{\sqrt x}$ for $0<x\le1$ and $g(0)=0$. Choose $x_1^*=\frac1{n^4}$ and show that $S_n\ge n$. Is $g$ integrable? (Chapter~13 gives it an area in another way.) \item Explain why a function that isn't bounded can never be integrable in our sense.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(Archimedes' theorem on the parabola.) Let $a<b$. The points $A(a,a^2)$ and $B(b,b^2)$ on the parabola $y=x^2$ are joined by a chord.
+\begin{parts}\item Show that the region between the chord and the curve has the area $\frac{(b-a)^3}6$. \item Let $C$ be the point of the curve with $x=\frac{a+b}2$. Show that the region has $\frac43$ of the area of the triangle $ABC$. \item Explain why (b) holds for every parabola $y=px^2+qx+r$ with $p\ne0$.\end{parts} Chapter~13 builds its best rule for calculating integrals on parabolas.\end{starproblem}
+
+\begin{starproblem}(Fermat's strips.) For a continuous function the strips may have different widths, as long as the widest one goes to 0 (Volume~21 proves this). Let $0<a<b$ and $q=\left(\frac ba\right)^{1/n}$, and cut $[a,b]$ at $a,aq,aq^2,\dots,aq^n=b$.
+\begin{parts}\item Let $p$ be a positive whole number. Show that the left sum for $x^p$ is as on the left, and conclude the formula on the right:
+\[\frac{b^{p+1}-a^{p+1}}{1+q+q^2+\dots+q^p},\qquad\qquad\int_a^bx^p\,dx=\frac{b^{p+1}-a^{p+1}}{p+1}.\]
+\item Use the same strips for $\int_a^b\frac{dx}{x^2}$. \item Show that for $\frac1x$ all rectangles of the left sum have the same area $q-1$, and that $\int_a^b\frac{dx}x=\ln\frac ba$. \emph{Hint}: write $q=e^{u/n}$ and use a limit of Chapter~1.\end{parts}\end{starproblem}
+
+\begin{starproblem}(The sine from sums.) Let $b>0$ and $h=\frac bn$.
+\begin{parts}\item Show that $2\sin u\,\sin\frac h2=\cos\left(u-\frac h2\right)-\cos\left(u+\frac h2\right)$. \item Use this to show that the midpoint sum of $\sin x$ on $[0,b]$ is
+\[M_n=\frac{h/2}{\sin(h/2)}\,(1-\cos b)\]
+whenever $\sin\frac h2\ne0$. \item Conclude that $\int_0^b\sin x\,dx=1-\cos b$. How large is the area under one arch of the sine curve, and what is the average value of $\sin x$ on $[0,\pi]$?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The Cauchy-Schwarz inequality.)\index{Cauchy-Schwarz inequality!for integrals} Let $f$ and $g$ be continuous on $[a,b]$, where $a<b$.
+\begin{parts}\item Show: if $f\ge0$ on $[a,b]$ and $f(c)>0$ for one $c$, then $\int_a^bf(x)\,dx>0$. \item Show that
+\[\left(\int_a^bf(x)\,g(x)\,dx\right)^2\le\int_a^bf(x)^2\,dx\cdot\int_a^bg(x)^2\,dx.\]
+\emph{Hint}: $\int_a^b\bigl(f(x)+t\,g(x)\bigr)^2dx$ is a quadratic function of $t$ that is never negative. \item Conclude that the square of the average of $f$ is at most the average of $f^2$. When are they equal?\end{parts} Later volumes use (b) to measure lengths and angles between functions.\end{starproblem}
+
+\begin{starproblem}(A bound for functions that rise and fall.) Suppose that $f$ is integrable on $[a,b]$ and that $|f(x)-f(y)|\le K\,|x-y|$ for all $x$ and $y$ in $[a,b]$. By the mean value theorem of Chapter~7 this holds if $|f'(x)|\le K$ everywhere.
+\begin{parts}\item Show that in one strip $\left|f(x_i)\,\Delta x-\int_{x_{i-1}}^{x_i}f(x)\,dx\right|\le\frac12K\,(\Delta x)^2$. You may use that $\left|\int_a^bg(x)\,dx\right|\le\int_a^b|g(x)|\,dx$. \item Conclude that $\left|R_n-\int_a^bf(x)\,dx\right|\le\frac{K(b-a)^2}{2n}$. \item Show that for $M_n$ the bound is half as large. \item How many strips guarantee that $M_n$ gives $\int_0^3\sin(x^2)\,dx$ with an error of at most 0.01?\end{parts}\end{starproblem}
+\countproblems

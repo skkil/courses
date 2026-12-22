@@ -1,0 +1,451 @@
+\chapter{Taylor Series}
+
+\begin{opening}
+How does a calculator find the sine of 0.3 when it can only add and multiply?
+\end{opening}
+
+\bigpicture
+
+It can replace the sine by a polynomial. Near 0,
+\[\sin x\approx x-\frac{x^3}6+\frac{x^5}{120},\qquad\text{so}\qquad\sin0.3\approx0.3-0.0045+0.00002025=0.29552025.\]
+The true value is $0.29552021$ to eight decimals. Three terms are enough for an error below 0.00000005, and a few more give all the digits on the display.
+
+The coefficients $1,\ -\frac16,\ \frac1{120}$ come from the derivatives of the sine at 0. The tangent has the same value and the same slope as the curve. A polynomial of degree $n$ can also have the same second derivative, the same third, and so on up to the $n$-th. It is called a \emph{Taylor polynomial}, and one formula covers all of them. A second formula says how far the polynomial can be from the function.
+
+If you never stop adding terms, the polynomial becomes a \emph{series}. For $e^x$, $\sin x$ and $\cos x$ its sum is exactly the function, for every $x$. For others, such as $\ln(1+x)$, this holds only up to a certain distance. And since a series needs only addition and multiplication, you may put a complex number into it. Then it turns out that sine and cosine can be written with the exponential function.
+
+\begin{figure}[H]\centering\vspace{2mm}
+\begin{tikzpicture}[fig]
+\node[mapbox,fill=mbtint,text width=33mm,minimum height=16mm](d)at(-5.4,0){\textbf{Derivatives}\\$f(a),f'(a),f''(a),\dots$\\at a single point};
+\node[mapbox,fill=mbtint,text width=33mm,minimum height=16mm](p)at(0,0){\textbf{Polynomial $T_n$}\\imitates $f$ near $a$};
+\node[mapbox,fill=mbtint,text width=33mm,minimum height=16mm](s)at(5.4,0){\textbf{Taylor series}\\equal to $f$ if the error goes to 0};
+\draw[maparrow](d)--node[above,black]{match}(p);\draw[maparrow](p)--node[above,black]{$n\to\infty$}(s);
+\node[mapbox,text width=39mm,minimum height=16mm](e)at(-5.1,-2.7){\textbf{Error}\\like the next term, with $f^{(n+1)}$ at some $c$};
+\node[mapbox,text width=36mm,minimum height=16mm](u)at(0,-2.7){\textbf{Numbers}\\$\sin0.3$, $\pi$, integrals without a formula};
+\node[mapbox,text width=39mm,minimum height=16mm](c)at(5.1,-2.7){\textbf{Complex numbers}\\$e^{i\theta}=\cos\theta+i\sin\theta$};
+\draw[maparrow](-0.9,-0.82)--(-0.9,-1.35)-|(e.north);\draw[maparrow](e)--(u);\draw[maparrow](4.2,-0.82)--(4.2,-1.35)-|(0.9,-1.88);\draw[maparrow](5.8,-0.82)--(5.8,-1.88);
+\end{tikzpicture}
+\caption{From the derivatives at one point to the whole function.}\label{fig:715map}
+\end{figure}
+
+\section{Matching derivatives}
+
+\keyidea{There is exactly one polynomial of degree at most $n$ that has the same value and the same first $n$ derivatives as $f$ at $a$. Its coefficients are $\frac{f^{(k)}(a)}{k!}$.}
+
+The tangent $f(a)+f'(a)(x-a)$ matches the value and the slope, but not the bending. To match $f''(a)$ too, add a term $c\,(x-a)^2$. This term and its slope are 0 at $a$, so it doesn't spoil what already fits. Its second derivative is $2c$, so $c=\frac{f''(a)}2$. For the third derivative add $c\,(x-a)^3$. Its third derivative is $3\cdot2\cdot1\cdot c$, and this gives $c=\frac{f'''(a)}{3!}$.
+
+\begin{theorem}{The matching polynomial}
+Let $f$ have $n$ derivatives at $a$. The only polynomial $p$ of degree at most $n$ with $p^{(k)}(a)=f^{(k)}(a)$ for $k=0,1,\dots,n$ is
+\[p(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\dots+\frac{f^{(n)}(a)}{n!}(x-a)^n.\]
+\end{theorem}
+\begin{proof}
+Every polynomial of degree at most $n$ can be written as $c_0+c_1(x-a)+\dots+c_n(x-a)^n$: put $x=a+u$ and sort by powers of $u$. As in Chapter~4, its $k$-th derivative at $a$ is $k!\,c_k$. This equals $f^{(k)}(a)$ exactly if $c_k=\frac{f^{(k)}(a)}{k!}$.
+\end{proof}
+
+\begin{example}{The exponential function}\label{ex:715exp}
+Match $e^x$ at $a=0$ up to the fourth derivative, and use the result to estimate $e$.
+
+\solution
+\step{Derivatives} All derivatives of $e^x$ are $e^x$, and at 0 they are 1.
+
+\step{Polynomial} $p(x)=1+x+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{24}$.
+
+\step{At 1} $e\approx1+1+\frac12+\frac16+\frac1{24}\approx2.7083$. The true value is 2.7183 to four decimals.
+\end{example}
+
+The first four terms are the ones of Chapter~7, where $e^x>1+x+\frac{x^2}2+\frac{x^3}6$ was proved for $x>0$.
+
+\quickq{Which polynomial of degree at most 2 matches $\cos x$ at $a=0$ in value, slope and second derivative? What changes if the third derivative must match too?}
+
+\section{Taylor polynomials}
+
+\keyidea{The Taylor polynomial continues the tangent line. With a higher degree it stays close to the curve for longer.}
+
+\begin{definition}{Taylor polynomial}
+Let $f$ have $n$ derivatives at $a$. The polynomial
+\[T_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k\]
+is the $n$-th \term{Taylor polynomial} of $f$ at $a$. (Here $f^{(0)}=f$, $0!=1$ and $(x-a)^0=1$.)
+\end{definition}
+
+(It has nothing to do with the trapezoid sum $T_n$ of Chapter~13.) $T_1$ is the tangent. Brook Taylor published the general method in 1715. For $a=0$ the name Maclaurin polynomial is also used.\index{Maclaurin series} The degree can be lower than $n$, since the last coefficient may be 0.
+
+\begin{example}{Sine}\label{ex:715sin}
+Find the Taylor polynomials of $\sin x$ at 0.
+
+\solution
+\step{Derivatives} $\sin x,\ \cos x,\ -\sin x,\ -\cos x$, and then again from the start. At 0 they are $0,\ 1,\ 0,\ -1$, again and again.
+
+\step{Polynomials} Only odd powers remain, with alternating signs:
+\[T_1=x,\qquad T_3=x-\frac{x^3}{3!},\qquad T_5=x-\frac{x^3}{3!}+\frac{x^5}{5!},\qquad T_7=T_5-\frac{x^7}{7!}.\]
+Since the even coefficients are 0, $T_2=T_1$, $T_4=T_3$ and so on.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=14.6cm,height=5.4cm,xmin=-0.6,xmax=8.2,ymin=-2.4,ymax=2.4,clip mode=individual,xtick={1,...,8},xticklabels={1,2,,4,,,7,8},ytick={-2,-1,1,2},xticklabel style={fill=white,inner sep=1pt,yshift=-1pt},samples=100]
+\addplot[other,domain=-0.6:2.3,samples=2]{x};
+\addplot[other,domain=-0.6:3.23]{x-x^3/6};
+\addplot[other,domain=-0.6:4.13]{x-x^3/6+x^5/120};
+\addplot[other,domain=-0.6:4.40]{x-x^3/6+x^5/120-x^7/5040};
+\addplot[other,domain=-0.6:5.53]{x-x^3/6+x^5/120-x^7/5040+x^9/362880};
+\addplot[other,domain=-0.6:6.78]{x-x^3/6+x^5/120-x^7/5040+x^9/362880-x^11/39916800+x^13/6227020800};
+\addplot[main,line width=1.5pt,domain=-0.6:8]{sin(deg(x))};
+\node[anchor=south]at(axis cs:2.3,2.35){\small$T_1$};\node[anchor=north]at(axis cs:3.2,-2.35){\small$T_3$};\node[anchor=south]at(axis cs:4.1,2.35){\small$T_5$};\node[anchor=north]at(axis cs:4.42,-2.35){\small$T_7$};\node[anchor=south]at(axis cs:5.6,2.35){\small$T_9$};\node[anchor=south]at(axis cs:6.85,2.35){\small$T_{13}$};
+\node[mbblue,anchor=west]at(axis cs:7.45,0.7){\small$\sin x$};
+\end{axis}
+\end{tikzpicture}
+\caption{The sine and some of its Taylor polynomials at 0. All of them leave the curve in the end, because a polynomial that isn't constant can't stay between $-1$ and 1.}\label{fig:715sin}
+\end{figure}
+
+Choose $a$ close to the $x$ that you need, at a place where you know the derivatives.
+
+\begin{example}{A cube root}\label{ex:715root}
+Estimate $\sqrt[3]{8.5}$ with $T_2$ at $a=8$.
+
+\solution
+\step{Derivatives} $f(x)=x^{1/3}$, $f'(x)=\frac13x^{-2/3}$, $f''(x)=-\frac29x^{-5/3}$. At 8 they are $2,\ \frac1{12},\ -\frac1{144}$.
+
+\step{Polynomial} $T_2(x)=2+\frac1{12}(x-8)-\frac1{288}(x-8)^2$.
+
+\step{Value} $T_2(8.5)=2+0.041667-0.000868=2.040799$. The true value is 2.040828, and the tangent alone gives 2.041667.
+\end{example}
+
+\quickq{Find $T_3$ of $\ln x$ at $a=1$.}
+
+\section{How big is the error}
+
+\keyidea{The error of $T_n$ looks like the next term of the polynomial, but with the derivative taken at an unknown place between $a$ and $x$. A bound for this derivative gives a bound for the error.}
+
+\begin{theorem}{Taylor's formula with remainder}\label{th:715lag}\index{Taylor's formula}\index{remainder!of a Taylor polynomial}\index{Lagrange remainder}
+Let $f$ be $n+1$ times differentiable on an open interval that contains $a$ and $x$, with $x\ne a$. Then there is a number $c$ strictly between $a$ and $x$ with
+\[f(x)=T_n(x)+\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}.\]
+So if $|f^{(n+1)}|\le M$ between $a$ and $x$, then $\ |f(x)-T_n(x)|\le\dfrac{M\,|x-a|^{n+1}}{(n+1)!}$.
+\end{theorem}
+\begin{proof}
+Keep $x$ fixed, and let $K$ be the number with $f(x)-T_n(x)=K(x-a)^{n+1}$. We have to find $K$. Look at
+\[g(t)=f(t)-T_n(t)-K(t-a)^{n+1}.\]
+At $t=a$ the function $g$ and its first $n$ derivatives are 0, because $T_n$ matches $f$. By the choice of $K$ also $g(x)=0$. Now use Rolle's theorem again and again. Since $g(a)=g(x)=0$, there is a $c_1$ between $a$ and $x$ with $g'(c_1)=0$. Since $g'(a)=g'(c_1)=0$, there is a $c_2$ between $a$ and $c_1$ with $g''(c_2)=0$. After $n+1$ steps we have a $c$ with $g^{(n+1)}(c)=0$. But $T_n$ has degree at most $n$, so $g^{(n+1)}(t)=f^{(n+1)}(t)-K(n+1)!$. This gives $K=\frac{f^{(n+1)}(c)}{(n+1)!}$.
+\end{proof}
+
+For $n=0$ this is the mean value theorem, and for $n=1$ the bound is the $\frac M2(x-a)^2$ of Chapter~8. In Example~\ref{ex:715root} the third derivative is $\frac{10}{27}x^{-8/3}$, which is at most $\frac{10}{27\cdot256}$ for $x\ge8$. So the error is at most $\frac{10}{27\cdot256}\cdot\frac{0.5^3}6\approx3.0\cdot10^{-5}$, and this is just what we saw.
+
+\begin{example}{A sine for every angle}\label{ex:715calc}
+A program must give $\sin x$ for every $x$ with an error below $10^{-8}$, using only a polynomial. Which degree is enough?
+
+\solution
+\step{Make $x$ small} Subtract full turns, and use $\sin(\pi-x)=\sin x$, $\sin(-x)=-\sin x$ and $\sin x=\cos(\frac\pi2-x)$. Then only the sine and the cosine of angles from 0 to $\frac\pi4\approx0.7854$ are needed.
+
+\step{Error for the sine} All derivatives are at most 1 in size. For odd $n$ we have $T_n=T_{n+1}$, so the bound is $\frac{x^{n+2}}{(n+2)!}$. For $x\le\frac\pi4$ it is $3.1\cdot10^{-7}$ for $n=7$ and $1.8\cdot10^{-9}$ for $n=9$.
+
+\step{Error for the cosine} In the same way $\frac{x^{n+2}}{(n+2)!}$ for even $n$: $2.5\cdot10^{-8}$ for $n=8$, and $1.2\cdot10^{-10}$ for $n=10$.
+
+Degree 9 is enough for the sine, and degree 10 for the cosine.
+\end{example}
+
+Real software works like this. The mathematical library \emph{fdlibm} (Sun Microsystems, 1993) uses a polynomial of degree 13 for the sine between 0 and $\frac\pi4$. Its coefficients are those of Taylor with small changes, at most about 1\%. Many pocket calculators use another method, CORDIC, which needs only additions, shifts and a small table.
+
+
+\begin{example}{The error of a difference quotient}\label{ex:715diff}\index{difference quotient!error}\index{central difference quotient}
+A computer estimates $f'(x)$ from values of $f$, either with the forward quotient or with the central one. How big are the errors, if $f'''$ is continuous near $x$?
+
+\solution
+\step{Forward} Taylor's formula at $x$ with $n=1$ gives $f(x+h)=f(x)+f'(x)h+\frac{f''(c)}2h^2$, so
+\[\frac{f(x+h)-f(x)}h=f'(x)+\frac h2f''(c).\]
+
+\step{Central} With $n=2$, once for $h$ and once for $-h$, the terms with $f''(x)$ cancel in the difference:
+\[\frac{f(x+h)-f(x-h)}{2h}=f'(x)+\frac{h^2}6\cdot\frac{f'''(c_1)+f'''(c_2)}2=f'(x)+\frac{h^2}6f'''(c).\]
+The average of two values of a continuous function is again a value of it, at some $c$ between $x-h$ and $x+h$ (Chapter~2).
+
+\step{Test} For $f=\sin$, $x=1$ and $h=0.01$ the formulas predict the errors $-\frac h2\sin1\approx-0.0042$ and $-\frac{h^2}6\cos1\approx-0.0000090$. The computer gives $-0.0042$ and $-0.0000090$ too.
+\end{example}
+
+If $h$ is ten times smaller, the forward error is ten times smaller, but the central error a hundred times. A very small $h$ brings a new trouble, the rounding of the computer (Problem~18).
+
+\quickq{You replace $\cos x$ by $1-\frac{x^2}2$ for $|x|\le0.2$. How large can the error be? (Use $T_2=T_3$.)}
+
+\section{Power series and their radius}
+
+\keyidea{A power series converges at all points closer to its center than a certain distance $R$, and diverges at all points farther away. Closer than $R$ you may differentiate and integrate it term by term, like a polynomial.}
+
+\begin{definition}{Power series}
+A \term{power series} with the center $a$ is a series
+\[\sum_{n=0}^\infty c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\dots\]
+with fixed numbers $c_n$ and a variable $x$. (Read $(x-a)^0$ as 1.)
+\end{definition}
+
+For some $x$ it converges and for others it doesn't. At $x=a$ it always converges, to $c_0$.
+
+\begin{theorem}{Radius of convergence}\label{th:715rad}
+For every power series exactly one of these holds. It converges only at $x=a$ (then $R=0$). Or it converges for all $x$ (then $R=\infty$). Or there is a number $R>0$ such that it converges absolutely for $|x-a|<R$ and diverges for $|x-a|>R$. This $R$ is the \term{radius of convergence}. If $c_n\ne0$ from some $n$ on, and $\left|\frac{c_n}{c_{n+1}}\right|$ has a limit, which may be $\infty$, then this limit is $R$.
+\end{theorem}
+\begin{proof}
+Let the series converge at a point $x_0\ne a$. Then its terms there go to 0, so they are all at most some number $B$ in size. For a point $x$ closer to $a$, put $q=\frac{|x-a|}{|x_0-a|}<1$. Then
+\[|c_n(x-a)^n|=|c_n(x_0-a)^n|\,q^n\le B\,q^n,\]
+and the comparison with a geometric series shows absolute convergence at $x$. So if the series converges somewhere, it converges everywhere closer to $a$. That there is an exact border $R$ then follows from the completeness of the real numbers (Volume~21). The last sentence is the ratio test of Chapter~14: the quotient of two neighboring terms goes to $\frac{|x-a|}R$.
+\end{proof}
+
+At the two end points $a\pm R$ the theorem says nothing. Test them one by one.
+
+\begin{example}{Four radii}\label{ex:715radii}
+Where do these series converge: (a) $\displaystyle\sum_{n=1}^\infty\frac{x^n}n$, (b) $\displaystyle\sum_{n=1}^\infty\frac{(x-2)^n}{n^2\,3^n}$, (c) $\displaystyle\sum_{n=0}^\infty\frac{x^n}{n!}$, (d) $\displaystyle\sum_{n=0}^\infty n!\,x^n$?
+
+\solution
+\step{(a) Radius 1} $\frac{1/n}{1/(n+1)}=\frac{n+1}n\to1$. At $x=1$ it is the harmonic series and diverges. At $x=-1$ it alternates and converges. So it converges for $-1\le x<1$.
+
+\step{(b) Radius 3} $\frac{(n+1)^2\,3^{n+1}}{n^2\,3^n}\to3$. At both ends, $x=-1$ and $x=5$, the terms have the size $\frac1{n^2}$. It converges for $-1\le x\le5$.
+
+\step{(c) Radius infinite} $\frac{(n+1)!}{n!}=n+1\to\infty$. It converges for all $x$.
+
+\step{(d) Radius 0} $\frac{n!}{(n+1)!}=\frac1{n+1}\to0$. It converges only at $x=0$.
+\end{example}
+
+\begin{theorem}{Term by term}\label{th:715term}\index{power series!differentiating and integrating}
+Let $f(x)=\sum_{n=0}^\infty c_n(x-a)^n$ have the radius $R>0$. For $|x-a|<R$,
+\[f'(x)=\sum_{n=1}^\infty n\,c_n(x-a)^{n-1},\qquad\int_a^xf(t)\,dt=\sum_{n=0}^\infty\frac{c_n}{n+1}(x-a)^{n+1},\]
+and both series have the radius $R$ again. So $f$ has derivatives of every order for $|x-a|<R$, and
+\[c_n=\frac{f^{(n)}(a)}{n!}.\]
+\end{theorem}
+
+For finitely many terms this is clear. For infinitely many it needs a proof, which is in Volume~21, Chapter~9. (For infinite sums of other functions, term-by-term differentiation can fail.) The last line follows from the first, as for polynomials.
+
+The series with the coefficients $\frac{f^{(n)}(a)}{n!}$ is called the \term{Taylor series} of $f$ at $a$. The last line has a useful consequence. If you find a power series for $f$ near $a$ \emph{in any way at all}, it is the Taylor series, and you never have to calculate the derivatives.
+
+\begin{mistake}
+That the Taylor series of $f$ converges doesn't mean that its sum is $f(x)$. This is true exactly if the error $f(x)-T_n(x)$ goes to 0. The function with $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$ is so flat at 0 that all its derivatives there are 0 (Problem~23 of Chapter~6). Its Taylor series is $0+0+0+\dots$, which converges for every $x$. But $f(x)>0$ for every $x\ne0$.
+\end{mistake}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\draw[latex-latex](-0.6,0)--(6.6,0);\draw[line width=3pt,mbmid](1,0)--(5,0);
+\foreach\x/\t in{1/{a-R},3/{a},5/{a+R}}{\draw(\x,0.12)--(\x,-0.12);\node[anchor=north]at(\x,-0.15){$\t$};}
+\node[anchor=south]at(3,0.15){converges absolutely};\node[anchor=south]at(0,0.15){diverges};\node[anchor=south]at(6,0.15){diverges};
+\draw[helper,-latex](2.35,-1.15)--(1.1,-0.62);\draw[helper,-latex](3.65,-1.15)--(4.9,-0.62);\node at(3,-1.35){test the ends separately};
+\begin{axis}[xshift=8cm,yshift=-1.5cm,mbaxis,width=7.4cm,height=4.3cm,xmin=-3.3,xmax=3.3,ymin=0,ymax=1.15,xtick={-3,...,3},ytick={0.5,1},xlabel={$x$},ylabel={}]
+\addplot[main,domain=-3.2:-0.2]{exp(-1/x^2)};\addplot[main,domain=0.2:3.2]{exp(-1/x^2)};\addplot[main]coordinates{(-0.2,0)(0.2,0)};
+\node[anchor=south,fill=white,inner sep=1.5pt]at(axis cs:2.2,0.18){\small$e^{-1/x^2}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: where a power series converges. Right: a function whose Taylor series at 0 is 0.}\label{fig:715rad}
+\end{figure}
+
+Such functions are exceptions. If there are numbers $C$ and $K$ with $|f^{(n)}|\le C\,K^n$ for all $n$ on an interval around $a$, the error goes to 0 there and the Taylor series has the sum $f$ (Problem~24).
+
+\quickq{Find the radius of convergence of $\sum_{n=1}^\infty\frac{n\,x^n}{4^n}$. What happens at the ends?}
+
+\section{Series for the main functions}
+
+\keyidea{A handful of series is enough. You get others from them by substituting, adding, multiplying, differentiating and integrating.}
+
+\begin{theorem}{The main series}\label{th:715main}\index{sine!series}\index{cosine!series}\index{exponential function!series}\index{logarithm!series}\index{arctangent!series}\index{Taylor series!of the main functions}
+For the given $x$, and in the last line for every real number $r$,
+\begin{align*}
+e^x&=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\dots&&\text{all }x,\\
+\sin x&=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\dots&&\text{all }x,\\
+\cos x&=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\dots&&\text{all }x,\\
+\frac1{1-x}&=1+x+x^2+x^3+\dots&&-1<x<1,\\
+\ln(1+x)&=x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+\dots&&-1<x\le1,\\
+\arctan x&=x-\frac{x^3}3+\frac{x^5}5-\frac{x^7}7+\dots&&-1\le x\le1,\\
+(1+x)^r&=1+rx+\frac{r(r-1)}{2!}x^2+\frac{r(r-1)(r-2)}{3!}x^3+\dots&&-1<x<1.
+\end{align*}
+\end{theorem}
+\begin{proof}
+\emph{Exponential, sine, cosine.} Fix $x$. Between 0 and $x$ every derivative of these functions is at most $e^{|x|}$ in size. By Theorem~\ref{th:715lag} the error is at most $e^{|x|}\frac{|x|^{n+1}}{(n+1)!}$. From one $n$ to the next this bound is multiplied by $\frac{|x|}{n+2}$. These factors go to 0, so the bound does too.
+
+\emph{Logarithm and arctangent.} The geometric sum with $-t$ in place of $x$ says
+\[\frac1{1+t}=1-t+t^2-\dots+(-t)^{n-1}+\frac{(-t)^n}{1+t}.\]
+Integrate from 0 to $x$. For $0\le x\le1$ the last part gives at most $\int_0^1t^n\,dt=\frac1{n+1}$, which goes to 0. For $-1<x<0$ use Theorem~\ref{th:715term}. For the arctangent put $t^2$ in place of $t$ and integrate $\frac1{1+t^2}$. The last part is then at most $\frac1{2n+1}$ for all $|x|\le1$.
+
+The last line is Problem~23.
+\end{proof}
+
+The last line is the \term{binomial series}. If $r$ is a whole number $\ge0$, the factors become 0 at some point. The sum is then finite, it holds for all $x$, and it is the binomial theorem of Volume~6. For $r=\frac12$ you get $\sqrt{1+x}=1+\frac x2-\frac{x^2}8+\frac{x^3}{16}-\dots$
+
+\begin{example}{An integral without a formula}\label{ex:715gauss}
+Calculate $\displaystyle\int_0^1e^{-x^2}dx$ to three decimals.
+
+\solution
+\step{Series} Put $-x^2$ into the series of $e^x$: $e^{-x^2}=1-x^2+\frac{x^4}{2!}-\frac{x^6}{3!}+\frac{x^8}{4!}-\dots$
+
+\step{Integrate} $\displaystyle\int_0^1e^{-x^2}dx=1-\frac13+\frac1{10}-\frac1{42}+\frac1{216}-\frac1{1320}+\frac1{9360}-\dots$
+
+\step{Stop} The terms alternate and shrink to 0, so the error is smaller than the first term left out (Chapter~14). The six terms up to $\frac1{1320}$ give 0.74673, with an error below $\frac1{9360}<0.00011$. So the integral is 0.747 to three decimals. Simpson's rule gave 0.74686 in Chapter~13.
+\end{example}
+
+\begin{example}{A limit}
+Find $\displaystyle\lim_{x\to0}\frac{e^{-x^2/2}-\cos x}{x^4}$.
+
+\solution
+\step{Series up to $x^4$} $e^{-x^2/2}=1-\frac{x^2}2+\frac{x^4}8-\dots$ and $\cos x=1-\frac{x^2}2+\frac{x^4}{24}-\dots$
+
+\step{Subtract and divide} The quotient is $\left(\frac18-\frac1{24}\right)+(\text{terms with }x^2,x^4,\dots)$, and it goes to $\frac1{12}$.
+
+L'H\^opital's rule would need four rounds. The curves $e^{-x^2/2}$ and $\cos x$ are very close near 0, since they agree up to $x^3$.
+\end{example}
+
+At $x=1$ the arctangent series gives
+\[\frac\pi4=1-\frac13+\frac15-\frac17+\dots\]\index{pi!series}%
+Madhava or one of his followers in southern India found this in the 14th or 15th century, and Gregory and Leibniz found it again in the 1670s. It is slow: after $n$ terms the error of $\pi$ is about $\frac1n$, so an error below $10^{-10}$ takes ten billion terms. A small $x$ is much better. Machin's formula $\frac\pi4=4\arctan\frac15-\arctan\frac1{239}$ (Volume~4, Chapter~6) gave him 100 decimals in 1706 (Problem~13).
+
+\quickq{Find the series of $\frac1{(1+x)^2}$ by differentiating the series of $\frac1{1+x}$. Where does it hold?}
+
+\section{Euler's formula}
+
+\keyidea{Put $i\theta$ into the series of the exponential function. The even powers give the cosine and the odd powers $i$ times the sine: $e^{i\theta}=\cos\theta+i\sin\theta$.}
+
+What should $e^i$ mean? You can't multiply $e$ by itself $i$ times. But the series $1+z+\frac{z^2}2+\frac{z^3}6+\dots$ needs only addition and multiplication, and complex numbers have both.
+
+\begin{definition}{Exponential function for complex numbers}\index{exponential function!complex}
+For every complex number $z$ let $\displaystyle\ e^z=\sum_{n=0}^\infty\frac{z^n}{n!}=1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\dots$
+\end{definition}
+
+This always converges. The real parts of the terms are at most $\frac{|z|^n}{n!}$ in size, and these numbers have the sum $e^{|z|}$. So the real parts converge absolutely, and the imaginary parts too.
+
+\begin{theorem}{Euler's formula}
+For every real $\theta$,
+\[e^{i\theta}=\cos\theta+i\sin\theta.\]
+This is \term{Euler's formula}. For all complex numbers $z,w$ the law $e^{z+w}=e^ze^w$ holds, so for real $a,b$
+\[e^{a+bi}=e^a(\cos b+i\sin b).\]
+\end{theorem}
+\begin{proof}
+The powers of $i$ are $1,i,-1,-i$, and then again from the start. So
+\[e^{i\theta}=1+i\theta-\frac{\theta^2}{2!}-i\frac{\theta^3}{3!}+\frac{\theta^4}{4!}+i\frac{\theta^5}{5!}-\dots=\Bigl(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\dots\Bigr)+i\Bigl(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\dots\Bigr).\]
+The brackets are the series of $\cos\theta$ and $\sin\theta$. The law for $e^{z+w}$ is Problem~25.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=1.45]
+\draw[-latex](-1.7,0)--(1.9,0)node[right]{Re};\draw[-latex](0,-0.45)--(0,2.35)node[above]{Im};
+\draw[helper](1.35,0)+(0,0)(1,0)arc(0:180:1);
+\draw[-latex,mbblue,line width=1.1pt](0,0)--(1,0);\draw[-latex,mbblue,line width=1.1pt](1,0)--(1,2);\draw[-latex,mbblue,line width=1.1pt](1,2)--(-1,2);\draw[-latex,mbblue,line width=1.1pt](-1,2)--(-1,0.6667);\draw[-latex,mbblue,line width=1.1pt](-1,0.6667)--(-0.3333,0.6667);\draw[mbblue,line width=1.1pt](-0.3333,0.6667)--(-0.3333,0.9333)--(-0.4222,0.9333)--(-0.4222,0.9079);
+\fill(-0.4161,0.9093)circle(1.1pt);
+\node[anchor=north]at(0.5,-0.03){$1$};\node[anchor=west]at(1.03,1.2){$2i$};\node[anchor=south]at(-0.62,2.0){$\frac{(2i)^2}{2!}$};\node[anchor=east]at(-1.05,1.4){$\frac{(2i)^3}{3!}$};\node[anchor=north]at(-0.45,0.64){$\frac{(2i)^4}{4!}$};
+\node[anchor=west]at(2.6,1.6){The sum settles at};\node[anchor=west]at(2.6,1.25){$e^{2i}=\cos2+i\sin2$};\node[anchor=west]at(2.6,0.9){\phantom{$e^{2i}$}$\approx-0.416+0.909\,i$,};\node[anchor=west]at(2.6,0.55){on the unit circle.};
+\end{tikzpicture}
+\caption{Adding the terms of $e^{2i}$. Each term is a quarter turn from the one before, and soon they are tiny.}\label{fig:715euler}
+\end{figure}
+
+So $e^{i\theta}$ is the point on the unit circle at the angle $\theta$ (in radians), and Volume~4, Chapter~11 becomes one line. The polar form of a complex number is $z=re^{i\theta}$. The rule that lengths are multiplied and angles added is $re^{i\alpha}\cdot se^{i\beta}=rs\,e^{i(\alpha+\beta)}$, a law of exponents, and it contains the addition formulas. For $\theta=\pi$ you get
+\[e^{i\pi}+1=0.\]
+Euler published the formula in 1748. Read backward, it writes cosine and sine with exponentials:
+\[\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2,\qquad\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}.\]
+Compare this with $\cosh x=\frac{e^x+e^{-x}}2$. The likeness that you saw in Chapter~6 has its reason here: $\cos\theta=\cosh(i\theta)$.
+
+Differentiate the real and the imaginary part of $e^{(a+bi)x}=e^{ax}(\cos bx+i\sin bx)$, and you find
+\[\frac d{dx}\,e^{(a+bi)x}=(a+bi)\,e^{(a+bi)x},\]
+as for a real factor. That is why complex numbers are so handy for oscillations.
+
+\begin{example}{An integral in one step}
+Find an antiderivative of $e^x\cos x$.
+
+\solution
+\step{Go to complex numbers} $e^x\cos x$ is the real part of $e^{(1+i)x}$.
+
+\step{Integrate} $\displaystyle\frac{e^{(1+i)x}}{1+i}=\frac{1-i}2\,e^x(\cos x+i\sin x)$.
+
+\step{Real part} $\frac12e^x(\cos x+\sin x)$. Integrating by parts twice gives the same.
+\end{example}
+
+Electrical engineers use the same trick for alternating currents. Volume~8, Chapter~9 and Volume~12, Chapter~5 use it for springs.
+
+\quickq{Calculate $e^{i\pi/2}$, $e^{2\pi i}$ and $|e^{3+4i}|$.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+Taylor polynomial & $T_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k$, the same value and $n$ derivatives as $f$ at $a$.\\[3pt]
+error & $f(x)-T_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$ for some $c$ between $a$ and $x$.\\[3pt]
+difference quotients & Forward: error $\frac h2f''(c)$. Central: error $\frac{h^2}6f'''(c)$.\\[3pt]
+radius & Converges for $|x-a|<R$, diverges for $|x-a|>R$. $R=\lim\left|\frac{c_n}{c_{n+1}}\right|$ if this limit exists. Test the ends.\\[3pt]
+term by term & Closer than $R$, differentiate and integrate like a polynomial.\\[3pt]
+main series & $e^x$, $\sin x$, $\cos x$ for all $x$. $\frac1{1-x}$, $\ln(1+x)$, $\arctan x$, $(1+x)^r$ for $|x|<1$, some also at the ends.\\[3pt]
+warning & The sum of the Taylor series is $f(x)$ only if the error goes to 0.\\[3pt]
+Euler's formula & $e^{i\theta}=\cos\theta+i\sin\theta$, $\ e^{a+bi}=e^a(\cos b+i\sin b)$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}\begin{parts}\item Find the polynomial of degree at most 3 with $p(0)=2$, $p'(0)=-1$, $p''(0)=6$ and $p'''(0)=12$. \item Write $x^3-2x+1$ in powers of $x-1$.\end{parts}\end{problem}
+
+\begin{problem}Find $T_3$ at $a=0$.
+\begin{rowparts}\item $e^{2x}$ \item $\cos3x$ \item $\sqrt{1+x}$ \item $\tan x$\end{rowparts}\end{problem}
+
+\begin{problem}Find $T_2$ at the given point.
+\begin{rowparts}\item $\sqrt x$ at $a=4$ \item $\sin x$ at $a=\frac\pi6$ \item $\frac1x$ at $a=2$\end{rowparts}\end{problem}
+
+\begin{problem}Calculate $\sqrt e$ with $T_4$ of $e^x$ at 0. Give a bound for the error (use $\sqrt e<2$), and compare it with the true error.\end{problem}
+
+\begin{problem}Find all $x$ for which the series converges.
+\begin{rowparts}\item $\displaystyle\sum_{n=0}^\infty\frac{x^n}{2^n}$ \item $\displaystyle\sum_{n=1}^\infty\frac{(x-3)^n}{n\,5^n}$ \item $\displaystyle\sum_{n=0}^\infty\frac{x^{2n}}{n!}$ \item $\displaystyle\sum_{n=1}^\infty n^n\,x^n$\end{rowparts}\end{problem}
+
+\begin{problem}Use the main series to write down the first three nonzero terms at $a=0$, and say where the series holds.
+\begin{rowparts}\item $x\,e^{-x}$ \item $\cos(x^2)$ \item $\ln(1-x)$ \item $\frac1{1+4x^2}$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item $T_4$ of $\sin x$ at 0 has the degree 4. \item If a power series with the center 0 converges at $x=3$, it converges at $x=-2$. \item If it converges at $x=3$, it converges at $x=-3$. \item If two power series with the center 0 have the same sum for all $|x|<0.01$, their coefficients are equal. \item If $f$ has all derivatives and its Taylor series at 0 converges for all $x$, its sum is $f(x)$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Calculate $\cos40\dg$ to five decimals by adding and multiplying only. How many terms do you need? Prove that your error is small enough.\end{problem}
+
+\begin{problem}\begin{parts}\item About how many terms of $\ln2=1-\frac12+\frac13-\dots$ does the error bound of Chapter~14 ask for if the error is to be below 0.0001? \item Show that $\ln\dfrac{1+x}{1-x}=2\left(x+\dfrac{x^3}3+\dfrac{x^5}5+\dots\right)$ for $|x|<1$. \item Which $x$ gives $\ln2$? Add four terms. How far are you from 0.693147?\end{parts}\end{problem}
+
+\begin{problem}The sine integral is $\operatorname{Si}(x)=\int_0^x\frac{\sin t}t\,dt$ (Chapter~11). Find its series at 0, and calculate $\operatorname{Si}(1)$ to six decimals.\end{problem}
+
+\begin{problem}Find the limits for $x\to0$ with series.
+\begin{rowparts}\item $\dfrac{e^x-1-x-\frac{x^2}2}{x-\sin x}$ \item $\dfrac{\ln(1+x)-x}{x^2}$ \item $\dfrac{x\cos x-\sin x}{x^3}$\end{rowparts}\end{problem}
+
+\begin{problem}At the height $h$ above the ground the acceleration of gravity is $g(h)=g\left(1+\frac hR\right)^{-2}$, with $g=9.8$~m/s$^2$ and the radius of the Earth $R=6{,}371$~km.
+\begin{parts}\item Find the first three terms of its series in $\frac hR$. \item By how many percent is $g$ smaller on a mountain 8~km high? \item Compare three terms with the exact value at the height of a space station, 400~km.\end{parts}\end{problem}
+
+\begin{problem}Calculate $\pi$ with Machin's formula. Use the terms up to $x^7$ for $\arctan\frac15$ and only the first term for $\arctan\frac1{239}$. How many decimals are right? Which of the two series causes most of the error?\end{problem}
+
+\begin{problem}(The second derivative from data.) Let $f^{(4)}$ be continuous near $x$.
+\begin{parts}\item Use Taylor's formula at $x$ with $n=3$ for $h$ and for $-h$ to show that
+\[\frac{f(x+h)-2f(x)+f(x-h)}{h^2}=f''(x)+\frac{h^2}{12}f^{(4)}(c)\]
+for some $c$ between $x-h$ and $x+h$. \item Test this for $f(x)=\ln x$ at $x=2$ with $h=0.1$. Compare the true error with the one that the formula predicts if you put $c=2$.\end{parts}\end{problem}
+
+\begin{problem}For small swings of a pendulum one replaces $\sin\theta$ by $\theta$.
+\begin{parts}\item Show that $0<\theta-\sin\theta<\frac{\theta^3}6$ for $0<\theta\le1$. \item Up to which angle, in degrees, is the error certainly at most 1\% of $\theta$?\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item Differentiate the geometric series to find $\sum_{n=1}^\infty n\,x^{n-1}$ for $|x|<1$. \item Calculate $\frac12+\frac24+\frac38+\frac4{16}+\dots$ \item You repeat an experiment until the first success, which has the probability $p$ each time. Use (a) to show that this takes $\frac1p$ trials on average (Volume~6, Chapter~5).\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item Write $e^{i\pi/3}$ and $e^{\ln2-i\pi/2}$ in the form $a+bi$. \item Write $-1+i$ in the form $re^{i\theta}$, and calculate $(-1+i)^{12}$. \item Use $\cos\theta=\frac12(e^{i\theta}+e^{-i\theta})$ to show that $\cos^3\theta=\frac14\cos3\theta+\frac34\cos\theta$. \item Find an antiderivative of $e^{-x}\sin2x$ with complex numbers.\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}(How small should $h$ be?) Let a computer calculate the central quotient $\frac{f(1+h)-f(1-h)}{2h}$ for $f=\sin$ and $h=10^{-1},10^{-2},\dots,10^{-12}$.
+\begin{parts}\item Print the error, the distance from $\cos1$, for each $h$. Where is it smallest? \item A computer usually rounds with a relative error of about $10^{-16}$. Explain why the rounding brings an error of about $\frac{10^{-16}}h$ into the quotient. \item Add this to the size of the error in Example~\ref{ex:715diff}, taking $f'''\approx-\frac12$, and find the $h$ that makes the sum smallest. Does it agree with (a)? \item Do the same with the forward quotient.\end{parts}\end{problem}
+
+\begin{problem}The function $f(x)=\frac1{1+x^2}$ has all derivatives for every real $x$.
+\begin{parts}\item Find its series at 0 and its radius. \item Plot $f$ with $T_4$, $T_8$ and $T_{16}$ for $-1.5\le x\le1.5$. What do you see? \item On the real line nothing special happens at $x=\pm1$. Look for the reason in the complex plane: where is $1+z^2=0$, and how far is that from 0? \item Guess the radius of the Taylor series of $f$ at $a=1$.\end{parts}\end{problem}
+
+\begin{problem}Calculate $e^{-20}$ on a computer by adding the terms $\frac{(-20)^n}{n!}$ until they no longer change the sum.
+\begin{parts}\item Compare the result with the true value, about $2.0612\cdot10^{-9}$. \item Which term is the largest, and how large is it? \item A computer keeps about 16 digits. Explain the error. \item Calculate $e^{20}$ in the same way and take $\frac1{e^{20}}$. Why is this so much better?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(The remainder as an integral.) Let $f^{(n+1)}$ be continuous on an interval that contains $a$ and $x$. Problem~24 of Chapter~10 showed for $n=1$ that
+\[f(x)=T_n(x)+\int_a^x\frac{(x-t)^n}{n!}\,f^{(n+1)}(t)\,dt.\]
+\begin{parts}\item Check the formula for $n=0$. \item Show with integration by parts that it holds for $n$ if it holds for $n-1$, where $n\ge1$. \item Derive the bound $\frac{M|x-a|^{n+1}}{(n+1)!}$ from it. \item Which error does the formula give for $e$ if you stop after $\frac1{n!}$? Show that this error is less than $\frac3{(n+1)!}$. (You may use $e<3$.)\end{parts}\end{starproblem}
+
+\begin{starproblem}(The number $e$ is irrational.) Suppose that $e=\frac pq$ with positive whole numbers $p$ and $q$. Let $s=1+1+\frac1{2!}+\dots+\frac1{q!}$.
+\begin{parts}\item Show that $0<e-s<\dfrac1{q!\,q}$. \emph{Hint}: compare the rest of the series with a geometric series. \item Show that $q!\,(e-s)$ would be a whole number, and find the contradiction. \item Why does this argument not work for $\ln2=1-\frac12+\frac13-\dots$?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The binomial series.) Let $r$ be a real number that isn't $0,1,2,\dots$, and let $b_0=1$ and $b_n=\frac{r(r-1)\cdots(r-n+1)}{n!}$ for $n\ge1$.
+\begin{parts}\item Show that $\sum b_nx^n$ has the radius 1. \item Let $g(x)$ be its sum for $|x|<1$. Show that $(n+1)b_{n+1}+n\,b_n=r\,b_n$, and conclude that $(1+x)\,g'(x)=r\,g(x)$. \item Differentiate $g(x)(1+x)^{-r}$, and conclude that $g(x)=(1+x)^r$. \item Use $r=-\frac12$ to find the first four terms of the series of $\arcsin x$.\end{parts}\end{starproblem}
+
+\begin{starproblem}(When does a Taylor series fail?) Let all derivatives of $f$ exist on an open interval $I$ around $a$.
+\begin{parts}\item Suppose that there are numbers $C$ and $K$ with $|f^{(n)}(t)|\le C\,K^n$ for all $n$ and all $t$ in $I$. Show that the Taylor series at $a$ has the sum $f(x)$ for every $x$ in $I$. \item Let $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$, with $a=0$. Show that for every $x>0$ and every $n\ge1$ there is a $c$ between 0 and $x$ with $f^{(n)}(c)=\frac{n!}{x^n}\,e^{-1/x^2}$. So the derivatives near 0 become enormous. \item The function $g$ with $g(x)=e^{-1/x}$ for $x>0$ and $g(x)=0$ for $x\le0$ also has derivatives of every order everywhere, by the same argument. Show that
+\[s(x)=\frac{g(x)}{g(x)+g(1-x)}\]
+has them too, and that it is 0 for $x\le0$, 1 for $x\ge1$ and increasing in between.\end{parts}
+(So a smooth function can start from rest, move, and come to rest again. No power series can do that. Volume~54 builds its bump functions in this way.)\end{starproblem}
+
+\begin{starproblem}(One law for all exponents.) Let $P_N(z)=\sum_{n=0}^N\frac{z^n}{n!}$, and let $z,w$ be complex numbers.
+\begin{parts}\item Use the binomial theorem to show that $P_N(z+w)$ is the sum of all $\frac{z^j}{j!}\cdot\frac{w^k}{k!}$ with $j+k\le N$. \item Which terms of the product $P_N(z)\,P_N(w)$ are missing in this sum? Conclude that
+\[|P_N(z)P_N(w)-P_N(z+w)|\le P_N(|z|)\,P_N(|w|)-P_N(|z|+|w|).\] \item Let $N\to\infty$ and conclude that $e^{z+w}=e^ze^w$. \item Find all complex numbers $z$ with $e^z=1$.\end{parts}
+(Volume~31, Chapter~3 continues from here with logarithms of complex numbers.)\end{starproblem}
+\countproblems

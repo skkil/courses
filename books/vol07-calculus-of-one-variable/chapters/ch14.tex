@@ -1,0 +1,463 @@
+\chapter{Infinite Series}
+
+\begin{opening}
+Stack blocks over the edge of a table. How far out can the top one reach?
+\end{opening}
+
+\bigpicture
+
+As far as you like, if you have enough blocks. With $n$ equal blocks, one on each level, the top one can stick out by
+\[\frac12\Bigl(1+\frac12+\frac13+\dots+\frac1n\Bigr)\]
+block lengths. This sum has no upper limit, but it grows very slowly. Four blocks bring the top one a full block length beyond the edge, and 31 blocks bring it two lengths out. For ten lengths you need 272 million blocks.
+
+Volume~3, Chapter~11 added two kinds of endless sums, the geometric ones and $1+\frac12+\frac13+\cdots$ Most series have no simple formula for their partial sums. So you ask two other questions. Does the series settle at a number at all? If it does, how far is a partial sum from that number?
+
+The answer to the first depends on how fast the terms shrink. You find out by comparing them with terms that you know: with $r^k$, with $\frac1{k^p}$, or with an integral. The answer to the second comes from the same comparison. If the signs change, positive and negative terms can cancel, and then a series may settle although its terms shrink slowly. The price is that such a sum depends on the order in which you add.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,fill=mbtint,text width=40mm](a)at(0,0){Do the terms $a_k$ go to 0?};
+\node[mapbox,text width=36mm](d)at(5.6,0){The series diverges.};
+\node[mapbox,fill=mbtint,text width=40mm](b)at(0,-1.25){Are all terms positive?};
+\node[mapbox,text width=27mm,minimum height=18mm](p1)at(-6.1,-3.35){\textbf{Like $\frac1{k^p}$ or $r^k$}\\compare};
+\node[mapbox,text width=27mm,minimum height=18mm](p3)at(-2.65,-3.35){\textbf{Factorials,\\$k$-th powers}\\ratio, root};
+\node[mapbox,text width=25mm,minimum height=18mm](p2)at(0.72,-3.35){\textbf{Falling $f(k)$}\\integrate $f$};
+\node[mapbox,text width=43mm,minimum height=18mm](n1)at(5.25,-3.35){\textbf{Test $|a_k|$ first.} If this fails: do the signs alternate while $|a_k|$ falls to 0?};
+\draw[maparrow](a)--node[above,black]{no}(d);
+\draw[maparrow](a)--node[right,black]{yes}(b);
+\draw[maparrow](b.south)--++(0,-0.35)-|node[pos=0.25,above,black]{yes}(p1.north);
+\draw[maparrow](b.south)--++(0,-0.35)-|(p3.north);
+\draw[maparrow](b.south)--++(0,-0.35)-|(p2.north);
+\draw[maparrow](b.east)-|node[pos=0.25,above,black]{no}(n1.north);
+\end{tikzpicture}
+\caption{Which test to try.}\label{fig:714map}
+\end{figure}
+
+\section{Adding forever}
+
+\keyidea{A series converges if its partial sums settle at a number. For this the terms must go to 0. But terms that go to 0 don't guarantee it.}
+
+\begin{definition}{Convergent series}\index{series}
+The series $\sum_{k=1}^\infty a_k$ has the \term[partial sum]{partial sums} $s_n=a_1+a_2+\dots+a_n$. It \term[convergent series]{converges} to the \emph{sum} $s$ if $s_n\to s$: for every $\varepsilon>0$ there is an $N$ with $|s-s_n|<\varepsilon$ for all $n\ge N$. If there is no such number $s$, the series \term[divergent series]{diverges}.
+
+For a convergent series, $R_n=s-s_n=a_{n+1}+a_{n+2}+\cdots$ is the \term[remainder!of a series]{remainder} after $n$ terms. It goes to 0.
+\end{definition}
+
+A series may also start at $k=0$ or at any other index. We write $\sum a_k$ when the start doesn't matter.
+
+\begin{theorem}{First facts}\label{th:714first}\index{divergence test}\index{series!rules}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item \textbf{Divergence test.} If $a_k$ doesn't go to 0, then $\sum a_k$ diverges.
+\item If $\sum a_k=A$ and $\sum b_k=B$ converge, then $\sum(a_k+b_k)=A+B$ and $\sum c\,a_k=cA$ for every number $c$.
+\item If you change, add or drop finitely many terms, the sum may change. Whether the series converges doesn't change.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+If $s_n\to s$, then $a_n=s_n-s_{n-1}\to s-s=0$. The second point is the law for limits of sums, used on the partial sums. For the third, from some $n$ on all partial sums are shifted by the same number.
+\end{proof}
+
+Sometimes most of the terms cancel. Then the partial sums have a short formula.
+
+\begin{example}{Two sums that collapse}\label{ex:714tel}\index{telescoping series}
+Do they converge? (a) $\displaystyle\sum_{k=1}^\infty\frac1{k(k+2)}$ \quad(b) $\displaystyle\sum_{k=1}^\infty\ln\Bigl(1+\frac1k\Bigr)$
+
+\solution
+\step{(a) Partial fractions} $\frac1{k(k+2)}=\frac12\bigl(\frac1k-\frac1{k+2}\bigr)$. In $s_n$ each $\frac1{k+2}$ cancels against a later $\frac1k$. Only the first two and the last two remain:
+\[s_n=\frac12\Bigl(1+\frac12-\frac1{n+1}-\frac1{n+2}\Bigr)\to\frac34.\]
+
+\step{(b) Logarithms} $\ln\frac{k+1}k=\ln(k+1)-\ln k$, so $s_n=\ln(n+1)-\ln1=\ln(n+1)$. This grows beyond every bound. The series diverges, although its terms go to $\ln1=0$.
+\end{example}
+
+\quickq{The partial sums of a series are $s_n=\frac{4n}{n+1}$. What is the sum of the series, and what is its tenth term?}
+
+\section{Tests by comparison}
+
+\keyidea{If the terms aren't negative, the partial sums can only rise. Then the series converges exactly when they stay below some bound, and a larger series that converges gives you such a bound.}
+
+\begin{theorem}{Series without negative terms}\label{th:714pos}
+Let $a_k\ge0$ for all $k$. Then $\sum a_k$ converges if and only if there is a number $M$ with $s_n\le M$ for all $n$. In that case the sum is at most $M$.
+\end{theorem}
+
+The partial sums rise and can't pass $M$, so they must settle somewhere. That there is really a number at which they settle is the completeness of the real numbers (Volume~21, Chapter~2). For $a_k\ge0$ one writes $\sum a_k<\infty$ if the series converges and $\sum a_k=\infty$ if it diverges.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=4.4cm,y=4.4cm]
+\draw[helper](0,0)rectangle(2,1);
+\foreach\x/\y/\s in{0/0/1,1/0/0.5,1/0.5/0.33333,1.5/0/0.25,1.5/0.25/0.2,1.5/0.45/0.16667,1.5/0.61667/0.14286,1.75/0/0.125,1.75/0.125/0.11111,1.75/0.23611/0.1,1.75/0.33611/0.09091,1.75/0.42702/0.08333,1.75/0.51035/0.07692,1.75/0.58727/0.07143,1.75/0.6587/0.06667}\draw[shape fill,line width=0.6pt](\x,\y)rectangle(\x+\s,\y+\s);
+\foreach\y/\s in{0.0000/0.0625,0.0625/0.0588,0.1213/0.0556,0.1769/0.0526,0.2295/0.0500,0.2795/0.0476,0.3271/0.0455,0.3726/0.0435,0.4161/0.0417,0.4577/0.0400,0.4977/0.0385,0.5362/0.0370,0.5732/0.0357,0.6089/0.0345,0.6434/0.0333,0.6768/0.0323}\draw[mbblue,fill=mbtint,line width=0.3pt](1.875,\y)rectangle(1.875+\s,\y+\s);
+\draw[helper](1,0)--(1,1)(1.5,0)--(1.5,1)(1.75,0)--(1.75,1)(1.875,0)--(1.875,1);
+\node at(0.5,0.5){$1\times1$};\node at(1.25,0.25){$\frac12\times\frac12$};\node at(1.167,0.667){$\frac13\times\frac13$};\node[font=\scriptsize]at(1.625,0.125){$\frac14\times\frac14$};
+\end{tikzpicture}
+\caption{Squares with the sides $1,\frac12,\frac13,\frac14,\dots$ in a rectangle of the area 2. The column that begins with $\frac1{2^j}$ is $\frac1{2^j}$ wide and holds $2^j$ squares, each with a side of at most $\frac1{2^j}$. So $\sum\frac1{k^2}<2$.}\label{fig:714squares}
+\end{figure}
+
+\begin{theorem}{Comparison tests}\label{th:714comp}\index{comparison test!for series}\index{limit comparison test}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item \textbf{Comparison.} Let $0\le a_k\le b_k$ from some index on. If $\sum b_k$ converges, so does $\sum a_k$. If $\sum a_k$ diverges, so does $\sum b_k$.
+\item \textbf{Limit comparison.} Let $a_k>0$ and $b_k>0$, and let $\dfrac{a_k}{b_k}\to c$ with $0<c<\infty$. Then $\sum a_k$ and $\sum b_k$ both converge or both diverge.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+For the first part, leave out the finitely many terms before that index. The partial sums of $\sum a_k$ then stay below the sum of $\sum b_k$. For the second part, from some index on the quotient lies between $\frac c2$ and $2c$, so $\frac c2\,b_k\le a_k\le2c\,b_k$. Now use the first part twice.
+\end{proof}
+
+If $\frac{a_k}{b_k}\to0$, only one direction remains: when $\sum b_k$ converges, so does $\sum a_k$.
+
+For the limit comparison, keep only the strongest part of the top and of the bottom. The rest doesn't matter for large $k$. You already know that $\sum\frac1k$ diverges, that $\sum\frac1{k^2}$ converges, and that $\sum r^k$ converges for $0<r<1$.
+
+\begin{example}{Four comparisons}\label{ex:714comp}
+Which of these converge?
+\quad(a) $\displaystyle\sum\frac1{2^k+k}$\quad(b) $\displaystyle\sum\frac{2k+3}{k^3+k+1}$\quad(c) $\displaystyle\sum\sin\frac1k$\quad(d) $\displaystyle\sum\frac{\ln k}k$
+
+\solution
+\step{(a) Geometric} $\frac1{2^k+k}<\frac1{2^k}$, so it converges.
+
+\step{(b) Strongest powers} The terms are like $\frac{2k}{k^3}=\frac2{k^2}$. Indeed $a_k\big/\frac1{k^2}=\frac{2k^3+3k^2}{k^3+k+1}\to2$. It converges.
+
+\step{(c) Sine near 0} $\sin\frac1k\big/\frac1k\to1$, because $\frac{\sin x}x\to1$ for $x\to0$. It diverges like the harmonic series.
+
+\step{(d) Larger than $\frac1k$} For $k\ge3$ we have $\ln k>1$, so $\frac{\ln k}k>\frac1k$. It diverges.
+\end{example}
+
+\quickq{Does $\sum\frac{5k-2}{3k^2+1}$ converge? And $\sum\frac{5k-2}{3^k+1}$?}
+
+\section{The integral test}
+
+\keyidea{If $f$ is positive and falling, $\sum f(k)$ and $\int_1^\infty f(x)\,dx$ converge together. The integral also tells you how much is missing after $n$ terms.}
+
+\begin{theorem}{Integral test}\label{th:714int}\index{integral test}
+Let $f$ be continuous, positive and decreasing on $[1,\infty)$, and let $a_k=f(k)$. Then
+\[\int_1^{n+1}f(x)\,dx\le s_n\le a_1+\int_1^nf(x)\,dx.\]
+So $\sum a_k$ converges exactly when $\int_1^\infty f(x)\,dx$ converges. In that case the remainder satisfies
+\[\int_{n+1}^\infty f(x)\,dx\le R_n\le\int_n^\infty f(x)\,dx.\]
+\end{theorem}
+\begin{proof}
+For $k\le x\le k+1$ we have $a_{k+1}\le f(x)\le a_k$. Integrate over this interval, whose length is 1: $a_{k+1}\le\int_k^{k+1}f(x)\,dx\le a_k$. Add these for $k=1,\dots,n$, or for $k=1,\dots,n-1$, and you get the first line (Figure~\ref{fig:714stairs}). For the remainder add from $n+1$, or from $n$, to infinity.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=7.6cm,height=4.9cm,xmin=0,xmax=7,ymin=0,ymax=2.35,xtick={1,...,6},ytick=\empty,ylabel={}]
+\foreach\k in{1,...,5}{\edef\t{\noexpand\draw[mbblue,fill=mbblue!14](axis cs:\k,0)rectangle(axis cs:\k+1,2/\k);}\t}
+\addplot[main,domain=0.93:6.8]{2/x};
+\foreach\k in{1,2,3}{\edef\t{\noexpand\node at(axis cs:\k+0.5,0.28){\noexpand\small$a_{\k}$};}\t}
+\node[anchor=west]at(axis cs:2.4,1.65){\small$s_5\ge\int_1^6f(x)\,dx$};
+\end{axis}
+\begin{axis}[xshift=8cm,mbaxis,grid=none,width=7.6cm,height=4.9cm,xmin=0,xmax=7,ymin=0,ymax=2.35,xtick={1,...,6},ytick=\empty,ylabel={}]
+\foreach\k in{1,...,6}{\edef\t{\noexpand\draw[mbblue,fill=mbblue!14](axis cs:\k-1,0)rectangle(axis cs:\k,2/\k);}\t}
+\addplot[main,domain=0.93:6.8]{2/x};
+\foreach\k in{1,2,3}{\edef\t{\noexpand\node at(axis cs:\k-0.5,0.28){\noexpand\small$a_{\k}$};}\t}
+\node[anchor=west]at(axis cs:2.1,1.65){\small$s_6\le a_1+\int_1^6f(x)\,dx$};
+\end{axis}
+\end{tikzpicture}
+\caption{The same rectangles of width 1, once standing to the right of $k$ and once to the left. Their total lies between two areas under the curve.}\label{fig:714stairs}
+\end{figure}
+
+It is enough if $f$ falls from some $N$ on. Then start the sum and the integral there. From $\int_1^\infty x^{-p}\,dx$ (Chapter~13) you get the family of series that is used most for comparisons.
+
+\begin{theorem}{The $p$-series}\label{th:714p}\index{p-series@$p$-series}
+The series $\displaystyle\sum_{k=1}^\infty\frac1{k^p}$ converges for $p>1$ and diverges for $p\le1$.
+\end{theorem}
+
+For $p\le0$ the terms don't even go to 0. The border lies exactly at the harmonic series: $\sum k^{-1.01}$ converges.
+
+\begin{example}{Ten terms and two integrals}\label{ex:714euler}
+The first ten terms of $\sum\frac1{k^2}$ add up to 1.54977. What is the sum of the whole series?
+
+\solution
+\step{Bounds for the rest} $\int_n^\infty\frac{dx}{x^2}=\frac1n$, so $\frac1{11}\le R_{10}\le\frac1{10}$.
+
+\step{Add} The sum lies between $1.54977+0.09090$ and $1.54977+0.10000$, so between 1.6406 and 1.6498. The middle, 1.6452, is wrong by at most 0.0046.
+
+\checkit The exact value is $\frac{\pi^2}6=1.64493\dots$ (Volume~3, Chapter~11). Without the integrals the error of ten terms is about 0.095, twenty times as much.
+\end{example}
+
+\begin{theorem}{How the harmonic sums grow}\label{th:714gamma}\index{harmonic series!growth}
+Let $H_n=1+\frac12+\dots+\frac1n$. The differences $H_n-\ln n$ go to a number $\gamma=0.57721\dots$, called \term{Euler's constant}. For large $n$ this means $H_n\approx\ln n+\gamma$.
+\end{theorem}
+\begin{proof}
+On the left of Figure~\ref{fig:714stairs} take $f(x)=\frac1x$. The piece of the $k$-th rectangle above the curve has the area $c_k=\frac1k-\int_k^{k+1}\frac{dx}x$, and $0\le c_k\le\frac1k-\frac1{k+1}$. The series of these bounds collapses to 1, so $\sum c_k$ converges. Its sum is $\gamma$, and its partial sums are $H_n-\ln(n+1)$. Since $\ln(n+1)-\ln n\to0$, $H_n-\ln n$ has the same limit.
+\end{proof}
+
+Nobody knows whether $\gamma$ is a fraction.
+
+\begin{example}{The stack of blocks}\label{ex:714blocks}\index{block stacking}\index{center of mass}
+All blocks have the length 1. How far can $n$ blocks reach beyond the table, one on each level? How many blocks do you need for $m$ lengths?
+
+\solution
+\step{Where to put the next block} Build from the top down. Suppose that the upper $k$ blocks are placed so that their common center of mass lies exactly above the right edge of block $k+1$. They are then just in balance. The center of block $k+1$ itself lies $\frac12$ behind its edge. The center of all $k+1$ blocks lies behind this edge by $\frac{k\cdot0+1\cdot\frac12}{k+1}=\frac1{2(k+1)}$. This is how far block $k+1$ may stick out over the one below it.
+
+\step{Add} The top block sticks out by $\frac12$ over the second, that one by $\frac14$ over the third, and so on, down to the table. Together this is $\frac12+\frac14+\dots+\frac1{2n}=\frac12H_n$.
+
+\step{Count} For $m$ lengths you need $H_n\ge2m$, so $\ln n+\gamma\approx2m$ and $n\approx e^{2m-\gamma}$. For $m=2$ this gives 30.7, and in fact 31 blocks are needed. Every further length takes $e^2\approx7.4$ times as many blocks.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=2.7cm,y=1cm]
+\draw[fill=black!9,draw=black!60](-1.25,-0.45)rectangle(0,0);
+\foreach\r/\l in{0.0161/0,0.0328/1,0.0500/2,0.0679/3,0.0864/4,0.1056/5,0.1256/6,0.1465/7,0.1682/8,0.1909/9,0.2148/10,0.2398/11,0.2661/12,0.2938/13,0.3233/14,0.3545/15,0.3878/16,0.4236/17,0.4620/18,0.5037/19,0.5491/20,0.5991/21,0.6547/22,0.7172/23,0.7886/24,0.8720/25,0.9720/26,1.0970/27,1.2636/28,1.5136/29,2.0136/30}\draw[mbblue,fill=mbtint,line width=0.5pt](\r-1,0.145*\l)rectangle(\r,0.145*\l+0.145);
+\draw[helper](0,0)--(0,-0.85);\draw[helper](2.0136,4.35)--(2.0136,-0.85);
+\draw[latex-latex,mbblue](0,-0.72)--(2.0136,-0.72)node[midway,below,black]{2.01 block lengths};
+\node[anchor=north west]at(2.2,3.2){\small\begin{tabular}{@{}cr@{}}\toprule lengths & blocks\\\midrule1&4\\2&31\\3&227\\5&12{,}367\\10&272{,}400{,}600\\\bottomrule\end{tabular}};
+\end{tikzpicture}
+\caption{31 blocks, each just in balance. Seen from the side, the right edge of the stack is close to a logarithm curve. The table shows how many blocks you need.}\label{fig:714stack}
+\end{figure}
+
+With one block on each level nothing reaches farther. If you also use blocks as counterweights, three of them already reach one length (Problem~10). With $n$ blocks one can then reach a distance that grows like $\sqrt[3]n$, much faster than the logarithm. This was shown only in the years after 2000.
+
+\quickq{For which $p$ does $\displaystyle\sum_{k=1}^\infty\frac k{(k^2+1)^p}$ converge?}
+
+\section{The ratio and root tests}
+
+\keyidea{If each term is, in the long run, about $L$ times the one before, the series behaves like a geometric series with the ratio $L$. It converges for $L<1$ and diverges for $L>1$. For $L=1$ the test says nothing.}
+
+\begin{theorem}{Ratio test and root test}\label{th:714ratio}\index{ratio test}\index{root test}
+Let $a_k>0$, and suppose that one of the limits
+\[L=\lim_{k\to\infty}\frac{a_{k+1}}{a_k}\qquad\text{or}\qquad L=\lim_{k\to\infty}\sqrt[k]{a_k}\]
+exists, where $L=\infty$ is allowed. (For the root test $a_k\ge0$ is enough.) If $L<1$, $\sum a_k$ converges. If $L>1$, the terms don't go to 0, and $\sum a_k$ diverges. If $L=1$, both are possible.
+\end{theorem}
+\begin{proof}
+Let $L<1$ and choose $r$ with $L<r<1$. From some index $N$ on, $a_{k+1}\le r\,a_k$. So $a_{N+1}\le r\,a_N$, $a_{N+2}\le r^2a_N$, and so on. From there on the series is smaller than the geometric series $a_N(1+r+r^2+\cdots)$. In the root test $a_k\le r^k$ from some index on, again a geometric series. If $L>1$, then from some index on the terms rise, or $a_k\ge1$. For $L=1$ look at $\sum\frac1k$ and $\sum\frac1{k^2}$: the ratios $\frac k{k+1}$ and $\frac{k^2}{(k+1)^2}$ both go to 1.
+\end{proof}
+
+Use the ratio test for factorials and products, and the root test when the whole term is a $k$-th power. For the root test you need $\sqrt[k]k\to1$ (Chapter~1, Problem~25), and so $\sqrt[k]{k^p}\to1$ for every $p$. Neither test can decide about powers of $k$ alone. Compare those with a $p$-series.
+
+\begin{example}{Four quick decisions}
+Which converge? (a) $\displaystyle\sum\frac{k^2}{2^k}$\quad(b) $\displaystyle\sum\frac{5^k}{k!}$\quad(c) $\displaystyle\sum\frac{k!}{k^k}$\quad(d) $\displaystyle\sum\Bigl(\frac{3k+1}{2k+5}\Bigr)^k$
+
+\solution
+\step{(a) Ratio} $\frac{(k+1)^2}{2^{k+1}}\cdot\frac{2^k}{k^2}=\frac12\bigl(1+\frac1k\bigr)^2\to\frac12$. It converges.
+
+\step{(b) Ratio} $\frac{5^{k+1}}{(k+1)!}\cdot\frac{k!}{5^k}=\frac5{k+1}\to0$. It converges.
+
+\step{(c) Ratio} $\frac{(k+1)!}{(k+1)^{k+1}}\cdot\frac{k^k}{k!}=\bigl(\frac k{k+1}\bigr)^k=\frac1{(1+1/k)^k}\to\frac1e$. It converges.
+
+\step{(d) Root} $\sqrt[k]{a_k}=\frac{3k+1}{2k+5}\to\frac32$. It diverges.
+\end{example}
+
+The terms of a convergent series go to 0. So (a), (b) and (c) also rank these functions for large $k$: $2^k$ beats $k^2$, $k!$ beats $5^k$, and $k^k$ beats $k!$. The same proofs work for every power of $k$ and every base.
+
+The comparison with a geometric series also bounds the remainder.
+
+\begin{property}{Remainder with ratios}\label{pr:714rest}\index{remainder!of a series}
+Let $a_k>0$. If $\frac{a_{k+1}}{a_k}\le r<1$ for all $k\ge n+1$, then $\displaystyle a_{n+1}<R_n\le\frac{a_{n+1}}{1-r}$.
+\end{property}
+
+Take $\sum_{k=0}^\infty\frac{5^k}{k!}$, shown in Figure~\ref{fig:714bars}. Up to $k=12$ the terms add up to 148.1135. The next one is $a_{13}=0.1960$, and from there on the ratios are at most $\frac5{14}$. So the rest is less than $\frac{0.1960}{1-5/14}<0.305$, and the sum lies between 148.309 and 148.419. (Chapter~15 shows that it is $e^5=148.4131\dots$)
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=13pt,width=13cm,height=5cm,axis lines=left,ymin=0,ymax=33,xmin=-0.8,xmax=13.8,xtick={0,...,13},ytick={10,20,30},ticklabel style={font=\scriptsize},xlabel={$k$},every axis x label/.style={at={(ticklabel* cs:1.01)},anchor=west},ylabel={$a_k$},every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south}]
+\addplot[main,fill=mbblue!20]coordinates{(0,1)(1,5)(2,12.5)(3,20.833)(4,26.042)(5,26.042)(6,21.701)(7,15.501)(8,9.688)(9,5.382)(10,2.691)(11,1.223)(12,0.51)(13,0.196)};
+\node[anchor=west,font=\small]at(axis cs:0,30.6){ratio $\frac5{k+1}\ge1$};
+\node[anchor=west,font=\small]at(axis cs:7.6,18){ratio less than 1, and falling};
+\draw[helper](axis cs:4.5,0)--(axis cs:4.5,32);
+\end{axis}
+\end{tikzpicture}
+\caption{The terms $\frac{5^k}{k!}$ rise at first. Only the ratios for large $k$ decide about convergence.}\label{fig:714bars}
+\end{figure}
+
+\begin{mistake}
+``Each term is smaller than the one before, so the ratio is less than 1 and the series converges.'' For $\sum\frac1k$ every ratio $\frac k{k+1}$ is less than 1, and the series diverges. The \emph{limit} of the ratios must be less than 1. Then all late ratios stay below one fixed number $r<1$.
+\end{mistake}
+
+\quickq{Does $\displaystyle\sum\frac{(k!)^2}{(2k)!}$ converge?}
+
+\section{Alternating series}
+
+\keyidea{If the signs alternate and the sizes of the terms fall to 0, the series converges. The error of a partial sum is at most the first term that you leave out.}
+
+\begin{theorem}{Alternating series test}\label{th:714alt}\index{alternating series}\index{Leibniz, Gottfried Wilhelm!test for alternating series}
+Let $b_1\ge b_2\ge b_3\ge\dots\ge0$ and $b_k\to0$. Then
+\[\sum_{k=1}^\infty(-1)^{k+1}b_k=b_1-b_2+b_3-b_4+\cdots\]
+converges. Its sum $s$ lies between any two neighboring partial sums, so $|s-s_n|\le b_{n+1}$.
+\end{theorem}
+\begin{proof}
+From $s_n$ to $s_{n+2}$ you take a step $b_{n+1}$ in one direction and a step $b_{n+2}\le b_{n+1}$ back. So the sums $s_2,s_4,\dots$ rise, the sums $s_1,s_3,\dots$ fall, and all the even ones stay below all the odd ones (Figure~\ref{fig:714zigzag}). Both groups settle, since each is monotone and bounded. The distance $s_{2n+1}-s_{2n}=b_{2n+1}$ goes to 0, so they settle at the same number $s$, and it lies between them.
+\end{proof}
+
+Leibniz described this test in a manuscript of 1676. The best known example is
+\[1-\frac12+\frac13-\frac14+\frac15-\cdots=\ln2.\]
+Theorem~\ref{th:714gamma} gives the value. Add all $\frac1k$ up to $2n$ and subtract the ones with even $k$ twice:
+\[s_{2n}=H_{2n}-2\Bigl(\frac12+\frac14+\dots+\frac1{2n}\Bigr)=H_{2n}-H_n\to\bigl(\ln2n+\gamma\bigr)-\bigl(\ln n+\gamma\bigr)=\ln2.\]
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=12.6cm,height=5.4cm,xmin=0,xmax=16.6,ymin=0.42,ymax=1.08,xtick={1,...,16},ytick={0.5,0.6,...,1.05},xlabel={$n$},ylabel={$s_n$},yticklabel style={/pgf/number format/fixed}]
+\draw[helper](axis cs:0,0.6931)--(axis cs:16.4,0.6931);
+\addplot[main,mark=*,mark size=1.4pt]coordinates{(1,1)(2,0.5)(3,0.83333)(4,0.58333)(5,0.78333)(6,0.61667)(7,0.75952)(8,0.63452)(9,0.74563)(10,0.64563)(11,0.73654)(12,0.65321)(13,0.73013)(14,0.6587)(15,0.72537)(16,0.66287)};
+\node[anchor=west,fill=white,inner sep=1.5pt]at(axis cs:3.2,0.93){\small odd $n$: falling};
+\node[anchor=west,fill=white,inner sep=1.5pt]at(axis cs:4.2,0.53){\small even $n$: rising};
+\node[anchor=south,fill=white,inner sep=1.5pt]at(axis cs:14.2,0.82){\small$\ln2\approx0.6931$};
+\end{axis}
+\end{tikzpicture}
+\caption{The partial sums of $1-\frac12+\frac13-\cdots$ enclose the sum from both sides.}\label{fig:714zigzag}
+\end{figure}
+
+The error bound is easy to use, but this series settles slowly. For an error of at most 0.001 the test asks for $\frac1{n+1}\le0.001$, so for 999 terms. The mean of two neighboring partial sums is much better. Here $\frac12(s_{10}+s_{11})=0.6911$ is already wrong by only 0.002.
+
+Without its signs this series diverges. Many other series converge with or without them.
+
+\begin{definition}{Absolute and conditional convergence}
+A series $\sum a_k$ is \term[absolutely convergent series]{absolutely convergent} if $\sum|a_k|$ converges. It is \term[conditionally convergent series]{conditionally convergent} if it converges but $\sum|a_k|$ diverges.
+\end{definition}
+
+\begin{theorem}{Absolute convergence is enough}\label{th:714abs}
+If $\sum|a_k|$ converges, then $\sum a_k$ converges.
+\end{theorem}
+\begin{proof}
+As for integrals in Chapter~13, $0\le a_k+|a_k|\le2|a_k|$. By comparison $\sum(a_k+|a_k|)$ converges. Subtract the convergent series $\sum|a_k|$, and $\sum a_k$ is left.
+\end{proof}
+
+So for terms with any signs, first use the tests of the last sections on $|a_k|$. If the ratio test or the root test gives $L>1$ for $|a_k|$, then $a_k$ doesn't go to 0, and $\sum a_k$ diverges.
+
+\begin{example}{With and without signs}\label{ex:714abs}
+Test (a) $\displaystyle\sum\frac{\sin k}{k^2}$, (b) $\displaystyle\sum\frac{(-1)^k}{\sqrt k}$, (c) $\displaystyle\sum\frac{(-3)^k}{k^5}$.
+
+\solution
+\step{(a) Absolutely convergent} $\left|\frac{\sin k}{k^2}\right|\le\frac1{k^2}$. The signs needn't alternate.
+
+\step{(b) Conditionally convergent} $\frac1{\sqrt k}$ falls to 0, so the series converges. Without signs it is a $p$-series with $p=\frac12$ and diverges.
+
+\step{(c) Divergent} The ratio of the sizes is $3\bigl(\frac k{k+1}\bigr)^5\to3$. The terms don't go to 0.
+\end{example}
+
+\quickq{Why does $\sum_{k=1}^\infty\frac{(-1)^{k+1}}{\sqrt k}$ converge, and how many terms are enough by the theorem for an error of at most 0.01?}
+
+\section{Rearranging a series}
+
+\keyidea{You may change the order of an absolutely convergent series without changing its sum. A conditionally convergent series can be rearranged to have any sum you like.}
+
+In $1-\frac12+\frac13-\frac14+\cdots=\ln2$ change the order: after each positive term take two negative ones.
+\[\underbrace{1-\frac12}_{1/2}-\frac14\;+\;\underbrace{\frac13-\frac16}_{1/6}-\frac18\;+\;\underbrace{\frac15-\frac1{10}}_{1/10}-\frac1{12}+\cdots=\frac12\Bigl(1-\frac12+\frac13-\frac14+\cdots\Bigr)=\frac12\ln2.\]
+Every term of the old series appears exactly once in the new one, and the sum is half as large. (Adding in groups of three does no harm here, since the single terms go to 0.)
+
+\begin{definition}{Rearrangement}
+A \term[rearrangement of a series]{rearrangement} of $\sum a_k$ is a series with the same terms in another order, in which each term of the old series appears exactly once.
+\end{definition}
+
+\begin{theorem}{Riemann's rearrangement theorem}\label{th:714riem}\index{Riemann's rearrangement theorem}
+\begin{itemize}[itemsep=2pt,topsep=1pt]
+\item If $\sum a_k$ converges absolutely with the sum $s$, then every rearrangement converges and has the sum $s$.
+\item If $\sum a_k$ converges conditionally and $T$ is any real number, there is a rearrangement with the sum $T$. There are also rearrangements that diverge.
+\end{itemize}
+\end{theorem}
+\begin{proof}[Why it is true]
+\emph{First part.} If all $a_k\ge0$, each partial sum of the new series consists of terms of the old one. So it is at most $s$, and the new sum is at most $s$. The old series is also a rearrangement of the new one, so the two sums are equal. In general, write $a_k=(a_k+|a_k|)-|a_k|$ and use this on both series on the right.
+
+\emph{Second part.} The positive terms alone have an infinite sum, and so do the negative ones. (If both sums were finite, the convergence would be absolute. If only one were finite, the series would diverge.) Now take positive terms in their order until the sum passes $T$. Then take negative ones until it falls below $T$, then positive ones again, and so on. You never run out of either kind, so every term gets its turn. After each change of direction the sum misses $T$ by at most the last term used, and the terms go to 0.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=13.4cm,height=5.2cm,xmin=0,xmax=31.5,ymin=0.4,ymax=1.72,xtick={5,10,...,30},ytick={0.5,1,1.5},xlabel={$n$},ylabel={$s_n$}]
+\draw[helper](axis cs:0,1.5)--(axis cs:30.6,1.5);\draw[helper](axis cs:0,0.6931)--(axis cs:30.6,0.6931);
+\addplot[main,mark=*,mark size=1.2pt]coordinates{(1,1)(2,1.333)(3,1.533)(4,1.033)(5,1.176)(6,1.287)(7,1.378)(8,1.455)(9,1.522)(10,1.272)(11,1.331)(12,1.383)(13,1.431)(14,1.474)(15,1.514)(16,1.348)(17,1.385)(18,1.419)(19,1.451)(20,1.482)(21,1.510)(22,1.385)(23,1.412)(24,1.438)(25,1.462)(26,1.486)(27,1.508)(28,1.408)(29,1.429)(30,1.450)};
+\addplot[black!60,mark=*,mark size=0.9pt]coordinates{(1,1)(2,0.5)(3,0.83333)(4,0.58333)(5,0.78333)(6,0.61667)(7,0.75952)(8,0.63452)(9,0.74563)(10,0.64563)(11,0.73654)(12,0.65321)(13,0.73013)(14,0.6587)(15,0.72537)(16,0.66287)(17,0.7217)(18,0.66614)(19,0.71877)(20,0.66877)(21,0.71639)(22,0.67094)(23,0.71442)(24,0.67275)(25,0.71275)(26,0.67429)(27,0.71133)(28,0.67562)(29,0.7101)(30,0.67677)};
+\node[anchor=west,fill=white,inner sep=1pt]at(axis cs:11,0.9){\small usual order, sum $\ln2$};
+\node[anchor=west,fill=white,inner sep=1pt]at(axis cs:16.2,1.16){\small rearranged for the sum 1.5};
+\end{axis}
+\end{tikzpicture}
+\caption{Partial sums of the same terms in two orders. The upper order begins with $1+\frac13+\frac15-\frac12+\frac17+\frac19+\frac1{11}+\frac1{13}+\frac1{15}-\frac14$.}\label{fig:714greedy}
+\end{figure}
+
+Riemann's result was published in 1868. An infinite sum is a limit, and a limit can depend on the order of the steps. Many theorems of later volumes therefore ask for absolute convergence.
+
+\quickq{Can $1-\frac14+\frac19-\frac1{16}+\cdots$ get the sum 100 by rearranging? Can $1-\frac13+\frac15-\cdots$?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{35mm}L{117mm}@{}}\toprule
+Idea & What it says\\\midrule
+divergence test & If $a_k\not\to0$, the series diverges. If $a_k\to0$, you know nothing yet.\\[2pt]
+comparison & For terms $\ge0$: smaller than a convergent one, or $\frac{a_k}{b_k}\to c$ with $0<c<\infty$.\\[2pt]
+integral test & $f$ positive and falling: series and integral together, $\int_{n+1}^\infty f\le R_n\le\int_n^\infty f$.\\[2pt]
+$p$-series & $\sum\frac1{k^p}$ converges exactly for $p>1$. $H_n\approx\ln n+0.5772$.\\[2pt]
+ratio and root & Limit $L<1$ converges, $L>1$ diverges, $L=1$ says nothing.\\[2pt]
+alternating & Sizes fall to 0: converges. Error at most the first omitted term.\\[2pt]
+absolute, conditional & $\sum|a_k|$ converges: any order is allowed. Otherwise the order matters.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find the sums.
+\begin{rowparts}\item $\sum\limits_{k=0}^\infty\frac{2^k+3^k}{5^k}$ \item $\sum\limits_{k=1}^\infty\left(\frac1{\sqrt k}-\frac1{\sqrt{k+1}}\right)$ \item $\sum\limits_{k=1}^\infty\frac1{(k+1)(k+3)}$\end{rowparts}\end{problem}
+
+\begin{problem}For which of these series does the divergence test give an answer?
+\begin{rowparts}\item $\sum\frac k{2k+1}$ \item $\sum\frac1{\sqrt k}$ \item $\sum\cos\frac1k$ \item $\sum\left(1-\frac1k\right)^k$ \item $\sum\frac{(-1)^k}k$\end{rowparts}\end{problem}
+
+\begin{problem}Decide with a direct comparison. Write down the inequality.
+\begin{rowparts}\item $\sum\frac1{k^2+3}$ \item $\sum\frac{2+\sin k}{3^k}$ \item $\sum\frac1{2\sqrt k-1}$ \item $\sum\frac{\sqrt k+1}{k}$\end{rowparts}\end{problem}
+
+\begin{problem}Write each series as a number times a $p$-series, and decide.
+\begin{rowparts}\item $\sum\frac3{k^{1.01}}$ \item $\sum\frac1{\sqrt[3]{8k^2}}$ \item $\sum\frac{\sqrt k}{k^2}$ \item $\sum\frac{k^{0.9}}{4k^2}$\end{rowparts}\end{problem}
+
+\begin{problem}Use the ratio test or the root test.
+\begin{rowparts}\item $\sum\frac{k^3}{4^k}$ \item $\sum\frac{k!}{10^k}$ \item $\sum\left(\frac k{2k+5}\right)^k$ \item $\sum\frac{(2k)!}{3^k(k!)^2}$\end{rowparts}\end{problem}
+
+\begin{problem}Absolutely convergent, conditionally convergent or divergent?
+\begin{rowparts}\item $\sum\frac{(-1)^k}{k^3}$ \item $\sum\frac{(-1)^kk}{k+1}$ \item $\sum\frac{(-1)^k\ln k}k$ \item $\sum\frac{(-2)^k}{k!}$\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $a_k\to0$, then $\sum a_k$ converges. \item If $\sum a_k$ converges and all $a_k>0$, then $\sum a_k^2$ converges. \item If $\frac{a_{k+1}}{a_k}<1$ for all $k$ and all $a_k>0$, then $\sum a_k$ converges. \item If $\sum a_k$ and $\sum b_k$ diverge, then $\sum(a_k+b_k)$ diverges. \item If $\sum a_k$ converges conditionally, then $\sum|a_k|=\infty$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Decide with a limit comparison.
+\begin{rowparts}\item $\sum\frac{3k^2-k}{k^4+7}$ \item $\sum\frac1{\sqrt{k^2+k}}$ \item $\sum\left(1-\cos\frac1k\right)$ \item $\sum\frac1{k^{1+1/k}}$\end{rowparts}\end{problem}
+
+\begin{problem}The first five terms of $\sum\frac1{k^3}$ add up to 1.185662.
+\begin{parts}\item Use the integral test to enclose the sum of the whole series. \item How many terms would you need for $R_n\le10^{-4}$ if you only add terms?\end{parts}\end{problem}
+
+\begin{problem}(a) How many bricks of the length 20~cm must you stack, one on each level, so that the top one reaches 50~cm beyond the edge? You may calculate with $H_n\approx\ln n+\gamma$. (b) The bricks are 6~cm high. How high would a stack be that reaches 1~m? (c) Put one block on the table so that its center lies exactly above the edge. Put two more blocks side by side on top of it, so that they touch above its center. Show that all this is in balance. How far does the outer one reach?\end{problem}
+
+\begin{problem}Use the integral test and Problem~10 of Chapter~13 on (a) $\displaystyle\sum_{k=2}^\infty\frac1{k\ln k}$ and (b) $\displaystyle\sum_{k=2}^\infty\frac1{k(\ln k)^2}$. (c) By how much do the partial sums in (a) grow, roughly, between $n=10^6$ and $n=10^{12}$?\end{problem}
+
+\begin{problem}The yearly rainfall of a town varies from year to year, independently and always with the same distribution, and no two values are equal. A year is a record if it has more rain than all years before it. The first year counts as a record.
+\begin{parts}\item Why is year $k$ a record with the probability $\frac1k$? \item How many records do you expect in 100 years? \item After how many years do you expect 7 records? \item A town reports 12 records in 100 years. What might be going on?\end{parts}\end{problem}
+
+\begin{problem}How many terms of $1-\frac1{2^4}+\frac1{3^4}-\frac1{4^4}+\cdots$ guarantee an error of at most 0.0005? Calculate that partial sum. Is it too large or too small?\end{problem}
+
+\begin{problem}The series $\displaystyle\sum_{k=1}^\infty\frac1{k\,2^k}$ also has the sum $\ln2$ (put $x=-\frac12$ into the series of $\ln(1+x)$ in Chapter~15). Show that $R_n<\frac1{(n+1)2^n}$. How many terms give an error below 0.001? Compare with the number of terms that you need for $1-\frac12+\frac13-\cdots$ with its error bound.\end{problem}
+
+\begin{problem}For which $p>0$ do these series converge?
+\begin{rowparts}\item $\displaystyle\sum\bigl(\sqrt{k+1}-\sqrt k\bigr)^p$ \item $\displaystyle\sum\frac{\ln k}{k^p}$ \item $\displaystyle\sum p^k\,k^p$\end{rowparts}\end{problem}
+
+\begin{problem}A rubber band is 2~m long. An ant starts at one end and walks 25~cm toward the other end in each minute. At the end of every minute the band is suddenly stretched by another 2~m, evenly, and the ant is carried along.
+\begin{parts}\item Which fraction of the band does the ant cover in minute $k$? \item Does it ever reach the other end? If so, after about how long, and how long is the band then? \item What if the length of the band is doubled every minute?\end{parts}\end{problem}
+
+\begin{problem}(a) Let $O_n=1+\frac13+\frac15+\dots+\frac1{2n-1}$. Show that $O_n=H_{2n}-\frac12H_n$. (b) Rearrange $1-\frac12+\frac13-\cdots$ so that always $p$ positive terms are followed by $q$ negative ones. Show that the sum is $\ln2+\frac12\ln\frac pq$. \emph{Hint}: after $m$ rounds the partial sum is $O_{pm}-\frac12H_{qm}$. (c) Which $p$ and $q$ give the sum 0?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}A computer adds $1+\frac12+\frac13+\cdots$ and rounds after every step.
+\begin{parts}\item With 32-bit numbers (type \texttt{float32} in Python's NumPy) the sum stops changing. Find out at which value and after how many terms. \item Why does it stop? Between 8 and 16 neighboring 32-bit numbers differ by $2^{-20}$. \item What does this say about testing convergence with a computer? \item Add the first million terms from the smallest to the largest, and compare with $\ln n+\gamma$. Why is this order better?\end{parts}\end{problem}
+
+\begin{problem}Program the method in the proof of Riemann's theorem for $1-\frac12+\frac13-\cdots$ and any target $T$.
+\begin{parts}\item Write down the first ten terms for $T=0$. \item Take 10{,}000 terms for $T=0$, $T=1$ and $T=1.5$. How many positive terms are there for each negative one? \item Explain the numbers with the formula in Problem~17.\end{parts}\end{problem}
+
+\begin{problem}What is $1-1+1-1+\cdots$?
+\begin{parts}\item Someone sets brackets: $(1-1)+(1-1)+\cdots=0$. Another writes $1-(1-1)-(1-1)-\cdots=1$. A third calls the value $S$, sees $S=1-S$ and says $S=\frac12$. What does each of them assume? \item Calculate the averages $\frac{s_1+\dots+s_n}n$ of the partial sums. Where do they go? \item Explain why these averages go to $s$ whenever a series really converges to $s$. \item What do the averages do for $1-2+3-4+\cdots$? (Averages of this kind return in Volume~26, Chapter~2.)\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Cauchy's \term{condensation test}: let $a_1\ge a_2\ge a_3\ge\dots\ge0$.
+\begin{parts}\item Show that $\sum_{k=1}^\infty a_k$ converges if and only if $\sum_{j=0}^\infty2^ja_{2^j}=a_1+2a_2+4a_4+8a_8+\cdots$ converges. \emph{Hint}: group the terms as in the proof for the harmonic series (Volume~3, Chapter~11). \item Use it to prove the theorem on $p$-series without an integral. \item For which $q>0$ does $\sum_{k=2}^\infty\frac1{k(\ln k)^q}$ converge?\end{parts}\end{starproblem}
+
+\begin{starproblem}The reciprocals of the primes have an infinite sum. Euler found this in 1737.
+\begin{parts}\item Let $a_k\ge0$. Show that $1+\sum_{k=1}^na_k\le\prod_{k=1}^n(1+a_k)\le e^{a_1+\dots+a_n}$. So the products stay bounded exactly when $\sum a_k$ converges. ($\prod$ means a product, as $\sum$ means a sum.) \item Take the product over all primes $p\le n$ and show that
+\[\prod_{p\le n}\frac1{1-\frac1p}\ge1+\frac12+\frac13+\dots+\frac1n.\]
+\emph{Hint}: write each factor as a geometric series and multiply out. \item Conclude that $\sum\frac1p=\infty$.\end{parts} So primes are much more frequent than squares. Volume~33, Chapter~7 goes on from here.\end{starproblem}
+
+\begin{starproblem}Is there a series that diverges slowest of all? Let all $a_k>0$ and $\sum a_k=\infty$, with the partial sums $s_n$.
+\begin{parts}\item Show that $\frac{a_{m+1}}{s_{m+1}}+\dots+\frac{a_n}{s_n}\ge1-\frac{s_m}{s_n}$ for $n>m$. Conclude that $\sum\frac{a_k}{s_k}$ diverges, too. \item Show that $\sum\frac{a_k}{s_k^2}$ converges. \emph{Hint}: compare with $\frac1{s_{k-1}}-\frac1{s_k}$ for $k\ge2$. \item Which two series do you get from $a_k=1$, and which from $a_k=\frac1k$? Answer the question.\end{parts}\end{starproblem}
+
+\begin{starproblem}How big is $n!$? Let $d_n=\ln(n!)-\left(n+\frac12\right)\ln n+n$.
+\begin{parts}\item Show that $d_n-d_{n+1}=\left(n+\frac12\right)\ln\frac{n+1}n-1$. With $t=\frac1{2n+1}$, show that this equals $\frac1t\int_0^t\frac{du}{1-u^2}-1$. \item Deduce $0<d_n-d_{n+1}<\frac{t^2}{1-t^2}=\frac14\left(\frac1n-\frac1{n+1}\right)$. Why does $d_n$ have a limit $d$, and why is $0<d_n-d\le\frac1{4n}$? \item Let $C=e^d$. Put $n!=e^{d_n}\sqrt n\left(\frac ne\right)^n$ into the Wallis product (Chapter~11, Problem~21) and find $C=\sqrt{2\pi}$. This is \term{Stirling's formula}: the quotient of $n!$ and $\sqrt{2\pi n}\left(\frac ne\right)^n$ goes to 1. \item How many digits does $1{,}000!$ have?\end{parts} Volume~31, Chapter~11 finds the formula in another way.\end{starproblem}
+
+\begin{starproblem}\term{Dirichlet's test}: let $b_1\ge b_2\ge\dots\ge0$ with $b_k\to0$, and let $c_1,c_2,\dots$ be numbers whose partial sums $C_n=c_1+\dots+c_n$ stay bounded, $|C_n|\le M$.
+\begin{parts}\item Show that $\sum_{k=1}^nb_kc_k=b_nC_n+\sum_{k=1}^{n-1}(b_k-b_{k+1})C_k$. (This is integration by parts for sums.) \item Conclude that $\sum b_kc_k$ converges. Why is the alternating series test a special case? \item Use $2\sin k\sin\frac12=\cos\left(k-\frac12\right)-\cos\left(k+\frac12\right)$ to show that $\sum\frac{\sin k}k$ converges. \item Show that it doesn't converge absolutely. \emph{Hint}: $|\sin k|\ge\sin^2k$.\end{parts} Volume~26 needs such series for Fourier series.\end{starproblem}
+\countproblems

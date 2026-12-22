@@ -1,0 +1,508 @@
+\chapter{The Fundamental Theorem of Calculus}
+
+\begin{opening}
+Why should finding areas have anything to do with finding slopes?
+\end{opening}
+
+\bigpicture
+
+Because an area grows at its edge. Shade the region under the graph of $f$ from a fixed point up to $x$, and slowly push its right edge outward. In a small step $h$ the edge sweeps over a thin strip that is $h$ wide and about $f(x)$ high. So the area grows by about $f(x)\cdot h$, and its rate of growth is the height $f(x)$ at the edge. A rate of growth is a slope. If you draw the area itself as a function $A(x)$, the slope of $A$ is $f$.
+
+This turns the problem of areas around. In Chapter~9 an integral was a limit of sums, and each one was hard work. Now you look for a function $F$ whose derivative is $f$. The area from $a$ to $b$ is $F(b)-F(a)$. For $f(x)=x^2$ take $F(x)=\frac{x^3}3$, and the area from 0 to 1 is $\frac13$.
+
+The same argument holds for everything that has a rate. Speed is the slope of the distance, so the distance is the area under the speed. A flow in liters per minute gives a volume, and a power gives an energy. And if you know no formula for $F$, the area so far is still a perfectly good function. Some of the most useful functions of science are defined in this way.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=40mm,fill=mbtint](f)at(-3.9,0){\textbf{A rate $f$}\\height of a graph,\\speed, flow, power};
+\node[mapbox,text width=40mm,fill=mbtint](A)at(3.9,0){\textbf{A total $A$}\\area so far,\\distance, volume, energy};
+\draw[maparrow]([yshift=3.5mm]f.east)--node[above,black]{add up from $a$ to $x$}([yshift=3.5mm]A.west);
+\draw[maparrow]([yshift=-3.5mm]A.west)--node[below,black]{differentiate}([yshift=-3.5mm]f.east);
+\node[mapbox,minimum height=16.5mm,text width=40mm](x)at(-5.1,-3){\textbf{Areas without sums}\\$\int_a^bf(x)\,dx=F(b)-F(a)$\\\mbox{with $F'=f$}};
+\node[mapbox,minimum height=16.5mm,text width=38mm](y)at(0,-3){\textbf{Net change}\\the integral of a rate is the change of the total};
+\node[mapbox,minimum height=16.5mm,text width=40mm](z)at(5.1,-3){\textbf{New functions}\\\mbox{$\ln x=\int_1^x\frac{dt}t$}, the area\\under the normal curve};
+\draw[maparrow](0,-0.95)--(y.north);\draw[maparrow](0,-1.45)-|(x.north);\draw[maparrow](0,-1.45)-|(z.north);
+\end{tikzpicture}
+\caption{Adding up and differentiating undo each other. The three boxes below are the uses.}\label{fig:710map}
+\end{figure}
+
+\section{The area so far}
+
+\keyidea{Fix the left end of an integral and let the right end move. The integral becomes a function of its right end.}
+
+\begin{definition}{Area function}\index{area function}
+Let $f$ be integrable on every closed interval inside an interval $I$, and let $a$ be in $I$. The \term{area function} of $f$ from $a$ is
+\[A(x)=\int_a^xf(t)\,dt\qquad(x\text{ in }I).\]
+Here $A(a)=0$. For $x<a$ the integral runs backward and means $-\int_x^af(t)\,dt$.
+\end{definition}
+
+The letter $t$ runs from $a$ to $x$, while $x$ marks where it stops. That is why there are two letters. You may use any other letter in place of $t$, but not $x$ itself. As in Chapter~9, area below the axis counts as negative, so $A$ can fall.
+
+\begin{example}{A flow that turns around}\label{ex:710flow}
+Water flows into a tank at the rate $f(t)$ shown at the top of Figure~\ref{fig:710flow}, in liters per minute. A negative rate means that water flows out. How much more water than at the start is in the tank after 2, 4, 6 and 8 minutes?
+
+\solution
+\step{Constant part} From 0 to 2 the region is a rectangle: $A(2)=2\cdot2=4$~L.
+
+\step{Falling part} From 2 to 4 a triangle adds $\frac12\cdot2\cdot2=2$, so $A(4)=6$. From 4 to 6 the same triangle lies below the axis, so $A(6)=4$.
+
+\step{Last part} From 6 to 8 the flow is $-2$, and $A(8)=4-4=0$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,scale only axis,width=9.4cm,height=2.7cm,xmin=0,xmax=8.7,ymin=-2.6,ymax=2.9,xtick={1,...,8},ytick={-2,2},xlabel={$t$},ylabel={$f$},xticklabel style={fill=white,inner sep=1pt,yshift=-1pt}]
+\fill[mbblue!16](axis cs:0,0)--(axis cs:0,2)--(axis cs:2,2)--(axis cs:3,1)--(axis cs:3,0)--cycle;
+\draw[helper](axis cs:3,0)--(axis cs:3,1);
+\addplot[main]coordinates{(0,2)(2,2)(6,-2)(8,-2)};
+\node at(axis cs:1.5,0.95){\small$A(3)$};
+\end{axis}
+\begin{axis}[yshift=-3.9cm,mbaxis,scale only axis,width=9.4cm,height=3cm,xmin=0,xmax=8.7,ymin=0,ymax=7.2,xtick={1,...,8},ytick={2,4,6},ylabel={$A$}]
+\addplot[main,domain=0:2,samples=2]{2*x};\addplot[main,domain=2:6]{-x^2/2+4*x-2};\addplot[main,domain=6:8,samples=2]{16-2*x};
+\node[dot]at(axis cs:3,5.5){};\node[anchor=south east,fill=white,inner sep=1pt]at(axis cs:2.85,5.65){\small$A(3)=5.5$};
+\end{axis}
+\end{tikzpicture}
+\caption{A rate $f$ (in L/min) and its area function $A$ (in L), one above the other.}\label{fig:710flow}
+\end{figure}
+
+Compare the two graphs. $A$ rises while $f$ is positive and falls while $f$ is negative, and its highest point is where $f$ crosses 0. Where $f$ is constant, $A$ is a straight line whose slope is that constant. The \emph{height} of the upper graph is the \emph{slope} of the lower one.
+
+Formulas say the same. In Chapter~9 the limits of sums gave
+\[\int_0^xt\,dt=\frac{x^2}2,\qquad\int_0^xt^2\,dt=\frac{x^3}3.\]
+Differentiate the right sides, and you get $x$ and $x^2$.
+
+\quickq{Find $A(5)$ and $A(7)$ in Example~\ref{ex:710flow}. If the counting starts at 2 minutes, $B(x)=\int_2^xf(t)\,dt$, how do $A$ and $B$ differ?}
+
+\section{The first half of the theorem}
+
+\keyidea{If $f$ is continuous, the slope of its area function is $f$ itself. So integrating and then differentiating brings you back.}
+
+\begin{theorem}{Fundamental theorem, first half}\index{fundamental theorem of calculus}
+Let $f$ be continuous on an interval $I$, let $a$ be in $I$, and let $A(x)=\int_a^xf(t)\,dt$. Then $A$ is differentiable on $I$, and
+\[A'(x)=\frac d{dx}\int_a^xf(t)\,dt=f(x)\qquad\text{for every }x\text{ in }I.\]
+(At an end point of $I$ this is the one-sided derivative.)
+\end{theorem}
+\begin{proof}
+Let $h\ne0$ be a small step with $x+h$ in $I$. By the joining rule of Chapter~9,
+\[A(x+h)-A(x)=\int_x^{x+h}f(t)\,dt.\]
+This is the strip in Figure~\ref{fig:710strip}. Since $f$ is continuous, it has a lowest value $m$ and a highest value $M$ between $x$ and $x+h$. For $h>0$ the strip lies between two rectangles: $mh\le A(x+h)-A(x)\le Mh$. Divide by $h$:
+\[m\le\frac{A(x+h)-A(x)}h\le M.\]
+For $h<0$ the integral runs backward. The strip and the rectangles all change their sign, and after division by $h$ the same line holds. Now let $h\to0$. The numbers $m$ and $M$ are values of $f$ at points between $x$ and $x+h$. These points go to $x$, so by continuity $m\to f(x)$ and $M\to f(x)$. The quotient is squeezed between them and goes to $f(x)$ too.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[declare function={f(\x)=1.1+0.45*\x-0.035*\x*\x+0.25*sin(60*\x);}]
+\fill[mbblue!12](0.7,0)--plot[domain=0.7:3.9,samples=60](\x,{f(\x)})--(3.9,0)--cycle;
+\fill[mbblue!45](3.9,0)--plot[domain=3.9:4.4,samples=20](\x,{f(\x)})--(4.4,0)--cycle;
+\draw[main]plot[domain=0.3:5.8,samples=90](\x,{f(\x)});
+\draw[-latex](0,0)--(6.2,0)node[right]{$t$};\draw[-latex](0,0)--(0,3.4);
+\node[anchor=north]at(0.7,-0.05){$a$};\node[anchor=north]at(3.82,-0.05){$x$};\node[anchor=north west]at(4.05,-0.05){$x+h$};
+\node at(2.3,0.8){$A(x)$};\node[anchor=south]at(5.6,2.42){$f$};
+\end{scope}
+\begin{scope}[xshift=8.6cm]
+\fill[mbblue!45](0,0)--(0,2)..controls(0.8,2.15)and(1.6,2.35)..(2.4,2.7)--(2.4,0)--cycle;
+\draw[main]( -0.5,1.92)--(0,2)..controls(0.8,2.15)and(1.6,2.35)..(2.4,2.7)--(2.9,2.96);
+\draw[semithick](0,0)rectangle(2.4,2);\draw[helper](0,2)--(0,2.7)--(2.4,2.7);
+\draw[-latex](-0.7,0)--(3.4,0);
+\node[anchor=north]at(0,-0.05){$x$};\node[anchor=north]at(2.4,-0.05){$x+h$};
+\node[anchor=west]at(2.45,2){$m$};\node[anchor=east]at(-0.05,2.72){$M$};
+\draw[latex-latex](0,0.55)--(2.4,0.55)node[midway,above]{$h$};
+\end{scope}
+\end{tikzpicture}
+\caption{The new strip, and the same strip enlarged. Its area lies between $mh$ and $Mh$.}\label{fig:710strip}
+\end{figure}
+
+Where an integrable function $f$ \emph{jumps}, $A$ is still continuous, but it has a corner (Problem~22).
+
+If the ends of the integral are themselves functions, add the chain rule.
+
+\begin{theorem}{Moving both ends}\index{integral!with moving ends}
+Let $f$ be continuous on an interval $I$, and let $u$ and $w$ be differentiable functions with values in $I$. Then
+\[\frac d{dx}\int_{u(x)}^{w(x)}f(t)\,dt=f(w(x))\,w'(x)-f(u(x))\,u'(x).\]
+\end{theorem}
+\begin{proof}
+With the area function $A$ from any point of $I$, the integral is $A(w(x))-A(u(x))$. Now use the chain rule and $A'=f$.
+\end{proof}
+
+\begin{example}{Derivatives of integrals}
+Differentiate (a) $\displaystyle\int_2^x\!\sqrt{1+t^4}\,dt$, (b) $\displaystyle\int_x^5\!\cos(t^2)\,dt$, (c) $\displaystyle\int_x^{x^2}\!\frac{dt}{\ln t}$ for $x>1$.
+
+\solution
+\step{(a) Right end moves} $\sqrt{1+x^4}$. The lower end 2 plays no role.
+
+\step{(b) Left end moves} $-\cos(x^2)$, since pushing the left edge to the right takes area away.
+
+\step{(c) Both ends move} $\displaystyle\frac{2x}{\ln(x^2)}-\frac1{\ln x}=\frac{2x}{2\ln x}-\frac1{\ln x}=\frac{x-1}{\ln x}.$
+\end{example}
+
+None of these three integrals has a formula in the usual functions, but you can still write down their derivatives.
+
+Geometers met this link before there was calculus. Isaac Barrow, who held the chair of mathematics in Cambridge before Newton, proved it with pure geometry in a book of 1670. Newton and Leibniz turned it into a method of calculation.
+
+\quickq{Let $G(x)=\int_0^{2x}e^{-t^2}dt$. Find $G'(x)$ and the slope of $G$ at 0.}
+
+\section{Antiderivatives}
+
+\keyidea{An antiderivative of $f$ is a function whose derivative is $f$. On an interval, all antiderivatives of $f$ differ only by a constant. You find them by reading the rules for derivatives backward.}
+
+\begin{definition}{Antiderivative}
+A function $F$ is an \term{antiderivative} of $f$ on an interval $I$ if $F'(x)=f(x)$ for every $x$ in $I$.
+\end{definition}
+
+\begin{theorem}{All antiderivatives}\label{thm:710all}\index{antiderivative!uniqueness up to a constant}
+If $f$ is continuous on an interval $I$, it has an antiderivative there. If $F$ is one antiderivative of $f$ on $I$, then the functions $F(x)+C$ with a constant $C$ are all of them.
+\end{theorem}
+\begin{proof}
+The area function $A$ is an antiderivative, by the first half of the theorem. If $F$ and $G$ both have the derivative $f$ on $I$, then $(G-F)'=0$, and by the mean value theorem $G-F$ is constant (Chapter~7).
+\end{proof}
+
+The whole family is written
+\[\int f(x)\,dx=F(x)+C\]
+and called the \term{indefinite integral} of $f$. It has no limits, and it stands for functions. The definite integral $\int_a^bf(x)\,dx$ is a number.
+
+Each derivative of Chapters~4 to 6, read from right to left, gives a line of Table~\ref{tab:710anti}. Check a few by differentiating.
+
+\begin{table}[!ht]\centering
+\renewcommand{\arraystretch}{1.95}
+\begin{tabular}{@{}ll@{\hspace{14mm}}ll@{}}\toprule
+$f(x)$ & $\int f(x)\,dx$ & $f(x)$ & $\int f(x)\,dx$\\\midrule
+$x^r\quad(r\ne-1)$ & $\dfrac{x^{r+1}}{r+1}+C$ & $\cos kx$ & $\dfrac1k\sin kx+C$\\
+$\dfrac1x$ & $\ln|x|+C$ & $\sin kx$ & $-\dfrac1k\cos kx+C$\\
+$e^{kx}$ & $\dfrac1ke^{kx}+C$ & $\dfrac1{\cos^2x}$ & $\tan x+C$\\
+$b^x\quad(b>0,\ b\ne1)$ & $\dfrac{b^x}{\ln b}+C$ & $\dfrac1{1+x^2}$ & $\arctan x+C$\\
+$\cosh x$ & $\sinh x+C$ & $\dfrac1{\sqrt{1-x^2}}$ & $\arcsin x+C$\\\bottomrule
+\end{tabular}
+\caption{Basic antiderivatives, for numbers $k\ne0$ and on every interval where $f$ is defined.}\label{tab:710anti}
+\end{table}\index{antiderivative!table}
+
+The power $r=-1$ would give a division by 0, and there the logarithm steps in. The bars in $\ln|x|$ take care of negative $x$: the derivative of $\ln(-x)$ is $\frac{-1}{-x}=\frac1x$. One more pair is $\int\sinh x\,dx=\cosh x+C$.
+
+\begin{property}{Rules for antiderivatives}
+If $f$ and $g$ have antiderivatives on an interval, then
+\[\int\bigl(f(x)+g(x)\bigr)dx=\int f(x)\,dx+\int g(x)\,dx,\qquad\int c\,f(x)\,dx=c\int f(x)\,dx\quad(c\ne0).\]
+\end{property}
+
+For products there is no rule of this kind. The integral of a product is \emph{not} the product of the integrals. Chapter~11 shows what can be done. But you can always test a result: differentiate it.
+
+\begin{example}{Reading backward}\label{ex:710back}
+Find (a) $\displaystyle\int\Bigl(6x^2-\frac4x+3\sin2x\Bigr)dx$ and (b) $\displaystyle\int\frac{(x+1)^2}{\sqrt x}\,dx$. (c) Which antiderivative in (b) has the value 4 at $x=1$?
+
+\solution
+\step{(a) Term by term} $2x^3-4\ln|x|-\frac32\cos2x+C$, on $x>0$ or on $x<0$.
+
+\step{(b) First write powers} $\frac{x^2+2x+1}{\sqrt x}=x^{3/2}+2x^{1/2}+x^{-1/2}$. This gives $\frac25x^{5/2}+\frac43x^{3/2}+2x^{1/2}+C$ for $x>0$.
+
+\step{(c) Fix the constant} At $x=1$ the value is $\frac25+\frac43+2+C=\frac{56}{15}+C$. This is 4 for $C=\frac4{15}$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7cm,height=5.4cm,xmin=-2.5,xmax=2.7,ymin=-3.2,ymax=4,xtick=\empty,ytick=\empty,grid=none]
+\foreach\c in{-1.5,-0.5,0.5,1.5}{\addplot[main,domain=-2.35:2.35]{x^3/3-x+\c};\addplot[other,domain=1.15:1.95,samples=2]{1.55^3/3-1.55+\c+(1.55^2-1)*(x-1.55)};}
+\end{axis}
+\begin{axis}[xshift=7.6cm,mbaxis,width=7cm,height=5.4cm,xmin=-3.4,xmax=3.6,ymin=-3.2,ymax=4,xtick={-3,-2,-1,1,2,3},ytick=\empty,grid=none]
+\addplot[main,domain=0.05:3.3,samples=120]{ln(x)};\addplot[main,domain=-3.3:-0.02,samples=160]{ln(-x)+1.5};
+\node[anchor=south]at(axis cs:2.4,1.05){\small$\ln x$};\node[anchor=south west]at(axis cs:-3.35,2.75){\small$\ln(-x)+1.5$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: antiderivatives of $x^2-1$. At each $x$ all curves have the same slope. Right: $\frac1x$ has a gap at 0. This function has the derivative $\frac1x$ everywhere else, but its two pieces were shifted by different constants.}\label{fig:710family}
+\end{figure}
+
+The word ``interval'' in the theorem matters. Where the domain has a gap, each piece can have its own constant, as on the right of Figure~\ref{fig:710family}.
+
+\quickq{A friend says that $\int x\cos x\,dx=x\sin x+\cos x+C$. Is it right?}
+
+\section{The second half of the theorem}
+
+\keyidea{To integrate a continuous function from $a$ to $b$, take any antiderivative $F$ and calculate $F(b)-F(a)$.}
+
+\begin{theorem}{Fundamental theorem, second half}\index{fundamental theorem of calculus}
+Let $f$ be continuous on $[a,b]$, and let $F$ be an antiderivative of $f$ on $[a,b]$. Then
+\[\int_a^bf(x)\,dx=F(b)-F(a).\]
+\end{theorem}
+\begin{proof}
+The area function $A(x)=\int_a^xf(t)\,dt$ is another antiderivative of $f$. So $F(x)=A(x)+C$ on $[a,b]$, and $F(b)-F(a)=A(b)-A(a)=A(b)-0$.
+\end{proof}
+
+One writes $\bigl[F(x)\bigr]_a^b$ for $F(b)-F(a)$. The constant $C$ cancels, so leave it out here. The formula also holds for $b<a$, since both sides change their sign when you swap $a$ and $b$.
+
+A second argument shows where the sums of Chapter~9 have gone. Cut $[a,b]$ into $n$ equal parts at $x_0=a,x_1,\dots,x_n=b$. The total change of $F$ is the sum of its changes on the parts, and by the mean value theorem each of them is a slope times a width:
+\[F(b)-F(a)=\sum_{k=1}^n\bigl(F(x_k)-F(x_{k-1})\bigr)=\sum_{k=1}^nf(c_k)\,\Delta x.\]
+On the right is a Riemann sum of $f$, and for $n\to\infty$ it goes to the integral. The left side is the same number for every $n$. This argument doesn't need $f$ to be continuous. It is enough that $f$ is integrable and has an antiderivative.
+
+\begin{example}{Three areas}\label{ex:710three}
+Find (a) the area under one arch of $y=\sin x$, (b) $\displaystyle\int_1^4\Bigl(\sqrt x+\frac1{x^2}\Bigr)dx$, (c) $\displaystyle\int_0^1\frac{dx}{1+x^2}$.
+
+\solution
+\step{(a) Sine} The arch goes from 0 to $\pi$: $\bigl[-\cos x\bigr]_0^\pi=1-(-1)=2$.
+
+\step{(b) Powers} $\Bigl[\frac23x^{3/2}-\frac1x\Bigr]_1^4=\Bigl(\frac{16}3-\frac14\Bigr)-\Bigl(\frac23-1\Bigr)=\frac{65}{12}\approx5.42$.
+
+\step{(c) Arctangent} $\bigl[\arctan x\bigr]_0^1=\frac\pi4$.
+\end{example}
+
+For (c) a computer that adds 1{,}000 right rectangles gets 0.78515. The exact value is $\frac\pi4=0.78540$ to five decimals. The antiderivative gives this exact value in one line, and it shows that $\pi$ is involved, which you couldn't guess from the sums.
+
+\begin{mistake}
+Look for breaks before you use the formula. $\frac1{x^2}$ has the antiderivative $-\frac1x$, so someone writes
+\[\int_{-1}^1\frac{dx}{x^2}=\Bigl[-\frac1x\Bigr]_{-1}^1=-1-1=-2.\]
+But $\frac1{x^2}$ is positive, so its area can't be negative. At $x=0$ the function isn't defined and grows without bound. It isn't continuous on $[-1,1]$, and the theorem says nothing. (Chapter~13 shows that this area is infinite.)
+\end{mistake}
+
+\quickq{Calculate $\displaystyle\int_1^e\Bigl(2x-\frac1x\Bigr)dx$.}
+
+\section{Net change}
+
+\keyidea{The integral of a rate of change is the total change. Positive and negative parts cancel. If you want the whole distance and not the change, integrate the absolute value.}
+
+This is the second half again, now with $F$ in the main role.
+
+\begin{theorem}{Net change}\index{net change}
+If $F$ has a continuous derivative on $[a,b]$, then
+\[F(b)=F(a)+\int_a^bF'(t)\,dt.\]
+\end{theorem}
+
+The final value is the starting value plus everything that came in on the way. The unit of the integral is the unit of the rate times the unit of $t$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{45mm}L{33mm}L{62mm}@{}}\toprule
+Rate & Unit & Its integral from $a$ to $b$\\\midrule
+velocity $v(t)$ & m/s & change of position, in m\\[1pt]
+flow into a tank & L/min & change of the volume, in L\\[1pt]
+electric power & kW & energy used, in kWh ($t$ in hours)\\[1pt]
+marginal cost $C'(q)$ & dollars per piece & cost of going from $a$ to $b$ pieces\\[1pt]
+mass per length of a rod & kg/m & mass of the part from $a$ to $b$, in kg\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{definition}{Displacement and distance}\index{distance traveled}
+A point moves on a line with the continuous velocity $v(t)$. From $t=a$ to $t=b$ its \term{displacement} (change of position) is $\int_a^bv(t)\,dt$. The \term[distance traveled]{distance} that it travels is $\int_a^b|v(t)|\,dt$.
+\end{definition}
+
+To integrate $|v|$, find the zeros of $v$, integrate between them, and add the absolute values.
+
+\begin{example}{There and back}\label{ex:710robot}
+A robot in a warehouse moves on a straight rail with $v(t)=t^2-4t+3$ (in m/s) for $0\le t\le4$. Find its displacement and the distance that it travels.
+
+\solution
+\step{Antiderivative} $s(t)=\frac{t^3}3-2t^2+3t$, the position if it starts at 0.
+
+\step{Displacement} $s(4)-s(0)=\frac{64}3-32+12=\frac43$~m.
+
+\step{Turning points} $v(t)=(t-1)(t-3)$ is 0 at $t=1$ and $t=3$. The positions at 0, 1, 3, 4 are $0,\ \frac43,\ 0,\ \frac43$.
+
+\step{Distance} $\frac43+\frac43+\frac43=4$~m.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7.2cm,height=5.6cm,xmin=0,xmax=4.6,ymin=-1.5,ymax=3.5,xtick={1,2,3,4},xticklabels={,,,},ytick={-1,1,2,3},xlabel={$t$},ylabel={$v$}]
+\addplot[draw=none,fill=mbblue!18,domain=0:1]{x^2-4*x+3}\closedcycle--(axis cs:0,0)--cycle;
+\addplot[draw=none,fill=black!18,domain=1:3]{x^2-4*x+3}\closedcycle;
+\addplot[draw=none,fill=mbblue!18,domain=3:4]{x^2-4*x+3}--(axis cs:4,0)\closedcycle;
+\addplot[main,domain=0:4]{x^2-4*x+3};
+\node[anchor=south west,inner sep=2pt]at(axis cs:1,0.02){\scriptsize1};\node[anchor=south,inner sep=2.5pt]at(axis cs:2,0.02){\scriptsize2};\node[anchor=north west,inner sep=2pt]at(axis cs:3.03,-0.02){\scriptsize3};\node[anchor=north,inner sep=3pt]at(axis cs:4,-0.02){\scriptsize4};
+\node at(axis cs:0.3,0.62){$+$};\node at(axis cs:2.1,-0.72){$-$};\node at(axis cs:3.76,0.55){$+$};
+\end{axis}
+\begin{axis}[xshift=7.7cm,mbaxis,width=7.2cm,height=5.6cm,xmin=0,xmax=4.6,ymin=-0.7,ymax=2,xtick={1,2,3,4},ytick={1},xlabel={$t$},ylabel={$s$}]
+\addplot[main,domain=0:4]{x^3/3-2*x^2+3*x};
+\node[dot]at(axis cs:1,1.3333){};\node[dot]at(axis cs:3,0){};\node[dot]at(axis cs:4,1.3333){};
+\node[anchor=south]at(axis cs:1.05,1.4){\small$\frac43$};\node[anchor=south]at(axis cs:3.95,1.4){\small$\frac43$};
+\end{axis}
+\end{tikzpicture}
+\caption{Velocity and position of the robot. Each of the three regions on the left has the area $\frac43$.}\label{fig:710robot}
+\end{figure}
+
+If you know the acceleration, integrate twice. Each time a starting value enters:
+\[v(t)=v(0)+\int_0^ta(\tau)\,d\tau,\qquad s(t)=s(0)+\int_0^tv(\tau)\,d\tau.\]
+($\tau$, the Greek letter tau, is another name for the time.) With $a=-g$, $v(0)=v_0$ and $s(0)=h_0$ you get $v(t)=v_0-gt$ and $s(t)=h_0+v_0t-\frac12gt^2$, the formula for a throw. Volume~5 found it with triangles and rectangles. Now it takes two lines, and it works for an acceleration that changes too (Problem~10).
+
+\quickq{A tank holds 50~L. Water flows in at 3~L/min and out at $0.5t$~L/min, with $t$ in minutes. How much is in it after 8 minutes, and when is it fullest?}
+
+\section{Functions defined by integrals}
+
+\keyidea{An integral with a moving end is a function, even if no formula is known for it. You know its derivative, so you can study it like any other function.}
+
+The logarithm can be defined like this.
+
+\begin{theorem}{The logarithm as an area}\index{logarithm!as an area}
+For every $x>0$,
+\[\ln x=\int_1^x\frac{dt}t.\]
+\end{theorem}
+\begin{proof}
+Both sides have the derivative $\frac1x$ on $x>0$, and both are 0 at $x=1$.
+\end{proof}
+
+Even if you had never heard of logarithms, you could find their main law in this area. Let $L(x)=\int_1^x\frac{dt}t$ and fix a number $a>0$. By the chain rule $L(ax)$ has the derivative $\frac1{ax}\cdot a=\frac1x$. This is also the derivative of $L(x)$. So $L(ax)=L(x)+C$, and $x=1$ shows that $C=L(a)$:
+\[L(ax)=L(a)+L(x).\]
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7.6cm,height=5.6cm,xmin=0,xmax=9,ymin=0,ymax=1.35,xtick={1,2,4,8},ytick={1},grid=none,xlabel={$t$},ylabel={}]
+\addplot[draw=none,fill=mbblue!15,domain=1:2]{1/x}--(axis cs:2,0)--(axis cs:1,0)--cycle;
+\addplot[draw=none,fill=mbblue!38,domain=2:4]{1/x}--(axis cs:4,0)--(axis cs:2,0)--cycle;
+\addplot[draw=none,fill=mbblue!15,domain=4:8]{1/x}--(axis cs:8,0)--(axis cs:4,0)--cycle;
+\addplot[main,domain=0.75:8.8,samples=120]{1/x};
+\node[anchor=west]at(axis cs:1.9,0.85){\small$y=\frac1t$};
+\end{axis}
+\begin{axis}[xshift=7.9cm,mbaxis,width=7.4cm,height=5.6cm,xmin=-3.2,xmax=3.4,ymin=0,ymax=1.25,xtick={-3,...,3},ytick={0.5,1},grid=none,xlabel={$z$},ylabel={}]
+\addplot[draw=none,fill=mbblue!18,domain=-3.2:1]{exp(-x^2/2)/sqrt(2*pi)}--(axis cs:1,0)--(axis cs:-3.2,0)--cycle;
+\addplot[other,domain=-3.2:3.2]{exp(-x^2/2)/sqrt(2*pi)};
+\addplot[main,domain=-3.2:3.2]{1/(1+exp(-0.07056*x^3-1.5976*x))};
+\draw[helper](axis cs:1,0)--(axis cs:1,0.8413);\node[dot]at(axis cs:1,0.8413){};
+\node[anchor=west]at(axis cs:1.05,0.72){\small$\Phi(1)=0.8413$};\node[anchor=west]at(axis cs:1.55,0.2){\small$\varphi$};\node[anchor=south]at(axis cs:2.2,0.99){\small$\Phi$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the areas from 1 to 2, from 2 to 4 and from 4 to 8 are all $\ln2$. Right: the bell curve $\varphi$ and its area function $\Phi$. The shaded area is the height of $\Phi$ at 1.}\label{fig:710new}
+\end{figure}
+
+In 1647 Gregory of Saint-Vincent published a law of the areas under the hyperbola $y=\frac1t$: if the ends of the pieces grow by equal \emph{factors}, as in Figure~\ref{fig:710new}, the pieces have equal areas. His colleague de Sarasa showed in 1649 that this is the law of logarithms.
+
+The bell curve of Volume~6, Chapter~7 leads to a function that really is new. The table in that chapter lists the area $\Phi(z)$ to the left of $z$. Half of the area lies to the left of 0, so
+\[\Phi(z)=\frac12+\int_0^z\varphi(t)\,dt\qquad\text{with the density}\qquad\varphi(t)=\frac1{\sqrt{2\pi}}\,e^{-t^2/2}.\]
+Nobody can write $\Phi$ with powers, roots, exponential, logarithm and trigonometric functions. That was proved to be impossible (Chapter~11 says more). So $\Phi$ gets its own name. Calculators and programming languages often use a close relative.
+
+\begin{definition}{Error function}
+For every real $x$ the \term{error function} is
+\[\operatorname{erf}(x)=\frac2{\sqrt\pi}\int_0^xe^{-t^2}\,dt.\]
+\end{definition}
+
+The factor makes $\operatorname{erf}(x)\to1$ for $x\to\infty$. Chapter~13 shows that the area has a finite limit, and Volume~9, Chapter~6 finds its value.
+
+\begin{property}{From erf to the normal distribution}\index{normal distribution!and the error function}
+For every $z$, $\displaystyle\ \Phi(z)=\frac12\Bigl(1+\operatorname{erf}\Bigl(\frac z{\sqrt2}\Bigr)\Bigr).$
+\end{property}
+\begin{proof}
+At $z=0$ both sides are $\frac12$. By the chain rule the right side has the derivative $\frac12\cdot\frac2{\sqrt\pi}\,e^{-z^2/2}\cdot\frac1{\sqrt2}=\varphi(z)$, and this is also the derivative of $\Phi$.
+\end{proof}
+
+You have now seen this argument three times: \emph{equal derivatives on an interval and one equal value make two functions equal}.
+
+\begin{method}{Studying \boldmath$F(x)=\int_a^xf(t)\,dt$ without a formula}\index{function!defined by an integral}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \textbf{One value}: $F(a)=0$.
+\item \textbf{Rising and falling}: the sign of $F'=f$. Highest and lowest points lie where $f$ changes its sign.
+\item \textbf{Bending}: the sign of $F''=f'$, where $f$ is differentiable.
+\item \textbf{Other values}: Riemann sums, best with the heights in the middle of the strips.
+\end{itemize}
+\end{method}
+
+\begin{example}{The function $\Phi$}
+Where does $\Phi$ rise fastest, and how does it bend? Calculate $\Phi(1)$ with five strips.
+
+\solution
+\step{Slope} $\Phi'(z)=\varphi(z)>0$, so $\Phi$ rises everywhere. The slope is greatest at $z=0$, with $\varphi(0)=\frac1{\sqrt{2\pi}}\approx0.399$.
+
+\step{Bending} $\Phi''(z)=\varphi'(z)=-z\,\varphi(z)$. This is positive for $z<0$ and negative for $z>0$. So $\Phi$ is concave up, then concave down, with an inflection point at 0.
+
+\step{Value} Strips of the width 0.2 with the heights $\varphi(0.1),\varphi(0.3),\dots,\varphi(0.9)$:
+\[\Phi(1)\approx0.5+0.2\cdot(0.3970+0.3814+0.3521+0.3123+0.2661)\approx0.842.\]
+
+\checkit The table in Volume~6 says 0.8413.
+\end{example}
+
+There are many such functions. For example $S(x)=\int_0^x\sin(t^2)\,dt$ and its partner with the cosine describe how light bends around an edge.
+
+\quickq{Compare $\int_1^4\frac{dt}t$ and $\int_5^{20}\frac{dt}t$ without a calculator.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+area function & $A(x)=\int_a^xf(t)\,dt$, the area so far. $A(a)=0$.\\[3pt]
+first half & $A'(x)=f(x)$ for continuous $f$. The slope of the area is the height.\\[3pt]
+moving ends & $\frac d{dx}\int_{u(x)}^{w(x)}f(t)\,dt=f(w(x))\,w'(x)-f(u(x))\,u'(x)$.\\[3pt]
+antiderivatives & $F'=f$. On an interval all of them are $F+C$. Test by differentiating.\\[3pt]
+second half & $\int_a^bf(x)\,dx=F(b)-F(a)$ for $f$ continuous on the whole of $[a,b]$.\\[3pt]
+net change & $F(b)=F(a)+\int_a^bF'(t)\,dt$. Displacement $\int v$, distance $\int|v|$.\\[3pt]
+new functions & $\ln x=\int_1^x\frac{dt}t$, $\ \operatorname{erf}$, $\ \Phi$. Their derivatives tell you their shape.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $f(t)=4-2t$ and $A(x)=\int_0^xf(t)\,dt$.
+\begin{parts}\item Find $A(1)$, $A(2)$ and $A(3)$ from areas of triangles and trapezoids. \item Find a formula for $A(x)$ in the same way, for $0\le x\le2$, and check that $A'=f$. \item Where is $A$ greatest for $x\ge0$, and how do you see this in the graph of $f$?\end{parts}\end{problem}
+
+\begin{problem}Differentiate with respect to $x$.
+\begin{rowparts}\item $\int_0^x\sqrt{1+\sin^2t}\,dt$ \item $\int_x^3\ln(1+t^4)\,dt$ \item $\int_0^{3x}e^{-t^2}dt$ \item $\int_x^{2x}\sin(t^2)\,dt$\end{rowparts}\end{problem}
+
+\begin{problem}Find all antiderivatives on $x>0$.
+\begin{rowparts}\item $8x^3-6x+5$ \item $\frac1{x^3}+\sqrt x$ \item $2e^x-\frac3x$ \item $\cos2x+\frac1{1+x^2}$\end{rowparts}\end{problem}
+
+\begin{problem}Calculate.
+\begin{rowparts}\item $\int_{-1}^2(3x^2-2x)\,dx$ \item $\int_1^8\frac{dx}{\sqrt[3]x}$ \item $\int_0^{\pi/4}\frac{dx}{\cos^2x}$ \item $\int_0^{\ln5}e^{-x}dx$\end{rowparts}\end{problem}
+
+\begin{problem}Find the function $F$ on $x>0$ with $F'(x)=6x-\frac4{x^2}$ and $F(2)=10$.\end{problem}
+
+\begin{problem}A tank holds 40~L at $t=0$. Water flows in at the rate $r(t)=12-0.6t$ (in L/min, with $t$ in minutes).
+\begin{parts}\item What does $\int_0^{10}r(t)\,dt$ mean, and what is its unit? \item How much water is in the tank after 10 minutes?\end{parts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item Every continuous function on an interval has an antiderivative there. \item If $f$ is continuous and $\int_0^xf(t)\,dt=0$ for every $x$ in $[0,1]$, then $f(x)=0$ for all $x$ in $[0,1]$. \item If $F'=G'$ on an interval that contains 0, and $F(0)=G(0)$, then $F=G$ on this interval. \item $\frac d{dx}\int_0^1e^{t^2}dt=e$. \item $\int_{-1}^1\frac{dx}x=\bigl[\ln|x|\bigr]_{-1}^1=0$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Show by differentiation that $x\ln x-x$ is an antiderivative of $\ln x$ on $x>0$, and that $-(x+1)e^{-x}$ is one of $xe^{-x}$. Use them to find $\int_1^e\ln x\,dx$ and $\int_0^2xe^{-x}dx$.\end{problem}
+
+\begin{problem}The opening of a stone bridge is bounded by the parabola $y=9-\frac{x^2}{16}$ and the ground $y=0$ (in m).
+\begin{parts}\item How wide and how high is the opening, and what is its area? \item Show that a parabola of the width $w$ and the height $k$, with its axis vertical, always covers $\frac23$ of the rectangle around it. \emph{Hint}: $y=k\bigl(1-\frac{4x^2}{w^2}\bigr)$.\end{parts}\end{problem}
+
+\begin{problem}A tram starts from rest. Its acceleration fades: $a(t)=1.2-0.06t$ (in m/s$^2$) for the first 20~s. Find its velocity and its position as functions of $t$. How fast is it after 20~s, in km/h, and how far has it come?\end{problem}
+
+\begin{problem}An inspection robot climbs in an elevator shaft with the velocity $v(t)=3t^2-18t+24$ (in m/min, up is positive) for $0\le t\le5$. Find its displacement and the distance that it travels. When is it highest?\end{problem}
+
+\begin{problem}On a clear day the panels on a roof deliver the power $P(t)=4.5\sin\frac{\pi t}{12}$ (in kW), where $t$ is the time in hours after 6~a.m., from $t=0$ to $t=12$.
+\begin{parts}\item How much energy (in kWh) do they deliver in the day? \item What percentage of it comes between 9~a.m.\ and 3~p.m.?\end{parts}\end{problem}
+
+\begin{problem}A factory makes $q$ lamps per week. The marginal cost is $C'(q)=40-0.1q+0.0003q^2$ (in dollars per lamp). What does it cost to go from 100 to 300 lamps per week? What is the average cost of these extra lamps?\end{problem}
+
+\begin{problem}Let $F(x)=\int_0^x(4-t^2)\,e^{-t}\,dt$.
+\begin{parts}\item Without a formula for $F$, find where $F$ rises and falls, its local maximum and minimum points, and its inflection points. \item Check that $F(x)=(x^2+2x-2)e^{-x}+2$, and find the two extreme values.\end{parts}\end{problem}
+
+\begin{problem}Find the limits. \emph{Hint}: for (a) use L'H\^opital's rule, and for (b) the definition of a derivative.
+\begin{rowparts}\item $\displaystyle\lim_{x\to0}\frac1{x^3}\int_0^x\sin(t^2)\,dt$ \item $\displaystyle\lim_{h\to0}\frac1h\int_3^{3+h}\sqrt{1+t^3}\,dt$\end{rowparts}\end{problem}
+
+\begin{problem}Read each sum as a Riemann sum with $\Delta x=\frac1n$, and find its limit for $n\to\infty$.
+\begin{parts}\item $\frac1n\Bigl(\sqrt{\frac1n}+\sqrt{\frac2n}+\dots+\sqrt{\frac nn}\Bigr)$ \item $\frac1{n+1}+\frac1{n+2}+\dots+\frac1{2n}$ \item $\frac n{n^2+1^2}+\frac n{n^2+2^2}+\dots+\frac n{n^2+n^2}$\end{parts}\end{problem}
+
+\begin{problem}Let $\Phi$ be the area function of the bell curve $\varphi$ from the last section.
+\begin{parts}\item Differentiate $\Phi(z)+\Phi(-z)$, and conclude that $\Phi(-z)=1-\Phi(z)$. \item Find the tangent to the graph of $\Phi$ at $z=0$, and use it to estimate $\Phi(0.1)$ and $\Phi(0.5)$. The true values are 0.5398 and 0.6915. \item Why is the tangent too high for every $z>0$?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Let a spreadsheet calculate $A(x)=\int_0^xe^{-t^2}dt$ for $x=0.1,\ 0.2,\dots,3$. Use strips of the width 0.1 and the height in the middle of each strip.
+\begin{parts}\item What do you get for $A(1)$, $A(2)$ and $A(3)$? \item Calculate $\frac{A(1.1)-A(0.9)}{0.2}$. Which number should it be close to, and why? \item Plot $A$. Which value does it approach? Compare it with $\frac{\sqrt\pi}2$.\end{parts}\end{problem}
+
+\begin{problem}A phone measures its acceleration, and an app integrates twice to find its position.
+\begin{parts}\item The signal contains a small fast disturbance $0.01\sin(100t)$. What does differentiating do to the size of this term? What does integrating from 0 to $t$ do? \item The sensor also has a constant error of 0.01~m/s$^2$. How large is the error of the position after 1 minute, and after 10 minutes? \item Explain why integrating is kind to fast noise but bad with constant errors, and why navigation with acceleration sensors alone needs a second source from time to time.\end{parts}\end{problem}
+
+\begin{problem}Look at the hyperbola $y=\frac1t$ as Saint-Vincent did, without logarithms.
+\begin{parts}\item Cut the interval from 1 to 2 into 4 equal parts, and calculate the sum of the rectangles with the right and with the left heights. Do the same for the interval from 3 to 6. What do you notice? \item Explain with the widths and heights of the rectangles why the area from $a$ to $ab$ equals the area from 1 to $b$ (for $a>0$, $b>1$). \item Use (a) and (b) to show that the number with the area 1, counted from $t=1$, lies between 2 and 4. Which number is it?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}\textbf{Logarithm and exponential from nothing.} Forget all you know about logarithms and $e^x$. Define $L(x)=\int_1^x\frac{dt}t$ for $x>0$. You may use the law $L(ax)=L(a)+L(x)$ from the text.
+\begin{parts}\item Show that $L$ is strictly increasing, that $L(2)\ge\frac12$, and that $L$ takes every real number as a value exactly once. \item So $L$ has an inverse function $E$, defined for all real numbers. Show that $E(0)=1$, $E'(x)=E(x)$ and $E(p+q)=E(p)\,E(q)$. \item Let $e=E(1)$. Show that $E(r)=e^r$ for every fraction $r$. What does this give for irrational exponents?\end{parts}
+(Volume~21, Chapter~9 builds the exponential function in another way, from a series.)\end{starproblem}
+
+\begin{starproblem}\textbf{What the conditions are for.}
+\begin{parts}\item Let $f(x)=-1$ for $x<0$ and $f(x)=1$ for $x\ge0$. Find $A(x)=\int_0^xf(t)\,dt$. Show that $f$ has an integral on $[-1,1]$, but no antiderivative there. \item Let $G(x)=x^2\sin\frac1{x^2}$ for $x\ne0$ and $G(0)=0$. Show that $G$ is differentiable everywhere, but that $G'$ isn't bounded on $[0,1]$. Why does this mean that $G'$ has an antiderivative, but no integral in the sense of Chapter~9?\end{parts}
+(So the two halves are really two theorems. Volume~21, Chapter~7 finds how far each of them reaches.)\end{starproblem}
+
+\begin{starproblem}\textbf{How far is $\pi$ from $\frac{22}7$?}
+\begin{parts}\item Check that $\displaystyle\frac{x^4(1-x)^4}{1+x^2}=x^6-4x^5+5x^4-4x^2+4-\frac4{1+x^2}$. \item Integrate from 0 to 1, and conclude that $\pi<\frac{22}7$. \item Show that $\int_0^1x^4(1-x)^4\,dx=\frac1{630}$, and use $\frac12\le\frac1{1+x^2}\le1$ to prove $3.1412<\pi<3.1421$.\end{parts}\end{starproblem}
+
+\begin{starproblem}\textbf{The error of the tangent.} Let $f''$ be continuous on an interval that contains $a$ and $x$.
+\begin{parts}\item Differentiate $G(t)=f(t)+f'(t)(x-t)$ with respect to $t$, and conclude that
+\[f(x)=f(a)+f'(a)(x-a)+\int_a^x(x-t)\,f''(t)\,dt.\] \item Let $|f''(t)|\le M$ between $a$ and $x$. Show that the tangent at $a$ misses $f(x)$ by at most $\frac M2(x-a)^2$. \item How good is the approximation $\ln(1+x)\approx x$ for $x\ge0$? Test your bound at $x=0.02$.\end{parts}
+(Chapter~15 repeats this step for polynomials of any degree.)\end{starproblem}
+
+\begin{starproblem}\textbf{Growth that is fed by the past.} Let $f$ be continuous for $x\ge0$, and suppose that with constants $c$ and $k>0$
+\[f(x)\le c+k\int_0^xf(t)\,dt\qquad\text{for all }x\ge0.\]
+\begin{parts}\item Let $A(x)=\int_0^xf(t)\,dt$. Show that $\bigl(A(x)e^{-kx}\bigr)'\le c\,e^{-kx}$, and integrate this from 0 to $x$. \item Conclude that $f(x)\le c\,e^{kx}$. Show that $f(x)=c\,e^{kx}$ gives equality in both inequalities. \item What follows if $c=0$ and $f(x)\ge0$?\end{parts}
+(This is \term{Gr\"onwall's inequality}. It helps to show that an equation about change has only one solution, the subject of Volume~12, Chapter~11.)\end{starproblem}
+\countproblems

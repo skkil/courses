@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,top=20mm]{geometry}
+\usepackage{amsmath,booktabs}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\title{A Calculator That Shows Its Error}
+\author{Your name}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Result}
+The library \texttt{errcalc} calculates derivatives, integrals and roots,
+and it states an error with every value. In five of the seven lines of
+Table~\ref{tab:results} the true error is smaller than the stated one.
+In one line the library says that it can't state an error. In the last
+line it is wrong.
+
+\section*{Methods}
+\begin{itemize}
+\item \textbf{Derivative.} The central quotient with $h=\frac18$, halved 30
+times. The error is $\frac13$ of the last change plus a term for the
+rounding. The value with the smallest error is returned.
+\item \textbf{Integral.} Simpson's rule with 4, 8, 16, \dots\ strips. The
+error is $\frac1{10}$ of the last change, plus rounding. If the changes don't
+shrink by a factor of at least 12, the stated error is $\infty$.
+\item \textbf{Root.} Bisection of an interval with a change of sign, with a
+Newton step after each halving if the derivative is given. The error is half
+the length of the last interval.
+\end{itemize}
+
+\begin{table}[!h]\centering
+\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}llll@{}}\toprule
+Task & Value & Stated error & True error\\\midrule
+$\sin'(1)$ & 0.540302305846 & $4.1\cdot10^{-11}$ & $2.2\cdot10^{-11}$\\
+$\int_0^1e^{-x^2}\,dx$ & 0.746824132843 & $4.6\cdot10^{-11}$ & $3.0\cdot10^{-11}$\\
+$\int_1^2\frac{dx}x$ & 0.693147180567 & $1.1\cdot10^{-11}$ & $7.3\cdot10^{-12}$\\
+$x^3+x=3$, bisection & 1.213411662763 & $9.1\cdot10^{-13}$ & $8.4\cdot10^{-13}$\\
+$x^3+x=3$, with Newton & 1.213411662762 & $4.1\cdot10^{-13}$ & $8.9\cdot10^{-14}$\\\midrule
+$\int_0^1\sqrt x\,dx$ & 0.666666661828 & $\infty$ & $4.8\cdot10^{-9}$\\
+$\int_0^1\bigl(1+\sin^2(16\pi x)\bigr)\,dx$ & 1.000000000000 & $8.9\cdot10^{-16}$ & $0.5$\\\bottomrule
+\end{tabular}
+\caption{Seven tasks. The last digits of the errors depend on the computer.}
+\label{tab:results}
+\end{table}
+
+\section*{How far to trust it}
+The error of a root is a guarantee if the function is continuous and the
+computer finds its signs correctly. The other two errors are estimates. They
+rest on the observation that the error shrinks by a factor of 4 or 16 when
+the step is halved. In the last line of the table all sample points of the
+first three sums lie at the zeros of the sine. The library sees the constant
+function 1 and reports its integral. If you cut the interval at 0.3, it finds
+the right value, 1.5.
+
+\end{document}

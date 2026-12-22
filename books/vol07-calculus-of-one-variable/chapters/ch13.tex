@@ -1,0 +1,479 @@
+\chapter{Improper and Numerical Integrals}
+
+\begin{opening}
+Can a shape have finite volume and infinite surface?
+\end{opening}
+
+\bigpicture
+
+Yes. Rotate the curve $y=\frac1x$, from $x=1$ out to infinity, around the $x$-axis. You get a horn that never ends. Its cross sections shrink like $\frac1{x^2}$, and that is fast enough: all of them together make the volume $\pi$. The circles on its skin shrink only like $\frac1x$, and that is too slow. The surface is infinite.
+
+An integral as in Chapter~9 needs an interval that ends and a function that stays bounded. To go further, stop early, integrate up to there, and let the stopping point move. If the results settle at a number, this number is the integral. Whether they do depends on \emph{how fast} the function falls, and $\frac1x$ lies exactly on the border.
+
+The second half of the chapter is about numbers. Most integrals from practice have no formula. Trapezoids, and even better parabolas, give their values with an error that you can state. Often you need both: you cut off the infinite parts, show that they are small, and calculate what is left.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=1.12cm,y=0.78cm,declare function={f(\x)=2.1*exp(-0.28*\x)/sqrt(\x);}]
+\fill[black!16](0,0)--(0,3.11)--plot[domain=0.37:0.8,samples=30](\x,{f(\x)})--(0.8,0)--cycle;
+\fill[black!16](7.2,0)--plot[domain=7.2:10.6,samples=30](\x,{f(\x)})--(10.6,0)--cycle;
+\foreach\i in{0,...,7}{\pgfmathsetmacro{\l}{0.8+0.8*\i}\pgfmathsetmacro{\r}{\l+0.8}
+\draw[mbblue!60,line width=0.4pt,fill=mbmid!55](\l,0)--(\l,{f(\l)})--(\r,{f(\r)})--(\r,0)--cycle;}
+\draw[main,line width=1.1pt]plot[domain=0.37:10.6,samples=120](\x,{f(\x)});
+\draw[-latex](0,0)--(11.1,0)node[anchor=west]{$x$};\draw[-latex](0,0)--(0,3.5)node[anchor=east]{$y$};
+\node[mapbox,text width=34mm,anchor=north](A)at(0.5,-0.85){\textbf{Infinite height}\\cut it off, take a limit\\(Section 13.2)};
+\node[mapbox,text width=45mm,anchor=north,fill=mbtint](B)at(4.85,-0.85){\textbf{The middle}\\trapezoids, parabolas, errors\\(Sections 13.4 and 13.5)};
+\node[mapbox,text width=41mm,anchor=north](C)at(9.5,-0.85){\textbf{Infinite tail}\\take a limit, or compare\\(Sections 13.1 and 13.3)};
+\draw[maparrow](0.45,-0.72)--(0.45,-0.12);\draw[maparrow](4.85,-0.72)--(4.85,-0.12);\draw[maparrow](9.0,-0.72)--(9.0,-0.12);
+\end{tikzpicture}
+\caption{One area in three parts. Limits and comparisons take care of the gray parts. The middle is for the computer.}\label{fig:713map}
+\end{figure}
+
+\section{Infinite intervals}
+
+\keyidea{Integrate up to $b$, then let $b\to\infty$. The area under $\frac1{x^p}$ from 1 to infinity is finite exactly if $p>1$.}
+
+The area under $\frac1{x^2}$ from 1 to $b$ is $1-\frac1b$. It grows with $b$, but it never passes 1 and comes as close to 1 as you like. So it makes sense to say that the whole infinite region has the area 1.
+
+\begin{definition}{Integral over an infinite interval}\index{improper integral}
+Let $f$ be continuous on $[a,\infty)$. Then
+\[\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^bf(x)\,dx,\]
+if this limit exists as a number. Then the \term{improper integral} \term[convergent integral]{converges}. Otherwise it \term[divergent integral]{diverges}, also if the area grows to $\infty$. Integrals from $-\infty$ to $b$ work in the same way.
+
+For $f$ continuous on the whole line, cut at any number $c$. Both $\int_{-\infty}^cf(x)\,dx$ and $\int_c^\infty f(x)\,dx$ must converge, and their sum is $\int_{-\infty}^\infty f(x)\,dx$. Every $c$ gives the same sum.
+\end{definition}
+
+\begin{theorem}{Powers at infinity}\label{thm:713pinf}\index{p-integral@$p$-integral}
+The integral $\displaystyle\int_1^\infty\frac{dx}{x^p}$ converges exactly if $p>1$, and then its value is $\displaystyle\frac1{p-1}$.
+\end{theorem}
+\begin{proof}
+For $p\ne1$ we have $\int_1^bx^{-p}\,dx=\frac{b^{1-p}-1}{1-p}$. If $p>1$, the exponent $1-p$ is negative, $b^{1-p}\to0$, and $\frac1{p-1}$ remains. If $p<1$, then $b^{1-p}\to\infty$. For $p=1$ the integral is $\ln b$, which also goes to $\infty$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=7.6cm,height=4.4cm,xmin=0,xmax=9.2,ymin=0,ymax=1.25,xtick={1,2,4,8},ytick={1},title={\small $y=\frac1x$}]
+\foreach\a/\b/\s in{1/2/18,2/4/42,4/8/18}{\edef\t{\noexpand\addplot[draw=none,fill=mbblue!\s,domain=\a:\b,samples=30]{1/x}--(axis cs:\b,0)--(axis cs:\a,0)--cycle;}\t}
+\addplot[main,domain=0.83:9,samples=100]{1/x};
+\node[font=\small,anchor=west]at(axis cs:2.3,0.98){each piece: $\ln2\approx0.69$};
+\end{axis}
+\begin{axis}[xshift=7.9cm,mbaxis,grid=none,width=7.6cm,height=4.4cm,xmin=0,xmax=9.2,ymin=0,ymax=1.25,xtick={1,2,4,8},ytick={1},title={\small $y=\frac1{x^2}$}]
+\foreach\a/\b/\s in{1/2/18,2/4/42,4/8/18}{\edef\t{\noexpand\addplot[draw=none,fill=mbblue!\s,domain=\a:\b,samples=30]{1/x^2}--(axis cs:\b,0)--(axis cs:\a,0)--cycle;}\t}
+\addplot[main,domain=0.91:9,samples=100]{1/x^2};
+\node[font=\small,anchor=west]at(axis cs:2.3,0.98){pieces: $\frac12,\ \frac14,\ \frac18,\dots$};
+\end{axis}
+\end{tikzpicture}
+\caption{Cut at 1, 2, 4, 8, \dots\ Under $\frac1x$ every piece is as large as the one before, and the sum has no bound. Under $\frac1{x^2}$ each piece is half of the one before.}\label{fig:713tails}
+\end{figure}
+
+\begin{example}{Three infinite intervals}\label{ex:713inf}
+Find (a) $\displaystyle\int_0^\infty e^{-kx}\,dx$ for $k>0$, (b) $\displaystyle\int_{-\infty}^\infty\frac{dx}{1+x^2}$, (c) $\displaystyle\int_0^\infty\cos x\,dx$.
+
+\solution
+\step{(a) Exponential} $\int_0^be^{-kx}\,dx=\frac{1-e^{-kb}}k\to\frac1k$.
+
+\step{(b) Both directions} $\int_0^b\frac{dx}{1+x^2}=\arctan b\to\frac\pi2$. The left half gives the same, together $\pi$.
+
+\step{(c) No growth, no limit} $\int_0^b\cos x\,dx=\sin b$ swings between $-1$ and 1 forever. It diverges.
+\end{example}
+
+\begin{example}{Leaving the Earth}\label{ex:713esc}
+A body with the mass $m$ at the distance $r$ from the center of the Earth has the weight $mg\frac{R^2}{r^2}$, where $R=6.37\cdot10^6$~m is the radius of the Earth and $g=9.8$~m/s$^2$. How much work does it take to carry 1~kg from the surface to infinity? Which starting speed is enough, without engine and air?
+
+\solution
+\step{Work} $\displaystyle W=\int_R^\infty\frac{mgR^2}{r^2}\,dr=mgR^2\cdot\lim_{b\to\infty}\left(\frac1R-\frac1b\right)=mgR$. For 1~kg this is $6.2\cdot10^7$~J, about 17~kWh.
+
+\step{Speed} From $\frac12mv^2=mgR$ we get $v=\sqrt{2gR}\approx1.12\cdot10^4$~m/s, so 11.2~km/s. This is the \emph{escape speed} of Volume~5, Chapter~8.\index{escape speed}
+\end{example}
+
+\begin{mistake}
+``The function goes to 0, so the area is finite.'' No: $\frac1x\to0$, but its area is infinite.
+\end{mistake}
+
+\quickq{Find $\displaystyle\int_2^\infty\frac{dx}{x^3}$ and $\displaystyle\int_2^\infty\frac{dx}{\sqrt x}$, if they converge.}
+
+\section{Infinite heights}
+
+\keyidea{If $f$ grows without bound at an end of the interval, stay a little away from this end and let the gap go to 0. The area under $\frac1{x^p}$ from 0 to 1 is finite exactly if $p<1$.}
+
+In Chapter~9 you saw that $\frac1{\sqrt x}$ on $(0,1]$ has no integral as a limit of Riemann sums. One badly chosen point near 0 makes a sum as large as you like. But the area from $c$ to 1 is $2-2\sqrt c$, and for $c\to0$ this goes to 2.
+
+\begin{definition}{Integral with an infinite height}
+Let $f$ be continuous on $(a,b]$. Then
+\[\int_a^bf(x)\,dx=\lim_{c\to a^+}\int_c^bf(x)\,dx,\]
+if this limit is a number. If $f$ is continuous on $[a,b)$, use $\lim_{c\to b^-}\int_a^cf(x)\,dx$. If the trouble is at a point $s$ inside $[a,b]$, cut there. Both $\int_a^s$ and $\int_s^b$ must converge, and their sum is the integral.
+\end{definition}
+
+\begin{theorem}{Powers at zero}\label{thm:713pzero}
+The integral $\displaystyle\int_0^1\frac{dx}{x^p}$ converges exactly if $p<1$, and then its value is $\displaystyle\frac1{1-p}$.
+\end{theorem}
+\begin{proof}
+For $p\ne1$, $\int_c^1x^{-p}\,dx=\frac{1-c^{1-p}}{1-p}$, and $c^{1-p}\to0$ only for $p<1$. For $p=1$ we have $-\ln c\to\infty$.
+\end{proof}
+
+So $\int_{-1}^1\frac{dx}{x^2}$, which Chapter~10 warned about, has no finite value: each half is infinite. The two theorems on powers are mirror images of each other, as Figure~\ref{fig:713mirror} shows. No power has a finite area on all of $(0,\infty)$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=1.05cm,y=0.95cm]
+\fill[mbmid!65](0,0)rectangle(1,1);
+\fill[mbblue!14](1,0)--plot[domain=1:4.6,samples=50](\x,{1/(\x*\x)})--(4.6,0)--cycle;
+\fill[mbblue!38](0,1)--plot[domain=1:3.5,samples=50]({1/(\x*\x)},\x)--(0,3.5)--cycle;
+\draw[main]plot[domain=0.98:4.6,samples=60](\x,{1/(\x*\x)});
+\draw[main]plot[domain=0.98:3.5,samples=60]({1/(\x*\x)},\x);
+\draw[helper](-0.1,-0.1)--(2.5,2.5)node[anchor=west,black]{$y=x$};
+\draw[semithick,mbblue](1,0)--(1,1)--(0,1);
+\draw[-latex](-0.2,0)--(5.0,0)node[anchor=west]{$x$};\draw[-latex](0,-0.2)--(0,3.8)node[anchor=south]{$y$};
+\node[anchor=north]at(1,-0.03){1};\node[anchor=east]at(-0.03,1){1};
+\node at(0.68,0.32){1};
+\node[anchor=west]at(0.72,3.35){$y=\frac1{\sqrt x}$, or $x=\frac1{y^2}$};\node[anchor=west]at(2.6,0.55){$y=\frac1{x^2}$};
+\node[anchor=west,align=left]at(6.1,1.8){dark: the mirror image of the light region,\\so both have the area 1\\[4pt]$\int_0^1\frac{dx}{\sqrt x}=1+1=2$};
+\end{tikzpicture}
+\caption{Reflect at the line $y=x$, and an infinite height becomes an infinite length.}\label{fig:713mirror}
+\end{figure}
+
+\begin{example}{Trouble at an end and inside}\label{ex:713zero}
+Find (a) $\displaystyle\int_0^1\ln x\,dx$, (b) $\displaystyle\int_0^9\frac{dx}{\sqrt[3]{(x-1)^2}}$, (c) $\displaystyle\int_0^3\frac{dx}{x-1}$, if they converge.
+
+\solution
+\step{(a) Logarithm} By Chapter~11 $\int_c^1\ln x\,dx=\bigl[x\ln x-x\bigr]_c^1=-1-c\ln c+c$. For $c\to0^+$ we have $c\ln c\to0$ (L'H\^opital's rule for $\frac{\ln c}{1/c}$). So the integral is $-1$.
+
+\step{(b) Cut at 1} An antiderivative on each side is $3\sqrt[3]{x-1}$. From 0 to 1 it gives $0-(-3)=3$, from 1 to 9 it gives $6-0=6$. Both parts converge, and the integral is 9.
+
+\step{(c) Cut at 1 again} $\int_c^3\frac{dx}{x-1}=\ln2-\ln(c-1)\to\infty$ for $c\to1^+$. The integral diverges. If you overlook the break, you get the wrong result $\ln2$.
+\end{example}
+
+Before you put in limits, look for points where the function isn't defined. If there are several, cut so that each piece has only one of them, at one end.
+
+\quickq{Find $\displaystyle\int_0^8\frac{dx}{\sqrt[3]x}$. Why is it improper?}
+
+\section{Comparing without computing}
+
+\keyidea{A positive function below one with a finite area has a finite area too. So you can decide about convergence, and bound a tail, without any antiderivative.}
+
+\begin{theorem}{Comparison test}\label{thm:713comp}\index{comparison test!for integrals}
+Let $f$ and $g$ be continuous on $[a,\infty)$ with $0\le f(x)\le g(x)$ there.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If $\int_a^\infty g(x)\,dx$ converges, so does $\int_a^\infty f(x)\,dx$, and it is at most as large.
+\item If $\int_a^\infty f(x)\,dx$ diverges, so does $\int_a^\infty g(x)\,dx$.
+\end{itemize}
+The same holds at an infinite height.
+\end{theorem}
+\begin{proof}
+Let $F(b)=\int_a^bf(x)\,dx$. Since $f\ge0$, $F$ never falls as $b$ grows. It never passes the number $\int_a^\infty g(x)\,dx$. A function that never falls and has an upper bound settles at a number (see Volume~21, Chapter~2). The second line is the first one, turned around.
+\end{proof}
+
+\begin{example}{The bell curve has a finite area}\label{ex:713gauss}\index{Gaussian integral}
+Show that $\displaystyle\int_{-\infty}^\infty e^{-x^2}\,dx$ converges. How much area is beyond $x=3$?
+
+\solution
+\step{Compare} For $x\ge b>0$ we have $x^2\ge bx$, so $e^{-x^2}\le e^{-bx}$.
+
+\step{Bound the tail} $\displaystyle\int_b^\infty e^{-x^2}\,dx\le\int_b^\infty e^{-bx}\,dx=\frac{e^{-b^2}}b$. So the tail converges. The part from 0 to $b$ is an ordinary integral, and the left half of the line is the mirror image. The whole integral converges.
+
+\step{Numbers} Beyond 3 there is at most $\frac{e^{-9}}3\approx0.00004$, and beyond 4 less than $3\cdot10^{-8}$.
+\end{example}
+
+This keeps the promise of Chapter~10. The exact value is $\sqrt\pi\approx1.7725$. No antiderivative helps you to find it, but a trick with two variables does (Volume~9, Chapter~6).
+
+\begin{theorem}{Limit comparison}\label{thm:713lim}\index{limit comparison test!for integrals}
+Let $f$ and $g$ be continuous and positive on $[a,\infty)$, and let $\frac{f(x)}{g(x)}\to L$ for $x\to\infty$ with $0<L<\infty$. Then either both integrals from $a$ to $\infty$ converge, or both diverge. The same holds at an infinite height.
+\end{theorem}
+\begin{proof}
+From some point on, $\frac L2g(x)\le f(x)\le2L\,g(x)$. Now use the comparison test in both directions. The part before this point is an ordinary integral and changes nothing.
+\end{proof}
+
+\begin{example}{Keep only the largest terms}\label{ex:713keep}
+Which of these converge? (a) $\displaystyle\int_1^\infty\frac{dx}{\sqrt{x^3+x}}$, (b) $\displaystyle\int_1^\infty\frac{x^2}{x^3+5}\,dx$, (c) $\displaystyle\int_0^1\frac{\cos x}{\sqrt x}\,dx$.
+
+\solution
+\step{(a) Far out like $x^{-3/2}$} The quotient $\frac{x^{3/2}}{\sqrt{x^3+x}}$ goes to 1. As $\frac32>1$, it converges.
+
+\step{(b) Far out like $\frac1x$} The quotient $\frac{x^3}{x^3+5}$ goes to 1, so it diverges.
+
+\step{(c) Near 0 like $\frac1{\sqrt x}$} The quotient $\cos x$ goes to 1 for $x\to0$. As $\frac12<1$, it converges.
+\end{example}
+
+These tests need functions that aren't negative. If $f$ changes its sign, test $|f|$ first.
+
+\begin{theorem}{Absolute convergence}\label{thm:713abs}\index{absolute convergence!of integrals}
+Let $f$ be continuous on $[a,\infty)$. If $\int_a^\infty|f(x)|\,dx$ converges, then $\int_a^\infty f(x)\,dx$ converges too.
+\end{theorem}
+\begin{proof}
+$0\le f+|f|\le2|f|$, so $\int_a^\infty(f+|f|)\,dx$ converges by comparison. Subtract $\int_a^\infty|f|\,dx$.
+\end{proof}
+
+So $\int_1^\infty\frac{\sin x}{x^2}\,dx$ converges, because $\left|\frac{\sin x}{x^2}\right|\le\frac1{x^2}$. The other direction is false: $\int_0^\infty\frac{\sin x}x\,dx$ converges only because its positive and negative parts cancel (Problem~22).
+
+\quickq{Do $\displaystyle\int_1^\infty\frac{2+\sin x}x\,dx$ and $\displaystyle\int_1^\infty\frac{2+\sin x}{x^2}\,dx$ converge?}
+
+\section{Trapezoids and parabolas}
+
+\keyidea{Join the points of the curve by straight lines, and you get the trapezoid rule. Put a parabola through each three neighboring points, and you get Simpson's rule, which is much better with the same function values.}
+
+Cut $[a,b]$ into $n$ strips of the width $h=\frac{b-a}n$ at the points $x_i=a+ih$, and write $f_i=f(x_i)$. From Chapter~9 you know the midpoint sum $M_n$. A strip with slanted top has the area $h\cdot\frac{f_{i-1}+f_i}2$. In the sum of all strips each inner value appears twice.
+
+\begin{method}{Trapezoid rule}
+With $h=\frac{b-a}n$,
+\[\int_a^bf(x)\,dx\approx T_n=h\left(\tfrac12f_0+f_1+f_2+\dots+f_{n-1}+\tfrac12f_n\right).\]
+This is the \term{trapezoid rule}. It is the average of the left and the right sum, $T_n=\frac{L_n+R_n}2$.
+\end{method}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=0.98cm,y=1.15cm,declare function={f(\x)=0.5+3.2*\x*exp(-0.9*\x);}]
+\foreach\k/\t in{0/{trapezoids},1/{midpoints},2/{one parabola}}{\begin{scope}[xshift=\k*50mm]
+\ifnum\k=0 \fill[mbmid!60](0,0)--(0,{f(0)})--(2,{f(2)})--(4,{f(4)})--(4,0)--cycle;\draw[other](0,{f(0)})--(2,{f(2)})--(4,{f(4)})--(4,0)(2,0)--(2,{f(2)});\foreach\x in{0,2,4}\fill[mbblue](\x,{f(\x)})circle(1.7pt);\fi
+\ifnum\k=1 \fill[mbmid!60](0,0)--(0,{f(1)-0.1301})--(2,{f(1)+0.1301})--(2,0)--cycle;\fill[mbmid!60](2,0)--(2,{f(3)+0.3656})--(4,{f(3)-0.3656})--(4,0)--cycle;
+\draw[other](0,0)--(0,{f(1)-0.1301})--(2,{f(1)+0.1301})--(2,0)(2,{f(3)+0.3656})--(4,{f(3)-0.3656})--(4,0);\draw[helper](0,{f(1)})--(2,{f(1)})(2,{f(3)})--(4,{f(3)});\foreach\x in{1,3}\fill[mbblue](\x,{f(\x)})circle(1.7pt);\fi
+\ifnum\k=2 \fill[mbmid!60](0,0)--plot[domain=0:4,samples=40](\x,{f(0)+(-3*f(0)+4*f(2)-f(4))/4*\x+(f(0)-2*f(2)+f(4))/8*\x*\x})--(4,0)--cycle;\draw[other]plot[domain=0:4,samples=40](\x,{f(0)+(-3*f(0)+4*f(2)-f(4))/4*\x+(f(0)-2*f(2)+f(4))/8*\x*\x})--(4,0);\foreach\x in{0,2,4}\fill[mbblue](\x,{f(\x)})circle(1.7pt);\fi
+\draw[main]plot[domain=0:4.2,samples=60](\x,{f(\x)});
+\draw[-latex](0,0)--(4.6,0);\draw[-latex](0,0)--(0,2.3);
+\node[anchor=north]at(0,-0.03){$a$};\node[anchor=north]at(4,-0.03){$b$};
+\node[anchor=north]at(2,-0.3){\t};\end{scope}}
+\end{tikzpicture}
+\caption{Two strips, three rules. Blue: the curve. Black: what replaces it. In the middle the dashed rectangle and the trapezoid under the tangent have the same area.}\label{fig:713rules}
+\end{figure}
+
+Tilt the top of a midpoint rectangle around its middle, and its area stays the same. So $M_n$ is also the area under tangents. A concave up curve lies above them and below its chords.
+
+\begin{property}{Between chord and tangent}\label{pr:713sand}
+If $f$ is concave up on $[a,b]$, then $\ M_n\le\int_a^bf(x)\,dx\le T_n$. If $f$ is concave down, both signs turn around.
+\end{property}
+
+A parabola can bend with the curve. It needs three points, so take two strips at a time.
+
+\begin{theorem}{Area under a parabola through three points}\label{thm:713par}
+Let $q$ be the polynomial of degree at most 2 with the values $f_0,f_1,f_2$ at three points with the distance $h$. The area under $q$ over the two strips is $\frac h3\,(f_0+4f_1+f_2)$.
+\end{theorem}
+\begin{proof}
+Put the middle point at 0, and write $q(x)=Ax^2+Bx+C$. Then $\int_{-h}^hq(x)\,dx=\frac23Ah^3+2Ch$. We have $f_1=q(0)=C$ and $f_0+f_2=q(-h)+q(h)=2Ah^2+2C$. So $f_0+4f_1+f_2=2Ah^2+6C$, and $\frac h3$ times this is $\frac23Ah^3+2Ch$.
+\end{proof}
+
+\begin{method}{Simpson's rule}
+Let $n$ be \emph{even} and $h=\frac{b-a}n$. \term[Simpson's rule]{Simpson's rule} adds the areas for all pairs of strips:
+\[\int_a^bf(x)\,dx\approx S_n=\frac h3\bigl(f_0+4f_1+2f_2+4f_3+2f_4+\dots+4f_{n-1}+f_n\bigr).\]
+\end{method}
+
+The weights are $1,4,2,4,2,\dots,2,4,1$. The rule is named after Thomas Simpson (1710 to 1761). In German it is also called Kepler's barrel rule, because Kepler used it in his book of 1615 on wine barrels (Chapter~12). It also mixes two rules that you know:
+\[S_{2n}=\frac{2M_n+T_n}3=\frac{4T_{2n}-T_n}3.\]
+Usually $T_n$ and $M_n$ err on different sides, $T_n$ about twice as much. In this mixture the errors nearly cancel. The rule is made for parabolas, but it is also exact for $(x-m)^3$, where $m$ is the middle point of the two strips: the integral and the rule both give 0. So it is exact for all polynomials up to degree 3.
+
+\begin{example}{An integral with no formula}\label{ex:713simp}
+Calculate $T_4$ and $S_4$ for $\displaystyle\int_0^1e^{-x^2}\,dx$.
+
+\solution
+\step{Values} At $0,\frac14,\frac12,\frac34,1$ they are 1, 0.939413, 0.778801, 0.569783, 0.367879.
+
+\step{Trapezoids} $T_4=\frac14\left(\frac{1+0.367879}2+0.939413+0.778801+0.569783\right)\approx0.74298$.
+
+\step{Parabolas} $S_4=\frac1{12}(1+4\cdot0.939413+2\cdot0.778801+4\cdot0.569783+0.367879)$.
+
+\step{Compare} $S_4\approx0.74686$, and the true value is $0.746824$. With the same five numbers $S_4$ is more than 100 times closer than $T_4$.
+\end{example}
+
+\quickq{Estimate $\displaystyle\int_1^3\frac{dx}x$ with Simpson's rule and $n=2$. How far off is it?}
+
+\section{Error estimates}
+
+\keyidea{With twice as many strips the error of the trapezoid rule falls to about $\frac14$, that of Simpson's rule to about $\frac1{16}$. Bounds on $f''$ and $f''''$ guarantee an error in advance, and the difference between $S(h)$ and $S(\frac h2)$ estimates it afterward.}
+
+\begin{theorem}{Error bounds}\label{thm:713err}\index{error bound!of the trapezoid and midpoint rules}\index{error bound!of Simpson's rule}
+Let $I=\int_a^bf(x)\,dx$. If $f''$ is continuous and $|f''(x)|\le K_2$ on $[a,b]$, then
+\[|T_n-I|\le\frac{K_2\,(b-a)^3}{12\,n^2},\qquad|M_n-I|\le\frac{K_2\,(b-a)^3}{24\,n^2}.\]
+If the fourth derivative is continuous and $|f''''(x)|\le K_4$ on $[a,b]$, then for even $n$
+\[|S_n-I|\le\frac{K_4\,(b-a)^5}{180\,n^4}.\]
+\end{theorem}
+\begin{proof}
+Look at one strip $[u,w]$ of the width $h$. By a starred problem of Chapter~7 the distance between curve and chord at $x$ is $\frac12|f''(c)|\,(x-u)(w-x)$ for some $c$, so it is at most $\frac{K_2}2(x-u)(w-x)$. The integral of $(x-u)(w-x)$ over the strip is $\frac{h^3}6$. So the trapezoid is off by at most $\frac{K_2h^3}{12}$. There are $n$ strips, and $n\cdot\frac{K_2h^3}{12}=\frac{K_2(b-a)^3}{12n^2}$.
+
+For the midpoint rule use the tangent at the middle $m$ of the strip. By Chapter~8 it is off by at most $\frac{K_2}2(x-m)^2$, whose integral over the strip is $\frac{K_2h^3}{24}$. Simpson's rule is Problem~24.
+\end{proof}
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}rllllll@{}}\toprule
+$n$ & $T_n-I$ & bound & $M_n-I$ & bound & $S_n-I$ & bound\\\midrule
+4 & $-0.0038$ & $0.0104$ & $0.0019$ & $0.0052$ & $3.1\cdot10^{-5}$ & $2.6\cdot10^{-4}$\\
+8 & $-0.00096$ & $0.0026$ & $0.00048$ & $0.0013$ & $2.0\cdot10^{-6}$ & $1.6\cdot10^{-5}$\\
+16 & $-0.00024$ & $0.00065$ & $0.00012$ & $0.00033$ & $1.2\cdot10^{-7}$ & $1.0\cdot10^{-6}$\\
+32 & $-0.00006$ & $0.00016$ & $0.00003$ & $0.00008$ & $7.8\cdot10^{-9}$ & $6.4\cdot10^{-8}$\\\bottomrule
+\end{tabular}
+\caption{Errors for $\int_0^1e^{-x^2}dx$. Here $|f''|\le2$ and $|f''''|\le12$.}\label{tab:713err}
+\end{table}
+
+\begin{example}{A guaranteed value}\label{ex:713guar}
+Find $\displaystyle\int_0^\infty e^{-x^2}\,dx$ with an error of at most 0.0001.
+
+\solution
+\step{Cut off the tail} By Example~\ref{ex:713gauss} the part beyond 3 is between 0 and $0.000042$.
+
+\step{Bound the fourth derivative} It is $f''''(x)=(16x^4-48x^2+12)\,e^{-x^2}$. A look at its graph shows that its greatest size is $12$, at $x=0$. So $K_4=12$.
+
+\step{Choose $n$} We need $\frac{12\cdot3^5}{180\,n^4}=\frac{16.2}{n^4}\le0.00005$. For $n=24$ it is $0.000049$.
+
+\step{Calculate} $S_{24}\approx0.88621$. Both errors together are less than 0.0001.
+
+\checkit The exact value is $\frac{\sqrt\pi}2\approx0.88623$.
+\end{example}
+
+Usually nobody wants to find a fourth derivative. The regular pattern in Table~\ref{tab:713err} offers another way. Write $T(h)$ and $S(h)$ for the results with the strip width $h$.
+
+\begin{property}{How the errors shrink}\label{pr:713rate}\index{error estimate!by halving the strips}
+If $f''$ is continuous on $[a,b]$, the first line holds for $h\to0$, and if $f''''$ is continuous, the second:
+\begin{align*}
+\frac{T(h)-I}{h^2}&\to\frac{f'(b)-f'(a)}{12}, &&\text{so halving $h$ divides the error by about 4},\\
+\frac{S(h)-I}{h^4}&\to\frac{f'''(b)-f'''(a)}{180}, &&\text{so halving $h$ divides the error by about 16},
+\end{align*}
+unless the limit is 0. (Then the error falls even faster.)
+\end{property}
+
+The reason is that the errors of the single strips are $\frac{h^3}{12}f''(c_i)$. Their sum is $\frac{h^2}{12}$ times a Riemann sum of $f''$, and $\int_a^bf''(x)\,dx=f'(b)-f'(a)$ (Problem~23).
+
+Now let $E=S(\frac h2)-I$ be the error that you want to know. Then $S(h)-I\approx16E$. Subtract: $S(h)-S(\frac h2)\approx15E$. The unknown $I$ has disappeared.
+
+\begin{method}{An integral with a stated error}\label{me:713auto}\index{Simpson's rule!error estimate}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item \textbf{Prepare.} Cut off infinite tails and bound them by comparison. Cut at breaks and corners. Remove infinite heights and vertical tangents (try $x=u^2$).
+\item \textbf{Calculate} $S(h)$ and $S(\frac h2)$. The better value is off by
+\[I-S(\tfrac h2)\approx\frac{S(\frac h2)-S(h)}{15}.\]
+For the trapezoid and the midpoint rule divide by 3 in place of 15.
+\item \textbf{Halve again} until this estimate is small enough.
+\item \textbf{Check} that the difference $S(h)-S(\frac h2)$ is about 16 times as large as the next one, $S(\frac h2)-S(\frac h4)$, or more. If the factor is clearly smaller, step 1 missed something, or $h$ is still too large. Don't trust the estimate.
+\end{enumerate}
+\end{method}
+
+For $\int_0^1e^{-x^2}dx$ we have $S(\frac14)=0.7468554$ and $S(\frac18)=0.7468261$. The estimate says that the second one is too large by $\frac{0.0000293}{15}\approx2.0\cdot10^{-6}$, and that is its true error. When you halve the strips, you use all old function values again, so the check costs little.
+
+A bound from Theorem~\ref{thm:713err} is a proof. This estimate isn't. In $\int_0^1\sin^2(8\pi x)\,dx=\frac12$ both $S_4$ and $S_8$ meet only zeros of the function, so they report the value 0 and the error 0. And for $\int_0^1\sqrt x\,dx$ the factor in step 4 is about 2.8, because of the vertical tangent at 0. The substitution $x=u^2$ turns this integral into $\int_0^12u^2\,du$, and Simpson's rule is exact. More in Volume~28, Chapter~5.
+
+\quickq{A program reports $S(h)=2.04670$ and $S(\frac h2)=2.04625$. Estimate the error of the second value. Which value do you expect for $S(\frac h4)$?}
+
+\section{Gabriel's horn}
+
+\keyidea{The curve $y=\frac1x$, $x\ge1$, rotated around the $x$-axis, encloses the volume $\pi$, but its surface is infinite.}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=1.02cm,y=1.15cm]
+\shade[top color=mbblue!30,bottom color=mbblue!30,middle color=white]plot[domain=1:11,samples=80](\x,{1/\x})--(11,-0.0909)--plot[domain=11:1,samples=80](\x,{-1/\x})--cycle;
+\foreach\x in{1.5,2,3,4,5.5,7,9}\draw[mbblue!55,line width=0.4pt](\x,{1/\x})arc[start angle=90,end angle=270,x radius={0.32/\x},y radius={1/\x}];
+\draw[main]plot[domain=1:11,samples=80](\x,{1/\x});\draw[main]plot[domain=1:11,samples=80](\x,{-1/\x});
+\draw[main,fill=mbblue!12](1,0)ellipse[x radius=0.32,y radius=1];
+\draw[-latex](-0.2,0)--(0.68,0)(1,0)--(1.6,0)(11,0)--(11.7,0)node[anchor=west]{$x$};\draw[helper](1.6,0)--(11,0);
+\node[anchor=south]at(3.4,0.45){$y=\frac1x$};\fill[mbblue](1,0)circle(1.3pt);
+\node[anchor=north]at(1,-1.05){$x=1$};\draw[latex-latex](1.0,0)--(1.0,1);\node[anchor=east,inner sep=1.5pt]at(0.99,0.42){1};
+\draw(7,-0.32)--(7,-0.17);\node[anchor=north]at(7,-0.33){cross section $\frac\pi{x^2}$, circle $\frac{2\pi}x$};
+\end{tikzpicture}
+\caption{The horn. It gets thinner and thinner to the right, and never ends.}\label{fig:713horn}
+\end{figure}
+
+\begin{theorem}{Gabriel's horn}\index{Gabriel's horn}
+Let the region under $y=\frac1x$ for $x\ge1$ rotate around the $x$-axis. The solid has the volume $\pi$. Its curved surface is infinite.
+\end{theorem}
+\begin{proof}
+Use the formulas of Chapter~12 up to $x=b$. The volume is $V(b)=\int_1^b\frac\pi{x^2}\,dx=\pi\left(1-\frac1b\right)\to\pi$. In the surface $A(b)=\int_1^b2\pi\cdot\frac1x\sqrt{1+\frac1{x^4}}\,dx$ the root is greater than 1, so $A(b)\ge\int_1^b\frac{2\pi}x\,dx=2\pi\ln b\to\infty$.
+\end{proof}
+
+Evangelista Torricelli studied this kind of solid in 1643, before calculus existed. His readers were shocked by a solid of infinite length and finite volume. The surface grows very slowly. If you cut the horn at $x=10^{100}$, the volume is $\pi$ to 99 decimals, and the surface is only about 1{,}447.
+
+People tell it as a riddle. The horn holds $\pi$ units of paint, but no amount is enough to cover it. If you fill it, isn't the inside painted? The solution: a \emph{layer} of paint is a volume and not an area. A coat with the same thickness everywhere needs infinitely much paint. But in the filled horn the paint gets thinner to the right, because at $x$ it has only the space $\frac1x$. If a coat may become thinner without limit, a finite amount covers an infinite area. Real paint can't do that. If the unit is 1~cm, then beyond $x\approx7\cdot10^7$~cm, about 700~km, the horn is narrower than a water molecule ($3\cdot10^{-8}$~cm).
+
+The opposite, an infinite volume with a finite surface, can't happen for such a solid (Problem~25).
+
+\quickq{Rotate $y=e^{-x}$, $x\ge0$, around the $x$-axis. Find the volume. Is the surface finite?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{34mm}L{110mm}@{}}\toprule
+Idea & What it says\\\midrule
+improper integral & Integrate up to $b$ (or from $c$), then take the limit. Cut so that each piece has one trouble. All pieces must converge.\\[2pt]
+powers & $\int_1^\infty\frac{dx}{x^p}$ is finite for $p>1$, $\ \int_0^1\frac{dx}{x^p}$ is finite for $p<1$.\\[3pt]
+comparison & $0\le f\le g$: a finite area under $g$ makes the one under $f$ finite.\\[2pt]
+trapezoid rule & $T_n=h\left(\frac12f_0+f_1+\dots+f_{n-1}+\frac12f_n\right)$, error $\le\frac{K_2(b-a)^3}{12n^2}$. For $M_n$ half.\\[3pt]
+Simpson's rule & $S_n=\frac h3(f_0+4f_1+2f_2+\dots+4f_{n-1}+f_n)$, error $\le\frac{K_4(b-a)^5}{180n^4}$.\\[3pt]
+estimated error & $I-S(\frac h2)\approx\frac1{15}\bigl(S(\frac h2)-S(h)\bigr)$, if the differences shrink by about 16.\\[2pt]
+Gabriel's horn & $y=\frac1x$, $x\ge1$, rotated: volume $\pi$, infinite surface.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Calculate the integral, or show that it diverges.
+\begin{rowparts}\item $\int_1^\infty\frac{dx}{x^4}$ \item $\int_0^\infty e^{-x/5}\,dx$ \item $\int_4^\infty\frac{dx}{\sqrt x}$ \item $\int_{-\infty}^0\frac{dx}{(x-2)^2}$\end{rowparts}\end{problem}
+
+\begin{problem}Calculate the integral, or show that it diverges.
+\begin{rowparts}\item $\int_0^1\frac{dx}{\sqrt[4]x}$ \item $\int_0^1\frac{dx}{x\sqrt x}$ \item $\int_0^2\frac{dx}{\sqrt{2-x}}$ \item $\int_{-1}^8\frac{dx}{\sqrt[3]x}$\end{rowparts}\end{problem}
+
+\begin{problem}Which integrals converge? Name the function that you compare with.
+\begin{rowparts}\item $\int_1^\infty\frac{dx}{x^2+\sqrt x}$ \item $\int_1^\infty\frac{x+1}{\sqrt{x^4+x}}\,dx$ \item $\int_0^1\frac{e^x}x\,dx$ \item $\int_0^1\frac{dx}{\sqrt{x+x^2}}$\end{rowparts}\end{problem}
+
+\begin{problem}Calculate $T_4$, $M_4$ and $S_4$ for $\int_0^2\frac{dx}{1+x^2}$ to four decimals. How large are the three errors? The exact value is $\arctan2\approx1.1071$.\end{problem}
+
+\begin{problem}After a storm the flow of a small river is measured every 2 hours.
+\begin{center}\small\begin{tabular}{l|ccccccc}$t$ (h)&0&2&4&6&8&10&12\\\hline flow (m$^3$/s)&12&20&46&58&42&24&14\end{tabular}\end{center}
+How many cubic meters of water pass in the 12 hours? Use the trapezoid rule and Simpson's rule.\end{problem}
+
+\begin{problem}How many strips guarantee an error of at most $10^{-6}$ for $\int_1^3\ln x\,dx$ with the trapezoid rule, and how many with Simpson's rule?\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $f$ is continuous on $[1,\infty)$ and $f(x)\to0$ for $x\to\infty$, then $\int_1^\infty f(x)\,dx$ converges. \item If $f$ is continuous and $\int_1^\infty f(x)\,dx$ converges, so does $\int_5^\infty f(x)\,dx$. \item $\int_{-\infty}^\infty x^3\,dx=0$ by symmetry. \item Simpson's rule with $n=2$ gives the exact value of $\int_0^4(x^3-x)\,dx$. \item If $f$ is concave up, the trapezoid rule gives at least the true value. \item With twice as many strips the bound for the error of Simpson's rule falls to $\frac18$.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}After you take a tablet, the concentration of a drug in the blood is $c(t)=8\,(e^{-0.2t}-e^{-1.5t})$, in mg/L, with $t$ in hours.
+\begin{parts}\item Doctors use the total area under this curve, from 0 to infinity, as a measure of the dose that reaches the body. Find it, with its unit. \item What percentage of the area comes after the first 24 hours?\end{parts}\end{problem}
+
+\begin{problem}At a help desk the time $T$ until the next call (in minutes) follows the rule $P(a\le T\le b)=\int_a^b\lambda e^{-\lambda t}\,dt$ for $0\le a\le b$, with a constant $\lambda>0$.
+\begin{parts}\item Show that the total probability from 0 to infinity is 1. \item The expected value is $\int_0^\infty t\cdot\lambda e^{-\lambda t}\,dt$. Show that it is $\frac1\lambda$. \item On average a call comes every 4 minutes. What is the probability of a break of more than 10 minutes?\end{parts}\end{problem}
+
+\begin{problem}(a) For which $p$ does $\int_2^\infty\frac{dx}{x(\ln x)^p}$ converge, and what is its value then? (b) For $p=1$ find the number $b$ for which the integral from 2 to $b$ is 3, and the one for which it is 10. Could you discover the divergence by calculating numbers?\end{problem}
+
+\begin{problem}A long thin rod lies on the $x$-axis and has the mass $\mu$ per meter. A small mass $m$ is at the distance $a$ from it, on the $y$-axis. The piece $dx$ of the rod pulls it toward the rod with the force \[Gm\mu\,\frac{a\,dx}{(x^2+a^2)^{3/2}}.\]
+\begin{parts}\item Find the force of a rod from $-L$ to $L$. Use an integral of Chapter~11. \item Find the force of an infinite rod. How does it depend on $a$? \item What percentage of this does a rod with $L=10a$ give?\end{parts}\end{problem}
+
+\begin{problem}Let $I=\int_0^\infty\frac{dx}{1+x^4}$.
+\begin{parts}\item Show that $I$ converges. Where can you cut so that the tail is less than 0.0001? \item Use $u=\frac1x$ on $[1,\infty)$ to show that $I=\int_0^1\frac{1+u^2}{1+u^4}\,du$, an ordinary integral. \item Calculate $S_4$ and $S_8$ for (b), and estimate the error of $S_8$. Compare with the exact value $\frac{\pi}{2\sqrt2}$.\end{parts}\end{problem}
+
+\begin{problem}Let $J=\int_0^1\frac{\cos x}{\sqrt x}\,dx$.
+\begin{parts}\item Why can't you use the rules $T_n$ and $S_n$ directly? \item Put $x=u^2$, and calculate $J$ with $S_4$.\end{parts}\end{problem}
+
+\begin{problem}Let $\varphi(t)=\frac1{\sqrt{2\pi}}e^{-t^2/2}$ be the density of the normal distribution (Chapter~10).
+\begin{parts}\item For $t\ge z>0$ we have $1\le\frac tz$. Use this to show that $\int_z^\infty\varphi(t)\,dt\le\frac{\varphi(z)}z$. \item Compare this bound with the true tails 0.02275 for $z=2$ and 0.00135 for $z=3$. \item A machine makes parts whose length follows a normal distribution. A part is rejected if it is more than 5 standard deviations away from the mean. Show that this happens to fewer than one part in 1.6 million.\end{parts}\end{problem}
+
+\begin{problem}Let $f(x)=\sqrt{1+x^4}$.
+\begin{parts}\item Show that $f''(x)=\frac{6x^2+2x^6}{(1+x^4)^{3/2}}$. How is the curve bent? \item Calculate $M_4$ and $T_4$ for $\int_0^1f(x)\,dx$. Between which bounds does the integral lie for sure? \item Get $S_8$ from the two numbers without new function values.\end{parts}\end{problem}
+
+\begin{problem}A program gives these values of Simpson's rule:
+\begin{center}\small\begin{tabular}{l|lll}&$n=4$&$n=8$&$n=16$\\\hline$A=\int_0^2e^{\sin x}\,dx$&4.238107&4.236614&4.236536\\$B=\int_0^4\sqrt x\,dx$&5.252210&5.304634&5.323186\end{tabular}\end{center}
+\begin{parts}\item Find the ratio of the two differences in each line. \item Estimate the error of the last value of $A$. The true value is 4.236531. \item Do the same for $B$ with the factor 15, and compare with the true value. What went wrong? \item Which number should replace 15 for $B$, judging by the ratio?\end{parts}\end{problem}
+
+\begin{problem}The region under $y=\frac1{\sqrt x}$ for $0<x\le1$ has the area 2.
+\begin{parts}\item What volume do you get if it rotates around the $x$-axis? \item And around the $y$-axis? Use shells. Then check the result with discs.\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Write a function that calculates $S_n$ for given $f,a,b,n$.
+\begin{parts}\item Test it with $x^3$ and $x^4$ on $[0,1]$ for $n=2$. By hand you can predict both errors. \item For $e^x$, $\sqrt x$ and $|x-0.3|$ on $[0,1]$ make tables of the errors for $n=2,4,8,\dots,64$. By which factors do they shrink? Explain the differences. \item Write a second function that takes a tolerance, doubles $n$ until the estimated error is below it, and returns the value, the estimate and the last ratio of differences. \item Find an integral for which your function returns a wrong value with a tiny estimated error. How could you make it harder to cheat?\end{parts}\end{problem}
+
+\begin{problem}Area without end, from a sheet of paper.
+\begin{parts}\item Cut a sheet of 20~cm by 30~cm into strips of the width $w$ along the longer side, and lay them end to end. How long is the band for $w=1$~cm and for $w=1$~mm? Try it with a few strips. \item What happens to the area and to the length of the edge as $w\to0$? Where does this process end with real paper? \item One liter of paint is spread with the thickness 0.1~mm. Which area does it cover? How thin would it have to be for a soccer field of 7{,}000~m$^2$? \item A layer can't be thinner than a molecule, about $3\cdot10^{-10}$~m. What is the largest area for one liter? Explain the riddle of the horn to somebody with these numbers.\end{parts}\end{problem}
+
+\begin{problem}A lamp stands 1~m from a long straight wall and turns. It flashes at a random moment, so that the angle $\theta$ between its beam and the shortest way to the wall is uniformly distributed between $-90\dg$ and $90\dg$. The spot on the wall is at $X=\tan\theta$. Its density is $\frac1{\pi(1+x^2)}$.
+\begin{parts}\item Check that the total probability is 1. What is $P(|X|>1)$? \item Let $D(b,c)=\int_{-b}^c\frac{x\,dx}{\pi(1+x^2)}$. Find the limits of $D(b,b)$ and of $D(b,2b)$ for $b\to\infty$. Why does $X$ have no expected value? \item Let a computer make 100{,}000 values of $X$ and plot the average of the first $n$ values against $n$. Compare it with the average of rolls of a die.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(The gamma function.)\index{gamma function} For $s>0$ let $\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\,dt$.
+\begin{parts}\item Show that the integral converges for every $s>0$. For which $s$ is it improper at 0 as well? \item Show that $\Gamma(s+1)=s\,\Gamma(s)$, and that $\Gamma(n+1)=n!$ for $n=0,1,2,\dots$ \item Show that $\Gamma(\frac12)=2\int_0^\infty e^{-x^2}\,dx$, which is $\sqrt\pi$ by the value in the text. What would you call ``$\frac12!$''? \item Show that $\int_{-\infty}^\infty z^2\varphi(z)\,dz=1$ for the density $\varphi$ of Problem~14. (So the variance of the standard normal distribution is 1.)\end{parts} Volume~16, Chapter~7 and Volume~31, Chapter~10 use this function.\end{starproblem}
+
+\begin{starproblem}(Convergence by canceling.)\index{conditional convergence!of an integral} Let $f(x)=\frac{\sin x}x$ for $x>0$ and $f(0)=1$.
+\begin{parts}\item Use parts on $[1,b]$ to show that $\int_0^\infty f(x)\,dx$ converges. \item Show that $\int_{(k-1)\pi}^{k\pi}|f(x)|\,dx\ge\frac2{k\pi}$ for $k=1,2,3,\dots$, and conclude that $\int_0^\infty|f(x)|\,dx$ diverges. \item You stop the integral at $x=b\ge1$. Show that the error is at most $\frac2b$.\end{parts} The value is $\frac\pi2$ (Volume~31, Chapter~7). The integral carries the name of Dirichlet.\end{starproblem}
+
+\begin{starproblem}(The exact size of the trapezoid error.) Let $f''$ be continuous on $[a,b]$.
+\begin{parts}\item Show that the trapezoid over one strip $[u,w]$ of the width $h$ is larger than the integral by exactly $\frac{h^3}{12}f''(c)$ for some $c$ in the strip. \emph{Hint}: bound the error with the minimum and the maximum of $f''$. \item Conclude that $\frac{T(h)-I}{h^2}\to\frac{f'(b)-f'(a)}{12}$ for $h\to0$. \item So $T(h)-\frac{h^2}{12}\bigl(f'(b)-f'(a)\bigr)$ should be a better value. Test it with $T_4$ from Example~\ref{ex:713simp}. \item The length of one arch of the sine curve is $\int_0^\pi\sqrt{1+\cos^2x}\,dx\approx3.820198$. Calculate $T_4$ and $T_8$. Why are they so good?\end{parts}\end{starproblem}
+
+\begin{starproblem}(The error of Simpson's rule.) Let $f''''$ be continuous on $[-h,h]$ with $|f''''|\le K$. For $0\le t\le h$ let
+\[E(t)=\int_{-t}^tf(x)\,dx-\frac t3\bigl(f(-t)+4f(0)+f(t)\bigr).\]
+\begin{parts}\item Show that $E(0)=E'(0)=E''(0)=0$ and $E'''(t)=-\frac t3\bigl(f'''(t)-f'''(-t)\bigr)$. \item Use the mean value theorem to show that $|E'''(t)|\le\frac{2K}3t^2$, and integrate three times to get $|E(h)|\le\frac K{90}h^5$. \item Deduce the bound for $S_n$ in Theorem~\ref{thm:713err}. \item Show with $f(x)=x^4$ that no number larger than 90 is possible in (b).\end{parts}\end{starproblem}
+
+\begin{starproblem}(No horn the other way around.) Let $f\ge0$ have a continuous derivative on $[a,\infty)$. Rotate its graph around the $x$-axis, and suppose that the surface $A=\int_a^\infty2\pi f(x)\sqrt{1+f'(x)^2}\,dx$ is finite.
+\begin{parts}\item Show that $|f(x)^2-f(a)^2|\le\int_a^x2f(t)\,|f'(t)|\,dt\le\frac A\pi$ for $x\ge a$. So $f$ is bounded, $f(x)\le M$ for some number $M$. \item Conclude that the volume is finite, and at most $\frac12MA$. \item Is the area under the graph finite as well? Give an example in which the area and the volume are finite and the surface is infinite, or show that there is none. \emph{Hint}: small waves.\end{parts}\end{starproblem}
+\countproblems

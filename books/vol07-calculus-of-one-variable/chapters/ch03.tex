@@ -1,0 +1,485 @@
+\chapter{The Derivative}
+
+\begin{opening}
+What does a smooth curve look like under a strong enough microscope?
+\end{opening}
+
+\bigpicture
+
+It looks like a straight line. Take the parabola $y=x^2$ and enlarge a small piece around the point $(1,1)$. The piece bends less and less. After two enlargements by the factor 5 you can hardly tell it from a line, and this line has the slope 2.
+
+A line has one slope, and you know how to calculate it. So the slope of a \emph{curve} at a point is the slope of the line that you see there under the microscope. To find it, take two points of the curve that lie close together, calculate the slope between them, and let one point move toward the other. That is a limit as in Chapter~1, and it is called the \emph{derivative}.
+
+At another point the curve may have another slope. So the derivative is itself a function: put in a place $x$, and it gives you the slope there. For $y=x^2$ this function is $2x$. Wherever one quantity depends on another, the derivative tells how fast it changes: position gives speed, the water in a tank gives the flow, the height of a mountain path gives its steepness.
+
+Not every graph becomes straight. A corner stays a corner at every magnification. At such places there is no derivative.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\pgfplotsset{zoom/.style={width=4.1cm,height=4.1cm,scale only axis,grid=major,grid style={mbgrid},ticklabel style={font=\scriptsize},samples=60,axis line style={black!60},title style={font=\small,yshift=-1mm}}}
+\begin{axis}[zoom,xmin=-0.5,xmax=2.5,ymin=-0.5,ymax=2.5,xtick={0,1,2},ytick={0,1,2},title={$y=x^2$ near $(1,1)$}]
+\addplot[other,black!55,domain=0.2:1.8]{2*x-1};\addplot[main,very thick,domain=-0.6:1.6]{x^2};\draw[black,thick](axis cs:0.7,0.7)rectangle(axis cs:1.3,1.3);\coordinate(a)at(axis cs:2.5,1);
+\end{axis}
+\begin{axis}[zoom,xshift=5.3cm,xmin=0.7,xmax=1.3,ymin=0.7,ymax=1.3,xtick={0.8,1,1.2},ytick={0.8,1,1.2},title={5 times larger}]
+\addplot[other,black!55,domain=0.8:1.2]{2*x-1};\addplot[main,very thick,domain=0.8:1.2]{x^2};\draw[black,thick](axis cs:0.94,0.94)rectangle(axis cs:1.06,1.06);\coordinate(b)at(axis cs:0.7,1);
+\end{axis}
+\begin{axis}[zoom,xshift=10.6cm,xmin=0.94,xmax=1.06,ymin=0.94,ymax=1.06,xtick={0.96,1,1.04},ytick={0.96,1,1.04},title={25 times larger}]
+\addplot[other,black!55,domain=0.96:1.04]{2*x-1};\addplot[main,very thick,domain=0.96:1.04]{x^2};
+\end{axis}
+\end{tikzpicture}
+\caption{Each window shows the small square of the window before. The gray line is $y=2x-1$. In the last window curve and line nearly cover each other.}\label{fig:73zoom}
+\end{figure}
+
+\section{Zooming in}
+
+\keyidea{Under enough magnification a smooth curve can't be told apart from a straight line. A corner can.}
+
+Look at $y=x^2$ near $x=1$. Write $x=1+h$, where $h$ is the small step away from 1. Then
+\[(1+h)^2=\underbrace{1+2h}_{\text{line}}+\underbrace{h^2}_{\text{gap}}.\]
+The first part is the line with the slope 2 through $(1,1)$. The gap between curve and line is $h^2$.
+
+Every window becomes narrower when you zoom in, so ask how large the gap looks \emph{on the screen}. If the window reaches from $1-w$ to $1+w$, the gap is at most $w^2$. Compared with the half-width $w$ of the window that is $\frac{w^2}w=w$. For $w=0.06$, as in Figure~\ref{fig:73zoom}, the gap is at most 6\% of the half-width, and for $w=0.001$ it is a tenth of a percent, less than one pixel. So the gap becomes invisible, although every new window is enlarged to the full size of the screen.
+
+\begin{example}{How flat is the Earth?}
+From space the Earth is a ball with the radius $R\approx6{,}371$~km. How far does the surface fall below a flat plane that touches it, at a distance of 1~km and of 100~km?
+
+\solution
+\step{Set up} Cut the Earth through its center. The top of the circle is $y=\sqrt{R^2-x^2}$, and the plane is the line $y=R$. The gap is
+\[R-\sqrt{R^2-x^2}=\frac{x^2}{R+\sqrt{R^2-x^2}}\approx\frac{x^2}{2R}.\]
+
+\step{At 1 km} $\frac{1}{12{,}742}$ km, about 7.8~cm. This is 0.008\% of the distance.
+
+\step{At 100 km} About 0.785~km, which is 0.8\% of the distance.
+
+A house stands on such a small piece of the Earth that its builders can treat the ground as flat.
+\end{example}
+
+The graph of $y=|x|$ behaves differently. Near 0 it consists of two half-lines that form a right angle. Enlarge it by any factor, and you see the same right angle again. No line fits.
+
+\quickq{A window shows $y=x^2$ from $x=0.9999$ to $x=1.0001$, and also the line $y=2x-1$. What is the largest gap between them? What fraction of the half-width of the window is that?}
+
+\section{The slope of a curve}
+
+\keyidea{The slope of a curve at a point is the limit of the slopes between this point and its neighbors.}
+
+Take the point $P$ of the graph above $a$, and a second point $Q$ above $a+h$. The line through $P$ and $Q$ is called a \term{secant}. Its slope is rise over run,
+\[\frac{f(a+h)-f(a)}{h},\]
+and this expression is called the \term{difference quotient}. You can't put $h=0$, because then it says $\frac00$. But you can ask for the limit.
+
+\begin{definition}{Derivative at a point}\label{def:73deriv}
+Let $f$ be defined on an open interval that contains $a$. The \term{derivative} of $f$ at $a$ is
+\[f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h},\]
+if this limit exists as a number. Then $f$ is called \term{differentiable} at $a$. The line through $\bigl(a,f(a)\bigr)$ with the slope $f'(a)$,
+\[y=f(a)+f'(a)(x-a),\]
+is the \term{tangent line} (or tangent) to the graph at $a$.
+\end{definition}
+
+The step $h$ may be positive or negative, and both sides must lead to the same limit. With $x=a+h$ the same limit reads
+\[f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}.\]
+Read $f'$ as ``$f$ prime''.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[x=1.75cm,y=1.2cm]
+\draw[-latex](-0.2,0)--(3.6,0)node[anchor=west]{$x$};\draw[-latex](0,-0.2)--(0,4.1)node[anchor=south]{$y$};
+\draw[helper](1,0)--(1,1)(2.4,0)--(2.4,1);
+\node[anchor=north]at(1,0){$a$};\node[anchor=north]at(2.4,0){$a+h$};
+\draw[black!60,semithick](1,1)--node[anchor=north,text=black,inner sep=3pt]{$h$}(2.4,1)--node[pos=0.27,anchor=west,text=black]{$f(a+h)-f(a)$}(2.4,2.904);
+\draw[other,black!60](0.45,0.252)--(2.85,3.516);
+\draw[other,line width=1.1pt](0.05,0.24)--(3.35,2.88)node[anchor=west,inner sep=2pt]{tangent};
+\node[anchor=south east]at(1.92,2.25){secant};
+\draw[main,very thick,domain=0.05:2.8,samples=60]plot(\x,{0.6+0.4*\x*\x});
+\node[dot]at(1,1){};\node[dot]at(2.4,2.904){};\node[anchor=south east]at(1,1.02){$P$};\node[anchor=west,xshift=1mm]at(2.4,2.86){$Q$};
+\end{scope}
+\begin{axis}[mbaxis,at={(8.2cm,-0.25cm)},width=6.4cm,height=6.7cm,xmin=-2.5,xmax=2.2,ymin=-10,ymax=6.5,xtick={-2,-1,2},ytick={-8,-4,4},xticklabel style={anchor=south,yshift=0.8mm},yticklabel style={anchor=west,xshift=1mm},grid=none]
+\addplot[main,very thick,domain=-2.12:1.82]{x^3};\addplot[other,line width=1.1pt,domain=-2.4:2.1]{3*x-2};
+\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(1,1)(-2,-8)};\node[anchor=west]at(axis cs:-1.95,-8.4){$(-2,-8)$};\node[anchor=south east]at(axis cs:1.02,1){$(1,1)$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: as $h\to0$, the point $Q$ moves along the curve to $P$, and the secant turns into the tangent. Right: the curve $y=x^3$ and its tangent at $x=1$, the line $y=3x-2$.}\label{fig:73secant}
+\end{figure}
+
+\begin{example}{A tangent to the parabola}\label{ex:73parabola}
+Find the slope of $y=x^2$ at $x=3$ and the tangent line there.
+
+\solution
+\step{Difference quotient} $\frac{(3+h)^2-9}{h}=\frac{6h+h^2}{h}=6+h$ for $h\ne0$.
+
+\step{Limit} As $h\to0$, this goes to 6. So $f'(3)=6$.
+
+\step{Tangent} $y=9+6(x-3)=6x-9$.
+\end{example}
+
+\begin{mistake}
+A tangent isn't ``the line that meets the curve in only one point''. That works for circles. The tangent to $y=x^3$ at $x=1$ meets the curve again at $x=-2$ (Figure~\ref{fig:73secant}, right). And the tangent to $y=x^3$ at $x=0$ is the $x$-axis, which even crosses the curve at the point where it touches. What counts is the direction of the curve at this point, and nothing far away.
+\end{mistake}
+
+Now the picture from the microscope can be made exact. Among all lines through $P$, the tangent is the only one whose gap to the curve is small \emph{compared with $h$}.
+
+\begin{theorem}{The tangent is the best line}\label{thm:73best}\index{tangent line!as best line}
+Let $f$ be defined on an open interval that contains $a$, and let $m$ be a number. For small $h\ne0$ define $r(h)$ by
+\[f(a+h)=f(a)+mh+r(h)\,h.\]
+Then $r(h)\to0$ as $h\to0$ if and only if $f$ is differentiable at $a$ with $f'(a)=m$.
+\end{theorem}
+\begin{proof}
+Solve for $r(h)$:
+\[r(h)=\frac{f(a+h)-f(a)}h-m.\]
+This goes to 0 exactly if the difference quotient goes to $m$.
+\end{proof}
+
+In a window of half-width $w$ the gap is $|r(h)|\,|h|$ with $|h|\le w$. Divide by $w$: the gap is at most the largest $|r(h)|$ in the window, and that goes to 0. So a function is differentiable at $a$ exactly if its graph looks like a line under the microscope there, and this line isn't vertical. For $y=x^2$ at $a=1$ you saw it above, with $m=2$ and $r(h)=h$.
+
+\quickq{Find the slope of $y=x^2$ at $x=-\frac12$ and the tangent line there.}
+
+\section{The derivative as a function}
+
+\keyidea{Do the calculation once with a letter $x$ for the place. The result $f'(x)$ gives the slope everywhere.}
+
+\begin{definition}{Derivative function}
+The \term{derivative} of $f$ is the function
+\[f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h,\]
+defined at all $x$ where the limit exists. If this is so for every $x$ in an open interval, $f$ is differentiable on this interval. To find $f'$ is to \term{differentiate} $f$.
+\end{definition}
+
+While $h$ goes to 0, $x$ stays fixed. For $f(x)=x^2$ the quotient is $\frac{2xh+h^2}h=2x+h$, so $f'(x)=2x$. This contains the slope 6 at $x=3$ and all others.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=6.6cm,height=5.2cm,xmin=-2.1,xmax=2.1,ymin=-1.2,ymax=4.3,xtick={-2,-1,1,2},ytick={1,2,3,4}]
+\addplot[main,domain=-2:2]{x^2};
+\foreach\a/\w in{-1.5/0.2,-0.75/0.3,0/0.45,0.75/0.3,1.5/0.2}{\edef\t{\noexpand\draw[black,line width=1.3pt](axis cs:\a-\w,{\a*\a-2*\a*\w})--(axis cs:\a+\w,{\a*\a+2*\a*\w});\noexpand\fill[mbblue](axis cs:\a,{\a*\a})circle(1.8pt);}\t}
+\end{axis}
+\begin{axis}[mbaxis,xshift=7.6cm,width=6.6cm,height=5.2cm,xmin=-2.1,xmax=2.1,ymin=-3.6,ymax=3.6,xtick={-2,-1,1,2},ytick={-3,-2,-1,1,2,3},ylabel={slope},yticklabel style={anchor=west,xshift=0.8mm}]
+\addplot[main,domain=-1.75:1.75]{2*x};
+\addplot[only marks,mark=*,mark size=1.8pt,mbblue]coordinates{(-1.5,-3)(-0.75,-1.5)(0,0)(0.75,1.5)(1.5,3)};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: $f(x)=x^2$ with short pieces of tangents. Right: their slopes, plotted above the same $x$, lie on the graph of $f'(x)=2x$.}\label{fig:73func}
+\end{figure}
+
+\begin{method}{Finding a derivative from the definition}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Write down the difference quotient $\frac{f(x+h)-f(x)}h$.
+\item Change it until the $h$ in the denominator cancels: multiply out, use a common denominator, or multiply by the conjugate.
+\item Let $h\to0$.
+\end{enumerate}
+\end{method}
+
+\begin{example}{A reciprocal and a root}\label{ex:73recroot}
+Differentiate (a) $f(x)=\frac1x$ and (b) $f(x)=\sqrt x$.
+
+\solution
+\step{(a) Common denominator} For $x\ne0$ and small $h\ne0$,
+\[\frac1h\left(\frac1{x+h}-\frac1x\right)=\frac1h\cdot\frac{x-(x+h)}{(x+h)x}=\frac{-1}{(x+h)x}\ \longrightarrow\ -\frac1{x^2}.\]
+
+\step{(b) Conjugate} For $x>0$,
+\[\frac{\sqrt{x+h}-\sqrt x}h=\frac{(x+h)-x}{h\bigl(\sqrt{x+h}+\sqrt x\bigr)}=\frac1{\sqrt{x+h}+\sqrt x}\ \longrightarrow\ \frac1{2\sqrt x}.\]
+
+\checkit The graph of $\frac1x$ falls everywhere, and $-\frac1{x^2}$ is always negative. The root rises more and more slowly, and $\frac1{2\sqrt x}$ is positive and shrinks.
+\end{example}
+
+For $x^3$ multiply out: $\frac{(x+h)^3-x^3}h=3x^2+3xh+h^2\to3x^2$. A line $y=mx+b$ has the difference quotient $\frac{mh}h=m$ everywhere.
+
+\begin{property}{First derivatives}\label{prop:73first}
+For fixed numbers $m$ and $b$, these derivatives follow from the definition:
+\begin{center}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}c|cccccc@{}}
+$f(x)$ & $b$ & $mx+b$ & $x^2$ & $x^3$ & $\frac1x$\enspace($x\ne0$) & $\sqrt x$\enspace($x>0$)\\\hline
+$f'(x)$ & $0$ & $m$ & $2x$ & $3x^2$ & $-\frac1{x^2}$ & $\frac1{2\sqrt x}$
+\end{tabular}
+\end{center}
+\end{property}
+
+There is a second notation, which goes back to Leibniz. If $y=f(x)$, a change $\Delta x$ of $x$ leads to a change $\Delta y$ of $y$, and
+\[\frac{dy}{dx}=\lim_{\Delta x\to0}\frac{\Delta y}{\Delta x}=f'(x).\]
+We also write $\frac{d}{dx}x^2=2x$, where $\frac d{dx}$ is an order: differentiate what follows. For now read $\frac{dy}{dx}$ as one symbol and not as a fraction. It reminds you where the derivative comes from, and it shows the units.
+
+With the definition alone, every new function costs a new calculation. Chapter~4 has rules that make most of them unnecessary.
+
+\quickq{At which point does the graph of $y=\sqrt x$ have the slope 1?}
+
+\section{Where there is no slope}
+
+\keyidea{A differentiable function is continuous. But a continuous function can have a corner, a vertical tangent or a wild swing, and there it has no derivative.}
+
+\begin{theorem}{Differentiable implies continuous}\index{continuous!and differentiable}
+If $f$ is differentiable at $a$, then $f$ is continuous at $a$.
+\end{theorem}
+\begin{proof}
+For $h\ne0$ write
+\[f(a+h)-f(a)=\frac{f(a+h)-f(a)}h\cdot h.\]
+As $h\to0$, the first factor goes to the number $f'(a)$ and the second to 0. So the product goes to 0, which means $f(a+h)\to f(a)$.
+\end{proof}
+
+So wherever a function has a break, it has no derivative. The other direction is false. Figure~\ref{fig:73no} shows the main ways to fail.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\pgfplotsset{sm/.style={mbaxis,width=4.9cm,height=4.4cm,grid=none,xtick=\empty,ytick=\empty,xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,xlabel={},ylabel={},title style={font=\small,at={(0.5,-0.05)},anchor=north}}}
+\begin{axis}[sm,title={a jump}]
+\addplot[main,very thick,domain=-1:0]{0.3*x-0.4};\addplot[main,very thick,domain=0:1]{0.4+0.4*x*x};\fill[mbblue](axis cs:0,0.4)circle(2pt);\draw[mbblue,fill=white,thick](axis cs:0,-0.4)circle(2pt);
+\end{axis}
+\begin{axis}[sm,xshift=3.75cm,title={a corner: $|x|$}]
+\addplot[main,very thick]coordinates{(-1,1)(0,0)(1,1)};
+\end{axis}
+\begin{axis}[sm,xshift=7.5cm,title={vertical: $\sqrt[3]x$}]
+\addplot[main,very thick,domain=-1:1,samples=60](x^3,x);
+\end{axis}
+\begin{axis}[sm,xshift=11.25cm,xmin=-0.36,xmax=0.36,ymin=-0.36,ymax=0.36,title={swinging: $x\sin\frac1x$}]
+\addplot[helper]coordinates{(-0.33,-0.33)(0.33,0.33)};\addplot[helper]coordinates{(-0.33,0.33)(0.33,-0.33)};
+\addplot[main,domain=3:50,samples=500](1/x,{sin(deg(x))/x});\addplot[main,domain=3:50,samples=500](-1/x,{sin(deg(x))/x});
+\end{axis}
+\end{tikzpicture}
+\caption{Four functions without a derivative at 0. The last three are continuous there (with the value 0 at 0).}\label{fig:73no}
+\end{figure}
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Corner.}\index{corner} For $|x|$ at 0 the difference quotient is $\frac{|h|}h$, which is 1 for $h>0$ and $-1$ for $h<0$.
+\item \textbf{Vertical tangent.}\index{tangent line!vertical} For $\sqrt[3]x$ at 0 it is $\frac{\sqrt[3]h}h=h^{-2/3}$, which goes to infinity. The curve looks like a line under the microscope, but a vertical one, and that has no slope.
+\item \textbf{Swinging.} For $x\sin\frac1x$ it is $\sin\frac1h$. By Chapter~1 this has no limit.
+\end{itemize}
+
+At a corner each side has a slope of its own.
+
+\begin{definition}{One-sided derivatives}
+The \term[derivative!one-sided]{right derivative} of $f$ at $a$ is the limit of $\frac{f(a+h)-f(a)}h$ for $h\to0^+$, and the \term[derivative!one-sided]{left derivative} is the limit for $h\to0^-$, if they exist.
+\end{definition}
+
+At a point inside an interval, $f'(a)$ exists exactly if both one-sided derivatives exist and are equal. If $f$ lives only on $[a,b]$, we use the right derivative at $a$ and the left derivative at $b$.
+
+\begin{example}{A smooth ramp}
+A skateboard ramp has the shape $y=\frac14x^2$ for $0\le x\le2$ (in m). From $x=2$ on it goes straight: $y=mx+b$. Find $m$ and $b$ so that the wheels feel no bump.
+
+\solution
+\step{No step} The heights at $x=2$ must agree: $2m+b=\frac14\cdot4=1$.
+
+\step{Slope from the left} $\frac{\frac14(2+h)^2-1}h=\frac{h+\frac14h^2}h=1+\frac h4\to1$.
+
+\step{Slope from the right} The line has the slope $m$. So $m=1$, and then $b=-1$.
+
+Both conditions are needed. With $m=1$ and another $b$ the slopes would agree, but the ramp would have a step, and there $f$ isn't even continuous.
+\end{example}
+
+Corners look like rare exceptions. But in 1872 Weierstrass presented a function that is continuous everywhere and differentiable nowhere, so its graph is rough at every point and at every magnification. Volume~21, Chapter~8 builds such a function.
+
+\quickq{Is $f(x)=|x^2-1|$ differentiable at $x=1$?}
+
+\section{Units and rates of change}
+
+\keyidea{The derivative tells how fast one quantity changes when another one does. Its unit is the unit of $y$ per unit of $x$.}
+
+The quotient $\frac{\Delta y}{\Delta x}$ is the \term{average rate of change} over an interval. The derivative is the \term[rate of change]{rate of change} at one point. If the position $s(t)$ is measured in meters and the time in seconds, $s'(t)$ is the velocity in m/s. For a stone that falls $s(t)=4.9t^2$ meters in $t$ seconds, the difference quotient is $9.8t+4.9h$, so $s'(t)=9.8t$. After 2~s its speed is 19.6~m/s. This is the ``speed at an instant'' of Chapter~1, now for every instant at once.
+
+The variable doesn't have to be time. Look at the units to see what a derivative means.
+
+\begin{center}\small
+\begin{tabular}{@{}L{62mm}L{34mm}L{48mm}@{}}\toprule
+Function & Unit of the derivative & Meaning\\\midrule
+$V(t)$: liters in a tank after $t$ min & liters per minute & flow into the tank\\[2pt]
+$H(x)$: height of a road in m after $x$ m & m per m, no unit & steepness (0.08 is an 8\% grade)\\[2pt]
+$F(d)$: fuel used in liters after $d$ km & liters per km & consumption at this moment\\[2pt]
+$p(z)$: air pressure in hPa at $z$ km & hPa per km & pressure change per km\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{property}{Small changes}\label{prop:73small}
+If $f$ is differentiable at $a$, then for a small change $\Delta x$
+\[f(a+\Delta x)-f(a)\approx f'(a)\,\Delta x.\]
+The error is small compared with $\Delta x$, by Theorem~\ref{thm:73best}.
+\end{property}
+
+So if a road has the grade 0.08, the next 50~m bring you about 4~m higher. For the next 5~km you can't say, because the grade may change.
+
+Often you have no formula, only measurements. Then no limit can be taken, and you use the difference quotient with the smallest steps that the data allow. Take one point on each side: the slope from $a-h$ to $a+h$,
+\[f'(a)\approx\frac{f(a+h)-f(a-h)}{2h},\]
+is usually much better than a one-sided quotient (Problem~21).
+
+\begin{example}{Air pressure}
+In a standard atmosphere the pressure depends on the height as follows. How fast does it fall at 2~km?
+\begin{center}\small
+\begin{tabular}{@{}l|ccccc@{}}height $z$ (km)&0&1&2&3&4\\\hline pressure $p$ (hPa)&1{,}013&899&795&701&616\end{tabular}
+\end{center}
+
+\solution
+\step{Both sides} $p'(2)\approx\frac{701-899}{2}=-99$ hPa per km.
+
+\step{Compare} From 2 to 3~km the quotient is $-94$, and from 1 to 2~km it is $-104$. The slope at 2~km lies between them.
+
+\step{Use it} Ten meters are 0.01~km, so ten meters up cost about 1~hPa. The pressure sensor in a phone can notice which floor you are on.
+\end{example}
+
+\quickq{$L(t)$ is the level of a river in meters, $t$ hours after midnight, and $L'(6)=-0.04$. What does this mean? By how much does the level change between 6:00 and 6:30, about?}
+
+\section{Reading a derivative from a graph}
+
+\keyidea{Where $f$ rises, $f'$ is above the axis. Where $f$ is level, $f'$ is zero. Where $f$ is steepest, $f'$ is farthest from zero.}
+
+You can sketch $f'$ without any formula. Go along the graph of $f$ from left to right with a small ruler as a tangent, and write down its slope at each place, as in Figure~\ref{fig:73read}.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=11cm,height=4.7cm,xmin=-1.4,xmax=3.5,ymin=-1.3,ymax=1.9,xtick={-1,1,2,3},xticklabels={},ytick={-1,1},yticklabel style={anchor=south east,inner sep=1.5pt,yshift=0.6mm},ylabel={$f(x)$}]
+\addplot[main,very thick,domain=-1.2:3.2]{x^3/3-x^2+1};
+\draw[black,line width=1.2pt](axis cs:-0.45,1)--(axis cs:0.45,1);\draw[black,line width=1.2pt](axis cs:1.55,-0.3333)--(axis cs:2.45,-0.3333);\draw[black,line width=1.2pt](axis cs:0.6,0.7333)--(axis cs:1.4,-0.0667);
+\coordinate(A)at(axis cs:0,1);\coordinate(B)at(axis cs:1,0.3333);\coordinate(C)at(axis cs:2,-0.3333);
+\end{axis}
+\begin{axis}[mbaxis,yshift=-4.7cm,width=11cm,height=4.9cm,xmin=-1.4,xmax=3.5,ymin=-1.5,ymax=4.2,xtick={-1,1,2,3},ytick={-1,1,2,3},xticklabel style={anchor=north west,xshift=0.3mm},ylabel={$f'(x)$}]
+\addplot[main,very thick,domain=-1.2:3.2]{x^2-2*x};
+\coordinate(D)at(axis cs:0,0);\coordinate(E)at(axis cs:1,-1);\coordinate(F)at(axis cs:2,0);
+\end{axis}
+\draw[helper](B)--(E)(C)--(F);\foreach\p in{A,B,C,D,E,F}\fill[mbblue](\p)circle(2pt);
+\end{tikzpicture}
+\caption{A function and its derivative, one above the other. Level places of $f$ become zeros of $f'$. The steepest place on the way down becomes the lowest point of $f'$.}\label{fig:73read}
+\end{figure}
+
+\begin{method}{Sketching $f'$ from the graph of $f$}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Mark the level places of $f$. There $f'$ is zero.
+\item Between them, $f'$ is above the axis where $f$ rises and below where $f$ falls.
+\item Find where $f$ is steepest. There $f'$ has its highest or lowest points. Estimate some slopes with a ruler.
+\item Straight pieces of $f$ give level pieces of $f'$. At a corner $f'$ jumps, and at the corner itself it isn't defined.
+\end{enumerate}
+\end{method}
+
+Look at slopes and not at heights. If you lift the whole graph of $f$ by 5, no slope changes, and $f'$ stays the same. In the difference quotient the 5 cancels. So $f'$ alone can tell you the shape of $f$, but not how high it lies.
+
+\begin{example}{A bathtub}
+The graph on the left shows the water $V$ in a bathtub. Sketch $V'$, and say what it means.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=6.4cm,height=4.3cm,xmin=0,xmax=21,ymin=0,ymax=130,xtick={5,10,15,20},ytick={50,100},xlabel={$t$ (min)},ylabel={$V$ (liters)},every axis x label/.style={at={(axis description cs:1,-0.16)},anchor=north east},every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south west,xshift=-3mm}]
+\addplot[main,very thick]coordinates{(0,0)(5,100)(15,100)(19,0)(20.5,0)};
+\end{axis}
+\begin{axis}[mbaxis,xshift=7.3cm,width=6.4cm,height=4.3cm,xmin=0,xmax=21,ymin=-33,ymax=33,xtick={5,10,15,20},ytick={-20,20},xlabel={$t$ (min)},ylabel={$V'$ (liters per min)},every axis x label/.style={at={(axis description cs:1,-0.16)},anchor=north east},every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south west,xshift=-3mm},xticklabel style={yshift=-1mm}]
+\addplot[main,very thick]coordinates{(0,20)(5,20)};\addplot[main,very thick]coordinates{(5,0)(15,0)};\addplot[main,very thick]coordinates{(15,-25)(19,-25)};\addplot[main,very thick]coordinates{(19,0)(20.5,0)};
+\foreach\x/\y in{5/20,5/0,15/0,15/-25,19/-25,19/0}{\edef\t{\noexpand\draw[mbblue,fill=white,thick](axis cs:\x,\y)circle(1.7pt);}\t}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\solution
+\step{Filling} From 0 to 5 min the slope is $\frac{100}5=20$ liters per minute, the flow from the tap.
+
+\step{Bathing} From 5 to 15 min $V$ is constant, so $V'=0$.
+
+\step{Emptying} From 15 to 19 min the slope is $\frac{-100}4=-25$ liters per minute, the flow through the drain. After that $V'=0$ again.
+
+\step{Corners} At 5, 15 and 19 min $V'$ doesn't exist. In the graph these are the open circles.
+\end{example}
+
+That a function with $f'>0$ on a whole interval really rises there seems clear from the picture. The proof needs the mean value theorem, and it comes in Chapter~7.
+
+\quickq{The graph of $f'$ crosses the $x$-axis at $x=2$ from above to below. What does the graph of $f$ look like there?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+microscope & A smooth curve looks like a line from close up: $f(a+h)=f(a)+f'(a)h+r(h)h$ with $r(h)\to0$.\\[4pt]
+derivative at $a$ & $f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h$, the slope of the tangent $y=f(a)+f'(a)(x-a)$.\\[4pt]
+derivative function & $x^2\to2x$, $\ x^3\to3x^2$, $\ \frac1x\to-\frac1{x^2}$, $\ \sqrt x\to\frac1{2\sqrt x}$, $\ mx+b\to m$. Also written $\frac{dy}{dx}$.\\[4pt]
+no derivative & At breaks, corners, vertical tangents, wild swings. Differentiable implies continuous, but not the other way around.\\[4pt]
+rate of change & Unit of $y$ per unit of $x$. For small steps $\Delta y\approx f'(a)\,\Delta x$. From data: $\frac{f(a+h)-f(a-h)}{2h}$.\\[4pt]
+graphs & $f$ rises: $f'>0$. $f$ level: $f'=0$. $f$ steepest: $f'$ highest or lowest.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $f(x)=x^2+x$.
+\begin{parts}\item Find the slope of the secant between $x=2$ and $x=2+h$ for $h=1$, $0.1$, $0.01$ and $-0.1$. \item Find $f'(2)$ and the tangent line at $x=2$.\end{parts}\end{problem}
+
+\begin{problem}Find with the definition
+\begin{parts}\item $f'(4)$ for $f(x)=5x-3$, \item $f'(-1)$ for $f(x)=3-x^2$, \item $f'(2)$ for $f(x)=2x^2-3x$.\end{parts}\end{problem}
+
+\begin{problem}Use the table of first derivatives to find the slope and the tangent line of
+\begin{rowparts}\item $y=x^3$ at $x=-1$ \item $y=\frac1x$ at $x=\frac12$ \item $y=\sqrt x$ at $x=9$\end{rowparts}\end{problem}
+
+\begin{problem}Each limit is a derivative $f'(a)$. Name $f$ and $a$, and find the limit from the table.
+\begin{rowparts}\item $\lim\limits_{h\to0}\frac{(2+h)^3-8}h$ \item $\lim\limits_{h\to0}\frac{\sqrt{16+h}-4}h$ \item $\lim\limits_{x\to3}\frac{\frac1x-\frac13}{x-3}$\end{rowparts}\end{problem}
+
+\begin{problem}Say in words what each statement means, with units.
+\begin{parts}\item $V'(10)=-12$, where $V(t)$ is the number of liters in a tank after $t$ minutes. \item $T'(3)=-6.5$, where $T(z)$ is the air temperature in $\dg$C at the height $z$ in km. \item $F'(80)=0.07$, where $F(d)$ is the number of liters of fuel that a car has used after $d$ km.\end{parts}\end{problem}
+
+\begin{problem}Is the function differentiable at the given place? If not, why not?
+\begin{rowparts}\item $|x-3|$ at 3 \item $\sqrt[3]{x-1}$ at 1 \item $x\,|x|$ at 0\end{rowparts}\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item If $f$ is continuous at $a$, then $f'(a)$ exists. \item If $f'(a)$ exists, then $\lim\limits_{x\to a}f(x)=f(a)$. \item A tangent can cross the curve at the point where it touches. \item If $f(2)=0$, then $f'(2)=0$. \item $f(x)$ and $f(x)+5$ have the same derivative.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Let $f(x)=ax^2+bx+c$ with $a\ne0$. Show from the definition that $f'(x)=2ax+b$. Where is the slope 0? Compare with what you know about the vertex of a parabola.\end{problem}
+
+\begin{problem}Differentiate from the definition.
+\begin{rowparts}\item $f(x)=\frac1{x^2}$ for $x\ne0$ \item $f(x)=\sqrt{2x+1}$ for $x>-\frac12$\end{rowparts}\end{problem}
+
+\begin{problem}At which points does $y=x^3$ have a tangent with the slope 12? Find these tangents. For which slopes $m$ are there two such tangents, one, or none?\end{problem}
+
+\begin{problem}A tank empties through a hole at the bottom. After $t$ minutes it still holds $V(t)=50\left(1-\frac t{20}\right)^2$ liters, for $0\le t\le20$.
+\begin{parts}\item Multiply out and find $V'(t)$ with Problem~8. \item How fast does the water flow out at the beginning, and after 10 minutes? \item If it kept flowing as fast as at the beginning, when would the tank be empty? How much water is really left at that time?\end{parts}\end{problem}
+
+\begin{problem}The height of a sunflower was measured once a week.
+\begin{center}\small\begin{tabular}{@{}l|ccccccc@{}}day&30&37&44&51&58&65&72\\\hline height (cm)&96&131&172&209&234&246&250\end{tabular}\end{center}
+\begin{parts}\item In which week did it grow fastest, and how fast was this on average per day? \item Estimate the growth rate on day 44 and on day 65. \item Estimate the height on day 46.\end{parts}\end{problem}
+
+\begin{problem}Let $f(x)=x^2+1$ for $x\le1$ and $f(x)=\frac ax+b$ for $x>1$. Find $a$ and $b$ so that $f$ is differentiable at 1. \emph{Hint}: show first that $\frac ax$ has the derivative $-\frac a{x^2}$.\end{problem}
+
+\begin{problem}Take the tangent to $y=\frac1x$ at $x=a$ with $a>0$. Together with the axes it forms a triangle. Show that its area doesn't depend on $a$, and that the point of contact is the midpoint of the side on the tangent.\end{problem}
+
+\begin{problem}Which of the graphs 1 to 4 is the derivative of A, B, C and D?
+
+\begin{center}
+\begin{tikzpicture}
+\pgfplotsset{sq/.style={mbaxis,width=4.7cm,height=3.9cm,grid=none,xtick=\empty,ytick=\empty,xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,xlabel={},ylabel={}}}
+\begin{axis}[sq]\addplot[main,very thick,domain=-1:1]{0.8*(4*x^3-3*x)};\node[anchor=south west]at(rel axis cs:0,0.98){\textbf A};\end{axis}
+\begin{axis}[sq,xshift=3.7cm]\addplot[main,very thick,domain=-1:1]{0.6-1.4*x^2};\node[anchor=south west]at(rel axis cs:0,0.98){\textbf B};\end{axis}
+\begin{axis}[sq,xshift=7.4cm]\addplot[main,very thick]coordinates{(-1,0.7)(0,-0.3)(1,0.7)};\node[anchor=south west]at(rel axis cs:0,0.98){\textbf C};\end{axis}
+\begin{axis}[sq,xshift=11.1cm]\addplot[main,very thick,domain=-1:1]{x^3};\node[anchor=south west]at(rel axis cs:0,0.98){\textbf D};\end{axis}
+\begin{axis}[sq,yshift=-3.4cm]\addplot[main,very thick,domain=-1:1]{x^2};\node[anchor=south west]at(rel axis cs:0,0.98){\textbf 1};\end{axis}
+\begin{axis}[sq,yshift=-3.4cm,xshift=3.7cm]\addplot[main,very thick]coordinates{(-1,-0.7)(0,-0.7)};\addplot[main,very thick]coordinates{(0,0.7)(1,0.7)};\draw[mbblue,fill=white,thick](axis cs:0,0.7)circle(1.8pt);\draw[mbblue,fill=white,thick](axis cs:0,-0.7)circle(1.8pt);\node[anchor=south west]at(rel axis cs:0,0.98){\textbf 2};\end{axis}
+\begin{axis}[sq,yshift=-3.4cm,xshift=7.4cm]\addplot[main,very thick,domain=-0.83:0.83]{2*x^2-0.5};\node[anchor=south west]at(rel axis cs:0,0.98){\textbf 3};\end{axis}
+\begin{axis}[sq,yshift=-3.4cm,xshift=11.1cm]\addplot[main,very thick,domain=-1:1]{-x};\node[anchor=south west]at(rel axis cs:0,0.98){\textbf 4};\end{axis}
+\end{tikzpicture}
+\end{center}\end{problem}
+
+\begin{problem}A Ferris wheel has the radius 20~m and turns once in 10 minutes at a constant speed. You get in at the lowest point at $t=0$, and $h(t)$ is your height after $t$ minutes.
+\begin{parts}\item When is $h'(t)=0$ during the first turn? \item When is $h'(t)$ largest, and how large is it? \emph{Hint}: in which direction do you move at that moment, and how fast? \item Sketch $h$ and $h'$ for two turns.\end{parts}\end{problem}
+
+\begin{problem}In a country the tax is 10\% of the income up to 20,000 dollars, and 25\% of the part above 20,000 dollars.
+\begin{parts}\item Write the tax $T(x)$ on the income $x$ as a function in two pieces. \item Find $T'(x)$. What is its unit, and where does it not exist? \item Someone earns 20,000 dollars and is offered 400 more. ``Then I'm in the higher bracket, and I end up with less.'' Is that right? \item For $x=50{,}000$ compare $T'(x)$ with $\frac{T(x)}x$. What does each number tell you?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Let $f(x)=\sqrt{x^2+0.0001}$ and $g(x)=|x|$. Plot both with a graphing program.
+\begin{parts}\item Can you tell them apart in the window $-1\le x\le1$? \item And for $-0.05\le x\le0.05$ (with the same scale on both axes)? \item Find $f'(0)$ from the definition. \item Can a picture ever prove that a function has a corner?\end{parts}\end{problem}
+
+\begin{problem}Let a computer or a spreadsheet calculate $\frac{2^h-1}h$, the difference quotient of $2^x$ at 0.
+\begin{parts}\item Take $h=0.1,\ 0.01,\ \dots,\ 10^{-6}$. What does the limit seem to be? (You meet this number again in Chapter~6.) \item Go on to $h=10^{-17}$. What happens? \item The computer stores about 16 digits of each number. Explain what goes wrong. Which $h$ was best?\end{parts}\end{problem}
+
+\begin{problem}The area of a circle is $A(r)=\pi r^2$, and the volume of a ball is $V(r)=\frac43\pi r^3$.
+\begin{parts}\item Show that $A'(r)$ is the circumference and $V'(r)$ the surface area. \item Explain this without a formula: let $r$ grow by a small $h$ and look at the new layer. \item A square with the side $x$ has the area $x^2$, but its derivative $2x$ isn't the perimeter $4x$. Why not? Which length should you take in place of $x$ so that it works? Does this work for a cube too?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}(How to differentiate data.) For $f$ and a step $h>0$ compare the forward quotient $\frac{f(a+h)-f(a)}h$ with the central quotient $\frac{f(a+h)-f(a-h)}{2h}$.
+\begin{parts}\item Find the error of each for $f(x)=x^2$ and for $f(x)=x^3$. How do the errors change if $h$ becomes ten times smaller? \item Show that the central quotient goes to $f'(a)$ whenever $f'(a)$ exists. \item Find a function for which the central quotient has a limit at $a$, although $f'(a)$ doesn't exist.\end{parts}
+(Volume~28, Chapter~5 improves the central quotient further.)\end{starproblem}
+
+\begin{starproblem}Let $f(x)=x^2\sin\frac1x$ for $x\ne0$ and $f(0)=0$.
+\begin{parts}\item Show that $f$ is differentiable at 0 and find $f'(0)$. \item Near 0 the graph swings up and down infinitely often. What does it look like under the microscope, and why? \item For which whole numbers $n\ge1$ is $x^n\sin\frac1x$ (with the value 0 at 0) differentiable at 0?\end{parts}
+(Volume~21, Chapter~6 looks at the slopes of $f$ at the places near 0.)\end{starproblem}
+
+\begin{starproblem}Let $f(x)=px^2+qx+r$ with $p\ne0$, and let $U$ and $V$ be the points of the parabola above $x=u$ and $x=v$, where $u\ne v$.
+\begin{parts}\item Show that the secant $UV$ is parallel to the tangent at $\frac{u+v}2$. \item Show that the tangents at $U$ and $V$ meet above or below the same place $x=\frac{u+v}2$. \item Let $S$ be the point where they meet, and $M$ the midpoint of the segment $UV$. Show that the parabola goes through the midpoint of $SM$.\end{parts}
+(Archimedes knew these facts. Today many computer fonts store a piece of a curve as three points $U$, $S$, $V$, and the computer can find as many points of the curve as it needs by repeating (c).)\end{starproblem}
+
+\begin{starproblem}A function $f$ is defined for all $x$ and isn't 0 everywhere. It satisfies $f(x+y)=f(x)f(y)$ for all $x$ and $y$, and it is differentiable at 0 with $f'(0)=k$.
+\begin{parts}\item Show that $f(0)=1$. \item Show that $f$ is differentiable everywhere, with $f'(x)=k\,f(x)$. \item What does this say about $2^x$ and $10^x$, if you may assume that they are differentiable at 0?\end{parts}
+(Chapter~6 is built on this result.)\end{starproblem}
+
+\begin{starproblem}Let $f(x)=x^2$ if $x$ is rational, and $f(x)=0$ if $x$ is irrational. Every interval contains numbers of both kinds.
+\begin{parts}\item Show that $f$ is differentiable at 0. \item Show that $f$ is not continuous at any other place, and so not differentiable there. \item Someone says: ``If $f'(a)$ exists, the graph is a smooth curve near $a$.'' What do you answer?\end{parts}\end{starproblem}
+\countproblems

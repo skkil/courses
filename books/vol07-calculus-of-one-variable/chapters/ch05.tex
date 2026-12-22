@@ -1,0 +1,457 @@
+\chapter{The Chain Rule}
+
+\begin{opening}
+A ladder slides away from a wall at a steady speed. How fast does the top fall?
+\end{opening}
+
+\bigpicture
+
+Slowly at first, and then faster and faster. Take a ladder that is 5~m long, and pull its foot away from the wall at 0.5~m/s. When the foot is 3~m from the wall, the top falls at 0.375~m/s. At 4~m it is 0.67~m/s, and at 4.9~m already 2.5~m/s.
+
+How do you get such numbers? The height $y$ of the top depends on the distance $x$ of the foot, and $x$ depends on the time $t$. Two rates are linked, like two gears that turn each other, and linked rates \emph{multiply}. This is the chain rule. It lets you differentiate a function of a function, so together with the rules of Chapter~4 it covers every formula that you can build from known pieces.
+
+The rule also works when you have no formula for $y$. Pythagoras gives $x^2+y^2=25$ for the ladder, and you can differentiate this equation as it stands. The same trick finds tangents of curves that are given by an equation, and derivatives of inverse functions such as roots.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox,text width=34mm](L)at(-4.95,0){\textbf{Straight lines}\\slopes multiply};
+\node[mapbox,text width=52mm,fill=mbtint](C)at(1.9,0){\textbf{Chain rule}\\[5pt]\mbox{$\dfrac{dy}{dx}=\dfrac{dy}{du}\cdot\dfrac{du}{dx}$}};
+\draw[maparrow](L)--node[above,black]{zoom in}(C);
+\node[mapbox,text width=38mm](H)at(-4.9,-3.1){\textbf{Hidden functions}\\differentiate an equation with respect to $x$};
+\node[mapbox,text width=38mm](I)at(0,-3.1){\textbf{Inverse functions}\\slopes $m$ and $\frac1m$,\\roots, $x^{p/q}$};
+\node[mapbox,text width=38mm](R)at(4.9,-3.1){\textbf{Related rates}\\differentiate an equation with respect to $t$};
+\draw[maparrow]([xshift=-14mm]C.south)--(H.north);\draw[maparrow](C.south)--(I.north);\draw[maparrow]([xshift=14mm]C.south)--(R.north);
+\end{tikzpicture}
+\caption{One rule and three uses of it.}\label{fig:75map}
+\end{figure}
+
+\section{Rates that multiply}
+
+\keyidea{If $y$ changes 3 times as fast as $u$, and $u$ changes 2 times as fast as $x$, then $y$ changes 6 times as fast as $x$.}
+
+In Figure~\ref{fig:75gears} gear $A$ has 24 teeth and gear $B$ has 12. When $A$ turns once, 24 teeth pass the contact point, so $B$ turns twice, in the opposite direction. Count counterclockwise turns as positive. Then the rate of $B$ with respect to $A$ is $-2$. The rate of $C$ with respect to $B$ is $-\frac{12}8=-1.5$. For one turn of $A$ gear $C$ makes $(-1.5)\cdot(-2)=3$ turns, in the same direction as $A$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\foreach\cx/\R/\N/\p/\n/\ny in{0/1.56/24/0/A/0,2.34/0.78/12/15/B/0,3.64/0.52/8/0/C/-0.1}{
+\pgfmathsetmacro\st{360/\N}
+\begin{scope}[xshift=\cx cm]
+\draw[main,fill=mbblue!12](\p:\R+0.08)
+\foreach\i in{0,...,\numexpr\N-1\relax}{--({\p+\i*\st+0.14*\st}:\R+0.08)--({\p+\i*\st+0.3*\st}:\R-0.08)--({\p+\i*\st+0.7*\st}:\R-0.08)--({\p+\i*\st+0.86*\st}:\R+0.08)}--cycle;
+\node at(0,\ny){$\n$};
+\end{scope}}
+\draw[-latex,line width=0.9pt,black!65](50:1.12)arc(50:130:1.12);
+\draw[latex-,line width=0.9pt,black!65]($(2.34,0)+(40:0.48)$)arc(40:140:0.48);
+\draw[-latex,line width=0.9pt,black!65]($(3.64,0)+(40:0.31)$)arc(40:140:0.31);
+\node[anchor=north]at(0,-1.75){24 teeth};\node[anchor=north]at(2.34,-0.95){12 teeth};\node[anchor=north west]at(3.35,-0.62){8 teeth};
+\begin{scope}[xshift=7.1cm]
+\node(A)at(0,0){$A$};\node(B)at(2.2,0){$B$};\node(C)at(4.4,0){$C$};
+\draw[maparrow](A)--node[above,black]{$\times(-2)$}(B);\draw[maparrow](B)--node[above,black]{$\times(-1.5)$}(C);
+\draw[maparrow](A.south)to[bend right=32]node[below,black]{$\times3$}(C.south);
+\end{scope}
+\end{tikzpicture}
+\caption{Three gears. The rates multiply, and so do their signs.}\label{fig:75gears}
+\end{figure}
+
+The same happens with any two straight lines. If $y=mu+b$ and $u=nx+c$, then $y=mn\,x+(mc+b)$, and the slope is the product $mn$.
+
+The units also tell you to multiply. A car that uses 0.07~L of fuel per kilometer and drives 90~km/h uses
+\[0.07\ \frac{\text{L}}{\text{km}}\cdot90\ \frac{\text{km}}{\text{h}}=6.3\ \frac{\text{L}}{\text{h}}.\]
+
+Curves look straight under a strong microscope (Chapter~3). So for a \emph{small} step the slopes should multiply too. Take $y=u^3$ and $u=x^2+1$ near $x=1$. There $u=2$, and the two derivatives are $\frac{du}{dx}=2x=2$ and $\frac{dy}{du}=3u^2=12$. Their product is 24. Now test it with the step 0.01: $u$ grows from 2 to 2.0201, and $y$ grows by about 0.2436, which is close to $24\cdot0.01$.
+
+Look at where the outer derivative was taken: at $u=2$ and not at $x=1$.
+
+\quickq{A balloon rises at 4~m/s. The air gets colder by $6.5\dg$C for every 1{,}000~m of height. How fast does the temperature at the balloon change, per minute?}
+
+\section{The chain rule}
+
+\keyidea{The derivative of $f(g(x))$ is the derivative of the outer function, taken at the inner function, times the derivative of the inner function.}
+
+\begin{theorem}{Chain rule}
+If $g$ is differentiable at $a$ and $f$ is differentiable at $g(a)$, then the composition $y=f(g(x))$ is differentiable at $a$, and its derivative there is
+\[f'(g(a))\cdot g'(a).\]
+With $u=g(x)$ this is written $\displaystyle\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$.
+\end{theorem}
+\index{chain rule}
+
+The most common case is a power of a function:
+\[\frac d{dx}\,\bigl(g(x)\bigr)^n=n\,\bigl(g(x)\bigr)^{n-1}\,g'(x).\]
+With $n=-1$ it says $\left(\frac1g\right)'=-\frac{g'}{g^2}$. Together with the product rule for $f\cdot\frac1g$ this gives the quotient rule again, so you have one rule less to remember.
+
+\begin{example}{From the outside in}\label{ex:75outside}
+Differentiate (a) $\sqrt{25-x^2}$, (b) $\dfrac1{(x^2+1)^3}$, (c) $\sqrt{1+(3x-1)^4}$. (From Chapter~3, $\sqrt u$ has the derivative $\frac1{2\sqrt u}$.)
+
+\solution
+\step{(a) A root outside} The inner function is $25-x^2$ with the derivative $-2x$:
+\[\frac1{2\sqrt{25-x^2}}\cdot(-2x)=-\frac x{\sqrt{25-x^2}}.\]
+
+\step{(b) A power outside} Write it as $(x^2+1)^{-3}$. The derivative is
+\[-3(x^2+1)^{-4}\cdot2x=-\frac{6x}{(x^2+1)^4}.\]
+
+\step{(c) Three functions} Work from the outside and give one factor to each layer: the root, then the fourth power, then $3x-1$.
+\[\frac1{2\sqrt{1+(3x-1)^4}}\cdot4(3x-1)^3\cdot3=\frac{6(3x-1)^3}{\sqrt{1+(3x-1)^4}}.\]
+\end{example}
+
+Why is the rule true? The quick argument writes
+\[\frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}\]
+and lets $\Delta x\to0$. This shows the idea, and for most functions it is enough. But $\Delta u$ can be 0 although $\Delta x$ isn't, and then you have divided by 0 (Problem~24). A small change avoids this: describe the derivative without a fraction. By Chapter~3 (Theorem~\ref{thm:73best}) $f$ is differentiable at $b$ exactly if
+\[f(b+k)=f(b)+f'(b)\,k+r(k)\,k\qquad\text{with }r(k)\to0\text{ as }k\to0.\]
+We also put $r(0)=0$.\index{linear approximation} In many dimensions, where you can't divide by a step, this becomes the definition of the derivative (Volume~21, Chapter~12).
+
+\begin{proof}[Why the chain rule is true]
+Let $b=g(a)$ and $k=g(a+h)-g(a)$. By this formula,
+\[f(g(a+h))-f(g(a))=f(b+k)-f(b)=\bigl(f'(b)+r(k)\bigr)\,k.\]
+Divide by $h\ne0$:
+\[\frac{f(g(a+h))-f(g(a))}h=\bigl(f'(b)+r(k)\bigr)\cdot\frac{g(a+h)-g(a)}h.\]
+Now let $h\to0$. Since $g$ is differentiable at $a$, it is continuous there, so $k\to0$ and $r(k)\to0$. (If $k=0$ for some $h$, then $r(k)=0$, and nothing goes wrong.) The right side tends to $f'(b)\cdot g'(a)$.
+\end{proof}
+
+\quickq{Find the slope of $y=(2x^3-5)^4$ at $x=1$.}
+
+\section{Hidden functions}
+
+\keyidea{An equation between $x$ and $y$ can be differentiated as it stands. Treat $y$ as a function of $x$, so each time you differentiate a power of $y$, the chain rule brings a factor $\frac{dy}{dx}$.}
+
+The equation $x^2+y^2=25$ describes a circle. Its upper half is the graph of $y=\sqrt{25-x^2}$ and its lower half that of $y=-\sqrt{25-x^2}$. The equation hides both functions. One calls them \term[implicit function]{implicit}, and the method is \term{implicit differentiation}. On the circle,
+\[2x+2y\,\frac{dy}{dx}=0,\qquad\text{so}\qquad\frac{dy}{dx}=-\frac xy.\]
+At $(3,4)$ the slope is $-\frac34$, and at $(3,-4)$ it is $\frac34$. The formula holds for both halves. The radius to $(x,y)$ has the slope $\frac yx$, and the product of the two slopes is $-1$. So the tangent is perpendicular to the radius, as you know from geometry.
+
+\begin{method}{Implicit differentiation}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Differentiate both sides with respect to $x$. For example $y^3$ gives $3y^2\frac{dy}{dx}$, and $xy$ gives $y+x\frac{dy}{dx}$ by the product rule.
+\item Collect the terms with $\frac{dy}{dx}$ on one side and solve.
+\item Put in the coordinates of the point. You need both $x$ and $y$.
+\end{enumerate}
+\end{method}
+
+The method assumes that near the point the curve is the graph of a differentiable function $y(x)$. For equations like the ones here this is true whenever the factor in front of $\frac{dy}{dx}$ isn't 0. (This is the implicit function theorem of Volume~21, Chapter~13.) Where the factor is 0, the curve may have a vertical tangent, as the circle has at $(5,0)$, or it may cross itself, and you have to look more closely.
+
+\begin{example}{A tangent that finds a new point}\label{ex:75cubic}
+The curve $y^2=x^3-4x+4$ goes through $(2,2)$. Find its tangent there. Where does the tangent meet the curve again?
+
+\solution
+\step{Differentiate} $2y\,\dfrac{dy}{dx}=3x^2-4$, so $\dfrac{dy}{dx}=\dfrac{3x^2-4}{2y}$.
+
+\step{Tangent} At $(2,2)$ the slope is $\frac84=2$. The tangent is $y=2x-2$.
+
+\step{Meet again} Put it into the equation: $4x^2-8x+4=x^3-4x+4$, so $x^3-4x^2+4x=x(x-2)^2=0$. The double root $x=2$ is the point of contact. The other root $x=0$ gives the new point $(0,-2)$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbsquare,width=6.6cm,height=6.6cm,xmin=-6.4,xmax=7.6,ymin=-6.2,ymax=7,xtick=\empty,ytick=\empty,grid=none]
+\addplot[main,domain=0:360,samples=120]({5*cos(x)},{5*sin(x)});
+\addplot[helper,domain=0:3]{4*x/3};
+\addplot[other,domain=-0.2:7]{4-0.75*(x-3)};
+\node[anchor=north west]at(axis cs:5,-0.1){\scriptsize5};\node[anchor=north west]at(axis cs:0,-5){\scriptsize$-5$};
+\node[dot]at(axis cs:3,4){};\node[anchor=south west]at(axis cs:3,4.1){\small$(3,4)$};
+\end{axis}
+\begin{axis}[xshift=7.7cm,mbaxis,width=6.8cm,height=6.6cm,xmin=-3.2,xmax=3.6,ymin=-5,ymax=5.6,xtick={-1,2,3},ytick={-4,4},ticklabel style={fill=white,inner sep=1pt}]
+\addplot[main,domain=0:2.33,samples=100]({-2.382976+x^2},{sqrt(abs((-2.382976+x^2)^3-4*(-2.382976+x^2)+4))});
+\addplot[main,domain=0:2.33,samples=100]({-2.382976+x^2},{-sqrt(abs((-2.382976+x^2)^3-4*(-2.382976+x^2)+4))});
+\addplot[other,domain=-1.3:3.3]{2*x-2};
+\node[dot]at(axis cs:2,2){};\node[dot]at(axis cs:0,-2){};
+\node[anchor=north west,fill=white,inner sep=1pt]at(axis cs:2.2,1.95){\small$(2,2)$};\node[anchor=north west,fill=white,inner sep=1pt]at(axis cs:0.22,-2.5){\small$(0,-2)$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: tangent and radius of the circle. Right: the curve of Example~\ref{ex:75cubic}, whose tangent meets it in a second point with whole coordinates.}\label{fig:75curves}
+\end{figure}
+
+Getting new points from old ones on such cubic curves is an old game of number theory. Volume~33, Chapter~10 turns it into a way to \emph{add} points, and modern cryptography uses it.
+
+\begin{property}{Tangent of an ellipse}\index{ellipse!tangent}
+The tangent of $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ at a point $(x_0,y_0)$ of the ellipse is
+\[\frac{x_0x}{a^2}+\frac{y_0y}{b^2}=1.\]
+\end{property}
+\begin{proof}
+Differentiate: $\frac{2x}{a^2}+\frac{2y}{b^2}\cdot\frac{dy}{dx}=0$. For $y_0\ne0$ the slope at the point is $-\frac{b^2x_0}{a^2y_0}$, and this is the slope of the given line. The line goes through $(x_0,y_0)$, because the point lies on the ellipse. At the two points with $y_0=0$ the tangents are $x=\pm a$, which the formula also gives.
+\end{proof}
+
+\quickq{Find the slope of the curve $xy+y^2=6$ at the point $(1,2)$.}
+
+\section{Derivatives of inverses}
+
+\keyidea{The inverse function has the reciprocal slope: if $f$ has the slope $m\ne0$ at the point $(a,b)$, its inverse has the slope $\frac1m$ at $(b,a)$.}
+
+The graph of the inverse function is the mirror image in the line $y=x$. The mirror swaps ``run'' and ``rise'', so the slope $\frac{\Delta y}{\Delta x}$ turns into $\frac{\Delta x}{\Delta y}$. In the notation of Leibniz,
+\[\frac{dx}{dy}=\frac1{dy/dx}.\]
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbsquare,width=8.4cm,height=8.4cm,xmin=-0.4,xmax=7,ymin=-0.4,ymax=7,xtick={1,...,6},ytick={1,...,6}]
+\addplot[helper,domain=0:6.6]{x};
+\addplot[main,domain=0:3.62]{x^2/2};
+\addplot[main,black!60,domain=0:3.62]({x^2/2},{x});
+\addplot[other,domain=2.1:3.75]{4.5+3*(x-3)};
+\addplot[other,domain=1.8:6.75]{3+(x-4.5)/3};
+\draw[mbblue,thick](axis cs:2.4,2.7)--(axis cs:2.4,4.5)--(axis cs:3,4.5);
+\draw[mbblue,thick](axis cs:2.7,2.4)--(axis cs:4.5,2.4)--(axis cs:4.5,3);
+\node[dot]at(axis cs:3,4.5){};\node[dot]at(axis cs:4.5,3){};
+\node[anchor=east,fill=white,inner sep=1.5pt]at(axis cs:2.25,5.6){\small slope $3$};
+\node[anchor=north,fill=white,inner sep=1.5pt]at(axis cs:3.7,2.25){\small slope $\frac13$};
+\node[anchor=west,fill=white,inner sep=1pt]at(axis cs:3.85,6.4){\small$y=\frac{x^2}2$};
+\node[anchor=north,fill=white,inner sep=1pt]at(axis cs:6.2,2.7){\small$y=\sqrt{2x}$};
+\end{axis}
+\end{tikzpicture}
+\caption{The function $\frac{x^2}2$ (for $x\ge0$) and its inverse. The two slope triangles are mirror images.}\label{fig:75inv}
+\end{figure}
+
+\begin{theorem}{Derivative of an inverse function}
+\index{inverse function!derivative}Let $f$ be continuous and strictly increasing (or strictly decreasing) on an open interval, with the inverse function $g$. If $f$ is differentiable at $a$ with $f'(a)\ne0$, then $g$ is differentiable at $b=f(a)$, and
+\[g'(b)=\frac1{f'(a)}=\frac1{f'(g(b))}.\]
+\end{theorem}
+\begin{proof}
+For a small step $h\ne0$ let $k=g(b+h)-g(b)$. Then $k\ne0$ and $a+k=g(b+h)$, so $f(a+k)=b+h$ and $h=f(a+k)-f(a)$. Therefore
+\[\frac{g(b+h)-g(b)}h=\frac k{f(a+k)-f(a)}.\]
+The inverse of a continuous increasing function on an interval is also continuous: the mirror image has no breaks (Chapter~2, Problem~23). So $h\to0$ makes $k\to0$, and the right side is the reciprocal of a difference quotient that tends to $f'(a)\ne0$.
+\end{proof}
+
+If you forget the formula, differentiate $f(g(x))=x$ with the chain rule: $f'(g(x))\cdot g'(x)=1$. If $f'(a)=0$, the graph of $f$ has a horizontal tangent, and its mirror image a vertical one. Then $g$ has no derivative at $b$, as $\sqrt[3]x$ at 0.
+
+\begin{example}{An inverse without a formula}
+The function $f(x)=x^3+x$ is increasing for all $x$. Let $g$ be its inverse. Find $g(10)$ and $g'(10)$, and use them to estimate $g(10.1)$.
+
+\solution
+\step{Value} $f(2)=10$, so $g(10)=2$.
+
+\step{Slope} $f'(x)=3x^2+1$ and $f'(2)=13$, so $g'(10)=\frac1{13}$.
+
+\step{Estimate} $g(10.1)\approx2+\frac{0.1}{13}\approx2.0077$. The true value is $2.00767$ to five decimals.
+\end{example}
+
+The power rule of Chapter~4 was for whole exponents. It also holds for fractions.
+
+\begin{theorem}{Power rule for rational exponents}\index{power rule!rational exponents}
+For every rational number $r$ and every $x>0$,
+\[\frac d{dx}\,x^r=r\,x^{r-1}.\]
+\end{theorem}
+\begin{proof}
+Let $r=\frac pq$ with integers $p$ and $q>0$. The function $x^{1/q}$ is the inverse of $x^q$, so
+\[\frac d{dx}\,x^{1/q}=\frac1{q\,\bigl(x^{1/q}\bigr)^{q-1}}=\frac1q\,x^{\frac1q-1}.\]
+Now $x^{p/q}=\bigl(x^{1/q}\bigr)^p$, and the chain rule gives $p\,x^{\frac{p-1}q}\cdot\frac1q\,x^{\frac1q-1}=\frac pq\,x^{\frac pq-1}$.
+\end{proof}
+
+If the denominator $q$ of the reduced fraction is odd, the rule also holds for $x<0$. Chapter~6 extends it to all real exponents.
+
+\begin{example}{The next kilogram}
+A resting mammal with the mass $m$ (in kg) needs roughly the power $P=3.4\,m^{3/4}$ (in watts). Compare the power per kilogram of a 16~kg dog with the \emph{extra} power for one more kilogram.
+
+\solution
+\step{Per kilogram} $16^{3/4}=8$, so $P=27.2$~W. This is 1.7~W per kilogram.
+
+\step{Extra kilogram} $\dfrac{dP}{dm}=\frac34\cdot3.4\,m^{-1/4}$. At $m=16$ this is $\frac{2.55}2\approx1.28$~W per kilogram, only $\frac34$ of the average.
+\end{example}
+
+\quickq{Let $f(x)=x^3+2x$. Find the slope of the inverse function of $f$ at $x=12$.}
+
+\section{Related rates}
+
+\keyidea{Quantities that are tied together by an equation have rates that are tied together too. Differentiate the equation with respect to the time $t$.}
+
+\begin{method}{Related rates}\index{related rates}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Draw the situation at a \emph{general} moment. Give a letter to every quantity that changes.
+\item Write down the known rate and the wanted rate as derivatives, with units and signs.
+\item Find an equation between the quantities that holds \emph{at all times}.
+\item Differentiate it with respect to $t$. By the chain rule every changing quantity brings its own rate: $x^2$ gives $2x\frac{dx}{dt}$.
+\item Only now put in the values at the moment you are asked about.
+\end{enumerate}
+\end{method}
+
+\begin{example}{The ladder}\label{ex:75ladder}
+A ladder of 5~m leans against a wall. Its foot is pulled away at 0.5~m/s. How fast does the top fall when the foot is 3~m from the wall?
+
+\solution
+\step{Letters} The foot is at the distance $x$ and the top at the height $y$. We know $\frac{dx}{dt}=0.5$ and want $\frac{dy}{dt}$.
+
+\step{Equation} $x^2+y^2=25$ at all times.
+
+\step{Differentiate} $2x\dfrac{dx}{dt}+2y\dfrac{dy}{dt}=0$, so $\dfrac{dy}{dt}=-\dfrac xy\cdot\dfrac{dx}{dt}$.
+
+\step{Put in the values} For $x=3$ the height is $y=4$, and $\frac{dy}{dt}=-\frac34\cdot0.5=-0.375$~m/s. The minus sign says that the top moves down.
+\end{example}
+
+The factor $\frac xy$ grows while the ladder slides:
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+foot $x$ (m) & 1 & 2 & 3 & 4 & 4.9\\
+top $y$ (m) & 4.90 & 4.58 & 4.00 & 3.00 & 0.99\\
+speed of the top (m/s) & 0.10 & 0.22 & 0.375 & 0.67 & 2.46\\\bottomrule
+\end{tabular}
+\end{center}
+As $y\to0$ the formula gives speeds as large as you like. (Problem~18 shows where this stops being true.)
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\fill[black!12](-0.35,-0.25)rectangle(0,5.3);\fill[black!12](-0.35,-0.25)rectangle(5.7,0);
+\draw[line width=0.8pt](0,5.3)--(0,0)--(5.7,0);
+\foreach\x/\y in{1/4.899,2/4.583,4/3}{\draw[mbmid,line width=1.6pt](\x,0)--(0,\y);}
+\draw[mbblue,line width=2pt](3,0)--(0,4);
+\foreach\x/\y in{1/4.899,2/4.583,3/4,4/3}{\fill[mbblue](\x,0)circle(1.8pt)(0,\y)circle(1.8pt);}
+\node[anchor=east]at(-0.42,4){$y$};\node[anchor=north]at(3,-0.3){$x$};
+\draw[-latex,line width=1pt](4.25,0.3)--(5.15,0.3)node[midway,above]{$0.5$ m/s};
+\begin{scope}[xshift=9.1cm,yshift=0.35cm]
+\fill[mbblue!18](0,0)--(-1.2,2.4)--(1.2,2.4)--cycle;
+\draw[main](0,0)--(-2.1,4.2)(0,0)--(2.1,4.2);\draw[main](0,4.2)ellipse(2.1 and 0.28);
+\draw[main,fill=mbblue!30](0,2.4)ellipse(1.2 and 0.16);
+\draw[helper](0,0)--(0,2.4);\node[anchor=west]at(0,1.55){$h$};
+\draw[semithick](0,2.4)--(1.2,2.4);\node[anchor=south]at(0.6,2.55){$r$};
+\draw[latex-latex](0,4.72)--(2.1,4.72)node[midway,above]{2 m};\draw[latex-latex](2.55,0)--(2.55,4.2)node[midway,right]{4 m};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: equal steps of the foot, growing steps of the top. Right: the tank of Example~\ref{ex:75cone}.}\label{fig:75rates}
+\end{figure}
+
+\begin{example}{Filling a cone}\label{ex:75cone}
+A tank has the shape of a cone with its tip at the bottom. It is 4~m high and has a radius of 2~m at the top. Water flows in at 0.3~m$^3$ per minute. How fast does the level rise when the water is 2~m deep?
+
+\solution
+\step{Letters} Volume $V$, depth $h$, radius $r$ of the water surface. We know $\frac{dV}{dt}=0.3$ and want $\frac{dh}{dt}$.
+
+\step{Equation} $V=\frac13\pi r^2h$. The two similar triangles give $\frac rh=\frac24$, so $r=\frac h2$ and $V=\frac{\pi}{12}h^3$.
+
+\step{Differentiate} $\dfrac{dV}{dt}=\dfrac{\pi}4h^2\dfrac{dh}{dt}$.
+
+\step{Put in the values} For $h=2$: $0.3=\pi\frac{dh}{dt}$, so the level rises at $\frac{0.3}\pi\approx0.095$~m, about 9.5~cm, per minute.
+
+\checkit The water surface has the area $\pi r^2=\pi$~m$^2$. A layer of 0.095~m on it has the volume 0.3~m$^3$.
+\end{example}
+
+\begin{mistake}
+Putting in the numbers too early. In the ladder problem $y=4$ holds for one moment only. If you write $x^2+4^2=25$ and then differentiate, you get $2x\frac{dx}{dt}=0$, as if the ladder stood still. First differentiate, then put in the values.
+\end{mistake}
+
+\quickq{Oil spreads on water in a circle whose area grows by 20~m$^2$ per minute. How fast does the radius grow when it is 10~m?}
+
+\section{Common mistakes}
+
+\keyidea{Typical errors with the chain rule: a missing factor, the outer derivative at the wrong place, a $y$ treated as a constant, or the wrong rule. A quick test with numbers finds nearly all of them.}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{40mm}L{37mm}L{65mm}@{}}\toprule
+Wrong & Right & What happened\\\midrule
+$\bigl((3x+1)^4\bigr)'=4(3x+1)^3$ & $12(3x+1)^3$ & The inner derivative 3 is missing.\\[8pt]
+$\bigl(\sqrt{x^2+9}\bigr)'=\dfrac1{2\sqrt{2x}}$ & $\dfrac{2x}{2\sqrt{x^2+9}}$ & The inner derivative was put \emph{inside}. It is a factor, and the inside stays as it is.\\[11pt]
+$(xy)'=y$ & $y+x\,\dfrac{dy}{dx}$ & $y$ is a function of $x$ and not a constant.\\[11pt]
+$(f^{-1})'(10)=\dfrac1{f'(10)}$ & $\dfrac1{f'(a)}$ with $f(a)=10$ & The slope belongs to the mirror point.\\[11pt]
+$\bigl(x\sqrt{25-x^2}\bigr)'=1\cdot\dfrac{-x}{\sqrt{25-x^2}}$ & Product rule first, see below & Chain rule for $f(g(x))$, product rule for $f(x)\cdot g(x)$.\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{method}{Three quick tests}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \textbf{Numbers.} Compare your derivative at one point with $\dfrac{f(x+h)-f(x-h)}{2h}$ for a small $h$, such as $0.001$.
+\item \textbf{A special case.} Look at a point where you know the slope, such as a highest point or a point of symmetry.
+\item \textbf{Units and sign.} $\frac{dy}{dt}$ must have the unit of $y$ divided by the unit of $t$, and its sign must fit the picture.
+\end{itemize}
+\end{method}
+
+The first test uses a step to both sides, because then the errors of the two sides nearly cancel.
+
+\begin{example}{Two rules together}
+Differentiate $f(x)=x\sqrt{25-x^2}$, and test the result at $x=3$.
+
+\solution
+\step{Product rule outside} The last operation in the formula is the multiplication. So $f'(x)=1\cdot\sqrt{25-x^2}+x\cdot\bigl(\sqrt{25-x^2}\bigr)'$.
+
+\step{Chain rule inside} With Example~\ref{ex:75outside}(a),
+\[f'(x)=\sqrt{25-x^2}-\frac{x^2}{\sqrt{25-x^2}}=\frac{25-2x^2}{\sqrt{25-x^2}}.\]
+
+\step{Test} $f'(3)=\frac74=1.75$. A calculator gives $\frac{f(3.001)-f(2.999)}{0.002}\approx1.7500$. The last line of the table would give $-0.75$.
+\end{example}
+
+To find the first rule to use, ask which operation you would do \emph{last} if you calculated the value for a number $x$. A sum, a product and a quotient have their own rules. If the last step is a power, a root or another function of everything before it, use the chain rule.
+
+\quickq{Someone writes $\frac d{dx}\sqrt{1-x^2}=\frac1{2\sqrt{1-x^2}}$. Name the mistake. Then show without a calculation, from the shape of the graph, that the formula must be wrong at $x=0$.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{36mm}L{108mm}@{}}\toprule
+Idea & What it says\\\midrule
+chain rule & $\bigl(f(g(x))\bigr)'=f'(g(x))\cdot g'(x)$, or $\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$.\\[3pt]
+linear approximation & $f(b+k)=f(b)+f'(b)k+r(k)k$ with $r(k)\to0$.\\[3pt]
+implicit differentiation & Differentiate the equation. Each $y$ is a function of $x$: $\ (y^2)'=2y\frac{dy}{dx}$.\\[3pt]
+inverse function & $g'(b)=\frac1{f'(a)}$ with $b=f(a)$ and $f'(a)\ne0$.\\[3pt]
+rational powers & $(x^r)'=r\,x^{r-1}$ for $x>0$.\\[3pt]
+related rates & Equation for all times, differentiate with respect to $t$, then put in the values.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Differentiate.
+\begin{rowparts}\item $(5x-2)^7$ \item $\sqrt{x^2+9}$ \item $\frac1{(2x+3)^2}$ \item $(x^3-x)^4$\end{rowparts}\end{problem}
+
+\begin{problem}The table shows some values of two differentiable functions.
+\begin{center}\small\begin{tabular}{c|cccc}$x$&$f(x)$&$f'(x)$&$g(x)$&$g'(x)$\\\hline1&3&5&2&$-2$\\2&1&$-1$&3&6\\3&2&4&1&0.5\end{tabular}\end{center}
+Find the derivative of
+\begin{rowparts}\item $f(g(x))$ at 1 \item $g(f(x))$ at 1 \item $f(f(x))$ at 2 \item $f(x)^2$ at 3\end{rowparts}\end{problem}
+
+\begin{problem}Differentiate for $x>0$.
+\begin{rowparts}\item $x^{2/3}$ \item $\frac1{\sqrt x}$ \item $x\sqrt x$ \item $\sqrt[3]{x^2+1}$\end{rowparts}\end{problem}
+
+\begin{problem}Find the slope of $x^2+4y^2=20$ at the point $(2,2)$ and the equation of the tangent there. At which points is the tangent vertical?\end{problem}
+
+\begin{problem}The function $f(x)=x^5+2x+1$ is increasing. Let $g$ be its inverse. Find $g(4)$ and $g'(4)$.\end{problem}
+
+\begin{problem}The radius of a round balloon grows at 0.2~cm/s. How fast do its volume $\frac43\pi r^3$ and its surface $4\pi r^2$ grow when $r=10$~cm?\end{problem}
+
+\begin{problem}True or false?
+\begin{parts}\item The derivative of $f(3x)$ is $f'(3x)$. \item If $f$ is differentiable and even, so $f(-x)=f(x)$, then $f'$ is odd. \item If $f$ is increasing with $f'(2)=0$, then its inverse has no derivative at $f(2)$. \item If $\frac{dy}{du}=-3$ and $\frac{du}{dx}=-2$, then $y$ falls when $x$ grows a little.\end{parts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}At which $x$ does $y=x^2(3x-4)^3$ have a horizontal tangent? Show that $y=\frac x{\sqrt{x^2+1}}$ has none, because its derivative is $\frac1{(x^2+1)^{3/2}}$.\end{problem}
+
+\begin{problem}To push the air aside, a cyclist needs the power $P=0.2v^3$ (in watts, with the speed $v$ in m/s). At the moment she rides at 8~m/s and gets faster by 0.3~m/s in every second. How fast does the power grow that she needs against the air?\end{problem}
+
+\begin{problem}The curve $x^3+y^3=9$ goes through $(1,2)$. Find the tangent there. Show that it meets the curve again at $\left(-\frac{17}7,\frac{20}7\right)$, so that 9 is in a second way a sum of two cubes of fractions.\end{problem}
+
+\begin{problem}A person 1.8~m tall walks away from a street lamp that is 6~m high, at 1.5~m/s. How fast does the shadow get longer, and how fast does the tip of the shadow move? Do the answers depend on where the person is?\end{problem}
+
+\begin{problem}A plane flies in a straight line at the height 9~km with the speed 250~m/s, directly over a radar station. How fast does its distance from the station grow when it is 12~km farther on, measured along the ground? What does this rate approach later?\end{problem}
+
+\begin{problem}Coffee drips from a cone-shaped filter (height 12~cm, radius 6~cm at the top, tip down) into a pot shaped like a cylinder with the radius 5~cm. When the coffee in the filter is 8~cm deep, this level falls at 0.5~cm/s. How fast does the level in the pot rise?\end{problem}
+
+\begin{problem}At noon ship $A$ is 12~km east of a harbor and sails away from it, to the east, at 20~km/h. Ship $B$ is 9~km north of the harbor and sails toward it at 15~km/h. How fast does the distance between the ships change at noon? At what time is this rate 0 (it may be before noon), and how far apart are the ships then?\end{problem}
+
+\begin{problem}A pendulum of length $L$ swings with the period $T=2\pi\sqrt{L/g}$, where $g=9.8$~m/s$^2$.
+\begin{parts}\item Show that $\frac{dT}{dL}=\frac T{2L}$. \item The pendulum of a clock is a steel rod of 1~m. For each degree Celsius it gets longer by $1.2\cdot10^{-5}$~m. How much does the period change per degree? \item How many seconds does the clock lose in a day if the room is 1~degree warmer?\end{parts}\end{problem}
+
+\begin{problem}When air is squeezed quickly, its pressure and volume satisfy $pV^{1.4}=C$ with a constant $C$. A pump holds 500~cm$^3$ of air at 100~kPa, and the volume starts to shrink at 100~cm$^3$/s.
+How fast does the pressure rise at this moment? If the air is squeezed slowly, $pV=C$ holds. What is the rate then?\end{problem}
+
+\begin{problem}A round drop of water evaporates. The volume that it loses per second is proportional to its surface.
+Show that the radius shrinks at a constant rate. After 1 hour half of the volume is gone. How long does it take until the rest is gone too?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Go on with the ladder of Example~\ref{ex:75ladder}.
+\begin{parts}\item Calculate the speed of the top for $x=4.99$ and $x=4.999$. \item Differentiate $\frac{dy}{dt}=-0.5\,\frac xy$ once more with respect to $t$, and show that the acceleration of the top is $-\frac{0.25\cdot25}{y^3}$. \item The wall can only push the ladder. It can't pull. Explain why the top of a real ladder must leave the wall before it reaches the ground. What is then wrong in the calculation?\end{parts}\end{problem}
+
+\begin{problem}A bicycle is a chain of rates. The pedals turn the front chainwheel, the chain turns the sprocket on the rear wheel, and the wheel rolls 2.1~m in one turn.
+\begin{parts}\item You turn the pedals 90 times a minute, with 48 teeth in front and 16 at the back. How fast do you ride in km/h? Write the answer as a product of rates with units. \item On a hill you use 34 teeth in front and 34 at the back, and ride 9~km/h. How fast do you pedal? \item Count the teeth on a real bicycle. How many meters does it go in one turn of the pedals, at least and at most?\end{parts}\end{problem}
+
+\begin{problem}Type any positive number into a calculator, and apply $f(x)=\sqrt{1+x}$ again and again.
+\begin{parts}\item Which number $a$ do you reach? Find it exactly from $f(a)=a$. \item Start with 3 and write down the distances of the first six numbers from $a$. By which factor do they shrink? Compare with $f'(a)$. \item What does the chain rule say about the slope of $f(f(x))$ and of $f(f(f(x)))$ at $a$? What do you expect to see for a function with $f'(a)=2$?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Let $f$ and $g$ be functions that can be differentiated twice.
+\begin{parts}\item Show that $\bigl(f(g(x))\bigr)''=f''(g(x))\,g'(x)^2+f'(g(x))\,g''(x)$. \item Check it for $f(u)=u^3$ and $g(x)=x^2+1$ by multiplying out. \item Let $g$ be the inverse of $f$, with $f'\neq0$ everywhere. Show that $g''(b)=-\frac{f''(a)}{f'(a)^3}$ with $b=f(a)$. What does this say about the inverse of an increasing curve that bends upward?\end{parts} Later volumes use (a) to change the variables of a differential equation.\end{starproblem}
+
+\begin{starproblem}The \term{astroid} is the curve $x^{2/3}+y^{2/3}=L^{2/3}$ with $L>0$. Look at its part with $x,y>0$.
+\begin{parts}\item Find the tangent at the point $(x_0,y_0)$ and where it meets the two axes. \item Show that the piece of the tangent between the axes always has the length $L$. So the curve touches every position of a sliding ladder of length $L$. \item Where does the ladder of Example~\ref{ex:75ladder} touch its astroid when the foot is 3~m from the wall?\end{parts}\end{starproblem}
+
+\begin{starproblem}Two curves are \emph{orthogonal} if their tangents are perpendicular at each point where they meet.
+\begin{parts}\item Show that every curve $xy=c$ is orthogonal to every curve $x^2-y^2=k$, for $c,k\ne0$. \item Let $0<s<c<a$. The ellipse $\frac{x^2}{a^2}+\frac{y^2}{a^2-c^2}=1$ and the hyperbola $\frac{x^2}{s^2}-\frac{y^2}{c^2-s^2}=1$ have the same foci $(\pm c,0)$. Show that they are orthogonal. \emph{Hint}: subtract the two equations.\end{parts} Such nets of curves return as field lines and lines of equal voltage in Volume~10, Chapter~3.\end{starproblem}
+
+\begin{starproblem}Let $g(x)=x^2\sin\frac1x$ for $x\ne0$ and $g(0)=0$.
+\begin{parts}\item Show from the definition that $g'(0)=0$. \item Show that there are steps $h\ne0$, as small as you like, with $g(0+h)-g(0)=0$. Which line of the quick argument for the chain rule fails here? \item Find the derivative of $(g(x)+2)^3$ at $x=0$. \item The chain rule needs $f$ to be differentiable at $g(a)$. Give an example where $f$ is not, but $f(g(x))$ is still differentiable at $a$.\end{parts}\end{starproblem}
+
+\begin{starproblem}In a \emph{water clock} water runs out through a small hole at the bottom of a vessel, and the time is read from the level. The water leaves the hole with the speed $\sqrt{2gh}$, where $h$ is the depth. The vessel is round, and at the height $h$ it has the radius $r(h)$.
+\begin{parts}\item Explain, as in the check of Example~\ref{ex:75cone}, why $\pi r^2\,\frac{dh}{dt}=-q\sqrt{2gh}$, where $q$ is the area of the hole. \item The level should fall at the same speed all the time. Show that the outline of the vessel must then be a curve $h=k\,r^4$ with a constant $k$. \item The hole has a diameter of 1~mm, and the level should fall 4~cm in an hour. How wide is the vessel at the height 30~cm? Use $g=9.8$~m/s$^2$.\end{parts}\end{starproblem}
+\countproblems
