@@ -2,11 +2,13 @@
 \addcontentsline{toc}{chapter}{Project: Is This Survey Any Good?}
 \markboth{Project: is this survey any good?}{}
 
-\textbf{What you will make.} A one-page report about a real survey: what it found, how uncertain it is, and how far you would trust it. You'll check it against numbers that are known from other sources.
+\textbf{What you will make.} A one-page report about a real survey: what it found, how uncertain it is, and how far you would trust it.
 
-\textbf{Tools.} \emph{Python} with \emph{pandas}, the library with which analysts all over the world load, clean and summarize tables, \emph{matplotlib} for the charts, and a \emph{Jupyter} notebook, in which code, results and text stand together. \textbf{Chapters used.} 4 (tables), 7 (standard scores), 8 (correlation) and 9 (margins, bias).
+\textbf{Tools.} \emph{Python} with \emph{pandas}, the library with which analysts all over the world load, clean and summarize tables, \emph{matplotlib} for the charts, and a \emph{Jupyter} notebook, in which code, results and text stand together. \textbf{Chapters used.} 4 (tables), 7 (the bell), 8 (correlation and cause) and 9 (margins, bias, experiments).
 
-\textbf{The data.} The American National Election Studies have questioned Americans before every presidential election since 1948. The file \texttt{survey.csv} in the folder \texttt{project} holds the answers of 944 people from the autumn of 1996, when Bill Clinton and Bob Dole were the main candidates. We chose an election because it has something that few surveys have: soon afterward the true result was known.
+\textbf{The claim.} A newspaper writes: ``Stop smoking, and you will gain five kilograms.'' (Doctors agree that stopping is worth it in any case. The question here is only whether the number is right.)
+
+\textbf{The data.} From 1971 to 1975 health officers of the United States examined thousands of adults all over the country. Around 1982 to 1984 they looked for the same people again, asked them many questions and weighed them. The file \texttt{survey.csv} in the folder \texttt{project} holds 1,629 of them, all between 25 and 74 years old and all smokers at the first visit.
 
 \section*{Step 1: load and look}
 
@@ -20,86 +22,84 @@ print(df.head())       # the first five people
 print(df.describe())   # mean, spread, smallest, largest
 \end{verbatim}
 
-Each row is a person, each column a question. The table explains the five columns that we use. You can ignore the others.
+Each row is a person, each column a measurement or an answer.
 
 \begin{center}\small
-\begin{tabular}{@{}L{20mm}L{122mm}@{}}\toprule
+\begin{tabular}{@{}L{26mm}L{116mm}@{}}\toprule
 Column & Meaning\\\midrule
-\texttt{age} & age in years\\
-\texttt{TVnews} & days per week on which the person watches the news on television, 0 to 7\\
-\texttt{educ} & education, as a code from 1 to 7 (see Step 2)\\
-\texttt{income} & income of the household, as a code from 1 (under \$3,000) to 24 (\$105,000 and over)\\
-\texttt{vote} & for whom the person expects to vote: 0 Clinton, 1 Dole\\\bottomrule
+\texttt{age}, \texttt{sex} & age in years at the first visit; 0 man, 1 woman\\
+\texttt{education} & code: 1 at most 8 grades, 2 some high school, 3 high school, 4 some college, 5 college degree or more\\
+\texttt{income} & income of the family, as a code from 11 (under \$1,000) to 22 (\$25,000 and over)\\
+\texttt{height} & in centimeters\\
+\texttt{cigarettes} & number smoked per day at the first visit\\
+\texttt{quit} & 1 if the person had stopped smoking by the second visit, otherwise 0\\
+\texttt{weight1}, \texttt{weight2} & in kilograms, at the first and at the second visit\\
+\texttt{pressure} & upper blood pressure at the second visit, in mmHg\\
+\texttt{died} & 1 if the person had died by 1992, otherwise 0\\\bottomrule
 \end{tabular}
 \end{center}
 
 \section*{Step 2: clean}
 
-Most of the time in data work goes into this step. Our file is in good condition, but you must check that.
+Most of the time in data work goes into this step.
 
 \begin{enumerate}[itemsep=2pt]
-\item \textbf{Missing values.} \texttt{df.isna().sum()} counts the empty cells of each column. Many files hide missing answers behind codes such as 99. Do the smallest and largest values make sense?
-\item \textbf{Codes that look like numbers.} The mean of \texttt{income} is 16.3. This isn't 16.3 dollars, and it isn't a typical income either, since the steps of the code aren't equally wide. For codes only counts, shares and perhaps the median make sense. For \texttt{vote} the mean \emph{does} mean something. What?
-\item \textbf{The meaning of the codes.} The description that is passed around with this file says: 1 at most 8 grades, 2 some high school, 3 high school graduate, 4 some college, 5 college degree, 6 master's degree, 7 PhD. Count the people for each code with \texttt{df["educ"].value\_counts()}. Can this be right?
-\end{enumerate}
-
-Stop here, and think about point 3 before you read on.
-
-According to this list, more than one in eight has a PhD, and two and a half times as many have a master's degree as have a simple college degree. That can't be. In 1996 only about 8\% of the adults in the United States had any degree above a bachelor's. The description is wrong. In the study itself the last codes mean: 5 a two-year college degree, 6 a bachelor's degree, 7 an advanced degree of any kind. So a check with common sense has found an error in the description. Give the codes their right names, and join them into four groups:
-
+\item \textbf{Missing values.} \texttt{df.isna().sum()} counts the empty cells of each column. Which columns have gaps, and how many? Many files hide missing answers behind codes such as 99. Do the smallest and largest values make sense?
+\item \textbf{Codes that look like numbers.} The mean of \texttt{income} is 17.9. This isn't 17.9 dollars, and it isn't a typical income either, since the steps of the code aren't equally wide. For codes only counts, shares and perhaps the median make sense. For \texttt{quit} the mean \emph{does} mean something. What?
+\item \textbf{A new column.} What interests us is the change of the weight.
 \begin{verbatim}
-groups = {1: "no diploma", 2: "no diploma", 3: "high school",
-          4: "some college", 5: "some college",
-          6: "bachelor or more", 7: "bachelor or more"}
-df["school"] = df["educ"].map(groups)
+df["change"] = df["weight2"] - df["weight1"]
+print(df["change"].describe())
+print(df.sort_values("change")[["age", "weight1", "weight2"]])
 \end{verbatim}
+Look at the ends of the sorted list. Someone lost 41~kg, and someone gained almost 49~kg. Are these errors? You can't ask the people. So keep the values, write down that you noticed them, and check later whether they matter.
+\end{enumerate}
 
 \section*{Step 3: draw}
 
 Make a chart for each question, with a title and names on the axes. This is the pattern:
 \begin{verbatim}
 import matplotlib.pyplot as plt
-ax = df["age"].plot.hist(bins=range(15, 100, 5), title="Age")
-ax.set_xlabel("years")
+ax = df["change"].plot.hist(bins=range(-45, 55, 5), title="Change")
+ax.set_xlabel("kilograms")
 ax.set_ylabel("people")
 plt.show()
 \end{verbatim}
 
 \begin{enumerate}[itemsep=2pt]
-\item The histogram of the ages above. Describe its shape.
-\item A bar chart of \texttt{TVnews}: \texttt{df["TVnews"].value\_counts().sort\_index().plot.bar()}. Is it a bell? What does the mean of 3.7 days tell you about a typical person?
-\item \texttt{TVnews} and \texttt{age}: a scatter plot shows only horizontal stripes, because the days are whole numbers. Better: the mean for each ten years of age.
+\item The histogram of the change. Is it a bell? Count how many values lie within one, two and three standard deviations of the mean, and compare with the rule of Section~7.2.
+\item The heights of men and of women, in two histograms, and of everybody in one.
+\item Blood pressure against age, as a scatter plot. The cloud is wide. It becomes clearer with the mean for each ten years of age:
 \begin{verbatim}
 decade = df["age"] // 10 * 10
-print(df.groupby(decade)["TVnews"].agg(["mean", "size"]))
-print(df["age"].corr(df["TVnews"]))
+print(df.groupby(decade)["pressure"].agg(["mean", "count"]))
+print(df["age"].corr(df["pressure"]))
 \end{verbatim}
-\item The share for Clinton by schooling: \texttt{1 - df.groupby("school")["vote"].mean()}.
 \end{enumerate}
 
 \section*{Step 4: question it}
 
-Now ask the survey the hard questions. Three facts are known from other sources.
-
-\begin{itemize}[itemsep=1pt,topsep=2pt]
-\item \textbf{The election.} On November 5, 1996, Clinton got 47,402,357 votes and Dole 39,198,755. (Other candidates got about 10 million.)
-\item \textbf{The voters.} In a much larger survey by the Census Bureau after the election, 105 million people said that they had voted: 10.7\% of them had no high school diploma, 30.5\% had only that, 29.4\% had some college, and 29.4\% a bachelor's degree or more.
-\item \textbf{The method.} The study interviewed 1,714 people between September 3 and November 4, out of 2,456 who had been selected. About three out of four had already been questioned in an earlier study and had agreed to go on.
-\end{itemize}
-
 \begin{enumerate}[itemsep=2pt]
-\item Find the share for Clinton in the sample, with its 95\% interval.
-\item Find Clinton's true share \emph{of the votes for the two}. Does it lie in the interval? How many standard errors is the sample away, and how often would chance alone do this?
-\item Compare the schooling of the sample with that of the voters. Which group is much too large?
-\item \textbf{Try to repair it.} Give each school group its true weight:
+\item \textbf{The raw answer.} Find the mean change of those who stopped and of those who didn't, with the standard deviations and the numbers of people. (Leave out those without a second weight.)
 \begin{verbatim}
-true_share = pd.Series({"no diploma": 0.107, "high school": 0.305,
-                "some college": 0.294, "bachelor or more": 0.294})
-clinton = 1 - df.groupby("school")["vote"].mean()
-print((clinton * true_share).sum())
+print(df.groupby("quit")["change"].agg(["mean", "std", "count"]))
 \end{verbatim}
-Is the result closer to the truth? What do you conclude?
-\item Collect at least four other reasons why the survey and the election can differ. Think of the time, of the question that was asked, of who is missing, and of the 944.
+What is the difference of the two means, and its 95\% interval? The standard error of the difference is $\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}$.
+\item \textbf{Which number answers the claim?} Those who stopped gained about 4.5~kg. Is that the effect of stopping?
+\item \textbf{Alike or not?} Nobody was told by lot to stop. Compare the two groups at the first visit: age, sex and the number of cigarettes.
+\item \textbf{Compare like with like.} Do Question~1 again within groups of about the same age.
+\begin{verbatim}
+df["group"] = pd.cut(df["age"], [24, 34, 44, 54, 74],
+              labels=["25-34", "35-44", "45-54", "55-74"])
+t = df.pivot_table(index="group", columns="quit", values="change",
+              observed=True)
+size = df.dropna(subset=["change"])["group"].value_counts()
+gap = t[1] - t[0]
+print(gap, (gap * size).sum() / size.sum())
+\end{verbatim}
+The last number is the average of the four differences, each weighted with the size of its group. Has the answer become larger or smaller? Why?
+\item \textbf{Who is missing?} 63 people have no second weight. Compare their age, the share of those who stopped and the share of those who died by 1992 with the rest. Was it chance who is missing?
+\item Collect at least three more reasons for caution. Think of who was asked, where and when.
 \end{enumerate}
 
 \section*{Step 5: the report}
@@ -108,20 +108,20 @@ One page, for a reader who knows no statistics. Use this order.
 
 \begin{enumerate}[itemsep=1pt,topsep=2pt]
 \item \textbf{The result} in one sentence, with its margin.
-\item \textbf{The data}: who asked whom, when, and how many.
+\item \textbf{The data}: who examined whom, when, and how many.
 \item \textbf{One chart}, the one that shows most.
 \item \textbf{What speaks for the survey, and what against it.} Use the seven questions of Section~9.6.
-\item \textbf{The verdict}: what would you use this survey for, and what not? For the exact share of a candidate? For the connection between age and television?
+\item \textbf{The verdict}: is the newspaper right? What would you use this survey for, and what not?
 \end{enumerate}
 
-Write numbers with as many digits as they deserve. ``About 58\%'' is honest, and ``58.3686\%'' isn't.
+Write numbers with as many digits as they deserve. ``About 3~kg'' is honest, and ``3.127~kg'' isn't.
 
 \section*{Going further}
 
 \begin{itemize}[itemsep=1pt,topsep=2pt]
-\item Test with the shuffling of Section~9.4 whether people of 60 and over watch the news on more days than people under 40. (Nobody was divided by lot here. So the test only says whether chance could explain the difference, and not what causes it.)
+\item Use the shuffling of Section~9.4 on the column \texttt{quit}. Could chance alone make the difference of Question~1? (Nobody was divided by lot here. So the test says nothing about the cause.)
+\item Divide by the number of cigarettes instead of the age, or by both. How much does the answer move?
 \item Run a survey of your own with a random sample: get a list, draw 50 names, and go after those who don't answer at first. How different are the late answers from the early ones?
-\item Take another public data set, for example from the statistical office of your country, and do Steps 1 to 5 again.
 \end{itemize}
 
 The finished notebook, \texttt{survey.ipynb}, is in the folder \texttt{project} beside this book. Look at it after you've tried it yourself.
