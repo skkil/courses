@@ -8,7 +8,7 @@
 
 \textbf{The claim.} A newspaper writes: ``Stop smoking, and you will gain five kilograms.'' (Doctors agree that stopping is worth it in any case. The question here is only whether the number is right.)
 
-\textbf{The data.} From 1971 to 1975 health officers of the United States examined thousands of adults all over the country. Around 1982 to 1984 they looked for the same people again, asked them many questions and weighed them. The file \texttt{survey.csv} in the folder \texttt{project} holds 1,629 of them, all between 25 and 74 years old and all smokers at the first visit.
+\textbf{The data.} From 1971 to 1975 health officers of the United States examined thousands of adults all over the country. From 1982 to 1984 they looked for the same people again, asked them many questions and weighed them. The file \texttt{survey.csv} in the folder \texttt{project} holds 1,629 of them, all between 25 and 74 years old and all smokers at the first visit. (Source: National Center for Health Statistics, NHANES I Epidemiologic Followup Study. The center is responsible only for the original data, and not for what this book does with them.)
 
 \section*{Step 1: load and look}
 
@@ -25,11 +25,11 @@ print(df.describe())   # mean, spread, smallest, largest
 Each row is a person, each column a measurement or an answer.
 
 \begin{center}\small
-\begin{tabular}{@{}L{26mm}L{116mm}@{}}\toprule
+\begin{tabular}{@{}L{31mm}L{111mm}@{}}\toprule
 Column & Meaning\\\midrule
 \texttt{age}, \texttt{sex} & age in years at the first visit; 0 man, 1 woman\\
 \texttt{education} & code: 1 at most 8 grades, 2 some high school, 3 high school, 4 some college, 5 college degree or more\\
-\texttt{income} & income of the family, as a code from 11 (under \$1,000) to 22 (\$25,000 and over)\\
+\texttt{income} & family income, as a code from 11 (under \$1,000) to 22 (\$25,000 and over)\\
 \texttt{height} & in centimeters\\
 \texttt{cigarettes} & number smoked per day at the first visit\\
 \texttt{quit} & 1 if the person had stopped smoking by the second visit, otherwise 0\\
@@ -50,9 +50,10 @@ Most of the time in data work goes into this step.
 \begin{verbatim}
 df["change"] = df["weight2"] - df["weight1"]
 print(df["change"].describe())
-print(df.sort_values("change")[["age", "weight1", "weight2"]])
+ends = df.dropna(subset=["change"]).sort_values("change")
+print(ends[["age", "weight1", "weight2", "change"]])
 \end{verbatim}
-Look at the ends of the sorted list. Someone lost 41~kg, and someone gained almost 49~kg. Are these errors? You can't ask the people. So keep the values, write down that you noticed them, and check later whether they matter.
+(\texttt{dropna} leaves out the people without a second weight.) Look at the ends of the sorted list. Someone lost 41~kg, and someone gained almost 49~kg. Are these errors? You can't ask the people. So keep the values, write down that you noticed them, and check later whether they matter.
 \end{enumerate}
 
 \section*{Step 3: draw}
@@ -68,7 +69,12 @@ plt.show()
 
 \begin{enumerate}[itemsep=2pt]
 \item The histogram of the change. Is it a bell? Count how many values lie within one, two and three standard deviations of the mean, and compare with the rule of Section~7.2.
-\item The heights of men and of women, in two histograms, and of everybody in one.
+\begin{verbatim}
+m, s = df["change"].mean(), df["change"].std()
+near = (df["change"] - m).abs() < 1 * s     # then 2 * s and 3 * s
+print(near.sum() / df["change"].count())
+\end{verbatim}
+\item The heights of men and of women, in two histograms, and of everybody in one. (The heights of the men are \texttt{df[df["sex"] == 0]["height"]}.)
 \item Blood pressure against age, as a scatter plot. The cloud is wide. It becomes clearer with the mean for each ten years of age:
 \begin{verbatim}
 decade = df["age"] // 10 * 10
@@ -80,13 +86,13 @@ print(df["age"].corr(df["pressure"]))
 \section*{Step 4: question it}
 
 \begin{enumerate}[itemsep=2pt]
-\item \textbf{The raw answer.} Find the mean change of those who stopped and of those who didn't, with the standard deviations and the numbers of people. (Leave out those without a second weight.)
+\item \textbf{The raw answer.} Find the mean change of those who stopped and of those who didn't, with the standard deviations and the numbers of people. (\texttt{pandas} leaves out those without a second weight by itself.)
 \begin{verbatim}
 print(df.groupby("quit")["change"].agg(["mean", "std", "count"]))
 \end{verbatim}
 What is the difference of the two means, and its 95\% interval? The standard error of the difference is $\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}$.
 \item \textbf{Which number answers the claim?} Those who stopped gained about 4.5~kg. Is that the effect of stopping?
-\item \textbf{Alike or not?} Nobody was told by lot to stop. Compare the two groups at the first visit: age, sex and the number of cigarettes.
+\item \textbf{Alike or not?} Nobody was told by lot to stop. Compare the two groups at the first visit: age, sex and the number of cigarettes. (Use \texttt{groupby} as in Question~1, with \texttt{[["age", "sex", "cigarettes"]].mean()} at the end.)
 \item \textbf{Compare like with like.} Do Question~1 again within groups of about the same age.
 \begin{verbatim}
 df["group"] = pd.cut(df["age"], [24, 34, 44, 54, 74],
@@ -98,7 +104,7 @@ gap = t[1] - t[0]
 print(gap, (gap * size).sum() / size.sum())
 \end{verbatim}
 The last number is the average of the four differences, each weighted with the size of its group. Has the answer become larger or smaller? Why?
-\item \textbf{Who is missing?} 63 people have no second weight. Compare their age, the share of those who stopped and the share of those who died by 1992 with the rest. Was it chance who is missing?
+\item \textbf{Who is missing?} 63 people have no second weight. Compare their age, the share of those who stopped and the share of those who died by 1992 with the rest. The column \texttt{df["weight2"].isna()} is true for the missing ones, and you can use it in \texttt{groupby}. Are they missing by chance?
 \item Collect at least three more reasons for caution. Think of who was asked, where and when.
 \end{enumerate}
 
@@ -110,18 +116,18 @@ One page, for a reader who knows no statistics. Use this order.
 \item \textbf{The result} in one sentence, with its margin.
 \item \textbf{The data}: who examined whom, when, and how many.
 \item \textbf{One chart}, the one that shows most.
-\item \textbf{What speaks for the survey, and what against it.} Use the seven questions of Section~9.6.
-\item \textbf{The verdict}: is the newspaper right? What would you use this survey for, and what not?
+\item \textbf{For and against the survey.} Use the seven questions of Section~9.6.
+\item \textbf{The verdict}: is the newspaper right? What is this survey good for, and what not?
 \end{enumerate}
 
-Write numbers with as many digits as they deserve. ``About 3~kg'' is honest, and ``3.127~kg'' isn't.
+Write numbers with as many digits as they deserve. ``About 3~kg'' is honest. ``3.127~kg'' isn't.
 
-\section*{Going further}
+\begingroup\renewcommand{\Needspace}[1]{}\section*{Going further}\endgroup
 
 \begin{itemize}[itemsep=1pt,topsep=2pt]
-\item Use the shuffling of Section~9.4 on the column \texttt{quit}. Could chance alone make the difference of Question~1? (Nobody was divided by lot here. So the test says nothing about the cause.)
+\item Use the shuffling of Section~9.4 on the column \texttt{quit}. Could chance alone make the difference of Question~1? (The test says nothing about the cause.)
 \item Divide by the number of cigarettes instead of the age, or by both. How much does the answer move?
-\item Run a survey of your own with a random sample: get a list, draw 50 names, and go after those who don't answer at first. How different are the late answers from the early ones?
+\item Run your own survey: draw 50 names from a list at random, and go after those who don't answer at first. How different are the late answers from the early ones?
 \end{itemize}
 
-The finished notebook, \texttt{survey.ipynb}, is in the folder \texttt{project} beside this book. Look at it after you've tried it yourself.
+The finished notebook is \texttt{survey.ipynb} in the folder \texttt{project}. Try it yourself first.
