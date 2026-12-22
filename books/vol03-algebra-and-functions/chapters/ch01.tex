@@ -1,0 +1,339 @@
+\chapter{Functions as Machines}
+
+\begin{opening}
+A machine turns degrees Celsius into degrees Fahrenheit: it multiplies by 1.8 and then adds 32. What does the machine look like that goes back?
+\end{opening}
+
+\bigpicture
+
+The machine back must undo the two steps, and it must undo them in the opposite order. You put on your socks and then your shoes, and in the evening the shoes come off first. So the machine subtracts 32 and then divides by 1.8. For $68\dg$F it gives $36\div1.8=20\dg$C.
+
+This chapter treats a function as such a machine: something goes in, one thing comes out. That picture answers four questions that you will ask about every function in this book. What may go in, and what can come out? What happens if you connect two machines? Can the machine be run backward? And what happens to its picture, the graph, if you change its formula a little?
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=5mm and 11mm,mapbox/.append style={minimum height=10mm}]
+\node(a){$C$};\node[mapbox,right=9mm of a](b){multiply by 1.8};\node[mapbox,right=of b](c){add 32};\node[right=9mm of c](d){$F$};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);\draw[maparrow](c)--(d);
+\node[mapbox,below=9mm of b](f){divide by 1.8};\node[mapbox,below=9mm of c](e){subtract 32};\node at(a|-f)(g){$C$};\node at(d|-e)(h){$F$};
+\draw[maparrow](h)--(e);\draw[maparrow](e)--(f);\draw[maparrow](f)--(g);
+\end{tikzpicture}
+\caption{A machine and the machine that undoes it. The steps are undone from the last to the first.}\label{fig:31machine}
+\end{figure}
+
+\section{Inputs and outputs}
+
+\keyidea{A function gives exactly one output for every input that it accepts. Two inputs may share an output, but one input can't have two.}
+
+You met functions in Volume~1, Chapter~8. We now make the idea a little sharper.
+
+\begin{definition}{Function}
+A \term{function} $f$ from a set $A$ to a set $B$ is a rule that assigns to every element $x$ of $A$ exactly one element of $B$. That element is written $f(x)$ and is called the \term[value of a function]{value} of $f$ at $x$.
+\end{definition}
+
+The rule may be a formula, a table, a graph or a sentence. ``Every person has a mother'' describes a function from people to women. ``Every person has a brother'' doesn't, since some have none and some have three.
+
+In $f(x)=x^2-3x$ the letter $x$ only holds a place. Whatever you write in the parentheses goes into that place, a number or a whole expression:
+\[f(2)=2^2-3\cdot2=-2,\qquad f(a+1)=(a+1)^2-3(a+1)=a^2-a-2.\]
+
+On a graph, the input is on the horizontal axis and the output is the height. ``One output for each input'' then means that no vertical line meets the graph more than once. This is the \term{vertical line test}.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=62mm,height=46mm,xmin=-0.6,xmax=4.6,ymin=-2.4,ymax=2.8,xtick=\empty,ytick=\empty,grid=none]
+\addplot[main,domain=0.1:4.2]{0.35*(x-0.6)*(x-2)*(x-3.9)+0.6};\draw[helper](axis cs:2.6,-2.2)--(axis cs:2.6,2.5);\addplot[only marks,mark=*,mbblue]coordinates{(2.6,0.054)};\end{axis}
+\begin{axis}[mbaxis,xshift=66mm,width=62mm,height=46mm,xmin=-0.6,xmax=4.6,ymin=-2.4,ymax=2.8,xtick=\empty,ytick=\empty,grid=none]
+\addplot[main,domain=-2.05:2.05]({x^2},{x});\draw[helper](axis cs:2.6,-2.2)--(axis cs:2.6,2.5);\addplot[only marks,mark=*,mbblue]coordinates{(2.6,1.612)(2.6,-1.612)};\end{axis}
+\end{tikzpicture}
+\caption{The left curve is the graph of a function of $x$. The right one, $y^2=x$, isn't, because one $x$ has two values of $y$.}
+\end{figure}
+
+\begin{mistake}
+$f(a+b)$ is usually not $f(a)+f(b)$, and $f(2x)$ is usually not $2f(x)$. For $f(x)=x^2$, $f(1+2)=9$, but $f(1)+f(2)=5$. The parentheses here don't mean multiplication.
+\end{mistake}
+
+\quickq{Let $f(x)=5-2x$. Find $f(4)$ and $f(x+1)$.}
+
+\section{Domain and range}
+
+\keyidea{The domain is everything that may go in. The range is everything that really comes out.}
+
+\begin{definition}{Domain and range}
+The \term{domain} of a function is the set of its allowed inputs. The \term{range} is the set of all its values.
+\end{definition}
+
+If only a formula is given, the domain is every real number for which the formula makes sense. For now, two things can go wrong: a denominator can be zero, and a square root can have a negative number under it. A story can shrink the domain further. If $h=20t-5t^2$ is the height of a ball, only the times from 0 to 4 seconds make sense.
+
+Sets of numbers without gaps are called \term[interval]{intervals}, and there is a short way to write them. A square bracket includes the end and a round one leaves it out:
+\[[2,5]\ \text{means}\ 2\le x\le5,\qquad[2,5)\ \text{means}\ 2\le x<5,\qquad(2,\infty)\ \text{means}\ x>2.\]
+The sign $\infty$ (infinity) isn't a number. It only says that the interval has no end on that side, so it always gets a round bracket.
+
+\begin{example}{Reading off domain and range}
+Find the domain and the range of (a) $f(x)=\sqrt{x-3}+1$ and (b) $g(x)=\frac{2x}{x-1}$.
+
+\solution
+\step{(a) Domain} We need $x-3\ge0$, so the domain is $[3,\infty)$.
+
+\step{(a) Range} The root takes every value from 0 up, so $f$ takes every value from 1 up. The range is $[1,\infty)$.
+
+\step{(b) Domain} The denominator is zero for $x=1$. The domain is all real numbers except 1.
+
+\step{(b) Range} Ask which $y$ can come out: solve $y=\frac{2x}{x-1}$ for $x$. From $yx-y=2x$ we get $x(y-2)=y$ and $x=\frac y{y-2}$. This works for every $y$ except 2, and $\frac y{y-2}$ is never 1, so it is in the domain. The range is all real numbers except 2.
+
+\checkit (b) Is 2 really impossible? $\frac{2x}{x-1}=2$ would mean $2x=2x-2$, which no $x$ satisfies.
+\end{example}
+
+The trick in the last step is general. A number $y$ is in the range exactly when the equation $f(x)=y$ has a solution in the domain.
+
+\quickq{Find the domain of $\dfrac1{\sqrt{x}}$.}
+
+\section{One function after another}
+
+\keyidea{Connect two machines, so that the output of the first becomes the input of the second. The order usually matters.}
+
+\begin{definition}{Composition}
+The \term[composition of functions]{composition} $f\circ g$ is the function with
+\[(f\circ g)(x)=f(g(x)).\]
+First $g$ acts, then $f$. Its domain consists of the $x$ in the domain of $g$ for which $g(x)$ is in the domain of $f$.
+\end{definition}
+
+Read $f(g(x))$ from the inside out. The function next to $x$ acts first, even though it is written second.
+
+\begin{example}{Order matters}
+Let $f(x)=x+3$ and $g(x)=x^2$. Find $f\circ g$ and $g\circ f$.
+
+\solution
+\step{First square, then add} $(f\circ g)(x)=f(x^2)=x^2+3$.
+
+\step{First add, then square} $(g\circ f)(x)=g(x+3)=(x+3)^2=x^2+6x+9$.
+
+\checkit For $x=1$ they give 4 and 16.
+\end{example}
+
+You compose functions whenever one quantity depends on a second and the second on a third. The radius of an oil spill depends on time and its area depends on the radius. If $r(t)=3t$ and $A(r)=\pi r^2$, the area after $t$ hours is $A(r(t))=9\pi t^2$.
+
+You can also take a complicated function apart. $h(x)=\sqrt{x^2+1}$ is ``square and add 1'' followed by ``take the root''. Calculus will use this again and again, because it is easier to understand a chain of simple steps than one complicated one.
+
+\quickq{Write $h(x)=(2x-5)^3$ as $f(g(x))$.}
+
+\section{Undoing a function}
+
+\keyidea{The inverse function turns outputs back into inputs. It exists only if no two inputs share an output, and its graph is the mirror image in the line $y=x$.}
+
+If a machine gives 9 for both 3 and $-3$, nobody can tell from the 9 what went in. Such a machine can't be undone.
+
+\begin{definition}{Inverse function}
+A function is \term[one-to-one function]{one-to-one} if different inputs always give different outputs. Then its \term{inverse function} $f^{-1}$ is defined by
+\[f^{-1}(y)=x\qquad\text{exactly when}\qquad f(x)=y.\]
+The domain of $f^{-1}$ is the range of $f$, and the range of $f^{-1}$ is the domain of $f$.
+\end{definition}
+
+On the graph, one-to-one means that no \emph{horizontal} line meets the graph more than once.\index{horizontal line test} Doing and undoing brings you back: $f^{-1}(f(x))=x$ and $f(f^{-1}(y))=y$.
+
+\begin{method}{Finding an inverse}
+Write $y=f(x)$ and solve for $x$. Then exchange the letters, so that the input is called $x$ again.
+\end{method}
+
+\begin{example}{Two inverses}
+Find the inverse of (a) $f(x)=1.8x+32$ and (b) $g(x)=x^2$ with domain $[0,\infty)$.
+
+\solution
+\step{(a) Solve for $x$} $y=1.8x+32$ gives $x=\frac{y-32}{1.8}$.
+
+\step{(a) Exchange the letters} $f^{-1}(x)=\frac{x-32}{1.8}$. It is the machine back from Figure~\ref{fig:31machine}.
+
+\step{(b) Solve for $x$} $y=x^2$ gives $x=\sqrt y$ or $x=-\sqrt y$. Since only $x\ge0$ is allowed, $x=\sqrt y$. So $g^{-1}(x)=\sqrt x$.
+\end{example}
+
+Without the condition $x\ge0$, $x^2$ has no inverse. We \emph{made} it one-to-one by keeping only half of the graph. The square root is defined in exactly this way, and the same idea will come back for the inverse of the sine in Volume~4.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbsquare,width=78mm,xmin=-0.6,xmax=4.6,ymin=-0.6,ymax=4.6,xtick={1,2,4},ytick={1,2,4}]
+\addplot[helper,domain=-0.5:4.4]{x};\addplot[main,domain=0:2.1]{x^2};\addplot[other,domain=0:4.4]{sqrt(x)};
+\addplot[only marks,mark=*,mbblue]coordinates{(2,4)(4,2)};\draw[helper](axis cs:2,4)--(axis cs:4,2);
+\node[font=\small,anchor=east]at(axis cs:1.65,2.9){$x^2$};\node[font=\small,anchor=north]at(axis cs:3.3,1.7){$\sqrt x$};\node[font=\small,anchor=south east]at(axis cs:1.95,4){$(2,4)$};\node[font=\small,anchor=north west]at(axis cs:3.7,2){$(4,2)$};\node[font=\small,anchor=west]at(axis cs:3.55,3.3){$y=x$};
+\end{axis}
+\end{tikzpicture}
+\caption{If $(2,4)$ is on one graph, then $(4,2)$ is on the other. Exchanging the coordinates is a reflection in the line $y=x$.}
+\end{figure}
+
+\begin{mistake}
+$f^{-1}(x)$ is not $\frac1{f(x)}$. The inverse of ``add 3'' is ``subtract 3'', while $\frac1{x+3}$ is something else entirely. The small $-1$ is part of the name here, not an exponent.
+\end{mistake}
+
+\quickq{A function has $f(2)=7$ and $f(5)=2$, and it is one-to-one. What is $f^{-1}(2)$?}
+
+\section{Shifting and stretching graphs}
+
+\keyidea{A change outside the function, $af(x)+q$, changes heights as you expect. A change inside, $f(b(x-p))$, changes the graph sideways and seems to work backward.}
+
+You know this from parabolas. It holds for every graph.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lll@{}}\toprule
+Formula & What happens to the graph of $y=f(x)$ & A point $(x,y)$ goes to\\\midrule
+$f(x)+q$ & moves up by $q$ & $(x,\ y+q)$\\
+$f(x-p)$ & moves right by $p$ & $(x+p,\ y)$\\
+$a\,f(x)$ & heights are multiplied by $a$ & $(x,\ ay)$\\
+$f(bx)$ & widths are divided by $b$ & $(x/b,\ y)$\\
+$-f(x)$ & is reflected in the $x$-axis & $(x,\ -y)$\\
+$f(-x)$ & is reflected in the $y$-axis & $(-x,\ y)$\\\bottomrule
+\end{tabular}
+\caption{Changes of a graph. In the third and fourth line $a$ and $b$ are positive, and a negative $p$ or $q$ moves the graph left or down.}\label{tab:31moves}
+\end{table}
+
+Why does the inside work backward? Think of $f(t)$ as the temperature outside at time $t$. The function $f(t-2)$ asks at every moment what the temperature was two hours \emph{ago}. So everything on its graph happens two hours \emph{later}, and the graph moves right. In the same way, $f(2t)$ runs through the day at double speed, so it needs half the width.
+
+\begin{example}{A chain of changes}
+Draw $y=-2\sqrt{x+1}+4$, starting from $y=\sqrt x$.
+
+\solution
+\step{Inside first} $\sqrt{x+1}$ is the root moved to the left by 1. It starts at $(-1,0)$.
+
+\step{Multiply} Doubling the heights and turning them over gives $-2\sqrt{x+1}$.
+
+\step{Add} Move everything up by 4. The start is now at $(-1,4)$.
+
+\checkit At $x=0$ the formula gives $-2+4=2$, and at $x=3$ it gives $-4+4=0$. Both points are on the curve in Figure~\ref{fig:31chain}.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=92mm,height=60mm,xmin=-1.9,xmax=6,ymin=-1.9,ymax=4.8,xtick={-1,...,5},xticklabels={$-1$,,1,2,3,,5},ytick={-1,...,4},yticklabels={$-1$,,,2,3,4}]
+\addplot[helper,domain=0:5.6]{sqrt(x)};\addplot[other,domain=0:2.57]({x^2-1},{x});\addplot[main,domain=0:2.57]({x^2-1},{4-2*x});
+\addplot[only marks,mark=*,mbblue]coordinates{(-1,4)(0,2)(3,0)};
+\node[font=\small,anchor=north]at(axis cs:4.9,2.15){$\sqrt x$};\node[font=\footnotesize,anchor=south]at(axis cs:4,0.05){4};\node[font=\footnotesize,anchor=south east]at(axis cs:0,1){1};\node[font=\small,anchor=south]at(axis cs:4.1,2.35){$\sqrt{x+1}$};\node[font=\small,anchor=west]at(axis cs:0.35,2.9){$-2\sqrt{x+1}+4$};
+\end{axis}
+\end{tikzpicture}
+\caption{From $\sqrt x$ to $-2\sqrt{x+1}+4$.}\label{fig:31chain}
+\end{figure}
+
+For the changes outside, follow the order of operations: multiply first, then add. For the changes inside, write them as $b(x-p)$, divide the widths by $b$ and then move by $p$. So $f(2x+6)=f\bigl(2(x+3)\bigr)$ is half as wide and then moved 3 to the left. If you are ever unsure, test one point.
+
+\quickq{How do you get the graph of $y=f(x+4)-1$ from the graph of $y=f(x)$?}
+
+\section{Even, odd and piecewise functions}
+
+\keyidea{Symmetry saves half the work: an even function is its own mirror image in the $y$-axis, and an odd one looks the same after a half turn about the origin. A piecewise function uses different formulas on different parts of its domain.}
+
+\begin{definition}{Even and odd functions}
+A function is \term[even function]{even} if $f(-x)=f(x)$ for all $x$ in its domain, and \term[odd function]{odd} if $f(-x)=-f(x)$. In both cases $-x$ must be in the domain whenever $x$ is.
+\end{definition}
+
+The names come from the powers. $x^2$ and $x^4$ are even functions, and $x$, $x^3$ and $x^5$ are odd ones. Unlike whole numbers, most functions are neither. For $f(x)=x^2+x$ we have $f(-x)=x^2-x$, which is neither $f(x)$ nor $-f(x)$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=60mm,height=45mm,xmin=-2.4,xmax=2.6,ymin=-1.6,ymax=3,xtick=\empty,ytick=\empty,grid=none,ylabel={},title style={yshift=-1mm},title={\small even}]
+\addplot[main,domain=-2.15:2.15]{0.3*x^4-1.2*x^2+0.6};\draw[helper](axis cs:-1.9,0.178)--(axis cs:1.9,0.178);\addplot[only marks,mark=*,mbblue]coordinates{(-1.9,0.178)(1.9,0.178)};\end{axis}
+\begin{axis}[mbaxis,xshift=66mm,width=60mm,height=45mm,xmin=-2.4,xmax=2.6,ymin=-2.4,ymax=2.7,xtick=\empty,ytick=\empty,grid=none,ylabel={},title style={yshift=-1mm},title={\small odd}]
+\addplot[main,domain=-2.1:2.1]{0.5*x^3-1.2*x};\draw[helper](axis cs:-1.9,-1.1495)--(axis cs:1.9,1.1495);\addplot[only marks,mark=*,mbblue]coordinates{(-1.9,-1.1495)(1.9,1.1495)};\end{axis}
+\end{tikzpicture}
+\caption{Left, a mirror image in the $y$-axis. Right, a half turn about the origin.}
+\end{figure}
+
+Real rules often change along the way. A function given by several formulas is called \term[piecewise function]{piecewise}. You know one already:
+\[|x|=\begin{cases}x&\text{if }x\ge0,\\-x&\text{if }x<0.\end{cases}\]
+
+\begin{example}{An electricity bill}
+A company charges 20 cents for each of the first 100 units in a month and 30 cents for each unit after that. Write the bill $B(x)$ in dollars for $x$ units, and find $B(80)$ and $B(150)$.
+
+\solution
+\step{Up to 100 units} $B(x)=0.2x$.
+
+\step{More than 100} The first 100 cost 20 dollars. The other $x-100$ cost 0.3 dollars each, so $B(x)=20+0.3(x-100)$.
+
+\step{Use the right piece} $B(80)=16$ and $B(150)=20+15=35$ dollars.
+
+\checkit At $x=100$ both formulas give 20, so the bill doesn't jump there.
+\end{example}
+
+Income tax works in the same way in many countries. That is why you don't pay more tax on your old income when a raise moves you into a ``higher tax bracket''. The higher rate applies only to the part above the limit.
+
+\quickq{Is $f(x)=x^3-x$ even, odd or neither?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+function & Exactly one output for each allowed input. The graph passes the vertical line test.\\[2pt]
+domain and range & What may go in and what comes out. $y$ is in the range if $f(x)=y$ has a solution.\\[2pt]
+composition & $(f\circ g)(x)=f(g(x))$: first $g$, then $f$.\\[2pt]
+inverse & Solve $y=f(x)$ for $x$. Needs a one-to-one function. The graph is reflected in $y=x$.\\[2pt]
+changing a graph & Outside changes heights. Inside changes widths and positions, and works backward.\\[2pt]
+even, odd & $f(-x)=f(x)$, mirror. $f(-x)=-f(x)$, half turn.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $f(x)=2x^2-x$. Find
+\begin{rowparts}\item $f(3)$ \item $f(-2)$ \item $f(0)$ \item $f(a+1)$\end{rowparts}\end{problem}
+
+\begin{problem}Is $y$ a function of $x$?
+\begin{parts}\item $y=x^3$ \item $y^2=x$ \item $x$ is a person and $y$ is that person's birthday. \item $x$ is a day of the year and $y$ is a person in your school who was born on that day.\end{parts}\end{problem}
+
+\begin{problem}Find the domain.
+\begin{rowparts}\item $\dfrac1{x-4}$ \item $\sqrt{x+5}$ \item $x^2+1$ \item $\dfrac{\sqrt{3-x}}x$\end{rowparts}\end{problem}
+
+\begin{problem}Let $f(x)=2x-1$ and $g(x)=x^2$. Find $f(g(3))$, $g(f(3))$ and $f(f(3))$. Then find formulas for $f(g(x))$ and $g(f(x))$.\end{problem}
+
+\begin{problem}Find the inverse function.
+\begin{rowparts}\item $5x-2$ \item $\dfrac x3+4$ \item $x^3+1$ \item $\dfrac1x$\end{rowparts}\end{problem}
+
+\begin{problem}What must you do to the graph of $y=f(x)$ to get the graph of
+\begin{rowparts}\item $f(x)+3$ \item $f(x+3)$ \item $-f(x)$ \item $f(2x)$ \item $2f(x)$\end{rowparts}\end{problem}
+
+\begin{problem}Even, odd or neither?
+\begin{rowparts}\item $x^4-2$ \item $x^3+x$ \item $x^2+x$ \item $\dfrac1x$ \item $|x|$\end{rowparts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Find the range.
+\begin{rowparts}\item $x^2-4$ \item $\sqrt x+1$ \item $\dfrac1x$ \item $x^2$ with domain $[-1,3]$\end{rowparts}\end{problem}
+
+\begin{problem}A taxi ride of $d$ kilometers costs $F(d)=4+2.2d$ dollars. Find $F^{-1}$, say in words what it tells you, and use it to find how far you can ride for 26 dollars.\end{problem}
+
+\begin{problem}A shop takes 20\% off every price. You also have a coupon for 10 dollars off.
+\begin{parts}\item Write both discounts as functions of the price $p$. \item In which order do you want them applied? How much do you save by the better order, and does this depend on $p$?\end{parts}\end{problem}
+
+\begin{problem}Temperatures in kelvins and in degrees Celsius are related by $K=C+273.15$, and $C=\frac59(F-32)$. Write $K$ as a function of $F$. At how many kelvins does water boil, if that is $212\dg$F?\end{problem}
+
+\begin{problem}A one-to-one function $f$ has the domain $[0,4]$ and the range $[1,5]$. Find the domain and the range of
+\begin{rowparts}\item $f(x-2)$ \item $f(x)+3$ \item $f(2x)$ \item $-f(x)$ \item $f^{-1}(x)$\end{rowparts}\end{problem}
+
+\begin{problem}The graph of $y=\sqrt x$ is moved 3 to the left, then reflected in the $x$-axis, then moved up by 2. Find its equation, its domain, its range and the point where it crosses the $x$-axis.\end{problem}
+
+\begin{problem}A garage charges 3 dollars for the first hour and 2 dollars for every further hour that has begun, but at most 15 dollars a day. Draw the graph of the charge for $0<t\le8$ hours. If you know the charge, do you know the time?\end{problem}
+
+\begin{problem}Let $f(x)=\dfrac{2x+1}{x-3}$. Find $f^{-1}(x)$, and the domain and range of $f$.\end{problem}
+
+\begin{problem}Let $f(x)=x^2-4x$ with domain $[2,\infty)$. Why is this domain chosen? Find $f^{-1}$ and its domain. \emph{Hint}: complete the square.\end{problem}
+
+\begin{problem}Write $f(x)=|x-2|+|x+1|$ without absolute values, as a function with three pieces. Draw it. What is its smallest value, and where is it taken?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}For most pairs of functions, $f\circ g$ and $g\circ f$ are different. Let $f(x)=2x+1$.
+\begin{parts}\item Find all functions $g(x)=ax+b$ with $f\circ g=g\circ f$. \item Which number does $f$ leave unchanged? Show that all these $g$ leave the same number unchanged. \item Explain why that had to be so.\end{parts}\end{problem}
+
+\begin{problem}Some functions are their own inverse.
+\begin{parts}\item Check this for $f(x)=\frac1x$, $f(x)=6-x$ and $f(x)=\frac{x+1}{x-1}$. \item What does it mean for the graph? \item Find another example of each of the three kinds.\end{parts}\end{problem}
+
+\begin{problem}Let $f$ be any function with domain all real numbers, and let $E(x)=\frac{f(x)+f(-x)}2$ and $O(x)=\frac{f(x)-f(-x)}2$.
+\begin{parts}\item Show that $E$ is even, $O$ is odd and $f=E+O$. \item Find $E$ and $O$ for $f(x)=(x+1)^3$. \item What do you get if $f$ is even to begin with? Which function is both even and odd?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Find all functions $f(x)=ax+b$ with $f(f(x))=4x+9$. Is there a function of this kind with $f(f(x))=-x+1$?\end{starproblem}
+
+\begin{starproblem}A function satisfies $f(x)+2f\!\left(\frac1x\right)=3x$ for all $x\ne0$. Find $f(x)$. \emph{Hint}: the equation is also true if you put $\frac1x$ in place of $x$.\end{starproblem}
+
+\begin{starproblem}Let $f(x)=\frac1{1-x}$. Find $f(f(x))$ and $f(f(f(x)))$. Then start with 5 and apply $f$ again and again, 2,026 times in all. Where do you end?\end{starproblem}
+
+\begin{starproblem}The graph of $f$ is symmetric about the line $x=0$ and also about the line $x=3$, which means that $f(3+u)=f(3-u)$ for all $u$. Show that $f(x+6)=f(x)$ for all $x$. Give an example that isn't constant.\end{starproblem}
+
+\begin{starproblem}A function is \emph{increasing} if a larger input always gives a larger output. Such a function is one-to-one, so it has an inverse. Show that $f(x)=f^{-1}(x)$ is only possible where $f(x)=x$. Use this to solve $x^2-6=\sqrt{x+6}$ for $x\ge0$.\end{starproblem}
+\countproblems

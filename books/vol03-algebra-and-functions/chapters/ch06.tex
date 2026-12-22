@@ -1,0 +1,302 @@
+\chapter{Exponential Functions}
+
+\begin{opening}
+A lily pad covers twice as much of a pond every day, and on day 30 the pond is full. On which day was it half covered?
+\end{opening}
+
+\bigpicture
+
+On day 29. If the area doubles every day, then the day before the end it was half. On day 25 it was $\frac1{32}$, so after most of the month you would hardly have noticed the plant. This is what makes exponential growth so easy to underestimate.
+
+A line \emph{adds} the same amount in every step. An exponential function \emph{multiplies} by the same number in every step. Anything that grows in proportion to what is already there behaves in this way: money in the bank, bacteria, rumors. So does anything that shrinks in proportion to what is left, such as a radioactive substance or a drug in the blood. The formula is always $y=a\cdot b^x$, with a starting value $a$ and a growth factor $b$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=94mm,height=60mm,xmin=0,xmax=11,ymin=0,ymax=74,xtick={0,2,...,10},ytick={16,32,64},xlabel={day},ylabel={}]
+\addplot[main,domain=0:6.15]{2^x};\addplot[other,domain=0:10.5]{1+4*x};
+\addplot[only marks,mark=*,mbblue]coordinates{(0,1)(1,2)(2,4)(3,8)(4,16)(5,32)(6,64)};\addplot[only marks,mark=o]coordinates{(0,1)(1,5)(2,9)(3,13)(4,17)(5,21)(6,25)(7,29)(8,33)(9,37)(10,41)};
+\node[font=\small,anchor=west]at(axis cs:6.1,58){times 2 in every step};\node[font=\small,anchor=north west]at(axis cs:6.4,24){plus 4 in every step};
+\end{axis}
+\end{tikzpicture}
+\caption{Adding and multiplying. The line is still ahead on day 4, with 17 against 16, and from day 5 on it stays behind.}\label{fig:36open}
+\end{figure}
+
+There is one special base, the number $e\approx2.718$. It appears when growth is not added once a year or once a month but at every moment, and it is the natural choice in science and in calculus.
+
+\section{Doubling and halving}
+
+\keyidea{If a quantity is multiplied by $b$ in each unit of time, then after $t$ units it is $a\cdot b^t$. This holds for fractions of a unit too.}
+
+\begin{definition}{Exponential function}
+An \term{exponential function} is a function $f(x)=a\cdot b^x$ with $a\ne0$, $b>0$ and $b\ne1$. The number $a=f(0)$ is the initial value and $b$ the \term{growth factor}.
+\end{definition}
+
+Compare it with the power functions of Chapter~5. In $x^2$ the variable is below, and in $2^x$ it is up in the exponent. The rule $b^{x+1}=b\cdot b^x$ says in symbols that one step to the right always multiplies by $b$. A percentage is a factor in disguise: growing by 5\% means $b=1.05$, and shrinking by 5\% means $b=0.95$.
+
+If something doubles in the time $d$, then after the time $t$ it has doubled $\frac td$ times. So
+\[y=a\cdot2^{t/d}.\]
+$d$ is the \term{doubling time}. For halving, put $\frac12$ in place of 2.
+
+\begin{example}{Bacteria}
+A culture has 500 bacteria and doubles every 3 hours. How many are there after 12 hours, and after 4 hours? What is the growth factor for one hour?
+
+\solution
+\step{Formula} $N=500\cdot2^{t/3}$ with $t$ in hours.
+
+\step{Put in the times} $t=12$: $500\cdot2^4=8{,}000$. $\;t=4$: $500\cdot2^{4/3}\approx1{,}260$.
+
+\step{One hour} $2^{1/3}\approx1.26$, so the number grows by about 26\% per hour.
+
+\checkit $1.26^3\approx2.0$. Note that it isn't $\frac{100}3\%$ per hour.
+\end{example}
+
+\quickq{A town grows by 3\% a year. Write its population after $t$ years if it now has 20,000 people.}
+
+\section{Graphs of exponentials}
+
+\keyidea{Every graph $y=b^x$ passes through $(0,1)$, stays above the $x$-axis, and comes as close to it as you like on one side.}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=96mm,height=62mm,xmin=-3.4,xmax=3.6,ymin=-0.6,ymax=7,xtick={-3,...,3},ytick={2,3,4,5,6}]
+\addplot[main,domain=-3.3:2.72]{2^x};\addplot[main,densely dashed,domain=-2.72:3.3]{0.5^x};\addplot[other,domain=-3.3:1.7]{3^x};
+\addplot[only marks,mark=*,mbblue]coordinates{(0,1)};
+\node[font=\small,anchor=west]at(axis cs:2.5,5.3){$2^x$};\node[font=\small,anchor=east]at(axis cs:1.55,5.9){$3^x$};\node[font=\small,anchor=east]at(axis cs:-2.5,5.3){$\left(\frac12\right)^x$};
+\end{axis}
+\end{tikzpicture}
+\caption{$2^x$ and $3^x$ grow, $\left(\frac12\right)^x=2^{-x}$ falls. It is the mirror image of $2^x$. All three pass through $(0,1)$.}\label{fig:36graphs}
+\end{figure}
+
+\begin{property}{The function $b^x$}
+For $b>0$ and $b\ne1$, the domain of $b^x$ is all real numbers and the range is $(0,\infty)$. The $x$-axis is a horizontal asymptote. The function goes up everywhere if $b>1$ and down everywhere if $0<b<1$. In both cases it is one-to-one.
+\end{property}
+
+One-to-one means that $b^x=b^y$ is possible only for $x=y$. So $2^{x+1}=32=2^5$ gives $x+1=5$ and $x=4$. If you can't write both sides with the same base, as in $2^x=7$, you need the inverse function, which is the logarithm in Chapter~7.
+
+Two points with different positive heights fix an exponential function, as two points fix a line. But now you \emph{divide}.
+
+\begin{example}{Through two points}
+Find $y=a\cdot b^x$ through $(2,12)$ and $(5,96)$.
+
+\solution
+\step{Divide the values} $\frac{ab^5}{ab^2}=b^3=\frac{96}{12}=8$, so $b=2$.
+
+\step{Go back to 0} $a\cdot2^2=12$, so $a=3$ and $y=3\cdot2^x$.
+
+\checkit $3\cdot2^5=96$.
+\end{example}
+
+Shifts and stretches work as in Chapter~1, with one curious point. Moving $2^x$ to the left by 3 gives $2^{x+3}=8\cdot2^x$. For exponential functions, a shift sideways and a stretch upward are the same thing.
+
+\quickq{Which of $1.02^x$, $0.7^x$ and $3^{-x}$ grow?}
+
+\section{Compound interest}
+
+\keyidea{Interest is paid on the interest too, so money grows by a factor and not by a fixed amount.}
+
+Put 1,000 dollars in the bank at 5\% a year. After one year you have $1{,}000\cdot1.05$. In the second year the whole of this is multiplied by 1.05 again. After $t$ years there are $1{,}000\cdot1.05^t$ dollars.
+
+\begin{law}{Compound interest}\index{compound interest}
+An amount $P$ (the \emph{principal}) at the yearly rate $r$, with the interest added $n$ times a year, grows in $t$ years to
+\[A=P\left(1+\frac rn\right)^{nt}.\]
+\end{law}
+
+\begin{example}{Thirty years}
+Compare 1,000 dollars after 30 years at 5\%: (a) with 50 dollars paid out every year, (b) with interest added yearly, (c) with interest added monthly.
+
+\solution
+\step{(a) Adding} $1{,}000+30\cdot50=2{,}500$ dollars.
+
+\step{(b) Multiplying yearly} $1{,}000\cdot1.05^{30}\approx4{,}322$ dollars.
+
+\step{(c) Monthly} $1{,}000\left(1+\frac{0.05}{12}\right)^{360}\approx4{,}468$ dollars.
+\end{example}
+
+\begin{mistake}
+Percent changes multiply, they don't add. Plus 50\% followed by minus 50\% is $1.5\cdot0.5=0.75$, a loss of 25\%. And 5\% a year for 30 years is not 150\% but $1.05^{30}-1\approx332\%$.
+\end{mistake}
+
+A rule of thumb: at $p\%$ a year, money doubles in about $\frac{72}p$ years. At 6\% that is 12 years, and $1.06^{12}\approx2.01$. Chapter~7 explains it. The same law works against you with debts. A credit card at 20\% doubles what you owe in less than 4 years.
+
+\quickq{Estimate the doubling time at 9\% a year.}
+
+\section{The number $e$}
+
+\keyidea{Add the interest more and more often, and the growth factor at a rate of 100\% settles at $e=2.71828\ldots$}
+
+Suppose a bank pays 100\% a year. If the interest is added once, 1 dollar becomes 2. If 50\% is added twice, it becomes $1.5^2=2.25$. What if they add it every day, or every second?
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lrl@{}}\toprule
+Interest added & $n$ & $\left(1+\frac1n\right)^n$\\\midrule
+yearly & 1 & 2\\
+monthly & 12 & 2.61304\\
+daily & 365 & 2.71457\\
+every hour & 8,760 & 2.71813\\
+every second & 31,536,000 & 2.71828\\\bottomrule
+\end{tabular}
+\caption{More often helps, but only up to a limit.}\label{tab:36e}
+\end{table}
+
+\begin{definition}{Euler's number}
+The numbers $\left(1+\frac1n\right)^n$ come closer and closer to a fixed number as $n$ grows. It is called \term[e (Euler's number)]{$e$}, and $e=2.718281828\ldots$ It is irrational.
+\end{definition}
+
+For another rate $r$ the same thing happens. $\left(1+\frac rn\right)^n$ comes close to $e^r$, since with $m=\frac nr$ it is $\left[\left(1+\frac1m\right)^m\right]^r$. So with interest added at every moment, called \term{continuous compounding},
+\[A=P\,e^{rt}.\]
+
+Most things in nature don't wait for the end of the year to grow. They grow all the time, and so $e^{rt}$ is the natural way to write their growth. Every exponential function can be written in this form, since any $b>0$ is $e^r$ for some $r$. (Chapter~7 finds this $r$.) The function $e^x$ also has a property that no other base gives. At every point the slope of the curve is equal to its value, where the slope of a curve means the slope of the straight line that it looks like when you zoom in. Near $x=0$, where the value is 1, it therefore looks like the line $y=1+x$, so for small $x$
+\[e^x\approx1+x.\]
+For example, $e^{0.03}\approx1.0305$. Volume~7 begins its treatment of exponentials from this property.
+
+\quickq{Estimate $e^{0.01}$ and $e^{-0.02}$ without a calculator.}
+
+\section{Half-life}
+
+\keyidea{A quantity that loses a fixed fraction in each unit of time is halved again and again after equal times.}
+
+A radioactive atom has no memory. Whether it is old or young, the chance that it decays in the next hour is the same. So out of a large number of atoms, a fixed fraction decays in each hour, and the number falls exponentially.
+
+\begin{definition}{Half-life}
+The \term{half-life} $h$ is the time after which half of the quantity is left: $\;N=N_0\left(\frac12\right)^{t/h}$.
+\end{definition}
+
+\begin{example}{How old is the wood?}
+Living things take in a little radioactive carbon-14 from the air. When they die, no more comes in, and what they have decays with a half-life of 5,730 years. A wooden beam has 25\% of the carbon-14 of living wood. How old is it? What would be left after 20,000 years?
+
+\solution
+\step{Count the halvings} $25\%=\left(\frac12\right)^2$, so two half-lives have passed: 11,460 years.
+
+\step{Use the formula} $\left(\frac12\right)^{20000/5730}=0.5^{3.49}\approx0.089$. About 9\% would be left.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=94mm,height=50mm,xmin=0,xmax=5.4,ymin=0,ymax=1.15,xtick={1,2,3,4,5},xticklabels={$h$,$2h$,$3h$,$4h$,$5h$},ytick={0.25,0.5,1},yticklabels={$\frac14$,$\frac12$,1},xlabel={$t$},ylabel={part left}]
+\addplot[main,domain=0:5.2]{0.5^x};\foreach\k in{1,2}{\edef\t{\noexpand\draw[helper](axis cs:\k,0)--(axis cs:\k,{0.5^\k})--(axis cs:0,{0.5^\k});}\t}
+\addplot[only marks,mark=*,mbblue]coordinates{(0,1)(1,0.5)(2,0.25)(3,0.125)(4,0.0625)};
+\end{axis}
+\end{tikzpicture}
+\caption{After each half-life, half of what was there is left. In this model the quantity never reaches zero.}
+\end{figure}
+
+Many drugs leave the blood in the same way. So does the difference between the temperature of your coffee and that of the room, to a good approximation. The coffee cools fast while it is hot and slowly near the end.
+
+\quickq{A drug has a half-life of 6 hours. What part of a dose is left after a day?}
+
+\section{Comparing linear and exponential growth}
+
+\keyidea{Look at equal steps in $x$. Constant differences mean a line, and constant ratios mean an exponential. In the long run the exponential beats every polynomial.}
+
+\begin{example}{Which kind is it?}
+Decide whether each table can be linear or exponential, and find a formula.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{\qquad\qquad}lrrrr@{}}\toprule
+$x$ & 0 & 2 & 4 & 6 & $x$ & 0 & 2 & 4 & 6\\
+$f(x)$ & 5 & 11 & 17 & 23 & $g(x)$ & 400 & 200 & 100 & 50\\\bottomrule
+\end{tabular}
+\end{center}
+
+\solution
+\step{Differences of $f$} 6, 6, 6 for steps of 2. So $f$ is linear with slope 3: $f(x)=5+3x$.
+
+\step{Ratios of $g$} $\frac12,\frac12,\frac12$ for steps of 2. So $g$ is exponential with half-life 2: $g(x)=400\cdot\left(\frac12\right)^{x/2}$.
+\end{example}
+
+How large does an exponential get compared with a power? Put $2^x$ against $x^{10}$. At $x=10$ it is 1,024 against ten billion. The power is far ahead, and it stays so for a long time. But each step multiplies $2^x$ by 2, while $x^{10}$ is multiplied by $\left(1+\frac1x\right)^{10}$, and this factor comes closer and closer to 1. At $x=59$ the exponential overtakes, and at $x=100$ it is ten billion times as large.
+
+\begin{property}{Exponential beats power}
+For every $b>1$ and every power $x^n$, $b^x$ is larger than $x^n$ for all $x$ from some point on.
+\end{property}
+
+This matters in computing. A method whose time grows like $n^3$ is usable for large problems. If the time grows like $2^n$, a computer that is twice as fast only manages a problem that is one step larger.
+
+In reality no growth stays exponential. The pond is full, the food runs out, or everybody has already heard the rumor. The curve then bends and levels off. Volume~12 has equations for that. An exponential function is a good description of the beginning.
+
+\quickq{The values 3, 6, 11, 18 belong to $x=0,1,2,3$. Linear, exponential or neither?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+exponential function & $y=a\,b^x$. Every step to the right multiplies by $b$.\\[2pt]
+percent as a factor & $+p\%$ means times $1+\frac p{100}$.\\[2pt]
+doubling and half-life & $a\cdot2^{t/d}$ and $a\cdot\left(\frac12\right)^{t/h}$.\\[2pt]
+compound interest & $A=P\left(1+\frac rn\right)^{nt}$, and $P\,e^{rt}$ if it is added at every moment.\\[2pt]
+the number $e$ & What $\left(1+\frac1n\right)^n$ comes close to, $2.71828\ldots$ For small $x$, $e^x\approx1+x$.\\[2pt]
+linear or exponential & Equal differences, or equal ratios. The exponential wins in the end.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Give the initial value, the growth factor, and the change in percent for one step.
+\begin{rowparts}\item $300\cdot1.08^t$ \item $50\cdot0.6^t$ \item $7\cdot2^t$ \item $1{,}000\cdot0.995^t$\end{rowparts}\end{problem}
+
+\begin{problem}Solve by writing both sides with the same base.
+\begin{rowparts}\item $3^x=81$ \item $2^{x-1}=\frac18$ \item $4^x=32$ \item $9^x=27^{x-1}$\end{rowparts}\end{problem}
+
+\begin{problem}Sketch $y=2^x$, $y=2^x-3$, $y=-2^x$ and $y=2^{-x}$. Give the range and the asymptote of each.\end{problem}
+
+\begin{problem}Find $y=a\cdot b^x$ through
+\begin{rowparts}\item $(0,5)$ and $(1,15)$ \item $(1,20)$ and $(3,5)$, with $b>0$\end{rowparts}\end{problem}
+
+\begin{problem}How much do 2,000 dollars grow to in 10 years at 4\%, if the interest is added yearly? And if it is added at every moment?\end{problem}
+
+\begin{problem}A substance has a half-life of 8 days. What part is left after 8, 24 and 40 days? After how many days are less than 1\% left?\end{problem}
+
+\begin{problem}The values belong to $x=0,1,2,3$. Linear, exponential or neither? Give a formula where you can.
+\begin{rowparts}\item 4, 7, 10, 13 \item 4, 6, 9, 13.5 \item 1, 4, 9, 16\end{rowparts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}A sheet of paper is 0.1~mm thick. You fold it in half again and again. How thick is it after 10 folds? After how many folds would it reach the Moon, 384,000~km away?\end{problem}
+
+\begin{problem}A new car costs 24,000 dollars and loses 15\% of its value each year.
+\begin{parts}\item What is it worth after 5 years? \item In which year does its value fall below half? \item A friend says: ``15\% a year, so after 7 years it is worth nothing.'' What do you answer?\end{parts}\end{problem}
+
+\begin{problem}The number of cases of a disease grew from 200 to 1,600 in 12 days, exponentially. Find the doubling time, the daily growth in percent, and the number after another 8 days if nothing changes.\end{problem}
+
+\begin{problem}Prices rise by 2.5\% each year. What will something cost in 20 years that costs 100 dollars today? What will 100 dollars in cash buy then, in today's prices?\end{problem}
+
+\begin{problem}A patient takes 400~mg of a drug every 8 hours, and its half-life is 8 hours. How much is in the body right after the 1st, 2nd, 3rd and 4th dose? What does the amount seem to settle at? Explain this number.\end{problem}
+
+\begin{problem}Coffee at $85\dg$C stands in a room at $20\dg$C. After 10 minutes it has $60\dg$C. Assume that the difference to the room falls exponentially. Find the temperature after 20 and after 30 minutes.\end{problem}
+
+\begin{problem}A bank offers 6\% with interest added once a year. Another offers 5.9\% with interest added monthly. Which is better for you?\end{problem}
+
+\begin{problem}Light loses 20\% of its strength in every meter of a certain lake. How strong is it at 5~m and at 12~m, compared with the surface? At what whole number of meters is less than 1\% left?\end{problem}
+
+\begin{problem}Solve. \emph{Hint}: let $u=2^x$ or $u=3^x$.
+\begin{rowparts}\item $4^x-6\cdot2^x+8=0$ \item $3^x+3^{2-x}=10$\end{rowparts}\end{problem}
+
+\begin{problem}Rice is laid on a chessboard: 1 grain on the first square, 2 on the second, 4 on the third, and so on. Which square is the first with more than a million grains? How does the number on one square compare with all the squares before it together?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Fill in a table of $\left(1+\frac1n\right)^n$ for $n=1,2,5,10,100,1{,}000$ and of $\left(1-\frac1n\right)^n$ for the same $n$.
+\begin{parts}\item What does the second one come close to? Compare it with $\frac1e$. \item A machine in a game pays out with the chance $\frac1{100}$ on each try. What is the chance that you win nothing in 100 tries? \item Most people guess that after 100 tries you are almost sure to have won. What is true?\end{parts}\end{problem}
+
+\begin{problem}You can choose between two jobs for a month of 30 days. The first pays 100,000 dollars. The second pays 1 cent on the first day, 2 cents on the second, 4 on the third, and so on.
+\begin{parts}\item Which pays more? By how much? \item On which day does the second job catch up in total? \item How does the answer change if the month has only 23 days?\end{parts}\end{problem}
+
+\begin{problem}Compare $x^2$ and $2^x$.
+\begin{parts}\item Where are they equal, for positive whole numbers $x$? \item Make a sketch for $-2\le x\le5$. How many solutions does $x^2=2^x$ have altogether? \item Find the third one to two decimals by trying.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Without a calculator, decide which is larger.
+\begin{rowparts}\item $2^{100}$ or $10^{30}$ \item $3^{200}$ or $2^{300}$ \item $2^{35}$ or $5^{15}$\end{rowparts}\end{starproblem}
+
+\begin{starproblem}Let $c(x)=\frac{e^x+e^{-x}}2$ and $s(x)=\frac{e^x-e^{-x}}2$. Show that $c$ is even, $s$ is odd, $c(x)^2-s(x)^2=1$ and $c(2x)=c(x)^2+s(x)^2$. (These functions are called the hyperbolic cosine and sine. A hanging chain has the shape of $c$.)\end{starproblem}
+
+\begin{starproblem}A function $f$ is not zero everywhere and satisfies $f(x+y)=f(x)\cdot f(y)$ for all real $x$ and $y$. Show that $f(0)=1$, that $f(x)>0$ for all $x$, and that $f(r)=f(1)^r$ for every rational number $r$.\end{starproblem}
+
+\begin{starproblem}You borrow 10,000 dollars at 1\% interest a month and pay back 200 dollars at the end of each month. Let $D_n$ be the debt after $n$ months.
+\begin{parts}\item Show that $D_{n+1}=1.01D_n-200$. \item Which debt would stay the same forever? Show that the difference between $D_n$ and this number grows exponentially, and find a formula for $D_n$. \item After how many months is the debt paid? How much have you paid in all?\end{parts}\end{starproblem}
+
+\begin{starproblem}Show that $\left(1+\frac1n\right)^n$ is larger than 2 for $n\ge2$ and smaller than 3 for every $n$. \emph{Hint}: multiply out. You can choose $k$ of the $n$ brackets in $\dfrac{n(n-1)\cdots(n-k+1)}{1\cdot2\cdots k}$ ways (Volume~6 explains this). Show that the terms with $\left(\frac1n\right)^k$ together are at most $\dfrac1{2^{k-1}}$.\end{starproblem}
+\countproblems

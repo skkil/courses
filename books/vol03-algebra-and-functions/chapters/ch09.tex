@@ -1,0 +1,313 @@
+\chapter{Systems and First Matrices}
+
+\begin{opening}
+Three fruit baskets with known contents have three known prices. Can you always find the price of each kind of fruit?
+\end{opening}
+
+\bigpicture
+
+Usually yes. Three baskets give three equations, and three equations are enough for three unknowns, if each of them tells you something new. But suppose that the third basket holds exactly what the first two hold together. Then its price is no news, and infinitely many prices fit. Or its price is \emph{not} the sum of the other two, and then no prices fit at all.
+
+The method for finding out is about 2,000 years old, and computers still use it for systems with millions of unknowns. You subtract equations from each other until one unknown after another disappears. When you do this, you notice that the letters $x$, $y$, $z$ do nothing. All the work happens in the table of numbers. Such a table is a \emph{matrix}. A matrix is also a machine: it turns one list of numbers into another, and two machines can be connected, as in Chapter~1.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=5mm and 9mm,mapbox/.append style={minimum height=15mm}]
+\node[mapbox](a){$\begin{aligned}2x+y+z&=10\\x+2y+z&=9\\x+y+3z&=11\end{aligned}$};
+\node[mapbox,right=of a](b){$\left[\begin{array}{ccc|c}2&1&1&10\\1&2&1&9\\1&1&3&11\end{array}\right]$};
+\node[mapbox,right=of b](c){$\left[\begin{array}{ccc|c}1&2&1&9\\0&-3&-1&-8\\0&0&7&14\end{array}\right]$};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);
+\node[anchor=north,font=\small]at(a.south){three baskets};\node[anchor=north,font=\small]at(b.south){only the numbers};\node[anchor=north,font=\small]at(c.south){$z=2$, then $y$, then $x$};
+\end{tikzpicture}
+\caption{The plan of the chapter. The prices are $x=3$, $y=2$ and $z=2$ for one apple, one pear and one mango.}\label{fig:39plan}
+\end{figure}
+
+\section{Three unknowns}
+
+\keyidea{A linear equation with three unknowns is a plane in space. Three planes usually meet in one point, but they can also share a line or have nothing in common.}
+
+An equation such as $2x+y+z=10$ has infinitely many solutions $(x,y,z)$. As points in space they form a plane, just as the solutions of $2x+y=10$ form a line in the plane. A solution of the whole system is a point that lies on all three planes.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\begin{scope}[x={(0.9cm,-0.25cm)},y={(0.75cm,0.45cm)},z={(0cm,1cm)}]
+\draw[shape fill,fill opacity=0.6](-1.3,-1.3,0)--(1.3,-1.3,0)--(1.3,1.3,0)--(-1.3,1.3,0)--cycle;\draw[shape two,fill opacity=0.45](0,-1.3,-1.3)--(0,1.3,-1.3)--(0,1.3,1.3)--(0,-1.3,1.3)--cycle;\draw[shape fill,fill opacity=0.45](-1.3,0,-1.3)--(1.3,0,-1.3)--(1.3,0,1.3)--(-1.3,0,1.3)--cycle;\fill[mbblue](0,0,0)circle(2.4pt);\end{scope}
+\node at(0,-2.3){one point};
+\begin{scope}[xshift=52mm]\draw[main](-1.6,-0.9)--(1.6,0.9)(-1.6,0.9)--(1.6,-0.9)(0,-1.5)--(0,1.5);\fill[mbblue](0,0)circle(2.4pt);\node at(0,-2.3){a common line};\end{scope}
+\begin{scope}[xshift=102mm]\draw[main](-1.8,-0.8)--(1.8,-0.8)(-1.6,-1.4)--(0.45,1.6)(1.6,-1.4)--(-0.45,1.6);\node at(0,-2.3){no common point};\end{scope}
+\end{tikzpicture}
+\caption{Three planes. In the second and third picture you look along the planes, so that each of them appears as a line. In the third, any two planes meet, but never all three.}\label{fig:39planes}
+\end{figure}
+
+\begin{definition}{Linear system}\index{linear system}
+A \term[system of linear equations]{linear system} is a set of equations of the form $a_1x_1+a_2x_2+\cdots+a_nx_n=b$ with the same unknowns. A \emph{solution} is a list of numbers that satisfies all of them.
+\end{definition}
+
+\begin{theorem}{Number of solutions}
+A linear system has no solution, exactly one solution, or infinitely many.
+\end{theorem}
+\begin{proof}
+Suppose that there are two different solutions. Then every point on the straight line through them is a solution too. Two solutions $u$ and $v$ of $a_1x_1+\cdots+a_nx_n=b$ both give the value $b$, and $u+t(v-u)$ then gives $b+t(b-b)=b$ for every number $t$. So as soon as there are two, there are infinitely many.
+\end{proof}
+
+If there are fewer equations than unknowns, you can't get exactly one solution. Two planes never meet in a single point.
+
+\quickq{Give an obvious solution of $x+y+z=3$, $x-y=0$, $y-z=0$.}
+
+\section{Elimination step by step}
+
+\keyidea{Use one equation to remove an unknown from the others. Repeat until the last equation has only one unknown, and then go back up.}
+
+Three operations don't change the solutions of a system: exchanging two equations, multiplying an equation by a number that isn't 0, and adding a multiple of one equation to another. Each can be undone, so nothing is lost or gained.
+
+\begin{example}{The baskets}\label{ex:39basket}
+Solve the system in Figure~\ref{fig:39plan}.
+
+\solution
+\step{Put a convenient equation first} Exchange the first two:
+\[x+2y+z=9,\qquad2x+y+z=10,\qquad x+y+3z=11.\]
+
+\step{Remove $x$ below} Subtract twice the first equation from the second, and the first from the third:
+\[x+2y+z=9,\qquad-3y-z=-8,\qquad-y+2z=2.\]
+
+\step{Remove $y$ from the third} Multiply it by 3 and subtract the second. $-3y+6z=6$ minus $-3y-z=-8$ gives $7z=14$.
+
+\step{Go back up} $z=2$. Then $-y+4=2$, so $y=2$. Then $x+4+2=9$, so $x=3$.
+
+\checkit $2\cdot3+2+2=10$, $\;3+4+2=9$, $\;3+2+6=11$.
+\end{example}
+
+This is \term{Gaussian elimination}. (It is described in a Chinese book, the \emph{Nine Chapters on the Mathematical Art}, long before Gauss.) What you see at the end tells you which of the three cases you are in:
+
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item Every unknown is fixed in turn: exactly one solution.
+\item An equation like $0=5$ appears: no solution.
+\item No contradiction appears, but fewer equations than unknowns are left (equations $0=0$ don't count): infinitely many solutions.
+\end{itemize}
+
+\begin{example}{A basket that says nothing new}
+Solve $x+y+z=6$, $\;x+2y+3z=14$, $\;2x+3y+4z=20$.
+
+\solution
+\step{Remove $x$} The second minus the first: $y+2z=8$. The third minus twice the first: $y+2z=8$.
+
+\step{Subtract these two} $0=0$. The third equation was the sum of the first two.
+
+\step{Describe all solutions} Choose $z=t$ freely. Then $y=8-2t$ and $x=6-(8-2t)-t=t-2$. All solutions are $(t-2,\ 8-2t,\ t)$, a line in space. As prices, only those with $2\le t\le4$ make sense.
+
+\checkit $t=3$ gives $(1,2,3)$: $1+2+3=6$, $1+4+9=14$, $2+6+12=20$.
+\end{example}
+
+\quickq{What happens in the last example if the third basket costs 21 and not 20?}
+
+\section{Matrices as tables}
+
+\keyidea{A matrix is a rectangular table of numbers. You can add tables of the same size and multiply a table by a number.}
+
+\begin{definition}{Matrix}
+An $m\times n$ \term{matrix} is a table of numbers with $m$ rows and $n$ columns. The number in row $i$ and column $j$ of the matrix $A$ is written $a_{ij}$. A matrix with a single column is a \term[vector]{column vector}.
+\end{definition}
+
+First the row, then the column, always. Two matrices are added entry by entry, and $kA$ multiplies every entry by $k$. If $A$ holds the sales of two shops (rows) for three products (columns) in January and $B$ those in February, then $A+B$ holds the sales of both months, and $1.1A$ is January with 10\% more of everything:
+\[A=\begin{bmatrix}20&15&8\\12&18&10\end{bmatrix},\qquad B=\begin{bmatrix}24&10&6\\14&20&9\end{bmatrix},\qquad A+B=\begin{bmatrix}44&25&14\\26&38&19\end{bmatrix}.\]
+
+To solve a system you only need the table of its coefficients, with the right sides added as an extra column. This is the \term{augmented matrix}. The elimination in Example~\ref{ex:39basket} then looks like this, and it is what a computer does:
+\[\left[\begin{array}{ccc|c}1&2&1&9\\2&1&1&10\\1&1&3&11\end{array}\right]\ \longrightarrow\ \left[\begin{array}{ccc|c}1&2&1&9\\0&-3&-1&-8\\0&-1&2&2\end{array}\right]\ \longrightarrow\ \left[\begin{array}{ccc|c}1&2&1&9\\0&-3&-1&-8\\0&0&7&14\end{array}\right].\]
+The zeros in the lower left corner form a staircase. When you have the staircase, you can go back up.
+
+\quickq{What is $a_{21}$ of the matrix $A$ above, and what does it say?}
+
+\section{Multiplying matrices}
+
+\keyidea{Row times column: multiply matching entries and add. The product $AB$ does what $B$ does and then what $A$ does.}
+
+What did each shop earn in January, if the products cost 5, 3 and 10 dollars? For the first shop, $20\cdot5+15\cdot3+8\cdot10=225$. You run along a row of $A$ and down the column of prices, multiply the partners, and add:
+\[\begin{bmatrix}20&15&8\\12&18&10\end{bmatrix}\begin{bmatrix}5\\3\\10\end{bmatrix}=\begin{bmatrix}225\\214\end{bmatrix}.\]
+
+\begin{definition}{Matrix product}
+Let $A$ be $m\times n$ and $B$ be $n\times p$. The \term[matrix product]{product} $AB$ is the $m\times p$ matrix whose entry in row $i$ and column $j$ is
+\[a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj},\]
+row $i$ of $A$ times column $j$ of $B$. The number of columns of $A$ must be equal to the number of rows of $B$.
+\end{definition}
+
+\begin{example}{Two products}
+Let $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ and $B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$. Find $AB$ and $BA$.
+
+\solution
+\step{Rows of $A$, columns of $B$} $AB=\begin{bmatrix}1\cdot0+2\cdot1&1\cdot1+2\cdot0\\3\cdot0+4\cdot1&3\cdot1+4\cdot0\end{bmatrix}=\begin{bmatrix}2&1\\4&3\end{bmatrix}$.
+
+\step{Rows of $B$, columns of $A$} $BA=\begin{bmatrix}3&4\\1&2\end{bmatrix}$.
+
+\step{Compare} They are different. $B$ on the right exchanges the columns of $A$, and on the left it exchanges the rows.
+\end{example}
+
+A $2\times2$ matrix is a machine that turns a point into another point. Write the point $(x,y)$ as a column and multiply:
+\[\begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}-y\\x\end{bmatrix}.\]
+This matrix sends $(x,y)$ to $(-y,x)$, which is a quarter turn to the left about the origin. (Compare with $i\cdot(x+yi)=-y+xi$ in Chapter~3.) The product $AB$ is the machine that first does $B$ and then $A$, since $(AB)v=A(Bv)$ for every column $v$. So the order matters. Turning and then stretching sideways isn't the same as stretching sideways and then turning.
+
+\begin{property}{Rules}
+If the sizes fit, $(AB)C=A(BC)$ and $A(B+C)=AB+AC$. The \term{identity matrix} $I=\begin{bmatrix}1&0\\0&1\end{bmatrix}$ satisfies $AI=IA=A$. In general $AB\ne BA$.
+\end{property}
+
+\begin{mistake}
+You can't multiply matrices entry by entry. And $AB=0$ is possible with neither $A$ nor $B$ equal to 0, for example $\begin{bmatrix}0&1\\0&0\end{bmatrix}\begin{bmatrix}0&1\\0&0\end{bmatrix}$. So you may not cancel a matrix from both sides without thinking.
+\end{mistake}
+
+\quickq{Calculate $\begin{bmatrix}2&1\\0&3\end{bmatrix}\begin{bmatrix}4\\5\end{bmatrix}$.}
+
+\section{The inverse and the determinant of a 2 by 2 matrix}
+
+\keyidea{One number, $ad-bc$, tells you whether a $2\times2$ matrix can be undone. If it isn't zero, there is a formula for the inverse.}
+
+With matrices, the system $2x+y=11$, $5x+3y=29$ is a single equation $Ax=b$, where $x$ and $b$ now stand for whole columns:
+\[\begin{bmatrix}2&1\\5&3\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}11\\29\end{bmatrix}.\]
+With numbers you would divide by $A$. For matrices you multiply by the inverse, the machine that undoes $A$.
+
+\begin{theorem}{Inverse of a 2 by 2 matrix}\index{inverse matrix}\index{determinant}
+The \emph{determinant} of $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$ is $\det A=ad-bc$. If $\det A\ne0$, then
+\[A^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}\qquad\text{satisfies}\qquad A^{-1}A=AA^{-1}=I.\]
+If $\det A=0$, there is no inverse.
+\end{theorem}
+
+You can check the formula by multiplying. In words: exchange $a$ and $d$, change the signs of $b$ and $c$, and divide by the determinant.
+
+\begin{example}{Solving with the inverse}
+Solve $2x+y=11$, $5x+3y=29$.
+
+\solution
+\step{Determinant} $2\cdot3-1\cdot5=1$.
+
+\step{Inverse} $A^{-1}=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}$.
+
+\step{Multiply from the left} $\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}\begin{bmatrix}11\\29\end{bmatrix}=\begin{bmatrix}4\\3\end{bmatrix}$.
+
+\checkit $8+3=11$ and $20+9=29$.
+\end{example}
+
+The matrix sends the unit square to a parallelogram whose sides are the columns of $A$, and $|ad-bc|$ is the area of this parallelogram. Every other area is multiplied by the same number. If it is 0, both columns lie on one line and the whole plane is squeezed onto it. Then many points go to the same place, and nobody can undo that. For the system it means that the two lines are parallel or the same.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbsquare,width=52mm,xmin=-0.5,xmax=4.6,ymin=-0.5,ymax=3.7,xtick={1,2,3,4},ytick={1,2,3}]
+\addplot[shape fill]coordinates{(0,0)(1,0)(1,1)(0,1)}--cycle;\node[font=\small]at(axis cs:0.5,0.5){1};\end{axis}
+\draw[maparrow](4.6,1.6)--(6.6,1.6)node[midway,above,font=\small]{$\begin{bmatrix}3&1\\1&2\end{bmatrix}$};
+\begin{axis}[mbsquare,xshift=74mm,width=52mm,xmin=-0.5,xmax=4.6,ymin=-0.5,ymax=3.7,xtick={1,2,3,4},ytick={1,2,3}]
+\addplot[shape two]coordinates{(0,0)(3,1)(4,3)(1,2)}--cycle;\node[font=\small]at(axis cs:2,1.5){area 5};\end{axis}
+\end{tikzpicture}
+\caption{The columns $(3,1)$ and $(1,2)$ are the images of $(1,0)$ and $(0,1)$. The determinant is $3\cdot2-1\cdot1=5$.}\label{fig:39det}
+\end{figure}
+
+For larger matrices there are inverses and determinants too, but elimination is usually the faster way to solve a system. Volume~11 has the full story.
+
+\quickq{For which $k$ does $\begin{bmatrix}2&k\\3&6\end{bmatrix}$ have no inverse?}
+
+\section{Networks and mixtures}
+
+\keyidea{Whatever flows in must flow out, and every ingredient must be accounted for. Each such balance gives one linear equation.}
+
+\begin{example}{Traffic}
+Three one-way streets form a triangle $ABC$. In an hour, 300 cars enter at $A$, 200 enter at $B$ and 500 leave at $C$. Let $x$, $y$ and $z$ be the numbers of cars on the streets from $A$ to $B$, from $B$ to $C$ and from $C$ to $A$. What can be said?
+
+\solution
+\step{Balance at every crossing} In equals out. At $A$: $300+z=x$. At $B$: $200+x=y$. At $C$: $y=500+z$.
+
+\step{Solve} $x=300+z$ and $y=500+z$. The third equation says the same as the second, once the first is used.
+
+\step{Read it} There are infinitely many solutions, with $z\ge0$ free. Cars may drive around the triangle as often as they like. One more count, on any of the three streets, fixes everything. If $z=50$, then $x=350$ and $y=550$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,every node/.style={font=\small}]
+\node[circle,draw=mbblue,thick](A)at(0,0){$A$};\node[circle,draw=mbblue,thick](B)at(4,0){$B$};\node[circle,draw=mbblue,thick](C)at(2,2.2){$C$};
+\draw[maparrow](A)--(B)node[midway,below]{$x$};\draw[maparrow](B)--(C)node[midway,right=1mm]{$y$};\draw[maparrow](C)--(A)node[midway,left=1mm]{$z$};
+\draw[maparrow](-1.8,0)--(A)node[at start,left]{300};\draw[maparrow](5.8,0)--(B)node[at start,right]{200};\draw[maparrow](C)--(4,2.2)node[at end,right]{500};
+\end{tikzpicture}
+\caption{Cars per hour. In every circle, as many arrive as leave.}
+\end{figure}
+
+A matrix can also describe steps in time. Suppose that every year 10\% of the city people move to the country and 20\% of the country people move to the city. With $c$ people in the city and $r$ in the country, next year
+\[\begin{bmatrix}c'\\r'\end{bmatrix}=\begin{bmatrix}0.9&0.2\\0.1&0.8\end{bmatrix}\begin{bmatrix}c\\r\end{bmatrix}.\]
+After two years, multiply by the matrix twice, and after ten years by its tenth power. From 300 and 300 thousand people you get 330 and 270, then 351 and 249, and later the numbers settle at 400 and 200. At that point 40 thousand move in each direction. Search engines rank pages with the same idea, with the whole web in place of two regions.
+
+\quickq{In the last example, check that 400 and 200 don't change from one year to the next.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+linear system & None, one or infinitely many solutions. Three unknowns: planes in space.\\[2pt]
+elimination & Remove one unknown after another, then go back up. $0=5$ means no solution.\\[2pt]
+matrix & A table with rows and columns, $a_{ij}$ in row $i$ and column $j$.\\[2pt]
+product & Row times column. $AB$ means first $B$, then $A$, and usually $AB\ne BA$.\\[2pt]
+determinant & $ad-bc$, the area factor. Not zero: the matrix can be undone.\\[2pt]
+inverse & $A^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$, and $Ax=b$ has the solution $x=A^{-1}b$.\\[2pt]
+balances & In equals out, once for every node or ingredient.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Solve by going back up: $x+2y-z=3$, $\;y+z=5$, $\;2z=4$.\end{problem}
+
+\begin{problem}Solve by elimination.
+\begin{parts}\item $x+y+z=6$, $\;x-y+z=2$, $\;2x+y-z=1$ \item $x+y=5$, $\;y+z=7$, $\;x+z=6$\end{parts}\end{problem}
+
+\begin{problem}How many solutions are there? Give all of them.
+\begin{parts}\item $x-2y=3$, $\;2x-4y=6$ \item $x-2y=3$, $\;2x-4y=5$ \item $x+y+z=1$, $\;x+y-z=3$\end{parts}\end{problem}
+
+\begin{problem}Let $A=\begin{bmatrix}1&-2\\3&0\end{bmatrix}$ and $B=\begin{bmatrix}4&1\\-1&2\end{bmatrix}$. Calculate $A+B$, $2A-B$, $AB$ and $BA$.\end{problem}
+
+\begin{problem}Which products exist, and of what size are they, if $A$ is $2\times3$, $B$ is $3\times3$ and $C$ is $3\times2$: $\ AB$, $BA$, $AC$, $CA$, $BC$, $A^2$?\end{problem}
+
+\begin{problem}Find the determinant and, if it exists, the inverse.
+\begin{rowparts}\item $\begin{bmatrix}3&5\\1&2\end{bmatrix}$ \item $\begin{bmatrix}4&6\\2&3\end{bmatrix}$ \item $\begin{bmatrix}0&2\\-1&0\end{bmatrix}$\end{rowparts}\end{problem}
+
+\begin{problem}What does the matrix do to the point $(x,y)$? Describe it in words.
+\begin{rowparts}\item $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ \item $\begin{bmatrix}2&0\\0&2\end{bmatrix}$ \item $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ \item $\begin{bmatrix}1&0\\0&0\end{bmatrix}$\end{rowparts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Find the parabola $y=ax^2+bx+c$ through $(1,0)$, $(2,3)$ and $(-1,6)$ by solving a system.\end{problem}
+
+\begin{problem}In a box there are 30 coins of 5, 10 and 25 cents, worth 4 dollars together. There are twice as many 10-cent coins as 5-cent coins. How many are there of each?\end{problem}
+
+\begin{problem}Use the inverse matrix to solve $3x+4y=10$, $\;2x+3y=7$, and then the same system with the right sides 1 and 0.\end{problem}
+
+\begin{problem}For which $a$ does the system $x+ay=1$, $\;ax+4y=2$ have exactly one solution, no solution, or infinitely many?\end{problem}
+
+\begin{problem}A nut seller has almonds for 12 dollars a kilogram, peanuts for 4 and raisins for 6. She wants 20~kg of a mixture for 6.50 dollars a kilogram, with twice as many peanuts as raisins. How much of each should she take?\end{problem}
+
+\begin{problem}A bakery makes bread and cake. A bread needs 500~g of flour, 10~g of sugar and no eggs. A cake needs 300~g of flour, 200~g of sugar and 4 eggs.
+\begin{parts}\item Write this as a matrix, with one column for each product. \item Use it to find what is needed for 40 breads and 15 cakes. \item Flour costs 1 dollar, sugar 1.50 dollars per kilogram, and an egg 0.30. Find the cost of one bread and one cake by a matrix product.\end{parts}\end{problem}
+
+\begin{problem}Let $R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ and $S=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$. Calculate $R^2$, $R^4$, $S^2$, $RS$ and $SR$. Say what each of them does to a figure in the plane.\end{problem}
+
+\begin{problem}Balance the chemical reaction $x\,\mathrm{C_3H_8}+y\,\mathrm{O_2}\to z\,\mathrm{CO_2}+w\,\mathrm{H_2O}$ (propane burns). Write one equation for each element and find the smallest positive whole numbers.\end{problem}
+
+\begin{problem}In the example of city and country, start with 100 thousand people in the city and 500 thousand in the country. Calculate the numbers after 1, 2 and 3 years. Where do they seem to go?\end{problem}
+
+\begin{problem}Four airports $A$, $B$, $C$ and $D$ have direct flights $A\to B$, $B\to C$, $C\to A$, $C\to D$ and $D\to A$. Write a $4\times4$ matrix $M$ with a 1 in row $i$ and column $j$ if there is a flight from $i$ to $j$, and 0 otherwise. Calculate $M^2$. What does the entry in row $B$ and column $A$ of $M^2$ count?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}In arithmetic, $(a+b)^2=a^2+2ab+b^2$. Is $(A+B)^2=A^2+2AB+B^2$ true for matrices? Multiply out carefully, and find an example where it fails. What is the correct formula? When does the old one hold?\end{problem}
+
+\begin{problem}Matrices of the form $\begin{bmatrix}a&-b\\b&a\end{bmatrix}$ behave just like complex numbers.
+\begin{parts}\item Multiply two of them and compare with $(a+bi)(c+di)$. \item Which matrix plays the role of $i$? Check that its square is $-I$. \item What is the determinant, in terms of $a+bi$? What does the inverse correspond to?\end{parts}\end{problem}
+
+\begin{problem}Build your own fruit baskets.
+\begin{parts}\item Invent three baskets with three kinds of fruit for which the prices can be found, and solve them. \item Change one basket so that there are infinitely many solutions, and then change its price so that there is none. \item A shop gives you 5 baskets with 3 kinds of fruit. What can happen now?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Solve $xy=6$, $\;yz=12$, $\;xz=8$ for positive $x,y,z$. Then explain how logarithms turn this into a linear system.\end{starproblem}
+
+\begin{starproblem}Show that $\det(AB)=\det A\cdot\det B$ for $2\times2$ matrices, and explain it with areas.\end{starproblem}
+
+\begin{starproblem}Let $F=\begin{bmatrix}1&1\\1&0\end{bmatrix}$. Calculate $F^2,F^3,F^4,F^5$. What numbers appear? Prove the pattern, and use determinants to show that three neighboring numbers in the list $1,1,2,3,5,8,\ldots$ always satisfy $a_{n+1}a_{n-1}-a_n^2=\pm1$.\end{starproblem}
+
+\begin{starproblem}Show that every $2\times2$ matrix satisfies $A^2-(a+d)A+(ad-bc)I=0$. Use this to calculate $A^5$ for $A=\begin{bmatrix}2&1\\1&1\end{bmatrix}$ without multiplying matrices.\end{starproblem}
+
+\begin{starproblem}Three pastures have grass of the same height, which grows at the same steady rate, and their areas are 4, 9 and 10 units. The first feeds 12 cows for 4 weeks, and the second feeds 17 cows for 9 weeks. How many cows does the third feed for 16 weeks? (Newton published a problem of this kind in 1707.)\end{starproblem}
+\countproblems

@@ -1,0 +1,309 @@
+\chapter{Logarithms}
+
+\begin{opening}
+Why is an earthquake of magnitude 7 not just a little worse than one of magnitude 6?
+\end{opening}
+
+\bigpicture
+
+Because the scale counts powers of ten. One step up on the magnitude scale means that the ground moves 10 times as much, and that about 32 times as much energy is set free. Two steps mean 100 times and 1,000 times. The magnitude is not the size of the shaking but its \emph{exponent}.
+
+A logarithm is an exponent. $\log_{10}1{,}000=3$ says nothing more than $10^3=1{,}000$. So this chapter contains no new kind of number. It looks at the exponential function from the other side. The exponential turns steps of the same length into multiplications, and the logarithm turns multiplications back into steps. Under a logarithm, products become sums, powers become products, and exponential curves become straight lines.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\draw[-latex](-0.6,1.5)--(11.6,1.5);\draw[-latex](-0.6,0)--(11.6,0);
+\foreach\i/\p in{0/1,1/10,2/100,3/{1{,}000},4/{10{,}000},5/{100{,}000}}{\draw(\i*2.1,1.42)--(\i*2.1,1.58);\node[anchor=south]at(\i*2.1,1.6){$\p$};\draw(\i*2.1,-0.08)--(\i*2.1,0.08);\node[anchor=north]at(\i*2.1,-0.12){\i};\draw[helper,-latex](\i*2.1,1.35)--(\i*2.1,0.2);}
+\node[anchor=west]at(11.7,1.5){$x$};\node[anchor=west]at(11.7,0){$\log_{10}x$};
+\node[mbblue]at(1.05,1.75)[anchor=south,font=\scriptsize]{$\times10$};\node[mbblue]at(1.05,0.05)[anchor=south,font=\scriptsize]{$+1$};
+\end{tikzpicture}
+\caption{The logarithm turns ``times 10'' into ``plus 1''.}\label{fig:37line}
+\end{figure}
+
+\section{The question a logarithm answers}
+
+\keyidea{$\log_bx$ is the exponent that you must put on $b$ to get $x$.}
+
+\begin{definition}{Logarithm}
+Let $b>0$ and $b\ne1$. For $x>0$, the \term{logarithm} of $x$ to the base $b$ is the number $y$ with $b^y=x$:
+\[y=\log_bx\qquad\text{means}\qquad b^y=x.\]
+\end{definition}
+
+So $\log_28=3$, because $2^3=8$. And $\log_2\frac14=-2$, $\log_93=\frac12$ and $\log_b1=0$ for every base. When you are stuck, say it as a question: ``9 to \emph{what} power is 3?''
+
+The logarithm is the inverse function of $b^x$. Doing one after the other gives back what you had:
+\[\log_b(b^x)=x\qquad\text{and}\qquad b^{\log_bx}=x.\]
+Its domain is $(0,\infty)$, since $b^y$ is never zero or negative. Its graph is the graph of $b^x$ reflected in the line $y=x$. For $b>1$ it climbs without limit, but slower and slower. To get from 1 to 2 with $\log_{10}$ you go from 10 to 100, and to get to 9 you need a billion.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbsquare,width=86mm,xmin=-3.2,xmax=7.2,ymin=-3.2,ymax=5.6,xtick={-2,1,2,4,6},ytick={-2,1,2,4},samples=100]
+\addplot[main,domain=-3.1:2.42]{2^x};\addplot[other,domain=-3.1:2.8]({2^x},{x});\addplot[helper,domain=-3.1:5.3]{x};
+\addplot[only marks,mark=*,mbblue]coordinates{(2,4)(4,2)(0,1)(1,0)};
+\node[font=\small,anchor=east]at(axis cs:2,4.7){$2^x$};\node[font=\small,anchor=north]at(axis cs:6.2,2.45){$\log_2x$};\node[font=\small,anchor=west]at(axis cs:5,4.8){$y=x$};
+\end{axis}
+\end{tikzpicture}
+\caption{$\log_2x$ and $2^x$ undo each other.}
+\end{figure}
+
+Three bases have names of their own. Base 10 gives the \term{common logarithm}, written $\log$ or $\lg$. Base $e$ gives the \term{natural logarithm}, written $\ln$. Base 2 is used in computing. (In higher mathematics $\log$ usually means $\ln$. In this volume we write the base, or $\ln$ for the base $e$. Where any base will do, we write just $\log$.)
+
+\quickq{Find $\log_381$, $\log_{10}0.001$ and $\ln e^5$.}
+
+\section{Laws of logarithms}
+
+\keyidea{Logarithms turn products into sums, quotients into differences, and exponents into factors.}
+
+\begin{law}{Logarithm laws}\index{logarithm laws}
+For $x,y>0$ and any real $r$:
+\[\log_b(xy)=\log_bx+\log_by,\qquad\log_b\frac xy=\log_bx-\log_by,\qquad\log_b(x^r)=r\log_bx.\]
+\end{law}
+\begin{proof}
+Let $x=b^m$ and $y=b^n$, so $m=\log_bx$ and $n=\log_by$. Then $xy=b^mb^n=b^{m+n}$, and the exponent of this product is $m+n$. That is the first law. In the same way $\frac xy=b^{m-n}$ and $x^r=b^{mr}$.
+\end{proof}
+
+They are the rules for exponents, read from the other side. For 350 years they were also how people calculated. To multiply two long numbers, you looked up their logarithms in a table, added them, and looked up the result backward. Laplace is reported to have said that logarithms, by shortening the work, doubled the life of the astronomer.
+
+\begin{example}{Taking apart and putting together}
+(a) Expand $\log_2\dfrac{8x^3}{\sqrt y}$. (b) Write $2\ln x-\ln(x+1)$ as one logarithm. (c) Given $\log_{10}2\approx0.301$, find $\log_{10}5$ and $\log_{10}80$.
+
+\solution
+\step{(a) Factor by factor} $\log_28+\log_2x^3-\log_2y^{1/2}=3+3\log_2x-\frac12\log_2y$.
+
+\step{(b) Exponents first} $\ln x^2-\ln(x+1)=\ln\dfrac{x^2}{x+1}$.
+
+\step{(c) Use $5=\frac{10}2$ and $80=8\cdot10$} $\log_{10}5\approx1-0.301=0.699$ and $\log_{10}80\approx3\cdot0.301+1=1.903$.
+\end{example}
+
+\begin{mistake}
+$\log(x+y)$ is not $\log x+\log y$, and there is no rule for it at all. Also, $(\log x)^2$ is not $\log x^2$. In the first the logarithm is squared, in the second the $x$.
+\end{mistake}
+
+\quickq{Write $\log_{10}4+\log_{10}25$ as a single number.}
+
+\section{Changing base}
+
+\keyidea{All logarithms are proportional to each other. To change the base, divide: $\log_bx=\dfrac{\ln x}{\ln b}$.}
+
+Calculators have $\log_{10}$ and $\ln$, but $\log_27$ is seldom a key. You don't need one. Let $y=\log_27$, so $2^y=7$. Take $\ln$ on both sides: $y\ln2=\ln7$, and
+\[y=\frac{\ln7}{\ln2}\approx\frac{1.946}{0.693}\approx2.81.\]
+
+\begin{property}{Change of base}\index{change of base}
+For any two bases $b$ and $c$, $\;\log_bx=\dfrac{\log_cx}{\log_cb}$.
+\end{property}
+
+Since $\log_cb$ is a fixed number, the graphs of all logarithm functions are the same curve, stretched by different factors. A change of base is like a change of units.
+
+It also lets you write every exponential function with the base $e$. Since $b=e^{\ln b}$,
+\[b^x=e^{x\ln b}.\]
+For example $2^t=e^{0.693t}$. The number $r=\ln b$ is the rate of continuous growth.
+
+Now the rule of 72 from Chapter~6 can be explained. Money doubles when $(1+r)^t=2$, so $t=\frac{\ln2}{\ln(1+r)}$. For small $r$, $e^r\approx1+r$ and therefore $\ln(1+r)\approx r$. So $t\approx\frac{0.693}r$, or $\frac{69.3}p$ with $p$ in percent. People use 72 because it is easier to divide, and because it is a little more accurate for rates around 8\%.
+
+\quickq{Use $\ln2\approx0.693$ and $\ln10\approx2.303$ to find $\log_{10}2$.}
+
+\section{Solving exponential equations}
+
+\keyidea{When the unknown is in the exponent, take logarithms of both sides. When it is inside a logarithm, use the definition: $\log_2A=3$ means $A=2^3$.}
+
+\begin{example}{When are there 1,500 dollars?}
+You put 1,000 dollars in the bank at 5\% a year. When are there 1,500 dollars?
+
+\solution
+\step{Equation} $1{,}000\cdot1.05^t=1{,}500$, so $1.05^t=1.5$.
+
+\step{Take logarithms} $t\ln1.05=\ln1.5$, so $t=\dfrac{\ln1.5}{\ln1.05}\approx\dfrac{0.4055}{0.04879}\approx8.31$ years.
+
+\step{Answer} If the interest is added at the end of each year, the balance is above 1,500 after 9 years.
+
+\checkit $1.05^8\approx1.477$ and $1.05^9\approx1.551$.
+\end{example}
+
+\begin{example}{The unknown on both sides, and inside}
+Solve (a) $3^{x}=2^{x+1}$ and (b) $\log_2x+\log_2(x-2)=3$.
+
+\solution
+\step{(a) Take logarithms} $x\ln3=(x+1)\ln2$, so $x(\ln3-\ln2)=\ln2$ and $x=\dfrac{\ln2}{\ln1.5}\approx1.71$.
+
+\step{(b) Combine, then use the definition} $\log_2\bigl(x(x-2)\bigr)=3$ means $x^2-2x=2^3=8$.
+
+\step{(b) Solve and test} $(x-4)(x+2)=0$. For $x=4$: $\log_24+\log_22=3$, correct. For $x=-2$ the logarithms aren't defined. So $x=4$.
+\end{example}
+
+The false solution comes from combining. $x(x-2)$ is positive for $x=-2$, though both factors are negative. Whenever you use the logarithm laws in an equation, test the answers.
+
+\quickq{Solve $e^{2x}=5$.}
+
+\section{Logarithmic scales}
+
+\keyidea{If a quantity runs over many powers of ten, measure its exponent. Equal steps on the scale then mean equal factors.}
+
+The faintest sound that you can hear and a sound that hurts differ by a factor of about a trillion in intensity. On an ordinary scale one of the two would be invisible. So several everyday scales are logarithms.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}L{33mm}L{58mm}L{51mm}@{}}\toprule
+Scale & Formula & What a step means\\\midrule
+sound level (decibels) & $L=10\log_{10}\frac I{I_0}$, with $I_0=10^{-12}\ \mathrm{W/m^2}$ & $+10$ dB is 10 times the intensity, $+3$ dB about twice.\\[3pt]
+acidity (pH) & $\mathrm{pH}=-\log_{10}c$, with $c$ the hydrogen ions in moles per liter & $-1$ is 10 times as acidic.\\[3pt]
+earthquake magnitude & $\log_{10}E\approx1.5M+4.8$, with the energy $E$ in joules & $+1$ is $10^{1.5}\approx32$ times the energy.\\[3pt]
+music & octaves $=\log_2\frac f{f_0}$ & $+1$ octave is twice the frequency.\\\bottomrule
+\end{tabular}
+\caption{Scales that count factors.}\label{tab:37scales}
+\end{table}
+
+\begin{example}{Two earthquakes and two motorcycles}
+(a) Compare the energies of earthquakes of magnitude 7 and 5. (b) One motorcycle makes 80~dB. How loud are two?
+
+\solution
+\step{(a) Subtract} $\log_{10}E_7-\log_{10}E_5\approx1.5\cdot2=3$. So $\frac{E_7}{E_5}\approx10^3=1{,}000$.
+
+\step{(b) The intensity doubles} $L=10\log_{10}\frac{2I}{I_0}=10\log_{10}2+10\log_{10}\frac I{I_0}\approx3+80=83$ dB.
+\end{example}
+
+\begin{mistake}
+You can't add decibels. 80~dB and 80~dB make 83~dB, not 160~dB. That would be a hundred million times the intensity of one motorcycle.
+\end{mistake}
+
+\quickq{Lemon juice has pH 2 and coffee about pH 5. How many times as acidic is the juice?}
+
+\section{Straightening data with logs}
+
+\keyidea{Plot $\log y$ against $x$: an exponential becomes a line. Plot $\log y$ against $\log x$: a power law becomes a line. The slope gives you the unknown number.}
+
+It is hard to tell by eye if a curve is $x^{1.5}$, $x^2$ or $2^x$. A straight line is easy to recognize. Take logarithms of the two formulas:
+\[y=a\,b^x\ \Longrightarrow\ \log y=\log a+x\log b,\qquad\qquad y=c\,x^r\ \Longrightarrow\ \log y=\log c+r\log x.\]
+In the first, $\log y$ is a linear function of $x$ with the slope $\log b$. In the second it is a linear function of $\log x$ with the slope $r$, the exponent.
+
+\begin{method}{Finding the law behind data}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Plot $\log_{10}y$ against $x$. If the points lie on a line with slope $m$, then $y=a\cdot b^x$ with $b=10^m$.
+\item If not, plot $\log_{10}y$ against $\log_{10}x$. If the points lie on a line with slope $m$, then $y=c\,x^m$.
+\end{enumerate}
+Then put one data point into the formula to find $a$ or $c$.
+\end{method}
+
+\begin{example}{Kepler's law from data}
+$a$ is the average distance from the Sun and $T$ the length of the year, both compared with the Earth. Find the law.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & Mercury & Venus & Earth & Mars & Jupiter & Saturn\\\midrule
+$a$ & 0.387 & 0.723 & 1 & 1.524 & 5.203 & 9.58\\
+$T$ & 0.241 & 0.615 & 1 & 1.881 & 11.86 & 29.4\\\midrule
+$\log_{10}a$ & $-0.412$ & $-0.141$ & 0 & 0.183 & 0.716 & 0.981\\
+$\log_{10}T$ & $-0.618$ & $-0.211$ & 0 & 0.274 & 1.074 & 1.468\\\bottomrule
+\end{tabular}
+\end{center}
+
+\solution
+\step{Plot the logarithms} The six points lie on a line through the origin (Figure~\ref{fig:37kepler}, right).
+
+\step{Find the slope} From Mercury to Saturn: $\dfrac{1.468-(-0.618)}{0.981-(-0.412)}=\dfrac{2.086}{1.393}\approx1.50$.
+
+\step{Write the law} $\log T=\frac32\log a$, so $T=a^{3/2}$, or $T^2=a^3$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=70mm,height=56mm,xmin=0,xmax=10.8,ymin=0,ymax=33,xtick={2,4,...,10},ytick={10,20,30},xlabel={$a$},ylabel={$T$}]
+\addplot[helper,domain=0:10.2]{x^1.5};\addplot[only marks,mark=*,mbblue]coordinates{(0.387,0.241)(0.723,0.615)(1,1)(1.524,1.881)(5.203,11.86)(9.58,29.4)};\node[font=\small,anchor=east]at(axis cs:9.3,29.6){Saturn};\node[font=\small,anchor=north west]at(axis cs:5.2,11.6){Jupiter};\end{axis}
+\begin{axis}[mbaxis,xshift=80mm,width=70mm,height=56mm,xmin=-0.7,xmax=1.25,ymin=-0.9,ymax=1.8,xtick={-0.5,0.5,1},ytick={-0.5,0.5,1,1.5},xlabel={$\log a$},ylabel={$\log T$}]
+\addplot[helper,domain=-0.42:1.12]{1.5*x};\addplot[only marks,mark=*,mbblue]coordinates{(-0.412,-0.618)(-0.141,-0.211)(0,0)(0.183,0.274)(0.716,1.074)(0.981,1.468)};\node[font=\small,anchor=north west]at(axis cs:0.72,1.05){Jupiter};\node[font=\small,anchor=north]at(axis cs:-0.36,-0.62){Mercury};\end{axis}
+\end{tikzpicture}
+\caption{The same six planets. On the left four of them are crowded into the corner, and the shape is hard to judge. On the right the law can be read with a ruler.}\label{fig:37kepler}
+\end{figure}
+
+Newspapers and scientists often keep the original numbers but space the axis like Figure~\ref{fig:37line}, with 1, 10, 100 at equal distances. That is a \emph{logarithmic axis}. When you see one, remember that equal heights mean equal factors. If only the vertical axis is logarithmic, a rising straight line is exponential growth.
+
+\quickq{On a graph of $\log_{10}y$ against $x$, the points lie on a line with slope 0.301. What does each step in $x$ do to $y$?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+logarithm & $\log_bx=y$ means $b^y=x$. Only for $x>0$.\\[2pt]
+laws & Product to sum, quotient to difference, exponent to factor. Nothing for sums.\\[2pt]
+change of base & $\log_bx=\frac{\ln x}{\ln b}$, and $b^x=e^{x\ln b}$.\\[2pt]
+exponential equations & Take logarithms on both sides.\\[2pt]
+log equations & Combine, use the definition, and test the answers.\\[2pt]
+log scales & Equal steps mean equal factors.\\[2pt]
+straightening & $\log y$ against $x$ for exponentials, $\log y$ against $\log x$ for power laws.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Find without a calculator.
+\begin{rowparts}\item $\log_232$ \item $\log_5\frac1{25}$ \item $\log_82$ \item $\ln\frac1e$ \item $\log_{10}10^{7.3}$ \item $3^{\log_35}$\end{rowparts}\end{problem}
+
+\begin{problem}Solve for $x$.
+\begin{rowparts}\item $\log_2x=-3$ \item $\log_x49=2$ \item $\log_{10}(x-1)=2$\end{rowparts}\end{problem}
+
+\begin{problem}Between which two whole numbers does it lie?
+\begin{rowparts}\item $\log_{10}5{,}000$ \item $\log_2100$ \item $\log_30.2$\end{rowparts}\end{problem}
+
+\begin{problem}Expand.
+\begin{rowparts}\item $\log_3(9x^2)$, $x>0$ \item $\ln\dfrac{\sqrt x}{y^3}$ \item $\log_{10}\dfrac{x}{100}$\end{rowparts}\end{problem}
+
+\begin{problem}Write as one logarithm, or as a number.
+\begin{rowparts}\item $\log_612+\log_63$ \item $\ln8-3\ln2$ \item $\frac12\log_2x+3\log_2y$\end{rowparts}\end{problem}
+
+\begin{problem}Solve. Give the exact answer and two decimals.
+\begin{rowparts}\item $2^x=7$ \item $5\cdot e^{3x}=40$ \item $10^{2x-1}=3$\end{rowparts}\end{problem}
+
+\begin{problem}Find the domain and sketch.
+\begin{rowparts}\item $y=\log_2(x-3)$ \item $y=\ln x+1$ \item $y=-\log_{10}x$\end{rowparts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Use $\log_{10}2\approx0.3010$ and $\log_{10}3\approx0.4771$ to find the logarithms of 6, 9, 15 and $\frac23$. How many digits does $2^{100}$ have? (A number with $n$ digits is at least $10^{n-1}$ and less than $10^n$.)\end{problem}
+
+\begin{problem}How long does it take until money at 3\% a year has doubled, and until it has tripled? Compare the first with the rule of 72.\end{problem}
+
+\begin{problem}A bone has 40\% of the carbon-14 of a living one. How old is it? (The half-life is 5,730 years.)\end{problem}
+
+\begin{problem}Solve.
+\begin{rowparts}\item $\log_3x+\log_3(x+6)=3$ \item $\ln(x+2)-\ln x=1$ \item $2\log_{10}x=\log_{10}(3x+10)$\end{rowparts}\end{problem}
+
+\begin{problem}Solve. \begin{rowparts}\item $5^{x-1}=2^x$ \item $e^x-6e^{-x}=1$ \item $4^x-3\cdot2^x=10$\end{rowparts}\end{problem}
+
+\begin{problem}A normal conversation has about 60~dB and a rock concert 110~dB.
+\begin{parts}\item By what factor do the intensities differ? \item How many such conversations at once give 80~dB? \item The intensity falls with the square of the distance. How much quieter, in dB, is it at twice the distance?\end{parts}\end{problem}
+
+\begin{problem}Use the formula in Table~\ref{tab:37scales}.
+\begin{parts}\item Find the energy of an earthquake of magnitude 6. \item What magnitude corresponds to 1,000 times this energy? \item One kiloton of TNT releases $4.2\cdot10^{12}$~J. Which magnitude belongs to this energy?\end{parts}\end{problem}
+
+\begin{problem}Rain has pH 5.6 and vinegar pH 2.8. How do their concentrations of hydrogen ions compare? What is the pH if you mix equal amounts of two acids with pH 3 and pH 5 and assume that no reaction takes place?\end{problem}
+
+\begin{problem}The table shows how a quantity depends on $x$.
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+$x$ & 1 & 2 & 4 & 8 & 16\\$y$ & 3.0 & 8.5 & 24.0 & 67.9 & 192\\\bottomrule\end{tabular}\end{center}
+Exponential or power law? Find the formula with the help of logarithms.\end{problem}
+
+\begin{problem}The number of transistors on a computer chip was about 2,300 in 1971 and about 50 billion in 2021. Assume exponential growth. Find the doubling time.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Which number is larger, $\log_23$ or $\log_35$?
+\begin{parts}\item Find both with a calculator. \item Decide without one, by comparing both with $\frac32$. \item Show that $\log_ab\cdot\log_ba=1$, and use it to compare $\log_23$ and $\log_32$.\end{parts}\end{problem}
+
+\begin{problem}Collect 60 or more numbers of one kind that run over several powers of ten, such as the populations of countries or the lengths of rivers.
+\begin{parts}\item Count how often the first digit is 1, 2, \ldots, 9. \item \emph{Benford's law} says that the digit $d$ comes first with the frequency $\log_{10}\frac{d+1}d$. Compare. Show that these nine numbers add up to 1. \item Explain the law with Figure~\ref{fig:37line}: how much of the way from 1 to 10 on a logarithmic scale lies between 1 and 2?\end{parts}\end{problem}
+
+\begin{problem}Before calculators, people multiplied with a \emph{slide rule}, two strips that slide along each other.
+\begin{parts}\item Take two strips of paper 25~cm long and mark on each the numbers $1,2,\ldots,10$, with $x$ at the distance $25\log_{10}x$~cm from the start. \item Put the 1 of the upper strip above the 2 of the lower one. What stands below the 3, and below the 4? \item Explain why it works. How do you divide?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Solve $x^{\log_{10}x}=100x$.\end{starproblem}
+
+\begin{starproblem}Show that $\log_{10}2$ is irrational. For which positive integers $n$ is $\log_{10}n$ rational?\end{starproblem}
+
+\begin{starproblem}Calculate $\log_23\cdot\log_34\cdot\log_45\cdots\log_{31}32$.\end{starproblem}
+
+\begin{starproblem}Show that among the powers $2,4,8,16,\ldots$ there is one that begins with the digits 2026. \emph{Hint}: look at the part of $n\log_{10}2$ after the decimal point. Cut the interval from 0 to 1 into many small pieces. Two different $n$ must fall into the same piece.\end{starproblem}
+
+\begin{starproblem}You have a balance and want to find the one heavy coin among 80 coins that otherwise weigh the same. Each weighing has three possible results. Show that you need at least 4 weighings in the worst case, and that 4 are enough. What is the general rule for $N$ coins?\end{starproblem}
+\countproblems

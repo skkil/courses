@@ -1,0 +1,23 @@
+# What in these books is not original
+
+Text, problems, examples, solutions and figures were written for this series, except for what is listed here. Figures are drawn in the LaTeX source (TikZ and pgfplots). No text is quoted from another book.
+
+## All volumes
+| What | Source | License |
+| --- | --- | --- |
+| Fonts Latin Modern and Latin Modern Math, embedded in the PDFs | GUST e-foundry | GUST Font License (LPPL based), free to use and embed |
+| LaTeX packages (tcolorbox, pgf/TikZ, pgfplots, titlesec and others) | CTAN | LPPL, GPL or LGPL; they are tools and don't restrict the PDF |
+
+Classical results, named theorems and well-known puzzles (for example the wheat on the chessboard, the Monty Hall problem, the rope around the Earth) are common property. They are told in our own words, and named after their authors where that is known.
+
+## Volume 1
+Physical constants and distances (speed of light, distances of planets, mass of a grain of rice) are rounded common values. All data in stories are invented.
+
+## Volume 2
+Historical facts, checked on the web and told in our own words: Archimedes' bounds for pi, Hales' proof of the honeycomb theorem (1999), Galileo on the strength of bones (1638), the Literary Digest poll of 1936, Pascal and Fermat's letters (1654), the Monty Hall debate (1990), tank serial numbers in the Second World War. Data sets are invented. The coin tosses in Chapter 10 were made with a random number generator for this book. FreeCAD (LGPL) is named as a tool; no files of it are included.
+
+## Volume 3
+Rounded common values: planetary distances and periods, half-life of carbon-14 (5,730 years), Moon's distance. Facts told in our own words: Kepler's third law (found 1618), Kleiber's law and the debate about its exponent, Gauss's first proof of 1799, Benford's law. The remark on logarithms doubling the life of the astronomer is attributed to Laplace and is paraphrased. Transistor counts (2,300 in 1971, about 50 billion in 2021) are rounded public figures. The treasure island puzzle (Chapter 3) is a known puzzle that George Gamow made popular, retold and solved in our own words.
+
+## Volume 4
+Rounded public data: average monthly temperatures of Seoul (Korea Meteorological Administration, 1991 to 2020 averages), length of the day in Seoul, parallax of Proxima Centauri (0.768 arcseconds), mains voltage 220 V and 60 Hz. The tide in Chapter 4 is invented. Eratosthenes' measurement is told in our own words, with rounded numbers.

@@ -1,0 +1,309 @@
+\chapter{Sequences and Sums}
+
+\begin{opening}
+A teacher wanted some peace and told the class to add all the numbers from 1 to 100. One child had the answer in a few seconds. How?
+\end{opening}
+
+\bigpicture
+
+Write the numbers in a row, and below them the same numbers backward:
+\[\begin{array}{r@{\ +\ }r@{\ +\ }r@{\ +\ \cdots\ +\ }r@{\ +\ }r}1&2&3&99&100\\100&99&98&2&1\end{array}\]
+Every column adds up to 101, and there are 100 columns. So twice the sum is $100\cdot101$, and the sum is 5,050. (The story is told about Carl Friedrich Gauss, and it may well have been improved over the years.)
+
+A list of numbers that follows a rule is a \emph{sequence}. This chapter is about two kinds that you already know in another form. In an arithmetic sequence you add the same number each time, so it is a linear function that only takes whole steps. In a geometric sequence you multiply by the same number each time, and that is an exponential function in whole steps. What is new is the question of what they add up to. Savings plans, loans and the total distance of a bouncing ball are all sums of this kind, and in Volume~7 an area will be a sum of very many thin strips.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.52]
+\foreach\i in{1,...,6}{\foreach\j in{1,...,\i}\draw[shape fill,thin](\i,\j)rectangle+(1,1);\pgfmathtruncatemacro\k{\i+1}\ifnum\i<8\foreach\j in{\k,...,7}\draw[shape two,thin](\i,\j)rectangle+(1,1);\fi}
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}](1,0.8)--(7,0.8)node[midway,below=4pt]{$n$};\draw[decorate,decoration={brace,mirror,amplitude=4pt}](7.2,1)--(7.2,8)node[midway,right=5pt]{$n+1$};
+\node[anchor=west,align=left]at(10.2,5.6){light squares: $1+2+\cdots+n$};\node[anchor=west,align=left]at(10.2,4.4){dark squares: the same number};\node[anchor=west,align=left]at(10.2,3.0){together: $n(n+1)$};
+\end{tikzpicture}
+\caption{The same trick as a picture, for $n=6$. The sum is half of the rectangle.}\label{fig:310stairs}
+\end{figure}
+
+\section{Patterns with a rule}
+
+\keyidea{A sequence is a function whose inputs are 1, 2, 3 and so on. You can describe it by a formula for the $n$th term, or by a rule that leads from one term to the next.}
+
+\begin{definition}{Sequence}
+A \term{sequence} is a list of numbers $a_1,a_2,a_3,\ldots$ The number $a_n$ is its $n$th \emph{term}, and $n$ is the \emph{index}. An \term[explicit formula]{explicit formula} gives $a_n$ directly from $n$. A \term[recursive rule]{recursive rule} gives it from the terms before it, together with a starting value.
+\end{definition}
+
+The squares $1,4,9,16,\ldots$ have the explicit formula $a_n=n^2$. They also have the recursive rule $a_1=1$, $a_{n+1}=a_n+(2n+1)$, since the differences are 3, 5, 7 and so on. With the first you get $a_{1000}$ at once. The second is often easier to find, because it describes how the pattern grows.
+
+\begin{mistake}
+A few terms never fix a sequence. After $1,2,4,8$ most people expect 16. But if you connect $n$ points on a circle by all possible chords (with no three chords through one point), the disk falls into $1,2,4,8,16$ and then 31 pieces. A pattern is a guess until you know the reason for it.
+\end{mistake}
+
+Differences are a good first test. If the first differences are constant, the formula is linear. If the second differences (the differences of the differences) are constant, it is quadratic. For $An^2+Bn+C$ the first differences are $2An+A+B$, so the second ones are all $2A$.
+
+\begin{example}{Finding a formula}
+Find an explicit formula for $3,8,15,24,35,\ldots$
+
+\solution
+\step{Differences} 5, 7, 9, 11, and then 2, 2, 2. So it is quadratic, $a_n=An^2+Bn+C$, and since $A$ is half of the second difference, $A=1$.
+
+\step{Subtract $n^2$} $3-1,\ 8-4,\ 15-9,\ \ldots$ is $2,4,6,\ldots$, which is $2n$.
+
+\step{Result} $a_n=n^2+2n$, if the pattern goes on in this way.
+\end{example}
+
+\quickq{A sequence starts with $a_1=2$ and has the rule $a_{n+1}=3a_n-1$. Find $a_4$.}
+
+\section{Arithmetic sequences}
+
+\keyidea{Add the same number $d$ each time. The $n$th term is $a_1+(n-1)d$, and the sum is the number of terms times the average of the first and the last.}
+
+\begin{definition}{Arithmetic sequence}
+A sequence is \term[arithmetic sequence]{arithmetic} if $a_{n+1}-a_n=d$ for all $n$. The number $d$ is the \term{common difference}.
+\end{definition}
+
+To reach the $n$th term you take $n-1$ steps, so $a_n=a_1+(n-1)d$. The Gauss trick works for every such sequence, because the pairs from the two ends always have the same sum.
+
+\begin{theorem}{Sum of an arithmetic sequence}
+$\;a_1+a_2+\cdots+a_n=n\cdot\dfrac{a_1+a_n}2$. In particular, $\;1+2+\cdots+n=\dfrac{n(n+1)}2$.
+\end{theorem}
+
+\begin{example}{Seats in a theater}
+The first row of a theater has 18 seats, and each row has 4 more than the one before. There are 25 rows. How many seats are in the last row, and how many in all?
+
+\solution
+\step{Last row} $a_{25}=18+24\cdot4=114$.
+
+\step{Sum} $25\cdot\frac{18+114}2=25\cdot66=1{,}650$ seats.
+\end{example}
+
+\begin{mistake}
+Counting the terms goes wrong easily. From 5 to 50 in steps of 5 there are 10 numbers. From 20 to 50 in steps of 5 there are 7 and not 6: $\frac{50-20}5+1$. A fence with 6 gaps has 7 posts.
+\end{mistake}
+
+\quickq{Add the odd numbers from 1 to 99.}
+
+\section{Geometric sequences}
+
+\keyidea{Multiply by the same number $r$ each time. The $n$th term is $a_1r^{n-1}$. For the sum, multiply everything by $r$ and subtract.}
+
+\begin{definition}{Geometric sequence}
+A sequence with $a_1\ne0$ is \term[geometric sequence]{geometric} if $a_{n+1}=r\,a_n$ for all $n$, with a fixed $r\ne0$. The number $r$ is the \term{common ratio}.
+\end{definition}
+
+Put 1 grain of rice on the first square of a chessboard, 2 on the second, 4 on the third, and so on. The sum $S=1+2+4+8+\cdots+2^{63}$ has 64 terms. Double it: $2S=2+4+8+\cdots+2^{64}$. The two sums have nearly all their terms in common. Subtract, and only the ends are left: $S=2^{64}-1$.
+
+\begin{theorem}{Sum of a geometric sequence}
+For $r\ne1$, $\;a+ar+ar^2+\cdots+ar^{n-1}=a\cdot\dfrac{r^n-1}{r-1}$.
+\end{theorem}
+\begin{proof}
+Let $S$ be the sum. Then $rS=ar+ar^2+\cdots+ar^n$. In $rS-S$ everything cancels except $ar^n-a$. So $(r-1)S=a(r^n-1)$.
+\end{proof}
+
+There are $n$ terms, though the last exponent is $n-1$. For $0<r<1$ it is handier to write $a\cdot\frac{1-r^n}{1-r}$, which is the same number.
+
+\begin{example}{A bouncing ball}
+A ball falls from 2~m and bounces back to 70\% of its height each time. How far has it traveled when it hits the ground for the 6th time?
+
+\solution
+\step{The falls} $2+2\cdot0.7+\cdots+2\cdot0.7^5=2\cdot\dfrac{1-0.7^6}{1-0.7}\approx5.882$ m.
+
+\step{The ways up} There are 5 of them: all the falls except the first one, so $5.882-2=3.882$ m.
+
+\step{Together} About 9.76~m.
+\end{example}
+
+\quickq{Add $3+6+12+\cdots+384$.}
+
+\section{Sigma notation}
+
+\keyidea{$\displaystyle\sum_{k=1}^na_k$ means: put $k=1,2,\ldots,n$ into $a_k$ and add up the results.}
+
+\begin{definition}{Sigma notation}\index{sigma notation}
+$\displaystyle\sum_{k=m}^na_k=a_m+a_{m+1}+\cdots+a_n$. The letter $k$ is the \emph{index of summation}, and $m$ and $n$ are the limits.
+\end{definition}
+
+$\Sigma$ is the Greek capital S, for ``sum''. Read it as a small program: a loop that runs from $m$ to $n$ and adds. For example,
+\[\sum_{k=1}^4k^2=1+4+9+16=30,\qquad\sum_{k=0}^3\frac1{2^k}=1+\frac12+\frac14+\frac18,\qquad\sum_{k=1}^5 7=35.\]
+The letter doesn't matter: $\sum_{k=1}^4k^2$ and $\sum_{j=1}^4j^2$ are the same number. The rules are those of ordinary addition.
+
+\begin{property}{Rules for sums}
+\[\sum_{k=1}^n(a_k+b_k)=\sum_{k=1}^na_k+\sum_{k=1}^nb_k,\qquad\sum_{k=1}^nc\,a_k=c\sum_{k=1}^na_k,\qquad\sum_{k=1}^nc=nc.\]
+\end{property}
+
+\begin{example}{A sum without writing it out}
+Find $\displaystyle\sum_{k=1}^{50}(4k-3)$.
+
+\solution
+\step{Split} $4\displaystyle\sum_{k=1}^{50}k-\sum_{k=1}^{50}3=4\cdot\frac{50\cdot51}2-150=5{,}100-150=4{,}950$.
+
+\checkit It is an arithmetic sequence from 1 to 197 with 50 terms: $50\cdot\frac{1+197}2=4{,}950$.
+\end{example}
+
+\begin{mistake}
+There is no such rule for products. $\sum a_kb_k$ is not $\sum a_k\cdot\sum b_k$, and $\sum k^2$ is not $\left(\sum k\right)^2$. For $n=2$ they are 5 and 9.
+\end{mistake}
+
+\quickq{Write $\frac12+\frac23+\frac34+\cdots+\frac{99}{100}$ with $\Sigma$.}
+
+\section{Sums of squares and cubes}
+
+\keyidea{If you can write each term as a difference of neighbors, the whole sum collapses. This gives formulas for the sums of squares, cubes and all higher powers.}
+
+\begin{theorem}{Sums of powers}
+\[\sum_{k=1}^nk=\frac{n(n+1)}2,\qquad\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6,\qquad\sum_{k=1}^nk^3=\left(\frac{n(n+1)}2\right)^2.\]
+\end{theorem}
+
+The tool is a \term{telescoping sum}. In $(b_2-b_1)+(b_3-b_2)+\cdots+(b_{n+1}-b_n)$ all the middle terms cancel, like the parts of a telescope sliding into each other, and $b_{n+1}-b_1$ is left. For the squares, use $b_k=k^3$, because the difference of two neighboring cubes contains a square:
+\[(k+1)^3-k^3=3k^2+3k+1.\]
+
+\begin{proof}[Why it is true for squares]
+Add this equation for $k=1,2,\ldots,n$. The left side collapses to $(n+1)^3-1$. The right side is $3Q+3\cdot\frac{n(n+1)}2+n$, where $Q$ is the sum of the squares that we want. With $(n+1)^3-(n+1)=(n+1)(n^2+2n)$,
+\[3Q=(n+1)^3-(n+1)-\frac{3n(n+1)}2=(n+1)\cdot\frac{2(n^2+2n)-3n}2=\frac{n(n+1)(2n+1)}2.\]
+Divide by 3.
+\end{proof}
+
+With $(k+1)^4-k^4$ you get the cubes in the same way. The sum of the first $n$ cubes is the \emph{square} of the sum of the first $n$ numbers. Figure~\ref{fig:310cubes} shows why.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=0.4]
+\draw[shape two](0,0)rectangle(1,1);
+\draw[shape fill](1,0)rectangle(3,1);\draw[shape fill](0,1)rectangle(1,3);\draw[shape fill](1,1)rectangle(3,3);
+\draw[shape two](3,0)rectangle(6,3);\draw[shape two](3,3)rectangle(6,6);\draw[shape two](0,3)rectangle(3,6);
+\draw[shape fill](6,0)rectangle(10,1);\draw[shape fill](6,1)rectangle(10,3);\draw[shape fill](6,3)rectangle(10,6);\draw[shape fill](0,6)rectangle(1,10);\draw[shape fill](1,6)rectangle(3,10);\draw[shape fill](3,6)rectangle(6,10);\draw[shape fill](6,6)rectangle(10,10);
+\foreach\x/\l in{0.5/1,2/2,4.5/3,8/4}{\node[anchor=north]at(\x,-0.1){\l};\node[anchor=east]at(-0.1,\x){\l};}
+\node[anchor=west,align=left]at(12,6.6){the corner strip number $k$ has the area};\node[anchor=west,align=left]at(12,5){$2\cdot k\cdot\bigl(1+2+\cdots+(k-1)\bigr)+k^2=k^3$};\node[anchor=west]at(12,3){so $1^3+2^3+3^3+4^3=(1+2+3+4)^2$};
+\end{tikzpicture}
+\caption{A square with side $1+2+3+4$, cut into strips. Each strip has the area of a cube.}\label{fig:310cubes}
+\end{figure}
+
+\begin{example}{A pile of oranges}
+Oranges are piled up in square layers, with 1 on top, then 4, then 9, down to a layer of 12 by 12. How many are there?
+
+\solution
+\step{Use the formula} $\dfrac{12\cdot13\cdot25}6=650$ oranges.
+\end{example}
+
+For large $n$ the sum of the squares is about $\frac{n^3}3$. It is the $\frac13$ in the volume of a pyramid in Volume~2, Chapter~8, and it will come back as the area under a parabola.
+
+\quickq{Find $1^3+2^3+\cdots+10^3$.}
+
+\section{Loans and savings}
+
+\keyidea{Each payment grows on its own. Bring all amounts to the same date, and you get a geometric sum.}
+
+Put 100 dollars in the bank at the end of every month, at $0.4\%$ interest a month. What is there after 10 years, right after the 120th payment? The last payment has earned nothing, the one before has grown for one month, and the first for 119 months:
+\[100\left(1+1.004+1.004^2+\cdots+1.004^{119}\right)=100\cdot\frac{1.004^{120}-1}{0.004}\approx15{,}363\text{ dollars}.\]
+You paid in 12,000 yourself.
+
+\begin{property}{Savings and loans}\index{loan}\index{savings plan}
+Let $i$ be the interest per period, as a decimal (not the $i$ of Chapter~3), and $R$ the payment at the end of each of $n$ periods.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item The savings after the last payment are $\;F=R\cdot\dfrac{(1+i)^n-1}i$.
+\item A loan $L$ is paid back if $\;L(1+i)^n=R\cdot\dfrac{(1+i)^n-1}i$, so $\;R=\dfrac{L\,i}{1-(1+i)^{-n}}$.
+\end{itemize}
+\end{property}
+
+Where does the second formula come from? Your debt, if you paid nothing, would grow to $L(1+i)^n$. Your payments, if somebody saved them at the same interest, would grow to $F$. The loan is settled when the two are equal. Divide by $(1+i)^n$ to get $R$.
+
+\begin{example}{A mortgage}
+You borrow 200,000 dollars for a house at 0.4\% interest a month, for 25 years. What is the monthly payment, and how much do you pay in total?
+
+\solution
+\step{Put in} $n=300$, and $R=\dfrac{200{,}000\cdot0.004}{1-1.004^{-300}}=\dfrac{800}{1-0.30192}\approx1{,}146$ dollars.
+
+\step{Total} $300\cdot1{,}146\approx343{,}800$ dollars. The interest is almost 144,000.
+
+\step{Look at the first payment} The interest in the first month is $0.004\cdot200{,}000=800$. So only 346 of the 1,146 dollars make the debt smaller. Figure~\ref{fig:310debt} shows what this means over the years.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=94mm,height=52mm,xmin=0,xmax=27,ymin=0,ymax=225,xtick={5,10,...,25},ytick={50,100,150,200},xlabel={years},ylabel={debt (thousands)}]
+\addplot[main,domain=0:25]{286.5-86.5*1.004^(12*x)};\addplot[helper]coordinates{(0,200)(25,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{The debt falls slowly at first and fast near the end. After 12 and a half years, half the time, more than 60\% of the loan is still owed.}\label{fig:310debt}
+\end{figure}
+
+\quickq{In the example, what is the interest part of the second payment?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+sequence & A function on $1,2,3,\ldots$ Explicit: $a_n$ from $n$. Recursive: from the term before.\\[2pt]
+arithmetic & $a_n=a_1+(n-1)d$, and the sum is $n\cdot\frac{a_1+a_n}2$.\\[2pt]
+geometric & $a_n=a_1r^{n-1}$, and the sum is $a_1\frac{r^n-1}{r-1}$.\\[2pt]
+$\Sigma$ & A loop that adds. Splits over $+$ and lets constants out, but not over products.\\[2pt]
+telescoping & Write terms as differences of neighbors, and only the ends are left.\\[2pt]
+squares and cubes & $\frac{n(n+1)(2n+1)}6$ and $\left(\frac{n(n+1)}2\right)^2$.\\[2pt]
+savings and loans & Geometric sums, with all amounts at the same date.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Write the first five terms.
+\begin{rowparts}\item $a_n=\dfrac{n}{n+1}$ \item $a_n=(-1)^nn^2$ \item $a_1=5$, $a_{n+1}=2a_n-3$\end{rowparts}\end{problem}
+
+\begin{problem}Arithmetic, geometric or neither? Give a formula for $a_n$ if it is one of the first two.
+\begin{rowparts}\item $7,4,1,-2,\ldots$ \item $5,10,20,40,\ldots$ \item $1,3,6,10,\ldots$ \item $8,-4,2,-1,\ldots$\end{rowparts}\end{problem}
+
+\begin{problem}Add.
+\begin{rowparts}\item $1+2+\cdots+200$ \item $4+7+10+\cdots+100$ \item $1+3+9+\cdots+729$\end{rowparts}\end{problem}
+
+\begin{problem}Write out and calculate.
+\begin{rowparts}\item $\displaystyle\sum_{k=2}^5(2k+1)$ \item $\displaystyle\sum_{k=0}^42^k$ \item $\displaystyle\sum_{k=1}^3\frac6k$ \item $\displaystyle\sum_{j=1}^{20}5$\end{rowparts}\end{problem}
+
+\begin{problem}Write with $\Sigma$.
+\begin{rowparts}\item $3+6+9+\cdots+60$ \item $1-\frac12+\frac13-\frac14+\cdots-\frac1{10}$ \item $2+4+8+\cdots+1{,}024$\end{rowparts}\end{problem}
+
+\begin{problem}An arithmetic sequence has $a_4=11$ and $a_{10}=29$. Find $d$, $a_1$ and $a_{50}$.\end{problem}
+
+\begin{problem}A geometric sequence with positive terms has $a_2=6$ and $a_4=54$. Find $r$, $a_1$ and the sum of the first 8 terms.\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Find an explicit formula.
+\begin{rowparts}\item $2,6,12,20,30,\ldots$ \item $5,8,13,20,29,\ldots$ \item $\frac12,\frac34,\frac78,\frac{15}{16},\ldots$\end{rowparts}\end{problem}
+
+\begin{problem}Add all three-digit numbers that are divisible by 7.\end{problem}
+
+\begin{problem}A clock strikes once at 1 o'clock, twice at 2 o'clock, and so on up to 12, and then starts again. How many strokes are there in 24 hours?\end{problem}
+
+\begin{problem}In a league, each of 18 teams plays every other team twice. How many games are there? Solve it with a sum and in one more way.\end{problem}
+
+\begin{problem}Find $\displaystyle\sum_{k=1}^{30}(k^2-2k+1)$ in two ways.\end{problem}
+
+\begin{problem}Logs are stacked with 20 in the bottom layer, 19 in the next, and so on. There are 9 layers. How many logs are there? How many layers would you need for 200 logs?\end{problem}
+
+\begin{problem}You save 2,000 dollars at the end of every year at 5\%. How much do you have after 30 years, right after the last payment? How much of it is interest?\end{problem}
+
+\begin{problem}A car costs 18,000 dollars. You can pay it in 48 monthly payments at 0.5\% interest a month. Find the monthly payment and the total interest.\end{problem}
+
+\begin{problem}A patient takes 100~mg of a drug every day, and each day 30\% of what is in the body is lost. How much is in the body right after the 7th dose? Write it as a sum first.\end{problem}
+
+\begin{problem}Write the terms as differences and add: $\displaystyle\sum_{k=1}^{99}\frac1{k(k+1)}\ $ and $\ \displaystyle\sum_{k=1}^{40}\ln\frac{k+1}k$.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}The \emph{triangular numbers} are $T_n=1+2+\cdots+n$.
+\begin{parts}\item Show with a picture and with algebra that two neighboring triangular numbers add up to a square. \item Show that $8T_n+1$ is always a square. \item Which triangular numbers below 100 are squares themselves?\end{parts}\end{problem}
+
+\begin{problem}Two people get a raise. $A$ gets 1,000 dollars more every year. $B$ gets 250 dollars more every half year. Both start with 20,000 dollars a year, paid in two halves.
+\begin{parts}\item Guess who earns more in total. \item Write out the half-yearly pay of both for three years. ($A$'s pay for a half year goes up by 500 each year, and $B$'s goes up by 250 each half year.) \item Find formulas for the total after $n$ years and explain the result.\end{parts}\end{problem}
+
+\begin{problem}Connect $n$ points on a circle by all chords, with no three chords through one point inside.
+\begin{parts}\item Count the pieces of the disk for $n=1,2,3,4,5$. \item Draw $n=6$ carefully and count again. \item The formula is $\frac{n^4-6n^3+23n^2-18n+24}{24}$. Check it for $n=1$ to 6. What do you learn about patterns?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Find the sum $1^2-2^2+3^2-4^2+\cdots+99^2-100^2$.\end{starproblem}
+
+\begin{starproblem}Find a formula for $1\cdot2+2\cdot3+3\cdot4+\cdots+n(n+1)$, first with the formulas of this chapter and then with a telescoping sum. \emph{Hint}: look at $k(k+1)(k+2)-(k-1)k(k+1)$.\end{starproblem}
+
+\begin{starproblem}Find a formula for $\displaystyle\sum_{k=1}^nk\,2^k$. \emph{Hint}: multiply the sum by 2 and subtract.\end{starproblem}
+
+\begin{starproblem}Which positive integers can be written as a sum of two or more consecutive positive integers? For example, $15=7+8=4+5+6=1+2+3+4+5$, but 8 can't. Find the rule and prove it.\end{starproblem}
+
+\begin{starproblem}In the odd numbers, put one in the first group, two in the second, three in the third, and so on: $\{1\},\{3,5\},\{7,9,11\},\{13,15,17,19\},\ldots$ Find the sum of the numbers in the $n$th group. What does this tell you about the sum of the first $n$ cubes?\end{starproblem}
+\countproblems

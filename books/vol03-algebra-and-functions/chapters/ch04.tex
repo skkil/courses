@@ -1,0 +1,329 @@
+\chapter{Rational Functions}
+
+\begin{opening}
+What does the graph of $y=\frac1x$ do near $x=0$, where it isn't allowed to go?
+\end{opening}
+
+\bigpicture
+
+Try some numbers. $\frac1{0.1}=10$, $\frac1{0.01}=100$, $\frac1{0.000001}$ is a million. The closer $x$ comes to 0 from the right, the higher the curve climbs, without any limit. From the left it plunges in the same way. At 0 itself there is no value at all. The vertical line $x=0$, which the curve approaches and never meets, is called an \emph{asymptote}. Far to the right something similar happens, turned on its side: $\frac1x$ becomes tiny, and the curve comes closer and closer to the $x$-axis.
+
+A rational function is one polynomial divided by another. It inherits a lot from Chapter~2, since the top tells you where the graph meets the $x$-axis. What is new comes from the bottom. Where the bottom is zero, there is a hole or an asymptote, and far away the two degrees decide what happens.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=100mm,height=62mm,xmin=-4.4,xmax=6,ymin=-5.5,ymax=6,xtick={-1,2,4},xticklabels={$-1$,,4},ytick={1,3},yticklabels={,3},restrict y to domain=-8:8]
+\addplot[main,domain=-4.4:1.55,samples=100]{(x+1)/(x-2)};\addplot[main,domain=2.3:6,samples=100]{(x+1)/(x-2)};
+\draw[helper](axis cs:2,-5.5)--(axis cs:2,6);\draw[helper](axis cs:-4.4,1)--(axis cs:6,1);\addplot[only marks,mark=*,mbblue]coordinates{(-1,0)(0,-0.5)};
+\node[font=\small,anchor=north east]at(axis cs:-1.35,-0.35){top zero};\node[font=\footnotesize,anchor=north west]at(axis cs:2,0){2};\node[font=\footnotesize,anchor=south east]at(axis cs:0,1){1};\node[font=\small,anchor=west]at(axis cs:2.05,-3.6){bottom zero};\node[font=\small,anchor=south]at(axis cs:-2.7,1){far away: $y\approx1$};
+\end{axis}
+\end{tikzpicture}
+\caption{$y=\frac{x+1}{x-2}$. The top is zero at $-1$, the bottom at 2, and far away $x+1$ and $x-2$ are almost the same.}\label{fig:34open}
+\end{figure}
+
+These functions appear wherever something is shared or compared: the average cost per item, the concentration of a mixture, the time two people need together, the focus of a lens. The last section takes a complicated fraction apart into simple ones. Calculus needs this in order to integrate them.
+
+\section{Fractions made of polynomials}
+
+\keyidea{Rational functions follow the rules of ordinary fractions. Factor first, and only cancel factors.}
+
+\begin{definition}{Rational function}
+A \term{rational function} is a function of the form $r(x)=\dfrac{p(x)}{q(x)}$ with polynomials $p$ and $q$, where $q$ is not the zero polynomial. Its domain is all real numbers with $q(x)\ne0$.
+\end{definition}
+
+To multiply, multiply the tops and the bottoms. To divide, multiply by the reciprocal. To add, find a common denominator, and the factors tell you the smallest one.
+
+\begin{example}{Simplifying and adding}
+Simplify (a) $\dfrac{x^2-9}{x^2-x-6}$ and (b) $\dfrac3{x-1}-\dfrac{x+5}{x^2-1}$.
+
+\solution
+\step{(a) Factor and cancel} $\dfrac{(x-3)(x+3)}{(x-3)(x+2)}=\dfrac{x+3}{x+2}$, for $x\ne3$ and $x\ne-2$.
+
+\step{(b) Common denominator} $x^2-1=(x-1)(x+1)$, so multiply the top and the bottom of the first fraction by $x+1$:
+\[\frac{3(x+1)-(x+5)}{(x-1)(x+1)}=\frac{2x-2}{(x-1)(x+1)}=\frac2{x+1}\qquad(x\ne1,\ x\ne-1).\]
+
+\checkit (b) At $x=2$: $3-\frac73=\frac23$, and $\frac2{2+1}=\frac23$.
+\end{example}
+
+The conditions belong to the answer. $\frac{x+3}{x+2}$ has a value at $x=3$, but the original expression doesn't. Two functions with different domains are different functions, even if their formulas agree everywhere else.
+
+\quickq{Simplify $\dfrac{x^2+4x}{x^2-16}$.}
+
+\section{Holes and vertical asymptotes}
+
+\keyidea{Where the bottom is zero, look at the top. If the zero cancels completely, the graph has a hole. If not, it has a vertical asymptote.}
+
+\begin{definition}{Vertical asymptote}
+The line $x=a$ is a \term{vertical asymptote} of the graph of $f$ if $f(x)$ or $-f(x)$ grows beyond every bound as $x$ comes close to $a$ from at least one side.
+\end{definition}
+
+\begin{example}{A hole and an asymptote}
+Describe $f(x)=\dfrac{x^2-9}{x^2-x-6}$ near $x=3$ and near $x=-2$.
+
+\solution
+\step{Simplify} $f(x)=\frac{x+3}{x+2}$ for $x\ne3$ and $x\ne-2$.
+
+\step{Near 3} The graph is the graph of $\frac{x+3}{x+2}$ with one point missing. That point would be $(3,\frac65)$. There is a \term[hole in a graph]{hole}.
+
+\step{Near $-2$} The top is close to 1 and the bottom is close to 0, so the fraction is huge. On the right of $-2$ the bottom is positive, and the curve goes up. On the left it is negative, and the curve goes down. $x=-2$ is a vertical asymptote.
+\end{example}
+
+Whether the curve goes up on both sides or changes direction depends on multiplicity again. $\frac1x$ goes down on one side and up on the other, because $x$ changes its sign. $\frac1{x^2}$ goes up on both, because $x^2$ doesn't.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=50mm,height=46mm,xmin=-3,xmax=3.2,ymin=-4,ymax=4.4,xtick=\empty,ytick=\empty,grid=none,ylabel={},title style={yshift=-1.5mm},title={\small $\frac1x$: opposite ways},restrict y to domain=-6:6]
+\addplot[main,domain=-2.9:-0.24]{1/x};\addplot[main,domain=0.24:2.9]{1/x};\end{axis}
+\begin{axis}[mbaxis,xshift=50mm,width=50mm,height=46mm,xmin=-3,xmax=3.2,ymin=-4,ymax=4.4,xtick=\empty,ytick=\empty,grid=none,ylabel={},title style={yshift=-1.5mm},title={\small $\frac1{x^2}$: the same way},restrict y to domain=-6:6]
+\addplot[main,domain=-2.9:-0.48]{1/x^2};\addplot[main,domain=0.48:2.9]{1/x^2};\end{axis}
+\begin{axis}[mbaxis,xshift=100mm,width=50mm,height=46mm,xmin=-3,xmax=3.2,ymin=-4,ymax=4.4,xtick=\empty,ytick=\empty,grid=none,ylabel={},title style={yshift=-1.5mm},title={\small $\frac{x^2-x}{x-1}$: a hole}]
+\addplot[main,domain=-2.9:0.9]{x};\addplot[main,domain=1.1:2.9]{x};\addplot[only marks,mark=o,mbblue]coordinates{(1,1)};\end{axis}
+\end{tikzpicture}
+\caption{What can happen at a zero of the bottom.}
+\end{figure}
+
+\begin{mistake}
+$\frac50$ and $\frac00$ are both undefined, but they mean different things for the graph. ``Something over zero'' signals an asymptote. ``Zero over zero'' signals only that you have to simplify first.
+\end{mistake}
+
+\quickq{Where does $\dfrac{x-1}{x^2-1}$ have a hole, and where a vertical asymptote?}
+
+\section{Behavior far away}
+
+\keyidea{Far out, only the leading terms count. Compare the degree of the top with the degree of the bottom.}
+
+For $f(x)=\frac{3x^2+x}{2x^2-5}$ divide top and bottom by $x^2$, the highest power in the bottom: $f(x)=\frac{3+\frac1x}{2-\frac5{x^2}}$. For huge $x$ the small fractions vanish, and $f(x)\approx\frac32$.
+
+\begin{property}{Horizontal asymptotes}\index{horizontal asymptote}
+Let the top have degree $n$ with leading coefficient $a$, and the bottom degree $m$ with leading coefficient $b$.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If $n<m$, the graph comes close to the line $y=0$ on both sides.
+\item If $n=m$, it comes close to the line $y=\frac ab$.
+\item If $n>m$, it doesn't come close to any horizontal line. Its size grows without bound.
+\end{itemize}
+\end{property}
+
+If $n>m$, long division shows more. For example,
+\[\frac{x^2-3x+4}{x-2}=x-1+\frac2{x-2}.\]
+Far away the last fraction is tiny, so the graph comes close to the slanted line $y=x-1$, a \term{slant asymptote}. This happens whenever $n=m+1$. Figure~\ref{fig:34slant} shows the result.
+
+\begin{method}{Sketching a rational function}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Factor top and bottom and cancel. Mark holes.
+\item Zeros of the top that remain: the $x$-intercepts. Zeros of the bottom that remain: vertical asymptotes.
+\item Compare degrees, and divide if necessary, for the behavior far away.
+\item The sign can change only at the numbers from step 2. Test one point in each interval.
+\end{enumerate}
+\end{method}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=96mm,height=66mm,xmin=-4,xmax=8,ymin=-7,ymax=9,xtick={2},xticklabels={},ytick={-1},restrict y to domain=-12:12]
+\addplot[main,domain=-4:1.75,samples=90]{(x^2-3*x+4)/(x-2)};\addplot[main,domain=2.22:8,samples=90]{(x^2-3*x+4)/(x-2)};\addplot[helper,domain=-4:8]{x-1};\draw[helper](axis cs:2,-7)--(axis cs:2,9);
+\node[font=\small,anchor=north west]at(axis cs:5.4,4.2){$y=x-1$};\node[font=\footnotesize,anchor=north west]at(axis cs:2,0){2};\addplot[only marks,mark=*,mbblue]coordinates{(0,-2)};
+\end{axis}
+\end{tikzpicture}
+\caption{$y=\frac{x^2-3x+4}{x-2}$ between its two asymptotes. No hole, the asymptotes $x=2$ and $y=x-1$, and the $y$-intercept $-2$. The top has no real zero, so the curve never meets the $x$-axis.}\label{fig:34slant}
+\end{figure}
+
+A graph can't cross its vertical asymptotes, but it may well cross a horizontal or slanted one near the middle. These lines only say what happens in the distance.
+
+\quickq{Find the horizontal asymptote of $\dfrac{4x-1}{2x+7}$ and of $\dfrac{4x-1}{x^2+7}$.}
+
+\section{Solving rational equations}
+
+\keyidea{Multiply both sides by the common denominator. That leaves a polynomial equation, which you know how to solve.}
+
+\begin{example}{Two pumps}
+Two pumps together fill a tank in 6 hours. Alone, the first one needs 5 hours less than the second. How long does each need?
+
+\solution
+\step{Name the unknown} The second pump needs $x$ hours and the first $x-5$. In one hour they fill $\frac1x$ and $\frac1{x-5}$ of the tank.
+
+\step{Write the equation} Together they fill $\frac16$ in an hour: $\dfrac1x+\dfrac1{x-5}=\dfrac16$.
+
+\step{Clear the denominators} Multiply by $6x(x-5)$: $\;6(x-5)+6x=x(x-5)$, so $x^2-17x+30=0$.
+
+\step{Solve} $(x-15)(x-2)=0$, so $x=15$ or $x=2$.
+
+\step{Read the answers} $x=2$ would give the first pump $-3$ hours. So the second needs 15 hours and the first 10.
+
+\checkit $\frac1{15}+\frac1{10}=\frac{2+3}{30}=\frac16$.
+\end{example}
+
+What you add in such problems are \emph{rates}, the parts of the job done in one hour. Times can't be added. The same equation describes two resistors in parallel, and a lens.
+
+\begin{example}{An average speed}
+You ride 30~km out at 20~km/h. How fast do you have to ride back to get an average of 24~km/h for the whole trip?
+
+\solution
+\step{Total time} The whole trip is 60~km, so it must take $\frac{60}{24}=2.5$ h.
+
+\step{Equation} $\frac{30}{20}+\frac{30}v=2.5$, so $\frac{30}v=1$ and $v=30$ km/h.
+\end{example}
+
+An average of 40~km/h would be impossible. It would need $\frac{60}{40}=1.5$ h, and you have already spent 1.5 hours on the way out.
+
+\quickq{Solve $\dfrac{x}{x+4}=\dfrac13$.}
+
+\section{False solutions}
+
+\keyidea{Multiplying by an expression that may be zero can create solutions that the original equation doesn't have. Test every answer in the original.}
+
+\begin{example}{A solution that isn't one}
+Solve $\dfrac x{x-2}-\dfrac{x+2}{x^2-2x}=0$.
+
+\solution
+\step{Factor the bottom} $x^2-2x=x(x-2)$. So $x=0$ and $x=2$ are not allowed.
+
+\step{Multiply by $x(x-2)$} $x^2-(x+2)=0$, so $(x-2)(x+1)=0$ and $x=2$ or $x=-1$.
+
+\step{Test} 2 is not allowed. The only solution is $-1$.
+
+\checkit $\frac{-1}{-3}-\frac1{3}=0$.
+\end{example}
+
+Where did the false solution come from? Take the simplest case. The equation $x=1$ has one solution. Multiply both sides by $x-2$, and $x(x-2)=x-2$ has two, 1 and 2. At $x=2$ you multiplied both sides by 0, and $0=0$ is true whatever stood there before. So a multiplication by zero can turn a false statement into a true one, but never a true one into a false one. You may gain solutions, and you don't lose any. That is why testing is enough. For a rational equation it even suffices to check that no denominator becomes zero.
+
+\begin{definition}{Extraneous solution}
+A number that solves an equation obtained along the way, but not the original one, is an \term{extraneous solution}.
+\end{definition}
+
+Dividing is more dangerous. If you divide $x^2=3x$ by $x$, you get $x=3$ and lose the solution 0, and no test will bring it back. Bring everything to one side and factor.
+
+\quickq{Solve $\dfrac{x^2}{x-3}=\dfrac9{x-3}$.}
+
+\section{Splitting into partial fractions}
+
+\keyidea{A complicated fraction can be written as a sum of simple ones, one for each factor of the bottom.}
+
+You know how to add $\frac2{x-1}+\frac3{x+2}=\frac{5x+1}{(x-1)(x+2)}$. Can you go back? It is worth it, because the two simple fractions are easier to draw, to estimate and, in Volume~7, to integrate.
+
+\begin{example}{Taking a fraction apart}
+Write $\dfrac{5x+1}{(x-1)(x+2)}$ as $\dfrac A{x-1}+\dfrac B{x+2}$.
+
+\solution
+\step{Multiply by the bottom} $5x+1=A(x+2)+B(x-1)$. This must hold for \emph{every} $x$.
+
+\step{Choose handy values of $x$} For $x=1$: $6=3A$, so $A=2$. For $x=-2$: $-9=-3B$, so $B=3$.
+
+\checkit $2(x+2)+3(x-1)=5x+1$.
+\end{example}
+
+You may use $x=1$ even though the original fraction isn't defined there, because the equation in step 1 is between polynomials. They agree for all other $x$, so they agree for all $x$.
+
+\begin{method}{Partial fractions}\index{partial fractions}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item If the degree of the top isn't smaller than that of the bottom, divide first and split the remainder.
+\item Factor the bottom into linear factors and quadratic factors without real roots.
+\item Write one term for each factor: $\dfrac A{x-a}$ for a simple factor, $\dfrac A{x-a}+\dfrac B{(x-a)^2}$ for $(x-a)^2$, and $\dfrac{Ax+B}{x^2+bx+c}$ for a quadratic factor. (For higher powers go on in the same way, with one term for each power.)
+\item Multiply by the bottom. Put in handy values of $x$ or compare coefficients.
+\end{enumerate}
+\end{method}
+
+That it always works, for every rational function, follows from the fundamental theorem of algebra in Chapter~3 and a little more. The number of unknowns is always equal to the degree of the bottom.
+
+\begin{example}{A repeated factor}
+Split $\dfrac{x^2+3}{x(x-1)^2}$.
+
+\solution
+\step{Set up} $\dfrac Ax+\dfrac B{x-1}+\dfrac C{(x-1)^2}$, so $x^2+3=A(x-1)^2+Bx(x-1)+Cx$.
+
+\step{Handy values} $x=0$: $A=3$. $\;x=1$: $C=4$.
+
+\step{Compare the coefficients of $x^2$} $1=A+B$, so $B=-2$.
+
+\checkit At $x=2$ the original is $\frac72$, and the pieces give $\frac32-2+4=\frac72$.
+\end{example}
+
+\quickq{Write $\dfrac1{x(x+1)}$ as a sum of two simple fractions.}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+rational function & Polynomial over polynomial. Factor, then cancel, and remember which $x$ are not allowed.\\[2pt]
+hole or asymptote & A zero of the bottom that cancels completely gives a hole. Otherwise there is a vertical asymptote.\\[2pt]
+far away & Compare degrees: $n<m$ gives $y=0$, $n=m$ gives $y=\frac ab$, $n=m+1$ gives a slanted line.\\[2pt]
+rational equations & Multiply by the common denominator, solve, and test.\\[2pt]
+extraneous solutions & They appear when you multiply by something that is zero.\\[2pt]
+partial fractions & One simple fraction for each factor of the bottom.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Simplify, and say which $x$ are not allowed.
+\begin{rowparts}\item $\dfrac{x^2-4}{x^2+5x+6}$ \item $\dfrac{x^3-x}{x^2+x}$ \item $\dfrac{3-x}{x^2-9}$\end{rowparts}\end{problem}
+
+\begin{problem}Write as one fraction and simplify.
+\begin{rowparts}\item $\dfrac1x+\dfrac2{x+3}$ \item $\dfrac x{x-1}-\dfrac1{x+1}$ \item $\dfrac{x^2-1}{x+2}\cdot\dfrac{x^2+2x}{x-1}$\end{rowparts}\end{problem}
+
+\begin{problem}Find the holes and the vertical asymptotes.
+\begin{rowparts}\item $\dfrac{x+5}{x^2+3x-10}$ \item $\dfrac{x}{x^2+1}$ \item $\dfrac{x-2}{(x-2)^2}$\end{rowparts}\end{problem}
+
+\begin{problem}What line does the graph come close to far away?
+\begin{rowparts}\item $\dfrac{6x+1}{3x-2}$ \item $\dfrac5{x^2+1}$ \item $\dfrac{x^2+1}x$ \item $\dfrac{2-x^2}{x^2+x}$\end{rowparts}\end{problem}
+
+\begin{problem}Solve.
+\begin{rowparts}\item $\dfrac6x=x+1$ \item $\dfrac2{x-1}=\dfrac3{x+2}$ \item $\dfrac x{x+1}+\dfrac1x=1$\end{rowparts}\end{problem}
+
+\begin{problem}Solve and test: $\dfrac{x+1}{x-1}=\dfrac2{x-1}$.\end{problem}
+
+\begin{problem}Split into partial fractions.
+\begin{rowparts}\item $\dfrac{7x-1}{(x-3)(x+1)}$ \item $\dfrac4{x^2-4}$\end{rowparts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Sketch the graph. Mark intercepts and asymptotes.
+\begin{rowparts}\item $y=\dfrac{2x-4}{x+1}$ \item $y=\dfrac{x}{x^2-4}$\end{rowparts}\end{problem}
+
+\begin{problem}Find a rational function with the vertical asymptotes $x=1$ and $x=-3$, the horizontal asymptote $y=2$ and a zero at $x=4$.\end{problem}
+
+\begin{problem}A printer costs 240 dollars, and each page costs 0.05 dollars.
+\begin{parts}\item Write the average cost per page after $n$ pages. \item After how many pages is the average below 0.20 dollars? \item What is the horizontal asymptote, and what does it mean?\end{parts}\end{problem}
+
+\begin{problem}Ana paints a room in 4 hours and Ben in 6. How long do they need together? How long would Ana, Ben and Cem need together, if Cem alone needs 12 hours?\end{problem}
+
+\begin{problem}A boat goes 24~km down a river and back again in 5 hours in total. Its speed in still water is 10~km/h. How fast is the river?\end{problem}
+
+\begin{problem}You have 200~mL of a drink with 40\% juice and add $x$ mL of pure juice.
+\begin{parts}\item Write the fraction of juice $c(x)$. \item How much must you add to reach 60\%? \item What is the horizontal asymptote, and why?\end{parts}\end{problem}
+
+\begin{problem}For a thin lens, $\dfrac1f=\dfrac1a+\dfrac1b$, where $f$ is the focal length, $a$ the distance to the object and $b$ the distance to the sharp image. A camera has $f=50$ mm.
+\begin{parts}\item Solve for $b$. \item Find $b$ for an object 2~m away, and for one that is very far away. \item What happens as $a$ comes close to 50~mm?\end{parts}\end{problem}
+
+\begin{problem}Solve $\dfrac3{x-2}+\dfrac{x}{x+2}=\dfrac{12}{x^2-4}$.\end{problem}
+
+\begin{problem}Split into partial fractions.
+\begin{rowparts}\item $\dfrac{x^2+1}{x^2-1}$ \item $\dfrac{2x+1}{(x+1)^2}$ \item $\dfrac{3x^2+2}{x(x^2+1)}$\end{rowparts}\end{problem}
+
+\begin{problem}Find the slant asymptote of $y=\dfrac{2x^2+x-5}{x+3}$. Does the curve ever cross it?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Let $f(x)=\dfrac{ax+b}{cx+d}$ with $c\ne0$ and $ad\ne bc$.
+\begin{parts}\item Write $\frac{2x+5}{x+1}$ as $2+\frac3{x+1}$, and explain why its graph is that of $\frac1x$, stretched and moved. \item Show that this is so for every such $f$. \item What goes wrong if $ad=bc$?\end{parts}\end{problem}
+
+\begin{problem}You drive a distance at the speed $v$ and return at the speed $w$.
+\begin{parts}\item Show that the average speed is $\dfrac{2vw}{v+w}$. (It is called the \emph{harmonic mean} of $v$ and $w$.) \item Show that it is never larger than the ordinary average $\frac{v+w}2$. When are the two equal? \item Explain in words why the slower part of the trip counts for more.\end{parts}\end{problem}
+
+\begin{problem}Consider the sum $\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\dfrac1{3\cdot4}+\cdots+\dfrac1{n(n+1)}$.
+\begin{parts}\item Calculate it for $n=1,2,3,4$ and guess a formula. \item Prove your guess with partial fractions. \item What happens to the sum as $n$ gets very large?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Find all pairs of positive integers $x\le y$ with $\dfrac1x+\dfrac1y=\dfrac16$. \emph{Hint}: clear the denominators and write the equation as $(x-6)(y-6)=\ldots$\end{starproblem}
+
+\begin{starproblem}Let $x$ be a real number with $x+\dfrac1x=3$. Find $x^2+\dfrac1{x^2}$, $x^3+\dfrac1{x^3}$ and $x^5+\dfrac1{x^5}$ without finding $x$.\end{starproblem}
+
+\begin{starproblem}Find the range of $f(x)=\dfrac{x}{x^2+x+1}$. \emph{Hint}: for which $y$ does $y=f(x)$, seen as an equation for $x$, have a real solution?\end{starproblem}
+
+\begin{starproblem}Three workers do a job together. $A$ and $B$ need 12 days, $B$ and $C$ need 15 days, and $A$ and $C$ need 20 days. How long do all three need together, and how long does each need alone?\end{starproblem}
+
+\begin{starproblem}Solve
+\[\frac1x+\frac1{x+1}+\frac1{x+2}+\frac1{x+3}=0.\]
+\emph{Hint}: add the first and the last fraction, and the two in the middle.\end{starproblem}
+\countproblems

@@ -1,0 +1,339 @@
+\chapter{Induction and Infinite Sums}
+
+\begin{opening}
+You walk half the way to a wall, then half of what is left, then half of that, and so on. Do you ever get there?
+\end{opening}
+
+\bigpicture
+
+After the first step you have covered $\frac12$ of the way, then $\frac12+\frac14=\frac34$, then $\frac78$, then $\frac{15}{16}$. What is missing is halved each time, and it is never zero. So after any finite number of steps you aren't there. But name any distance, as small as you like, and after some number of steps you will be closer to the wall than that, and stay closer. In this sense the infinitely many steps add up to exactly the whole way:
+\[\frac12+\frac14+\frac18+\frac1{16}+\cdots=1.\]
+Nobody adds infinitely many numbers. The equation is a statement about where the finite sums are heading. Learning to say that precisely is the first step into calculus.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\draw[shape fill](0,0)rectangle(4,4);\draw[main](2,0)--(2,4)(2,2)--(4,2)(3,0)--(3,2)(3,1)--(4,1)(3.5,0)--(3.5,1)(3.5,0.5)--(4,0.5);
+\node at(1,2){$\frac12$};\node at(3,3){$\frac14$};\node at(2.5,1){$\frac18$};\node at(3.5,1.5){$\frac1{16}$};\node[font=\scriptsize]at(3.25,0.5){$\frac1{32}$};
+\begin{scope}[xshift=62mm,yshift=20mm,scale=1.1]\draw[-latex](0,0)--(7,0);\foreach\x/\l in{0/0,3/{$\frac12$},4.5/{$\frac34$},5.25/{$\frac78$},6/1}{\draw(\x,-0.1)--(\x,0.1);\node[anchor=north]at(\x,-0.12){\l};}\draw[line width=1.6pt,mbblue](6,-0.1)--(6,0.6);
+\draw[maparrow](0,0.1)to[bend left=35](3,0.1);\draw[maparrow](3,0.1)to[bend left=35](4.5,0.1);\draw[maparrow](4.5,0.1)to[bend left=35](5.25,0.1);\draw[-latex,mbblue](5.25,0.1)to[bend left=35](5.62,0.1);\end{scope}
+\end{tikzpicture}
+\caption{A square of area 1, cut in half again and again, and the walk to the wall. The parts fill the square.}\label{fig:311square}
+\end{figure}
+
+Infinity enters this chapter in two ways. The first is a method of proof. Mathematical induction proves infinitely many statements at once, like a row of dominoes in which each one knocks over the next. The second is the infinite sum. Some of them settle at a number. Others grow without limit even though their terms go to zero, and it takes a good argument to tell which is which.
+
+\section{Rules that refer back}
+
+\keyidea{A recursive rule describes how the next step grows out of the last one. Often it can be turned into an explicit formula.}
+
+The \emph{Tower of Hanoi} is a puzzle with three pegs and $n$ disks of different sizes, stacked on one peg with the largest at the bottom. You move one disk at a time, and never put a larger one on a smaller one. How many moves does it take to bring the whole tower to another peg?
+
+Take $n+1$ disks. To move the largest one you must first bring the $n$ others out of the way. Then you move it once, and then you bring the $n$ others on top of it. So the smallest number of moves $h_n$ satisfies
+\[h_1=1,\qquad h_{n+1}=2h_n+1,\]
+which gives $1,3,7,15,31,\ldots$ It looks like $2^n-1$. The rule tells you how the problem of size $n+1$ rests on the problem of size $n$.
+
+A rule of the form $a_{n+1}=ra_n+s$ appears often. It describes loans, drugs in the blood and populations with immigration. There is a general way to solve it.
+
+\begin{method}{Solving $a_{n+1}=ra_n+s$ with $r\ne1$}\index{recursive rule!solving}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Find the value that doesn't change: $x=rx+s$, so $x=\dfrac s{1-r}$. It is the \term{fixed point}.
+\item Subtract $x=rx+s$ from the rule: $a_{n+1}-x=r(a_n-x)$. So the distance to the fixed point is multiplied by $r$ in each step.
+\item So $a_n=x+(a_1-x)r^{n-1}$.
+\end{enumerate}
+\end{method}
+
+\begin{example}{Fish in a lake}
+A lake has 5,000 fish. Every year 20\% of them die or are caught, and 800 are added. What happens in the long run?
+
+\solution
+\step{Rule} $a_{n+1}=0.8a_n+800$ with $a_1=5{,}000$.
+
+\step{Fixed point} $x=0.8x+800$ gives $x=4{,}000$.
+
+\step{Formula} $a_n=4{,}000+1{,}000\cdot0.8^{n-1}$. The number falls toward 4,000, and the distance shrinks by 20\% a year.
+
+\checkit $a_2=4{,}800$ from the formula, and $0.8\cdot5{,}000+800=4{,}800$ from the rule.
+\end{example}
+
+Rules can also reach two steps back. The \term{Fibonacci numbers} $1,1,2,3,5,8,13,\ldots$ follow $F_1=F_2=1$, $F_{n+2}=F_{n+1}+F_n$. There is an explicit formula for them too, and you will find it in the starred problems.
+
+\quickq{Use the method to get the formula for the Tower of Hanoi.}
+
+\section{Proof by induction}
+
+\keyidea{Show that the statement is true for the first number, and that whenever it is true for one number, it is true for the next. Then it is true for all.}
+
+\begin{theorem}{Principle of induction}\index{induction}
+Let $S(n)$ be a statement about the positive integer $n$. If
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \textbf{(start)} $S(1)$ is true, and
+\item \textbf{(step)} for every $n\ge1$: if $S(n)$ is true, then $S(n+1)$ is true,
+\end{itemize}
+then $S(n)$ is true for every positive integer $n$.
+\end{theorem}
+
+Think of dominoes. The step says that each domino, if it falls, knocks over the next one. The start says that the first one falls. You need both.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig]
+\foreach\i/\a in{0/58,1/50,2/40,3/28,4/14,5/0,6/0,7/0}{\draw[shape fill,rotate around={-\a:(\i*1.05+0.18,0)}](\i*1.05,0)rectangle(\i*1.05+0.18,1.5);\pgfmathtruncatemacro\k{\i+1}\node[anchor=north,font=\scriptsize]at(\i*1.05+0.1,-0.08){\k};}
+\draw[other](-0.4,0)--(9.2,0);\node at(8.7,0.7){$\cdots$};
+\end{tikzpicture}
+\caption{The start knocks over number 1. The step passes the fall on.}
+\end{figure}
+
+\begin{example}{The Tower of Hanoi}
+Prove that $h_n=2^n-1$, if $h_1=1$ and $h_{n+1}=2h_n+1$.
+
+\solution
+\step{Start} For $n=1$, $2^1-1=1=h_1$.
+
+\step{Step} Suppose that $h_n=2^n-1$ for some $n$. Then
+\[h_{n+1}=2h_n+1=2(2^n-1)+1=2^{n+1}-1,\]
+which is the formula for $n+1$.
+
+\step{Conclusion} By induction the formula holds for all $n$.
+\end{example}
+
+In the step you \emph{assume} the statement for one $n$. You don't claim that it is true, only that \emph{if} it is true for $n$, then it is true for $n+1$.
+
+\begin{example}{An inequality}
+Prove that $2^n>n^2$ for all $n\ge5$.
+
+\solution
+\step{Start at 5} $32>25$. (Induction may start anywhere. The statement is false for 2, 3 and 4.)
+
+\step{Step} Let $n\ge5$ and $2^n>n^2$. Then $2^{n+1}=2\cdot2^n>2n^2$. It remains to see that $2n^2\ge(n+1)^2$, which means $n^2-2n-1\ge0$, or $(n-1)^2\ge2$. For $n\ge5$ this is true.
+\end{example}
+
+\begin{mistake}
+Forgetting the start. The formula $1+2+\cdots+n=\frac{n(n+1)}2+7$ passes the step perfectly: if it holds for $n$, it holds for $n+1$. But it is false for every $n$. The step alone proves nothing, because no domino was pushed.
+\end{mistake}
+
+Induction proves a formula, but it doesn't find one for you. Guessing comes first, from examples or a picture.
+
+\quickq{In the step for $1+3+5+\cdots+(2n-1)=n^2$, what do you add to both sides?}
+
+\section{Infinite geometric series}
+
+\keyidea{If $|r|<1$, then $a+ar+ar^2+\cdots=\dfrac a{1-r}$. If $|r|\ge1$, there is no sum.}
+
+\begin{definition}{Sum of a series}
+A \term{series} is an infinite sum $a_1+a_2+a_3+\cdots$ Its \term[partial sum]{partial sums} are $s_n=a_1+\cdots+a_n$. If the partial sums get as close to one number $s$ as we like, and stay that close, the series \term[convergent series]{converges} and $s$ is its sum. If there is no such number, the series \term[divergent series]{diverges}.
+\end{definition}
+
+For a geometric series we know the partial sums exactly from Chapter~10: $s_n=a\cdot\frac{1-r^n}{1-r}$. Everything depends on $r^n$. For $|r|<1$ it shrinks toward 0, and $s_n$ comes close to $\frac a{1-r}$. For $|r|>1$ its size grows beyond all bounds. For $r=1$ the partial sums are $na$, and for $r=-1$ they jump between $a$ and 0.
+
+\begin{theorem}{Geometric series}\index{geometric series}
+For $a\ne0$, the series $\displaystyle\sum_{k=0}^\infty ar^k$ converges exactly when $|r|<1$, and then its sum is $\dfrac a{1-r}$.
+\end{theorem}
+
+\begin{example}{The bouncing ball again}
+A ball falls from 2~m and always bounces back to 70\% of its height. How far does it travel in all? For how long does it bounce?
+
+\solution
+\step{Distance} The falls add up to $\frac2{1-0.7}=\frac{20}3$ m. The ways up are the same without the first 2~m. Together $\frac{40}3-2=\frac{34}3\approx11.3$ m.
+
+\step{Time} A fall from the height $h$ takes $\sqrt{\frac{2h}g}$ seconds with $g=9.8\text{ m/s}^2$, as Volume~5 explains. So the times are also a geometric sequence, with the ratio $\sqrt{0.7}\approx0.837$. The first fall takes 0.639~s. All falls together take $\frac{0.639}{1-\sqrt{0.7}}\approx3.91$ s, and with the ways up it is $2\cdot3.91-0.639\approx7.2$ s.
+\end{example}
+
+In this model the ball bounces infinitely often in about 7 seconds. The bounces become shorter so fast that their total stays finite. You can hear it with a table tennis ball: the clicks come faster and faster and then stop.
+
+\begin{mistake}
+The formula gives a number even when there is no sum. For $1+2+4+8+\cdots$ it says $\frac1{1-2}=-1$, which is nonsense. Check $|r|<1$ before you use it.
+\end{mistake}
+
+\quickq{Add $6+2+\frac23+\frac29+\cdots$}
+
+\section{Repeating decimals revisited}
+
+\keyidea{Every repeating decimal is an infinite geometric series, so it is a fraction. In particular $0.999\ldots=1$.}
+
+What does $0.272727\ldots$ mean? It means $0.27+0.0027+0.000027+\cdots$, a geometric series with $a=0.27$ and $r=0.01$. Its sum is $\frac{0.27}{0.99}=\frac{27}{99}=\frac3{11}$. In Volume~1 you got the same by multiplying by 100 and subtracting. Now you know why that was allowed: the series converges.
+
+\begin{example}{A mixed decimal}
+Write $0.4\overline{36}=0.4363636\ldots$ as a fraction.
+
+\solution
+\step{Separate} $0.4+0.036+0.00036+\cdots$
+
+\step{Add the series} $a=0.036$ and $r=0.01$ give $\frac{0.036}{0.99}=\frac{36}{990}=\frac2{55}$.
+
+\step{Combine} $\frac25+\frac2{55}=\frac{24}{55}$.
+
+\checkit $24\div55=0.43636\ldots$
+\end{example}
+
+Many people feel that $0.999\ldots$ must be a tiny bit less than 1. As a series it is $\frac{0.9}{1-0.1}=1$. If it were less than 1, there would have to be a gap between the two. How large would it be? Smaller than 0.1, smaller than 0.01, smaller than every positive number. The only such gap is 0. Two different ways of writing can mean the same number, as $\frac12$ and $\frac24$ do.
+
+\quickq{Write $0.\overline{4}$ as a fraction.}
+
+\section{A first idea of limit}
+
+\keyidea{A sequence has the limit $L$ if its terms get as close to $L$ as anyone may ask, and then stay that close.}
+
+\begin{definition}{Limit of a sequence, first version}
+The sequence $a_n$ has the \term{limit} $L$ if for every positive distance, however small, all terms from some index on are closer to $L$ than that distance. We write $a_n\to L$ or $\displaystyle\lim_{n\to\infty}a_n=L$.
+\end{definition}
+
+Read it as a game. Somebody names a tolerance, say 0.001. You must name an index after which every term is within 0.001 of $L$. If you can always answer, $L$ is the limit.
+
+\begin{example}{Winning the game}
+Show that $a_n=\dfrac{3n+1}{n+2}$ has the limit 3. From which $n$ on is it closer to 3 than 0.01?
+
+\solution
+\step{Guess} For large $n$ only $\frac{3n}n$ matters, as in Chapter~4.
+
+\step{Distance} $3-\dfrac{3n+1}{n+2}=\dfrac{3n+6-3n-1}{n+2}=\dfrac5{n+2}$.
+
+\step{Answer the tolerance 0.01} $\frac5{n+2}<0.01$ when $n+2>500$, so from $n=499$ on.
+
+\step{Any tolerance $d$} $\frac5{n+2}<d$ when $n>\frac5d-2$. There is always such an $n$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=108mm,height=52mm,xmin=0,xmax=31,ymin=0,ymax=3.7,xtick={5,10,...,30},ytick={1,2,3},xlabel={$n$},ylabel={$a_n$}]
+\fill[mbmid,fill opacity=0.35](axis cs:0,2.7)rectangle(axis cs:30.5,3.3);\draw[helper](axis cs:0,3)--(axis cs:30.5,3);
+\addplot[only marks,mark=*,mark size=1.4pt,mbblue,samples at={1,...,30}]{(3*x+1)/(x+2)};\draw[helper](axis cs:15,0)--(axis cs:15,2.7);\node[font=\small,anchor=south west]at(axis cs:15.2,0.4){from here on, inside the band};
+\end{axis}
+\end{tikzpicture}
+\caption{$a_n=\frac{3n+1}{n+2}$ with the tolerance 0.3. From $n=15$ on all terms are in the band around 3.}
+\end{figure}
+
+Three limits that you can now use: $\frac1n\to0$, $\;r^n\to0$ for $|r|<1$, and $\left(1+\frac1n\right)^n\to e$, which was the definition of $e$. The terms of a sequence don't have to approach from one side, and they may even reach the limit. But they must \emph{stay} near it. The sequence $1,-1,1,-1,\ldots$ has no limit, although it comes back to 1 again and again.
+
+Volume~7 uses limits all the time, and Volume~21 builds a complete theory on the definition above.
+
+\quickq{What is the limit of $\dfrac{2n-1}{5n}$?}
+
+\section{Sums that never settle}
+
+\keyidea{If the terms don't go to 0, the series diverges. If they do, it may still diverge, as $1+\frac12+\frac13+\frac14+\cdots$ does.}
+
+If a series converges, its partial sums settle, so the difference between one and the next, which is the term $a_n$, must go to 0. Is that enough? The most famous counterexample is over 600 years old.
+
+\begin{theorem}{Harmonic series}\index{harmonic series}
+The partial sums of $1+\frac12+\frac13+\frac14+\cdots$ grow beyond every bound.
+\end{theorem}
+\begin{proof}
+Take the terms in groups that double in length:
+\[1+\frac12+\Bigl(\frac13+\frac14\Bigr)+\Bigl(\frac15+\frac16+\frac17+\frac18\Bigr)+\cdots\]
+In the group $\frac13+\frac14$ both terms are at least $\frac14$, so it is at least $\frac12$. In the next one all four terms are at least $\frac18$, so it is again at least $\frac12$. The next has eight terms, each at least $\frac1{16}$. So you can add at least $\frac12$ as often as you like.
+\end{proof}
+
+It grows very slowly. After a thousand terms the sum is about 7.5, after a million about 14.4, and it takes about $1.5\cdot10^{43}$ terms to pass 100. So you can't discover by calculating that it diverges.
+
+\begin{example}{Leaning over the edge}
+You stack equal books at the edge of a table, each pushed out a little farther than the one below. How far can the top book stick out?
+
+\solution
+\step{Work from the top} The top book balances if it sticks out over the second one by half its length. The top two together balance if they stick out over the third by a quarter, the top three by a sixth, and so on.
+
+\step{Add} In book lengths, with $n$ books: $\frac12+\frac14+\frac16+\cdots+\frac1{2n}=\frac12\left(1+\frac12+\cdots+\frac1n\right)$.
+
+\step{Conclude} It is half of a harmonic sum, so it can be as large as you like. With 4 books it is $\frac{25}{24}$, more than a whole book beyond the edge.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=1.0]
+\draw[fill=black!8](-3.2,-0.5)rectangle(0,0);\foreach\x/\y in{-3.375/0,-2.875/0.42,-2.125/0.84,-0.625/1.26}{}
+\foreach\r/\y in{0.375/0,0.875/0.36,1.625/0.72,3.125/1.08}\draw[shape fill](\r-3,\y)rectangle(\r,\y+0.36);
+\draw[helper](0,-0.5)--(0,1.9);\draw[helper](3.125,0.9)--(3.125,-0.2);\draw[<->,mbblue](0,-0.12)--(3.125,-0.12)node[midway,below,font=\small]{$\frac{25}{24}$ of a book};
+\end{tikzpicture}
+\caption{Four books. The top one is completely beyond the edge of the table.}\label{fig:311books}
+\end{figure}
+
+If the terms go to zero fast enough, a series does converge. For $\frac1{k^2}$ we can see it by comparing: $\frac1{k^2}<\frac1{(k-1)k}=\frac1{k-1}-\frac1k$ for $k\ge2$. So
+\[1+\frac1{2^2}+\frac1{3^2}+\cdots+\frac1{n^2}<1+\left(1-\frac1n\right)<2.\]
+The partial sums grow but never pass 2, so they settle at some number that is at most 2. (That growing, bounded sums must settle is proved in Volume~21.) For a long time nobody knew this number. Euler found it in 1734: it is $\frac{\pi^2}6$. What a circle has to do with it, you will see in Volume~26.
+
+\quickq{Does $\frac12+\frac23+\frac34+\frac45+\cdots$ converge?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+$a_{n+1}=ra_n+s$ & Find the fixed point. The distance to it is multiplied by $r$ each time.\\[2pt]
+induction & Start, and step from $n$ to $n+1$. You need both.\\[2pt]
+geometric series & $\frac a{1-r}$ if $|r|<1$, otherwise no sum.\\[2pt]
+repeating decimals & Geometric series with $r=0.1,\ 0.01,\ldots$\\[2pt]
+limit & For every tolerance, all terms from some index on are within it.\\[2pt]
+divergence & Terms that don't go to 0 make it certain. The harmonic series diverges although its terms go to 0.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Write the first five terms, and find the fixed point if there is one.
+\begin{rowparts}\item $a_1=10$, $a_{n+1}=\frac12a_n+3$ \item $a_1=1$, $a_{n+1}=3a_n-1$ \item $a_1=2$, $a_{n+1}=a_n+n$\end{rowparts}\end{problem}
+
+\begin{problem}Which of these series converge? Find the sum if there is one.
+\begin{rowparts}\item $5+1+\frac15+\frac1{25}+\cdots$ \item $1-\frac12+\frac14-\frac18+\cdots$ \item $1+1.1+1.21+\cdots$ \item $3-3+3-3+\cdots$\end{rowparts}\end{problem}
+
+\begin{problem}Write as a fraction in lowest terms.
+\begin{rowparts}\item $0.\overline{15}$ \item $0.1\overline6$ \item $2.\overline{027}$\end{rowparts}\end{problem}
+
+\begin{problem}Find the limit, or say that there is none.
+\begin{rowparts}\item $\dfrac{n+4}{2n}$ \item $\dfrac{n^2}{n+1}$ \item $(-1)^n\cdot\dfrac1n$ \item $5+0.9^n$ \item $(-1)^n$\end{rowparts}\end{problem}
+
+\begin{problem}Prove by induction that $1+2+3+\cdots+n=\dfrac{n(n+1)}2$.\end{problem}
+
+\begin{problem}Let $a_n=\frac{4n}{n+3}$. Find the limit. From which $n$ on is the distance to it less than 0.1? And less than 0.001?\end{problem}
+
+\begin{problem}A series has the partial sums $s_n=2-\dfrac1n$. What is its sum? What are its first three terms?\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Prove by induction.
+\begin{parts}\item $1+3+5+\cdots+(2n-1)=n^2$ \item $1^2+2^2+\cdots+n^2=\dfrac{n(n+1)(2n+1)}6$\end{parts}\end{problem}
+
+\begin{problem}Prove by induction that $7^n-1$ is divisible by 6 for all $n\ge1$. (Chapter~2, Problem 18 showed this in another way.)\end{problem}
+
+\begin{problem}Solve the rule $a_1=20$, $a_{n+1}=0.75a_n+10$. What is the limit? After how many steps is the distance to it less than 1?\end{problem}
+
+\begin{problem}Every day a patient takes 100~mg of a drug, and each day 30\% of what is in the body is lost. What does the amount right after a dose settle at? Find it as a fixed point and as the sum of a series.\end{problem}
+
+\begin{problem}A square has side 1. The midpoints of its sides are joined to make a second square, the midpoints of that one make a third, and so on. Find the sum of all areas and the sum of all perimeters.\end{problem}
+
+\begin{problem}A government gives everybody some money. People spend 80\% of what they get, the shops and their workers spend 80\% of that, and so on. How much is spent in total for every dollar that was given? How much if people spend only 50\%?\end{problem}
+
+\begin{problem}On a clock, the hour hand is at 1 and the minute hand at 12. When does the minute hand catch up with the hour hand?
+\begin{parts}\item Solve it with an equation. \item Solve it as a series: while the minute hand goes to where the hour hand was, the hour hand moves on by $\frac1{12}$ of that distance, and so on.\end{parts}\end{problem}
+
+\begin{problem}How many terms of $\frac12+\frac14+\frac18+\cdots$ do you need to get closer to 1 than one millionth?\end{problem}
+
+\begin{problem}Show that $\frac1{1\cdot3}+\frac1{3\cdot5}+\frac1{5\cdot7}+\cdots=\frac12$. \emph{Hint}: partial fractions.\end{problem}
+
+\begin{problem}Use the grouping in the proof for the harmonic series to find a number of terms after which its sum is certainly larger than 6.\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}``All horses have the same color.'' Proof by induction: for one horse it is clear. Suppose that it is true for every group of $n$ horses, and take a group of $n+1$. Leave out the first horse, and the other $n$ have the same color. Leave out the last horse, and the other $n$ have the same color. So all $n+1$ have the same color. Where exactly is the mistake?\end{problem}
+
+\begin{problem}The snowflake curve: begin with an equilateral triangle with side 1. Replace the middle third of each side by two sides of a small equilateral triangle that points outward. Do the same with every side of the new figure, and so on.
+\begin{center}\begin{tikzpicture}[scale=0.8]
+\draw[shape fill](0,0)--(60:2)--(2,0)--cycle;
+\begin{scope}[xshift=38mm]\draw[shape fill](0,0)--++(60:2/3)--++(120:2/3)--++(0:2/3)--++(60:2/3)--++(-60:2/3)--++(0:2/3)--++(-120:2/3)--++(-60:2/3)--++(180:2/3)--++(-120:2/3)--++(120:2/3)--cycle;\end{scope}
+\end{tikzpicture}\end{center}
+\begin{parts}\item How many sides are there after $n$ steps, and how long is each? \item What happens to the perimeter? \item Find the total area, as a multiple of the area of the first triangle. \item Is it a contradiction that the perimeter and the area behave so differently?\end{parts}\end{problem}
+
+\begin{problem}Zeno of Elea told of a race between Achilles and a tortoise. Achilles runs 10 times as fast and gives the tortoise a start of 100~m. When he has run these 100~m, the tortoise is 10~m ahead. When he has run those 10~m, it is 1~m ahead, and so on. So, Zeno says, he never catches it.
+\begin{parts}\item Where does he catch it? \item What is wrong with the word ``never''? \item Compare with the walk to the wall. If you take the same time for every step there, is the word justified?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Find a formula for the Fibonacci numbers.
+\begin{parts}\item For which numbers $x$ does the geometric sequence $x^n$ satisfy the rule $a_{n+2}=a_{n+1}+a_n$? \item Show that $A\,p^n+B\,q^n$ satisfies it too, where $p$ and $q$ are the two numbers from (a). \item Choose $A$ and $B$ so that the first two terms are 1 and 1. \item What is the limit of $\frac{F_{n+1}}{F_n}$?\end{parts}\end{starproblem}
+
+\begin{starproblem}Find $\displaystyle\sum_{k=1}^\infty\frac k{2^k}=\frac12+\frac24+\frac38+\frac4{16}+\cdots$\end{starproblem}
+
+\begin{starproblem}Prove that any $n$ straight lines in the plane, no two of them parallel and no three through one point, cut the plane into $\frac{n(n+1)}2+1$ parts.\end{starproblem}
+
+\begin{starproblem}Start with $a_1=2$ and use the rule $a_{n+1}=\dfrac12\left(a_n+\dfrac2{a_n}\right)$.
+\begin{parts}\item Calculate $a_2$, $a_3$ and $a_4$ as fractions and as decimals. \item If the sequence has a limit $L\ne0$, what must $L$ be? \item Show that $a_{n+1}^2-2=\left(\dfrac{a_n^2-2}{2a_n}\right)^2$, and explain why the number of correct digits roughly doubles in each step.\end{parts}\end{starproblem}
+
+\begin{starproblem}From the harmonic series, cross out all terms whose denominator contains the digit 9. Show that the sum of the others is finite, and less than 80. \emph{Hint}: how many denominators with $k$ digits are left?\end{starproblem}
+\countproblems

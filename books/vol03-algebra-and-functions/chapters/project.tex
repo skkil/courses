@@ -1,0 +1,126 @@
+\chapter*{Project: Which Phone Plan Is Best?}
+\addcontentsline{toc}{chapter}{Project: Which Phone Plan Is Best?}
+\markboth{Project: which phone plan is best?}{}
+
+\textbf{What you will make.} A notebook that draws the cost of several phone plans and finds the exact point where one becomes better than another. When a friend gives you the numbers of other plans, you change three lines and it answers for those.
+
+\textbf{Tools.} Python, Jupyter and Matplotlib. All three are free, and this is how a large part of science and data work is done. Install them with
+\begin{verbatim}
+python3 -m pip install notebook matplotlib
+\end{verbatim}
+and start with \texttt{python3 -m notebook}. (On Windows, type \texttt{py} for \texttt{python3}.) If you can't install anything, or see an error, use a free notebook service in the browser. \textbf{Chapters used.} 1 (piecewise functions, composition), 6 and 7 (growth, logarithms), 8 (inequalities), 10 (geometric sequences).
+
+If you have never programmed, type each piece, run it with \texttt{Shift+Enter}, and change a number to see what happens. That is enough for this project.
+
+\section*{The plans}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Plan & Fixed price per month & Data included & Each extra GB\\\midrule
+A & 12 dollars & none & 8 dollars\\
+B & 25 dollars & 5 GB & 10 dollars\\
+C & 45 dollars & no limit & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Steps}
+
+\begin{enumerate}[itemsep=3pt]
+\item \textbf{By hand first.} Write the cost of each plan as a function of the data $x$ in GB. B is a piecewise function. Sketch all three in one picture and estimate where they cross.
+
+\item \textbf{A function in Python.} Every plan is three numbers. One function serves them all:
+\begin{verbatim}
+plans = {
+    "A": (12, 0, 8),
+    "B": (25, 5, 10),
+    "C": (45, float("inf"), 0),
+}
+
+def cost(plan, x):
+    base, included, extra = plan
+    if x <= included:
+        return base
+    return base + extra * (x - included)
+\end{verbatim}
+\texttt{float("inf")} is Python's $\infty$. Test the function with values that you know. For example,
+\begin{verbatim}
+cost(plans["B"], 8)
+\end{verbatim}
+must be 55.
+
+\item \textbf{Draw it.}
+\begin{verbatim}
+import matplotlib.pyplot as plt
+
+xs = [k / 100 for k in range(0, 1201)]
+for name, plan in plans.items():
+    plt.plot(xs, [cost(plan, x) for x in xs], label="plan " + name)
+plt.xlabel("data used in a month (GB)")
+plt.ylabel("cost in a month (dollars)")
+plt.legend()
+plt.show()
+\end{verbatim}
+Give the graph a title that states the result, not just ``Phone plans''.
+
+\item \textbf{Find the crossings.} Solve the equations by hand. Then let the computer do it for \emph{any} two functions. If the difference $d(x)=f(x)-g(x)$ changes its sign between two points, and the graphs have no jumps, there is a crossing between them. Look at the middle, keep the half in which the sign changes, and repeat:
+\begin{verbatim}
+def crossing(f, g, low, high, steps=50):
+    d = lambda x: f(x) - g(x)
+    if d(low) * d(high) > 0:
+        return None
+    for _ in range(steps):
+        middle = (low + high) / 2
+        if d(low) * d(middle) <= 0:
+            high = middle
+        else:
+            low = middle
+    return (low + high) / 2
+\end{verbatim}
+It needs two functions of $x$. Make them from the plans with \texttt{lambda x:}, which means ``the function that takes $x$ to'':
+\begin{verbatim}
+A = lambda x: cost(plans["A"], x)
+B = lambda x: cost(plans["B"], x)
+crossing(A, B, 0, 5)
+\end{verbatim}
+This is called \emph{bisection}.\index{bisection} The length of the interval is a geometric sequence. How many steps do you need to go from a length of 5 to less than 0.001?
+
+\item \textbf{Say it with inequalities.} For which $x$ is each plan the cheapest? Write the answer as three intervals and check it with
+\begin{verbatim}
+def best(plans, x):
+    return min(plans, key=lambda name: cost(plans[name], x))
+
+best(plans, 6)
+\end{verbatim}
+If two plans cost the same, it gives only the first.
+
+\item \textbf{Look ahead.} You use 3 GB a month now, and each year you use 25\% more. In which year does plan C become the best? Solve it once with a logarithm and once with a loop:
+\begin{verbatim}
+use, year = 3, 0
+while best(plans, use) != "C" and year < 50:
+    year = year + 1
+    use = use * 1.25
+    print(year, use, best(plans, use))
+\end{verbatim}
+The limit of 50 years stops the loop if C never becomes the best.
+\end{enumerate}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=104mm,height=60mm,xmin=0,xmax=12.6,ymin=0,ymax=88,xtick={2,4,...,12},ytick={20,40,60,80},xlabel={GB},ylabel={dollars}]
+\addplot[main,domain=0:9.2]{12+8*x};\addplot[other]coordinates{(0,25)(5,25)(11,85)};\addplot[main,densely dashed,domain=0:12.2]{45};
+\addplot[only marks,mark=*,mbblue]coordinates{(1.625,25)(7,45)};
+\node[font=\small,anchor=south east]at(axis cs:8.3,79){A};\node[font=\small,anchor=west]at(axis cs:11,78){B};\node[font=\small,anchor=south]at(axis cs:11.7,45){C};
+\end{axis}
+\end{tikzpicture}
+\caption*{What your graph should look like. The two points are where the best plan changes.}
+\end{figure}
+
+\section*{How to know that it is right}
+
+Compare the crossings of the program with the ones that you solved by hand. Then try extreme cases. At $x=0$ the costs must be the fixed prices. For a very large $x$ the plan without a limit must win. And give the function \texttt{crossing} two graphs that \emph{don't} cross, such as two parallel lines. It should say \texttt{None} and not invent a number.
+
+\texttt{crossing} has limits. It finds one place where the sign changes. If two graphs cross twice in the interval, the signs at the ends are equal and it finds nothing. If they run on top of each other, it returns some point of that part. So always look at the graph too.
+
+\section*{Going further}
+
+Ask three people for their real plans and their real use, and put them into the notebook. Is anybody on the wrong plan? Then add a feature: a plan with a family price for $n$ people, or a price that changes after the first year. A finished notebook, \texttt{phone-plans.ipynb}, is in the folder \texttt{project} beside this book, and the answers are at the back.

@@ -9,7 +9,7 @@
 \RequirePackage{graphicx,booktabs,array,needspace,multicol,cancel}
 \RequirePackage[inline]{enumitem}
 \RequirePackage{tikz}
-\usetikzlibrary{angles,quotes,arrows.meta,calc,positioning,patterns,decorations.pathreplacing}
+\usetikzlibrary{angles,quotes,intersections,arrows.meta,calc,positioning,patterns,decorations.pathreplacing,decorations.markings}
 \RequirePackage{pgfplots}\pgfplotsset{compat=1.18}
 \usepgfplotslibrary{fillbetween}
 \RequirePackage[most]{tcolorbox}
@@ -90,7 +90,11 @@
   \setlength{\parskip}{0.55em}\mblabel{Example \thembbox}\enspace\textbf{#1}\par}{\end{tcolorbox}}
 \newcounter{mbstep}
 \newcommand{\solution}[1][]{\setcounter{mbstep}{0}\par\mblabel{Solution#1}\par\nobreak}
-\newcommand{\step}[1]{\stepcounter{mbstep}\par\textbf{Step \arabic{mbstep}\enspace #1.}\enspace}
+% a title that begins with a part, as in \step{(a) Domain}, gets no step number
+\makeatletter
+\def\mb@step#1#2\@nil#3{\ifx(#1\textbf{#3.}\else\stepcounter{mbstep}\textbf{Step \arabic{mbstep}\enspace #3.}\fi\enspace}
+\newcommand{\step}[1]{\par\mb@step#1\@nil{#1}}
+\makeatother
 \newcommand{\checkit}{\par\textbf{Check.}\enspace}
 \renewcommand{\proofname}{Why it is true}
 \renewcommand{\qedsymbol}{\textcolor{mbblue}{$\blacksquare$}}
@@ -150,6 +154,7 @@
   {\color{mbblue}\rule{\textwidth}{1.2pt}}\par\vspace{5mm}{\Large\color{black}#3\par}\vfill
   {\sffamily\color{mbgrey}\bookseries\par\medskip A series from middle school to graduate level\par}\end{titlepage}}
 % ---- geometry figures: degrees, a filled shape, the mark for an angle
+\newcommand{\vc}[1]{\mathbf{#1}} % vectors: bold upright
 \newcommand{\dg}{^\circ}
 \tikzset{shape fill/.style={fill=mbtint,draw=mbblue,thick},shape two/.style={fill=mbmid!75,draw=mbblue,thick},
   ang/.style={draw=mbblue,fill=mbmid!55,angle radius=6mm,angle eccentricity=1.5,font=\small},

@@ -1,0 +1,317 @@
+\chapter{Polynomials}
+
+\begin{opening}
+How can you draw the curve $y=x(x-2)^2(x+1)(x-3)$ without calculating a single point of it?
+\end{opening}
+
+\bigpicture
+
+Look at the factors. The value is zero when $x$ is $-1$, 0, 2 or 3, so those are the only places where the curve meets the $x$-axis. Between two of them it can't change sides, because no factor changes its sign there. Far out to the right all factors are positive, so the curve is above the axis there. Now walk from right to left: every time you pass a zero, one factor changes its sign and the curve crosses the axis. The exception is $x=2$, where the factor is squared. A square doesn't change its sign, so the curve only touches the axis and turns back.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=110mm,height=62mm,xmin=-1.7,xmax=4,ymin=-10,ymax=10,xtick={-1,1,2,3},xticklabels={,1,2,3},ytick=\empty,restrict y to domain=-14:14]
+\addplot[main,domain=-1.25:3.3,samples=160]{x*(x-2)^2*(x+1)*(x-3)};
+\addplot[only marks,mark=*,mbblue]coordinates{(-1,0)(0,0)(2,0)(3,0)};
+\node[font=\small,anchor=south]at(axis cs:2,1.0){touches};\node[font=\footnotesize,anchor=north west]at(axis cs:-1,0){$-1$};\node[font=\small,anchor=west]at(axis cs:3.35,5){above, far right};\node[font=\small]at(axis cs:1.6,-6.5){crosses at $-1$, 0 and 3};
+\end{axis}
+\end{tikzpicture}
+\caption{$y=x(x-2)^2(x+1)(x-3)$, drawn from its factors.}\label{fig:32open}
+\end{figure}
+
+So the factored form of a polynomial already tells you most of its graph. This chapter shows how to get that form. The key is division: every zero gives you a factor, and you can divide by it.
+
+\section{Degree and end behavior}
+
+\keyidea{Far away from zero, only the term with the highest power counts. It decides where both ends of the graph go.}
+
+\begin{definition}{Polynomial}
+A \term{polynomial} of \term{degree} $n$ is a function
+\[p(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\qquad\text{with }a_n\ne0,\]
+where $n$ is a whole number and the $a$'s are fixed numbers, the \emph{coefficients}. The term $a_nx^n$ is the \term{leading term}, and $a_0$ is the constant term.
+\end{definition}
+
+Lines have degree 1 and parabolas degree 2. A nonzero constant has degree 0. The constant 0 counts as a polynomial too, the \emph{zero polynomial}, but it has no degree. Degrees 3, 4 and 5 are called \emph{cubic}, \emph{quartic} and \emph{quintic}. When you multiply two polynomials, the leading terms multiply, so the degrees add: $x^2+1$ times $x^3-x$ has degree 5.
+
+Take $p(x)=x^3-20x^2+5$. At $x=5$ the middle term matters most, $-500$ against 125 and 5. But at $x=1{,}000$ the first term is $1{,}000{,}000{,}000$ and the second only $-20{,}000{,}000$. Write $p(x)=x^3\left(1-\frac{20}x+\frac5{x^3}\right)$ and you see why. When $x$ is huge, the fractions are close to 0 and only $x^3\cdot1$ is left. The same works for every polynomial.
+
+\begin{property}{End behavior}\index{end behavior}
+Far to the left and far to the right, a polynomial of degree $n\ge1$ behaves like its leading term $a_nx^n$.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item If $n$ is even, both ends go the same way: up if $a_n>0$, down if $a_n<0$.
+\item If $n$ is odd, the ends go opposite ways. For $a_n>0$ the graph comes from below on the left and goes up on the right.
+\end{itemize}
+\end{property}
+
+One consequence: a polynomial of odd degree has at least one real root. Its graph starts on one side of the axis and ends on the other, and it is an unbroken curve, so it has to cross. (That this argument is safe is a theorem of Volume~7.)
+
+\quickq{Where do the two ends of $y=-2x^4+x^3+100$ go?}
+
+\section{Long division}
+
+\keyidea{Polynomials can be divided with a remainder just like whole numbers. The remainder has a smaller degree than the divisor.}
+
+You know that $17=5\cdot3+2$. In the same way,
+\[x^3-4x+5=(x-2)(x^2+2x)+5.\]
+Here $x-2$ is the divisor, $x^2+2x$ the quotient and 5 the remainder.
+
+\begin{theorem}{Division with remainder}
+For any polynomials $p$ and $d$ with $d\ne0$ there is exactly one quotient $q$ and exactly one remainder $r$ with
+\[p(x)=d(x)\cdot q(x)+r(x),\]
+where $r$ is 0 or has a smaller degree than $d$.\index{long division of polynomials}
+\end{theorem}
+
+To find them, look only at the leading terms, step by step.
+
+\begin{example}{Dividing polynomials}
+Divide $2x^3-3x^2+4$ by $x-3$.
+
+\solution
+\step{Set it up with a place for every power} The missing $x$-term is $0x$.
+\[\begin{array}{@{}r@{\;}r@{\;}r@{\;}r@{\;}r@{}}
+&2x^2&{}+3x&{}+9&\\\cline{2-5}
+x-3\;\big)&2x^3&{}-3x^2&{}+0x&{}+4\\
+&2x^3&{}-6x^2&&\\\cline{2-3}
+&&3x^2&{}+0x&\\
+&&3x^2&{}-9x&\\\cline{3-4}
+&&&9x&{}+4\\
+&&&9x&{}-27\\\cline{4-5}
+&&&&31\\
+\end{array}\]
+
+\step{Repeat three moves} \emph{Divide} the leading terms: $2x^3\div x=2x^2$. \emph{Multiply}: $2x^2(x-3)=2x^3-6x^2$. \emph{Subtract}: $3x^2$ is left, and you bring down the next term. Go on until the degree is smaller than that of $x-3$.
+
+\step{Write the result} $2x^3-3x^2+4=(x-3)(2x^2+3x+9)+31$.
+
+\checkit Put in $x=1$. The left side is 3, and the right side is $(-2)\cdot14+31=3$.
+\end{example}
+
+\begin{mistake}
+In the subtraction, both signs change: $-3x^2-(-6x^2)=+3x^2$. Most errors in long division happen here. And don't forget the zero for a missing power, or the columns no longer match.
+\end{mistake}
+
+\quickq{Divide $x^2+5x+7$ by $x+2$.}
+
+\section{Remainders and factors}
+
+\keyidea{When you divide $p(x)$ by $x-a$, the remainder is $p(a)$. So $x-a$ is a factor exactly when $a$ is a root.}
+
+In the last example the remainder was 31. Now compute $p(3)=2\cdot27-3\cdot9+4=31$. It is the same number, and the reason takes one line.
+
+\begin{theorem}{Remainder theorem and factor theorem}\index{remainder theorem}\index{factor theorem}
+The remainder of $p(x)$ after division by $x-a$ is $p(a)$. In particular, $x-a$ is a factor of $p(x)$ if and only if $p(a)=0$.
+\end{theorem}
+\begin{proof}
+The remainder has a smaller degree than $x-a$, so it is a constant $r$, and $p(x)=(x-a)q(x)+r$ for every $x$. Put in $x=a$. The product is zero, and $p(a)=r$ is left.
+\end{proof}
+
+\emph{Every root you find can be split off as a factor}, and what is left has one degree less.
+
+Where to look for a first root? If the integer $a$ is a root of a polynomial with integer coefficients, then $a_0=-a\,(a_1+a_2a+\cdots)$, so $a$ divides the constant term.
+
+\begin{example}{Factoring a cubic}\label{ex:32cubic}
+Factor $p(x)=x^3-2x^2-5x+6$.
+
+\solution
+\step{Find one root by trying} If an integer is a root, it divides 6. Try 1: $1-2-5+6=0$. So 1 is a root and $x-1$ is a factor.
+
+\step{Divide} $x^3-2x^2-5x+6=(x-1)(x^2-x-6)$.
+
+\step{Factor the rest} $x^2-x-6=(x-3)(x+2)$. So $p(x)=(x-1)(x-3)(x+2)$, with the roots $-2$, 1 and 3.
+\end{example}
+
+For fractions there is a similar rule.
+
+\begin{property}{Candidates for rational roots}\index{rational roots}
+If a polynomial with integer coefficients has the root $\frac st$ in lowest terms, then $s$ divides the constant term and $t$ divides the leading coefficient. (If the constant term is 0, take out the factor $x$ first.)
+\end{property}
+
+For $2x^3+3x^2-8x+3$ the only candidates are $\pm1,\pm3,\pm\frac12,\pm\frac32$. Three of them work: 1, $-3$ and $\frac12$. If none of the candidates works, the polynomial has no rational root, though it can still have irrational ones.
+
+\quickq{What is the remainder when $x^{10}+1$ is divided by $x-1$?}
+
+\section{Roots with multiplicity}
+
+\keyidea{A factor can occur more than once. If it occurs an even number of times, the graph touches the axis there. If an odd number of times, it crosses.}
+
+\begin{definition}{Multiplicity}
+The root $a$ of $p$ has the \term[multiplicity of a root]{multiplicity} $k$ if $p(x)=(x-a)^kq(x)$ with $q(a)\ne0$.
+\end{definition}
+
+Near $x=a$ the factor $q(x)$ hardly changes, so the graph looks like $q(a)\cdot(x-a)^k$, a stretched power function. For $k=1$ it goes through the axis like a line. For $k=2$ it touches like a parabola. For $k=3$ it crosses, but it lies flat for a moment, like $x^3$ at the origin.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\foreach \k/\t/\s in {1/{$k=1$: crosses}/0,2/{$k=2$: touches}/50,3/{$k=3$: crosses, flat}/100}{
+\begin{axis}[mbaxis,xshift=\s mm,width=50mm,height=40mm,xmin=-1.4,xmax=1.6,ymin=-1.5,ymax=1.7,xtick=\empty,ytick=\empty,grid=none,ylabel={},title style={yshift=-1.5mm},title={\small\t},axis y line=none]
+\addplot[main,domain=-1.12:1.12]{x^\k};\addplot[only marks,mark=*,mbblue]coordinates{(0,0)};\end{axis}}
+\end{tikzpicture}
+\caption{A root of multiplicity 1, 2 and 3.}\label{fig:32mult}
+\end{figure}
+
+Each root uses up at least one factor, and the degrees of the factors add up to the degree of the product.
+
+\begin{theorem}{Number of roots}
+A polynomial of degree $n$ has at most $n$ roots, even if each is counted as often as its multiplicity says.
+\end{theorem}
+
+So a line and the graph of a polynomial of degree 5 meet at most 5 times, because their difference is again a polynomial of degree 5. And two polynomials of degree at most $n$ that agree at $n+1$ points are the same, since their difference would have too many roots.
+
+A polynomial may have fewer real roots than its degree. $x^3-1=(x-1)(x^2+x+1)$ has only the real root 1, because the quadratic factor has a negative discriminant. Chapter~3 finds the missing two.
+
+\quickq{Give the roots of $x^2(x+3)(x-1)^3$ with their multiplicities. What is the degree?}
+
+\section{Sketching from the factors}
+
+\keyidea{Mark the roots, start on the side given by the leading term, and cross or touch at each root.}
+
+\begin{method}{Sketching a factored polynomial}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Mark all roots on the $x$-axis, with their multiplicities.
+\item Use the sign of the leading term to decide where the right end goes.
+\item Move from right to left. Cross the axis at roots with odd multiplicity and turn back at roots with even multiplicity.
+\item Put in the $y$-intercept $p(0)$ for the scale.
+\end{enumerate}
+\end{method}
+
+\begin{example}{A sketch}
+Sketch $y=-\frac12(x+2)(x-1)^2(x-3)$.
+
+\solution
+\step{Roots} $-2$ and 3 are simple, and 1 is a double root.
+
+\step{Ends} The leading term is $-\frac12x^4$, so both ends go down.
+
+\step{Walk from the right} The curve comes from below, crosses at 3, stays above the axis and touches it at 1, is above again, and crosses at $-2$.
+
+\step{Scale} $y(0)=-\frac12\cdot2\cdot1\cdot(-3)=3$.
+\end{example}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=96mm,height=56mm,xmin=-3,xmax=4.2,ymin=-4,ymax=8.5,xtick={-2,-1,1,2,3},xticklabels={,$-1$,1,2,},ytick={3,6}]
+\addplot[main,domain=-2.22:3.22,samples=140]{-0.5*(x+2)*(x-1)^2*(x-3)};\addplot[only marks,mark=*,mbblue]coordinates{(-2,0)(1,0)(3,0)(0,3)};\node[font=\footnotesize,anchor=north west]at(axis cs:-2,0){$-2$};\node[font=\footnotesize,anchor=north east]at(axis cs:3,0){3};
+\end{axis}
+\end{tikzpicture}
+\caption{$y=-\frac12(x+2)(x-1)^2(x-3)$.}
+\end{figure}
+
+The sketch shows the signs and the shape. It doesn't tell you exactly how high the hills are or where their tops lie. For that you need the derivative, in Volume~7. What we can say now is that a polynomial of degree $n$ has at most $n-1$ hills and valleys.
+
+\quickq{A sketch of a polynomial touches the axis at $x=0$, crosses at $x=4$, and goes up on the right. Give the simplest formula.}
+
+\section{Building a polynomial through points}
+
+\keyidea{Through any $n+1$ points with different $x$ goes exactly one polynomial of degree at most $n$.}
+
+Two points fix a line, and three fix a parabola (or a line, if they happen to lie on one). In general you could write down one equation per point and solve for the coefficients. A better way builds the answer from pieces that are easy to control.
+
+\begin{example}{A parabola through three points}
+Find the polynomial of degree at most 2 through $(1,4)$, $(2,1)$ and $(4,7)$.
+
+\solution
+\step{Make a piece for each point} The product $(x-2)(x-4)$ is 0 at $x=2$ and $x=4$. At $x=1$ it is $(-1)(-3)=3$. So $4\cdot\frac{(x-2)(x-4)}3$ is 4 at the first point and 0 at the others. In the same way build
+\[1\cdot\frac{(x-1)(x-4)}{(1)(-2)}\qquad\text{and}\qquad7\cdot\frac{(x-1)(x-2)}{(3)(2)}.\]
+
+\step{Add the pieces} At each of the three $x$ values only one piece is not zero, and it has the right height:
+\[p(x)=\tfrac43(x-2)(x-4)-\tfrac12(x-1)(x-4)+\tfrac76(x-1)(x-2).\]
+
+\step{Tidy up} $p(x)=2x^2-9x+11$.
+
+\checkit $2-9+11=4$, $\;8-18+11=1$, $\;32-36+11=7$.
+\end{example}
+
+This is \term{Lagrange interpolation}. It works for any number of points, and the theorem on the number of roots shows that there is no second answer.
+
+\begin{mistake}
+A curve through all the data isn't always a good description of it. If ten measurements lie roughly on a line, a polynomial of degree 9 hits every point and swings wildly between them. For noisy data, a simple curve that misses each point a little is better. Volume~28 returns to this.
+\end{mistake}
+
+\quickq{How many polynomials of degree 2 go through the two points $(0,0)$ and $(1,1)$?}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{42mm}L{102mm}@{}}\toprule
+Idea & What it says\\\midrule
+end behavior & The leading term decides. Even degree: same direction. Odd degree: opposite directions.\\[2pt]
+division & $p=d\cdot q+r$, with $r$ of smaller degree than $d$.\\[2pt]
+remainder theorem & Dividing by $x-a$ leaves $p(a)$.\\[2pt]
+factor theorem & $x-a$ is a factor exactly when $p(a)=0$.\\[2pt]
+multiplicity & Odd: the graph crosses. Even: it touches.\\[2pt]
+number of roots & At most the degree.\\[2pt]
+interpolation & $n+1$ points fix one polynomial of degree at most $n$.\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Give the degree and the leading term, and say where the two ends of the graph go.
+\begin{rowparts}\item $3x^4-x^5+2$ \item $(x+1)(x-2)(2x+3)$ \item $(1-x^2)^3$\end{rowparts}\end{problem}
+
+\begin{problem}Divide, with remainder.
+\begin{parts}\item $x^3+2x^2-x+4$ by $x+1$ \item $6x^3-x^2+1$ by $2x-1$ \item $x^4+1$ by $x^2+1$\end{parts}\end{problem}
+
+\begin{problem}Without dividing, find the remainder of $x^3-4x^2+7$ after division by
+\begin{rowparts}\item $x-1$ \item $x+2$ \item $x$\end{rowparts}\end{problem}
+
+\begin{problem}Is $x-2$ a factor?
+\begin{rowparts}\item $x^3-8$ \item $x^3+x^2-10$ \item $x^4-3x^2-4$\end{rowparts}\end{problem}
+
+\begin{problem}Give all roots with their multiplicities, and say whether the graph crosses or touches.
+\begin{rowparts}\item $(x-4)^2(x+1)$ \item $x^3(x-5)$ \item $x^3-6x^2+9x$\end{rowparts}\end{problem}
+
+\begin{problem}List all candidates for rational roots of $3x^3-x^2+2x-2$.\end{problem}
+
+\begin{problem}Sketch the graph from the factors.
+\begin{rowparts}\item $y=x(x-2)(x+2)$ \item $y=-(x+1)^2(x-2)$ \item $y=x^2(x-3)^2$\end{rowparts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Factor completely.
+\begin{rowparts}\item $x^3-7x+6$ \item $x^3+x^2-8x-12$ \item $2x^3+3x^2-8x+3$\end{rowparts}\end{problem}
+
+\begin{problem}Solve $x^3-3x^2-x+3=0$, and then $x^3-3x^2-x+3>0$.\end{problem}
+
+\begin{problem}One root of $x^3-6x^2+7x+4=0$ is 4. Find the others.\end{problem}
+
+\begin{problem}Find $k$ so that $x+3$ is a factor of $x^3+kx^2-4x+6$.\end{problem}
+
+\begin{problem}Find the cubic polynomial with the roots $-1$, 2 and 5 whose graph crosses the $y$-axis at 20.\end{problem}
+
+\begin{problem}Find the polynomial of degree at most 2 through $(0,1)$, $(1,3)$ and $(3,-5)$.\end{problem}
+
+\begin{problem}A box without a lid is made from a square sheet of 12~cm by 12~cm. You cut a square of side $x$ out of each corner and fold up the sides.
+\begin{parts}\item Write the volume $V(x)$ in factored form. Which $x$ make sense? \item For which $x$ is the volume $100\text{ cm}^3$? One answer is easy to guess. Find the other to two decimals. \item Sketch $V$ for all real $x$ and mark the part that belongs to the box.\end{parts}\end{problem}
+
+\begin{problem}Factor $x^4-13x^2+36$. \emph{Hint}: let $u=x^2$. Then sketch the graph.\end{problem}
+
+\begin{problem}Solve $x^4+x^3-7x^2-x+6=0$.\end{problem}
+
+\begin{problem}A polynomial has the remainder 5 after division by $x-1$ and the remainder $-1$ after division by $x+2$. What is its remainder after division by $(x-1)(x+2)$?\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Divide $x^2-1$, $x^3-1$, $x^4-1$ and $x^5-1$ by $x-1$.
+\begin{parts}\item What is the pattern? Explain it by multiplying. \item Use it to calculate $1+3+9+27+81+243$ in one step. \item Use it to show that $7^{20}-1$ is divisible by 6.\end{parts}\end{problem}
+
+\begin{problem}Let $x^2+bx+c$ have the roots $r$ and $s$.
+\begin{parts}\item Expand $(x-r)(x-s)$ to show that $r+s=-b$ and $rs=c$. \item Do the same for a cubic $x^3+bx^2+cx+d$ with the roots $r,s,t$. \item The roots of $x^3-6x^2+11x-6$ are three different positive integers. Find them from these formulas only.\end{parts}\end{problem}
+
+\begin{problem}The population of a town was 10, 12 and 18 thousand in the years 2000, 2010 and 2020.
+\begin{parts}\item Find the polynomial of degree at most 2 through these three points, with $t$ in decades after 2000. \item What does it say about 2050, and about 1950? \item Discuss: when can you trust such a curve, and when not?\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}Find all $a$ and $b$ for which $(x-1)^2$ is a factor of $ax^4+bx^3+1$.\end{starproblem}
+
+\begin{starproblem}A polynomial $p$ of degree 4 has $p(1)=1$, $p(2)=2$, $p(3)=3$, $p(4)=4$ and $p(0)=24$. Find $p(5)$. \emph{Hint}: look at $p(x)-x$.\end{starproblem}
+
+\begin{starproblem}Let $p$ be a polynomial with integer coefficients.
+\begin{parts}\item Show that $p(a)-p(b)$ is divisible by $a-b$ for any two different integers $a$ and $b$. \emph{Hint}: Problem 18. \item Can such a polynomial have $p(1)=4$ and $p(6)=7$? \item Suppose that $p(0)$ and $p(1)$ are both odd. Show that $p$ has no integer root.\end{parts}\end{starproblem}
+
+\begin{starproblem}Factor $x^4+4$ into two quadratic polynomials with integer coefficients. For which positive integers $n$ is $n^4+4$ a prime number? \emph{Hint}: add and subtract $4x^2$.\end{starproblem}
+
+\begin{starproblem}You think of a polynomial whose coefficients are whole numbers $0,1,2,\ldots$ (as large as you like). I may ask for its value at two numbers of my choice, the second chosen after I have heard the first answer. Show that this is enough to find all the coefficients.\end{starproblem}
+\countproblems
