@@ -1,0 +1,64 @@
+\chapter*{Project: A Budget That Answers Questions}
+\addcontentsline{toc}{chapter}{Project: A Budget That Answers Questions}
+\markboth{Project: a budget that answers questions}{}
+
+\textbf{What you will make.} A spreadsheet for a class trip. When somebody asks ``what if only 22 students come?'' or ``what if the bus gets 10\% more expensive?'', you change one cell and the answer is there.
+
+\textbf{Tool.} Google Sheets or LibreOffice Calc. Both are free and work like the spreadsheets used in nearly every office. (LibreOffice runs on your own computer and needs no account.) \textbf{Chapters used.} 3 (percent), 5 and 6 (formulas and equations), 8 (lines that cross).
+
+\section*{The idea}
+
+In a spreadsheet, a cell such as \texttt{B4} is a variable, and \texttt{=B4*B5+B6} is an expression. Put every number in a cell of its own and let the formulas only point to those cells. Then the sheet is a \emph{model} of the trip: change one cell, and everything that depends on it changes too.
+
+\section*{The trip}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}llr@{}}\toprule
+Cell & Meaning & Value\\\midrule
+B2 & students & 28\\
+B3 & teachers & 2\\
+B4 & bus, fixed price (\$) & 420\\
+B5 & train, price per person (\$) & 17\\
+B6 & museum, normal price per person (\$) & 12\\
+B7 & group discount & 10\%\\
+B8 & smallest group for the discount & 25\\
+B9 & lunch per person (\$) & 8.50\\
+B10 & money from the school (\$) & 150\\\bottomrule
+\end{tabular}
+\caption*{The inputs. Teachers travel, visit and eat like students, but only students pay.}
+\end{table}
+
+\section*{Steps}
+
+\begin{enumerate}[itemsep=3pt]
+\item \textbf{Inputs.} Type the table into cells \texttt{A2} to \texttt{B10}, with the meaning and the unit in column A. Shade these cells. No price and no count of the trip is typed anywhere else.
+\item \textbf{Formulas.} In \texttt{A13} to \texttt{B20}, write these. \texttt{IF(test,a,b)} gives \texttt{a} when the test is true and \texttt{b} when it isn't, \texttt{>=} means $\ge$, and \texttt{MIN} picks the smaller number. Work out each cell by hand once and compare.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Cell & Meaning & Formula\\\midrule
+B13 & people & \texttt{=B2+B3}\\
+B14 & bus cost & \texttt{=B4}\\
+B15 & train cost & \texttt{=B5*B13}\\
+B16 & museum cost & \texttt{=B6*B13*IF(B13>=B8,1-B7,1)}\\
+B17 & lunch cost & \texttt{=B9*B13}\\
+B18 & total with the cheaper way to travel & \texttt{=MIN(B14,B15)+B16+B17}\\
+B19 & left for the students to pay & \texttt{=B18-B10}\\
+B20 & each student pays & \texttt{=B19/B2}\\\bottomrule
+\end{tabular}\end{center}
+With the numbers above, each student pays 30.32 dollars.
+\item \textbf{A break-even line.} Bus and train cost the same when $17n=420$. Solve this by hand. Then type the numbers of people $10,12,14,\ldots,40$ into \texttt{D2} to \texttt{D17}. Write \texttt{=\$B\$4} in \texttt{E2} for the bus and \texttt{=\$B\$5*D2} in \texttt{F2} for the train, and copy both down by dragging the corner of the cell. The dollar signs keep an address fixed while you copy.
+\item \textbf{One clear chart.} Draw both costs with the people column on the horizontal axis (in LibreOffice, choose \emph{XY (Scatter)} with lines). Label the axes with units, give the chart a title that states what it shows and not just ``Bus and train'', and remove shadows and 3D effects.
+\item \textbf{Questions.} Answer (a) and (b) by changing inputs, and write each answer in a sentence.
+ \begin{enumerate}[label=(\alph*),itemsep=1pt]
+ \item Three students fall ill. What does each of the others pay?
+ \item The bus company raises its price by 10\%. By what percent does the price per student rise? Why isn't it 10\%?
+ \item The class is just below the group size: 22 students and 2 teachers. Is it worth buying one extra museum ticket, which nobody uses, to get the discount? Work this one out beside the sheet.
+ \end{enumerate}
+\end{enumerate}
+
+\section*{How to know that it is right}
+
+A model that looks good can still be wrong, so test it as you would test algebra. Try a case you can do in your head: with 0 teachers, 1 student and no money from the school, that student should pay $17+12+8.50=37.50$ dollars. Try an extreme case: for 1,000 students the sheet still books a single bus for 420 dollars, so this model is only good for small groups. Then give the sheet to a friend without explaining anything. If the friend can answer question (a) from it, the labels are good enough.
+
+\section*{Going further}
+
+The class wants to charge 32 dollars. Assume that you take the bus and get the group discount. From how many students on is that enough? Solve it by algebra, check both assumptions, and test the answer in the sheet. A finished sheet, \texttt{trip-budget.xlsx}, is in the folder \texttt{project} beside this book, and the answers are at the back.

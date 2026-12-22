@@ -1,0 +1,362 @@
+\chapter{Linear Functions and Lines}
+
+\begin{opening}
+Tank A holds 5 L of water, and 3 L more flow in every minute. Tank B holds 20 L and loses 2 L every minute. After how many minutes do they hold the same amount, and from when on does A hold more?
+\end{opening}
+
+\bigpicture
+
+A quantity that changes by the same amount in every step is called \emph{linear}, and its graph is a straight line. A line is fixed by two facts: how steep it is and one point it goes through. If you know those, you can write its equation, and the equation then answers questions about the line without a drawing.
+
+So lines connect algebra with geometry. A system of two equations is two lines, and its solution is where they cross. An inequality asks where one line is above another. And parallel, perpendicular, distance and midpoint, which are words of geometry, all become short calculations.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=7mm and 9mm]
+\node[mapbox](a){\textbf{Constant change}\\+3 L every minute};
+\node[mapbox,right=of a](b){\textbf{A line}\\$y=3x+5$\\slope 3, starts at 5};
+\node[mapbox,right=of b](c){\textbf{Two lines cross}\\solve two equations};
+\node[mapbox,below=of a,xshift=8mm](d){\textbf{One line above another}\\solve an inequality};
+\node[mapbox,below=of c](e){\textbf{Geometry by numbers}\\parallel, perpendicular,\\distance, midpoint};
+\draw[maparrow](a)--(b);\draw[maparrow](b)--(c);\draw[maparrow](b.south west)--(d.north east);\draw[maparrow](b.south east)--(e.north west);
+\end{tikzpicture}
+\caption{How the parts of this chapter fit together.}
+\end{figure}
+
+Few things in nature are exactly linear, but almost any smooth curve looks straight if you look at a small enough piece of it. Calculus is built on that observation.
+
+\section{Functions and graphs}
+
+\keyidea{A function is a rule that gives exactly one output for each input. Its graph is the picture of all its input and output pairs.}
+
+The rule $y=2x+1$ takes a number, doubles it and adds 1. Put in 1 and you get 3, put in 2 and you get 5. The same input always gives the same output, like a vending machine in which each button belongs to one drink.
+
+\begin{definition}{Function}
+A \term{function} assigns exactly one value $y$ to each allowed value of $x$. If the function is called $f$, we write $f(x)=2x+1$, and $f(3)=2\cdot3+1=7$ is its value at 3. (Read $f(3)$ as ``$f$ of 3''. It isn't a multiplication.) A function of the form $f(x)=ax+b$ is called a \term{linear function}.
+\end{definition}
+
+The graph of $f$ is the set of points $(x,f(x))$, as in Chapter 7. For $y=2x+1$, the point $(2,5)$ is on the graph because $2\cdot2+1=5$, while $(3,5)$ is not, because $2\cdot3+1=7$.
+
+\begin{example}{Values both ways}
+For $f(x)=-3x+4$, find $f(-2)$. If $(a,-8)$ lies on the graph, what is $a$?
+
+\solution
+\step{From $x$ to $y$} $f(-2)=-3\cdot(-2)+4=10$.
+
+\step{From $y$ to $x$} $f(a)=-8$ means $-3a+4=-8$, so $-3a=-12$ and $a=4$.
+
+\checkit $f(4)=-12+4=-8$.
+\end{example}
+
+\quickq{Which of $(-1,-1)$ and $(-1,1)$ lies on the graph of $y=2x+1$?}
+
+\section{Slope and the equation of a line}
+
+\keyidea{Slope is how far a line rises for each step to the right. The line with slope $a$ through $(p,q)$ is $y=a(x-p)+q$.}
+
+\begin{definition}{Slope}
+The \term{slope} of a line is the change in $y$ divided by the change in $x$ between any two of its points $(x_1,y_1)$ and $(x_2,y_2)$ with $x_1\ne x_2$:
+\[\text{slope}=\frac{y_2-y_1}{x_2-x_1}.\]
+\end{definition}
+
+Between $(1,3)$ and $(4,9)$ the line goes 3 to the right and 6 up, so its slope is $\frac63=2$. It doesn't matter which two points you use, or which one you call the first, as long as top and bottom are subtracted in the same order. A positive slope goes uphill to the right, a negative slope goes downhill, and 0 is level.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbsquare,width=80mm,xmin=-3.6,xmax=5.2,ymin=-3.4,ymax=3.9,xtick={-3,...,3},ytick={-3,...,3},clip=false]
+\addplot[main,domain=-1.6:1.75]{2*x};\addplot[other,domain=-3.2:3.2]{x};\addplot[other,densely dashed,domain=-3.3:3.3]{x/2};\addplot[helper,domain=-3.2:3.2]{-x};
+\node[font=\small,anchor=south]at(axis cs:1.75,3.5){$y=2x$};\node[font=\small,anchor=west]at(axis cs:3.2,3.2){$y=x$};\node[font=\small,anchor=west]at(axis cs:3.3,1.65){$y=\frac12x$};\node[font=\small,anchor=south west]at(axis cs:-3.4,2.95){$y=-x$};
+\end{axis}
+\begin{axis}[mbsquare,xshift=80mm,width=72mm,xmin=-3.6,xmax=4.4,ymin=-2.4,ymax=5.4,xtick={-3,...,3},ytick={-2,...,5},clip=false]
+\addplot[main,domain=-2.6:1.1]{2*x+3};\addplot[other,domain=-1.1:2.6]{2*x};
+\draw[mbblue,-latex,thick](axis cs:1,2)--(axis cs:1,4.9);\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:1.75,2.6){$y=2x$};
+\node[font=\small,anchor=east,fill=white,inner sep=1pt]at(axis cs:-1.15,1.3){$y=2x+3$};\node[font=\small,anchor=south]at(axis cs:1.0,5.15){up 3};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: lines $y=ax$ with different slopes. Right: adding 3 to every value lifts the whole line by 3 and leaves its slope alone.}\label{fig:8slopes}
+\end{figure}
+
+In $y=ax+b$, the number $a$ is the slope and $b$ is the value at $x=0$. The points where a line meets the axes have names. Its \term{y-intercept} is the $y$-coordinate where it crosses the $y$-axis, which is $b$. Its \term{x-intercept} is the $x$-coordinate where it crosses the $x$-axis, and you find it by setting $y=0$. For $y=2x+3$ they are 3 and $-\frac32$.
+
+\begin{property}{The line with a given slope through a given point}
+There is exactly one line with slope $a$ through the point $(p,q)$. Its equation is
+\[y=a(x-p)+q.\]
+\end{property}
+
+Read it as a set of directions: start at $(p,q)$, go $x-p$ to the side, and climb $a$ for each step, so $a(x-p)$ in all. With two points given, find the slope first and then use either point.
+
+\begin{example}{A line through two points}
+Find the equation of the line through $(-1,1)$ and $(2,7)$.
+
+\solution
+\step{Slope} $\dfrac{7-1}{2-(-1)}=\dfrac63=2$.
+
+\step{Use one point} With $(-1,1)$: $y=2(x+1)+1=2x+3$.
+
+\checkit The other point fits as well: $2\cdot2+3=7$.
+\end{example}
+
+\subsection*{Moving a line}
+
+Adding $q$ to the output moves a graph up by $q$. To move it to the \emph{right} by $p$, replace $x$ by $x-p$. So moving $y=2x$ to the right by 3 gives $y=2(x-3)$. Check it on one point: the old line passes through $(0,0)$, so the new one must pass through $(3,0)$, and indeed $2(3-3)=0$. With $2(x+3)$ it would not. The same rule holds for every graph.
+
+\begin{mistake}
+Is a line with slope $-3$ less steep than one with slope 2, because $-3<2$? No. Steepness is the absolute value of the slope, and $|{-3}|$ is larger than 2. The sign only tells you uphill or downhill.
+\end{mistake}
+
+\quickq{Which is steeper, a line of slope $-\frac12$ or one of slope $\frac13$?}
+
+\section{The graph of a linear equation}
+
+\keyidea{The graph of $ax+by+c=0$ is a line (unless $a$ and $b$ are both 0). If $b\ne0$, solve for $y$ to see its slope.}
+
+The equation $2x+y=4$ has two unknowns and endlessly many solutions: $(0,4)$, $(1,2)$, $(2,0)$, $(3,-2)$ and so on. Written as $y=-2x+4$, it is a line of slope $-2$. The solutions of the equation are the points of that line.
+
+\begin{property}{Linear equations are lines}
+If $a$ and $b$ are not both 0, the graph of $ax+by+c=0$ is a straight line. If $b\ne0$, it has slope $-\frac ab$ and $y$-intercept $-\frac cb$. If $b=0$, it is a vertical line. (Here $a$ is only a coefficient, not the slope.)
+\end{property}
+
+A \term{vertical line} such as $x=3$ contains all points whose $x$-coordinate is 3, whatever their $y$. It is not the graph of a function, since one $x$ has many values $y$. It has no slope either, because the change in $x$ is 0 and you can't divide by it. A \term{horizontal line} such as $y=-1$ is the graph of a function with slope 0.
+
+\begin{example}{Reading a line from its equation}
+Find the slope and both intercepts of $3x-2y-6=0$.
+
+\solution
+\step{Solve for $y$} $-2y=-3x+6$, so $y=\frac32x-3$. The slope is $\frac32$ and the $y$-intercept is $-3$.
+
+\step{Set $y=0$ in the original} $3x-6=0$, so the $x$-intercept is 2.
+
+\checkit From $(0,-3)$ to $(2,0)$ the line rises 3 in 2 steps, which is slope $\frac32$.
+\end{example}
+
+\quickq{Is $2y-6=0$ a vertical or a horizontal line?}
+
+\section{Two lines and simultaneous equations}
+
+\keyidea{Where two lines cross, both equations are true at once. So solving two equations and finding a crossing point are the same task.}
+
+After $x$ minutes tank A holds $y=3x+5$ liters and tank B holds $y=-2x+20$ liters. The moment when they are equal is where the graphs meet.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=100mm,height=64mm,xmin=0,xmax=8.7,ymin=0,ymax=33,xtick={0,...,8},ytick={0,5,...,30},xlabel={min},ylabel={L}]
+\addplot[main,domain=0:8]{3*x+5};\addplot[other,domain=0:8]{20-2*x};
+\addplot[only marks,mark=*,mbblue]coordinates{(3,14)};\node[anchor=south,font=\small]at(axis cs:2.9,15.3){$(3,14)$};
+\node[anchor=south east,font=\small]at(axis cs:7,26.4){A: $y=3x+5$};\node[anchor=south west,font=\small]at(axis cs:5.4,9.6){B: $y=-2x+20$};
+\end{axis}
+\end{tikzpicture}
+\caption{The two tanks hold the same amount after 3 minutes. To the right of the crossing point, A is above B.}\label{fig:8tanks}
+\end{figure}
+
+Two equations that must hold together are called \term{simultaneous equations}, or a \emph{system}. There are two ways to solve them, and both get rid of one unknown.
+
+\begin{method}{Two ways to solve a system}
+\textbf{Substitution.} Solve one equation for one unknown and put the result into the other equation.\index{substitution}
+
+\textbf{Elimination.} Multiply the equations so that one unknown has opposite coefficients, and add them.\index{elimination}
+\end{method}
+
+\begin{example}{One system each way}
+Solve (a) $y=3x+5$ and $y=-2x+20$, (b) $3x+2y=16$ and $5x-4y=12$.
+
+\solution
+\step{(a) Substitute} Both right sides equal $y$, so $3x+5=-2x+20$. Then $5x=15$, $x=3$, and $y=3\cdot3+5=14$. The tanks are equal after 3 minutes, with 14 L each.
+
+\step{(b) Eliminate $y$} Double the first equation, so that $4y$ and $-4y$ will cancel: $6x+4y=32$. Add the second: $11x=44$, so $x=4$. The first equation then gives $12+2y=16$, so $y=2$.
+
+\checkit (a) B: $20-2\cdot3=14$. (b) Second equation: $20-8=12$.
+\end{example}
+
+How many solutions can there be? Think of the lines. If the slopes are different, they cross exactly once. If the slopes are equal, the lines are either parallel and never meet (no solution) or they are the same line (infinitely many). In the algebra, the unknowns then disappear, as in Chapter 6: $x+2y=3$ and $2x+4y=10$ lead to $6=10$, so there is no solution.
+
+A drawing shows how many solutions there are and roughly where, and the algebra gives the exact numbers. The lines $y=x+1$ and $y=-2x+3$ cross at $\left(\frac23,\frac53\right)$, which is hard to read off a graph.
+
+\section{Linear inequalities and lines}
+
+\keyidea{Solve an inequality like an equation, but turn the sign around when you multiply or divide by a negative number.}
+
+Since $2<5$, also $2+4<5+4$ and $3\cdot2<3\cdot5$. But multiply by $-1$ and the order flips: $-2>-5$. On the number line, multiplying by $-1$ exchanges left and right.
+
+\begin{property}{Rules for inequalities}
+If $a<b$, then $a+c<b+c$ for every $c$. If $c>0$, then $ac<bc$. If $c<0$, then $ac>bc$.\index{inequality} The same holds for division, and with $\le$ and $\ge$, which mean ``less than or equal to'' and ``greater than or equal to''.
+\end{property}
+
+\begin{example}{Solving an inequality}
+Solve $5-2x\ge3x-10$.
+
+\solution
+\step{Gather} Subtract $3x$ and subtract 5 on both sides: $-5x\ge-15$.
+
+\step{Divide by $-5$ and turn the sign} $x\le3$.
+
+\checkit At $x=3$ both sides are $-1$. For $x=0$ we get $5\ge-10$, which is true, and for $x=4$ we get $-3\ge2$, which is false.
+\end{example}
+
+The graph says the same thing without algebra. An inequality such as $3x+5>-2x+20$ asks for which $x$ line A is above line B. In Figure~\ref{fig:8tanks} that is to the right of the crossing point, so $x>3$, and tank A holds more after the first 3 minutes. In the same way $2x-4>0$ asks where the line $y=2x-4$ is above the $x$-axis, and the answer is to the right of its $x$-intercept, $x>2$.
+
+\begin{example}{Which rental is cheaper?}
+Bike rental A charges 3 dollars and then 1 dollar an hour. Rental B charges 1.50 dollars an hour and nothing else. When is A cheaper?
+
+\solution
+\step{Write it as an inequality} For $x$ hours, A is cheaper when $3+x<1.5x$.
+
+\step{Solve} $3<0.5x$, so $x>6$. A is cheaper for more than 6 hours.
+
+\checkit For 1 hour A costs 4 and B costs 1.50. For 10 hours A costs 13 and B costs 15. At exactly 6 hours both cost 9.
+\end{example}
+
+\begin{mistake}
+``A is not cheaper than B'' includes the case of equal prices, so it is written with $\ge$ and not with $>$. The difference between $>$ and $\ge$ is whether the crossing point itself belongs to the answer.
+\end{mistake}
+
+\quickq{Solve $-2x\le8$.}
+
+\section{Lines and shapes}
+
+\keyidea{Parallel lines have equal slopes, perpendicular lines have slopes with product $-1$, and distances come from the Pythagorean theorem.}
+
+\subsection*{Three points on one line}
+
+Three points lie on one line exactly when the slope from the first to the second equals the slope from the second to the third. For $(-1,-2)$, $(1,4)$ and $(3,k)$ the first slope is $\frac62=3$, so $\frac{k-4}2=3$ and $k=10$.
+
+\subsection*{Parallel and perpendicular}
+
+Turn a line with slope 2 by a quarter turn. The step ``1 to the right, 2 up'' becomes ``1 up, 2 to the left'', as Figure~\ref{fig:8perp} shows, and that is slope $-\frac12$. In general slope $a\ne0$ turns into $-\frac1a$. (A horizontal and a vertical line are perpendicular too, but a vertical line has no slope.)
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbsquare,width=86mm,xmin=-3.6,xmax=3.4,ymin=-1.4,ymax=3.6,xtick={-3,...,3},ytick={-1,...,3}]
+\addplot[main,domain=-0.6:1.65]{2*x};\addplot[other,domain=-3.3:2.2]{-x/2};
+\fill[mbmid,opacity=0.5](axis cs:0,0)--(axis cs:1,0)--(axis cs:1,2)--cycle;\fill[mbmid,opacity=0.5](axis cs:0,0)--(axis cs:0,1)--(axis cs:-2,1)--cycle;
+\node[font=\small,anchor=west]at(axis cs:1.55,3.0){$y=2x$};\node[font=\small,anchor=south]at(axis cs:-2.7,1.55){$y=-\frac12x$};
+\node[font=\scriptsize]at(axis cs:0.6,0.25){1};\node[font=\scriptsize]at(axis cs:1.2,1.3){2};\node[font=\scriptsize]at(axis cs:-0.18,0.62){1};\node[font=\scriptsize]at(axis cs:-1,1.22){2};
+\end{axis}
+\end{tikzpicture}
+\caption{The triangle on the right, turned a quarter turn, is the triangle on the left.}\label{fig:8perp}
+\end{figure}
+
+\begin{property}{Parallel and perpendicular lines}
+Take two different lines with slopes $a$ and $a'$ (read ``$a$ prime''). They are parallel exactly when $a=a'$. They are perpendicular exactly when $a\cdot a'=-1$.\index{parallel lines}\index{perpendicular lines}
+\end{property}
+
+\subsection*{Distance and midpoint}
+
+From $A(1,1)$ to $B(4,5)$ you go 3 to the right and 4 up. The straight way is the long side of a right triangle, and by the Pythagorean theorem (Volume 2, Chapter 6) its square is $3^2+4^2=25$. So the distance is 5. The midpoint is halfway in both directions, at $\left(\frac52,3\right)$.
+
+\begin{property}{Distance and midpoint}
+For the points $(x_1,y_1)$ and $(x_2,y_2)$,
+\[\text{distance}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2},\qquad\text{midpoint}=\left(\frac{x_1+x_2}2,\frac{y_1+y_2}2\right).\]
+\end{property}
+
+\begin{example}{The perpendicular bisector}
+Find the line through the midpoint of $A(1,1)$ and $B(5,3)$ that is perpendicular to $AB$.
+
+\solution
+\step{Midpoint} $\left(\frac{1+5}2,\frac{1+3}2\right)=(3,2)$.
+
+\step{Slope} $AB$ has slope $\frac24=\frac12$, so the perpendicular slope is $-2$.
+
+\step{Equation} $y=-2(x-3)+2=-2x+8$.
+
+\checkit $(4,0)$ is on this line. The square of its distance to $A$ is $3^2+1^2=10$, and to $B$ it is $1^2+3^2=10$. Every point of the perpendicular bisector is equally far from $A$ and $B$.
+\end{example}
+
+\begin{example}{Cutting a triangle in half}
+A triangle has corners $O(0,0)$, $A(8,0)$ and $B(2,6)$. Which line through $B$ cuts its area in half?
+
+\solution
+\step{Find a second point} Both parts will have the same height, measured from $B$ down to $OA$. So they have equal areas if their bases are equal, and the line must pass through the midpoint of $OA$, which is $(4,0)$.
+
+\step{Write the line} The slope is $\frac{6-0}{2-4}=-3$, so $y=-3(x-4)=-3x+12$.
+
+\checkit The whole area is $\frac12\cdot8\cdot6=24$, and the left part is $\frac12\cdot4\cdot6=12$.
+\end{example}
+
+\begin{chaptersummary}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{48mm}L{95mm}@{}}\toprule
+You want & Use\\\midrule
+the slope through two points & $\dfrac{y_2-y_1}{x_2-x_1}$\\[7pt]
+the line with slope $a$ through $(p,q)$ & $y=a(x-p)+q$\\[2pt]
+slope and intercepts of $ax+by+c=0$ & solve for $y$; set $x=0$ and $y=0$\\[2pt]
+the crossing point of two lines & substitution or elimination\\[2pt]
+the number of solutions & different slopes: one. Same slope: none, or infinitely many if it is the same line.\\[2pt]
+an inequality & like an equation, but turn the sign when multiplying or dividing by a negative number\\[2pt]
+parallel, perpendicular & equal slopes, slopes with product $-1$\\[2pt]
+distance, midpoint & $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$, \ $\left(\frac{x_1+x_2}2,\frac{y_1+y_2}2\right)$\\\bottomrule
+\end{tabular}
+\end{table}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+
+\begin{problem}Let $f(x)=-2x+5$.
+\begin{parts}\item Find $f(0)$ and $f(3)$. \item Which of $(1,3)$, $(2,0)$, $(3,-1)$ and $(-1,7)$ lie on the graph?\end{parts}\end{problem}
+
+\begin{problem}For the line $y=3(x-2)+1$, find the slope, a point on the line that you can see from the equation, and both intercepts.\end{problem}
+
+\begin{problem}Find the equation of the line through $(-2,7)$ and $(4,-2)$.\end{problem}
+
+\begin{problem}For $2x-3y+6=0$, find the slope and both intercepts, and the point where the graph meets the line $x=-1$.\end{problem}
+
+\begin{problem}Draw $y=2x-1$ and $y=-x+5$ and read off the crossing point. Then solve the system and compare.\end{problem}
+
+\begin{problem}How many solutions does each system have? If there is just one, find it.
+\begin{parts}\item $y=2x+1$ and $y=2x-3$ \item $x+2y=4$ and $2x+4y=8$ \item $x-y=1$ and $2x+y=5$\end{parts}\end{problem}
+
+\begin{problem}Solve.
+\begin{rowparts}\item $3x-5<7$ \item $-2x+3\ge9$ \item $2(x-1)>5x+4$\end{rowparts}\end{problem}
+
+\problemgroup{Use them}
+
+\begin{problem}Draw the graph of $y=-\frac12x+2$, and use it to find the values of $x$ for which
+\begin{rowparts}\item $y>0$ \item $y\le3$\end{rowparts}\end{problem}
+
+\begin{problem}Somebody says that $y=-2x+3$ and $y=x-6$ cross at $(5,-1)$. Show, without solving the system, that this is wrong. Then find the crossing point.\end{problem}
+
+\begin{problem}Find the line through $(2,-1)$ that is parallel to $y=3x+7$, and the line through $(2,-1)$ that is perpendicular to it.\end{problem}
+
+\begin{problem}The points $(-1,1)$, $(2,7)$ and $(k,13)$ lie on one line. Find $k$.\end{problem}
+
+\begin{problem}For which $a$ does the system $ax+2y=3$, $3x-y=1$ have no solution?\end{problem}
+
+\begin{problem}The lines $y=-x+6$ and $y=\frac12x$ and the $x$-axis enclose a triangle. Find its area.\end{problem}
+
+\begin{problem}Phone plan A costs 10 dollars a month and 0.10 dollars a minute. Plan B costs 16 dollars and 0.04 dollars a minute. Sixty percent of customers have plan A, and both plans include 300 free messages.
+\begin{parts}\item Write the monthly cost of each plan for $x$ minutes. (You won't need every number in the text.) \item For how many minutes is plan B cheaper?\end{parts}\end{problem}
+
+\begin{problem}For $A(-1,2)$ and $B(5,-6)$, find
+\begin{rowparts}\item the length of $AB$ \item its midpoint \item its perpendicular bisector\end{rowparts}\end{problem}
+
+\begin{problem}Mia solves $-3x+2>11$ like this: $-3x>9$, so $x>-3$. Show with one number that this is wrong, find the mistake, and solve it correctly.\end{problem}
+
+\begin{problem}A pencil costs 0.80 dollars and a notebook 1.20 dollars. You buy 10 things altogether.
+\begin{parts}\item How many notebooks can you buy at most if you may spend up to 10 dollars? \item And if you must spend \emph{less than} 10 dollars? Why are the answers different?\end{parts}\end{problem}
+
+\problemgroup{Explore and explain}
+
+\begin{problem}Identical weights are hung on a spring, one after another, and its length is measured.
+\begin{center}\begin{tabular}{@{}l|ccccc@{}}
+number of weights & 0 & 1 & 2 & 3 & 4\\\hline
+length (cm) & 12 & 14 & 16 & 19 & 20
+\end{tabular}\end{center}
+\begin{parts}\item Are all five points on one line? \item Which linear function describes the measurements best, in your opinion? Give your reason. \item Give one possible explanation, from a real experiment, for what you found in (a).\end{parts}\end{problem}
+
+\begin{problem}Leo says, ``You can multiply both sides of an inequality by the same number, and it stays true.''
+\begin{parts}\item Give an example where the sign has to turn around, and one where the two sides become equal. \item Add one condition that makes the sentence true.\end{parts}\end{problem}
+
+\begin{problem}\begin{parts}\item Invent a system of two linear equations whose only solution is $x=2$, $y=-1$. The two lines should have different slopes, neither of them 0. \item Change one of the equations so that the system has no solution. Say what you changed, and why there is no solution now.\end{parts}\end{problem}
+
+\problemgroup{Challenges}
+
+\begin{starproblem}A triangle has corners $O(0,0)$, $A(6,0)$ and $B(2,4)$.
+\begin{parts}\item Find the line through $B$ that cuts its area in half. \item Find the line through $P(4,0)$ that cuts its area in half.\end{parts}\end{starproblem}
+
+\begin{starproblem}The line $(k+1)x+(k-2)y-3k=0$ passes through one particular point, whatever number $k$ is. Find that point.\end{starproblem}
+
+\begin{starproblem}Let $a>0$. Explain, using two congruent right triangles, why a line perpendicular to a line of slope $a$ has slope $-\frac1a$.\end{starproblem}
+
+\begin{starproblem}Find all values of $a$ for which the three lines $y=x+1$, $y=-x+3$ and $y=ax$ do \emph{not} form a triangle.\end{starproblem}
+
+\begin{starproblem}You are at $A(0,3)$, the river is the $x$-axis, and your tent is at $B(6,1)$. You want to walk from $A$ to some point $P$ of the river, fetch water, and go on to $B$. Where should $P$ be so that the way is as short as possible? \emph{Hint:} reflect $B$ in the river.\end{starproblem}
+\countproblems
