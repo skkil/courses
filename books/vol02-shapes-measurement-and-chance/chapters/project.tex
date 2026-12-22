@@ -8,7 +8,7 @@
 
 \section*{The idea}
 
-An engineer doesn't draw one box. An engineer describes a box by a few numbers, its \emph{parameters}, and lets everything else follow from them. Change one number, and the whole design adjusts. It is the same idea as in the budget of Volume 1, but now the result is a thing.
+Engineers describe a box by a few numbers, its \emph{parameters}, and let everything else follow from them. Change one number, and the whole design adjusts. It is the same idea as in the budget of Volume 1, but now you can hold the result.
 
 Four numbers describe the box: the inner length $a$, the inner width $b$, the inner height $c$ and the thickness $t$ of the walls and the floor.
 
@@ -26,19 +26,19 @@ Four numbers describe the box: the inner length $a$, the inner width $b$, the in
 \section*{Steps}
 
 \begin{enumerate}[itemsep=3pt]
-\item \textbf{Measure.} Measure the thing that goes in and add about 2 mm on each side, so that it doesn't get stuck. In our example the inside is 80 mm by 60 mm by 40 mm, and the walls are 2 mm thick.
+\item \textbf{Measure.} Measure the thing that goes in and add about 2~mm on each side, so that it doesn't get stuck. In our example the inside is 80~mm by 60~mm by 40~mm, and the walls are 2~mm thick.
 \item \textbf{Predict.} Before you open the program, calculate three numbers.
 \begin{itemize}
 \item The space inside: $abc=80\cdot60\cdot40=192{,}000\text{ mm}^3=192\text{ cm}^3$.
 \item The plastic in the walls and floor. It is a large box minus a small one:
 \[(a+2t)(b+2t)(c+t)-abc=84\cdot64\cdot42-192{,}000=33{,}792\text{ mm}^3\approx33.8\text{ cm}^3.\]
 (Why is it $c+t$ and not $c+2t$?)
-\item The mass. The usual printing plastic, PLA, has about 1.24 g in a cubic centimeter, so the box has a mass of about 42 g if the walls are solid.
+\item The mass. The usual printing plastic, PLA, has about 1.24~g in a cubic centimeter, so the box has a mass of about 42~g if the walls are solid.
 \end{itemize}
 \item \textbf{Draw it in FreeCAD.} Open a new document and go to the \emph{Part} workbench.
 \begin{itemize}
-\item Insert a cube. (Despite its name, it may be any box.) In its data, set the length to 84 mm, the width to 64 mm and the height to 42 mm. This is the outside.
-\item Insert a second cube of 80 mm by 60 mm by 40 mm, and set its position to $x=2$ mm, $y=2$ mm and $z=2$ mm. This is the space inside.
+\item Insert a cube. (Despite its name, it may be any box.) In its data, set the length to 84~mm, the width to 64~mm and the height to 42~mm. This is the outside.
+\item Insert a second cube of 80~mm by 60~mm by 40~mm, and set its position (under \emph{Placement}) to $x=2$ mm, $y=2$ mm and $z=2$ mm. This is the space inside.
 \item Select the outside \emph{first}, then the inside, and use \emph{Cut}. The order matters, because the second solid is taken away from the first.
 \end{itemize}
 \item \textbf{Check your prediction.} Open the Python console (menu \emph{View}, then \emph{Panels}) and type
@@ -46,10 +46,10 @@ Four numbers describe the box: the inner length $a$, the inner width $b$, the in
 App.ActiveDocument.Cut.Shape.Volume
 \end{verbatim}
 FreeCAD answers in cubic millimeters. (Your object may have a slightly different name, such as \texttt{Cut001}. Look in the list of objects.) If the answer isn't very nearly 33792, find out who made the mistake.
-\item \textbf{Make it a design.} Insert a spreadsheet, put $a$, $b$, $c$ and $t$ into four cells with their units (\texttt{80 mm}), and give each cell a name (an \emph{alias}): \texttt{box\_length}, \texttt{box\_width}, \texttt{box\_height} and \texttt{wall}. In the data of the cubes, replace the numbers by formulas such as\\ \texttt{Spreadsheet.box\_length + 2 * Spreadsheet.wall}. Now change the wall to 3 mm in the spreadsheet and watch the box change.
-\item \textbf{Make it.}
+\item \textbf{Make it a design.} Switch to the \emph{Spreadsheet} workbench, make a new spreadsheet, put $a$, $b$, $c$ and $t$ into four cells with their units (\texttt{80~mm}), and give each cell a name (its \emph{alias}, in the properties of the cell): \texttt{box\_length}, \texttt{box\_width}, \texttt{box\_height} and \texttt{wall}. In the data of the cubes, replace the numbers by formulas. Click the small $f(x)$ sign in the field and type, for the length of the outside,\\ \texttt{Spreadsheet.box\_length + 2 * Spreadsheet.wall}.\\ The width goes in the same way, and the height is \texttt{Spreadsheet.box\_height + Spreadsheet.wall}. The inside gets \texttt{Spreadsheet.box\_length} and so on, without the walls. Set its three positions to \texttt{Spreadsheet.wall}, or the walls won't stay equal. Now change the wall to 3~mm in the spreadsheet and watch the box change.
+\Needspace{8\baselineskip}\item \textbf{Make it.}
 \begin{itemize}
-\item \emph{Printed}: select the finished solid and export it as an STL or 3MF file. The software of the printer, the \emph{slicer}, cuts it into layers about 0.2 mm thick, which are the slices of Chapter 8. It also tells you how many grams of plastic it will use. Compare that with your 42 g.
+\item \emph{Printed}: select the finished solid and export it as an STL file. (Menus differ a little between versions of FreeCAD. If a step has moved, search its help for the word in italics.) The software of the printer, the \emph{slicer}, cuts it into layers about 0.2~mm thick, which are the slices of Chapter 8. It also tells you how many grams of plastic it will use. Compare that with your 42~g.
 \item \emph{Cardboard}: draw the net with the inside measurements and add small flaps for the glue. Its area is $ab+2ac+2bc$.
 \end{itemize}
 \item \textbf{Measure again.} Measure the real box, compare it with the design, and write down the differences in a table.
@@ -58,15 +58,15 @@ FreeCAD answers in cubic millimeters. (Your object may have a slightly different
 \section*{Questions to answer with your box}
 
 \begin{enumerate}[label=(\alph*),itemsep=2pt]
-\item How much cardboard does the net for 80 by 60 by 40 mm need, in square centimeters?
+\item How much cardboard does the net for 80 by 60 by 40~mm need, in square centimeters?
 \item You print a model at half size, with every length halved, the walls included. How much plastic does it need, and how much would it hold?
-\item You double only the thickness of the walls, from 2 mm to 4 mm. Does the plastic double? Guess first, then calculate.
+\item You double only the thickness of the walls, from 2~mm to 4~mm. Does the plastic double? Guess first, then calculate.
 \end{enumerate}
 
 \section*{How to know that it is right}
 
-You have three independent results: your calculation, the program and the thing itself. If the first two agree, the design is what you meant. If the third doesn't fit, look for the reason in the making. Printers and scissors are off by a few tenths of a millimeter, and a good design leaves room for that. Finally, put in what the box was made for.
+You have three independent results: your calculation, the program and the thing itself. If the first two agree, the design is what you meant. If the third doesn't fit, look for the reason in the making. Printers are off by a few tenths of a millimeter, scissors by a millimeter or so, and a good design leaves room for that. Finally, put in what the box was made for.
 
 \section*{Going further}
 
-Take a square sheet of 20 cm by 20 cm, cut a square with side $x$ out of each corner, and fold up the sides. This gives an open box with the volume $x(20-2x)^2$. Make a table for $x=1,2,3,\ldots,9$ in a spreadsheet, then look more closely near the best value. Which $x$ gives the largest box? In Volume 7 calculus finds the exact answer in two lines.
+Take a square sheet of 20~cm by 20~cm, cut a square with side $x$ out of each corner, and fold up the sides. This gives an open box with the volume $x(20-2x)^2$. Make a table for $x=1,2,3,\ldots,9$ in a spreadsheet, then look more closely near the best value. Which $x$ gives the largest box? In Volume 7 calculus finds the exact answer in two lines.

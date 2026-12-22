@@ -8,7 +8,7 @@ Roll two dice and add the numbers. Why does the sum 7 come up so much more often
 
 Because there are six ways to get 7 and only one way to get 12. For 12 both dice must show 6. For 7 you can have 1 and 6, 2 and 5, 3 and 4, and each of these the other way around. If the dice are fair, all 36 pairs are equally likely, so 7 has the chance $\frac6{36}$ and 12 only $\frac1{36}$.
 
-That is the first idea of the chapter: \emph{find outcomes that are equally likely, and count}. The second idea connects this number with the real world. Nobody can say what the next roll will be. But over thousands of rolls, 7 will come up in about one sixth of them. Chance is unpredictable in a single case and very reliable in the long run, and insurance, medicine and casinos all live on that. When counting gets too hard, there is a third way. Let dice, coins or a computer play the game many times, and watch.
+That is the first idea of the chapter: \emph{find outcomes that are equally likely, and count}. The second idea connects this number with the real world. Nobody can say what the next roll will be. But over thousands of rolls, 7 will come up in about one sixth of them. Chance is unpredictable in a single case and very reliable in the long run, and insurance, medicine and casinos all depend on that. When counting gets too hard, there is a third way. Let dice, coins or a computer play the game many times, and watch.
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[fig,x=7.2mm,y=4.6mm]
@@ -22,7 +22,7 @@ That is the first idea of the chapter: \emph{find outcomes that are equally like
 
 \keyidea{The probability of an event is a number from 0 (impossible) to 1 (certain). The probability that it doesn't happen is 1 minus that number.}
 
-An experiment with chance, such as rolling a die, has several possible \term{outcomes}\index{outcome}. An \term{event} is something that may or may not happen, and it consists of one or more outcomes. ``An even number'' is the event with the outcomes 2, 4 and 6.
+An experiment with chance, such as rolling a die, has several possible \term[outcome]{outcomes}. An \term{event} is something that may or may not happen, and it consists of some of the outcomes. (An impossible event, such as rolling a 7 with one die, contains none of them.) ``An even number'' is the event with the outcomes 2, 4 and 6.
 
 \begin{definition}{Probability}
 The \term{probability} $P(A)$ of an event $A$ is a number between 0 and 1 that says how likely it is. Impossible events have the probability 0 and certain ones 1. The probabilities of all the single outcomes add up to 1.
@@ -30,7 +30,7 @@ The \term{probability} $P(A)$ of an event $A$ is a number between 0 and 1 that s
 
 You may write it as a fraction, a decimal or a percent: $\frac14$, 0.25 and 25\% say the same.
 
-\begin{property}{The opposite event}\index{complement of an event}
+\begin{property}{The opposite event}\index{opposite event}
 \[P(\text{not }A)=1-P(A).\]
 \end{property}
 
@@ -51,7 +51,7 @@ If an experiment has $n$ equally likely outcomes and $k$ of them belong to the e
 
 A bag holds 3 red, 5 blue and 2 green marbles. If you take one without looking, each of the 10 marbles is equally likely, so $P(\text{red})=\frac3{10}$ and $P(\text{not green})=\frac8{10}$.
 
-The words ``equally likely'' carry the weight here. They are true for a well-made die, for shuffled cards and for marbles that feel the same. They aren't true for ``it rains or it doesn't'', which has two outcomes but not the chance $\frac12$.
+The words ``equally likely'' are essential. They are true for a well-made die, for shuffled cards and for marbles that feel the same. They aren't true for ``it rains or it doesn't'', which has two outcomes but not the chance $\frac12$.
 
 \begin{mistake}
 ``With two dice there are 11 possible sums, so each has the probability $\frac1{11}$.'' The sums aren't equally likely. The 36 \emph{pairs} are, and that is why they are the right things to count.
@@ -74,16 +74,16 @@ You toss two coins. What is the probability of one head and one tail?
 
 \keyidea{A table shows all the pairs of two steps, and a tree shows any number of steps. Both make sure that you count every outcome once.}
 
-\begin{example}{Sums of two dice}
+\Needspace{20\baselineskip}\begin{example}{Sums of two dice}
 Find the probability that the sum of two dice is (a) 8, (b) at least 10.
 
 \begin{center}\small
 \begin{tikzpicture}[x=7mm,y=6mm]
 \foreach\a in{1,...,6}{\node at(\a,0.95){\textbf{\a}};\node at(0,1-\a-0.05){\textbf{\a}};
-\foreach\b in{1,...,6}{\pgfmathtruncatemacro{\s}{\a+\b}\ifnum\s=8\fill[mbmid!75](\a-0.5,1-\b-0.5)rectangle+(1,1);\fi\ifnum\s>9\fill[mbtint](\a-0.5,1-\b-0.5)rectangle+(1,1);\fi\draw[mbgrid](\a-0.5,1-\b-0.5)rectangle+(1,1);\node at(\a,1-\b){\s};}}
+\foreach\b in{1,...,6}{\pgfmathtruncatemacro{\s}{\a+\b}\ifnum\s=8\fill[mbmid!75](\a-0.5,1-\b-0.5)rectangle+(1,1);\fi\ifnum\s>9\fill[mbmid!35](\a-0.5,1-\b-0.5)rectangle+(1,1);\fi\draw[mbgrid](\a-0.5,1-\b-0.5)rectangle+(1,1);\node at(\a,1-\b){\s};}}
 \draw[main](0.5,0.5)--(6.5,0.5)(0.5,0.5)--(0.5,-5.5);
 \end{tikzpicture}
-\captionof{figure}{First die across the top, second die down the side, sums in the cells.}
+\captionof{figure}{First die across the top, second die down the side, sums in the cells. Dark: sum 8. Light: at least 10.}
 \end{center}
 
 \solution
@@ -92,7 +92,19 @@ Find the probability that the sum of two dice is (a) 8, (b) at least 10.
 \step{(b) Count 10, 11 and 12} There are $3+2+1=6$: $P=\frac6{36}=\frac16$.
 \end{example}
 
-For three or more steps a table doesn't work, but a tree does. For three coins, the first step splits into H and T, each of these splits again, and so does each of those. There are $2\cdot2\cdot2=8$ paths, all equally likely: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT. Three of them have exactly two heads, so $P(\text{two heads})=\frac38$.
+For three or more steps a table doesn't work, but a tree does.\index{tree diagram} Figure~\ref{fig:20tree} shows it for three coins. There are $2\cdot2\cdot2=8$ paths, all equally likely, and three of them have exactly two heads. So $P(\text{two heads})=\frac38$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,x=9.5mm,y=8mm]
+\coordinate(S)at(0,0);
+\foreach\a/\x in{H/-2,T/2}{\node(n\a)at(\x,-1){\a};\draw[main](S)--(n\a);
+\foreach\b/\y in{H/-1,T/1}{\node(n\a\b)at(\x+\y,-2){\b};\draw[main](n\a)--(n\a\b);
+\foreach\c/\z in{H/-0.5,T/0.5}{\node(n\a\b\c)at(\x+\y+\z,-3){\c};\draw[main](n\a\b)--(n\a\b\c);}}}
+\foreach\t/\x in{HHH/-3.5,HTT/-0.5,THT/1.5,TTH/2.5,TTT/3.5}\node[font=\scriptsize]at(\x,-3.6){\t};
+\foreach\t/\x in{HHT/-2.5,HTH/-1.5,THH/0.5}\node[font=\scriptsize\bfseries]at(\x,-3.6){\t};
+\end{tikzpicture}
+\caption{Three coins. The paths with exactly two heads are in bold.}\label{fig:20tree}
+\end{figure}
 
 In a tree you multiply the numbers of branches: a menu with 3 starters, 4 main courses and 2 desserts has $3\cdot4\cdot2=24$ different meals. Volume 6 builds a whole art of counting on this.
 
@@ -161,8 +173,8 @@ Toss a coin 10 times, and 7 heads are nothing special. Toss it 10,000 times, and
 \begin{figure}[!ht]\centering
 \begin{tikzpicture}
 \begin{axis}[mbaxis,width=118mm,height=56mm,xmin=0,xmax=520,ymin=0,ymax=1.09,xtick={100,200,...,500},ytick={0,0.25,0.5,0.75,1},xlabel={tosses},ylabel={fraction of heads}]
-\addplot[main]coordinates{(1,1.000)(2,1.000)(3,1.000)(4,0.750)(5,0.600)(6,0.500)(8,0.500)(10,0.600)(12,0.500)(15,0.533)(18,0.500)(22,0.455)(26,0.423)(30,0.400)(35,0.400)(40,0.425)(50,0.420)(60,0.417)(70,0.400)(80,0.438)(100,0.490)(120,0.558)(140,0.557)(160,0.556)(180,0.550)(200,0.545)(230,0.548)(260,0.538)(300,0.530)(340,0.535)(380,0.529)(420,0.524)(460,0.526)(500,0.528)};
-\addplot[other]coordinates{(1,1.000)(2,0.500)(3,0.667)(4,0.500)(5,0.400)(6,0.500)(8,0.500)(10,0.600)(12,0.583)(15,0.533)(18,0.500)(22,0.455)(26,0.462)(30,0.433)(35,0.429)(40,0.450)(50,0.440)(60,0.383)(70,0.386)(80,0.412)(100,0.430)(120,0.417)(140,0.443)(160,0.463)(180,0.478)(200,0.480)(230,0.470)(260,0.485)(300,0.483)(340,0.488)(380,0.492)(420,0.493)(460,0.487)(500,0.490)};
+\addplot[main]coordinates{(1,1.000)(2,1.000)(3,1.000)(4,1.000)(5,1.000)(6,0.833)(8,0.875)(10,0.800)(12,0.750)(15,0.733)(18,0.611)(22,0.636)(26,0.692)(30,0.667)(35,0.600)(40,0.600)(50,0.560)(60,0.567)(70,0.543)(80,0.550)(100,0.520)(120,0.542)(140,0.529)(160,0.519)(180,0.511)(200,0.520)(230,0.517)(260,0.515)(300,0.503)(340,0.488)(380,0.479)(420,0.486)(460,0.487)(500,0.492)};
+\addplot[other]coordinates{(1,0.000)(2,0.000)(3,0.333)(4,0.250)(5,0.400)(6,0.500)(8,0.625)(10,0.700)(12,0.583)(15,0.600)(18,0.611)(22,0.500)(26,0.423)(30,0.467)(35,0.514)(40,0.550)(50,0.580)(60,0.533)(70,0.557)(80,0.550)(100,0.530)(120,0.533)(140,0.557)(160,0.556)(180,0.556)(200,0.555)(230,0.574)(260,0.565)(300,0.573)(340,0.571)(380,0.555)(420,0.536)(460,0.543)(500,0.546)};
 \addplot[helper,domain=0:500]{0.5};
 \end{axis}
 \end{tikzpicture}
@@ -199,7 +211,7 @@ You pay 1 dollar to roll two dice, and you get 5 dollars for a sum of 7. Should 
 \end{method}
 
 \begin{example}{Three doors}
-In a game show there are three closed doors. A car is behind one of them, and goats are behind the others. You choose a door. The host knows where the car is. He opens one of the other two doors and shows a goat. Now you may stay with your door or switch to the other closed one. What should you do?
+In a game show there are three closed doors. A car is behind one of them, and goats are behind the others. You choose a door. The host knows where the car is. By the rules he must always open one of the other two doors and show a goat, and then let you choose: stay with your door or switch to the other closed one. What should you do?
 
 \solution
 \step{Simulate it} Take three cards, one of them red for the car. One player is the host and sees the cards. Play 30 games in which you always stay, and 30 in which you always switch.
@@ -209,9 +221,9 @@ In a game show there are three closed doors. A car is behind one of them, and go
 \step{Explain it} Your first choice is right with the probability $\frac13$. Then staying wins. With the probability $\frac23$ your first choice is a goat. The host has to show you the other goat, and the car is behind the remaining door. Then switching wins. So switching wins with the probability $\frac23$.
 \end{example}
 
-When this puzzle appeared in a magazine in 1990, thousands of readers, some of them mathematicians, wrote in to say that the answer was wrong and that the chances must be equal. A simulation settles the argument in ten minutes.
+When this puzzle appeared in a magazine in 1990, thousands of readers, some of them mathematicians, wrote in to say that the answer was wrong and that the chances must be equal.
 
-In a spreadsheet, \texttt{=RANDBETWEEN(1,6)} is a die. Copy it into 10,000 cells, and you have more rolls than you could make in a day. From Volume 3 on you will write such experiments in Python. Physicists, engineers and banks use the same method for questions that nobody can solve with a formula, such as how a crowd leaves a stadium. It is known as the Monte Carlo method.
+In a spreadsheet, \texttt{=RANDBETWEEN(1,6)} is a die. Copy it into 10,000 cells, and you have more rolls than you could make in a day. From Volume 3 on you will write such experiments in Python. Physicists, engineers and banks use the same method for questions that nobody can solve with a formula, such as how a crowd leaves a stadium. It is known as the \term{Monte Carlo method}.
 
 \quickq{How can you simulate an event with the probability $\frac14$ using two coins?}
 
@@ -268,7 +280,7 @@ simulation & Imitate, repeat, count.\\\bottomrule
 
 \begin{problem}A machine makes screws, and 2\% of them are faulty. What is the probability that a box of 20 contains at least one faulty screw? (Use a calculator.)\end{problem}
 
-\begin{problem}Someone guesses your four-digit PIN. What is the probability of getting it right in one try? In three different tries? What if it is known to consist of four different digits?\end{problem}
+\begin{problem}Someone guesses your four-digit PIN. What is the probability of getting it right in one try? In three different tries? Answer both questions again if it is known to consist of four different digits.\end{problem}
 
 \begin{problem}Roll two dice and take the \emph{difference} between the larger and the smaller number. Make a table. Which difference is the most likely, and what is its probability?\end{problem}
 
@@ -304,5 +316,5 @@ simulation & Imitate, repeat, count.\\\bottomrule
 \begin{parts}\item Show that 3 red socks and 1 blue one are a solution. \item Show that with exactly one blue sock this is the only solution. \item Check that 15 red and 6 blue socks also work.\end{parts}\end{starproblem}
 
 \begin{starproblem}Finding $\pi$ by chance. A point is chosen at random in a square with side 1, so that every part of the square is hit in proportion to its area.
-\begin{parts}\item What is the probability that its distance from the lower left corner is at most 1? \item A computer chooses 10,000 points, and 7,881 of them satisfy this condition. Which estimate of $\pi$ does this give? \item In 100 points, would you trust the first decimal? Compare this method with the polygons of Archimedes in Chapter 5.\end{parts}\end{starproblem}
+\begin{parts}\item What is the probability that its distance from the lower left corner is at most 1? \item A computer chooses 10,000 points, and 7,881 of them satisfy this condition. Which estimate of $\pi$ does this give? \item With only 100 points, would you trust the first decimal? Compare this method with the polygons of Archimedes in Chapter 5.\end{parts}\end{starproblem}
 \countproblems
