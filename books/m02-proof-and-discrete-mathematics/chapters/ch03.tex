@@ -1,0 +1,346 @@
+\chapter{Counting and Recurrences}
+
+\begin{opening}
+How do you count what you could never list: all passwords that follow a rule, or all the ways to tile a floor?
+\end{opening}
+
+\bigpicture
+
+A keyboard offers 94 characters without the space: 26 small letters, 26 capitals, 10 digits and 32 symbols. So there are $94^8\approx6.1\cdot10^{15}$ passwords of eight characters. How many of them contain at least one digit, one capital and one symbol? You might place these three first and then fill the other five places freely:
+\[8\cdot7\cdot6\cdot10\cdot26\cdot32\cdot94^5\approx20.5\cdot10^{15}.\]
+That is more than three times the number of \emph{all} passwords. The mistake is that \cmd{7Ab\$2xyz} was counted twice, once with 7 as ``the'' digit and once with 2.
+
+Every object must be counted exactly once, and there are two main ways to get there. You can count too much and repair it: subtract the passwords with a fault, and add back those that you subtracted twice. This leaves $3.13\cdot10^{15}$ passwords, only 51\% of all. Or you can look at the last piece. A tiling of a $2\times n$ strip with dominoes ends with one upright domino or with two lying ones. Take them away, and a shorter tiled strip is left. So the numbers $a_n$ of tilings satisfy $a_n=a_{n-1}+a_{n-2}$, and from $a_0=a_1=1$ you reach $a_{20}=10{,}946$ with 19 additions. Such a rule, a \emph{recurrence}, can be turned into a formula.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[x=0.6cm,y=0.6cm]
+\draw[thick](-4.3,-2.45)rectangle(4.3,2.95);
+\fill[mbtint](-0.9,0.4)circle(1.45)(0.9,0.4)circle(1.45)(0,-0.8)circle(1.45);
+\draw[mbblue,thick](-0.9,0.4)circle(1.45)(0.9,0.4)circle(1.45)(0,-0.8)circle(1.45);
+\node[anchor=south]at(-2.0,1.9){no digit};\node[anchor=south]at(2.0,1.9){no capital};\node[anchor=west]at(1.2,-1.85){no symbol};
+\foreach\x/\y/\t in{-1.5/0.75/1,1.5/0.75/1,0/-1.6/1,0/1.1/2,-0.93/-0.4/2,0.93/-0.4/2,0/0.05/3,-3.3/-1.8/0}\node at(\x,\y){\t};
+\end{scope}
+\begin{scope}[xshift=3.55cm,yshift=0.35cm,x=0.46cm,y=0.46cm]
+\draw[fill=mbtint,draw=none](0,0)rectangle(4.6,2);\draw[helper](4.6,0)--(0,0)--(0,2)--(4.6,2);\node at(2.3,1){$a_{n-1}$ ways};
+\draw[shape two](4.6,0)rectangle(5.6,2);
+\begin{scope}[xshift=4.1cm]
+\draw[fill=mbtint,draw=none](0,0)rectangle(4.6,2);\draw[helper](4.6,0)--(0,0)--(0,2)--(4.6,2);\node at(2.3,1){$a_{n-2}$ ways};
+\draw[shape two](4.6,0)rectangle(6.6,1);\draw[shape two](4.6,1)rectangle(6.6,2);
+\end{scope}
+\begin{scope}[yshift=-1.55cm,x=0.36cm,y=0.36cm]
+\foreach\s/\p in{0/{0/0/1/2,1/0/1/2,2/0/1/2,3/0/1/2},4.8/{0/0/2/1,0/1/2/1,2/0/1/2,3/0/1/2},9.6/{0/0/1/2,1/0/2/1,1/1/2/1,3/0/1/2},14.4/{0/0/1/2,1/0/1/2,2/0/2/1,2/1/2/1},19.2/{0/0/2/1,0/1/2/1,2/0/2/1,2/1/2/1}}{
+\foreach\x/\y/\w/\h in\p{\draw[shape fill](\s+\x,\y)rectangle++(\w,\h);}}
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{Left: how many faults a password has in each region. Right: a tiling split by its last piece, and the $3+2=5$ tilings for $n=4$.}\label{fig:m23two}
+\end{figure}
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{8\baselineskip}}
+\section{Choosing \texorpdfstring{$k$}{k} from \texorpdfstring{$n$}{n}}
+
+\keyidea{Build the objects step by step and multiply the numbers of choices. If each object was built $d$ times, divide by $d$.}
+
+\begin{property}{The rules of counting}\label{prop:m23rules}\index{sum rule}\index{product rule}\index{division rule}\index{pigeonhole principle}
+\begin{parts}
+\item \textbf{Sum.} If $A$ and $B$ are finite and disjoint, then $|A\cup B|=|A|+|B|$. ($|A|$ is the number of elements.)
+\item \textbf{Product.} If you build objects with $m$ choices in the first step and then always $n$ in the second, and different choices give different objects, there are $mn$ of them.
+\item \textbf{Division.} If the steps build every object exactly $d$ times, divide by $d$.
+\item \textbf{Bijection.} If there is a bijection between $A$ and $B$, then $|A|=|B|$.
+\item \textbf{Pigeonholes.} If $N$ objects lie in $m\ge1$ boxes, some box holds at least $\frac Nm$ of them. So if $N>m$, some box holds at least two.
+\end{parts}
+\end{property}
+
+In (b), \emph{which} choices the second step offers may depend on the first, but \emph{how many} may not. With more steps, $n$ objects can be arranged in a row in $n(n-1)\cdots2\cdot1=n!$ ways. Each arrangement is called a \term{permutation}. For (d), match a subset of $\{1,\dots,n\}$ with the word of $n$ bits that has a 1 at place $i$ if $i$ is in the subset. There are $2^n$ words, so there are $2^n$ subsets. (e) holds because boxes with fewer than $\frac Nm$ objects each would hold fewer than $N$ together. It has a surprising use: \emph{no program can make every file shorter} without losing something. There are $2^n$ files of $n$ bits but only $1+2+\cdots+2^{n-1}=2^n-1$ shorter ones. If all $2^n$ were shortened, two would become the same file, and nobody could tell which one to restore.
+
+\begin{theorem}{Four ways to choose}\label{thm:m23four}
+Let $n\ge1$ and $k\ge0$. The number of ways to choose $k$ objects from $n$ kinds is
+\\[1.5mm]{\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+ & \emph{order counts} & \emph{order doesn't count}\\[0.5mm]
+each at most once ($k\le n$) & $\frac{n!}{(n-k)!}=n(n-1)\cdots(n-k+1)$ & $\binom nk=\frac{n!}{k!\,(n-k)!}$\\[1.5mm]
+with repetition & $n^k$ & $\binom{n+k-1}k$
+\end{tabular}}\\[1.5mm]
+The last number also counts the solutions of $x_1+\cdots+x_n=k$ in whole numbers $x_i\ge0$.
+\end{theorem}
+\begin{proof}
+If the order counts, use the product rule. A set of $k$ different objects can be put in order in $k!$ ways, so the division rule gives $\binom nk$. For the last field let $x_i$ be the number of objects of kind $i$. Write $x_1$ dots, a bar, $x_2$ dots, a bar, and so on up to $x_n$ dots. This is a bijection to the rows of $k$ dots and $n-1$ bars. Such a row has $n+k-1$ places, and you choose the $k$ places of the dots.
+\end{proof}
+
+For example, $\bullet\bullet\bullet|\bullet\bullet||\bullet\bullet\bullet\bullet\bullet$ gives ten equal coins to four children, who get 3, 2, 0 and 5. There are $\binom{13}{10}=286$ ways. If every child must get at least one, hand out four coins first and share the other six: $\binom96=84$ ways.
+
+The number $\binom nk$, read ``$n$ choose $k$'', is a \term{binomial coefficient}. We set $\binom nk=0$ for $k<0$ and $k>n$. To choose $k$ elements is to leave out $n-k$, so $\binom nk=\binom n{n-k}$. A buyer tests 5 chips from a box of 50, and 4 of the 50 are bad. Of the $\binom{50}5=2{,}118{,}760$ possible samples, $\binom{46}5=1{,}370{,}754$ take only good chips. So 65\% of all samples look perfect, although 8\% of the chips are bad.
+
+The division rule also counts \emph{words with repeated letters}. If the letters occur $n_1,\dots,n_r$ times in a word of length $n$, the $n!$ orders contain every word $n_1!\cdots n_r!$ times, so there are $\frac{n!}{n_1!\cdots n_r!}$ different ones. A shortest walk 5 blocks east and 3 blocks north is a word with five letters E and three N, which makes $\frac{8!}{5!\,3!}=\binom83=56$ walks.
+
+\begin{mistake}
+Six people form three pairs. $\binom62\binom42\binom22=90$ counts a \emph{first}, a \emph{second} and a \emph{third} pair. Without names, every division into pairs was counted $3!$ times, and there are only 15. Write down two of the objects that you count, and ask when they are the same.
+\end{mistake}
+
+\quickq{In how many ways can you rearrange the letters of LEVEL? A shop sells 5 kinds of rolls. In how many ways can you fill a bag with 8? How many people make it certain that at least four were born in the same month?}
+
+\section{The binomial theorem}
+
+\keyidea{Multiply out $(x+y)^n$, and $x^{n-k}y^k$ appears once for each choice of the $k$ brackets that give their $y$.}
+
+\begin{theorem}{Pascal's rule and the binomial theorem}\label{thm:m23binom}\index{binomial theorem}\index{Pascal's rule}
+(a) $\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$ for every $n\ge1$ and every whole number $k$.\\[0.5mm]
+(b) $\displaystyle(x+y)^n=\sum_{k=0}^n\binom nk\,x^{n-k}y^k$ for all numbers $x,y$ and whole $n\ge0$ (with $0^0=1$).
+\end{theorem}
+\begin{proof}[Proof]
+(a) Fix one of the $n$ elements. A subset with $k$ elements that contains it needs $k-1$ more from the other $n-1$. A subset that doesn't contain it takes all $k$ from the others. Use the sum rule. (b) Multiply out the $n$ brackets: from each one take $x$ or $y$. The product is $x^{n-k}y^k$ exactly if $y$ was taken from $k$ brackets, and there are $\binom nk$ ways to choose these.
+\end{proof}
+
+Many identities need no algebra: count one set in two ways. Choose $r$ people from $m$ engineers and $n$ designers. With $k$ engineers there are $\binom mk\binom n{r-k}$ teams, so $\sum_{k=0}^r\binom mk\binom n{r-k}=\binom{m+n}r$.
+
+\begin{minipage}[c]{0.6\linewidth}\setlength{\parskip}{0.6em}
+Pascal's rule builds \term{Pascal's triangle}: each entry is the sum of the two above it. With $x=y=1$ the theorem says that row $n$ has the sum $2^n$, the number of all subsets. With $x=1$, $y=-1$ it says that for $n\ge1$
+\begin{equation}\label{eq:m23alt}
+\binom n0-\binom n1+\binom n2-\cdots+(-1)^n\binom nn=0.
+\end{equation}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}\centering
+\begin{tikzpicture}[fig,x=0.74cm,y=0.42cm]
+\foreach\n/\r in{0/{1},1/{1,1},2/{1,2,1},3/{1,3,3,1},4/{1,4,6,4,1},5/{1,5,10,10,5,1}}{\foreach\v[count=\k from 0]in\r{\node at(\k-\n/2,-\n){\v};}}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{Pascal\rq s triangle.}\label{fig:m23pascal}
+\end{minipage}
+
+\quickq{Find the coefficient of $x^3$ in $(2-x)^5$.}
+
+\section{Inclusion and exclusion}
+
+\keyidea{Add the sizes of the sets, subtract the overlaps of two, add the overlaps of three, and so on. Every element ends up counted once.}
+
+\begin{theorem}{Inclusion and exclusion}\label{thm:m23ie}\index{inclusion and exclusion}
+For finite sets $A_1,\dots,A_n$,
+\[|A_1\cup\cdots\cup A_n|=\sum_i|A_i|-\sum_{i<j}|A_i\cap A_j|+\sum_{i<j<k}|A_i\cap A_j\cap A_k|-\cdots+(-1)^{n+1}|A_1\cap\cdots\cap A_n|.\]
+\end{theorem}
+\begin{proof}[Proof]
+Take an element that lies in exactly $m\ge1$ of the sets. It is counted in $m$ of the single sets, in $\binom m2$ of the overlaps of two sets, in $\binom m3$ of those of three, and so on. With the signs, the right side counts it $\binom m1-\binom m2+\binom m3-\cdots+(-1)^{m+1}\binom mm=\binom m0=1$ time, by equation~(\ref{eq:m23alt}). An element in none of the sets isn't counted on either side.
+\end{proof}
+
+The main use is for objects that must avoid several faults. Let $A_i$ be the set of objects with the fault $i$, and subtract the union from the number of all. A password without a digit has 84 characters to choose from, one without a digit and a capital 58, and so on. So the number of good passwords is
+\[94^8-(84^8+68^8+62^8)+(58^8+52^8+36^8)-26^8\approx3.13\cdot10^{15}.\]
+NIST, the US standards institute, now forbids such password rules and asks for length instead.
+
+In the same way, spread $m\ge1$ different tasks over $n$ workers so that nobody stays idle. Fault $i$ is ``worker $i$ gets nothing''. If $k$ given workers get nothing, $(n-k)^m$ ways are left. So inclusion and exclusion gives $\sum_{k=0}^n(-1)^k\binom nk(n-k)^m$ good ways. This is the number of surjections from $m$ to $n$ elements. For 5 tasks and 3 workers it is $3^5-3\cdot2^5+3\cdot1^5=150$.
+
+\begin{theorem}{Permutations without fixed points}\label{thm:m23der}
+The number of permutations of $1,\dots,n$ in which no number stands at its own place is\\[1mm]
+$\displaystyle D_n=n!\left(1-\frac1{1!}+\frac1{2!}-\frac1{3!}+\cdots+\frac{(-1)^n}{n!}\right).$
+\end{theorem}
+\begin{proof}[Proof]
+Fault $i$ is that $i$ stands at place $i$. If $k$ given numbers are at their places, the others can be in any of $(n-k)!$ orders. There are $\binom nk$ choices of these $k$ numbers, and $\binom nk(n-k)!=\frac{n!}{k!}$. Now take the alternating sum.
+\end{proof}
+
+Such a permutation is a \term{derangement}. If $n$ friends draw names for presents, $\frac{D_n}{n!}$ is the fraction of draws in which nobody gets their own name. For $n=4,5,6,7$ it is 0.3750, 0.3667, 0.3681, 0.3679. It hardly depends on $n$ and approaches $\frac1e\approx0.36788$ (Volume~M4, Chapter~4).
+
+\quickq{How many numbers from 1 to 600 are divisible by neither 4 nor 6?}
+
+\section{Recurrences and their roots}
+
+\keyidea{Split the objects by their last piece to find a recurrence. Try $r^n$ to solve it: two roots of a quadratic equation give all solutions.}
+
+The tilings follow $a_n=a_{n-1}+a_{n-2}$, the rule of the Fibonacci numbers of Chapter~2, with $a_n=F_{n+1}$. ($a_0=1$, since there is one way to tile a strip of length 0: use no domino.) The same rule counts the words of $n$ bits without two neighboring 1s. A good word ends in 0 after any good word of length $n-1$, or in 01 after any good word of length $n-2$.
+
+A \term{linear recurrence} of order 2 is a rule $a_n=p\,a_{n-1}+q\,a_{n-2}+f(n)$ for all $n\ge2$, with fixed numbers $p$, $q\ne0$ and a given function $f$. It is \term[homogeneous recurrence]{homogeneous} if $f(n)=0$ for all $n$. The \term{initial values} $a_0$ and $a_1$ fix all others, one after the other. So \emph{two solutions with the same $a_0$ and $a_1$ are equal}. In the homogeneous case, put in $a_n=r^n$ and divide by $r^{n-2}$. What remains is the \term{characteristic equation} $r^2=pr+q$.
+
+\begin{theorem}{General solution}\label{thm:m23general}
+Let $q\ne0$ and let $r_1,r_2$ be the roots (real or complex) of $r^2=pr+q$. The solutions of $a_n=p\,a_{n-1}+q\,a_{n-2}$ are exactly
+\[a_n=A\,r_1^{\,n}+B\,r_2^{\,n}\ \text{ if }r_1\ne r_2,\qquad a_n=(A+Bn)\,r_1^{\,n}\ \text{ if }r_1=r_2,\]
+with constants $A$ and $B$ that are fixed by $a_0$ and $a_1$.
+\end{theorem}
+\begin{proof}[Proof]
+\emph{These are solutions.} Multiply $r^2=pr+q$ by $r^{n-2}$, and you see that $r_1^n$ and $r_2^n$ are solutions. Sums and multiples of solutions are solutions again. If $r_1$ is a double root, then $r^2-pr-q=(r-r_1)^2$, so $p=2r_1$ and $q=-r_1^2$. Then $n\,r_1^n$ is a solution too:
+\[p\,(n-1)\,r_1^{\,n-1}+q\,(n-2)\,r_1^{\,n-2}=\bigl(2(n-1)-(n-2)\bigr)\,r_1^{\,n}=n\,r_1^{\,n}.\]
+\emph{There are no others.} Take any solution. For $r_1\ne r_2$, the equations $A+B=a_0$ and $Ar_1+Br_2=a_1$ give $B=\frac{a_1-r_1a_0}{r_2-r_1}$ and $A=a_0-B$. For a double root, $A=a_0$ and $B=\frac{a_1}{r_1}-a_0$, where $r_1\ne0$ because $q\ne0$. With these constants the formula has the same first two values as the given solution, so the two are equal.
+\end{proof}
+
+\begin{example}{A formula for the tilings}\label{ex:m23binet}
+The equation $r^2=r+1$ has the roots $\varphi=\frac{1+\sqrt5}2\approx1.618$ and $\psi=\frac{1-\sqrt5}2\approx-0.618$. From $a_0=a_1=1$ we get $B=\frac{1-\varphi}{\psi-\varphi}=-\frac\psi{\sqrt5}$ and $A=\frac\varphi{\sqrt5}$, so $a_n=\bigl(\varphi^{n+1}-\psi^{n+1}\bigr)/\sqrt5$. The second part is always smaller than $\frac12$ in absolute value. So $a_n$ is the whole number nearest to $\varphi^{n+1}/\sqrt5$: for $n=20$ that is $10{,}945.99998$, rounded. The larger root decides the growth, and each new column multiplies the number of tilings by about 1.618.
+\end{example}
+
+\textbf{Complex roots} give waves. If $p$ and $q$ are real, they are a pair $\rho(\cos t\pm i\sin t)$, and by de Moivre's formula their powers are $\rho^n(\cos nt\pm i\sin nt)$. So the real solutions are $\rho^n(C\cos nt+D\sin nt)$, where $\rho^2=-q$ and $2\rho\cos t=p$, the product and the sum of the roots. For $\rho=1$, $y_0=0$ and $y_1=\sin t$, the rule $y_n=2\cos t\;y_{n-1}-y_{n-2}$ gives $\sin nt$. A chip can make a pure tone in this way, with one multiplication for each sample and no sine function.
+
+\begin{method}{Forcing by a power}\label{met:m23force}
+Let $a_n=p\,a_{n-1}+q\,a_{n-2}+c\,s^n$ with $s\ne0$. (A constant term is the case $s=1$.) Put in $K\,s^n$ and find $K$. If $s$ is a root of $r^2=pr+q$, take $K\,n\,s^n$ instead, and $K\,n^2s^n$ if $s$ is a double root. Add the general solution without the forcing term, which is $A\,p^n$ for order 1 ($q=0$). Only then fit the constants to the initial values.
+\end{method}
+
+This finds all solutions, because in the difference of two solutions the forcing terms cancel.
+
+\textbf{How long does sorting take?} Merge sort sorts $2^k$ numbers by sorting both halves and then merging them with fewer than $2^k$ comparisons. So at most $t_k$ are needed, where $t_k=2t_{k-1}+2^k$ and $t_0=0$. The solutions without forcing are $A\,2^k$, so $K\,2^k$ can't work, and we put in $Kk\,2^k$. From $Kk\,2^k=K(k-1)\,2^k+2^k$ follows $K=1$, and $t_0=0$ gives $A=0$. So $t_k=k\,2^k$, or $N\log_2N$ for $N=2^k$ numbers. For a million numbers that is about 20 million. To compare every pair takes 500 \emph{billion}.
+
+\quickq{Solve $a_n=4a_{n-1}-4a_{n-2}$ with $a_0=1$, $a_1=4$, and $b_n=2b_{n-1}+3$ with $b_0=0$.}
+
+\section{Generating functions}
+
+\keyidea{Make the numbers of a sequence the coefficients of the powers of $x$. Multiplying two such sums counts pairs whose sizes add up to $n$.}
+
+The \term{generating function} of $a_0,a_1,a_2,\ldots$ is the formal sum $A(x)=\sum_{n\ge0}a_nx^n$. Two of them are equal if all coefficients are equal. You add them term by term and multiply them like polynomials: $A(x)B(x)$ has the coefficients $c_n=a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$. Each $c_n$ is a finite sum, and we never put a number for $x$. So it doesn't matter whether the endless sum has a value (Volume~M4, Chapter~4 asks this). You may divide by $B(x)$ if $b_0\ne0$, because $B(x)C(x)=A(x)$ then gives $c_0,c_1,c_2,\ldots$ one after the other.
+
+\begin{property}{Three series to know}\label{prop:m23series}
+For any number $c$ and any whole number $k\ge1$:
+\[\frac1{1-cx}=\sum_{n\ge0}c^nx^n,\qquad\frac1{(1-x)^k}=\sum_{n\ge0}\binom{n+k-1}{k-1}x^n.\]
+If $A(x)$ belongs to $a_0,a_1,a_2,\ldots$, then $\frac{A(x)}{1-x}$ belongs to the totals $a_0+a_1+\cdots+a_n$.
+\end{property}
+\begin{proof}
+In $(1-cx)(1+cx+c^2x^2+\cdots)$ everything cancels except 1. In the product of $k$ factors $1+x+x^2+\cdots$ you get $x^n$ once for each solution of $x_1+\cdots+x_k=n$ in whole numbers $x_i\ge0$, and Theorem~\ref{thm:m23four} counts them: $n$ objects of $k$ kinds, and $\binom{n+k-1}n=\binom{n+k-1}{k-1}$. The third is the product rule with all $b_n=1$.
+\end{proof}
+
+\textbf{Changing money.} In how many ways can you pay 12 cents with coins of 1, 5 and 10 cents, if the order doesn't matter? With 5-cent coins alone you can pay $0,5,10,\ldots$, each in one way: $1+x^5+x^{10}+\cdots=\frac1{1-x^5}$. A payment consists of an amount in 1s, one in 5s and one in 10s, and together they make 12. So the answer is the coefficient of $x^{12}$ in $\frac1{1-x}\cdot\frac1{1-x^5}\cdot\frac1{1-x^{10}}$. The last two factors give $1+x^5+2x^{10}+\cdots$, and the factor $\frac1{1-x}$ makes totals: $1+1+2=4$ ways.
+
+\textbf{From a recurrence to a formula.} A recurrence is one equation for each $n$. Multiply it by $x^n$ and add them all, and you get one equation for $A(x)$. Take $s_n=2s_{n-1}+n$ with $s_0=0$. All $s_{n-1}x^n$ together make $x\,A(x)$. Since $\sum nx^n=x\sum(n+1)x^n=\frac x{(1-x)^2}$, this becomes $A(x)=2xA(x)+\frac x{(1-x)^2}$. Solve it and use partial fractions (Volume~M1):
+\[A(x)=\frac x{(1-x)^2(1-2x)}=\frac2{1-2x}-\frac1{1-x}-\frac1{(1-x)^2},\qquad s_n=2^{n+1}-1-(n+1).\]
+For $a_n=p\,a_{n-1}+q\,a_{n-2}$ the bottom is $1-px-qx^2=(1-r_1x)(1-r_2x)$, with the same $r_1,r_2$.
+
+\textbf{Rows of blocks.} Let $B(x)$ count single blocks by their size, with $b_0=0$. Then $B(x)^k$ counts rows of $k$ blocks, and all rows together give $1+B(x)+B(x)^2+\cdots=\frac1{1-B(x)}$. A tiling is a row of upright dominoes, of size 1, and lying pairs, of size 2. So $B(x)=x+x^2$, and the tilings have the generating function $\frac1{1-x-x^2}$.
+
+\quickq{Find the coefficient of $x^5$ in $\frac1{(1-x)(1-2x)}$. To which recurrence, with which initial values, belongs $\frac{1+x}{1-3x-2x^2}$?}
+
+\section{Catalan numbers}
+
+\keyidea{Of all paths with $n$ steps up and $n$ steps down, exactly the fraction $\frac1{n+1}$ never goes below its start.}
+
+In $(()())$ each bracket that closes has an open partner before it. Read ``('' as a step up and ``)'' as a step down. Then the correct texts with $n$ pairs are the paths from height 0 to height 0 with $2n$ steps that never reach the height $-1$. Their number $C_n$ is a \term[Catalan numbers]{Catalan number}.
+
+\begin{theorem}{Catalan numbers}\label{thm:m23catalan}
+$\displaystyle C_n=\binom{2n}n-\binom{2n}{n+1}=\frac1{n+1}\binom{2n}n$, so $1,1,2,5,14,42,\ldots$ for $n=0,1,2,\ldots$
+\end{theorem}
+
+\begin{minipage}[c]{0.5\linewidth}
+\emph{Proof.} Of the $\binom{2n}n$ paths with $n$ steps up and $n$ down, count the bad ones, which reach the height $-1$. Reflect everything after the first visit to $-1$ in the line at that height. Up and down are exchanged there, so the new path ends at $-2$. Conversely, every path that ends
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}\centering
+\begin{tikzpicture}[fig,x=0.68cm,y=0.5cm]
+\draw[-latex](0,0)--(8.8,0);
+\draw[helper](0,-1)--(8.7,-1)node[anchor=west]{$-1$};
+\draw[main,very thick](0,0)--(1,1)--(2,0)--(3,-1);
+\draw[main](3,-1)--(4,0)--(5,-1)--(6,0)--(7,1)--(8,0);
+\draw[other,densely dashed](3,-1)--(4,-2)--(5,-1)--(6,-2)--(7,-3)--(8,-2);
+\foreach\x/\y in{0/0,3/-1,8/0,8/-2}{\node[dot]at(\x,\y){};}
+\node[anchor=south]at(7,1.05){bad path};\node[anchor=north east]at(6.0,-2.15){reflected};
+\node[anchor=west]at(8.12,-2){$-2$};
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{Bad paths become paths to $-2$.}\label{fig:m23reflect}
+\end{minipage}\\[0.5mm]
+at $-2$ must meet $-1$, and the same reflection turns it back into a bad path. So this is a bijection. A path that ends at $-2$ has $n+1$ steps down, and there are $\binom{2n}{n+1}=\frac n{n+1}\binom{2n}n$ of them.\hfill\qedsymbol
+
+Cut a path that isn't empty at its first return to height 0. Between the first step up and that return lies a good path with $k$ pairs, and after it one with $n-k$ pairs. So $C_{n+1}=C_0C_n+C_1C_{n-1}+\cdots+C_nC_0$, or $C(x)=1+x\,C(x)^2$ (solved in Volume~M24, Chapter~1). Everything that splits in this way is counted by $C_n$ too, for example the ways to put brackets into a product of $n+1$ factors.
+
+\quickq{In how many ways can you put brackets into $a\cdot b\cdot c\cdot d\cdot e$ so that only two numbers are multiplied at a time?}
+
+\lab{List, step, multiply}{\cmd{zeros}, \cmd{nchoosek}, \cmd{conv} for counting}
+
+The function \cmd{linrec} is the theorem of Section~3.4. The script first lists all words of length 4 over two small letters, two capitals and two digits. A word is a number from 0 to $6^4-1$ in base 6, and \cmd{mod} and \cmd{floor} take out its digits: 0 and 1 stand for small letters, 2 and 3 for capitals, 4 and 5 for digits. \cmd{any(M, 2)} asks for each row of a table whether it contains a 1. Then \cmd{linrec} counts tilings. For the dollar, \cmd{conv} multiplies polynomials, here with the constant term first, so place \cmd{m+1} belongs to $x^m$. \cmd{zeros(1, 101)} is a row of 101 zeros, and \cmd{f(1:coin:101) = 1} writes a 1 into the places \cmd{1}, \cmd{1+coin}, \cmd{1+2*coin} and so on.
+
+\labcode{labs/linrec.m}
+\labcode{labs/ch03_count.m}
+\labout{labs/out/ch03_count.txt}
+
+\textbf{Now you.} (a)~Count the words of length 4 with at least two digits by changing only the line \cmd{good = ...}. Check the result with a sum of products. (b)~In how many ways can you pay 2~euros with coins of 1, 2, 5, 10, 20 and 50 cents, 1 and 2~euros? How many ways to change a dollar are left if you have only four coins of each kind? (c)~A tone of 440~Hz with 44{,}100 samples a second has $t=\frac{2\pi\cdot440}{44100}$. Make 100 samples with \cmd{linrec}. What are the two constants, and why is the wave real? (d)~\cmd{nchoosek(n, k)} is $\binom nk$. Print $C_0$ to $C_{10}$. Then try \cmd{nchoosek(100, 50)} and explain the warning.
+
+\begin{keepbox}{Every linear recurrence of order 2, solved}
+\cmd{[a, r, c] = linrec(p, q, a0, a1, N)} returns $a_0,\ldots,a_N$, the roots and the constants of Theorem~\ref{thm:m23general}. Complex roots are fine.
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{46mm}L{105mm}@{}}
+\toprule
+Choose $k$ from $n$ & in order: $n^k$ or $\frac{n!}{(n-k)!}$; without: $\binom{n+k-1}k$ or $\binom nk$\\
+Powers of a sum & $(x+y)^n=\sum_k\binom nkx^{n-k}y^k$; $\ \binom nk=\binom{n-1}{k-1}+\binom{n-1}k$\\
+Several faults to avoid & all, minus single faults, plus double faults, \ldots\\
+A last piece & recurrence; roots of $r^2=pr+q$; $Ar_1^n+Br_2^n$ or $(A+Bn)r^n$\\
+Sizes that add up to $n$ & coefficients of a product of series; rows of blocks: $\frac1{1-B(x)}$\\
+Paths that stay above 0 & $C_n=\frac1{n+1}\binom{2n}n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\clearpage\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\endgroup
+\begin{problem}
+(a)~How many subsets of a set of 10 elements have at most 2 elements? (b)~How many even numbers from 100 to 999 have three different digits? (c)~How many words use all letters of ENGINEERING? In how many of them do the E's stand together?
+\end{problem}
+\begin{problem}
+Let $A=\{1,2,3,4\}$ and $B=\{1,2,3,4,5,6\}$. How many functions $f$ from $A$ to $B$ are there? How many are injections, how many satisfy $f(1)<f(2)<f(3)<f(4)$, and how many $f(1)\le f(2)\le f(3)\le f(4)$?
+\end{problem}
+\begin{problem}
+\begin{mbrow}\item Find the coefficient of $x^5$ in $(2x-1)^8$.\item Find the constant term of $\left(x^2+\frac1x\right)^9$.\item A test has 10 questions with 4 answers each, one of them correct. How many of the $4^{10}$ ways to fill it in have exactly $k$ correct answers? At least 8? Add up your numbers for $k=0,\dots,10$ with the binomial theorem.\end{mbrow}
+\end{problem}
+\begin{problem}
+(a)~How many solutions in whole numbers has $x+y+z=12$ with $x,y,z\ge0$? With $x,y,z\ge1$? How many has $x+y+z\le12$ with $x,y,z\ge0$? (b)~How many numbers from 1 to 1{,}000 are divisible by none of 2, 5 and 7?
+\end{problem}
+\begin{problem}
+Find a recurrence with its initial values, and the value for $n=6$: (a)~words of length $n$ with the letters a, b, c that don't contain ``aa''; (b)~tilings of a $1\times n$ strip with dominoes and squares in two colors; (c)~ways to climb $n$ stairs if you take 1, 2 or 3 at a time.
+\end{problem}
+\begin{problem}
+Solve: (a)~$a_n=a_{n-1}+6a_{n-2}$, $a_0=3$, $a_1=4$; \ (b)~$a_n=6a_{n-1}-9a_{n-2}$, $a_0=2$, $a_1=3$; \ (c)~$a_n=-4a_{n-2}$, $a_0=1$, $a_1=2$, without complex numbers in the result; \ (d)~$a_n=a_{n-1}+2a_{n-2}+2$, $a_0=a_1=0$.
+\end{problem}
+\begin{problem}
+(a)~Write the generating function as a fraction: $1,-1,1,-1,\ldots$; $\ 1,0,0,1,0,0,1,\ldots$; $\ 2,6,18,54,\ldots$ (b)~Find the coefficient of $x^{10}$ in $\frac1{(1-x)^4}$, of $x^8$ in $\frac{x^3}{1-2x}$ and of $x^{20}$ in $\frac{1+x}{(1-x)^2}$. (c)~If $A(x)$ and $B(x)$ belong to $a_n$ and $b_n$, does $A(x)B(x)$ belong to $a_nb_n$?
+\end{problem}
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
+\problemgroup{Use them}
+\begin{problem}
+A radio sends words of 23 bits, and noise may flip up to 3 of them. \begin{mbrow}\item How many words can arrive when one given word is sent?\item The receiver must always be able to tell which word was sent. Show that at most $2^{12}$ of the $2^{23}$ words may be used for messages.\end{mbrow}
+\end{problem}
+\begin{problem}
+Eight people play four games of chess at the same time. (a)~In how many ways can they be paired? Explain your division. (b)~In how many ways if it also matters who has the white pieces?
+\end{problem}
+\begin{problem}
+Six jobs go to three computers, and none may stay idle. In how many ways can this be done if (a)~jobs and computers are all different, (b)~only the jobs are different, (c)~only the computers are different, (d)~all jobs are equal and all computers are equal?
+\end{problem}
+\begin{problem}
+Six friends put their names into a hat, and each draws one. (a)~In how many of the $6!$ results does nobody draw their own name? In how many does exactly one person? (b)~Count the pairs (result, person who draws their own name) in two ways. How many people draw their own name on average, for 6 friends and for $n$?
+\end{problem}
+\begin{problem}
+(a)~A program sorts 10 million files into $2^{20}$ slots. What is certain about the fullest slot? Is it certain that no slot stays empty? (b)~A service makes short links of equal length from small letters and digits. How long must they be for 5 billion links?
+\end{problem}
+\begin{problem}
+In a line code no bit may appear three times in a row, because the receiver sets its clock by the changes. (a)~Look at the last run of equal bits and show that the number of allowed words satisfies $a_n=a_{n-1}+a_{n-2}$ for $n\ge3$. (b)~How many allowed words of length 8 are there? How many bits of data can they carry? (c)~Express $a_n$ by the tilings of the $2\times n$ strip. How many bits of data fit into 100 transmitted bits?
+\end{problem}
+\begin{problem}
+You save 2000 dollars now, and then every year 2\% more than the year before. The account pays 3\% a year. (a)~Write a recurrence for the balance $s_n$ after the payment in year $n$, and solve it. What do you have after the payment in year 30? (b)~Let your payments also grow by 3\% a year. What is $s_{30}$ now?
+\end{problem}
+\begin{problem}
+A long underground cable loses current through its insulation. In a model the voltage after $k$ equal sections satisfies $V_{k+1}=2.5\,V_k-V_{k-1}$. (a)~Find the general solution. (b)~The voltage is 12~V at $k=0$, and the cable is so long that $V_k$ comes close to 0. Find $V_k$. (c)~Instead the cable is grounded at $k=4$, so $V_4=0$. Find $V_1,V_2,V_3$.
+\end{problem}
+\begin{problem}
+Four dice are thrown. Write the generating function for the sum as $x^4\left(\frac{1-x^6}{1-x}\right)^4$ and find in how many of the $6^4$ cases the sum is 14. Where is inclusion and exclusion at work?
+\end{problem}
+\begin{problem}
+(a)~A shop starts the day with no bread. Then 6 single loaves are delivered and 4 customers want one loaf each, and every order of these ten events is equally likely. How likely is it that every customer gets bread at once? (Reflect.) (b)~In how many correct texts with $n\ge1$ pairs of brackets is the first bracket closed by the last one?
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) (a)~Show that $a_n=\frac{10}3a_{n-1}-a_{n-2}$ with $a_0=1$, $a_1=\frac13$ has the solution $3^{-n}$. (b)~Calculate $a_2,\ldots,a_{40}$ with the recurrence and print them beside $3^{-n}$. From which $n$ on is the error larger than the true value? (c)~Explain what you see with the other root. (d)~Run the recurrence from the far end: start with $a_{60}=0$, $a_{59}=1$, go down to $a_0$ and divide everything by $a_0$. Why does this work?
+\end{problem}
+\begin{problem}
+How many hands of 5 cards from a deck of 52 contain at least one of the four aces? A student writes: ``Choose an ace, then any 4 of the other 51 cards: $4\binom{51}4=999{,}600$.'' (a)~Find the correct number. (b)~How often did the student count a hand with exactly $j$ aces? Check it with the correct counts for $j=1,2,3,4$.
+\end{problem}
+\begin{problem}
+Write 6 as a sum of different numbers: $6,\,5+1,\,4+2,\,3+2+1$. Write it as a sum of odd numbers: $5+1,\,3+3,\,3+1+1+1,\,1+\cdots+1$. The order doesn't count. There are four of each. (a)~(Computer.) Compare the two numbers for every $n\le20$ with \cmd{conv}. (b)~Write both generating functions as endless products and explain the result with $1+x^k=\frac{1-x^{2k}}{1-x^k}$. Why is an endless product no problem here?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+A list consists of $n^2+1$ different real numbers. (a)~Prove that you can delete some of them so that $n+1$ numbers are left, in their old order, that only rise or only fall. (For each place $i$, look at the length of the longest rising sublist that begins there.) (b)~Show with an example for $n=3$ that a list of $n^2$ numbers isn't always long enough.
+\end{starproblem}
+\begin{starproblem}
+Let $t_n$ be the number of domino tilings of a strip that is 3 squares wide and $2n$ long: $1,3,11,41,\ldots$ (a)~A tiling \emph{breaks} at a place if no domino crosses the line there. Show that for each $k\ge2$ there are exactly 2 tilings of the $3\times2k$ strip without a break inside, and 3 for $k=1$. (No tiling can break after an odd number of columns. Why?) (b)~Deduce the generating function from $\frac1{1-B(x)}$. (c)~Find a recurrence of order 2 for $t_n$.
+\end{starproblem}
+\begin{starproblem}
+Let $D_n$ be the number of derangements, with $D_0=1$ and $D_1=0$. (a)~Prove $D_n=(n-1)(D_{n-1}+D_{n-2})$ for $n\ge2$ by counting, without the formula. (If 1 stands at place $j$, does $j$ stand at place 1?) (b)~Deduce $D_n=nD_{n-1}+(-1)^n$ for $n\ge1$. (c)~For which $n$ is $D_n$ even?
+\end{starproblem}
+\begin{starproblem}
+What if you stop inclusion and exclusion too early? (a)~Prove for $m\ge1$ and $r\ge0$ that $\binom m0-\binom m1+\cdots+(-1)^r\binom mr=(-1)^r\binom{m-1}r$. (b)~Deduce what happens if you use only the first $r$ of the $n$ sums in Theorem~\ref{thm:m23ie}: the result is too large or exact for odd $r$, and too small or exact for even $r$. (c)~Each of the 12 fields of a form is left empty by at most 0.5\% of the people. Show that at least 94\% fill in the whole form.
+\end{starproblem}
+\begin{starproblem}
+A machine pays out the amount $n$ in coins of value 1, 2 and 3. Show that the number of ways to do it (the order doesn't count) is the whole number nearest to $\frac{(n+3)^2}{12}$. In how many ways can it pay 60?
+\end{starproblem}
+\endgroup
+\countproblems

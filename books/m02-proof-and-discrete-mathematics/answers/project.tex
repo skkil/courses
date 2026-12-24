@@ -1,0 +1,26 @@
+\section*{Project: a proof the computer accepts}\addcontentsline{toc}{section}{Project}
+\textbf{Step 4.} Our ten proofs have 2, 8, 7, 8, 12, 9, 12, 7, 13 and 10 lines, and yours may differ. Number 8, the shortest that is hard to find: (1)~assume $\lnot(P\lor\lnot P)$; (2)~assume $P$; (3)~$P\lor\lnot P$ from 2; (4)~$\lnot P$ from the contradiction 2, 3, 1; (5)~$P\lor\lnot P$ from 4; (6)~$\lnot\lnot(P\lor\lnot P)$ from 1, 5, 1; (7)~\cmd{dn}.
+
+The messages for our false proofs:
+\begin{enumerate}[label=(\arabic*),itemsep=0pt,topsep=2pt]
+\item line 3: the rule mp does not give this
+\item line 1 uses a line that is not above it
+\item the last line still rests on the assumption in line 1
+\item the last line still rests on the assumption in line 2 3
+\item line 4: the rule or- does not give this
+\end{enumerate}
+In (4) we assumed $P$ (line 2) and $Q$ (line 3) and got a contradiction with $\lnot(P\land Q)$. From it one may conclude $\lnot P$, but only while $Q$ is still assumed, and $\lnot Q$ only while $P$ is. The two halves can't be put together. Every single line is correct here, and only the bookkeeping in \cmd{D} shows the error.
+
+\textbf{Step 5.} If \cmd{mp} concludes $A$ from $A\Rightarrow B$ and $B$, 2 of 17 accepted steps are wrong, and without the third comparison in \cmd{or-} it is 5 of 34. If assumptions don't rest on themselves, it is 16 of 17. The script doesn't notice if the line numbers aren't tested any more, because it never uses a line below. For this you have the false proof (2).
+
+\textbf{Step 6.} (a) Let the claim be true for all lines above line $i$, and take a row in which everything that line $i$ rests on is true. For \cmd{assume} and \cmd{given} the line rests on itself, so it is true. For \cmd{mp}, line $i$ rests on all that the lines $A\Rightarrow B$ and $A$ rest on. So both are true in this row, and by the table of $\Rightarrow$ so is $B$. The rules \cmd{and+}, \cmd{and-}, \cmd{or+}, \cmd{or-} and \cmd{dn} go in the same way.
+
+For \cmd{imp+} there are two cases. If $A$ is false in this row, $A\Rightarrow B$ is true. If $A$ is true, then everything that the line $B$ rests on is true, the closed assumption included, so $B$ is true. For \cmd{contra}, suppose that $A$ were true in this row. Then everything that the lines $B$ and $\lnot B$ rest on would be true, and so both of them. That can't be. So $A$ is false and $\lnot A$ is true.
+
+A last line that rests on nothing is true in every row, so it is a tautology.
+
+(b) The proof in (a) is about the rules as we \emph{meant} them. The script tests the program that we \emph{wrote}. It finds typing errors, but it can't show that there are none, because it tries only finitely many formulas.
+
+(c) No, the rules stay correct. (The script can't tell you this, because all lines that it uses are assumptions.) If line $A$ is given, it may be closed like an assumption. If it was deduced, then \cmd{D} loses nothing, and $A\Rightarrow B$ rests on all that $A$ and $B$ rest on. In a row where all this is true, $B$ is true, and so is $A\Rightarrow B$. For \cmd{contra}, no row at all makes all of it true. We keep the test because such a line is nearly always a slip.
+
+(d) A statement about all whole numbers would need a table without end, and even with letters a table for 60 of them has $2^{60}$ rows. A proof is finite and often short. And whoever checks it, a person or a machine, has to trust only the few rules.

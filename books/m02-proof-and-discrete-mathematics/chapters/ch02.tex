@@ -1,0 +1,395 @@
+\chapter{Sets, Infinity and Induction}
+
+\begin{opening}
+A program is a finite text. How can it be right for infinitely many inputs, and is there a program for every real number?
+\end{opening}
+
+\bigpicture
+
+Take the second question first. A program may print the decimals of a number one after the other and never stop. There is one for $\sqrt2$ and one for $\pi$. Put all these programs on a list, short texts first. They print the numbers $x_1,x_2,x_3,\ldots$ Now write down a new number. Its first decimal differs from the first decimal of $x_1$, its second from the second of $x_2$, and so on. It differs from \emph{each} number on the list, so no program prints it.
+
+And how can a program be right for infinitely many inputs? The table on the right follows a loop that calculates $x^{10}$. It starts with $r=1$, $b=x$ and $e=10$. When $e$ is odd, it multiplies $r$ by $b$ and lowers $e$ by 1. When $e$ is even, it squares $b$ and halves $e$. At the start $r\cdot b^e$ is $x^{10}$, and neither step changes it. So it is still $x^{10}$ at the end, where $e=0$ and only $r$ is left. The argument works for every exponent. It is called \emph{induction}.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=0.62cm,y=0.45cm,baseline=(current bounding box.center)]
+\foreach\r/\l in{1/{3,3,3,3,3},2/{2,5,0,0,0},3/{7,1,8,2,8},4/{4,1,4,2,1},5/{1,4,1,5,9}}{
+ \fill[mbmid!60](\r-0.45,-\r-0.42)rectangle(\r+0.45,-\r+0.42);
+ \node[anchor=east]at(0.5,-\r){$x_\r=0.$};
+ \foreach\d[count=\k]in\l{\node at(\k,-\r){\d};}
+ \node[anchor=west]at(5.5,-\r){$\ldots$};}
+\draw[mbgrey](-1.6,-5.7)--(6.6,-5.7);
+\node[anchor=east]at(0.5,-6.3){new: $0.$};
+\foreach\d[count=\k]in{5,4,5,5,5}{\node[text=mbblue]at(\k,-6.3){\textbf\d};}
+\node[anchor=west]at(5.5,-6.3){$\ldots$};
+\end{tikzpicture}\hspace{22mm}%
+\renewcommand{\arraystretch}{0.88}\begin{tabular}{@{}c@{\qquad}c@{\qquad}c@{\qquad}c@{}}
+$r$ & $b$ & $e$ & $r\cdot b^e$\\\midrule
+$1$ & $x$ & 10 & $x^{10}$\\
+$1$ & $x^2$ & 5 & $x^{10}$\\
+$x^2$ & $x^2$ & 4 & $x^{10}$\\
+$x^2$ & $x^4$ & 2 & $x^{10}$\\
+$x^2$ & $x^8$ & 1 & $x^{10}$\\
+$x^{10}$ & $x^8$ & 0 & $x^{10}$
+\end{tabular}
+\caption{Each new digit is 5, but 4 where the shaded one is 5. Right: the loop for $x^{10}$.}\label{fig:m22diag}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}
+\section{Sets and maps}
+
+\keyidea{Two sets have the same size if a bijection pairs off their elements so that nothing is left over. The bijections are the maps that can be undone.}
+
+A \term{set} $A$ is a collection of things, its \term[element]{elements}, and nothing else about it counts. $x\in A$ says that $x$ is an element of $A$. You describe a set by a list, $\{2,3,5\}$, or by a condition, $\{x\in\mathbb R:x^2<2\}$. So $\{3,2,2\}=\{2,3\}$. The \term{empty set} $\varnothing$ has no elements. $A$ is a \term{subset} of $B$, written $A\subseteq B$, if every element of $A$ is in $B$. To prove $A=B$, prove $A\subseteq B$ and $B\subseteq A$.
+
+\begin{definition}{New sets from old ones}\label{def:m22sets}
+\begin{tabular}{@{}L{40mm}@{}L{104mm}@{}}
+union, intersection & $A\cup B=\{x:x\in A\,\lor\,x\in B\}$, $\ \ A\cap B=\{x:x\in A\,\land\,x\in B\}$\index{union}\index{intersection}\\
+difference & $A\setminus B=\{x:x\in A\,\land\,x\notin B\}$\index{difference of sets}\\
+product & $A\times B=\{(a,b):a\in A\,\land\,b\in B\}$, the ordered pairs\index{product of sets}\\
+\term{power set} & $\mathcal P(A)=\{S:S\subseteq A\}$, the set of all subsets of $A$
+\end{tabular}
+\end{definition}
+
+If all sets in a discussion are subsets of one set $U$, then $U\setminus A$ is the \term{complement} $A^c$ of $A$. Sets without a common element are \term[disjoint sets]{disjoint}. For a finite set $|A|$ is the number of its elements. Then $|A\times B|=|A|\cdot|B|$, and $|\mathcal P(A)|=2^{|A|}$, because you make a subset by deciding for each element whether it is in or out. Laws of logic become laws for sets. By De Morgan, $A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$: both contain what is in $A$ but neither in $B$ nor $C$.
+
+A function, or \term{map}, $f:A\to B$ gives for each $a\in A$ exactly one element $f(a)$ of $B$. The elements can be anything: numbers, texts, other sets. $A$ is the domain, $B$ the \term{codomain}.
+
+\begin{definition}{Three kinds of maps, image and preimage}\label{def:m22maps}
+A map $f:A\to B$ is \term[injective map]{injective} (one-to-one) if $f(a)=f(a')$ happens only for $a=a'$, and \term[surjective map]{surjective} if every $b\in B$ is $f(a)$ for at least one $a$. It is \term[bijective map]{bijective} if it is both, so that every $b\in B$ is $f(a)$ for exactly one $a$.
+
+The \term{image} of $S\subseteq A$ is $f(S)=\{f(a):a\in S\}$. The \term{preimage} of $T\subseteq B$ is $f^{-1}(T)=\{a\in A:f(a)\in T\}$.
+\end{definition}
+
+\begin{theorem}{Bijective means it can be undone}\label{thm:m22inv}
+$f:A\to B$ is bijective exactly if there is a map $g:B\to A$ with $g(f(a))=a$ for all $a\in A$ and $f(g(b))=b$ for all $b\in B$. There is only one such $g$, the \term{inverse map} $f^{-1}$.
+\end{theorem}
+\begin{proof}[Proof]
+Let $f$ be bijective. Define $g(b)$ as the one $a$ with $f(a)=b$. Then both equations hold. Conversely, let $g$ be given. If $f(a)=f(a')$, apply $g$ to both sides: $a=a'$. So the first equation makes $f$ injective. And each $b$ is the image of $g(b)$ by the second, so $f$ is surjective. If $h$ has the same properties, then $h(b)=h\bigl(f(g(b))\bigr)=g(b)$ for every $b$.
+\end{proof}
+
+So to prove that a map is bijective, write down its inverse and check two equations. If $f$ and $g$ are bijective, so is $g\circ f$ (first $f$, then $g$): undo the last map first.
+
+\textbf{A picture in one long row.} In memory, pixel $(i,j)$ of a picture with $m$ rows and $n$ columns, numbered from 0, gets the address $f(i,j)=ni+j$. Every address from 0 to $mn-1$ is used exactly once, because $f$ has an inverse: division with remainder writes each $k$ as $ni+j$ with $0\le j<n$, in exactly one way (Theorem~\ref{thm:m22div}). With 1920 columns, $1{,}000{,}000=1920\cdot520+1600$ belongs to row 520, column 1600.
+
+Two sets have \term[same size]{the same size} if there is a bijection between them. An infinite set can have the size of a part of itself: $n\mapsto2n$ is a bijection from $\mathbb N$ to the even natural numbers, and $x\mapsto\ln\frac x{1-x}$ is one from $(0,1)$ to the whole line $\mathbb R$, with the inverse $y\mapsto\frac{e^y}{1+e^y}$.
+
+The preimage exists for every map, even without an inverse. For $f(x)=x^2$ on $\mathbb R$, $f^{-1}(\{4\})=\{-2,2\}$ and $f^{-1}\bigl([-3,-1]\bigr)=\varnothing$. It answers the question ``for which inputs does the output lie in $T$?'', and probability is built on it (Volume~M10, Chapter~2). Preimages respect every set operation, because $a\in f^{-1}(T\cap U)$ means $f(a)\in T$ and $f(a)\in U$, and the same words work for ``or'' and ``not''. Images respect unions, but in general only $f(S\cap R)\subseteq f(S)\cap f(R)$: two shops may have customers with the same ZIP code and no common customer. If $f$ is injective, this is an equality, since then $f(s)=f(r)$ makes $s=r$ an element of $S\cap R$.
+
+\quickq{A thermometer rounds to whole degrees, and halves up. Call this map $r:\mathbb R\to\mathbb Z$. Find $r^{-1}(\{37\})$. Is $r$ injective, surjective?}
+
+\section{Equivalence relations and orders}
+
+\keyidea{An equivalence relation says which things we don't want to tell apart. It cuts the set into classes, and every way of cutting a set into pieces comes from such a relation.}
+
+\begin{definition}{Equivalence relation, partition}\label{def:m22equiv}
+A \term{relation} $\sim$ on a set $A$ says for each pair of elements whether $a\sim b$ is true or false. It is an \term{equivalence relation} if for all $a,b,c\in A$: $\ a\sim a$ (\term[reflexive relation]{reflexive}); if $a\sim b$, then $b\sim a$ (\term[symmetric relation]{symmetric}); if $a\sim b$ and $b\sim c$, then $a\sim c$ (\term[transitive relation]{transitive}). The \term{equivalence class} of $a$ is $[a]=\{x\in A:x\sim a\}$.
+
+A \term{partition} of $A$ is a set of nonempty subsets of $A$, the pieces, such that every element of $A$ lies in exactly one piece.
+\end{definition}
+
+\begin{theorem}{Equivalence relations are partitions}\label{thm:m22part}
+The classes of an equivalence relation on $A$ form a partition of $A$. Conversely, for each partition, ``$a$ and $b$ lie in the same piece'' is an equivalence relation, and its classes are the pieces.
+\end{theorem}
+\begin{proof}[Proof]
+Every $a$ lies in the class $[a]$. It lies in no other, for if $a\in[b]$, then $[a]=[b]$: we know $a\sim b$, so $x\sim a$ gives $x\sim b$, and $[a]\subseteq[b]$. Since also $b\sim a$, the same argument gives $[b]\subseteq[a]$.
+
+For the converse, the relation is reflexive because each $a$ lies in a piece, and symmetric by its wording. If $a,b$ are in one piece and $b,c$ are in one piece, these pieces are equal, because $b$ lies in only one. So it is transitive. The class of $a$ is the piece that contains $a$.
+\end{proof}
+
+\textbf{What is a fraction?} $\frac12$ and $\frac24$ are the same number, but $(1,2)$ and $(2,4)$ are different pairs. For whole numbers with $q,s\ne0$ let $(p,q)\sim(r,s)$ mean $ps=qr$. This is reflexive, symmetric and transitive: if $ps=qr$ and $ru=st$, then $s\cdot pu=(qr)u=q(ru)=s\cdot qt$, and since $s\ne0$, $pu=qt$. So a rational number \emph{is} a class of pairs, and $\frac pq$ is a name for the class of $(p,q)$. An operation on classes is \term{well defined} if it gives the same result whichever name you use. ``Add 1 to the numerator'' isn't: $\frac12$ would become $\frac22$, but $\frac24$ would become $\frac34$. (More in Chapter~4.)
+
+A \term{partial order} $\preceq$ is reflexive and transitive, and instead of symmetric it is \term[antisymmetric relation]{antisymmetric}: $a\preceq b$ and $b\preceq a$ only for $a=b$. If any two elements can be compared, it is \term[total order]{total}, like $\le$ on $\mathbb R$. But $\subseteq$ on $\mathcal P(A)$ is only partial, and so is $a\mid b$ for $a,b\ge1$: neither $4\mid6$ nor $6\mid4$.
+
+\quickq{On $\mathbb R$ let $x\sim y$ mean $|x-y|\le1$. Which property fails?}
+
+\section{Countable and uncountable}
+
+\keyidea{The whole numbers, the fractions and all finite texts fit on a list. The real numbers don't: for every list there is a number that isn't on it.}
+
+\begin{definition}{Countable}\label{def:m22count}
+A set is \term[countable set]{countable} if it is finite or has a bijection from $\mathbb N$, otherwise \term[uncountable set]{uncountable}.
+\end{definition}
+
+A bijection from $\mathbb N$ is a list $a_0,a_1,a_2,\ldots$ that contains each element once, and you reach each after finitely many steps. ``First $0,1,2,\ldots$ and then $-1,-2,\ldots$'' is no list of $\mathbb Z$, because $-1$ never gets a number. But $0,1,-1,2,-2,\ldots$ is one. Repeats do no harm: cross them out.
+
+\begin{theorem}{How to make lists}\label{thm:m22count}
+\begin{parts}
+\item Every subset of a countable set is countable.
+\item If $A_0,A_1,A_2,\ldots$ are countable and each is given with a list, their union is countable.
+\item If $A$ and $B$ are countable, so is $A\times B$.
+\item $\mathbb Z$, $\mathbb Q$ and the set of all finite texts over a finite alphabet are countable.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) Cross out on the list what isn't in the subset.
+
+\noindent\begin{minipage}[c]{98mm}
+(b) Let $a_{ij}$ be element $j$ on the list of $A_i$. Walk along the diagonals of the figure: $a_{00},a_{01},a_{10},a_{02},a_{11},a_{20},\ldots$ Each diagonal is finite, so every $a_{ij}$ is reached. Skip gaps and repeats.
+
+(c) If $a_0,a_1,\ldots$ is a list of $A$, then $A\times B$ is the union of the sets $\{a_i\}\times B$, each with a list from $B$. Use (b).
+\end{minipage}\hfill
+\begin{minipage}[c]{52mm}\centering
+\begin{tikzpicture}[fig,x=0.98cm,y=0.6cm]
+\begin{scope}[mbblue,line width=0.6pt,-{Latex[length=1.8mm]}]
+\foreach\s in{1,2,3}{\foreach\i in{1,...,\s}{\draw[shorten <=2.7mm,shorten >=2.7mm](\s-\i+1,-\i+1)--(\s-\i,-\i);}}
+\end{scope}
+\foreach\i in{0,...,3}{\foreach\j in{0,...,3}{\pgfmathtruncatemacro\s{\i+\j}\ifnum\s<4\node at(\j,-\i){$a_{\i\j}$};\else\node[text=mbgrey]at(\j,-\i){$a_{\i\j}$};\fi}
+ \node[text=mbgrey]at(3.8,-\i){$\cdots$};\node[anchor=east]at(-0.35,-\i){$A_\i$:};}
+\end{tikzpicture}
+\end{minipage}\smallskip
+
+(d) $\mathbb Z$ is done. $\mathbb Q$ is the union of the sets $\left\{\frac pq:p\in\mathbb Z\right\}$ for $q=1,2,3,\ldots$ For texts, let $A_i$ be the finite set of those with $i$ characters.
+\end{proof}
+
+\begin{theorem}{The reals are uncountable}\label{thm:m22cantor}\index{diagonal argument}
+No list contains all real numbers in the interval $(0,1)$.
+\end{theorem}
+\begin{proof}[Proof]
+Let $x_1,x_2,x_3,\ldots$ be any list of numbers in $(0,1)$, written as decimals. Let $y=0.e_1e_2e_3\ldots$, where $e_n$ is 4 if decimal $n$ of $x_n$ is 5, and 5 otherwise. Then $y$ and $x_n$ have different digits at place $n$. Can they still be the same number, as $0.5000\ldots=0.4999\ldots$? Only decimals that end in zeros or in nines have a second form, and $y$ contains neither digit. So $y\ne x_n$ for every $n$. But $y$ lies in $(0,1)$, so the list isn't complete.
+\end{proof}
+
+Then $\mathbb R$ is uncountable too, by Theorem~\ref{thm:m22count}(a). (Georg Cantor, 1891.) Programs are finite texts, so the set $C$ of numbers that some program prints is countable. If the other numbers were countable too, so would be the union $\mathbb R$. So uncountably many numbers have no program. The argument works for every set, with ``in or out'' in place of digits.
+
+\begin{theorem}{Cantor's theorem}\label{thm:m22power}\index{Cantor's theorem}
+For no set $A$ is there a surjective map from $A$ to $\mathcal P(A)$.
+\end{theorem}
+\begin{proof}[Proof]
+Let $f:A\to\mathcal P(A)$ be any map. Every $f(a)$ is a subset of $A$, so we may ask whether $a\in f(a)$. Let $D=\{a\in A:a\notin f(a)\}$. Suppose $D=f(d)$ for some $d\in A$. By the definition of $D$, $d\in D$ holds exactly if $d\notin f(d)$, that is, if $d\notin D$. This is a contradiction. So $f$ misses the element $D$ of $\mathcal P(A)$.
+\end{proof}
+
+Hence $\mathcal P(\mathbb N)$ is uncountable, and no set $A$ has the largest size, since $\mathcal P(A)$ is larger. That there is no size between $\mathbb N$ and $\mathbb R$ is the \term{continuum hypothesis}. The usual axioms for sets, if free of contradictions, decide it neither way (Kurt G\"odel 1938, Paul Cohen 1963; Volume~M63).
+
+\quickq{Are the \emph{finite} subsets of $\mathbb N$ countable? Are the irrational numbers?}
+
+\section{Induction}
+
+\keyidea{To prove a statement for all natural numbers, prove it for the first one, and prove that each case gives the next. You may use all earlier cases for that. Or show that there can't be a smallest counterexample.}
+
+\begin{method}{Proof by induction}\label{met:m22ind}\index{induction}
+Let $P(n)$ be a statement for each whole number $n\ge n_0$. If $P(n_0)$ is true (the \term{base case}), and for every $n\ge n_0$, $P(n)$ implies $P(n+1)$ (the \term{induction step}), then $P(n)$ is true for all $n\ge n_0$.
+\end{method}
+
+In the step you assume $P(n)$ for one $n$, the \term{induction hypothesis}, and derive $P(n+1)$. The base case then gives the next one, and so on. That this reaches every natural number is an axiom about $\mathbb N$ in this book. (Volume~M63, Chapter~1 proves it from axioms for sets.)
+
+\textbf{A shrinking square.} To solve 1000 equations with 1000 unknowns, a program works through a table of $1000\times1000$ numbers, then one of $999\times999$, and so on down to $1\times1$. How many entries does it handle? We prove $\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$ for all $n\ge1$. For $n=1$ both sides are 1. If it is true for some $n$, then
+\[\sum_{k=1}^{n+1}k^2=\frac{n(n+1)(2n+1)}6+(n+1)^2=\frac{(n+1)(2n^2+7n+6)}6=\frac{(n+1)(n+2)(2n+3)}6,\]
+the formula for $n+1$. For $n=1000$ it gives 333{,}833{,}500, about a third of $1000^3$. In the same way you prove $1+2+\cdots+n=\frac{n(n+1)}2$. (To \emph{find} a formula, guess from small cases.)
+
+\begin{theorem}{Two facts about powers}\label{thm:m22powers}\index{de Moivre's formula}\index{Bernoulli's inequality}
+\begin{parts}
+\item De Moivre: $\ (\cos t+i\sin t)^n=\cos nt+i\sin nt\ $ for real $t$ and whole $n$.
+\item Bernoulli: $\ (1+x)^n\ge1+nx\ $ for every real $x\ge-1$ and every $n\in\mathbb N$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+For $n=0$ both sides are 1. (a) If the formula is true for $n$, multiply it by $\cos t+i\sin t$. Arguments add, so the right side becomes $\cos(n+1)t+i\sin(n+1)t$. For $n<0$ let $m=-n$. The number $\cos mt+i\sin mt$ has the modulus 1, so its reciprocal is its conjugate, $\cos mt-i\sin mt=\cos nt+i\sin nt$.
+
+(b) Let it be true for $n$. Since $1+x\ge0$, we may multiply by it, and in the last step we give something away: $\ (1+x)^{n+1}\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x.$
+\end{proof}
+
+Sometimes the step works before the claim does. From $2^n>n^2$ follows $2^{n+1}>2n^2$, and this is at least $(n+1)^2$ from $n=3$ on, because $2n^2-(n+1)^2=(n-1)^2-2$. But the claim $2^n>n^2$ is false for $n=2,3,4$. So start at $2^5>25$, and it is true for all $n\ge5$.
+
+\begin{theorem}{Three forms of one principle}\label{thm:m22forms}
+For the natural numbers, each of these implies the other two.
+\begin{parts}
+\item \textbf{Induction}, that is, Method~\ref{met:m22ind} with $n_0=0$.
+\item \textbf{\term[strong induction]{Strong induction}.} If $P(n)$ follows for every $n$ from \emph{all} $P(k)$ with $k<n$, then all $P(n)$ are true.
+\item \textbf{\term[well-ordering]{Well-ordering}.} Every nonempty set of natural numbers has a least element.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a)$\Rightarrow$(b): Let $Q(n)$ mean ``$P(k)$ is true for all $k<n$''. $Q(0)$ claims nothing, so it is true. If $Q(n)$ is true, then so is $P(n)$, and together they are $Q(n+1)$. By (a) every $Q(n)$ is true, and so is every $P(n)$.
+
+(b)$\Rightarrow$(c): Let $S\subseteq\mathbb N$ have no least element, and let $P(n)$ mean $n\notin S$. If no $k<n$ is in $S$, then $n$ isn't either, or it would be the least. By (b) no number is in $S$, so $S=\varnothing$.
+
+(c)$\Rightarrow$(a): Let $P(0)$ and the step be true, but some $P(n)$ false. By (c) there is a least $m$ with $P(m)$ false. It isn't 0, so $P(m-1)$ is true, and by the step $P(m)$ too, a contradiction.
+\end{proof}
+
+In (b) there are no earlier cases for $n=0$. So $P(0)$ must be proved without any assumption.
+
+\begin{theorem}{Division with remainder}\label{thm:m22div}\index{division with remainder}
+Let $a$ and $n\ge1$ be whole numbers. There is exactly one pair of whole numbers $q,r$ with $a=qn+r$ and $0\le r<n$.
+\end{theorem}
+\begin{proof}[Proof]
+Let $S$ be the set of all natural numbers of the form $a-qn$ with $q\in\mathbb Z$. It isn't empty: for $q=-|a|$ we get $a+|a|n\ge0$. Let $r=a-qn$ be its least element. If $r\ge n$, then $r-n=a-(q+1)n$ would be a smaller element of $S$. So $r<n$. If also $a=q'n+r'$ with $0\le r'<n$, then $|r-r'|=n|q-q'|$ is a multiple of $n$ and smaller than $n$. So it is 0, which gives $r=r'$ and $q=q'$.
+\end{proof}
+
+\quickq{Find the error. ``In every group of $n$ horses all have the same color. For $n=1$ this is true. Take $n+1$ horses. Without the first, the other $n$ have one color. Without the last, too. These groups overlap, so all have the same color.''}
+
+\section{Recursion and loops}
+
+\keyidea{A recursion makes each value from earlier ones, a loop makes each state from the one before. So induction proves both correct.}
+
+A definition by \term{recursion} gives the first values and a rule that uses earlier ones. Examples are the \term{factorial}, $0!=1$ and $(n+1)!=(n+1)\cdot n!$, the \term{Fibonacci numbers} $0,1,1,2,3,5,8,13,\ldots$ with $F_0=0$, $F_1=1$, $F_{n+2}=F_{n+1}+F_n$, and the fast power: $x^1=x$, $\ x^{2m}=(x^m)^2\ $ and $\ x^{2m+1}=x^{2m}\cdot x\ $ for $m\ge1$.
+
+\begin{theorem}{The cost of fast powers}\label{thm:m22fast}
+This recursion calculates $x^n$ with at most $2\log_2n$ multiplications, for every $n\ge1$.
+\end{theorem}
+\begin{proof}[Proof]
+Let $T(n)$ be the number of multiplications: $T(1)=0$, $T(2m)=T(m)+1$, $T(2m+1)=T(m)+2$. We use strong induction. For $n=1$ the claim is $0\le0$. Let $n>1$ and let the claim be true for all smaller numbers from 1 on. For $n=2m$ and for $n=2m+1$, $\ T(n)\le T(m)+2\le2\log_2m+2=2\log_2(2m)\le2\log_2n$.
+\end{proof}
+
+The exact count is one squaring for each binary digit after the first, and one more multiplication for each of them that is 1. A million has 20 digits, 7 of them ones: $19+6=25$.
+
+Not only numbers can be defined by recursion. A \term{full binary tree} is either a single \term{leaf}, or an \term{inner node} with two full binary trees below it. The formula $(a+b)\times(c-d\times e)$ is such a tree: the operations are the inner nodes, the letters the leaves. To prove something about all of them, prove it for a leaf, and prove that it stays true when you join two trees (\term{structural induction}). For example, there is always \emph{one more leaf than inner nodes}. A leaf has 1 and 0. Two trees with $i$ and $j$ inner nodes, and so $i+1$ and $j+1$ leaves, make one with $i+j+1$ and $i+j+2$. So a knockout tournament of 64 players has 63 games.
+
+A \term{loop invariant} is a statement that every pass of a loop keeps true.
+
+\begin{method}{Proof that a loop is correct}\label{met:m22loop}\index{loop invariant}
+\begin{minipage}[c]{53mm}
+\begin{code}
+r = 1;  b = x;  e = n;
+while e > 0
+  if mod(e, 2) == 1
+    r = r*b;  e = e - 1;
+  else
+    b = b*b;  e = e/2;
+  end
+end
+\end{code}
+\end{minipage}\hfill
+\begin{minipage}[c]{91mm}
+\textbf{Invariant.} What stays true? $r\,b^e=x^n$, and $e\in\mathbb N$.\\
+\textbf{Start.} Why at the beginning? $1\cdot x^n=x^n$, and $n\in\mathbb N$.\\
+\textbf{Pass.} Why after a pass if before it? For odd $e$, $(rb)\,b^{e-1}=r\,b^e$. For even $e$, $r\,(b^2)^{e/2}=r\,b^e$, and $\frac e2$ is a whole number.\\
+\textbf{Stop.} Which natural number falls? $e$, since $e>0$.\\
+\textbf{Result.} What follows at the exit? $e=0$, so $r=x^n$.
+\end{minipage}
+\end{method}
+
+Start and Pass are an induction on the number of passes, and Stop uses well-ordering. The proof needs only $(ab)c=a(bc)$ and $1\cdot a=a\cdot1=a$, not that $x$ is a number. So the same loop finds powers of remainders (Chapter~4) and of matrices (Volume~M5).
+
+\projectstep{A logical formula is a tree, so a function that calls itself for the two parts can find its truth value. And strong induction over the lines shows that a checker which accepts only correct steps never accepts a false result.}
+
+\quickq{A loop starts with \cmd{s = 0; k = 0;} and repeats \cmd{k = k + 1; s = s + k\^{}2;} while \cmd{k < n}. Give an invariant that shows what \cmd{s} is at the end.}
+
+\lab{List the fractions, then leave the list}{functions that call themselves, \cmd{diag}, \cmd{gcd}, \cmd{error}}
+
+In this list $\frac11$ has the place 1, and if $\frac pq$ has the place $n$, then $\frac p{p+q}$ has the place $2n$ and $\frac{p+q}q$ the place $2n+1$. A function file may call itself, as long as one case answers without a call.
+
+\labcode{labs/frac.m}
+
+Every positive fraction comes exactly once, in lowest terms (Problem~25). So \cmd{frac} is a bijection. The script prints the start of the list, finds 20 decimals of the first 20 fractions below 1 by long division, and applies Cantor's rule. (\cmd{diag(D)} is the diagonal of \cmd{D} as a column.) On the whole infinite list the rule gives a number that isn't a fraction.
+
+\labcode{labs/ch02_leave.m}
+\labout{labs/out/ch02_leave.txt}
+
+\textbf{Now you.} (a)~Write the inverse, a function \cmd{place(p, q)} that calls itself. Which fraction was one step before $\frac pq$ if $p<q$, and if $p>q$? At which place is $\frac{22}7$? Test it against \cmd{frac}. Is \cmd{gcd(p, q)} always 1? (b)~The new number looks nearly like $\frac{41}{90}$. Why is that no contradiction? (c)~Write \cmd{[y, c] = fastpow(x, n)} with the recursion of Section~2.5, where \cmd{c} counts the multiplications: 25 for $n=10^6$. What happens for $n=0$? Let \cmd{error('text')} stop it there.
+
+\begin{keepbox}{How to prove it}
+\begin{tabular}{@{}L{0.18\linewidth}@{\enspace}L{0.79\linewidth}@{}}
+$A=B$ & $x\in A$ gives $x\in B$, and $x\in B$ gives $x\in A$.\\
+$f$ is injective & $f(a)=f(a')$ gives $a=a'$. $\ $\emph{Surjective:} each $b$ is some $f(a)$.\\
+$f$ is bijective & Both, or give $g$ and check $g(f(a))=a$ and $f(g(b))=b$.\\
+$A$ is countable & Give a list, or use Theorem~\ref{thm:m22count}. $\ $\emph{Uncountable:} no list is complete.\\
+$P(n)$ for all $n$ & $P(n_0)$, and $P(n)$ (or all cases up to $n$) $\Rightarrow P(n+1)$ for \emph{every} $n\ge n_0$\\
+a loop is right & Method~\ref{met:m22loop}. For a recursion: what ends it, what gets smaller?
+\end{tabular}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{30mm}L{120mm}@{}}
+\toprule
+Equivalence & reflexive, symmetric, transitive; the same as a partition into classes\\
+Countable & $\mathbb N,\mathbb Z,\mathbb Q$, products, countable unions, finite texts; not $\mathbb R$, $(0,1)$, $\mathcal P(\mathbb N)$\\
+Well-ordering & nonempty $S\subseteq\mathbb N$ have a least element; $a=qn+r$ with $0\le r<n$\\
+Formulas & $\sum k=\frac{n(n+1)}2$, $\ \sum k^2=\frac{n(n+1)(2n+1)}6$, $\ (1+x)^n\ge1+nx$ for $x\ge-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\endgroup
+\begin{problem}
+Let $A=\{1,2,3,4\}$, $B=\{3,4,5\}$, $C=\{4,6\}$. Find \begin{mbrow}\item $A\setminus(B\cup C)$\item $(A\cap B)\cup C$\item $|\mathcal P(A\times C)|$\end{mbrow}\par Now let $E=\{1,2,\{1\}\}$. True or false? \begin{mbrow}\setcounter{mbrowi}{3}\item $\{1\}\in E$\item $\{1\}\subseteq E$\item $\{2\}\in E$\item $\varnothing\subseteq E$\end{mbrow}
+\end{problem}
+\begin{problem}
+Injective, surjective, both or neither? \begin{mbrow}\item $\mathbb Z\to\mathbb Z$, $n\mapsto2n+1$\item $\mathbb N\times\mathbb N\to\mathbb N$, $(m,n)\mapsto m+n$\item $\mathbb Q\to\mathbb Q$, $x\mapsto3x-2$\end{mbrow}\par For $f(x)=x^2-2x$ on $\mathbb R$ find \begin{mbrow}\setcounter{mbrowi}{3}\item $f\bigl([0,3]\bigr)$\item $f^{-1}\bigl([0,3]\bigr)$\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{parts}\item Equivalence relation, partial order or neither? Describe the classes of the equivalence relations. $\ x-y\in\mathbb Z$, on $\mathbb R$; $\ xy\ge0$, on $\mathbb R$; $\ x$ is a multiple of $y$, on the positive whole numbers.\item Let $f:A\to B$ be any map and let $x\sim y$ mean $f(x)=f(y)$. Show that $\sim$ is an equivalence relation. What are its classes, in the language of preimages? A program counts two names as equal if they agree without spaces and capital letters. What is its $f$?\end{parts}
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. \begin{mbrow}\item The intersection of two uncountable sets is uncountable.\item If $A$ is uncountable and $B$ countable, then $A\setminus B$ is uncountable.\item There is a surjective map from $\mathbb R$ to $\mathbb Q$.\item If $f:A\to\mathbb N$ is injective, then $A$ is countable.\end{mbrow}
+\end{problem}
+\begin{problem}
+Prove by induction: \begin{mbrow}\item $\sum_{k=1}^n\frac1{k(k+1)}=\frac n{n+1}$ for $n\ge1$\item 6 divides $n^3+5n$ for $n\ge0$\end{mbrow} (c)~For which $n\in\mathbb N$ is $2^n\ge10n$? Prove your answer.
+\end{problem}
+\begin{problem}
+Which statements $P(n)$, $n\in\mathbb N$, are proved in each case? \begin{mbrow}\item $P(0)$, and $P(n)\Rightarrow P(n+3)$ for all $n$\item $P(0)$, and $P(n)\Rightarrow P(2n+1)$ for all $n$\item $P(2^k)$ for all $k\in\mathbb N$, and $P(n)\Rightarrow P(n-1)$ for all $n\ge1$\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}\item How many multiplications does the fast recursion need for $x^{23}$, $x^{100}$ and $x^{255}$?\item Give a recursive definition of the number of decimal digits of $n\ge1$, and of the text $w$ written backward.\item A formula contains 12 operations that each join two parts. How many letters does it contain, counted with repeats?\end{mbrow}
+\end{problem}
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
+\mbneed{7\baselineskip}\problemgroup{Use them}
+\begin{problem}
+A computer stores a subset $S$ of $\{0,1,\ldots,n-1\}$ as the number $c(S)$ that is the sum of $2^k$ over all $k\in S$. \begin{mbrow}\item Why is $c$ a bijection from the power set to $\{0,1,\ldots,2^n-1\}$?\item Unix stores the rights to a file in this way, with execute for $k=0$, write for $k=1$ and read for $k=2$. What do 6 and 3 allow?\item How do you get the numbers of $S\cap R$ and $S\cup R$ from the binary digits of $c(S)$ and $c(R)$? Try 6 and 3.\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $f:A\to B$ and $g:B\to C$ be maps. \begin{mbrow}\item Show: if $g\circ f$ is injective, then $f$ is. If $g\circ f$ is surjective, then $g$ is.\item Find $f$ and $g$ such that $g\circ f$ is bijective, but neither $f$ nor $g$ is.\item A program packs files, another one unpacks them, and every file comes back unchanged. What do you know about the two maps?\end{mbrow}
+\end{problem}
+\begin{problem}
+Five laptops cost 900, 1100, 1200, 800 and 1500 dollars and weigh 1.4, 1.1, 1.3, 1.9 and 0.9~kg, in this order. Let $x\preceq y$ mean that $x$ is at most as expensive \emph{and} at most as heavy as $y$. \begin{mbrow}\item Show that this is a partial order on the set of pairs (price, weight), and that it isn't total.\item Which laptop shouldn't you buy, whatever matters more to you?\item Prove by induction on the number of elements: for every partial order, a finite nonempty set contains an element $m$ such that no other element $x$ has $x\preceq m$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A processor runs one job in each of the time slots $0,1,2,\ldots$ A waiting list with the jobs $0,1,2,\ldots$ fills them all. \begin{mbrow}\item A second infinite list arrives. Give a slot to every job of both lists.\item Infinitely many lists arrive, numbered $0,1,2,\ldots$ Show that job $j$ of list $i$ may take the slot $\frac{(i+j)(i+j+1)}2+i$ and that every slot is used once.\item When does job 3 of list 2 run, and what runs in slot 50?\end{mbrow}
+\end{problem}
+\begin{problem}
+\textbf{The Tower of Hanoi.}\index{Tower of Hanoi} (\'Edouard Lucas, 1883.) $n$ discs lie on one of three pegs, the largest at the bottom. Move them all to another peg, one at a time, and never put a disc on a smaller one. Let $M_n$ be the smallest number of moves. \begin{mbrow}\item Show $M_{n+1}\le2M_n+1$ by giving a plan, and $M_{n+1}\ge2M_n+1$ by looking at the moves of the largest disc.\item Deduce $M_n=2^n-1$.\item How long do 64 discs take with one move per second?\end{mbrow}
+\end{problem}
+\begin{problem}
+Batteries are sold in packs of 4 and of 7. Prove that you can buy exactly $n$ batteries for every $n\ge18$, but not 17. (How many cases do you need before the step can start?)
+\end{problem}
+\begin{problem}
+The row \cmd{a} holds $n$ numbers in increasing order. This loop finds how many of them are at most \cmd{t}:
+\begin{code}
+lo = 0;  hi = n + 1;
+while hi - lo > 1
+  mid = floor((lo + hi)/2);
+  if a(mid) <= t, lo = mid; else hi = mid; end
+end
+\end{code}
+Find the invariant and prove that the loop is correct. How many passes are enough for a million numbers?
+\end{problem}
+\begin{problem}
+A sensor reads the position of a turning disc as a word of $n$ binary digits. If two digits changed at once, it could read a wrong word in between. Let $G_1=(0,1)$. For $G_{n+1}$ write 0 in front of each word of $G_n$, and then 1 in front of each word of $G_n$ in \emph{reverse} order. \begin{mbrow}\item Write down $G_3$.\item Prove that $G_n$ contains each word of $n$ digits once, that neighbors differ in exactly one digit, and that the last word and the first do too.\end{mbrow}
+\end{problem}
+\begin{problem}
+A function file returns $n$ for $n\le1$ and otherwise \cmd{fib(n-1) + fib(n-2)}. Let $C(n)$ be the number of calls it makes in all, the first one included. Prove $C(n)=2F_{n+1}-1$. What is $C(40)$, with $F_{41}=165{,}580{,}141$? How many additions does a loop need for $F_{40}$?
+\end{problem}
+\begin{problem}
+The amount of data in an archive grows by at least 2\% a year. \begin{mbrow}\item After how many years does Bernoulli's inequality promise ten times as much?\item When does it really happen at exactly 2\%?\item Use the inequality to show: for every $x>0$ and every number $K$ there is an $n$ with $(1+x)^n>K$.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) \begin{mbrow}\item Which $n\le1000$ need the most multiplications in \cmd{fastpow} (part (c) of the lab)? What do their binary digits have in common?\item Find a way to $x^{15}$ with 5 multiplications, one less than \cmd{fastpow}.\item Use $10^6=2^6\cdot5^6$ to calculate $x^{1000000}$ with only 24.\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the error in each argument. \begin{parts}\item ``List the numbers in $(0,1)$ by their number of decimals: first $0.1,\ldots,0.9$, then $0.01,\ldots,0.99$, and so on. Each step is finite, so $(0,1)$ is countable.''\item ``Take a list of all fractions in $(0,1)$ and change the diagonal. The new number isn't on the list. So the fractions are uncountable.''\item ``All Fibonacci numbers are even. $F_0=0$ is even. If all numbers up to $F_n$ are even, then $F_{n+1}=F_n+F_{n-1}$ is a sum of two even numbers, so it is even.''\end{parts}
+\end{problem}
+\begin{problem}
+Start with a whole number $m\ge1$. While $m>1$, replace $m$ by $\frac m2$ if it is even and by $3m+1$ if it is odd. \begin{mbrow}\item (Computer.) How many passes does the loop make from 27, and how large does $m$ get?\item ``$m$ is a positive whole number'' is an invariant. If the loop ends, what is the result? Which part of Method~\ref{met:m22loop} is missing?\item Nobody has proved that this loop ends for every start, though computers have checked all up to $2^{71}$. Why is that no proof?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+\textbf{The Schr\"oder-Bernstein theorem.}\index{Schroder-Bernstein theorem@Schr\"oder-Bernstein theorem} Let $f:A\to B$ and $g:B\to A$ be injective. We want a bijection $h:A\to B$. Let $C_0=A\setminus g(B)$, $C_{n+1}=g\bigl(f(C_n)\bigr)$, and let $C$ be the union of all $C_n$. \begin{mbrow}\item Show that $h(a)=f(a)$ for $a\in C$ and $h(a)=g^{-1}(a)$ for $a\notin C$ defines a map $A\to B$, and that it is bijective.\item Use the theorem to show that $[0,1]$ and $(0,1)$ have the same size.\item Show that $\mathbb R$ and $\mathcal P(\mathbb N)$ have the same size.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\textbf{Zeckendorf's theorem.}\index{Zeckendorf's theorem} Write each $n\ge1$ as a sum of Fibonacci numbers from $F_2=1,F_3=2,F_4=3,F_5=5,\ldots$, all different and no two of them neighbors in this list. \begin{mbrow}\item Do it for 100, always taking the largest number that fits.\item Prove that this always works.\item Prove: a sum of such non-neighbors whose largest term is $F_k$ is less than $F_{k+1}$.\item Deduce that the sum is unique for each $n$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\textbf{Many means.} Prove $\sqrt[n]{a_1a_2\cdots a_n}\le\frac{a_1+\cdots+a_n}n$ for all $n\ge1$ and all $a_1,\ldots,a_n\ge0$ in this way. Let $P(n)$ be the statement for $n$ numbers. \begin{mbrow}\item Show $P(n)\Rightarrow P(2n)$.\item Show $P(n)\Rightarrow P(n-1)$ for $n\ge2$. (Choose the last number as the mean of the others.)\item Conclude.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $f_0,f_1,f_2,\ldots$ be functions from $\mathbb N$ to $\mathbb N$. \begin{mbrow}\item Construct a function $g:\mathbb N\to\mathbb N$ such that for every $k$, $g(n)>f_k(n)$ for all $n\ge k$.\item Deduce that the set of all functions from $\mathbb N$ to $\mathbb N$ is uncountable.\item Show that some function $\mathbb N\to\mathbb N$ grows faster than every function that a program can compute. (Say exactly what ``faster'' means here.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\textbf{Every fraction once.} Let $a_1=\frac11$, and if $a_n=\frac pq$, let $a_{2n}=\frac p{p+q}$ and $a_{2n+1}=\frac{p+q}q$, as in the lab. \begin{parts}\item Show that all $\frac pq$ on this list are in lowest terms.\item Prove by strong induction on $p+q$ that every positive fraction $\frac pq$ in lowest terms has a place.\item Prove that no fraction has two places. (Look at the least $n$ for which $a_n$ comes again.)\item Which fraction has the place $2^k$, and which the place $2^k-1$? Write $n=1000$ in binary and read off $a_n$ step by step.\end{parts}
+\end{starproblem}
+\endgroup
+\countproblems

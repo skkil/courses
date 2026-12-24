@@ -1,0 +1,304 @@
+\chapter{Graphs and Trees}
+
+\begin{opening}
+Three chips must each be wired to the same three connectors. Can one layer do it, with no two wires crossing?
+\end{opening}
+
+\bigpicture
+
+Move the chips, bend the wires, go around the outside: eight wires fit, and the ninth never does. To show that it \emph{can't} fit, forget where things lie and keep only what is joined to what, six points and nine lines. Such a picture is called a \emph{graph}.
+
+Suppose there were a drawing without crossings. It would cut the plane into regions. Later we prove that points minus lines plus regions is always 2, so there would be $2-6+9=5$ regions. Walk around one of them. You go from a chip to a connector to a chip, so you need at least 4 wires to come back. That makes at least $5\cdot4=20$ sides. But each wire has only two sides, 18 in all. So no such drawing exists, and real boards have a second layer. The same few ideas plan the route of a garbage truck and put exams into time slots.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.93,chip/.style={rectangle,fill=mbblue,inner sep=0pt,minimum size=2.6mm},con/.style={circle,draw=mbblue,thick,fill=white,inner sep=0pt,minimum size=2.6mm}]
+\foreach\i in{0,1,2}{\foreach\j in{0,1,2}{\draw[main](1.3*\i,1.7)--(1.3*\j,0);}}
+\foreach\i in{0,1,2}{\node[chip]at(1.3*\i,1.7){};\node[con]at(1.3*\i,0){};}
+\begin{scope}[xshift=7.2cm,yshift=0.85cm]
+\coordinate(a)at(150:1.15);\coordinate(x)at(90:1.15);\coordinate(b)at(30:1.15);\coordinate(y)at(-30:1.15);\coordinate(c)at(-90:1.15);\coordinate(z)at(-150:1.15);
+\draw[main](a)--(x)--(b)--(y)--(c)--(z)--cycle;\draw[main](a)--(y);
+\draw[main](b)..controls(2.6,0.9)and(2.4,-1.7)..(0,-1.7)..controls(-1.0,-1.7)and(-1.3,-1.2)..(z);
+\draw[helper,thick](x)--(c);
+\foreach\p in{a,b,c}{\node[chip]at(\p){};}\foreach\p in{x,y,z}{\node[con]at(\p){};}
+\end{scope}
+\end{tikzpicture}
+\caption{Chips (squares) and connectors (circles). On the right eight wires don't cross. The ninth, dashed, has no way through.}\label{fig:m25k33}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5\baselineskip}}
+\section{Degrees, walks and two sides}
+
+\keyidea{Every edge has two ends, so the degrees add up to twice the number of edges. And the vertices split into two sides exactly if no cycle has odd length.}
+
+A \term{graph} consists of a finite set $V$ of \term[vertex]{vertices} and a set $E$ of \term[edge]{edges}. Each edge is a set $\{a,b\}$ of two different vertices, written $ab$, and then $a$ and $b$ are \term[neighbor]{neighbors}. The \term[degree of a vertex]{degree} $\deg x$ is the number of neighbors of $x$. We write $v$ and $e$ for the numbers of vertices and edges. How you draw the graph doesn't matter.
+
+In the \term[complete graph]{complete graph} $K_n$ all $n$ vertices are joined to each other, which makes $\binom n2$ edges. A graph is \term[bipartite graph]{bipartite} if its vertices can be split into two sets so that every edge goes from one set to the other. In $K_{m,n}$ the sets have $m$ and $n$ vertices, and all $mn$ possible edges are there. Our wiring is $K_{3,3}$.
+
+\begin{theorem}{Sum of the degrees}\label{thm:m25hand}
+The degrees of all vertices add up to $2e$. So the number of odd degrees is even.
+\end{theorem}
+\begin{proof}
+The sum counts each edge twice, once at each end. And a sum with an odd number of odd terms would be odd, but $2e$ is even.
+\end{proof}
+
+So 15 computers can't have exactly 3 cables each, since 45 is odd.
+
+A \term{walk} goes from vertex to neighbor, again and again. Its length is the number of its steps, and it is \emph{closed} if it ends where it starts. A \term[path in a graph]{path} is a walk that repeats no vertex. A \term[cycle in a graph]{cycle} is a closed walk of length at least 3 that repeats no vertex, except that the last is the first. A shortest walk from $a$ to $b$ is a path, since a piece between two visits to one vertex could be cut out. ``There is a walk from $a$ to $b$'' is an equivalence relation (Chapter~2). Its classes are the \term[component of a graph]{components}, and a graph with exactly one is \term[connected graph]{connected}.
+
+\begin{theorem}{Two sides}\label{thm:m25bip}
+A graph is bipartite exactly if it has no cycle of odd length.
+\end{theorem}
+\begin{proof}[Proof]
+Along a cycle in a bipartite graph the sides alternate, so its length is even.
+
+Now let there be no odd cycle. Then there is no closed walk of odd length either. For take a shortest one. If it repeats a vertex on the way, it consists of two shorter closed walks, one of them odd, a contradiction. If it repeats none, it is an odd cycle, since length 1 is impossible.
+
+In each component choose a vertex $s$. Put $x$ on the left if the distance from $s$ to $x$ (the length of a shortest walk)\index{distance in a graph} is even, and on the right if it is odd. If an edge joined $x$ and $y$ on the same side, the ways from $s$ to $x$ and from $y$ to $s$ would form an odd closed walk with it.
+\end{proof}
+
+This proof is also a program. Mark $s$ with 0, its neighbors with 1, their unmarked neighbors with 2, and so on until nothing new comes. The marked set is one component, and the marks are distances. The computer reads the graph from a table of zeros and ones, the \term{adjacency matrix}. Entry $(i,j)$ is 1 if $ij$ is an edge, so row $i$ adds up to the degree of $i$.
+
+\quickq{Five workers share the shifts, but A and B, B and C, C and D, D and E, E and A can't work together. Are two shifts enough?}
+
+\section{Euler circuits}
+
+\keyidea{You can walk along every edge once and come home if, and only if, the graph is connected and every degree is even.}
+
+The city of Königsberg had seven bridges, and people asked for a walk that crosses each bridge once. In 1735 Leonhard Euler explained why there is none. In this section several edges may join two vertices, as in Figure~\ref{fig:m25koenig}, and the degree counts edges.
+
+\begin{theorem}{Euler circuits}\label{thm:m25euler}
+A connected graph with at least one edge has an \term{Euler circuit}, a closed walk that uses every edge exactly once, if and only if every vertex has even degree.
+\end{theorem}
+
+\begin{minipage}[c]{0.63\linewidth}\setlength{\parskip}{0.6em}
+\emph{Proof.} Such a circuit leaves each vertex as often as it arrives, so it uses the edges there in pairs, and every degree is even.
+
+Now let all degrees be even. Among all walks that use no edge twice, take a longest one, $W$. It is closed. If it ended at a vertex $w$ other than its start, it would have used an odd number of edges at $w$, so one would be left to go on.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate(N)at(0,1.45);\coordinate(S)at(0,-1.45);\coordinate(K)at(0,0);\coordinate(E)at(2.3,0);
+\draw[main](K)to[bend left=28](N)(K)to[bend right=28](N)(K)to[bend left=28](S)(K)to[bend right=28](S)(K)--(E)(N)--(E)(S)--(E);
+\foreach\p in{N,S,K,E}{\node[dot]at(\p){};}
+\node[anchor=east]at(-0.1,1.5){north bank};\node[anchor=east]at(-0.1,-1.5){south bank};\node[anchor=east]at(-0.05,0){island};\node[anchor=west]at(2.35,0){east};
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{The seven bridges. The degrees are 5, 3, 3, 3.}\label{fig:m25koenig}
+\end{minipage}
+
+Suppose $W$ misses an edge. The graph is connected, so you can walk from $W$ to that edge. The first missed edge on this way starts at a vertex $u$ of $W$. Start $W$ at $u$ instead, go around once and then take that first edge. That walk is longer, a contradiction. \hfill\qedsymbol
+
+If exactly two vertices have odd degree, add an edge between them, take a circuit, and remove the edge. What remains is an \term{Euler trail}, a walk over all edges from one odd vertex to the other. It has odd degrees at its two ends only. So Königsberg, with four odd vertices, has none.
+
+\mbneed{11\baselineskip}
+\begin{example}{A garbage truck}\label{ex:m25truck}
+\begin{minipage}[c]{0.72\linewidth}\setlength{\parskip}{0.55em}
+Two rows of three blocks have 17 streets of 100~m each. How far must a truck go that drives through every street and returns?
+
+Six of the crossings have odd degree. The streets that it drives twice must make all degrees even, so they connect these six in pairs. The two pairs at the top and at the bottom are 1 block apart, and the other two crossings are 3 blocks apart. No other way to pair them is shorter. So the truck drives $17+5=22$ streets, or 2.2~km.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.25\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\draw[main](0,0)grid(3,2);
+\draw[mbblue,line width=4pt,opacity=.45](1,0)--(2,0)(1,2)--(2,2)(0,1)--(3,1);
+\foreach\p in{(1,0),(2,0),(1,2),(2,2),(0,1),(3,1)}{\node[dot]at\p{};}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{Odd crossings, and streets driven twice.}\label{fig:m25truck}
+\end{minipage}
+\end{example}
+
+\quickq{For which $n\ge2$ does $K_n$ have an Euler circuit?}
+
+\section{Trees}
+
+\keyidea{A tree is a connected graph without cycles. It is the cheapest way to connect $n$ points: $n-1$ edges, and not one can be spared.}
+
+\begin{theorem}{What a tree is}\label{thm:m25tree}
+For a graph with $n\ge1$ vertices the following are equivalent. If they hold, the graph is a \term{tree}. (a)~It is connected and has no cycle. (b)~Between any two vertices there is exactly one path. (c)~It is connected, but if you remove any edge it isn't. (d)~It is connected and has $n-1$ edges. (e)~It has no cycle and $n-1$ edges.
+\end{theorem}
+\begin{proof}[Proof]
+(a)$\Rightarrow$(b): Two different paths from $x$ to $y$ separate somewhere and meet again, and the parts between form a cycle. (b)$\Rightarrow$(c): An edge $xy$ is the only path from $x$ to $y$, so without it there is none. (c)$\Rightarrow$(a): An edge of a cycle isn't needed, since the rest of the cycle is a detour.
+
+\emph{A tree with $n\ge2$ vertices has a vertex of degree 1}, a \term{leaf}. Take the end of a longest path. All its neighbors lie on the path, or it could go on, and a second one there would close a cycle.
+
+(a)$\Rightarrow$(d) and (e): By induction on $n$. For $n=1$ there is no edge. For $n\ge2$ remove a leaf and its edge. What is left is connected and without cycles, so by induction it has $n-2$ edges.
+
+(d)$\Rightarrow$(a): As long as there is a cycle, remove one of its edges. The graph stays connected and ends as a tree with $n-1$ edges, so nothing was removed. (e)$\Rightarrow$(a): Let there be $k$ components with $n_1,\ldots,n_k$ vertices. Each is a tree, so there are $n-k$ edges in all, and $k=1$.
+\end{proof}
+
+Removing edges from cycles, as in (d), shows that every connected graph contains a \term{spanning tree}, a tree with all its vertices. So 50 villages can be connected by 49 roads, and never by 48. Problem~12 finds the cheapest spanning tree when the roads have different costs.
+
+\projectstep{A formula such as $(P\land Q)\Rightarrow\lnot R$ is a tree, with the letters as leaves. Every function of the project walks through it by recursion.}
+
+\quickq{A graph has 20 vertices, 4 components and no cycle. Find $e$.}
+
+\section{Planar graphs}
+
+\keyidea{Draw a connected graph without crossings. Vertices minus edges plus regions is 2, however you draw it. So a planar graph can't have many edges.}
+
+A graph is \term[planar graph]{planar} if it can be drawn in the plane so that edges meet only at common ends. The drawing cuts the plane into regions, the \term[face]{faces}. The region outside counts too.
+
+\begin{theorem}{Euler's formula and its price}\label{thm:m25eulerf}\index{Euler's formula}
+\begin{parts}
+\item A connected graph with $v\ge1$ vertices and $e$ edges, drawn without crossings and with $f$ faces, satisfies $\ v-e+f=2$.
+\item A planar graph with $v\ge3$ vertices has at most $3v-6$ edges, and at most $2v-4$ if it has no triangle (cycle of length 3). So $K_5$ and $K_{3,3}$ aren't planar.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) If there is a cycle, remove one of its edges. The cycle separates the faces on the two sides of this edge, so now they become one. The graph stays connected, $e$ and $f$ both fall by 1, and $v-e+f$ doesn't change. Go on until there is no cycle. Then the graph is a tree with $e=v-1$ and $f=1$, so $v-e+f=2$.
+
+(b) First join separate components by extra edges. That needs no crossing, makes no cycle and increases $e$. Walk around every face. You pass each edge twice in all. At each face you pass at least 3 edges, since $v\ge3$ and no two edges join the same vertices. So $3f\le2e$. With $f=2-v+e$ this is $e\le3v-6$. Without triangles you pass at least 4, so $4f\le2e$, and $e\le2v-4$. But $K_5$ has $10>9$ edges, and $K_{3,3}$, which is bipartite, $9>8$.
+\end{proof}
+
+Part (a) also holds if two vertices are joined by several edges. We used that a closed curve has an inside and an outside. That sounds clear, but the proof for all curves is long (Volume~M58, Chapter~6). By \emph{Kuratowski's theorem}\index{Kuratowski's theorem} (Volume~M24, Chapter~6) a graph is planar exactly if it contains neither $K_5$ nor $K_{3,3}$, where edges may be replaced by paths.
+
+\quickq{In a connected planar graph $v=12$ and all degrees are 3. Find $f$.}
+
+\section{Coloring}
+
+\keyidea{Let edges mean conflicts. Then a plan without conflicts is a coloring.}
+
+A \term{coloring} gives each vertex a color so that neighbors have different colors. The smallest possible number of colors is the \term{chromatic number} $\chi$ of the graph. If there is an edge, $\chi=2$ means bipartite, and Section~5.1 tests that quickly. For three colors no fast method is known that works for every graph. So one often uses \term{greedy coloring}: number the colors, go through the vertices in some order, and give each the smallest color that no neighbor has yet. It needs \emph{at most $D+1$ colors if no vertex has more than $D$ neighbors}, since at most $D$ are taken.
+
+\mbneed{8\baselineskip}
+\begin{example}{Six exams}\label{ex:m25exams}
+\begin{minipage}[c]{0.65\linewidth}\setlength{\parskip}{0.55em}
+An edge joins two exams that some student has to take both. How many time slots are needed? Greedy coloring in the order A, B, \ldots, F gives the slots 1, 2, 3, 1, 2, 3.
+
+Fewer than three slots can't work, because A, B and C are joined to each other. So $\chi=3$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.86,ex/.style={circle,draw=mbblue,thick,inner sep=0pt,minimum size=6mm}]
+\node[ex,fill=mbmid](A)at(0,1.5){A};\node[ex,fill=mbblue,text=white](B)at(1.5,1.9){B};\node[ex,fill=white](C)at(1.3,0.7){C};\node[ex,fill=mbmid](D)at(2.7,0.3){D};\node[ex,fill=mbblue,text=white](E)at(0.3,-0.1){E};\node[ex,fill=white](F)at(3.1,1.6){F};
+\draw[main](A)--(B)(A)--(C)(B)--(C)(C)--(D)(D)--(E)(E)--(A)(B)--(F)(D)--(F);
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{Three slots.}\label{fig:m25exams}
+\end{minipage}
+\end{example}
+
+The order matters: the lab has a graph where one order needs 2 colors and another 5.
+
+A map becomes a planar graph if you join countries with a common border. Five colors are enough for every planar graph (Volume~M24, Chapter~7), and Problem~24 shows it for six. Even four are, but the known proofs, the first from 1976, need a computer.
+
+\begin{mistake}
+If greedy coloring used 5 colors, you know only $\chi\le5$. To claim $\chi=5$, show also that 4 colors fail, for example with a $K_5$ inside. Trying a hundred orders isn't enough.
+\end{mistake}
+
+\quickq{Find $\chi$ for a cycle of length 7, for $K_{3,3}$ and for a tree with 9 leaves.}
+
+\lab{Three programs for every graph}{\cmd{ones}, \cmd{eye}, \cmd{setdiff}, \cmd{randperm}}
+
+The matrix \cmd{A} has a 1 for each edge, written twice, in row $i$ and column $j$ and the other way round. The function \cmd{spread} marks one component after the other, as in Section~5.1. In it, \cmd{any(A(front,:), 1)} asks for each column whether one of the rows in \cmd{front} has a 1 there. \cmd{find} turns the answer into a list of vertices, and \cmd{isempty} is true for a list with nothing in it.
+\labcode{labs/spread.m}
+The script tries it on two graphs. It also uses the function \cmd{greedy} (printed at the end), in which \cmd{setdiff(1:n, used)} gives the numbers from 1 to $n$ that aren't in \cmd{used}. \cmd{ones(5)} is a square of ones, and \cmd{eye(5)} has ones only on the diagonal.
+\labcode{labs/ch05_graph.m}
+\labout{labs/out/ch05_graph.txt}
+
+In the second graph each of five vertices on the left is joined to all on the right except its partner. Pair after pair, both partners get the same color, a new one for every pair.
+
+\textbf{Now you.} (a)~Remove the edge from 7 to 5 in the first graph. What will the distances and the bipartite test say? Then add an edge from 1 to 3. Predict first, then run it. (b)~Store the graph of Example~\ref{ex:m25exams} and color it in 1000 random orders. \cmd{randperm(6)} gives one. How many colors does the worst one need? (c)~Write a function that says whether a graph has an Euler circuit, an Euler trail or neither. (d)~Test in one line with \cmd{spread} whether a graph is a tree.
+
+\begin{keepbox}{Components, two sides, greedy colors}
+Keep \cmd{spread} and this function. Both work for every graph that is given by its matrix.
+\labcode{labs/greedy.m}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{28mm}L{122mm}@{}}
+\toprule
+Degrees & their sum is $2e$; the number of odd vertices is even\\
+Bipartite & no odd cycle; test by distances from one vertex of each component\\
+Euler circuit & connected and all degrees even; a trail if exactly two are odd\\
+Tree & connected without cycles; one path between any two vertices; $n-1$ edges\\
+Planar & connected: $v-e+f=2$; if $v\ge3$: $e\le3v-6$, or $2v-4$ without triangles\\
+Coloring & greedy needs at most (largest degree) $+1$; $K_k$ inside needs at least $k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+\endgroup
+
+\problems
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Is there a graph with these degrees? (a)~$3,3,2,2,1$; (b)~$3,3,2,2,2$; (c)~$4,4,4,1,1$
+\end{problem}
+\begin{problem}
+(a)~How many edges has $K_{12}$, and how many are left without those between 5 of its vertices? (b)~Check Theorem~\ref{thm:m25hand} for the \emph{cube graph}, the corners and edges of a cube.
+\end{problem}
+\begin{problem}
+Which of these graphs are bipartite? Give the two sides or an odd cycle. (a)~The cube graph. (b)~$K_4$. (c)~The numbers $2,3,\ldots,10$, joined if one divides the other. (d)~The squares of a chessboard, joined by a knight's moves (two squares along, one to the side).
+\end{problem}
+\begin{problem}
+Euler circuit, Euler trail or neither? (a)~$K_4$; (b)~$K_5$; (c)~$K_{2,3}$; (d)~the cube graph
+\end{problem}
+\begin{problem}
+(a)~Draw all trees with 5 vertices that are really different. (b)~A molecule consists of $n$ carbon atoms, each of degree 4, and $h$ hydrogen atoms of degree 1. Show that $h=2n+2$ if the molecule is a tree, like octane C$_8$H$_{18}$. What if there are fewer hydrogen atoms?
+\end{problem}
+\begin{problem}
+(a)~A connected graph without crossings has 10 vertices and 15 edges. How many faces? (b)~In a plane drawing with 8 vertices every face, the outer one too, is a triangle. Find $e$ and $f$. (c)~Draw $K_{2,5}$ without crossings.
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. (a)~A graph with 10 vertices and 9 edges is a tree. (b)~Every closed walk of positive length contains a cycle. (c)~If every vertex has degree 2, the graph is one cycle. (d)~Every tree is bipartite.
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+(a)~Why can't each of 9 teams play exactly 5 games, against different teams? (b)~Show that in a network of $n\ge2$ computers two have equally many cables. (Use Chapter~3.)
+\end{problem}
+\begin{problem}
+Draw a house: a square with its two diagonals (their crossing is no vertex) and a triangle on top. (a)~You want to draw it without lifting the pen and without drawing a line twice. Where can you start, and where do you end? Give one way. (b)~Two such houses stand side by side and share a wall. Is it still possible?
+\end{problem}
+\begin{problem}
+Caffeine is C$_8$H$_{10}$N$_4$O$_2$. Carbon has degree 4, nitrogen 3, oxygen 2, hydrogen 1. A double bond counts as two edges. (a)~Find $v$ and $e$. (b)~How many edges must you remove to get a spanning tree? (c)~There are 4 double bonds. How many rings?
+\end{problem}
+\begin{problem}
+A cleaning robot moves in a room of $7\times7$ fields, always to a field that shares a side. (a)~Show that it can't visit each field once and come back to its start. (b)~Show how it can with $6\times7$ fields. (c)~If it needn't come back, find 24 fields where it can't start.
+\end{problem}
+\begin{problem}
+Six villages can be connected by these cables (cost in thousands): AB 4, AC 3, BC 5, BD 6, CD 7, CE 8, DE 2, DF 9, EF 5. \emph{Rule:} take the cheapest cable that closes no cycle with those you have, again and again. (a)~Which network do you get, and what does it cost? (By Problem~22 none is cheaper.) (b)~Below which price is CE used?
+\end{problem}
+\begin{problem}
+A football is sewn from pentagons and hexagons, and at every corner three of them meet. Pull it flat from a point inside one face, and its seams are a graph in the plane. (a)~With $p$ pentagons and $h$ hexagons, express $f$, $e$ and $v$ by $p$ and $h$. (b)~Show that $p=12$, however large $h$ is. (c)~How many corners has the usual ball, with $h=20$? (So has the molecule C$_{60}$.)
+\end{problem}
+\begin{problem}
+(a)~A radio station in the center disturbs each of the five stations around it, and each of these disturbs its two neighbors in the ring. How many frequencies are needed? (b)~What if there are six around the center? (c)~Show that in (a) no four stations all disturb each other. What does this say about the bound from $K_k$?
+\end{problem}
+\begin{problem}
+The vertices of the graph $Q_n$ are the $2^n$ words of $n$ bits. Two are joined if they differ in exactly one place. (a)~Find $e$. (b)~Show that $Q_n$ is bipartite. (c)~Show that $Q_4$ isn't planar. (d)~Find a cycle through all 8 vertices of $Q_3$.
+\end{problem}
+\begin{problem}
+Eight meetings need rooms: 9:00 to 10:30, 9:00 to 11:00, 10:00 to 12:00, 10:30 to 11:00, 11:00 to 12:30, 11:00 to 13:00, 12:00 to 14:00, 13:00 to 14:30. A room is free as soon as a meeting ends. (a)~Give out rooms greedily by starting time. How many do you need? (b)~Show that you never need more rooms than meetings run at the busiest moment.
+\end{problem}
+\begin{problem}
+In a network each machine has at most $d$ cables, and any two are at most 2 cables apart. (a)~Show that there are at most $1+d+d(d-1)=d^2+1$ machines. (b)~Which graph reaches this bound for $d=2$? (c)~What is the bound for 3 steps and $d=16$?
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Take 100 vertices and join each pair with probability $p$: \cmd{A = triu(rand(100) < p, 1); A = A + A';} (\cmd{triu} keeps only the entries above the diagonal.) (a)~For $p=0.01,0.02,\ldots,0.10$ make 200 graphs each and print the share of connected ones, using \cmd{spread}. Where does it pass one half? (b)~Print also the share of graphs in which no vertex is alone (degree 0). What do you notice?
+\end{problem}
+\begin{problem}
+A student ``proves'': \emph{if every vertex has degree at least 1, the graph is connected.} ``Induction on $n$. For $n=2$ it is true. Take a connected graph with $n$ vertices and add a vertex of degree at least 1. It is joined to an old vertex, so the new graph is connected too.'' (a)~Give a counterexample with 4 vertices. (b)~Which sentence of the proof is true, and what does it \emph{not} show? (c)~How must a step from $n$ to $n+1$ begin? Compare Theorem~\ref{thm:m25tree}.
+\end{problem}
+\begin{problem}
+Boards with two layers. (a)~Split the edges of $K_6$ into two graphs that are both planar, so that 6 chips can be wired in pairs on two layers. (b)~Show that 11 chips can't be wired in pairs on two layers. (c)~On the surface of a ring, like a swimming ring, $K_{3,3}$ can be drawn without crossings. Draw it on a rectangle whose left and right sides are glued, and also its top and bottom. What is $v-e+f$ in your drawing?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+In a \emph{regular solid}\index{regular solid} all faces have the same number $p\ge3$ of edges, and at each corner the same number $q\ge3$ of edges meet. (a)~Use Euler's formula to show that $\frac1p+\frac1q=\frac12+\frac1e$. (b)~Find all pairs $(p,q)$, with $v,e,f$ for each. So there are at most five kinds of regular solids. (c)~What does $\frac1p+\frac1q=\frac12$ describe?
+\end{starproblem}
+\begin{starproblem}
+Prove that the rule of Problem~12 always gives a cheapest connected network. Let $T$ be the tree of the rule and $S$ a cheapest spanning tree that has as many edges in common with $T$ as possible. Suppose $S\ne T$ and look at the first edge of the rule that isn't in $S$.
+\end{starproblem}
+\begin{starproblem}
+A robot sees $n$ neighboring fields of a black and white strip and must know from them where it is. So no word of $n$ bits may appear twice. (a)~In a graph with \emph{arrows}, let as many arrows leave each vertex as arrive, and let it be possible to get from each vertex to each other along arrows. Show that there is a closed walk that uses every arrow once. (b)~Take the words of $n-1$ bits as vertices and draw for each word $b_1b_2\ldots b_n$ an arrow from $b_1\ldots b_{n-1}$ to $b_2\ldots b_n$. Deduce that for every $n\ge2$ there is a strip with $2^n+n-1$ fields in which \emph{every} word of $n$ bits appears exactly once. (c)~Find one for $n=3$.
+\end{starproblem}
+\begin{starproblem}
+(a)~Show that every planar graph with at least one vertex has a vertex of degree at most 5. (b)~Deduce that every planar graph can be colored with 6 colors. (c)~Turn the proof into an order for greedy coloring that never needs more than 6 colors on a planar graph.
+\end{starproblem}
+\begin{starproblem}
+A network of $n$ computers, $n\ge2$. (a)~Every computer has at least $\frac{n-1}2$ cables. Show that the network is connected, and that any two computers are at most 2 cables apart. (b)~Show that the bound is sharp: for every even $n$ find a network that isn't connected although every computer has $\frac n2-1$ cables. (c)~Show that a network with more than $\binom{n-1}2$ cables is always connected, and that $\binom{n-1}2$ isn't enough.
+\end{starproblem}
+\endgroup
+\countproblems

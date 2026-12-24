@@ -16,7 +16,7 @@ books/
 
 ## The math book: volumes M1, M2, ...
 
-The folders `mNN-<title>/` hold the new math book, which replaces the mathematics in the older `volNN` series. A volume is two or three weeks of work: 4 or 5 chapters, one for each large topic, each with a lab and 25 problems, and one project. They use `style/corebook.sty` on top of `mathbook.sty` and add two things:
+The folders `mNN-<title>/` hold the new math book, which replaces the mathematics in the older `volNN` series. A volume is two or three weeks of work: 4 or 5 chapters (M1 is a single chapter to skim), one for each large topic, each with a lab and 25 problems, and one project. They use `style/corebook.sty` on top of `mathbook.sty` and add two things:
 
 ```text
   mNN-<title>/

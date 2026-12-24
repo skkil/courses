@@ -1,0 +1,126 @@
+\chapter*{Project: A Proof\\the Computer Accepts}
+\addcontentsline{toc}{chapter}{Project: A Proof the Computer Accepts}
+\markboth{Project: a proof the computer accepts}{}
+
+\begingroup\renewcommand{\Needspace}[1]{}\titlespacing*{\section}{0pt}{5mm plus 2mm}{1.5mm}
+
+\textbf{What you will make.} A program that reads a proof line by line and either accepts it or says which line fails and why. The proofs use letters, $\land$, $\lor$, $\lnot$ and $\Rightarrow$. You write ten correct proofs and five false ones to test it, and in the end you prove that the program can be trusted.
+
+\begin{figure}[H]\centering\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rL{40mm}lll@{}}\toprule
+line & formula & rule & uses & rests on\\\midrule
+1 & $P\Rightarrow Q$ & \cmd{assume} & & 1\\
+2 & $\lnot Q$ & \cmd{assume} & & 2\\
+3 & $P$ & \cmd{assume} & & 3\\
+4 & $Q$ & \cmd{mp} & 1, 3 & 1, 3\\
+5 & $\lnot P$ & \cmd{contra} & 3, 4, 2 & 1, 2\\
+6 & $\lnot Q\Rightarrow\lnot P$ & \cmd{imp+} & 2, 5 & 1\\
+7 & $(P\Rightarrow Q)\Rightarrow(\lnot Q\Rightarrow\lnot P)$ & \cmd{imp+} & 1, 6 & nothing\\\bottomrule
+\end{tabular}
+\caption*{A proof as the program sees it. Line 5 closes assumption 3, line 6 closes 2, line 7 closes 1.}
+\end{figure}
+
+\textbf{Tools.} MATLAB or Octave. \textbf{Chapters used.} 1 (truth tables, methods of proof, cells), 2 (induction, recursion) and 5 (trees). \textbf{Time.} About 6 hours: one for Steps 1 and 2 together, two for Step 4, and one for each other step.
+
+\section*{Step 1: formulas are trees}
+
+A letter is a leaf. An inner vertex is a cell with the name of the connective and one or two formulas:
+\begin{code}
+F = {'imp', {'and', 'P', 'Q'}, {'not', 'R'}};      % (P & Q) => ~R
+\end{code}
+So \cmd{F\{1\}} is \cmd{'imp'}, and \cmd{F\{2\}} is again a formula. Every function on formulas has a case for the leaf and calls itself for the parts. \cmd{ischar} asks whether its argument is text, \cmd{strcmp} compares two texts, and \cmd{switch} picks the case with the right name. \cmd{'PQRS' == F} marks the column that belongs to the letter \cmd{F}. This one finds the truth values of a formula in all rows of a table at once. The columns of \cmd{V} belong to P, Q, R and S.
+\begin{code}
+[S, R, Q, P] = ndgrid([1 0]);  V = [P(:), Q(:), R(:), S(:)] == 1;      % 16 rows
+\end{code}
+\labcode{project/ftrue.m}
+Write a function \cmd{fshow} in the same way that returns the formula as text, with brackets around every ``and'', ``or'' and implication. Test both with five formulas whose tables you know.
+
+\section*{Step 2: rules, and what a line rests on}
+
+A proof is a cell with three columns: formula, rule, numbers of the lines it uses.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lL{46mm}L{17mm}L{52mm}@{}}\toprule
+rule & lines used & gives & \\\midrule
+\cmd{given}, \cmd{assume} & none & any $A$ & an \cmd{assume} must be closed later\\
+\cmd{and+} & $A$; $B$ & $A\land B$ &\\
+\cmd{and-} & $A\land B$ & $A$, or $B$ &\\
+\cmd{or+} & $A$, or $B$ & $A\lor B$ &\\
+\cmd{or-} & $A\lor B$; $A\Rightarrow C$; $B\Rightarrow C$ & $C$ & a proof by cases\\
+\cmd{mp} & $A\Rightarrow B$; $A$ & $B$ & its Latin name is \emph{modus ponens}\\
+\cmd{imp+} & assumption $A$; $B$ & $A\Rightarrow B$ & closes the assumption $A$\\
+\cmd{contra} & assumption $A$; $B$; $\lnot B$ & $\lnot A$ & a contradiction, closes $A$\\
+\cmd{dn} & $\lnot\lnot A$ & $A$ &\\\bottomrule
+\end{tabular}
+\end{center}
+
+The hard part is to know when an assumption is still in use. So keep a square of logical values, \cmd{D = false(n)} for $n$ lines, where \cmd{D(i,j)} says that line $i$ \emph{rests on} line $j$. An assumption rests on itself. Any other line rests on everything that the lines it uses rest on, and \cmd{imp+} and \cmd{contra} take out the assumption that they close. The last line of a theorem rests on nothing.
+
+\section*{Step 3: the checker}
+
+Begin the function with \cmd{function [ok, msg, bad, D] = checkproof(L)}. \cmd{bad} is the number of the first wrong line, or 0, and Step~5 needs it. For each line, look up the formulas \cmd{G} of the lines used, put together what the line rests on, and compare with the rule. \cmd{isequal} compares two whole formulas.
+\labcode[linerange={6-20}]{project/checkproof.m}
+In our file \cmd{is(F, 'and')} is a short test for the name at the top of a formula. The other rules follow in the same style, for example
+\labcode[linerange={28-30}]{project/checkproof.m}
+After the last \cmd{case} comes \cmd{if \~{}good}, with a message that names the line and the rule. At the end, look at the last row of \cmd{D}. If an \cmd{assume} line is still open there, the proof isn't finished.
+
+\section*{Step 4: ten theorems}
+
+Prove each of these on paper first, in words. Then translate it into lines.
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=0pt,topsep=0pt]
+\item $P\Rightarrow P$ \ (two lines, with \cmd{[1 1]})
+\item $(P\Rightarrow Q)\land(Q\Rightarrow R)\Rightarrow(P\Rightarrow R)$
+\item $(P\Rightarrow Q)\Rightarrow(\lnot Q\Rightarrow\lnot P)$, as above
+\item $(\lnot Q\Rightarrow\lnot P)\Rightarrow(P\Rightarrow Q)$
+\item $(P\lor Q)\land\lnot P\Rightarrow Q$
+\item $\lnot(P\lor Q)\Rightarrow\lnot P\land\lnot Q$
+\item $\lnot(P\land Q)\Rightarrow\lnot P\lor\lnot Q$
+\item $P\lor\lnot P$
+\item $P\land(Q\lor R)\Rightarrow(P\land Q)\lor(P\land R)$
+\item $(P\Rightarrow Q)\Rightarrow\lnot P\lor Q$
+\end{enumerate}
+\end{multicols}\vspace{-2mm}
+For 7, 8 and 10, assume that the right side is false. In 8 you reach $P\lor\lnot P$ twice, the first time from $P$, which gives you $\lnot P$. For 5 you need to know that anything follows from a contradiction: with $P$ and $\lnot P$ above, assume $\lnot Q$, and \cmd{contra} and \cmd{dn} give $Q$. The assumption that you close need not have been used. Typing is easier with short names:
+\begin{code}
+no = @(a) {'not', a};   im = @(a, b) {'imp', a, b};
+L = {im('P', 'Q'), 'assume', []
+     no('Q'),      'assume', []
+     'P',          'assume', []
+     'Q',          'mp',     [1 3]
+     no('P'),      'contra', [3 4 2]};       % and so on
+\end{code}
+
+Then write five false proofs and see whether each gets the right message: (1)~from ``if late, the fee is waived'' and ``the fee was waived'' conclude ``late''; (2)~two lines that use each other; (3)~a last line that still rests on an assumption; (4)~a ``proof'' of $\lnot(P\land Q)\Rightarrow\lnot P\land\lnot Q$ that looks as good as you can make it; (5)~a proof by cases with a missing case.
+
+\section*{Step 5: test every rule}
+
+First check that the last formula of each of your ten proofs is a tautology: \cmd{ftrue} must be 1 in all rows. This is a check by a different way, since the proof never looked at a truth table.
+
+Then test the rules one by one. Take nine formulas, such as $P$, $Q$, $\lnot P$, $\lnot\lnot P$, $P\land Q$, $P\lor Q$ and three implications. For every rule, take every choice of as many assumptions as the rule needs (one, two or three), and each of the nine as the next line. To run through all choices of $k$ assumptions, let \cmd{m} go from 0 to $9^k-1$ and use its $k$ digits in base 9, as the lab of Chapter~3 does in base 6. The step is accepted if \cmd{bad} is 0, though assumptions are still open. Then compare with the truth table: in every row in which all lines that the new line rests on are true, the new line must be true. Ours takes a few seconds:
+\begin{code}[style=mbout]
+15552 steps tried, 17 accepted, 0 of them wrong
+\end{code}
+Now break the checker on purpose, for example by letting \cmd{mp} conclude $A$ from $A\Rightarrow B$ and $B$, or by dropping the third comparison in \cmd{or-}. The script must notice it.
+
+\textbf{Done when} your ten proofs are accepted and are tautologies, the five false ones are refused with the right reason, and the script of Step~5 finds no wrong step.
+
+\section*{Step 6: explain it}
+
+Write one page: your nicest proof, in words and as lines, and answers to these questions.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Prove this by strong induction over the lines. \emph{In an accepted proof, each line is true in every row of the truth table in which all the lines that it rests on are true.} Write out \cmd{mp}, \cmd{imp+} and \cmd{contra}. What follows for a last line that rests on nothing?
+\item The script of Step 5 tries only nine formulas. What does it add to the proof in (a), and what can it never show?
+\item Remove from \cmd{imp+} and \cmd{contra} the test that the first line is an assumption. Can the checker now accept a false result?
+\item For letters and connectives a truth table decides everything. Why do mathematicians want proofs that a machine can check, and not only tables?
+\end{enumerate}
+
+\section*{Going further}
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{More rules.} Add $\Leftrightarrow$ with its rules. Let the user cite an accepted theorem as a line, with any formulas in place of its letters.
+\item \textbf{Real mathematics.} Mathematicians use the free program \emph{Lean}. It knows quantifiers, numbers and functions, and its library Mathlib holds more than a million lines of checked mathematics. At its center is also a small checker that accepts only correct steps.
+\end{itemize}
+
+Our files are in the folder \cmd{project}. Look at them when your own checker works.
+\endgroup

@@ -1,0 +1,364 @@
+\chapter{Logic and Proof}
+
+\begin{opening}
+No computer has ever found a fraction whose square is exactly 2. How can you be sure that there is none, without testing them all?
+\end{opening}
+
+\bigpicture
+
+Suppose there were one, $\left(\frac pq\right)^2=2$, and cancel until $p$ and $q$ aren't both even. Now $p^2=2q^2$ is even. This forces $p$ to be even, $p=2r$. Then $4r^2=2q^2$, so $q^2=2r^2$, and $q$ is even too. But they weren't both even. So there is no such fraction.
+
+A search can't do this. The fraction $\frac{665857}{470832}$ misses $\sqrt2$ by only $1.6\cdot10^{-12}$, and after a billion denominators the next one is still open. The argument speaks about all fractions at once, because it uses a few small words exactly. It starts from the \emph{opposite} of the claim. And ``$p^2$ even, so $p$ even'' is clear only when you turn it around: the square of an odd number is odd. So Sections~1.1 to~1.3 say what \emph{not, and, or, if, for every, there is} mean, and which sentences say the same. The rest proves things. There are three ways to prove that $P$ implies $Q$. They differ in what you may assume, so take the one that gives you the most to calculate with.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[mapbox/.append style={text width=27mm,minimum height=7mm,inner sep=0.8mm}]
+\foreach\y/\n/\a/\b/\s in{0/direct/$P$/$Q$/mbtint,-0.95/contrapositive/not $Q$/not $P$/mbtint,-1.98/contradiction/$P$ and not $Q$/something impossible/mbmid}{
+\node[anchor=east,font=\small]at(-1.8,\y){\n};\node[mapbox,fill=\s!60](a)at(0,\y){\a};\node[mapbox,fill=\s!60](b)at(6.2,\y){\b};
+\draw[maparrow](a)--node[anchor=south,font=\scriptsize,text=mbgrey]{definitions, algebra}(b);}
+\node[font=\small\bfseries,text=mbblue]at(0,0.68){assume};\node[font=\small\bfseries,text=mbblue]at(6.2,0.68){reach};
+\end{tikzpicture}
+\caption{Three ways to prove ``if $P$, then $Q$''. The proof above is by contradiction.}\label{fig:m21ways}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}
+\section{Statements and connectives}
+
+\keyidea{A table fixes what ``not'', ``and'', ``or'' and ``if'' mean. ``If $P$, then $Q$'' is false in one case only: $P$ is true and $Q$ is false.}
+
+A \term{statement} is a sentence that is either true or false, like ``91 is prime'' (false, since $91=7\cdot13$). ``$x^2>4$'' is an \term{open sentence} $P(x)$. It becomes a statement when you say what $x$ is: $P(3)$ is true, $P(1)$ is false. You also have to say which numbers are meant:
+\[\mathbb N:\ 0,1,2,\ldots\qquad\mathbb Z:\ \ldots,-2,-1,0,1,2,\ldots\qquad\mathbb Q:\text{ the fractions}\qquad\mathbb R:\text{ the real numbers}\]
+In this book 0 belongs to the \term{natural numbers} $\mathbb N$. (Many books start at 1.) The numbers of $\mathbb Z$ are the \term[integer]{integers}, or whole numbers.
+
+\begin{definition}{Divides, even, odd}\label{def:m21div}
+Let $d$ and $n$ be integers. $d$ \term[divides]{divides} $n$, written $d\mid n$, if $n=dk$ for some integer $k$. An integer is \term[even number]{even} if it is $2k$, and \term[odd number]{odd} if it is $2k+1$, for some integer $k$.
+\end{definition}
+
+Division by 2 leaves the remainder 0 or 1, so every integer is even or odd, never both (Chapter~2 proves it). In a definition ``if'' always means ``exactly if'', so you may use it in both directions.
+
+\begin{definition}{The five connectives}\label{def:m21conn}
+The table says when the new statements are true (T) or false (F).
+\begin{center}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}cc@{\qquad}c@{\qquad}c@{\qquad}c@{\qquad}c@{\qquad}c@{}}
+& & not $P$ & $P$ and $Q$ & $P$ or $Q$ & if $P$, then $Q$ & $P$ exactly if $Q$\\
+$P$ & $Q$ & $\lnot P$ & $P\land Q$ & $P\lor Q$ & $P\Rightarrow Q$ & $P\Leftrightarrow Q$\\\midrule
+T & T & F & T & T & T & T\\
+T & F & F & F & T & F & F\\
+F & T & T & F & T & T & F\\
+F & F & T & F & F & T & T
+\end{tabular}
+\end{center}
+\end{definition}
+
+$\lnot P$ is the \term{negation}, or opposite, of $P$. ``Or'' includes the case that both are true. For ``exactly if'' you will also read \term{if and only if}. The last two rows of the \term{implication} $P\Rightarrow Q$ surprise many people. But think of a contract: ``If the delivery is late, the fee is waived.'' If the delivery is on time, the contract is kept whether you pay or not. Only one case breaks it, late and charged. So if you paid no fee, you can't conclude that the delivery was late. An implication only excludes one row. It doesn't say that $P$ \emph{causes} $Q$. To save brackets, $\lnot$ belongs to the letter or bracket right after it, and $\land$ and $\lor$ bind more tightly than $\Rightarrow$ and $\Leftrightarrow$.
+
+\quickq{A shop has the rule: if an order goes abroad, it is insured. The covers of four files show one fact each: \emph{abroad}, \emph{home}, \emph{insured}, \emph{not insured}. Which files must you open to see whether the rule was broken?}
+
+\mbneed{9\baselineskip}\section{Statements that say the same}
+
+\keyidea{$P\Rightarrow Q$ says the same as $\lnot Q\Rightarrow\lnot P$, but not the same as $Q\Rightarrow P$. Its opposite is ``$P$ and not $Q$''.}
+
+A formula with $n$ letters has a \term{truth table} with $2^n$ rows, because each letter can be T or F. If two formulas agree in every row, they are \term[equivalent formulas]{equivalent}, written $F\equiv G$, and you may replace one by the other.
+
+\begin{theorem}{Laws of logic}\label{thm:m21laws}
+\begin{parts}
+\item Implication: $\ P\Rightarrow Q\,\equiv\,\lnot P\lor Q\,\equiv\,\lnot Q\Rightarrow\lnot P$. The last form is the \term{contrapositive}. The \term{converse} $Q\Rightarrow P$ is not equivalent.
+\item \term[De Morgan's laws]{De Morgan's laws}: $\ \lnot(P\land Q)\equiv\lnot P\lor\lnot Q$, $\ \lnot(P\lor Q)\equiv\lnot P\land\lnot Q$. So \mbox{$\lnot(P\Rightarrow Q)\equiv P\land\lnot Q$.}
+\item Distributive laws: $\ P\land(Q\lor R)\equiv(P\land Q)\lor(P\land R)$, $\ P\lor(Q\land R)\equiv(P\lor Q)\land(P\lor R)$.
+\end{parts}
+\end{theorem}
+\begin{minipage}[c]{92mm}
+\begin{proof}
+A table leaves out no case, so it is a complete proof. The one on the right shows (a), since $\lnot P\lor Q$ too is false in the second row only. (b) $P\land Q$ is false exactly if at least one part is false, $P\lor Q$ exactly if both are. And $\lnot(\lnot P\lor Q)$ is $P\land\lnot Q$. (c) If $P$ is true, both sides of the first law say $Q\lor R$, and if not, both are false. For the second law, if $P$ is false both sides say $Q\land R$, and if not, both are true.
+\end{proof}
+\end{minipage}\hfill
+\begin{minipage}[c]{57mm}\centering\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}cc@{\quad}c@{\ \ }c@{\ \ }c@{}}
+$P$ & $Q$ & $P\Rightarrow Q$ & $\lnot Q\Rightarrow\lnot P$ & $Q\Rightarrow P$\\\midrule
+T & T & T & T & T\\
+T & F & F & F & T\\
+F & T & T & T & F\\
+F & F & T & T & T
+\end{tabular}
+\end{minipage}\par\medskip
+
+\textbf{A test that never misses.} A blood test is positive for everyone who has a certain disease: ill $\Rightarrow$ positive. The contrapositive is negative $\Rightarrow$ not ill. So a negative result rules the disease out. What does a positive one tell you? For any conclusion you would need the converse, positive $\Rightarrow$ ill, and nobody has promised that. Many healthy people may test positive too. (Volume~M10, Chapter~1 calculates how likely the disease is then.)
+
+If $P\Rightarrow Q$, then $P$ is \term[sufficient condition]{sufficient} for $Q$, and $Q$ is \term[necessary condition]{necessary} for $P$. ``$P$ only if $Q$'' names the necessary part and means $P\Rightarrow Q$. ``$P$ unless $Q$'' means: if not $Q$, then $P$, so $P\lor Q$. To prove $P\Leftrightarrow Q$ you usually prove both directions, and to prove that many statements are equivalent, a circle $P_1\Rightarrow P_2\Rightarrow\cdots\Rightarrow P_n\Rightarrow P_1$ is enough.
+
+A formula that is true in every row is a \term{tautology}, one that is false in every row, like $P\land\lnot P$, a \term{contradiction}. Tautologies are the safe steps of reasoning. Behind almost every line of a proof stands $P\land(P\Rightarrow Q)\Rightarrow Q$: if you know $P$ and $P\Rightarrow Q$, you know $Q$. This step is called \term{modus ponens}.
+
+\quickq{The loop \cmd{while abs(z) <= 2 \&\& n < 60} moves a point \cmd{z} until it leaves the circle of radius 2, but at most 60 times. What do you know when the loop has stopped?}
+
+\section{For every, there is}
+
+\keyidea{In ``for every $x$ there is a $y$'' the $y$ may depend on $x$. In ``there is a $y$ for every $x$'' one $y$ must serve all. To deny a statement, turn each ``for every'' into ``there is'' and the other way round, and deny what follows.}
+
+\begin{definition}{Quantifiers}\label{def:m21quant}
+Let $P(x)$ be an open sentence about objects $x$ of a fixed kind.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $\forall x\ P(x)$, ``for every $x$, $P(x)$'', is true if $P(x)$ is true for all of them. An $x$ for which $P(x)$ is false is a \term{counterexample}.
+\item $\exists x\ P(x)$, ``there is an $x$ with $P(x)$'', is true if $P(x)$ is true for at least one. $\exists!\,x\ P(x)$ says that there is exactly one.
+\end{itemize}
+The signs $\forall$ and $\exists$ are called \term[quantifier]{quantifiers}. Like $\lnot$, they belong only to the open sentence or bracket right after them.
+\end{definition}
+
+Theorems often hide a $\forall$. ``If $n$ is even, then $n^2$ is even'' speaks about all integers $n$, so $n=6$ doesn't prove it.
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+\textbf{The order matters.} For integers, $\forall x\,\exists y\ y>x$ is true: whatever $x$ you are given, $y=x+1$ will do. But $\exists y\,\forall x\ y>x$ claims one integer above all, itself included, and that is false. In the figure a dot marks each pair for which $P(x,y)$ is true. On the left every column has a dot. On the right one row is full, which is much more, so $\exists y\,\forall x$ always implies $\forall x\,\exists y$.
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering\captionsetup{width=62mm}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm]
+\begin{scope}
+\draw[mbgrid,thick,xstep=1,ystep=1](0,0)grid(5,4);
+\foreach\x/\y in{0/2,1/0,2/3,3/1,4/2,1/3}{\fill[mbblue](\x+0.5,\y+0.5)circle(2.6pt);}
+\node[anchor=north]at(2.5,-0.05){$x$};\node[anchor=east]at(-0.05,2){$y$};
+\node[anchor=south]at(2.5,4.1){$\forall x\,\exists y$};
+\end{scope}
+\begin{scope}[shift={(6.6,0)}]
+\fill[mbtint](0,2)rectangle(5,3);
+\draw[mbgrid,thick,xstep=1,ystep=1](0,0)grid(5,4);
+\foreach\x/\y in{0/2,1/2,2/2,3/2,4/2,3/0}{\fill[mbblue](\x+0.5,\y+0.5)circle(2.6pt);}
+\node[anchor=north]at(2.5,-0.05){$x$};\node[anchor=east]at(-0.05,2){$y$};
+\node[anchor=south]at(2.5,4.1){$\exists y\,\forall x$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Two orders.}\label{fig:m21order}
+\end{minipage}
+
+\textbf{The opposite.}\index{quantifier!negation} If $P(x)$ isn't true for every $x$, there is a counterexample. If no $x$ has $P(x)$, then $P(x)$ is false for each:
+\[\lnot\,\forall x\ P(x)\equiv\exists x\ \lnot P(x)\qquad\text{and}\qquad\lnot\,\exists x\ P(x)\equiv\forall x\ \lnot P(x).\]
+These are De Morgan's laws again, since $\forall$ is a long ``and'' and $\exists$ a long ``or''. The opposite of $\forall n\,(P(n)\Rightarrow Q(n))$ is $\exists n\,(P(n)\land\lnot Q(n))$: a counterexample to a theorem fulfills the hypothesis and not the conclusion.
+
+\begin{example}{As exact as you like}\label{ex:m21eps}
+A program finds approximations $x_1,x_2,x_3,\ldots$ of a number $L$, and the error of $x_n$ is exactly $\frac1n$. Which is true?
+(a)~$\forall\varepsilon>0\ \exists n\ \ \frac1n<\varepsilon$. (b)~$\exists n\ \forall\varepsilon>0\ \ \frac1n<\varepsilon$.
+
+\solution
+(a) is true. You name the error that you accept, for example $\varepsilon=10^{-6}$, and I answer with an $n$, here $10^6+1$. Any $n>\frac1\varepsilon$ works. (b) is false. Its opposite is $\forall n\ \exists\varepsilon>0\ \ \frac1n\ge\varepsilon$, and this is true: for each $n$ take $\varepsilon=\frac1n$. ``As exact as you like'' is (a). Volume~M3 builds all of calculus on sentences of this form.
+\end{example}
+
+If there is no $x$ of the kind at all, $\forall x\ P(x)$ is true, because there is no counterexample. ``All my flights last year were on time'' is true if you didn't fly. And the letter behind a quantifier is \term[bound variable]{bound}. It only holds a place, so $\exists k\ n=2k$ and $\exists j\ n=2j$ say the same about the \term[free variable]{free} letter $n$. No truth table can decide sentences about infinitely many numbers. They need a proof.
+
+\quickq{Deny ``Every train has a carriage in which no seat is broken'' without using ``not every''.}
+
+\section{Direct proof and contrapositive}
+
+\keyidea{Assume the hypothesis, write out what its words mean, and calculate until the definition of the conclusion appears. If the opposite of the conclusion gives you more to calculate with, start from that.}
+
+\begin{theorem}{Sums, products and squares}\label{thm:m21div}
+Let $d,a,b$ be integers.
+\begin{parts}
+\item If $d\mid a$ and $d\mid b$, then $d\mid ua+vb$ for all integers $u$ and $v$.
+\item If $a$ and $b$ are odd, then $ab$ is odd. If $a$ or $b$ is even, then $ab$ is even.
+\item If $a^2$ is even, then $a$ is even.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) By definition $a=dk$ and $b=dm$ for some integers $k$ and $m$. So $ua+vb=d(uk+vm)$, and $uk+vm$ is an integer. This is what $d\mid ua+vb$ means.
+
+(b) If $a=2k+1$ and $b=2m+1$, then $ab=2(2km+k+m)+1$ is odd. If one of them is even, say $a=2k$, then $ab=2(kb)$ is even.
+
+(c) We prove the contrapositive: if $a$ is odd, then $a^2$ is odd. This is (b) with $b=a$.
+\end{proof}
+
+A direct proof of (c) gets stuck: $a^2=2k$ gives $a=\pm\sqrt{2k}$, which says nothing about even or odd. But ``$a$ is odd'' gives you $a=2k+1$ to work with.
+
+\textbf{Where does an irrational number come from?} We prove for real numbers: if $ab$ is irrational, then $a$ or $b$ is irrational. ``Irrational'' says only that a number is \emph{not} a fraction, and with that you can't calculate. The opposite of the conclusion is, by De Morgan, that $a$ and $b$ are both rational: $a=\frac pq$ and $b=\frac rs$. Then $ab=\frac{pr}{qs}$ is rational, the opposite of the hypothesis. This proves the contrapositive, and so the claim.
+
+The same way settles many claims with ``at least one''. If 12 pallets weigh more than 9 tons together, one weighs more than 750~kg, for otherwise the total would be at most $12\cdot750$~kg.
+
+\quickq{Let $n$ be an integer. Prove: if $n^2+2n$ is odd, then $n$ is odd.}
+
+\section{Contradiction, cases and counterexamples}
+
+\keyidea{To prove that something doesn't exist, assume that it does, and calculate with it until something impossible comes out. Cases prove a claim if they cover everything. Tests don't, but one counterexample refutes it.}
+
+A \term{proof by contradiction} of a statement $S$ assumes $\lnot S$ and deduces some $R$ and also $\lnot R$. This can't be, so $S$ is true. For example, there is no smallest positive fraction, because half of it would be a smaller one. (Behind it stands the tautology $(\lnot S\Rightarrow R\land\lnot R)\Rightarrow S$.)
+
+\begin{theorem}{Two irrational numbers}\label{thm:m21root}
+$\sqrt2$ and $\log_{10}2$ are irrational.
+\end{theorem}
+\begin{proof}[Proof]
+Assume $\sqrt2=\frac pq$ in lowest terms, so that the integers $p$ and $q\ne0$ have no common factor larger than 1. Then $p^2=2q^2$ is even, so $p$ is even by Theorem~\ref{thm:m21div}(c), $p=2r$. Now $4r^2=2q^2$, so $q^2=2r^2$ is even, and $q$ is even. So 2 is a common factor of $p$ and $q$, a contradiction.
+
+Assume $\log_{10}2=\frac pq$. The number is positive, so we can take $p,q>0$. Then $10^{p/q}=2$, so $10^p=2^q$. The left side ends in the digit 0. But the last digits of $2,4,8,16,32,\ldots$ run through $2,4,8,6$ again and again, because each depends only on the one before. No power of 2 ends in 0, a contradiction.
+\end{proof}
+
+\begin{theorem}{Squares and the number 4}\label{thm:m21four}
+The square of an integer leaves the remainder 0 or 1 when you divide it by 4.
+\end{theorem}
+\begin{proof}[Proof]
+Case 1: $n=2k$ is even. Then $n^2=4k^2$. Case 2: $n=2k+1$ is odd. Then $n^2=4(k^2+k)+1$. Every integer is even or odd, so there is no other case.
+\end{proof}
+
+So the sum of two squares has the remainder $0+0$, $0+1$ or $1+1$, never 3, and without any search we know that $2027=4\cdot506+3$ isn't the sum of two squares.
+
+\textbf{Tests deceive.}\index{counterexample} Euler noticed that $n^2+n+41$ is prime again and again: 41, 43, 47, 53, 61, \ldots, for all $n$ from 0 to 39. But $40^2+40+41=40\cdot41+41=41^2$. Goldbach believed that every odd number above 1 is a prime plus twice a square, like $21=3+2\cdot3^2$ or $5=5+2\cdot0^2$. That is true up to 5775 and false for 5777. And $61n^2+1$ is a square for the first time at $n=226{,}153{,}980$ (not counting $n=0$). Let tests tell you what may be worth proving.
+
+To prove ``there is'', you usually name the object. But an \term{existence proof} need not do that:
+
+\begin{theorem}{Irrational powers}\label{thm:m21power}
+There are irrational numbers $a$ and $b$ such that $a^b$ is rational.
+\end{theorem}
+\begin{proof}[Proof]
+Look at $c=\sqrt2^{\sqrt2}$. Case 1: $c$ is rational. Take $a=b=\sqrt2$. Case 2: $c$ is irrational. Take $a=c$ and $b=\sqrt2$, since $a^b=\bigl(\sqrt2^{\sqrt2}\bigr)^{\sqrt2}=\sqrt2^{\,\sqrt2\cdot\sqrt2}=\sqrt2^{\,2}=2$.
+\end{proof}
+
+The proof is complete, but it doesn't say which pair is right. A \emph{constructive} proof names one: $a=\sqrt2$ and $b=\log_29$ give $a^b=2^{\frac12\log_29}=3$. And $\log_29=\frac pq$ with $p,q>0$ would mean $2^p=9^q$, an even number equal to an odd one.
+
+\quickq{Is $3+\sqrt2$ irrational? Is $n^2+n$ even for every integer $n$? Prove your answers.}
+
+\section{Writing a proof}
+
+\keyidea{Find a proof backward from the goal, but write it forward from what you know. Then ask where each hypothesis was used.}
+
+\begin{example}{The most that a battery can give}\label{ex:m21battery}
+A battery with the voltage $U$ and the inner resistance $r>0$ gives a device with the resistance $R>0$ the power $\frac{U^2R}{(R+r)^2}$. Prove that this is never more than $\frac{U^2}{4r}$.
+
+\solution
+\step{Backward, on scrap paper} We want $\frac R{(R+r)^2}\le\frac1{4r}$. This would follow from $4rR\le(R+r)^2$, that from $0\le R^2-2rR+r^2$, and that from $0\le(R-r)^2$, which is true.
+
+\step{Forward, on the page} \emph{Let $R$ and $r$ be positive. A square isn't negative, so $0\le(R-r)^2=(R+r)^2-4rR$, and therefore $4rR\le(R+r)^2$. We divide by the positive number $4r(R+r)^2$ and get $\frac R{(R+r)^2}\le\frac1{4r}$. Multiplying by $U^2\ge0$ gives the claim.} \hfill\textcolor{mbblue}{$\blacksquare$}
+
+\step{The hypotheses} We needed them only to divide by $4r(R+r)^2$. So $r>0$ matters, but of $R$ only $R\ne-r$.
+\end{example}
+
+\begin{mistake}
+Don't begin with the claim and stop at something true. That way you can ``prove'' $1=-1$: square both sides, and you get $1=1$. False claims can imply true ones. Such a chain counts only if every step also runs backward, and then you should write it in that direction.
+\end{mistake}
+
+Write whole sentences with symbols in them, and say which method you use if it isn't the direct one. Introduce every letter. After ``let $n$ be an even integer'' you may use only that $n$ is even, and so the proof covers \emph{every} even $n$. If a hypothesis is never used, the theorem holds without it, or the proof has a gap.
+
+Does every true statement have a proof? What is true in \emph{every} structure that obeys some axioms can be proved from them. But if the axioms can be checked by a computer, have no contradictions and are strong enough for arithmetic, some true statements about $\mathbb N$ can't be proved from them. (Volume~M25 proves both.)
+
+\projectstep{You will build a program that checks proofs line by line. Behind each of its rules stands a tautology. One rule closes an assumption $P$ when $Q$ has been reached, and keeps $P\Rightarrow Q$. Another closes $\lnot S$ at a contradiction, and keeps $S$. With these two, a machine can follow all three ways of Figure~\ref{fig:m21ways}.}
+
+\quickq{What is wrong? ``Let $m$ and $n$ be odd, so $m=2k+1$ and $n=2k+1$. Then $m+n=4k+2$. So 4 never divides the sum of two odd numbers.''}
+
+\lab{Find the gap}{\cmd{\~{}}, \cmd{\&}, \cmd{|}, \cmd{find}, \cmd{all}, \cmd{any}, \cmd{isempty}, \cmd{return}, \cmd{NaN}, \cmd{ndgrid}, \cmd{(:)}, \cmd{mod}, \cmd{floor}, \cmd{arrayfun}, cells \cmd{\{ \}}}
+
+A line of a proof \emph{follows} from the lines above it if it is true in every case in which all of them are true. So a gap is a case in which a line is false and everything above it true.
+
+A comparison such as \cmd{3 > 5} gives a \emph{logical} value, 1 for true and 0 for false. The signs \cmd{\~{}}, \cmd{\&} and \cmd{|} mean not, and, or, and work on whole rows entry by entry. (\cmd{\&\&} and \cmd{||} join two single values.) \cmd{find(v, 1)} gives the place of the first true entry of \cmd{v}, and \cmd{isempty} is true if there is none. On a matrix, \cmd{all(L, 1)} asks for each column whether all its entries are true. (Any number except 0 counts as true.) \cmd{return} leaves the function, and \cmd{NaN} means ``not a number''.
+\labcode{labs/findgap.m}
+
+The script tests five arguments. Read them first and guess which have a gap. The last one is: \emph{12 divides $n^2$. So 3 and 4 divide $n^2$. So 3 divides $n$. And 4 divides $n$. So 12 divides $n$.} \cmd{ndgrid} makes all combinations of 1 and 0, \cmd{P(:)'} writes them in one row, and \cmd{== 1} makes them logical. \cmd{mod(m, k)} is the remainder of \cmd{m} after division by \cmd{k}, and \cmd{floor} rounds down. So \cmd{prime} tries all divisors up to the root (Problem~13 shows why that is enough), and \cmd{arrayfun} applies it to each entry of a list. A \emph{cell array} \cmd{\{ \}} is a list whose entries can be anything, here matrices, and \cmd{proof\{j\}} is entry number $j$. Three dots continue a line.
+\labcode{labs/ch01_gap.m}
+\labout{labs/out/ch01_gap.txt}
+
+Argument 2 is the converse, and it fails in case 3, $P$ false and $Q$ true. Arguments 1 and 3 have no gap in any of their four cases, and there are no others, so this \emph{is} a proof. In the last two we tested a hundred cases of infinitely many. There ``no gap found'' would prove nothing.
+
+\textbf{Now you.} (a)~Is $P\Rightarrow Q\Rightarrow R$ clear without brackets? Make the eight cases with \cmd{[R, Q, P] = ndgrid([1 0])} and see whether $(P\Rightarrow Q)\Rightarrow R$ and $P\Rightarrow(Q\Rightarrow R)$ follow from each other. (b)~Find the largest $d$ for which ``if $12\mid n^2$, then $d\mid n$'' is true for every $n$, and repair the proof. (c)~Check that 5777 is the first failure of Goldbach's claim: \cmd{any(arrayfun(prime, n - 2*(0:sqrt(n/2)).\^{}2))} tests one odd $n$, and \cmd{break} leaves a loop.
+
+\begin{keepbox}{Statements, their opposites and their proofs}
+\renewcommand{\arraystretch}{1.12}\small
+\begin{tabular}{@{}L{0.23\linewidth}@{\enspace}L{0.18\linewidth}@{\enspace}L{0.55\linewidth}@{}}
+\textbf{Statement} & \textbf{Opposite} & \textbf{How to prove it}\\[1mm]
+if $P$, then $Q$; $\ P$ only if $Q$ & $P$ and not $Q$ & Assume $P$, reach $Q$. Or assume $\lnot Q$, reach $\lnot P$. Or assume both $P$ and $\lnot Q$, reach a contradiction.\\
+$P$ if and only if $Q$ & just one is true & Two proofs, $P\Rightarrow Q$ and $Q\Rightarrow P$.\\
+$P$ or $Q$; $\ P$ unless $Q$ & neither $P$ nor $Q$ & Assume $\lnot Q$, reach $P$. (If it is \emph{given}: two cases.)\\
+every $x$ has $P$ & some $x$ lacks $P$ & ``Let $x$ be any \ldots'', and use nothing else about it.\\
+some $x$ has $P$ & every $x$ lacks $P$ & Name one and check it.
+\end{tabular}
+
+Before: write out all definitions. After: where was each hypothesis used? Does the last line say exactly what was to be shown? Try the proof on one number.
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{32mm}L{118mm}@{}}
+\toprule
+Implication & $P\Rightarrow Q\,\equiv\,\lnot P\lor Q\,\equiv\,\lnot Q\Rightarrow\lnot P$; $\ \lnot(P\Rightarrow Q)\equiv P\land\lnot Q$; the converse $Q\Rightarrow P$ is a new claim\\
+Opposites & $\lnot(P\land Q)\equiv\lnot P\lor\lnot Q$; $\ \lnot(P\lor Q)\equiv\lnot P\land\lnot Q$; $\ \lnot\forall x\,P\equiv\exists x\,\lnot P$; $\ \lnot\exists x\,P\equiv\forall x\,\lnot P$\\
+Whole numbers & $d\mid a$ and $d\mid b$ imply $d\mid ua+vb$; $\ n^2$ even $\Rightarrow n$ even; $\ n^2$ has the remainder 0 or 1 when divided by 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\endgroup
+\begin{problem}
+$P$: the server is running. $Q$: the user is logged in. $R$: the page is shown. Write in symbols: \begin{mbrow}\item The page is shown only if the server is running and the user is logged in.\item The server is running, but the page isn't shown.\item The page isn't shown unless the user is logged in.\item If the server is running, then the page is shown exactly if the user is logged in.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{parts}\item Make the truth tables of $(P\Rightarrow Q)\land(Q\Rightarrow P)$ and of $(P\lor Q)\land\lnot(P\land Q)$. Which connective is the first? Where do you meet the second in daily life?\item Simplify with the laws of Theorem~\ref{thm:m21laws}, without a table: $\ (P\land Q)\lor(P\land\lnot Q)$, $\ P\lor(\lnot P\land Q)$, $\ (P\Rightarrow R)\land(Q\Rightarrow R)$.\end{parts}
+\end{problem}
+\begin{problem}
+\begin{parts}\item Write the converse and the contrapositive of ``if 6 divides the integer $n$, then 3 divides $n$'' and of ``if $a=0$ or $b=0$, then $ab=0$'' ($a,b$ real). Which are true?\item Is the first condition necessary for the second, sufficient, both or neither? $\ x>5$ for $x>3$; $\ x^2=9$ for $x=3$; $\ x>0$ for $x^2>1$; $\ b^2\ge4c$ for ``$x^2+bx+c=0$ has a real solution''.\end{parts}
+\end{problem}
+\begin{problem}
+True or false if all letters stand for numbers of $\mathbb N$? And for numbers of $\mathbb Z$? \begin{mbrow}\item $\forall x\,\exists y\ y<x$\item $\exists y\,\forall x\ y\le x$\item $\forall x\,\exists!\,y\ x+y=0$\item $\exists x\,\forall y\ xy=x$\end{mbrow}
+\end{problem}
+\begin{problem}
+Write the opposite of each sentence. ``Not'' may stand only next to the smallest parts. \begin{mbrow}\item Every student passed at least one exam.\item If it rains, the bus is late.\item $\forall\varepsilon>0\ \exists N\ \forall n\ge N\ \ |a_n|<\varepsilon$.\item \mbox{\cmd{x > 0 \& y \~{}= 3}}\end{mbrow}
+\end{problem}
+\begin{problem}
+Prove directly for integers: \begin{mbrow}\item If $d\mid a$ and $a\mid b$, then $d\mid b$.\item If $d\mid a$ and $e\mid b$, then $de\mid ab$.\end{mbrow} Prove by contrapositive: \begin{mbrow}\setcounter{mbrowi}{2}\item If $3n+2$ is odd, then the integer $n$ is odd.\item If $x>0$ is irrational, then $\sqrt x$ is irrational.\end{mbrow}
+\end{problem}
+\begin{problem}
+Prove or refute: \begin{mbrow}\item $n^2+n+17$ is prime for every $n$ in $\mathbb N$.\item If $d\mid ab$, then $d\mid a$ or $d\mid b$.\item Rational plus irrational is irrational.\item Rational times irrational is irrational.\item Between any two different rational numbers there is an irrational number.\end{mbrow}
+\end{problem}
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
+\problemgroup{Use them}
+\begin{problem}
+``The warranty is valid only if the seal is unbroken and the device is registered.'' Which conclusions follow? (a)~The seal is unbroken and the device is registered, so the warranty is valid. (b)~The seal is broken, so the warranty isn't valid. (c)~The warranty is valid, so the device is registered. (d)~The warranty isn't valid, so the seal is broken or the device isn't registered.
+Which two words must be added to the sentence so that all four follow?
+\end{problem}
+\begin{problem}
+A lamp on the stairs has a switch at the bottom ($A$: it is up) and one at the top ($B$). The lamp is off when all switches are down, and moving any switch always changes it. (a)~Make the table and write a formula for ``the lamp is on'' with $\lnot,\land,\lor$. (b)~Now there is a third switch $C$ on the landing. In which rows is the lamp on? (c)~Write $A\oplus B$ for ``exactly one of $A$ and $B$''. Show that $(A\oplus B)\oplus C\equiv A\oplus(B\oplus C)$ and that this is the lamp in (b).
+\end{problem}
+\begin{problem}
+A database language knows ``there is'' and ``not'', but not ``for every''. You want the customers all of whose orders are paid. \begin{mbrow}\item Write the condition for a customer $c$ with $\lnot$ and $\exists$ only.\item Does a customer without any order appear in the result?\item Change the condition so that these customers don't appear.\end{mbrow}
+\end{problem}
+\begin{problem}
+A list of numbers $a_1,a_2,a_3,\ldots$ is \emph{bounded} if $\exists M\,\forall n\ |a_n|\le M$. \begin{mbrow}\item Write in symbols that a list isn't bounded.\item Prove that $a_n=(-1)^n\cdot5$ is bounded and $a_n=\sqrt n$ isn't.\item Which lists fulfill $\forall n\,\exists M\ |a_n|\le M$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A group of 40 servers answers 10{,}000 requests per second. Prove that at least one server answers 250 or more, and at least one answers 250 or fewer. If every server answers a whole number of requests, and one answers only 211, show that some server answers 251 or more.
+\end{problem}
+\begin{problem}
+Let $n>1$ be an integer that isn't prime. Prove that $n$ has a divisor $d$ with $1<d\le\sqrt n$. How many divisions are enough to show that $1{,}000{,}003$ is prime?
+\end{problem}
+\begin{problem}
+\begin{parts}\item Prove by three cases that the square of an integer leaves the remainder 0 or 1 when divided by 3. Deduce: if $3\mid n^2$, then $3\mid n$.\item Prove that $\sqrt3$ is irrational. Then try the same text with 4 in place of 3. Which sentence becomes false?\end{parts}
+\end{problem}
+\begin{problem}
+In music, a fifth multiplies the frequency by $\frac32$ and an octave by 2. \begin{mbrow}\item Prove that no number of fifths, one or more, is a whole number of octaves.\item Twelve fifths nearly make seven octaves. By how many percent do they miss?\item Which logarithm did you prove to be irrational?\end{mbrow}
+\end{problem}
+\begin{problem}
+Can the corners of an equilateral triangle lie exactly on pixels, so on points with integer coordinates? \begin{parts}\item Shift one corner to $(0,0)$. By Volume~M1 the triangle with the corners $(0,0)$, $(a,b)$, $(c,d)$ has the area $\frac12|ad-bc|$. What kind of number is it?\item Express the area by the side $s$, and use Problem~14.\item Find an equilateral triangle in space whose corners have integer coordinates.\end{parts}
+\end{problem}
+\begin{problem}
+Prove: if the integer $n$ is odd and 3 doesn't divide $n$, then 24 divides $n^2-1$. Say where each hypothesis is used, and show with two numbers that neither can be dropped.
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) For a whole number $n\ge2$ let $S(n)$ be the statement: for every $x$ from 1 to $n-1$ there is a $y$ from 1 to $n-1$ such that $xy$ leaves the remainder 1 when divided by $n$. \begin{parts}\item With \cmd{[X, Y] = ndgrid(1:n-1)} and a table \cmd{A} of logical values, \cmd{all(any(A, 2))} says ``for every $x$ there is a $y$''. (\cmd{any(A, 2)} asks for each row whether some entry is true.) List all $n$ up to 30 for which $S(n)$ is true. What do they have in common?\item For $n=12$ list the $x$ that have no $y$.\item Prove that $S(n)$ is false if $n=ab$ with $1<a<n$. (Look at $x=a$.)\end{parts}
+\end{problem}
+\begin{problem}
+Find the error, and repair what can be repaired. \begin{parts}\item \emph{Claim: $\sqrt2+\sqrt3<\sqrt{10}$. Proof: Square: $5+2\sqrt6<10$. So $\sqrt6<2.5$. Square: $6<6.25$. This is true.}\item \emph{For any statements, $(P\Rightarrow Q)\lor(Q\Rightarrow P)$ is a tautology. So all even numbers are multiples of 3, or all multiples of 3 are even.} (Write the conclusion with quantifiers.)\end{parts}
+\end{problem}
+\begin{problem}
+Someone tests with the numbers $0,1,\ldots,9$ that $n^5$ and $n$ end in the same digit, and says: ``So it is true for every $n$ in $\mathbb N$.'' Explain why ten tests are a proof here, and why forty tests weren't one for $n^2+n+41$. What sentence must be added to the ten tests?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Prove that $\sqrt2+\sqrt3+\sqrt5$ is irrational. (Call it $r$, bring $\sqrt5$ to the other side and square. You will need one more irrational root, and must prove that it is one.)
+\end{starproblem}
+\begin{starproblem}
+Let $P\uparrow Q$ mean $\lnot(P\land Q)$. \begin{parts}\item Someone gives you any truth table for three letters $P,Q,R$. Explain how to write a formula with $\lnot,\land,\lor$ that has this table. (Begin with a table that has one T.)\item Write $\lnot P$, $P\land Q$ and $P\lor Q$ with $\uparrow$ alone. So a chip needs only one kind of gate.\item Show that $\land$ and $\lor$ alone aren't enough: no formula built from them has the table of $\lnot P$.\end{parts}
+\end{starproblem}
+\begin{starproblem}
+Two players write a four-digit number together. The first chooses the first digit (not 0), then the second player chooses the second digit, the first the third, and the second the last. The second player wins if the number is divisible by $d$, otherwise the first wins. \begin{parts}\item Let $W(a,b,c,e)$ mean that the first player wins with the number whose digits are $a,b,c,e$. Write with quantifiers: ``The first player can always win, whatever the other one does.''\item Write the opposite. Explain why it says that the second player can always win. So one of the two can force a win, for every $d$.\item Who can force a win for $d=7$, for $d=13$ and for $d=11$? (Count the multiples of $d$ among the numbers that are still possible after two digits.)\end{parts}
+\end{starproblem}
+\begin{starproblem}
+Let $n$ be a natural number that isn't the square of an integer. Prove that $\sqrt n$ is irrational, without using primes: \begin{parts}\item Assume $\sqrt n=\frac pq$ with the smallest possible $q>0$, and let $m$ be the integer with $m<\sqrt n<m+1$. Show that $q'=q\sqrt n-mq$ is an integer with $0<q'<q$.\item Show that $q'\sqrt n$ is an integer too, and find the contradiction.\item Where does the proof use that $n$ isn't a square?\end{parts}
+\end{starproblem}
+\begin{starproblem}
+Let $x=\sqrt2-1$. \begin{parts}\item Show that every power $x^n$, $n=1,2,3,\ldots$, has the form $u+v\sqrt2$ with integers $u,v$, and that $0<x^n<\frac1{2^n}$.\item Deduce: for every $\varepsilon>0$ there are integers $u,v$ with $0<u+v\sqrt2<\varepsilon$.\item Deduce that every interval $(s,t)$ with $s<t$ contains a number of this form.\item Is (c) still true for numbers $u+\frac v{1000}$ with integers $u,v$? What is the difference?\end{parts}
+\end{starproblem}
+\endgroup
+\countproblems
