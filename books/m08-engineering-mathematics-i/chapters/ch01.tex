@@ -1,0 +1,363 @@
+\chapter{The Laplace Transform}
+
+\begin{opening}
+A hammer hits a machine for two thousandths of a second, and nobody knows the exact force. Why can you still calculate how the machine moves, and by algebra alone?
+\end{opening}
+
+\bigpicture
+
+A heavy machine is much slower than the blow. It notices only the \emph{total} of the force, the area under its curve. Pushes with the same area have nearly the same effect as soon as they are short (Figure~\ref{fig:m81open}). So replace the blow by an ideal one without duration. Every other force is a row of small blows, and the answer to it is the sum of their delayed answers.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=6.0cm,height=3.8cm,xmin=0,xmax=1.75,ymin=0,ymax=5.9,xtick={0.2,0.5,1.5},ytick={1,2,5},xlabel={$t$ (s)},ylabel={force}]
+\addplot[black!55,line width=0.9pt]coordinates{(0,0.667)(1.5,0.667)(1.5,0)};
+\addplot[black,line width=0.9pt]coordinates{(0,2)(0.5,2)(0.5,0)};
+\addplot[main]coordinates{(0,5)(0.2,5)(0.2,0)};
+\node[font=\small,anchor=west]at(axis cs:0.6,3.6){each area is 1};
+\end{axis}
+\begin{axis}[xshift=6.9cm,mbaxis,axis x line=bottom,axis y line=left,width=8.6cm,height=3.8cm,xmin=0,xmax=6.4,ymin=-0.42,ymax=0.56,xtick={1,2,...,6},ytick={-0.4,-0.2,0,0.2,0.4},xlabel={$t$ (s)},ylabel={$y$},samples=140]
+\addplot[helper,domain=0:6.2]{exp(-0.2*x)*sin(114.017*x)/1.98997};
+\addplot[black!55,line width=0.9pt,domain=0:1.5]{(1-exp(-0.2*x)*(cos(114.017*x)+0.100504*sin(114.017*x)))/6};
+\addplot[black!55,line width=0.9pt,domain=1.5:6.2]{(exp(-0.2*(x-1.5))*(cos(114.017*(x-1.5))+0.100504*sin(114.017*(x-1.5)))-exp(-0.2*x)*(cos(114.017*x)+0.100504*sin(114.017*x)))/6};
+\addplot[black,line width=0.9pt,domain=0:0.5]{(1-exp(-0.2*x)*(cos(114.017*x)+0.100504*sin(114.017*x)))/2};
+\addplot[black,line width=0.9pt,domain=0.5:6.2]{(exp(-0.2*(x-0.5))*(cos(114.017*(x-0.5))+0.100504*sin(114.017*(x-0.5)))-exp(-0.2*x)*(cos(114.017*x)+0.100504*sin(114.017*x)))/2};
+\addplot[main,domain=0:0.2,samples=20]{(1-exp(-0.2*x)*(cos(114.017*x)+0.100504*sin(114.017*x)))/0.8};
+\addplot[main,domain=0.2:6.2]{(exp(-0.2*(x-0.2))*(cos(114.017*(x-0.2))+0.100504*sin(114.017*(x-0.2)))-exp(-0.2*x)*(cos(114.017*x)+0.100504*sin(114.017*x)))/0.8};
+\end{axis}
+\end{tikzpicture}
+\caption{Three pushes of the total 1 on a body with $y''+0.4y'+4y=$ force, and its motion. Dashed: the motion after an ideal blow.}\label{fig:m81open}
+\end{figure}
+
+\enlargethispage{\baselineskip}The algebra comes from one integral. Multiply everything in the differential equation by $e^{-st}$ and integrate from 0 to $\infty$. Then a derivative becomes a factor $s$, the starting values come in by themselves, a blow becomes the number 1, and ``add up all delayed answers'' becomes a product. What is left is a fraction, and a table turns it back into the solution.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{A derivative becomes a factor}
+
+\keyidea{The transform of $y'$ is $sY(s)-y(0)$. So a linear equation with constant coefficients becomes an equation that you solve with fractions.}
+
+We use functions $f(t)$ for $t\ge0$ that aren't too wild. $f$ is \term{piecewise continuous} if every finite interval contains only finitely many jumps, each with finite limits from both sides. $f$ is of \term{exponential order} $a$ if $|f(t)|\le Me^{at}$ for some constant $M$ and all $t\ge0$.
+
+\begin{definition}{Laplace transform}
+The \term{Laplace transform} of $f$ is $\displaystyle F(s)=\mathcal L\{f\}=\int_0^\infty f(t)\,e^{-st}\,dt$ for all $s$, real or complex, for which the integral converges.
+\end{definition}
+
+The first example is the most important one: for $s>a$, $\int_0^\infty e^{at}e^{-st}\,dt=\frac1{s-a}$. With $a=0$ the constant 1 gives $\frac1s$. A capital letter always stands for the transform.
+
+\begin{theorem}{Existence and derivatives}\label{thm:m81der}\index{Laplace transform!of a derivative}
+Let $f$ be piecewise continuous and of exponential order $a$.
+\begin{parts}
+\item $F(s)$ exists for $s>a$, and $|F(s)|\le\frac M{s-a}$. So $F(s)\to0$ for $s\to\infty$.
+\item If $f$ is continuous and $f'$ is piecewise continuous, then $\mathcal L\{f'\}=sF(s)-f(0)$ for $s>a$.
+\item If $f$ and $f'$ are continuous and of exponential order and $f''$ is piecewise continuous, then $\mathcal L\{f''\}=s^2F(s)-sf(0)-f'(0)$ for large $s$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) $|f(t)e^{-st}|\le Me^{-(s-a)t}$, and the integral of the right side is $\frac M{s-a}$. For complex $s$ the same holds with $\operatorname{Re}s$ in place of $s$, since $|e^{-st}|=e^{-t\operatorname{Re}s}$. (b) Integrate by parts:
+\[\int_0^bf'(t)e^{-st}\,dt=f(b)e^{-sb}-f(0)+s\int_0^bf(t)e^{-st}\,dt,\]
+and $f(b)e^{-sb}\to0$. If $f'$ jumps, do this on each piece. The values of $f$ at the jumps cancel. (c) Use (b) twice.
+\end{proof}
+
+Now the whole method in three lines. Take $y''+3y'+2y=0$ with $y(0)=1$, $y'(0)=0$. Transform, solve for $Y$, and split:
+\[s^2Y-s+3(sY-1)+2Y=0,\qquad Y=\frac{s+3}{(s+1)(s+2)}=\frac2{s+1}-\frac1{s+2},\qquad y=2e^{-t}-e^{-2t}.\]
+The bottom is the characteristic polynomial of Volume~M7, Chapter~3, and there are no constants to fit at the end.
+
+The last step reads the transform backward. This is allowed: \emph{if two functions as in the theorem have the same transform for all large $s$, they are equal wherever both are continuous}.\index{Laplace transform!uniqueness} For continuous functions the proof is Problem~25. Volume~M33, Chapter~3 has the rest. (Volume~M9, Chapter~4 even calculates $f$ from $F$ by an integral.)
+
+\quickq{Transform $y'+5y=10$, $y(0)=4$, solve for $Y$ and find $y$.}
+
+\section{A table from few rules}
+
+\keyidea{A factor $e^{at}$ moves the transform by $a$, and a factor $t$ differentiates it. With these two rules $\frac1{s-a}$ gives the whole table.}
+
+\begin{theorem}{Three rules}\label{thm:m81rules}\index{shift rule}
+Let $f$ and $g$ have the transforms $F$ and $G$ as in Theorem~\ref{thm:m81der}(a). Then for large $s$
+\[\mathcal L\{\alpha f+\beta g\}=\alpha F+\beta G,\qquad\mathcal L\{e^{at}f(t)\}=F(s-a),\qquad\mathcal L\{t\,f(t)\}=-F'(s).\]
+\end{theorem}
+\begin{proof}[Proof]
+The first is true for integrals. For the second, $e^{-st}e^{at}=e^{-(s-a)t}$. For the third, compare $F'$ with $-\int tfe^{-st}dt$. Taylor's theorem gives $\left|\frac{e^{-kt}-1}k+t\right|\le\frac{|k|t^2}2e^{|k|t}$. So
+\[\left|\frac{F(s+k)-F(s)}k+\int_0^\infty tf(t)e^{-st}\,dt\right|\le\frac{|k|}2\int_0^\infty t^2|f(t)|\,e^{-(s-|k|)t}\,dt,\]
+and the right side goes to 0 for $k\to0$, because the last integral stays bounded.
+\end{proof}
+
+Start with 1 and use the third rule again and again: $t$ gives $\frac1{s^2}$, $t^2$ gives $\frac2{s^3}$, and $t^n$ gives $\frac{n!}{s^{n+1}}$. Sine and cosine are exponentials too:
+\[\mathcal L\{e^{i\omega t}\}=\frac1{s-i\omega}=\frac s{s^2+\omega^2}+i\,\frac\omega{s^2+\omega^2},\]
+and real and imaginary parts belong to $\cos\omega t$ and $\sin\omega t$. A damped wave only needs a shift: $e^{-2t}\cos3t$ has the transform $\frac{s+2}{(s+2)^2+9}$.
+
+\begin{table}[H]\centering\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{13mm}}l@{\hspace{6mm}}l@{}}\toprule
+$f(t)$, $t\ge0$ & $F(s)$ & rule & transform\\\midrule
+$1$,\quad$t^n$ & $\frac1s$,\quad$\frac{n!}{s^{n+1}}$ & $y'$ & $sY-y(0)$\\
+$e^{at}$,\quad$t^ne^{at}$ & $\frac1{s-a}$,\quad$\frac{n!}{(s-a)^{n+1}}$ & $y''$ & $s^2Y-sy(0)-y'(0)$\\
+$\cos\omega t$ & $\frac s{s^2+\omega^2}$ & $e^{at}f(t)$ & $F(s-a)$\\
+$\sin\omega t$ & $\frac\omega{s^2+\omega^2}$ & $t\,f(t)$ & $-F'(s)$\\
+$e^{at}\cos\omega t$ & $\frac{s-a}{(s-a)^2+\omega^2}$ & $f(t-a)\,u(t-a)$ & $e^{-as}F(s)$\quad(Section 1.5)\\
+$e^{at}\sin\omega t$ & $\frac\omega{(s-a)^2+\omega^2}$ & $\delta(t-a)$ & $e^{-as}$\quad(Section 1.6)\\
+$t\sin\omega t$ & $\frac{2\omega s}{(s^2+\omega^2)^2}$ & $(f*g)(t)$ & $F(s)\,G(s)$\quad(Section 1.7)\\\bottomrule
+\end{tabular}
+\caption{The table to keep. All lines hold for large $s$, and $a\ge0$ in the lines with a section number.}\label{tab:m81}
+\end{table}
+
+\quickq{Find the transforms of (a)~$t\,e^{-3t}$ and (b)~$\sin^2t=\frac12(1-\cos2t)$.}
+
+\section{The way back}
+
+\keyidea{Split $Y$ into partial fractions. A simple factor takes one line, and a pair of complex roots takes a completed square.}
+
+\begin{method}{From $Y(s)$ to $y(t)$}\label{met:m81back}\index{partial fractions!for Laplace transforms}\index{inverse Laplace transform}
+Let $Y=\frac PQ$, where $P$ has a smaller degree than $Q$. Factor $Q$.
+\begin{parts}
+\item \emph{Simple root $r$.} The term is $\frac A{s-r}$, and you find $A$ if you cover the factor $s-r$ in $\frac PQ$ and put $s=r$ into the rest (the \term{cover-up rule}: multiplying by $s-r$ and putting $s=r$ removes all other terms). It gives $Ae^{rt}$.
+\item \emph{Root $r$ of multiplicity $m$.} Covering $(s-r)^m$ gives the constant over $(s-r)^m$. Compare coefficients for the others. $\frac A{(s-r)^k}$ gives $\frac{A}{(k-1)!}\,t^{k-1}e^{rt}$.
+\item \emph{Complex pair.} Complete the square, and write the top with the same $s-a$: $\frac{A(s-a)+B\omega}{(s-a)^2+\omega^2}$ gives $e^{at}(A\cos\omega t+B\sin\omega t)$.
+\end{parts}
+\end{method}
+
+\begin{example}{A shock from a capacitor}\label{ex:m81defib}\index{defibrillator}
+One type of defibrillator sends the charge of a capacitor through a coil and the patient's chest. Take $C=40~\mu$F charged to 2{,}000~V, $L=100$~mH and 50~$\Omega$ in all. Find the current.
+
+\solution
+The charge $q$ on the capacitor satisfies $Lq''+Rq'+\frac1Cq=0$ with $q(0)=C\cdot2{,}000~\text V=0.080$~C and $q'(0)=0$. So $q''+500q'+250{,}000q=0$, and $Q=\dfrac{0.080\,(s+500)}{s^2+500s+250{,}000}$.
+The current is $i=-q'$, with the transform
+\[I=q(0)-sQ=\frac{20{,}000}{s^2+500s+250{,}000}=46.2\cdot\frac{433}{(s+250)^2+433^2},\]
+since $250{,}000-250^2=433.0^2$. So $i=46.2\,e^{-250t}\sin433t$ amperes. It is largest, 21.9~A, after 2.4~ms. After $\frac\pi{433}=7.3$~ms the current changes its direction, at most to $-3.6$~A.
+
+\checkit $\int_0^\infty50\,i^2\,dt=80$~J, the energy $\frac12C\cdot2{,}000^2$ that the capacitor held.
+\end{example}
+
+In general $my''+cy'+ky=g(t)$ becomes
+\begin{equation}\label{eq:m81gen}
+Y=\frac{(ms+c)\,y(0)+m\,y'(0)}{ms^2+cs+k}+\frac{G(s)}{ms^2+cs+k}.
+\end{equation}
+The first part comes from the start, the second from the force. \emph{From rest} means that all starting values are 0. Then only the second part is left. A \emph{system} works in the same way.\index{Laplace transform!of a system} For $x'=y$, $y'=-x+1$ from rest you get $sX=Y$ and $sY=-X+\frac1s$, two linear equations for $X$ and $Y$, with $X=\frac1{s(s^2+1)}$. The method fails for $y^2$ or $\sin y$, because their transforms can't be written with $Y$, and a coefficient like $t$ leaves a differential equation for $Y$ (Problem~21).
+
+\quickq{Find $y$ for (a)~$Y=\frac{3s+12}{s^2+4s+13}$, (b)~$Y=\frac{4}{s(s+2)^2}$.}
+
+\section{Start and end values}
+
+\keyidea{The value at the end is $sF(s)$ for $s\to0$, if there is an end value at all. The value at the start is $sF(s)$ for $s\to\infty$.}
+
+The zeros of the bottom of a fraction in lowest terms are its \term[pole]{poles}.
+
+\begin{theorem}{Initial and final value}\label{thm:m81final}\index{final value theorem}\index{initial value theorem}
+Let $F$ be a fraction whose top has a smaller degree than its bottom, and $f$ the function that belongs to it.
+\begin{parts}
+\item $f(0)=\lim_{s\to\infty}sF(s)$.
+\item If all poles of $sF(s)$ have negative real parts, then $\lim_{t\to\infty}f(t)=\lim_{s\to0}sF(s)$. If not, $f$ has no finite limit.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+Split $F$. (a) A term $\frac A{s-r}$ belongs to $Ae^{rt}$, which starts at $A$, and $\frac{sA}{s-r}\to A$. Higher powers give 0 both times. (b) If the condition holds, $F=\frac A s+{}$terms with poles on the left of the imaginary axis. Those die out, and $A$ is $sF(s)$ at $s=0$. If not, $f$ contains a term that grows or swings for ever.
+\end{proof}
+
+So for $y''+2y'+5y=10$ from rest, $sY=\frac{10}{s^2+2s+5}$ and $y\to2$. Look at the poles \emph{first}. For $F=\frac3{s(s-2)}$ the formula gives $sF(s)\to-\frac32$, but $f=\frac32(e^{2t}-1)$ grows beyond all bounds.
+
+\quickq{Where does $f$ start, and where does it go? (a)~$F=\frac{6s+4}{s(s+1)(s+2)}$, (b)~$F=\frac s{s^2+9}$.}
+
+\section{Switches}
+
+\keyidea{Whatever starts later by $a$ gets the factor $e^{-as}$. So switching on and off costs one factor each.}
+
+The \term{unit step} $u(t-a)$ is 0 for $t<a$ and 1 for $t\ge a$. With steps you write an input in one line: at each switch, add ``new minus old''. A push $g(t)$ that acts only from $a$ to $b$ is $g(t)\bigl(u(t-a)-u(t-b)\bigr)$, and a ramp that rises with slope 1 from time $a$ on is $(t-a)\,u(t-a)$.
+
+\begin{theorem}{Shift in time}\label{thm:m81shift}\index{shift rule!in time}
+If $f$ has the transform $F$ and $a\ge0$, then $\mathcal L\{f(t-a)\,u(t-a)\}=e^{-as}F(s)$. In particular $\mathcal L\{u(t-a)\}=\frac{e^{-as}}s$.
+\end{theorem}
+\begin{proof}[Proof]
+The integral starts at $a$. With $v=t-a$ it is $\int_0^\infty f(v)\,e^{-s(v+a)}\,dv=e^{-as}F(s)$.
+\end{proof}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+\textbf{A motor, on for two seconds.} The speed $v$ of a motor, in turns per second, satisfies $0.5v'+v=x(t)$, where $x$ is the speed that the voltage would hold in the long run. It is 30 for the first 2~s and then 0: $x=30-30u(t-2)$. From rest $V=\frac{60}{s(s+2)}(1-e^{-2s})$. Without the bracket this is $f(t)=30(1-e^{-2t})$. The factor $e^{-2s}$ delays it, so $v=f(t)-f(t-2)\,u(t-2)$, which is $29.5\,e^{-2(t-2)}$ after the switch. Switching off is like switching on a second motor against the first.
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=middle,axis y line=left,width=6.3cm,height=4.3cm,xmin=0,xmax=4.6,ymin=-36,ymax=40,xtick={1,4},ytick={-30,30},xlabel={$t$},ylabel={$v$},samples=70]
+\addplot[helper,domain=2:4.2]{30*(1-exp(-2*x))};\addplot[helper,domain=2:4.2]{-30*(1-exp(-2*(x-2)))};
+\addplot[main,domain=0:2]{30*(1-exp(-2*x))};\addplot[main,domain=2:4.2]{30*(1-exp(-2*x))-30*(1-exp(-2*(x-2)))};
+\node[font=\small,anchor=south,mbblue]at(axis cs:2.95,8){$v$};
+\node[font=\scriptsize,anchor=south]at(axis cs:3.3,29.5){$f(t)$};\node[font=\scriptsize,anchor=south west,fill=white,inner sep=1pt]at(axis cs:3.05,-22){$-f(t-2)$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{mistake}
+$\mathcal L\{t^2u(t-1)\}$ is \emph{not} $e^{-s}\frac2{s^3}$. The rule needs $f(t-1)$. Write $t^2=(t-1)^2+2(t-1)+1$ first. The transform is $e^{-s}\left(\frac2{s^3}+\frac2{s^2}+\frac1s\right)$.
+\end{mistake}
+
+\quickq{(a) Transform the input that is 5 until $t=2$ and then 0. (b)~Which function has the transform $\frac{e^{-3s}}{s+1}$?}
+
+\section{A blow}
+
+\keyidea{A blow of the total 1 has the transform 1. It changes only the velocity, by $\frac1m$ at once. The motion after it is the impulse response $h$.}
+
+Let a push have the height $\frac1\varepsilon$ from $a$ to $a+\varepsilon$, so its total is 1. If $f$ is continuous at $a$, then $\frac1\varepsilon\int_a^{a+\varepsilon}f(t)\,dt\to f(a)$ for $\varepsilon\to0$: under an integral, a very short push reads off one value of the other factor. This effect is all that we keep.
+
+\begin{definition}{Unit impulse}\label{def:m81delta}\index{delta function}
+The \term{unit impulse} $\delta(t-a)$ is defined by its effect: for every $f$ that is continuous at $a$,
+\[\int_A^Bf(t)\,\delta(t-a)\,dt=f(a)\ \text{ if }A<a<B,\qquad\text{and 0 if $a$ lies outside }[A,B].\]
+So $\mathcal L\{\delta(t-a)\}=e^{-as}$. For a blow at $a=0$ let the integral begin just before 0. Then $\mathcal L\{\delta(t)\}=1$, and $y(0)$, $y'(0)$ are the values just before the blow.
+\end{definition}
+
+No function does this, since by Theorem~\ref{thm:m81der}(a) its transform would go to 0. It is a rule for integrals, and Volume~M33, Chapter~6 makes it an exact object. From $\int_{-\infty}^t\delta(v-a)\,dv=u(t-a)$ you see that $\delta$ is the derivative of the step.
+
+The \term{impulse response} $h$ of $my''+cy'+ky=g(t)$ is the solution from rest for $g=\delta(t)$. By (\ref{eq:m81gen}), $H(s)=\frac1{ms^2+cs+k}$. The formula gives the same $Y$ for no force and $y'(0)=\frac1m$. So a unit blow is a sudden change of the velocity by $\frac1m$, and $h$ is a free motion. For $y''+y=\delta(t-\pi)$ from rest, $y$ is 0 until $\pi$ and then $\sin(t-\pi)$.
+
+\begin{example}{The hammer}\label{ex:m81ham}
+A steel plate of 20~kg rests on rubber feet with $k=18{,}000$~N/m and $c=240$~N\,s/m. A hammer hits it with the total 6.0~N\,s. How far does the plate move?
+
+\solution
+$Y=\dfrac{6.0}{20s^2+240s+18{,}000}=\dfrac{0.30}{(s+6)^2+29.4^2}$, so $y=10.2\,e^{-6t}\sin29.4t$ in millimeters. The plate starts with 0.30~m/s. It is farthest where $\tan29.4t=\frac{29.4}6$, at 0.047~s, and there $y=7.6$~mm.
+
+Is a contact of 2~ms short enough? One swing takes 0.21~s. A steady push of the duration $d$ gives an undamped body the amplitude of an ideal blow times $\frac{\sin(\omega_0d/2)}{\omega_0d/2}$ (Problem~23). For a tenth of a period this is 0.984, and here the contact lasts only a hundredth.
+\end{example}
+
+\quickq{Solve $y''+4y=\delta(t)$ from rest. When must a second blow of the same size come so that the body stands still afterward?}
+
+\section{One response for every force}
+
+\keyidea{Cut a force into small blows, and add their delayed answers. This sum is the convolution $h*g$, and its transform is the product $H(s)G(s)$.}
+
+\begin{definition}{Convolution}
+The \term{convolution} of two functions on $[0,\infty)$ is $\displaystyle(f*g)(t)=\int_0^tf(t-\tau)\,g(\tau)\,d\tau$.
+\end{definition}
+
+\begin{minipage}[c]{76mm}\setlength{\parskip}{0.6em}
+In the short time from $\tau$ to $\tau+d\tau$ the force $g$ gives a blow of the size $g(\tau)\,d\tau$. At the later time $t$ this blow is $t-\tau$ old, and its answer is $h(t-\tau)\,g(\tau)\,d\tau$. Add up all blows until $t$, and you have $(h*g)(t)$. The picture shows this for $y'+y=g$ with $h=e^{-t}$, with a force cut into six slices. Each slice has its own answer (gray). The thick curve is what their sum becomes for thinner and thinner slices.
+\end{minipage}\hfill\begin{minipage}[c]{76mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=8.4cm,height=4.7cm,xmin=0,xmax=6.6,ymin=0,ymax=1.17,xtick={1.75,3,5},xticklabels={$\tau$,3,$t$},ytick={0.5,1},xlabel={},ylabel={},samples=60]
+\foreach\a/\h in{0/0.2588,0.5/0.7071,1/0.9659,1.5/0.9659,2/0.7071,2.5/0.2588}{\edef\t{\noexpand\addplot[draw=mbmid,fill=mbtint]coordinates{(\a,0)(\a,\h)(\a+0.5,\h)(\a+0.5,0)};}\t}
+\addplot[other,domain=0:3]{sin(60*x)};
+\foreach\a/\h in{0.25/0.1294,0.75/0.3536,1.25/0.483,2.25/0.3536,2.75/0.1294}{\edef\t{\noexpand\addplot[black!45,line width=0.6pt,domain=\a:6.3]{\h*exp(-(x-\a))};}\t}
+\addplot[black!75,line width=1pt,domain=1.75:6.3]{0.483*exp(-(x-1.75))};\addplot[black!75,line width=1pt]coordinates{(1.75,0)(1.75,0.483)};
+\addplot[main,line width=1.4pt,domain=0:3]{(sin(60*x)-1.0472*cos(60*x)+1.0472*exp(-x))/2.0966};
+\addplot[main,line width=1.4pt,domain=3:6.3]{0.5243*exp(-(x-3))};
+\node[font=\small,anchor=west]at(axis cs:2.45,0.97){$g$};
+\node[font=\small,mbblue,anchor=west]at(axis cs:3.35,0.5){$y=h*g$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{theorem}{Convolution becomes a product}\label{thm:m81conv}\index{convolution!theorem}
+Let $f$ and $g$ be piecewise continuous and of exponential order. Then $\mathcal L\{f*g\}=F(s)\,G(s)$ for large $s$, and $f*g=g*f$. The solution of $my''+cy'+ky=g(t)$ from rest is $y=h*g$.
+\end{theorem}
+\begin{proof}[Proof]
+In the product take the inner integral with $v=t-\tau$, and then change the order. The region is $0\le\tau\le t$ (Volume~M6, Chapter~3):
+\[F(s)G(s)=\int_0^\infty g(\tau)\int_\tau^\infty f(t-\tau)e^{-st}\,dt\,d\tau=\int_0^\infty e^{-st}\int_0^tf(t-\tau)g(\tau)\,d\tau\,dt.\]
+The exchange on an unbounded region isn't proved here (Volume~M31, Chapter~5). It is allowed because the integral of the absolute values is finite for large $s$. For $f*g=g*f$ replace $\tau$ by $t-\tau$. From rest $Y=H(s)G(s)$ by (\ref{eq:m81gen}).
+\end{proof}
+
+The formula $h*g$ needs only the values of $g$ up to $t$, so it holds for every continuous $g$, however fast it grows later. For $h=\frac1{\omega_0}\sin\omega_0t$ it is the sum of echoes from Volume~M7, Chapter~3. The great use is that $h$ can be \emph{measured}: hit the machine once, record $h$, and you know its answer to every force without its equation. For example, $e^{-t}*e^{-2t}=\int_0^te^{-(t-\tau)}e^{-2\tau}\,d\tau=e^{-t}-e^{-2t}$, in agreement with $\frac1{(s+1)(s+2)}=\frac1{s+1}-\frac1{s+2}$.
+
+\quickq{\index{integral equation}An unknown under such an integral is no problem. Solve $y(t)=t+\int_0^t\sin(t-\tau)\,y(\tau)\,d\tau$.}
+
+\lab{One blow, every force}{}
+
+\enlargethispage{1.5\baselineskip}\cmd{[r, p] = residue(b, a)} splits a fraction for you: \cmd{b} and \cmd{a} hold the coefficients of top and bottom, highest power first, and the terms are $\frac{r_k}{s-p_k}$. The script finds $h$ for the body in Figure~\ref{fig:m81open}, compares it with real pushes, and then uses $h$ for a force that shakes.
+
+\labcode{labs/ch01_hammer.m}
+\labout{labs/out/ch01_hammer.txt}
+
+\begin{keepbox}{Test any line of the table, answer any force}
+\labcode{labs/lapcheck.m}
+\labcode{labs/respond.m}
+\end{keepbox}
+
+\enlargethispage{2\baselineskip}\textbf{Now you.} (a)~Test $t\sin2t$ and $e^{-2t}\cos3t$ with \cmd{lapcheck}, and then a wrong line of your own. (b)~Halve \cmd{w} once more in your head: which gap do you expect? Which gap does \cmd{respond} have if you halve \cmd{dt}? (c)~A second blow should stop the body after half a swing. Find the time and the size from the formula for $h$, and test them in a plot. (d)~Record a clap in a stairwell (Volume~M7, Chapter~3). What do you hear if you convolve it with a recording of your voice?
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{34mm}L{114mm}@{}}\toprule
+The method & linear, constant coefficients: transform, solve for $Y$, split, read Table~\ref{tab:m81} backward; $\mathcal L\{y'\}=sY-y(0)$\\
+End value & $\lim_{s\to0}sF(s)$, only if all poles of $sF$ have negative real parts\\
+Switch & $f(t-a)u(t-a)\to e^{-as}F(s)$; first write everything with $t-a$\\
+Blow & $\delta(t-a)\to e^{-as}$; velocity jumps by $\frac1m$; $h$ has the transform $\frac1{ms^2+cs+k}$\\
+Any force & $y=h*g$ from rest, $Y=HG$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Find the transforms: \begin{mbrow}[itemjoin=\hspace{0.9em}]\item $3-2e^{-4t}$\item $e^{-t}\sin5t$\item $t^2e^{3t}$\item $\cos^2t$\end{mbrow}
+\end{problem}
+\begin{problem}
+Which functions have these transforms? \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $\frac4{(s+3)^3}$\item $\frac{s+11}{s^2+2s-3}$\item $\frac{2s+1}{s^2+4s+13}$\item $\frac{e^{-2s}}{s(s+1)}$\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $f(t)=t$ for $0\le t<1$ and 0 afterwards. Find $F(s)$ from the integral, and again with steps.\item Which of these are of exponential order: $t^{100}$, $e^{t^2}$, $\sin(e^{t^2})$? Is the derivative of the last one?\end{mbrow}
+\end{problem}
+\begin{problem}
+Solve with the transform: \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $y'+2y=3e^{-t}$, $y(0)=1$\item $y''+4y'+4y=0$, $y(0)=1$, $y'(0)=1$\item $y''+9y=6u(t-1)$ from rest\end{mbrow}
+\end{problem}
+\begin{problem}
+An input is 5 until $t=2$, then falls in a straight line to 0 at $t=3$, and stays 0. Write it with steps and find its transform.
+\end{problem}
+\begin{problem}
+Find the convolutions, with the integral or with the table: \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $1*\cos t$\item $t*e^{-t}$\item $\delta(t-2)*f$\item $u(t-1)*u(t-3)$\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $\mathcal L\{fg\}=F(s)G(s)$.\item $\frac s{s+1}$ is the transform of a piecewise continuous function of exponential order.\item If $f$ and $g$ differ only at $t=1$, they have the same transform.\item $f*1$ is the integral of $f$ from 0 to $t$.\item If $sF(s)\to4$ for $s\to0$, then $f(t)\to4$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+Hospitals use technetium, which comes from decaying molybdenum with a half-life of 66~h and itself has a half-life of 6.0~h. Let $x$ count the molybdenum atoms that will become technetium and $y$ the technetium atoms, so $x'=-k_1x$ and $y'=k_1x-k_2y$. At $t=0$ all technetium is washed out. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $Y$ and $y$.\item When is $y$ largest?\item The activity is $k_2y$. What percentage of its peak is there after 6~h?\end{mbrow}
+\end{problem}
+\begin{problem}
+A fuel valve is moved by a coil with $L=0.24$~H and $R=12~\Omega$. It gets 24~V for 50~ms and then 0~V, and $Li'+Ri=V(t)$. The valve opens when the current rises through 1.2~A and closes when it falls through 0.50~A. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $i(t)$ in one line with a step.\item How long is the valve open?\end{mbrow}
+\end{problem}
+\begin{problem}
+A crane's load satisfies $y''+\omega_0^2y=x(t)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The input goes from 0 to $\omega_0^2$ at once. Find $y$ and its highest value.\item Now half of the input comes at $t=0$ and the other half at $t=\frac\pi{\omega_0}$. Show that $y$ goes to 1 and stays there.\item With damping, half a swing multiplies the amplitude by $K=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$. In which shares must you split the input now? Calculate them for $\zeta=0.1$.\end{mbrow}
+\end{problem}
+\begin{problem}
+You hit the foot of a machine with 4.0~N\,s and record $y=0.50\,e^{-3t}\sin40t$ in millimeters. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $m$, $c$ and $k$.\item How far does a steady force of 500~N push the foot in the end?\end{mbrow}
+\end{problem}
+\begin{problem}
+A charged particle starts from rest in crossed electric and magnetic fields. Its velocity satisfies $v_x'=\omega v_y$ and $v_y'=-\omega v_x+a$ with constants $\omega,a>0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $v_x$ and $v_y$.\item With which mean velocity does it drift, and in which direction?\item With the charge $q$ and the mass $m$, $\omega=\frac{qB}m$ and $a=\frac{qE}m$. Show that all particles drift with the same speed.\end{mbrow}
+\end{problem}
+\begin{problem}
+A thermometer in a metal sleeve answers a sudden step of the temperature by 1~K with $1-\left(1+\frac t4\right)e^{-t/4}$, $t$ in seconds. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $h$ and $H$, and a differential equation.\item An oven warms up by 0.50~K per second. How far behind is the thermometer in the end?\end{mbrow}
+\end{problem}
+\begin{problem}
+From rest, a linear machine answers the input $e^{-t}$ with $e^{-t}-e^{-3t}$. Find \begin{mbrow}[itemjoin=\hspace{0.6em}]\item its impulse response,\item its answer to the step $u(t)$,\item the input that gives $t\,e^{-3t}$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A lamp is replaced as soon as it fails. Its life has the density $f(t)=\lambda^2te^{-\lambda t}$ (it fails between $t$ and $t+dt$ with probability $f(t)\,dt$) and the mean $\frac2\lambda$. The expected number $r(t)$ of replacements per unit of time satisfies $r(t)=f(t)+\int_0^tr(t-\tau)f(\tau)\,d\tau$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Explain the equation in words.\item Find $R(s)$ and $r(t)$.\item What is $r$ in the long run? Why?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $f$ have the period $T$. Show that $F(s)=\dfrac1{1-e^{-Ts}}\displaystyle\int_0^Tf(t)\,e^{-st}\,dt$.\index{periodic function!Laplace transform}\item A heater runs for 1~h, rests for 1~h, and so on: $x=1,0,1,0,\dots$ Find $X(s)$.\item The room follows $y'+y=x$. In the long run $y$ repeats every 2~h. Between which values does it move?\end{mbrow}
+\end{problem}
+\begin{problem}
+Rain runs through the soil and then through a river bed, each with $k\,y'+y=x$ and $k=2$~h, where the output of the first is the input of the second. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that a short shower gives the flow $h=\frac t{k^2}e^{-t/k}$.\item It rains 10~mm per hour for 3~h. Write the flow with $S(t)=1-\left(1+\frac tk\right)e^{-t/k}$.\item When is the flow highest, and how high is it? How long after the end of the rain is this?\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Explore and explain}
+\begin{problem}
+Find the mistakes. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Ali: ``$t\,u(t-3)$ has the transform $\frac{e^{-3s}}{s^2}$.''\item Bea: ``For $y''-y=1$ from rest, $sY=\frac1{s^2-1}$, so $y\to-1$.''\item Cem: ``$y''+y=\delta(t)$ with $y(0)=0$, $y'(0)=0$ has the solution $\sin t$. But $\sin t$ has the slope 1 at 0, so the transform gives a wrong start.''\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) The ground shakes with the acceleration $a(t)=3e^{-0.3t}\sin9t$ m/s$^2$ for 15~s. A building with the period $T$ and $\zeta=0.05$ moves against the ground by $y''+2\zeta\omega_0y'+\omega_0^2y=-a(t)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $h$.\item Use \cmd{respond} to calculate the largest $|y|$ for $T=0.2,0.3,\dots,2.0$~s, and plot $\omega_0^2\max|y|$ against $T$.\item Which buildings are in danger? What does $\omega_0^2\max|y|$ stand for?\index{response spectrum}\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that no piecewise continuous function $e$ of exponential order satisfies $e*f=f$ for all $f$.\item Calculate $e_n*\cos t$ for $e_n(t)=ne^{-nt}$ and its limit for $n\to\infty$, $t>0$.\item What does the limit do at $t=0$, and why?\end{mbrow}
+\end{problem}
+\enlargethispage{1.5\baselineskip}\problemgroup{Starred problems}
+\begin{starproblem}
+(The function $J_0$.)\index{Bessel function} Let $y$ solve $ty''+y'+ty=0$ with $y(0)=1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $(s^2+1)Y'+sY=0$ and that $Y=\frac C{\sqrt{s^2+1}}$.\item Find $C$ from $sY(s)\to y(0)$.\item Expand $Y$ in powers of $\frac1s$ for $s>1$ with the binomial series, and transform back term by term. Show that $y=1-\frac{t^2}{2^2}+\frac{t^4}{2^2\cdot4^2}-\frac{t^6}{2^2\cdot4^2\cdot6^2}+\cdots$, and check that this series solves the equation.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Equal sliding times.)\index{tautochrone} Here $t^{-1/2}$ isn't bounded near 0, but its integral converges, and you may use the convolution theorem for it. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $t^{-1/2}$ has the transform $\sqrt{\pi/s}$, and that $\int_0^t\frac{f(\tau)}{\sqrt{t-\tau}}\,d\tau=c$ for all $t>0$ has the solution $f(t)=\frac c{\pi\sqrt t}$.\item A bead slides without friction down a curve to its lowest point. Let $s(v)$ be the length of the curve from the lowest point up to the height $v$. Explain why the sliding time from the height $y$ is $\int_0^y\frac{s'(v)}{\sqrt{2g(y-v)}}\,dv$.\item For which curves is this the same time $T_0$ from every height? Show that then $v=\frac{\pi^2s^2}{8gT_0^2}$.\item Conclude from the energy $\frac12\dot s^2+gv$ that $s$ swings like a spring, and find the time from any start to the bottom once more.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How short is short?) A push $p(t)\ge0$ of the total 1 acts only between $a-\varepsilon$ and $a+\varepsilon$ and is symmetric about $a$. The body has $y''+\omega_0^2y=p(t)$ and starts from rest. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that after the push $y=\frac\kappa{\omega_0}\sin\omega_0(t-a)$ with $\kappa=\int p(\tau)\cos\omega_0(\tau-a)\,d\tau$. It acts like an ideal blow of the size $\kappa$ in its middle.\item Find $\kappa$ for a constant push of the duration $d$, and its value for $d$ equal to a tenth of a period.\item Show that $1-\frac12\omega_0^2\varepsilon^2\le\kappa\le1$ for every such push.\item For which constant pushes is $\kappa=0$? What does the body do?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Taps in rhythm.) A body with $y''+\omega_0^2y=\sum_{k=0}^{n-1}\delta(t-kT)$ starts from rest and gets $n$ taps, one every $T$ seconds. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that after the last tap its amplitude is $\frac1{\omega_0}\left|\frac{\sin(n\omega_0T/2)}{\sin(\omega_0T/2)}\right|$ if $\omega_0T$ isn't a multiple of $2\pi$. What is it otherwise?\item For which $T$ does the amplitude stay bounded for all $n$? Give the best bound that you can read from (a).\item Now let $\zeta>0$ be small, and tap once in every full swing. Show that the amplitude just after a tap tends to about $\frac1{2\pi\zeta}$ times that of a single tap. Compare with the quality factor $Q=\frac1{2\zeta}$ of Volume~M7, Chapter~3.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Why the way back is unique.)\index{Laplace transform!uniqueness} Let $f$ be continuous with $|f(t)|\le Me^{at}$, let $b>a$, and suppose that $F(b+n)=0$ for $n=1,2,3,\dots$ \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Put $x=e^{-t}$, $g(x)=e^{-bt}f(t)$ and $g(0)=0$. Show that $g$ is continuous on $[0,1]$ and that $\int_0^1x^ng(x)\,dx=0$ for $n=0,1,2,\dots$\item Weierstrass's theorem (Volume~M14, Chapter~8) says that for each $\varepsilon>0$ some polynomial $p$ satisfies $|g(x)-p(x)|\le\varepsilon$ on $[0,1]$. Conclude that $\int_0^1g^2\,dx=0$ and that $f=0$.\item Two continuous functions of exponential order have the same transform for all large $s$. Why are they equal? Which numbers $s$ did you really need?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

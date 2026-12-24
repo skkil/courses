@@ -1,0 +1,349 @@
+\chapter{Fourier Series and the Fourier Transform}
+\chaptermark{Fourier series and the Fourier transform}
+
+\begin{opening}
+How can a list of numbers hold the sound of a violin, and why can't a very short sound have a clear pitch?
+\end{opening}
+
+\bigpicture
+
+Bow the lowest string of a violin. The bow drags it aside, it slips back, 196 times a second, and it pushes the bridge with a force that looks like the teeth of a saw. You can build this force from smooth waves: take sines of 196, 392, 588, $\ldots$~Hz, with the strengths $1,\frac12,\frac13,\ldots$, and add (Figure~\ref{fig:m83saw}). The list of strengths is the \emph{spectrum} of the force.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=middle,axis y line=left,width=9.6cm,height=3.6cm,xmin=-0.6,xmax=13.4,ymin=-1.95,ymax=2.25,xtick={6.2832,12.5664},xticklabels={},ytick={-1,1},xlabel={$t$},ylabel={}]
+\addplot[black!55,line width=0.6pt]coordinates{(-0.600,-1.225)(-0.568,-1.288)(-0.536,-1.355)(-0.503,-1.379)(-0.471,-1.347)(-0.439,-1.297)(-0.407,-1.289)(-0.374,-1.354)(-0.342,-1.457)(-0.310,-1.520)(-0.278,-1.488)(-0.246,-1.387)(-0.213,-1.315)(-0.181,-1.375)(-0.149,-1.570)(-0.117,-1.769)(-0.084,-1.754)(-0.052,-1.359)(-0.020,-0.589)(0.012,0.362)(0.044,1.201)(0.077,1.696)(0.109,1.793)(0.141,1.626)(0.173,1.413)(0.205,1.315)(0.238,1.362)(0.270,1.467)(0.302,1.522)(0.334,1.479)(0.367,1.379)(0.399,1.299)(0.431,1.289)(0.463,1.334)(0.495,1.376)(0.528,1.366)(0.560,1.306)(0.592,1.238)(0.624,1.206)(0.657,1.221)(0.689,1.251)(0.721,1.257)(0.753,1.220)(0.785,1.163)(0.818,1.122)(0.850,1.117)(0.882,1.136)(0.914,1.147)(0.947,1.128)(0.979,1.082)(1.011,1.038)(1.043,1.019)(1.075,1.026)(1.108,1.039)(1.140,1.031)(1.172,0.996)(1.204,0.953)(1.237,0.924)(1.269,0.921)(1.301,0.931)(1.333,0.930)(1.365,0.906)(1.398,0.867)(1.430,0.833)(1.462,0.819)(1.494,0.824)(1.526,0.827)(1.559,0.813)(1.591,0.780)(1.623,0.743)(1.655,0.721)(1.688,0.719)(1.720,0.723)(1.752,0.716)(1.784,0.690)(1.816,0.654)(1.849,0.626)(1.881,0.616)(1.913,0.619)(1.945,0.617)(1.978,0.598)(2.010,0.565)(2.042,0.534)(2.074,0.516)(2.106,0.514)(2.139,0.515)(2.171,0.503)(2.203,0.476)(2.235,0.442)(2.268,0.419)(2.300,0.412)(2.332,0.412)(2.364,0.406)(2.396,0.384)(2.429,0.352)(2.461,0.324)(2.493,0.310)(2.525,0.309)(2.558,0.307)(2.590,0.291)(2.622,0.262)(2.654,0.231)(2.686,0.211)(2.719,0.206)(2.751,0.205)(2.783,0.196)(2.815,0.172)(2.847,0.140)(2.880,0.115)(2.912,0.104)(2.944,0.103)(2.976,0.098)(3.009,0.080)(3.041,0.049)(3.073,0.020)(3.105,0.003)(3.137,0.000)(3.170,-0.002)(3.202,-0.014)(3.234,-0.041)(3.266,-0.073)(3.299,-0.095)(3.331,-0.103)(3.363,-0.103)(3.395,-0.110)(3.427,-0.132)(3.460,-0.164)(3.492,-0.191)(3.524,-0.204)(3.556,-0.206)(3.589,-0.209)(3.621,-0.225)(3.653,-0.254)(3.685,-0.285)(3.717,-0.304)(3.750,-0.309)(3.782,-0.309)(3.814,-0.319)(3.846,-0.344)(3.879,-0.377)(3.911,-0.402)(3.943,-0.412)(3.975,-0.412)(4.007,-0.416)(4.040,-0.435)(4.072,-0.467)(4.104,-0.498)(4.136,-0.514)(4.168,-0.515)(4.201,-0.515)(4.233,-0.527)(4.265,-0.556)(4.297,-0.591)(4.330,-0.614)(4.362,-0.619)(4.394,-0.616)(4.426,-0.622)(4.458,-0.646)(4.491,-0.681)(4.523,-0.711)(4.555,-0.723)(4.587,-0.720)(4.620,-0.719)(4.652,-0.736)(4.684,-0.770)(4.716,-0.806)(4.748,-0.826)(4.781,-0.826)(4.813,-0.819)(4.845,-0.827)(4.877,-0.857)(4.910,-0.897)(4.942,-0.926)(4.974,-0.932)(5.006,-0.923)(5.038,-0.921)(5.071,-0.943)(5.103,-0.985)(5.135,-1.024)(5.167,-1.039)(5.200,-1.030)(5.232,-1.019)(5.264,-1.030)(5.296,-1.069)(5.328,-1.118)(5.361,-1.146)(5.393,-1.141)(5.425,-1.121)(5.457,-1.117)(5.489,-1.150)(5.522,-1.206)(5.554,-1.251)(5.586,-1.256)(5.618,-1.229)(5.651,-1.206)(5.683,-1.225)(5.715,-1.287)(5.747,-1.354)(5.779,-1.379)(5.812,-1.347)(5.844,-1.297)(5.876,-1.289)(5.908,-1.353)(5.941,-1.456)(5.973,-1.520)(6.005,-1.489)(6.037,-1.388)(6.069,-1.315)(6.102,-1.373)(6.134,-1.568)(6.166,-1.767)(6.198,-1.756)(6.231,-1.366)(6.263,-0.599)(6.295,0.352)(6.327,1.193)(6.359,1.692)(6.392,1.794)(6.424,1.629)(6.456,1.415)(6.488,1.315)(6.521,1.361)(6.553,1.466)(6.585,1.522)(6.617,1.480)(6.649,1.380)(6.682,1.299)(6.714,1.289)(6.746,1.333)(6.778,1.375)(6.811,1.367)(6.843,1.307)(6.875,1.238)(6.907,1.206)(6.939,1.220)(6.972,1.251)(7.004,1.257)(7.036,1.221)(7.068,1.164)(7.100,1.122)(7.133,1.117)(7.165,1.136)(7.197,1.147)(7.229,1.128)(7.262,1.083)(7.294,1.038)(7.326,1.019)(7.358,1.026)(7.390,1.039)(7.423,1.031)(7.455,0.997)(7.487,0.953)(7.519,0.924)(7.552,0.921)(7.584,0.930)(7.616,0.930)(7.648,0.907)(7.680,0.867)(7.713,0.833)(7.745,0.819)(7.777,0.824)(7.809,0.827)(7.842,0.813)(7.874,0.780)(7.906,0.743)(7.938,0.721)(7.970,0.719)(8.003,0.723)(8.035,0.716)(8.067,0.690)(8.099,0.655)(8.132,0.626)(8.164,0.616)(8.196,0.619)(8.228,0.617)(8.260,0.598)(8.293,0.566)(8.325,0.534)(8.357,0.516)(8.389,0.514)(8.421,0.515)(8.454,0.504)(8.486,0.476)(8.518,0.443)(8.550,0.419)(8.583,0.412)(8.615,0.412)(8.647,0.406)(8.679,0.385)(8.711,0.353)(8.744,0.324)(8.776,0.310)(8.808,0.309)(8.840,0.307)(8.873,0.292)(8.905,0.263)(8.937,0.231)(8.969,0.211)(9.001,0.206)(9.034,0.205)(9.066,0.196)(9.098,0.172)(9.130,0.140)(9.163,0.115)(9.195,0.104)(9.227,0.103)(9.259,0.098)(9.291,0.080)(9.324,0.050)(9.356,0.020)(9.388,0.004)(9.420,0.000)(9.453,-0.002)(9.485,-0.014)(9.517,-0.041)(9.549,-0.072)(9.581,-0.095)(9.614,-0.103)(9.646,-0.103)(9.678,-0.110)(9.710,-0.132)(9.742,-0.163)(9.775,-0.191)(9.807,-0.204)(9.839,-0.206)(9.871,-0.209)(9.904,-0.224)(9.936,-0.254)(9.968,-0.285)(10.000,-0.304)(10.032,-0.309)(10.065,-0.309)(10.097,-0.319)(10.129,-0.344)(10.161,-0.376)(10.194,-0.402)(10.226,-0.412)(10.258,-0.412)(10.290,-0.415)(10.322,-0.435)(10.355,-0.467)(10.387,-0.497)(10.419,-0.514)(10.451,-0.515)(10.484,-0.515)(10.516,-0.527)(10.548,-0.556)(10.580,-0.590)(10.612,-0.613)(10.645,-0.619)(10.677,-0.616)(10.709,-0.622)(10.741,-0.645)(10.774,-0.681)(10.806,-0.711)(10.838,-0.723)(10.870,-0.720)(10.902,-0.719)(10.935,-0.735)(10.967,-0.769)(10.999,-0.805)(11.031,-0.826)(11.063,-0.826)(11.096,-0.819)(11.128,-0.827)(11.160,-0.856)(11.192,-0.897)(11.225,-0.926)(11.257,-0.932)(11.289,-0.923)(11.321,-0.921)(11.353,-0.943)(11.386,-0.985)(11.418,-1.024)(11.450,-1.039)(11.482,-1.030)(11.515,-1.019)(11.547,-1.029)(11.579,-1.069)(11.611,-1.117)(11.643,-1.146)(11.676,-1.141)(11.708,-1.121)(11.740,-1.117)(11.772,-1.149)(11.805,-1.206)(11.837,-1.251)(11.869,-1.257)(11.901,-1.229)(11.933,-1.206)(11.966,-1.224)(11.998,-1.286)(12.030,-1.354)(12.062,-1.379)(12.095,-1.348)(12.127,-1.297)(12.159,-1.289)(12.191,-1.352)(12.223,-1.455)(12.256,-1.520)(12.288,-1.490)(12.320,-1.389)(12.352,-1.316)(12.384,-1.372)(12.417,-1.565)(12.449,-1.766)(12.481,-1.758)(12.513,-1.373)(12.546,-0.610)(12.578,0.341)(12.610,1.185)(12.642,1.689)(12.674,1.794)(12.707,1.632)(12.739,1.417)(12.771,1.316)(12.803,1.360)(12.836,1.465)(12.868,1.522)(12.900,1.481)};
+\addplot[main]coordinates{(-0.600,-1.524)(-0.568,-1.513)(-0.536,-1.493)(-0.503,-1.464)(-0.471,-1.425)(-0.439,-1.378)(-0.407,-1.322)(-0.374,-1.256)(-0.342,-1.182)(-0.310,-1.099)(-0.278,-1.009)(-0.246,-0.911)(-0.213,-0.806)(-0.181,-0.695)(-0.149,-0.579)(-0.117,-0.459)(-0.084,-0.335)(-0.052,-0.208)(-0.020,-0.080)(0.012,0.049)(0.044,0.177)(0.077,0.304)(0.109,0.429)(0.141,0.550)(0.173,0.668)(0.205,0.780)(0.238,0.886)(0.270,0.986)(0.302,1.078)(0.334,1.162)(0.367,1.239)(0.399,1.306)(0.431,1.365)(0.463,1.415)(0.495,1.455)(0.528,1.486)(0.560,1.509)(0.592,1.522)(0.624,1.527)(0.657,1.524)(0.689,1.514)(0.721,1.496)(0.753,1.472)(0.785,1.443)(0.818,1.408)(0.850,1.369)(0.882,1.327)(0.914,1.282)(0.947,1.235)(0.979,1.186)(1.011,1.137)(1.043,1.089)(1.075,1.041)(1.108,0.994)(1.140,0.950)(1.172,0.907)(1.204,0.868)(1.237,0.832)(1.269,0.799)(1.301,0.770)(1.333,0.745)(1.365,0.724)(1.398,0.706)(1.430,0.692)(1.462,0.681)(1.494,0.673)(1.526,0.669)(1.559,0.667)(1.591,0.667)(1.623,0.669)(1.655,0.673)(1.688,0.677)(1.720,0.682)(1.752,0.687)(1.784,0.691)(1.816,0.695)(1.849,0.698)(1.881,0.699)(1.913,0.698)(1.945,0.695)(1.978,0.690)(2.010,0.682)(2.042,0.672)(2.074,0.659)(2.106,0.643)(2.139,0.625)(2.171,0.604)(2.203,0.580)(2.235,0.555)(2.268,0.527)(2.300,0.498)(2.332,0.467)(2.364,0.435)(2.396,0.402)(2.429,0.369)(2.461,0.336)(2.493,0.303)(2.525,0.270)(2.558,0.239)(2.590,0.209)(2.622,0.180)(2.654,0.154)(2.686,0.129)(2.719,0.106)(2.751,0.086)(2.783,0.068)(2.815,0.052)(2.847,0.039)(2.880,0.028)(2.912,0.019)(2.944,0.012)(2.976,0.007)(3.009,0.004)(3.041,0.002)(3.073,0.001)(3.105,0.000)(3.137,0.000)(3.170,-0.000)(3.202,-0.000)(3.234,-0.001)(3.266,-0.003)(3.299,-0.006)(3.331,-0.011)(3.363,-0.017)(3.395,-0.026)(3.427,-0.036)(3.460,-0.049)(3.492,-0.064)(3.524,-0.081)(3.556,-0.101)(3.589,-0.123)(3.621,-0.147)(3.653,-0.173)(3.685,-0.201)(3.717,-0.231)(3.750,-0.262)(3.782,-0.294)(3.814,-0.327)(3.846,-0.360)(3.879,-0.394)(3.911,-0.426)(3.943,-0.459)(3.975,-0.490)(4.007,-0.520)(4.040,-0.548)(4.072,-0.574)(4.104,-0.598)(4.136,-0.620)(4.168,-0.639)(4.201,-0.655)(4.233,-0.669)(4.265,-0.680)(4.297,-0.688)(4.330,-0.694)(4.362,-0.698)(4.394,-0.699)(4.426,-0.698)(4.458,-0.696)(4.491,-0.692)(4.523,-0.688)(4.555,-0.683)(4.587,-0.678)(4.620,-0.674)(4.652,-0.670)(4.684,-0.667)(4.716,-0.667)(4.748,-0.668)(4.781,-0.672)(4.813,-0.679)(4.845,-0.689)(4.877,-0.702)(4.910,-0.719)(4.942,-0.739)(4.974,-0.764)(5.006,-0.792)(5.038,-0.823)(5.071,-0.859)(5.103,-0.897)(5.135,-0.939)(5.167,-0.982)(5.200,-1.029)(5.232,-1.076)(5.264,-1.125)(5.296,-1.174)(5.328,-1.222)(5.361,-1.270)(5.393,-1.316)(5.425,-1.359)(5.457,-1.399)(5.489,-1.434)(5.522,-1.465)(5.554,-1.491)(5.586,-1.510)(5.618,-1.522)(5.651,-1.527)(5.683,-1.524)(5.715,-1.513)(5.747,-1.493)(5.779,-1.464)(5.812,-1.426)(5.844,-1.379)(5.876,-1.322)(5.908,-1.257)(5.941,-1.183)(5.973,-1.100)(6.005,-1.010)(6.037,-0.912)(6.069,-0.807)(6.102,-0.697)(6.134,-0.581)(6.166,-0.460)(6.198,-0.336)(6.231,-0.210)(6.263,-0.082)(6.295,0.047)(6.327,0.176)(6.359,0.303)(6.392,0.428)(6.424,0.549)(6.456,0.666)(6.488,0.778)(6.521,0.885)(6.553,0.984)(6.585,1.077)(6.617,1.162)(6.649,1.238)(6.682,1.306)(6.714,1.364)(6.746,1.414)(6.778,1.455)(6.811,1.486)(6.843,1.508)(6.875,1.522)(6.907,1.527)(6.939,1.524)(6.972,1.514)(7.004,1.496)(7.036,1.473)(7.068,1.443)(7.100,1.409)(7.133,1.370)(7.165,1.327)(7.197,1.282)(7.229,1.235)(7.262,1.187)(7.294,1.138)(7.326,1.089)(7.358,1.041)(7.390,0.995)(7.423,0.950)(7.455,0.908)(7.487,0.869)(7.519,0.832)(7.552,0.800)(7.584,0.771)(7.616,0.745)(7.648,0.724)(7.680,0.706)(7.713,0.692)(7.745,0.681)(7.777,0.673)(7.809,0.669)(7.842,0.667)(7.874,0.667)(7.906,0.669)(7.938,0.673)(7.970,0.677)(8.003,0.682)(8.035,0.687)(8.067,0.691)(8.099,0.695)(8.132,0.698)(8.164,0.699)(8.196,0.698)(8.228,0.695)(8.260,0.690)(8.293,0.683)(8.325,0.672)(8.357,0.659)(8.389,0.644)(8.421,0.625)(8.454,0.604)(8.486,0.581)(8.518,0.555)(8.550,0.527)(8.583,0.498)(8.615,0.467)(8.647,0.435)(8.679,0.402)(8.711,0.369)(8.744,0.336)(8.776,0.303)(8.808,0.271)(8.840,0.239)(8.873,0.209)(8.905,0.181)(8.937,0.154)(8.969,0.129)(9.001,0.107)(9.034,0.086)(9.066,0.068)(9.098,0.052)(9.130,0.039)(9.163,0.028)(9.195,0.019)(9.227,0.012)(9.259,0.007)(9.291,0.004)(9.324,0.002)(9.356,0.001)(9.388,0.000)(9.420,0.000)(9.453,-0.000)(9.485,-0.000)(9.517,-0.001)(9.549,-0.003)(9.581,-0.006)(9.614,-0.011)(9.646,-0.017)(9.678,-0.025)(9.710,-0.036)(9.742,-0.049)(9.775,-0.064)(9.807,-0.081)(9.839,-0.101)(9.871,-0.123)(9.904,-0.147)(9.936,-0.173)(9.968,-0.201)(10.000,-0.231)(10.032,-0.262)(10.065,-0.294)(10.097,-0.327)(10.129,-0.360)(10.161,-0.393)(10.194,-0.426)(10.226,-0.458)(10.258,-0.489)(10.290,-0.519)(10.322,-0.548)(10.355,-0.574)(10.387,-0.598)(10.419,-0.619)(10.451,-0.639)(10.484,-0.655)(10.516,-0.669)(10.548,-0.680)(10.580,-0.688)(10.612,-0.694)(10.645,-0.698)(10.677,-0.699)(10.709,-0.698)(10.741,-0.696)(10.774,-0.693)(10.806,-0.688)(10.838,-0.683)(10.870,-0.678)(10.902,-0.674)(10.935,-0.670)(10.967,-0.667)(10.999,-0.667)(11.031,-0.668)(11.063,-0.672)(11.096,-0.679)(11.128,-0.688)(11.160,-0.702)(11.192,-0.718)(11.225,-0.739)(11.257,-0.763)(11.289,-0.791)(11.321,-0.823)(11.353,-0.858)(11.386,-0.897)(11.418,-0.938)(11.450,-0.982)(11.482,-1.028)(11.515,-1.076)(11.547,-1.124)(11.579,-1.173)(11.611,-1.222)(11.643,-1.269)(11.676,-1.315)(11.708,-1.358)(11.740,-1.398)(11.772,-1.434)(11.805,-1.465)(11.837,-1.490)(11.869,-1.510)(11.901,-1.522)(11.933,-1.527)(11.966,-1.524)(11.998,-1.513)(12.030,-1.493)(12.062,-1.464)(12.095,-1.426)(12.127,-1.379)(12.159,-1.323)(12.191,-1.258)(12.223,-1.184)(12.256,-1.101)(12.288,-1.011)(12.320,-0.913)(12.352,-0.809)(12.384,-0.698)(12.417,-0.582)(12.449,-0.462)(12.481,-0.338)(12.513,-0.211)(12.546,-0.083)(12.578,0.046)(12.610,0.174)(12.642,0.301)(12.674,0.426)(12.707,0.548)(12.739,0.665)(12.771,0.777)(12.803,0.884)(12.836,0.983)(12.868,1.076)(12.900,1.161)};
+\end{axis}
+\begin{axis}[xshift=9.5cm,mbaxis,axis x line=bottom,axis y line=left,width=6.0cm,height=3.6cm,xmin=0,xmax=12.8,ymin=0,ymax=1.15,xtick={1,3,5,7,9,11},ytick={0.5,1},xlabel={$n$},ylabel={}]
+\addplot[ycomb,mbblue,line width=2pt]coordinates{(1,1)(2,0.5)(3,0.3333)(4,0.25)(5,0.2)(6,0.1667)(7,0.1429)(8,0.125)(9,0.1111)(10,0.1)(11,0.0909)(12,0.0833)};
+\end{axis}
+\end{tikzpicture}
+\caption{$\sin t+\frac12\sin2t+\frac13\sin3t+\cdots$ with 4 terms (blue) and 30 (gray), and the strengths.}\label{fig:m83saw}
+\end{figure}
+
+Why sines? Because a stable linear system changes a wave $e^{i\omega t}$ only by a factor, $H(i\omega)$ (Chapter~2). The body of the violin does this to each strength in the list, and you know what comes out.
+
+A click doesn't repeat. It needs a strength for \emph{every} frequency, a curve $\hat f(\omega)$. Repeat the click with a period, and the list is this curve, read at equal steps. The shorter a sound, the wider its curve. A tone of 10~ms spreads over about 100~Hz to each side, so nobody can say which note it was.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{9\baselineskip}}\predisplaypenalty=100
+\section{A list for a periodic signal}
+
+\keyidea{The waves that fit into one period are orthogonal. So each number of the list is one integral, a mean over a period.}
+
+Let $f$ have the period $T$, so $f(t+T)=f(t)$. The waves with this period are $e_n(t)=e^{in\omega_0t}$ with $\omega_0=\frac{2\pi}T$ and whole $n$. The part of $f$ that belongs to $\pm n$ is its $n$-th \term{harmonic}. We assume that $f$ is \term{piecewise continuous}: in each bounded interval it has only finitely many jumps, with finite limits on both sides, and is continuous elsewhere. In Volume~M5, Chapter~4 a function on $m$ points was a vector. Now the sum in the dot product becomes a mean:
+\[\langle f,g\rangle=\frac1T\int_0^Tf(t)\,\overline{g(t)}\,dt,\qquad\|f\|^2=\langle f,f\rangle=\frac1T\int_0^T|f(t)|^2\,dt.\]
+(The bar makes $\|f\|^2$ positive for complex $f$.) Then the waves are orthonormal\index{orthogonal functions}: $\langle e_n,e_n\rangle=1$, and for $k=n-m\ne0$ we get $\langle e_n,e_m\rangle=\frac1T\int_0^Te^{ik\omega_0t}dt=\frac{e^{ik\omega_0T}-1}{ik\omega_0T}=0$, because $\omega_0T=2\pi$. So if $f=\sum_{n=-N}^Nc_ne_n$, then $c_n=\langle f,e_n\rangle$: take the product with $e_n$ term by term. The integral makes sense for every $f$.
+
+\begin{definition}{Fourier series}\label{def:m83series}\index{Fourier coefficients}
+The \term{Fourier series} of $f$ is $\ \displaystyle\sum_{n=-\infty}^\infty c_ne^{in\omega_0t}\ $ with $\ \displaystyle c_n=\frac1T\int_0^Tf(t)e^{-in\omega_0t}\,dt$. Its partial sums are $S_N=\sum_{|n|\le N}c_ne_n$. The same series with real waves is
+\[\frac{a_0}2+\sum_{n=1}^\infty(a_n\cos n\omega_0t+b_n\sin n\omega_0t),\qquad\begin{aligned}a_n&=\tfrac2T\textstyle\int_0^Tf(t)\cos n\omega_0t\,dt,\\b_n&=\tfrac2T\textstyle\int_0^Tf(t)\sin n\omega_0t\,dt.\end{aligned}\]
+\end{definition}
+
+By Euler's formula $c_n=\frac12(a_n-ib_n)$ and $c_{-n}=\frac12(a_n+ib_n)$ for $n\ge0$ (with $b_0=0$). For real $f$ the harmonic $n\ge1$ is the wave $2|c_n|\cos(n\omega_0t+\arg c_n)$ with the amplitude $2|c_n|=\sqrt{a_n^2+b_n^2}$. The $c_n$ together are the \term{spectrum} of $f$. The mean value is $c_0=\frac{a_0}2$. You may integrate over any interval of the length $T$.
+
+An even $f$ has only cosines, an odd one only sines, and $\int_0^T$ is then twice $\int_0^{T/2}$. A function that is given only on $[0,L]$ can be continued as an odd or as an even function with the period $2L$. This gives a \term[half-range series]{sine series} or a cosine series for the same $f$ (used in Chapter~5 and Volume~M9).
+
+Let $f=1$ in the first half of each period and $-1$ in the second, a \term{square wave}. Apart from single points $f$ is odd, so all $a_n=0$ and $b_n=\frac4T\int_0^{T/2}\sin n\omega_0t\,dt=\frac{2(1-\cos n\pi)}{n\pi}$. This is $\frac4{n\pi}$ for odd $n$ and 0 for even $n$. Three useful waves, with $x=\omega_0t$ (Section~3.3 finds the last two):
+\begin{center}\renewcommand{\arraystretch}{1.5}\index{sawtooth wave}\index{triangle wave}
+\begin{tabular}{@{}lll@{}}\toprule
+square & $1$ for $0<x<\pi$, $\ -1$ for $\pi<x<2\pi$ & $\frac4\pi\bigl(\sin x+\frac13\sin3x+\frac15\sin5x+\cdots\bigr)$\\
+sawtooth & $\frac{\pi-x}2$ for $0<x<2\pi$ & $\sin x+\frac12\sin2x+\frac13\sin3x+\cdots$\\
+triangle & $|x|$ for $-\pi\le x\le\pi$ & $\frac\pi2-\frac4\pi\bigl(\cos x+\frac19\cos3x+\frac1{25}\cos5x+\cdots\bigr)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\quickq{$f(t)=3+4\cos2t-\sin6t$. Find $\omega_0$ and all $c_n\ne0$.}
+
+\section{The best approximation}
+
+\keyidea{Of all sums of the same waves, $S_N$ has the smallest mean square error. And the energy of a signal is the sum of the energies of its harmonics.}
+
+\begin{theorem}{Best approximation}\label{thm:m83best}\index{Bessel's inequality}\index{Parseval's identity}
+Let $f$ be piecewise continuous with the period $T$ and the coefficients $c_n$.
+\begin{parts}
+\item For every $P=\sum_{|n|\le N}d_ne_n$ we have $\ \|f-P\|^2=\|f-S_N\|^2+\sum_{|n|\le N}|c_n-d_n|^2$.
+\item (Bessel) $\sum_{|n|\le N}|c_n|^2=\|f\|^2-\|f-S_N\|^2\le\|f\|^2$ for every $N$. So $c_n\to0$ for $n\to\pm\infty$.
+\item (Parseval) $\displaystyle\sum_{n=-\infty}^\infty|c_n|^2=\|f\|^2$, so $\|f-S_N\|\to0$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof of (a) and (b)]
+For $|n|\le N$, $\langle f-S_N,e_n\rangle=c_n-c_n=0$. So $f-S_N$ is orthogonal to all these waves and to $S_N-P$, which is a combination of them. Pythagoras gives $\|f-P\|^2=\|f-S_N\|^2+\|S_N-P\|^2$, and by orthogonality the last term is $\sum|c_n-d_n|^2$. For $P=0$ this is (b). A series of squares with a bounded sum converges, so its terms go to 0.
+\end{proof}
+
+Part (c) isn't proved here (Volume~M33, Chapter~2). If $f$ is a voltage at a resistor, $\|f\|^2$ is proportional to the mean power, and each harmonic brings $2|c_n|^2$ of it.\index{energy!of a periodic signal} For the square wave $\|f\|^2=1$, and the first harmonic alone has $2|c_1|^2=\frac8{\pi^2}=81\%$. All together bring 1. So $\frac8{\pi^2}\bigl(1+\frac19+\frac1{25}+\cdots\bigr)=1$. The sum in brackets is $\frac{\pi^2}8$. And if you want one more harmonic, the old coefficients stay.
+
+\quickq{Use Parseval's identity for the sawtooth to find $1+\frac14+\frac19+\frac1{16}+\cdots$}
+
+\section{Jumps and corners}
+
+\keyidea{A jump gives coefficients like $\frac1n$, a corner like $\frac1{n^2}$. The smoother the wave, the shorter the list. At a jump every partial sum goes 9\% too far.}
+
+Call $f$ \term{piecewise smooth} if $f$ and $f'$ are piecewise continuous, and write $f(t+)$, $f(t-)$ for the limits from the right and from the left.
+
+\begin{theorem}{Convergence}\label{thm:m83conv}\index{Fourier series!convergence}
+Let $f$ have the period $T$ and be piecewise smooth. Then $S_N(t)\to\frac12\bigl(f(t+)+f(t-)\bigr)$ for every $t$. If $f$ is also continuous, $\sum|c_n|$ converges and the largest error $|f(t)-S_N(t)|$ goes to 0.
+\end{theorem}
+
+This isn't proved here (Volume~M33, Chapter~1). But we can prove how fast the $c_n$ fall.
+
+\begin{theorem}{How fast the list falls}\label{thm:m83decay}\index{Fourier coefficients!decay}
+Let $f$ have the period $T$ and be piecewise smooth, with the jumps $J_j=f(t_j+)-f(t_j-)$ at the points $t_j$ of one period. For $n\ne0$
+\[c_n(f)=\frac1{in\omega_0}\Bigl(c_n(f')+\frac1T\sum_jJ_j\,e^{-in\omega_0t_j}\Bigr).\]
+So if $f,f',\ldots,f^{(k-1)}$ are continuous and $f^{(k)}$ is piecewise continuous, $c_n(f)=\frac{c_n(f^{(k)})}{(in\omega_0)^k}$, and $|n|^k|c_n(f)|\to0$.
+\end{theorem}
+\begin{proof}[Proof]
+Integrate $f(t)e^{-in\omega_0t}$ by parts on each piece between two jumps. The integrals that remain give $\frac{c_n(f')}{in\omega_0}$. At each jump the ends of two pieces meet, and they leave $\bigl(f(t_j-)-f(t_j+)\bigr)\frac{e^{-in\omega_0t_j}}{-in\omega_0}$, divided by $T$. Without jumps, repeat this $k$ times and use $c_n(f^{(k)})\to0$ from Theorem~\ref{thm:m83best}(b).
+\end{proof}
+
+The sawtooth jumps by $\pi$ at 0, and its slope is constant, so $c_n(f')=0$ for $n\ne0$. This gives $c_n=\frac1{in}\cdot\frac\pi{2\pi}=\frac1{2in}$ and $b_n=\frac1n$ without an integral. The triangle has corners, so its slope, a square wave, jumps, and $\frac1n$ becomes $\frac1{n^2}$. The triangle is 0 at $x=0$, so $\frac\pi2=\frac4\pi\bigl(1+\frac19+\frac1{25}+\cdots\bigr)$, the sum $\frac{\pi^2}8$ again.
+
+Near a jump the partial sums swing too far. For the square wave the peak stays near 1.179, however large $N$ is. It only moves closer to the jump and gets narrower, so the mean square error still goes to 0. The part beyond 1 is 9\% of the jump, and the same holds for every jump (\term{Gibbs phenomenon}, Problem~22).
+
+\quickq{The period is $2\pi$. How fast do the $c_n$ fall for (a)~$|\sin t|$ and, on $-\pi<t<\pi$, for (b)~$t$, (c)~$t(\pi^2-t^2)$?}
+
+\section{When nothing repeats}
+
+\keyidea{Repeat a pulse with a longer and longer period. The lines of its spectrum move together, and in the limit you see a curve, the Fourier transform.}
+
+Let $f$ be 0 for $|t|>\frac T2$, and repeat it with the period $T$. Then $Tc_n=\int_{-T/2}^{T/2}f(t)e^{-in\omega_0t}dt$. For every $T$ this is the \emph{same} function of $\omega$, read at $\omega=n\omega_0$ (Figure~\ref{fig:m83lines}).
+
+\begin{definition}{Fourier transform}\label{def:m83ft}
+Let $f$ be piecewise continuous and \emph{absolutely integrable}: $\int_{-\infty}^\infty|f(t)|\,dt<\infty$. Its \term{Fourier transform} is $\ \displaystyle\hat f(\omega)=\int_{-\infty}^\infty f(t)\,e^{-i\omega t}\,dt.$
+\end{definition}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=middle,axis y line=left,width=8.2cm,height=3.7cm,xmin=-13,xmax=14,ymin=-0.95,ymax=2.5,xtick={-6.2832,6.2832},xticklabels={$-2\pi$,$2\pi$},x tick label style={yshift=-6pt},ytick={1,2},xlabel={$\omega$},ylabel={}]
+\addplot[helper,domain=-12.6:12.6,samples=150]{abs(x)<0.001?2:2*sin(deg(x))/x};
+\addplot[ycomb,mbblue,line width=1.4pt,samples at={-8,-7,...,8}]({x*1.5708},{x==0?2:2*sin(deg(x*1.5708))/(x*1.5708)});
+\node[font=\small,anchor=west]at(axis cs:3.4,1.7){$T=4$};
+\end{axis}
+\begin{axis}[xshift=7.7cm,mbaxis,axis x line=middle,axis y line=left,width=8.2cm,height=3.7cm,xmin=-13,xmax=14,ymin=-0.95,ymax=2.5,xtick={-6.2832,6.2832},xticklabels={$-2\pi$,$2\pi$},x tick label style={yshift=-6pt},ytick={1,2},xlabel={$\omega$},ylabel={}]
+\addplot[helper,domain=-12.6:12.6,samples=150]{abs(x)<0.001?2:2*sin(deg(x))/x};
+\addplot[ycomb,mbblue,line width=1.4pt,samples at={-32,-31,...,32}]({x*0.3927},{x==0?2:2*sin(deg(x*0.3927))/(x*0.3927)});
+\node[font=\small,anchor=west]at(axis cs:3.4,1.7){$T=16$};
+\end{axis}
+\end{tikzpicture}
+\caption{The numbers $Tc_n$ for a pulse of height 1 on $-1<t<1$ that is repeated with the period $T$. The dashed curve is $\hat f(\omega)=\frac{2\sin\omega}\omega$.}\label{fig:m83lines}
+\end{figure}
+
+The way back follows the same road. $f(t)=\sum c_ne^{in\omega_0t}=\frac1{2\pi}\sum\hat f(n\omega_0)e^{in\omega_0t}\,\omega_0$ is a Riemann sum with the step $\omega_0$, and for $T\to\infty$ it becomes an integral.
+
+\begin{theorem}{Inversion}\label{thm:m83inv}\index{Fourier transform!inverse}
+Let $f$ be absolutely integrable and piecewise smooth. Then for every $t$
+\[\lim_{R\to\infty}\frac1{2\pi}\int_{-R}^R\hat f(\omega)\,e^{i\omega t}\,d\omega=\tfrac12\bigl(f(t+)+f(t-)\bigr).\]
+So two such functions with the same transform are equal, except perhaps at jumps.
+\end{theorem}
+
+This isn't proved here (Volume~M33, Chapter~3). If $f=0$ for $t<0$, then $\hat f(\omega)=F(i\omega)$, the Laplace transform on the imaginary axis. So $\hat h(\omega)=H(i\omega)$. The most used pairs, with $a>0$:
+\begin{center}\renewcommand{\arraystretch}{1.9}\index{Fourier transform!table}\index{Gaussian!Fourier transform}\index{impulse!Fourier transform}
+\begin{tabular}{@{}ll@{\hspace{9mm}}ll@{}}\toprule
+$f(t)$ & $\hat f(\omega)$ & $f(t)$ & $\hat f(\omega)$\\\midrule
+1 for $|t|<a$, else 0 & $\dfrac{2\sin a\omega}\omega$ & $e^{-t^2/2}$ & $\sqrt{2\pi}\,e^{-\omega^2/2}$\\
+$e^{-a|t|}$ & $\dfrac{2a}{a^2+\omega^2}$ & $\delta(t-t_0)$ & $e^{-i\omega t_0}$\\
+$e^{-at}u(t)$ & $\dfrac1{a+i\omega}$ & $e^{i\omega_1t}$ & $2\pi\,\delta(\omega-\omega_1)$\\\bottomrule
+\end{tabular}
+\end{center}
+A click $\delta(t)$ contains all frequencies equally, and an endless pure tone only one. Impulses aren't functions, so read the last two lines through the effect of $\delta$ under an integral: put $2\pi\,\delta(\omega-\omega_1)$ into the inverse formula, and $e^{i\omega_1t}$ comes out. (Exact in Volume~M33, Chapter~6.)
+
+\quickq{What does $\hat f(0)$ tell you about $f$? Find $\hat f$ for $f=5$ on $0<t<2$ and 0 elsewhere.}
+
+\section{Rules}
+
+\keyidea{A shift in time is a turning factor, a derivative the factor $i\omega$, a convolution a product.}
+
+\begin{theorem}{Rules for the transform}\label{thm:m83rules}\index{convolution!Fourier transform}\index{Fourier transform!rules}
+Let $f$ and $g$ be absolutely integrable, and now let $(f*g)(t)=\int_{-\infty}^\infty f(u)\,g(t-u)\,du$.
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lll@{\hspace{5mm}}lll@{}}
+(a) & $f(t-t_0)$ & $e^{-i\omega t_0}\hat f(\omega)$ & (d) & $f'(t)$ & $i\omega\hat f(\omega)$\\
+(b) & $e^{i\omega_1t}f(t)$ & $\hat f(\omega-\omega_1)$ & (e) & $t\,f(t)$ & $i\,\hat f'(\omega)$\\
+(c) & $f(at)$, $a\ne0$ & $\frac1{|a|}\hat f\bigl(\frac\omega a\bigr)$ & (f) & $(f*g)(t)$ & $\hat f(\omega)\,\hat g(\omega)$
+\end{tabular}
+\end{center}
+(g) If $\hat f$ is absolutely integrable and $f$ continuous, the function $\hat f(t)$ has the transform $2\pi f(-\omega)$.
+
+(h) \term[energy!of a pulse]{Equal energy}\index{Plancherel's theorem}: if $\int|f|^2dt<\infty$, then $\int_{-\infty}^\infty|f|^2\,dt=\frac1{2\pi}\int_{-\infty}^\infty|\hat f|^2\,d\omega$.
+
+In (d) let $f$ be continuous and piecewise smooth and $f'$ absolutely integrable. In (e) let $tf(t)$ be absolutely integrable.
+\end{theorem}
+\begin{proof}[Proof]
+(b) is clear, and (a) and (c) follow with $u=t-t_0$ and $u=at$. (d) $f(t)=f(0)+\int_0^tf'$ has limits at $\pm\infty$, and they are 0 because $f$ is absolutely integrable. So integration by parts leaves only $i\omega\int fe^{-i\omega t}dt$. (e) Differentiate under the integral (allowed by the condition, Volume~M31, Chapter~4). (f) Exchange the order of integration (Volume~M31, Chapter~5). Then $\int\!\!\int f(u)g(t-u)e^{-i\omega t}\,du\,dt=\int f(u)e^{-i\omega u}\bigl(\int g(t-u)e^{-i\omega(t-u)}\,dt\bigr)du=\hat f(\omega)\,\hat g(\omega)$. (g) is the inverse formula with the names of $t$ and $\omega$ exchanged and one sign changed. (h) is Parseval's identity for $T\to\infty$ (Volume~M33, Chapter~4).
+\end{proof}
+
+\begin{example}{The bell curve}\label{ex:m83gauss}
+$g(t)=e^{-t^2/2}$ satisfies $g'=-tg$. Transform both sides with (d) and (e): $i\omega\hat g=-i\hat g'$, so $\hat g'=-\omega\hat g$. This is the same differential equation, so $\hat g(\omega)=\hat g(0)e^{-\omega^2/2}$, and $\hat g(0)=\int e^{-t^2/2}dt=\sqrt{2\pi}$ (Volume~M6, Chapter~3). By (c) the bell $e^{-t^2/(2\sigma^2)}$ has the transform $\sigma\sqrt{2\pi}\,e^{-\sigma^2\omega^2/2}$: a narrow bell has a wide spectrum.
+\end{example}
+
+Real $f$ have $\hat f(-\omega)=\overline{\hat f(\omega)}$, so $\omega\ge0$ is enough, and by (a) a delay changes no $|\hat f|$. Multiplying by $\cos\omega_1t=\frac12(e^{i\omega_1t}+e^{-i\omega_1t})$ moves half of the spectrum up by $\omega_1$ and half down, as a radio station does with speech.\index{modulation}
+
+By (h), $\frac1{2\pi}|\hat f|^2$, integrated over a band and its mirror image, is the energy in this band. For $e^{-t}u(t)$ the share of $|\omega|<\omega_c$ is $\frac2\pi\arctan\omega_c$. Half of the energy lies below $\omega=1$, but for 99\% you must go up to 64.
+
+\quickq{Find the transforms of (a)~$e^{-|t-3|}$, (b)~$te^{-t}u(t)$, (c)~$e^{-|t|}\cos5t$.}
+
+\section{Systems as filters}
+
+\keyidea{A stable linear system multiplies each harmonic by $H(in\omega_0)$ and each frequency of a pulse by $H(i\omega)$. So a slow push can shake a body at a fast frequency.}
+
+\begin{theorem}{Steady response to a periodic input}\label{thm:m83push}\index{steady state!with a periodic input}
+Let a stable linear system, a machine as in Chapter~2, have the transfer function $H(s)$ and the impulse response $h$ with $\int_0^\infty|h|\,dt<\infty$. If the input $f$ has the period $T$ and the coefficients $c_n$, the steady response has the period $T$ and the coefficients $H(in\omega_0)\,c_n$.
+\end{theorem}
+\begin{proof}[Proof]
+If the input has been there for ever, the response is $y(t)=\int_0^\infty h(u)f(t-u)\,du$. It has the period $T$. In its $n$-th coefficient we may exchange the integrals. The mean over $t$ of $f(t-u)e^{-in\omega_0t}$ is $e^{-in\omega_0u}c_n$, and $\int_0^\infty h(u)e^{-in\omega_0u}\,du=H(in\omega_0)$. (An impulse in $h$ only adds a multiple of $f$.)
+\end{proof}
+
+\begin{example}{The third harmonic hits}\label{ex:m83third}\index{resonance!with a harmonic}
+A body with $y''+0.1y'+9y=f(t)$ swings by itself with $\omega=3$. A square wave of height 1 and $\omega_0=1$ pushes it, only a third as fast. Here $H(in)=\frac1{9-n^2+0.1n\,i}$, and the amplitudes are $\frac4{n\pi}|H(in)|$:
+\[n=1:\ \frac{1.273}{8.00}=0.159,\qquad n=3:\ \frac{0.424}{0.30}=1.41,\qquad n=5:\ \frac{0.255}{16.0}=0.016.\]
+So the body does three full swings in each period of the push, nine times as strong as the first harmonic. The body of a violin has many such resonances. The string offers every violin the same list, and the factors $H(in\omega_0)$ make the difference.
+\end{example}
+
+For an absolutely integrable input $x$, $y=h*x$ and rule (f) say the same: $\hat y(\omega)=H(i\omega)\,\hat x(\omega)$. The \term[low-pass filter!ideal]{ideal low-pass filter} passes $|\omega|<\omega_c$ unchanged and stops the rest. The inverse formula gives its impulse response $h(t)=\frac{\sin\omega_ct}{\pi t}$. This begins \emph{before} the impulse at $t=0$, so no machine can do it live. A real one, for example $H(s)=\frac1{1+s/\omega_c}$ from a resistor and a capacitor, falls slowly beyond $\omega_c$.
+
+\begin{example}{The hum in a heart signal}\label{ex:m83hum}\index{notch filter}
+Wires in the wall add a hum of 50~Hz to a heart signal whose main parts lie below 40~Hz. Put zeros of $H$ on the hum, at $\pm i\omega_1$ with $\omega_1=2\pi\cdot50$~s$^{-1}$, and poles close by:
+\[H(s)=\frac{s^2+\omega_1^2}{s^2+2\zeta\omega_1s+\omega_1^2},\qquad|H(i\omega)|=\frac{|1-u^2|}{\sqrt{(1-u^2)^2+(2\zeta u)^2}}\quad\text{with }u=\frac\omega{\omega_1}.\]
+The hum is gone. With $\zeta=0.1$ the filter keeps 99.9\% of a wave of 10~Hz and 91\% at 40~Hz. A smaller $\zeta$ spares the neighbors better, but then the filter itself rings longer, like $e^{-\zeta\omega_1t}$.
+\end{example}
+
+\quickq{(a) Which harmonic is strongest in Example~\ref{ex:m83third} if the push is a triangle wave? (b)~A device shows the mean of the last $a$ seconds. Find $h$ and $|\hat h(\omega)|$. Which frequencies does it remove?}
+
+\section{Short against narrow}
+
+\keyidea{A pulse and its spectrum can't both be narrow. The product of their widths is at least $\frac12$.}
+
+Rule (c) shows it: make $f$ twice as fast, and $\hat f$ is twice as wide. To measure widths, treat $|f|^2$ and $|\hat f|^2$ like densities of mass. The center of $|f|^2$ is $\bar t=\int t|f|^2dt/\int|f|^2dt$, and the \term[width of a pulse]{width} $\Delta t$ with $(\Delta t)^2=\int(t-\bar t\,)^2|f|^2dt/\int|f|^2dt$ is the typical distance from there. In the same way $\Delta\omega$ comes from $|\hat f|^2$. For real $f$ its center is 0, and rules (d) and (h) give $(\Delta\omega)^2=\int f'^2dt/\int f^2dt$.
+
+\begin{theorem}{Uncertainty}\label{thm:m83unc}\index{uncertainty principle}
+If $f\ne0$ has finite energy, $\Delta t\cdot\Delta\omega\ge\frac12$. (A width may be infinite.) The two sides are equal only for $f(t)=Ce^{i\omega_1t}e^{-(t-t_0)^2/(2\sigma^2)}$.
+\end{theorem}
+
+Problem~24 proves it for well-behaved $f$ (the general case is in Volume~M33, Chapter~4). For $e^{-|t|}$ we find $\int f^2=\int f'^2=1$ and $\int t^2f^2=\frac12$, so the product is $\frac1{\sqrt2}\cdot1=0.707$.
+
+\begin{minipage}[c]{82mm}\setlength{\parskip}{0.6em}
+\textbf{A tone of 10~ms.} Cut a tone of the frequency $\nu_1$~Hz to the duration $\tau$. By rule (b), its spectrum is that of a box with $a=\frac\tau2$, moved to $\omega_1=2\pi\nu_1$. The first zeros of $\frac{2\sin a\omega}\omega$ are at $\omega=\pm\frac{2\pi}\tau$, so the peak reaches from $\nu_1-\frac1\tau$ to $\nu_1+\frac1\tau$. For 10~ms this is 100~Hz to each side. From the note A at 440~Hz to the next one, A sharp, it is only 26~Hz. So a clear pitch needs about $\frac1{26}$~s or more. Low notes lie closer together in Hz and need more time.
+\end{minipage}\hfill\begin{minipage}[c]{70mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=7.0cm,height=4.6cm,xmin=230,xmax=675,ymin=0,ymax=1.15,xtick={340,440,540},ytick={1},xlabel={Hz},ylabel={$|\hat f|/\tau$},samples=300,domain=240:640]
+\addplot[black!60,line width=0.8pt]{abs(x-440)<0.01?1:abs(sin(180*0.05*(x-440))/(pi*0.05*(x-440)))};
+\addplot[main]{abs(x-440)<0.01?1:abs(sin(180*0.01*(x-440))/(pi*0.01*(x-440)))};
+\node[font=\scriptsize,mbblue,anchor=west]at(axis cs:492,0.72){10 ms};\node[font=\scriptsize,anchor=east]at(axis cs:418,0.93){50 ms};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\projectstep{If you cut a song into pieces of the length $\tau$, you can tell notes apart that differ by about $\frac1\tau$~Hz.}
+
+\quickq{A laser pulse is to last only $10^{-14}$~s. About how wide is the band of frequencies (in Hz) that the laser must produce?}
+
+\lab{Take a wave apart}{\cmd{diff}, a list in \cmd{\{ \}}}
+
+One function does both jobs, because $c_n=\frac1T\hat f(n\omega_0)$ if $\hat f$ belongs to a single period. The script takes the square wave apart, checks a transform, and measures the widths of five pulses. \cmd{\{a, b\}} is a list of any things, and \cmd{P\{k\}} is number \cmd{k} of it. \cmd{diff(f)} gives the differences of neighbors. \cmd{sound} (Chapter~2) needs numbers between $-1$ and 1, so we play \cmd{0.2*v}.
+
+\labcode{labs/ch03_tones.m}
+\labout{labs/out/ch03_tones.txt}
+
+\begin{keepbox}{A numerical Fourier transform}
+\labcode{labs/ftnum.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Plot the sawtooth and play it with 1, 3 and 40 harmonics, then with \cmd{cos} in place of \cmd{sin}. What changes in the plot, and what in the sound? (b)~Find $c_n$ and the energy of the first five harmonics (and $c_0$) for \cmd{@(t) exp(sin(t))}. Why so few? (c)~Add the pulse $(1+t^2)e^{-t^2/2}$ to the list. Then try to get below 0.5 with a pulse of your own.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{31mm}L{118mm}@{}}\toprule
+Series & $f=\sum c_ne^{in\omega_0t}$, $\ c_n=\frac1T\int_0^Tf\,e^{-in\omega_0t}dt$; amplitudes $2|c_n|$\\
+Best and energy & $S_N$ is the best mean square approximation; $\sum|c_n|^2=\frac1T\int_0^T|f|^2dt$\\
+Decay & jump $\frac1n$, corner $\frac1{n^2}$; at a jump the middle, with 9\% overshoot beside it\\
+Transform & $\hat f(\omega)=\int f\,e^{-i\omega t}dt$, $\ f=\frac1{2\pi}\int\hat f\,e^{i\omega t}d\omega$; $\ f'\to i\omega\hat f$, $\ f*g\to\hat f\hat g$\\
+Systems & each frequency is multiplied by $H(i\omega)$: $\ H(in\omega_0)c_n$, $\ \hat y=H(i\omega)\hat x$\\
+Widths & $\Delta t\,\Delta\omega\ge\frac12$; a tone of the length $\tau$ fills about $\pm\frac1\tau$ Hz\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Find $\omega_0$ and all $c_n\ne0$ without integrals: \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $4\cos^23t$\item $\cos4t+\sin6t$\item $8\cos^3t$\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $f(x)=x$ on $[0,L]$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its sine series and its cosine series with the period $2L$.\item What do they give at $x=L$?\item You may use only ten terms. Which series do you take, and why?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item How fast do the $c_n$ of these waves with the period $2\pi$ fall: $e^t$ on $0<t<2\pi$, $\ |\sin t|^3$, $\ \cos^5t$?\item Find the $c_n$ of $f(t)=t^2$, $-\pi\le t\le\pi$, by using Theorem~\ref{thm:m83decay} twice.\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the transforms with the table and the rules: \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $e^{-3|t|}$\item 1 for $2<t<6$, else 0\item $e^{-2t^2}$\item $e^{-2t}\cos5t\;u(t)$\end{mbrow}
+\end{problem}
+\begin{problem}
+Which $f$ has the transform \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $\dfrac{e^{-2i\omega}}{3+i\omega}$\item $\dfrac{10}{25+\omega^2}$\item $\dfrac1{(1+i\omega)(2+i\omega)}$\item 1 for $|\omega|<4$, else 0\item $e^{-\omega^2}$\end{mbrow}
+\end{problem}
+\begin{problem}
+Take $f(t)=e^{-|t|}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\int_{-\infty}^\infty\frac{d\omega}{1+\omega^2}$ from the inverse formula at $t=0$.\item Find $\int_{-\infty}^\infty\frac{d\omega}{(1+\omega^2)^2}$ from the energy.\item Which share of the energy lies in $|\omega|<1$? (An antiderivative is $\frac12\bigl(\frac\omega{1+\omega^2}+\arctan\omega\bigr)$.)\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item With more terms, the overshoot at a jump gets as low as you like.\item A delay changes no $|c_n|$.\item If you take 20 harmonics in place of 10, you must calculate the first 10 again.\item If $f$ is real and even, so is $\hat f$.\item The transform of $f\cdot g$ is $\hat f\cdot\hat g$.\item A sound of 1~ms can hold only frequencies between 440 and 441~Hz.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+(A power supply.)\index{rectifier} A rectifier turns the voltage of the power line into $V_0|\sin\omega_1t|$ with $\omega_1=2\pi\cdot50$~s$^{-1}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that this is $V_0\Bigl(\dfrac2\pi-\dfrac4\pi\displaystyle\sum_{k=1}^\infty\dfrac{\cos2k\omega_1t}{4k^2-1}\Bigr)$.\item A filter with $H(s)=\frac1{1+sRC}$ follows. Which $RC$ brings the strongest harmonic down to 1\% of the mean value?\item How strong is the next harmonic then?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Half a motor.) A motor gets pulses of 24~V, 2{,}000 a second. Each lasts for the share $d$ of the period. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Put $t=0$ in the middle of a pulse and find all $c_n$.\item For $d=\frac14$, find the mean voltage and the amplitudes of the first four harmonics.\item For the current, the motor is a resistor of 2.0~$\Omega$ in a row with a coil of 5.0~mH. Find the mean current and its first harmonic. Why does the motor run smoothly?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Where to pluck.)\index{plucked string} A guitar string on $[0,L]$ is pulled aside by $h$ at the distance $p$ from the bridge at $x=0$. Its shape consists of two straight pieces. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Continue it as an odd function with the period $2L$. Its slope has two jumps in a period. Use Theorem~\ref{thm:m83decay} twice to show that $b_n=\dfrac{2hL^2}{\pi^2n^2p(L-p)}\sin\dfrac{n\pi p}L$.\item Which harmonics are missing for $p=\frac L5$?\item The string pulls the bridge with a force proportional to its slope there, so harmonic $n$ counts like $nb_n$. Compare the first five for $p=\frac L5$ and for $p=\frac L{20}$. Which sounds brighter?\end{mbrow}
+\end{problem}
+\begin{problem}
+(New tones.)\index{distortion} A cheap loudspeaker makes $y=x+0.1x^2$ from the input $x$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the amplitudes in $y$ for $x=\cos\omega t$. Which share of the energy (without the constant) isn't at $\omega$?\item Now $x=\cos\omega_1t+\cos\omega_2t$ with 400 and 500~Hz. List all frequencies in $y$ and their amplitudes.\item Why can no linear system do this? How would you test an amplifier for it?\end{mbrow}
+\end{problem}
+\begin{problem}
+(A smooth curve can lie.)\index{moving average} A weather service shows, for each moment, the mean temperature from 3.5~days before to 3.5~days after. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item By which factor is a wave with a period of $P$ days multiplied?\item Find it for $P=1$, 5, 10 and 365.\item One factor is negative. What do you see in the published curve?\end{mbrow}
+\end{problem}
+\begin{problem}
+A microphone stands on a table. It gets a voice directly and, 1.0~ms later, 0.8 times as strong from the table: $y(t)=x(t)+0.8\,x(t-\tau)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $H(i\omega)$ and $|H(i\omega)|^2$.\item Which frequencies come out strongest, which weakest? By how many decibels do they differ?\item What changes if the microphone lies \emph{on} the table?\end{mbrow}
+\end{problem}
+\begin{problem}
+In a heart signal from the USA the hum has 60~Hz. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which $\zeta$ in Example~\ref{ex:m83hum} keeps exactly 90\% of a wave of 55~Hz?\item After how long has the ringing of this filter fallen to 1\%?\item The hum isn't a pure sine. What else must you remove? Why do you see no such trouble below 60~Hz?\end{mbrow}
+\end{problem}
+\begin{problem}
+A spark sends the current $I_0e^{-t/\tau}u(t)$ with $\tau=50$~$\mu$s through a cable. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Below which frequency in Hz lie 90\% of the energy?\item The pulse goes through a filter $H(s)=\frac1{1+s\tau}$. Find the output with a rule of Section~3.5.\item Which share of the energy gets through?\end{mbrow}
+\end{problem}
+\begin{problem}
+(The shortest flash.)\index{laser pulse} A laser pulse is $f(t)=e^{-t^2/(2\sigma^2)}\cos\omega_1t$ with a large $\omega_1$. Its duration $\tau$ is the time during which the square of the envelope is above half of its maximum. In the same way the bandwidth $B$ in Hz belongs to the peak of $|\hat f|^2$ at $\omega_1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\tau B=\frac{2\ln2}\pi\approx0.44$.\item Find $B$ for $\tau=100$~fs $=10^{-13}$~s.\item The light has the wavelength $\lambda=800$~nm. How many nanometers wide is the band? ($\nu=\frac c\lambda$ with $c=3.00\cdot10^8$~m/s.)\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A body with $y''+0.2y'+16y=f(t)$ is pushed with $\omega_0=1$, once by the square wave and once by the sawtooth of the table in Section~3.1. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the amplitudes of the first six harmonics of $y$ in both cases. Why does the weaker push shake the body more?\item Add 50 harmonics and find the largest $|y|$. Check one case with \cmd{ode45}. How long must you wait?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Ben differentiates the sawtooth series term by term. The slope of the sawtooth is $-\frac12$, so he writes $\cos t+\cos2t+\cos3t+\cdots=-\frac12$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Test this at $t=0$ and at $t=\pi$.\item What did he forget? Use Theorem~\ref{thm:m83decay} to say which ``function'' has this series.\item Do the same with the triangle wave. Why does it work there?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Give 20 harmonics the strengths $1,\frac12,\ldots,\frac1{20}$, once all as sines, once all as cosines, once with random phases. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Plot them and compare the largest values and the energies.\item Play them with 196~Hz. What does your ear say about phases?\item A loudspeaker keeps all $|c_n|$, but is it still possible that a short click sounds different? Think of rule (a).\end{mbrow}
+\end{problem}
+\begin{problem}
+Lea has recorded 10~ms of a clean tone and says it has $440.2\pm0.5$~Hz. ``Impossible'', says Tom, ``10~ms can't give you better than 100~Hz.'' \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What is each of them talking about? Under which condition is Lea right?\item Two tones of 440 and 470~Hz sound together for 10~ms. Can she still do it? And in 100~ms?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(The slope controls the size.)\index{Wirtinger's inequality} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $f$ have the period $2\pi$ and the mean 0, and let it be continuous and piecewise smooth. Show that $\int_0^{2\pi}|f|^2dt\le\int_0^{2\pi}|f'|^2dt$. When are the two equal?\item Let $f$ be real, continuous and piecewise smooth on $[0,L]$ with $f(0)=f(L)=0$. Show that $\int_0^Lf^2dx\le\frac{L^2}{\pi^2}\int_0^Lf'^2dx$.\item A column with pinned ends bends by $y(x)$. The bending stores the energy $\frac12EI\int_0^Ly''^2dx$, and the load $P$ gives $\frac12P\int_0^Ly'^2dx$. Show that for $P<\pi^2\frac{EI}{L^2}$ the load never gives enough. (Chapter~5 meets this load again.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How high is the overshoot?)\index{Gibbs phenomenon!height} Let $S(t)=\frac4\pi\sum_{k=1}^N\frac{\sin(2k-1)t}{2k-1}$ be the square wave with $N$ sines. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $S'(t)=\frac{2\sin2Nt}{\pi\sin t}$ for $0<t<\pi$. (Multiply by $2\sin t$.)\item Where is the first peak to the right of 0?\item Show that its height goes to $\frac2\pi\int_0^\pi\frac{\sin u}u\,du$ for $N\to\infty$. (Read $S\bigl(\frac\pi{2N}\bigr)$ as a Riemann sum.)\item Find this number with a series to three decimals.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(One sum, two ways.)\index{Poisson summation formula} Let $f$ be continuous and piecewise smooth, and let $|f(t)|$, $|f'(t)|$ and $|\hat f(\omega)|$ all be at most $\frac C{1+x^2}$ at $x=t$ or $x=\omega$. Then $g(t)=\sum_{k=-\infty}^\infty f(t+kT)$ is continuous and piecewise smooth. You may exchange sums and integrals. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $g$ has the coefficients $c_n=\frac1T\hat f(n\omega_0)$ with $\omega_0=\frac{2\pi}T$.\item Conclude that $\sum_kf(kT)=\frac1T\sum_n\hat f(n\omega_0)$.\item Use $e^{-a|t|}$ to find $\sum_{n=-\infty}^\infty\frac1{a^2+n^2}$.\item Show that $\sum_ke^{-\pi xk^2}=\frac1{\sqrt x}\sum_ne^{-\pi n^2/x}$ for $x>0$. How many terms do you need on each side for $x=0.01$ and three digits?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Why the product is at least $\frac12$.) Let $f$ be real and continuously differentiable. Let $f$, $tf$ and $f'$ be square integrable and $f$, $f'$ absolutely integrable, with $\bar t=0$ and $\int f^2dt=1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $(\Delta\omega)^2=\int f'^2dt$.\item Show that $\int t\,f\,f'\,dt=-\frac12$. (There are $a_j\to-\infty$ and $b_j\to\infty$ with $a_jf(a_j)^2\to0$ and $b_jf(b_j)^2\to0$. Why?)\item For real $\lambda$, multiply out $\int(tf+\lambda f')^2dt\ge0$ and conclude that $\Delta t\,\Delta\omega\ge\frac12$.\item For which $f$ is it equal to $\frac12$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A hard integral from two boxes.) Let $b=1$ for $|t|<1$ and 0 elsewhere. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $b*b$ and its transform.\item Use the inverse formula and equal energy to find $\int_{-\infty}^\infty\frac{\sin x}xdx$ (as a limit of $\int_{-R}^R$), $\int_{-\infty}^\infty\bigl(\frac{\sin x}x\bigr)^2dx$ and $\int_{-\infty}^\infty\bigl(\frac{\sin x}x\bigr)^4dx$.\item Find $\int_{-\infty}^\infty\bigl(\frac{\sin x}x\bigr)^3dx$ from $\int(b*b)\,b\,dt$. You may use that equal energy also holds for products: $\int fg\,dt=\frac1{2\pi}\int\hat f\,\overline{\hat g}\,d\omega$ for real $f,g$.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

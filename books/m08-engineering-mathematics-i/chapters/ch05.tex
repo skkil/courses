@@ -1,0 +1,312 @@
+\chapter{Boundary Value Problems and Series Solutions}
+\chaptermark{Boundary value problems and series solutions}
+
+\begin{opening}
+At what load does a slender column suddenly bend?
+\end{opening}
+
+\bigpicture
+
+Stand a steel rod, 1~m long and 20~mm thick, between two hinges and press on it from above. Up to 15.5~kN, the weight of a car, it stays straight. Then it suddenly gives way to the side. No starting value decides this. What decides it is a condition at \emph{each end}. Such a \emph{boundary value problem} can have one solution, none, or endlessly many, and the loads at which a bent shape becomes possible are \emph{eigenvalues}, as in Volume~M5, Chapter~3. The shapes are the eigenvectors.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,yscale=0.68]
+\tikzset{pin/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=1.7mm},load/.style={-{Latex[length=2.2mm]},line width=1pt}}
+\newcommand{\ground}[1]{\fill[black!25](#1-0.55,-0.14)rectangle(#1+0.55,0);\draw(#1-0.55,0)--(#1+0.55,0);}
+% pinned 1
+\begin{scope}\draw[helper](0,0)--(0,3.6);\draw[main,line width=1.5pt]plot[domain=0:3.6,samples=40]({0.42*sin(50*\x)},{\x});\node[pin]at(0,0){};\node[pin]at(0,3.6){};\draw[load](0,4.3)--(0,3.75);\node[anchor=north,align=center]at(0,-0.25){hinges at both ends\\15.5 kN};\end{scope}
+\begin{scope}[xshift=3.7cm]\draw[helper](0,0)--(0,3.6);\draw[main,line width=1.5pt]plot[domain=0:3.6,samples=60]({0.32*sin(100*\x)},{\x});\node[pin]at(0,0){};\node[pin]at(0,3.6){};\node[dot,fill=black]at(0,1.8){};\draw[load](0,4.3)--(0,3.75);\node[anchor=north,align=center]at(0,-0.25){also held in the middle\\62 kN};\end{scope}
+\begin{scope}[xshift=7.5cm]\ground{0}\draw[helper](0,0)--(0,3.6);\draw[main,line width=1.5pt]plot[domain=0:3.6,samples=40]({0.75*(1-cos(25*\x))},{\x});\draw[load](0.75,4.3)--(0.75,3.75);\node[anchor=north,align=center]at(0,-0.25){clamped foot, free top\\3.9 kN};\end{scope}
+\begin{scope}[xshift=11.3cm]\ground{0}\draw[helper](0,0)--(0,4.2);\draw[main,line width=1.5pt]plot[smooth]coordinates{(0.75,4.2)(0.646,3.78)(0.542,3.36)(0.44,2.94)(0.341,2.52)(0.249,2.1)(0.167,1.68)(0.098,1.26)(0.044,0.84)(0.011,0.42)(0,0)};\node[anchor=north,align=center]at(0,-0.25){8.0 m tall, no load\\but its own weight};\end{scope}
+\end{tikzpicture}
+\caption{A steel rod 20~mm thick just gives way. The first three are 1~m long.}\label{fig:m85col}
+\end{figure}
+
+The last rod in Figure~\ref{fig:m85col} carries more and more of its own weight the farther down you go, and sines no longer solve its equation. Then you let the equation itself produce its solution, as a power series. Functions that are born this way, like the Bessel functions, are as good as a sine.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7.5\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{6mm plus 2mm}{2.2mm}\tcbset{mbframe/.append style={before skip=3.5mm,after skip=3.5mm,top=2.2mm,bottom=2.2mm}}
+\section{Conditions at both ends}
+
+\keyidea{Two starting values always give one solution. Two end conditions give one, or none, or endlessly many, and the same problem with zeros on the right tells you which.}
+
+Take $y''+y=0$ with $y(0)=0$ and ask for $y(L)=1$. All solutions with $y(0)=0$ are $C\sin x$, and only the slope $C$ at the start is free. For $L=\frac\pi2$ the shot with $C=1$ hits the target. For $L=\pi$ every shot lands at 0. So $y(\pi)=1$ has no solution, and $y(\pi)=0$ has all of them.
+
+\begin{minipage}[c]{101mm}\setlength{\parskip}{0.6em}
+A \term{boundary value problem} on $[0,L]$ has one condition at each end:
+\begin{equation}\label{eq:m85bvp}
+y''+p(x)y'+q(x)y=g(x),\quad y(0)=a,\quad y(L)=b,
+\end{equation}
+or with $y'$ in place of $y$ at an end. It is \emph{homogeneous} if $g$, $a$ and $b$ are 0. Then $y=0$ is always a solution.
+\end{minipage}\hfill\begin{minipage}[c]{50mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=middle,axis y line=left,width=5.9cm,height=3.9cm,xmin=0,xmax=3.75,ymin=-1.25,ymax=1.75,xtick={1.5708,3.14159},xticklabels={$\frac\pi2$,$\pi$},x tick label style={anchor=north west,fill=white,inner sep=1pt,yshift=-1pt},ytick={-1,1},domain=0:3.14159,samples=60]
+\addplot[black!55,line width=0.8pt]{0.5*sin(57.2958*x)};\addplot[black!55,line width=0.8pt]{-0.9*sin(57.2958*x)};\addplot[black!55,line width=0.8pt]{1.45*sin(57.2958*x)};
+\addplot[main,line width=1.3pt]{sin(57.2958*x)};
+\node[dot]at(axis cs:1.5708,1){};\node[dot]at(axis cs:3.14159,0){};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{theorem}{One, or none or endlessly many}\label{thm:m85alt}\index{boundary value problem!number of solutions}
+\begin{parts}
+\item Let $p,q,g$ be continuous on $[0,L]$. If the homogeneous problem has only the solution $y=0$, then (\ref{eq:m85bvp}) has exactly one solution for all $g,a,b$. Otherwise it has none or endlessly many, depending on $g,a,b$.
+\item Let $\varphi\ne0$ satisfy $\varphi''+q\varphi=0$ and $\varphi(0)=\varphi(L)=0$. Then $y''+qy=g$ with $y(0)=y(L)=0$ has a solution exactly if $\int_0^Lg\,\varphi\,dx=0$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) All solutions of the equation are $y_p+C_1y_1+C_2y_2$ (Volume~M7, Chapter~3). The end conditions are two linear equations for $C_1,C_2$, and $g,a,b$ appear only on their right sides. For a square system there are just these two cases (Volume~M5, Chapter~1).
+
+(b) Let $y$ be any solution of $y''+qy=g$ with $y(0)=0$. Since $\varphi''=-q\varphi$,
+\[\int_0^Lg\varphi\,dx=\int_0^L(y''\varphi-y\varphi'')\,dx=\bigl[y'\varphi-y\varphi'\bigr]_0^L=-y(L)\,\varphi'(L).\]
+Here $\varphi'(L)\ne0$, because $\varphi(L)=\varphi'(L)=0$ would make $\varphi$ zero everywhere. So the integral is 0 exactly if $y(L)=0$.
+\end{proof}
+
+For example, $y''+\pi^2y=g$ with $y(0)=y(1)=0$ is solvable exactly if $\int_0^1g\sin\pi x\,dx=0$. This is the rule for matrices again: for a symmetric $A$, $A\vc x=\vc b$ is solvable exactly if $\vc b$ is perpendicular to the null space.\enlargethispage{2\baselineskip}
+
+\quickq{One solution on $[0,1]$, none, or endlessly many? (a)~$y''=0$, $y'(0)=2$, $y'(1)=5$. (b)~$y''=0$, $y(0)=2$, $y'(1)=5$. (c)~$y''-9y=0$, $y(0)=y(1)=4$.}
+
+\renewcommand{\Needspace}[1]{\mbneed{5\baselineskip}}
+\section{Eigenvalues of a rod, and the column}
+
+\keyidea{$-y''=\lambda y$ with zero conditions at both ends has nonzero solutions only for certain $\lambda$. They are the sines or cosines that fit between the ends, and they are orthogonal.}
+
+Such a $\lambda$ is an \term[eigenvalue!of a boundary value problem]{eigenvalue}, and its nonzero solutions are its \term[eigenfunction]{eigenfunctions}.
+
+\begin{theorem}{Eigenvalues of a uniform rod, and orthogonality}\label{thm:m85eig}\index{eigenfunction!orthogonality}\index{Sturm-Liouville problem}
+\begin{parts}
+\item These are all eigenvalues of $-y''=\lambda y$ on $[0,L]$ and, up to a factor, all eigenfunctions:
+\begin{center}\renewcommand{\arraystretch}{1.3}\vspace{-1mm}
+\begin{tabular}{@{}llll@{}}
+fixed: $y(0)=y(L)=0$ & $\left(\frac{n\pi}L\right)^2$ & $\sin\frac{n\pi x}L$ & $n=1,2,3,\dots$\\
+free: $y'(0)=y'(L)=0$ & $\left(\frac{n\pi}L\right)^2$ & $\cos\frac{n\pi x}L$ & $n=0,1,2,\dots$\\
+mixed: $y(0)=y'(L)=0$ & $\left(\frac{(n-1/2)\pi}L\right)^2$ & $\sin\frac{(n-1/2)\pi x}L$ & $n=1,2,3,\dots$
+\end{tabular}\vspace{-1mm}
+\end{center}
+\item Let $y_1,y_2$ solve $(p\,y')'+\lambda\,w\,y=0$ for two different $\lambda_1,\lambda_2$, with $p,p',w$ continuous. If $p\,(y_1'y_2-y_1y_2')$ is 0 at both ends, then $\int_0^Lw\,y_1y_2\,dx=0$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(b) Multiply the equation of $y_1$ by $y_2$, that of $y_2$ by $y_1$, subtract, and integrate by parts. The terms $py_1'y_2'$ cancel:
+\[(\lambda_1-\lambda_2)\int_0^Lw\,y_1y_2\,dx=\int_0^L\bigl((py_2')'y_1-(py_1')'y_2\bigr)dx=\bigl[p\,(y_2'y_1-y_1'y_2)\bigr]_0^L=0.\]
+(a) If a complex $\lambda\ne\overline\lambda$ had the eigenfunction $y$, then $\overline\lambda$ would have $\overline y$, and (b) would give $\int|y|^2dx=0$. So $\lambda$ is real, and $\lambda\int y^2dx=-\int y''y\,dx=\int y'^2dx\ge0$, because $y'y=0$ at the ends. For $\lambda=0$ this forces a constant $y$, which only two free ends allow. For $\lambda=k^2$ with $k>0$ we have $y=A\cos kx+B\sin kx$. The condition at 0 removes one of the two, and the one at $L$ says $\sin kL=0$ or, in the mixed case, $\cos kL=0$.
+\end{proof}
+
+If you join the ends to a ring, $y(0)=y(L)$ and $y'(0)=y'(L)$, you get $\left(\frac{2\pi n}L\right)^2$ with cosine \emph{and} sine, the Fourier series of Chapter~3. As there, every reasonable function is a sum of the eigenfunctions, also with other ends and with $p$ and $w$ (not proved here, see Volume~M22, Chapter~6).
+
+\textbf{The column.}\index{column}\index{buckling} A rod resists bending with the moment $EI\,y''$. $E$ is the stiffness of the material, and $I$ belongs to the cross section: $\frac{\pi d^4}{64}$ for a round one, $\frac{bh^3}{12}$ for a rectangle that bends in the direction of $h$. A load $P$ acts along the line through the two hinges. Where the column is $y$ to the side, it has the lever arm $y$, so
+$EI\,y''=-P\,y$ with $y(0)=y(L)=0$. This is our problem with $\lambda=\frac P{EI}$. For small loads only $y=0$ solves it. At $\lambda_1=\frac{\pi^2}{L^2}$ the shape $\sin\frac{\pi x}L$ becomes possible, so the \term{critical load} is $P_1=\frac{\pi^2EI}{L^2}$. For the steel rod $E=200$~GPa, $EI=1{,}571$~N\,m$^2$ and $P_1=15.5$~kN. Twice the length leaves a quarter of it. The next shape, $\sin\frac{2\pi x}L$ with $4P_1$, appears only if you hold the middle. (The equation is for small bends. It can't say \emph{how far} the rod bends, since every multiple of a solution is one.)
+
+For other ends use the tilt $\theta=y'$. Let the cross section at $x$ carry the load $N(x)$. When you go down by $dx$, the column moves sideways by $\theta\,dx$, and the moment $EI\,\theta'$ changes by $-N\theta\,dx$. So
+\begin{equation}\label{eq:m85col}
+EI\,\theta''=-N(x)\,\theta,
+\end{equation}
+if nothing pushes the column sideways. A clamped end can't tilt, so $\theta=0$. At a hinge or a free end nothing bends the rod, so $\theta'=0$. A clamped foot with a free top is the mixed case: $\frac{\pi^2EI}{4L^2}$, a quarter of $P_1$.
+
+\quickq{A tube has twice the $I$ of our rod and also $E=200$~GPa and $L=1$~m. Which load can it carry with a clamped foot and a free top?}
+
+\section{Power series: the column's own weight}
+
+\keyidea{Put $y=\sum c_nx^n$ into the equation. Comparing the coefficients gives a rule that produces all $c_n$ from $c_0=y(0)$ and $c_1=y'(0)$.}
+
+$x_0$ is an \term{ordinary point} of $y''+p(x)y'+q(x)y=0$ if $p$ and $q$ are sums of power series in $x-x_0$ with a positive radius. Otherwise it is a \term{singular point}.
+
+\begin{theorem}{Series solutions}\label{thm:m85ser}\index{power series!solution of a differential equation}
+If the series of $p$ and $q$ converge for $|x-x_0|<R$, then for all $c_0,c_1$ exactly one series $y=\sum c_n(x-x_0)^n$ solves the equation, and it converges at least for $|x-x_0|<R$. If $p$ and $q$ are fractions of polynomials in lowest terms, $R$ is the distance from $x_0$ to the nearest zero of a denominator, \emph{complex} zeros included.
+\end{theorem}
+
+The convergence isn't proved here (Volume~M30, Chapter~4). But you see why the $c_n$ exist: $x^n$ has the coefficient $(n+2)(n+1)c_{n+2}$ in $y''$ and only $c_0,\dots,c_{n+1}$ in $py'+qy$. So each $c_{n+2}$ follows from earlier ones, by a rule that is called the \term{recurrence}. The solutions with $(c_0,c_1)=(1,0)$ and $(0,1)$ are a basis.
+
+\begin{example}{How tall can a rod be before its own weight bends it?}\label{ex:m85tall}\index{column!under its own weight}
+Measure $x$ from the free top downward. With the weight $w$ per meter the rod carries $N=wx$ at $x$. So by (\ref{eq:m85col}) $\theta''+\frac w{EI}\,x\,\theta=0$, with $\theta'(0)=0$ at the top and $\theta(L)=0$ at the foot. With $s=\left(\frac w{EI}\right)^{1/3}x$ this is $\theta''+s\,\theta=0$. Put in $\theta=\sum c_ns^n$, and write both sums with the \emph{same} power $s^n$ before you compare:
+\[\theta''=\sum_{n=0}^\infty(n+2)(n+1)\,c_{n+2}\,s^n,\quad s\,\theta=\sum_{n=1}^\infty c_{n-1}\,s^n,\qquad\text{so}\quad c_2=0,\quad c_{n+2}=\frac{-c_{n-1}}{(n+2)(n+1)}.\]
+The free top has $c_1=0$. With $c_0=1$ only every third coefficient remains:
+\[\theta=1-\frac{s^3}{2\cdot3}+\frac{s^6}{2\cdot3\cdot5\cdot6}-\cdots=1-\frac{s^3}6+\frac{s^6}{180}-\frac{s^9}{12{,}960}+\cdots\]
+The foot must be a zero. The first one is $s=1.986$ with $s^3=7.837$, so the greatest length is $L=\left(7.837\,\frac{EI}w\right)^{1/3}$. Our steel rod weighs 24.2~N/m, and $L=8.0$~m. For twice the thickness $EI$ has the factor 16 and $w$ the factor 4, and $L$ grows only by $4^{1/3}\approx1.6$.
+\end{example}
+
+Alfred Greenhill solved this problem in 1881. The equation $y''=xy$, ours with $x=-s$, is \term{Airy's equation}. To the left of 0 its solutions swing, to the right they grow or die out (Problem~17).
+
+\quickq{Find the recurrence for $(x^2+9)y''+y=0$ around 0. How far do the series converge at least?}
+
+\section{Singular points and the method of Frobenius}
+
+\keyidea{If $p$ is at most as bad as $\frac1x$ and $q$ as $\frac1{x^2}$, look for $x^r$ times a power series. A quadratic equation gives the two exponents $r$.}
+
+The model is the \term{Euler-Cauchy equation} $x^2y''+p_0xy'+q_0y=0$ with constants $p_0,q_0$. Here $y=x^r$ gives $r(r-1)+p_0r+q_0=0$. Many equations look like it near 0:
+
+\begin{theorem}{Frobenius}\label{thm:m85frob}\index{Frobenius method}
+Let 0 be a \term{regular singular point} of $y''+p(x)y'+q(x)y=0$. That is, 0 is singular, but $x\,p(x)=p_0+p_1x+\cdots$ and $x^2q(x)=q_0+q_1x+\cdots$ are power series, with radius at least $R>0$. Let its \term{exponent equation} $r(r-1)+p_0r+q_0=0$ have real roots $r_1\ge r_2$. Then for $0<x<R$ there is a basis $y_1,y_2$ with $y_1=x^{r_1}\sum_{n=0}^\infty c_nx^n$, $c_0=1$, and
+\begin{center}\renewcommand{\arraystretch}{1.15}\vspace{-1mm}
+\begin{tabular}{@{}ll@{}}
+$r_1-r_2$ not a whole number: & $y_2=x^{r_2}\sum_{n=0}^\infty b_nx^n$, $\ b_0=1$\\
+$r_1=r_2$: & $y_2=y_1\ln x+x^{r_1}\sum_{n=1}^\infty b_nx^n$\\
+$r_1-r_2=1,2,3,\dots$: & $y_2=C\,y_1\ln x+x^{r_2}\sum_{n=0}^\infty b_nx^n$, $\ b_0=1$, perhaps $C=0$
+\end{tabular}\vspace{-1mm}
+\end{center}
+\end{theorem}
+
+\emph{Why these cases.} Write $F(r)=r(r-1)+p_0r+q_0$ and put $x^r\sum c_nx^n$ into $x^2y''+x(xp)y'+(x^2q)y=0$. The lowest power gives $F(r)\,c_0=0$, and $x^{r+n}$ gives $F(r+n)\,c_n$ as a combination of $c_0,\dots,c_{n-1}$. For the larger root $F(r_1+n)$ is never 0, so all $c_n$ follow. For the smaller one the division can fail at $r_2+n=r_1$, and then a logarithm helps out, like the factor $t$ at a double root in Volume~M7. (Problem~22 finds one. For the convergence see again Volume~M30, Chapter~4.)
+
+\begin{example}{A swinging chain}\label{ex:m85chain}\index{chain, hanging}
+Turn the column upside down: a chain of the length $L$, with $\mu$ kilograms per meter, hangs from a hook and swings with $y(x)\cos\omega t$, where $x$ is the height above its free end. Which rhythms are possible?
+
+At $x$ the weight below pulls the chain tight with $\mu gx$. The sideways parts of the pulls at both ends of a short piece give its mass times its acceleration: $(\mu gx\,y')'=-\mu\omega^2y$, so
+\[x\,y''+y'+\lambda y=0,\qquad\lambda=\tfrac{\omega^2}g.\]
+Here $xp=1$ and $x^2q=\lambda x$, so $r^2=0$, a double root. The power $x^{n-1}$ gives $n(n-1)c_n+nc_n+\lambda c_{n-1}=0$, or $n^2c_n=-\lambda c_{n-1}$, and
+\[y_1=1-\lambda x+\frac{(\lambda x)^2}{(2!)^2}-\frac{(\lambda x)^3}{(3!)^2}+\cdots=\sum_{n=0}^\infty\frac{(-\lambda x)^n}{(n!)^2}.\]
+The solutions with $\ln x$ are infinite at the free end. The hook must be a zero of $y_1$: $\lambda L=1.446$, 7.618, 18.72, $\dots$ For $L=1.00$~m the periods $\frac{2\pi}{\sqrt{\lambda g}}$ are 1.67, 0.73, 0.46~s, $\dots$
+\end{example}
+
+\quickq{Find the exponents at 0 of (a)~$2xy''+y'+y=0$ and (b)~$x^2y''-xy'+(1+x)y=0$. Which one has solutions with a logarithm?}
+
+\section{Equations that define functions}
+
+\keyidea{Some equations come up so often that their solutions have names. Circles lead to Bessel functions, balls to Legendre polynomials.}
+
+\begin{minipage}[c]{85mm}\setlength{\parskip}{0.6em}
+\term{Bessel's equation} is $x^2y''+xy'+(x^2-\nu^2)y=0$ with $\nu\ge0$. For $\nu=0$ the exponent is 0 twice, $c_1=0$ and $n^2c_n=-c_{n-2}$. The solution with $y(0)=1$ is the \term{Bessel function}
+\begin{equation}\label{eq:m85j0}
+\begin{aligned}
+J_0(x)&=1-\frac{x^2}{2^2}+\frac{x^4}{2^2\cdot4^2}-\cdots\\&=\sum_{k=0}^\infty\frac{(-1)^k}{(k!)^2}\left(\frac x2\right)^{2k}.
+\end{aligned}
+\end{equation}
+\end{minipage}\hfill\begin{minipage}[c]{67mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=6.7cm,height=4.6cm,xmin=0,xmax=13.2,ymin=-0.72,ymax=1.15,xtick={5,10},ytick={-0.5,0,0.5,1},xlabel={$x$},ylabel={}]
+\addplot[helper,domain=1.2:12.4,samples=60]{sqrt(0.63662/x)};\addplot[helper,domain=1.5:12.4,samples=60]{-sqrt(0.63662/x)};
+\draw[black!75,line width=0.4pt](axis cs:0,0)--(axis cs:13.2,0);
+\addplot[main,line width=1.3pt,smooth]coordinates{(0.00,1.0000)(0.20,0.9900)(0.40,0.9604)(0.60,0.9120)(0.80,0.8463)(1.00,0.7652)(1.20,0.6711)(1.40,0.5669)(1.60,0.4554)(1.80,0.3400)(2.00,0.2239)(2.20,0.1104)(2.40,0.0025)(2.60,-0.0968)(2.80,-0.1850)(3.00,-0.2601)(3.20,-0.3202)(3.40,-0.3643)(3.60,-0.3918)(3.80,-0.4026)(4.00,-0.3971)(4.20,-0.3766)(4.40,-0.3423)(4.60,-0.2961)(4.80,-0.2404)(5.00,-0.1776)(5.20,-0.1103)(5.40,-0.0412)(5.60,0.0270)(5.80,0.0917)(6.00,0.1506)(6.20,0.2017)(6.40,0.2433)(6.60,0.2740)(6.80,0.2931)(7.00,0.3001)(7.20,0.2951)(7.40,0.2786)(7.60,0.2516)(7.80,0.2154)(8.00,0.1717)(8.20,0.1222)(8.40,0.0692)(8.60,0.0146)(8.80,-0.0392)(9.00,-0.0903)(9.20,-0.1367)(9.40,-0.1768)(9.60,-0.2090)(9.80,-0.2323)(10.00,-0.2459)(10.20,-0.2496)(10.40,-0.2434)(10.60,-0.2276)(10.80,-0.2032)(11.00,-0.1712)(11.20,-0.1330)(11.40,-0.0902)(11.60,-0.0446)(11.80,0.0020)(12.00,0.0477)(12.20,0.0908)(12.40,0.1296)};
+\addplot[black!60,line width=0.9pt,smooth]coordinates{(0.00,0.0000)(0.20,0.0995)(0.40,0.1960)(0.60,0.2867)(0.80,0.3688)(1.00,0.4401)(1.20,0.4983)(1.40,0.5419)(1.60,0.5699)(1.80,0.5815)(2.00,0.5767)(2.20,0.5560)(2.40,0.5202)(2.60,0.4708)(2.80,0.4097)(3.00,0.3391)(3.20,0.2613)(3.40,0.1792)(3.60,0.0955)(3.80,0.0128)(4.00,-0.0660)(4.20,-0.1386)(4.40,-0.2028)(4.60,-0.2566)(4.80,-0.2985)(5.00,-0.3276)(5.20,-0.3432)(5.40,-0.3453)(5.60,-0.3343)(5.80,-0.3110)(6.00,-0.2767)(6.20,-0.2329)(6.40,-0.1816)(6.60,-0.1250)(6.80,-0.0652)(7.00,-0.0047)(7.20,0.0543)(7.40,0.1096)(7.60,0.1592)(7.80,0.2014)(8.00,0.2346)(8.20,0.2580)(8.40,0.2708)(8.60,0.2728)(8.80,0.2641)(9.00,0.2453)(9.20,0.2174)(9.40,0.1816)(9.60,0.1395)(9.80,0.0928)(10.00,0.0435)(10.20,-0.0066)(10.40,-0.0555)(10.60,-0.1012)(10.80,-0.1422)(11.00,-0.1768)(11.20,-0.2039)(11.40,-0.2225)(11.60,-0.2320)(11.80,-0.2323)(12.00,-0.2234)(12.20,-0.2060)(12.40,-0.1807)};
+\node[mbblue,font=\small,anchor=west]at(axis cs:0.7,1.0){$J_0$};\node[font=\small,black!70,anchor=west,fill=white,inner sep=1pt]at(axis cs:3.0,0.8){$J_1$};\draw[black!50](axis cs:3.0,0.75)--(axis cs:2.35,0.56);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+It converges for all $x$, by the ratio test. The chain has $y_1=J_0(2\sqrt{\lambda x})$. The zeros of $J_0$ are 2.4048, 5.5201, 8.6537, $\dots$, and their distances approach $\pi$ (Problem~25). For large $x$, $J_0(x)\approx\sqrt{\frac2{\pi x}}\cos\left(x-\frac\pi4\right)$ (not proved here, see Volume~M30, Chapter~4). For $\nu=m=1,2,\dots$ the exponent $m$ gives $J_m(x)=\sum_{k=0}^\infty\frac{(-1)^k}{k!\,(k+m)!}\left(\frac x2\right)^{2k+m}$. These are the shapes of a drum (Volume~M9, Chapter~2).
+
+\textbf{When a series stops.}\index{Legendre's equation}\index{Hermite's equation} Around a ball, with $x$ for the cosine of the angle from the north pole, you meet \emph{Legendre's equation} $(1-x^2)y''-2xy'+\lambda y=0$. The point 0 is ordinary, with
+\[c_{k+2}=\frac{k(k+1)-\lambda}{(k+2)(k+1)}\,c_k.\]
+For $\lambda=n(n+1)$ the factor is 0 at $k=n$, the series stops, and one solution is a polynomial of degree $n$. Scaled to $P_n(1)=1$ it is the \term{Legendre polynomial} $P_n$: 1, $x$, $\frac12(3x^2-1)$, $\frac12(5x^3-3x)$, and so on. For all other $\lambda$ no solution except 0 is finite at both poles $x=\pm1$ (not proved here). So finiteness selects the eigenvalues, as the ends of the rod did.
+
+All these equations have the form $(py')'+\lambda wy=0$, so Theorem~\ref{thm:m85eig}(b) gives their orthogonality. (Where $p=0$ at an end, finite $y$ and $y'$ are enough.) For $xy''+y'+\lambda xy=0$ with $y(1)=0$ and $y$ finite at 0 we have $p=w=x$. The eigenvalues are $j_n^2$ with the zeros $j_n$ of $J_0$, the eigenfunctions $J_0(j_nx)$, so $\int_0^1x\,J_0(j_mx)J_0(j_nx)\,dx=0$ for $m\ne n$. For Legendre $p=1-x^2$ and $w=1$, so $\int_{-1}^1P_mP_n\,dx=0$. For \emph{Hermite's equation} $y''-2xy'+\lambda y=0$ on the whole line $p=w=e^{-x^2}$ (Problem~21).
+
+\quickq{(a) Show with the recurrence that $\lambda=6$ gives a multiple of $\frac12(3x^2-1)$. (b) Use $J_0$ to find the slowest period of a chain of 2.5~m.}
+
+\section{The rod as a matrix}
+
+\keyidea{Cut the rod into $N$ short pieces, and $-y''$ becomes a symmetric matrix. Its eigenvalues are close to the true ones, with or without a formula.}
+
+Let $h=\frac LN$, and let $y_1,\dots,y_N$ be the values at the \emph{middles} $x_k=(k-\frac12)h$ of the pieces. By Taylor's theorem $-y''(x_k)\approx\frac1{h^2}(-y_{k-1}+2y_k-y_{k+1})$. For $k=1$ this needs $y_0$, just outside. The end 0 lies midway between $x_0$ and $x_1$. So a fixed end, $y(0)=0$, means $y_0=-y_1$, and the first row begins with $3,-1$. A free end, $y'(0)=0$, means $y_0=y_1$, and the row begins with $1,-1$. The last row is similar. So $-y''=\lambda y$ turns into $\frac1{h^2}A\vc y=\lambda\vc y$ with a symmetric $A$, which has $-1,2,-1$ in all other rows. The spectral theorem (Volume~M5, Chapter~5) then repeats Section~5.2: real eigenvalues, orthogonal eigenvectors. For the uniform rod the eigenvalues are too small by the share $\frac{(n\pi)^2}{12N^2}$ (Problem~23). With 200 pieces the first three are right to 0.02\%. Shapes with few pieces per wave are wrong.
+
+\quickq{You want the fifth eigenvalue of a rod with fixed ends to 0.1\%. How many pieces do you need?}
+
+\lab{A column in the computer}{\cmd{besselj}, \cmd{diag(v, 1)}}
+
+The function in the box solves $-y''=\lambda\,w(x)\,y$, so also (\ref{eq:m85col}). \cmd{diag(v, 1)} puts a list on the line just above the diagonal, \cmd{diag(D)} reads the diagonal, and \cmd{[V, D] = eig(A)} gives eigenvectors and eigenvalues. With $y_k=v_k/\!\sqrt{w_k}$ the matrix stays symmetric. \cmd{fzero(f, 2)} finds a zero of $f$ near 2.
+
+\labcode{labs/ch05_column.m}
+\labout{labs/out/ch05_column.txt}
+
+\begin{keepbox}{Eigenvalues for any load and any ends}
+\labcode{labs/rodmodes.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~A lamp on top of the pole weighs as much as the pole. Which number replaces 7.837, and how tall can the pole be now, compared with before? What if the lamp weighs a tenth? (b)~Let \cmd{[lam, Y, x] = rodmodes(1, @(x) x, [0 1], 3)}. Plot the three tilts, and print \cmd{Y'*diag(x)*Y}. Which theorem do you see? What do you get without \cmd{diag(x)}? (c)~Sum the series of $J_0$ at $x=10$, 20 and 30 with 200 terms, and print the largest term too. What goes wrong, and why?
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}L{29mm}L{124mm}@{}}\toprule
+Rod $-y''=\lambda y$ & fixed or free $\left(\frac{n\pi}L\right)^2$, mixed $\left(\frac{(n-1/2)\pi}L\right)^2$; orthogonal, with weight $w$ for $(py')'+\lambda wy=0$\\
+Column & $EI\theta''=-N\theta$; hinges $\frac{\pi^2EI}{L^2}$, clamped and free $\frac{\pi^2EI}{4L^2}$, own weight $L^3=7.837\frac{EI}w$\\
+Ordinary point & $\sum c_nx^n$ from $c_0,c_1$, converges up to the next singular point in $\mathbb C$\\
+Regular singular & $x^r\sum c_nx^n$ with $r(r-1)+p_0r+q_0=0$, perhaps a logarithm\\
+Named functions & $J_0=\sum\frac{(-1)^k}{(k!)^2}\left(\frac x2\right)^{2k}$, first zero 2.4048; $P_n$ for $\lambda=n(n+1)$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+One solution, none, or endlessly many? Find all there are. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $y''+4y=0$, $y(0)=0$, $y(\frac\pi4)=3$\item $y''+4y=0$, $y(0)=0$, $y(\frac\pi2)=1$\item $y''+4y=0$, $y(0)=1$, $y(\frac\pi2)=-1$\item $y''+4y=0$, $y'(0)=0$, $y'(1)=2$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find all eigenvalues and eigenfunctions of $-y''=\lambda y$ with \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $y'(0)=0$, $y(2)=0$\item $y(1)=0$, $y(4)=0$\item $y'(0)=0$, $y'(\pi)=0$.\end{mbrow}
+\end{problem}
+\begin{problem}
+For which of these $g$ does $y''+9y=g$ with $y(0)=y(\pi)=0$ have a solution? Where there is one, find all. \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $g=1$\item $g=\cos x$\item $g=\sin2x$\end{mbrow}
+\end{problem}
+\begin{problem}
+Solve $y''+xy'+y=0$, $y(0)=1$, $y'(0)=0$ with a power series. Find the recurrence, the first four nonzero terms, and the function.
+\end{problem}
+\begin{problem}
+How far do the series of the solutions around $x_0$ converge at least? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $(1+x^2)y''+y=0$, $x_0=2$\item $(x^2-2x+10)y''+xy'-y=0$, $x_0=0$\item $y''+(\sin x)y=0$, $x_0=5$\item $xy''+(\sin x)y=0$, $x_0=0$\end{mbrow}
+\end{problem}
+\begin{problem}
+Is 0 an ordinary, a regular singular or another singular point? For the regular singular ones find the exponents. What do they say about a logarithm? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $3xy''+y'-y=0$\item $x^3y''+y=0$\item $4x^2y''+(1+x)y=0$\item $x^2y''+xy'+(x^2-\frac14)y=0$\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If a boundary value problem has two solutions, it has endlessly many.\item $-y''=\lambda y$ with $y(0)=y(L)=0$ can have a negative eigenvalue if $L$ is small.\item A column with half the length carries four times the load.\item Theorem~\ref{thm:m85eig} says that $\int_0^1J_0(j_1x)J_0(j_2x)\,dx=0$.\item If $p$ and $q$ are polynomials, all solutions of $y''+py'+qy=0$ are power series that converge everywhere.\item $J_0$ has the period $2\pi$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A plastic ruler is 30~cm long, 30~mm wide and 2.0~mm thick, with $E=3.0$~GPa. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item You press it between your palms, which act as hinges. In which direction does it bend, and at which force?\item A friend holds the middle in place with two fingers. Find the force now.\item You clamp one end in a vise and press on the free end from above. What now?\item How large would the force in (a) be if the ruler could bend only in its wide direction?\end{mbrow}
+\end{problem}
+\begin{problem}
+No real column is straight. Suppose that the unloaded one has the shape $a\sin\frac{\pi x}L$, and let $y$ be the \emph{extra} displacement. Then $EIy''=-P\,(y+a\sin\frac{\pi x}L)$ with $y(0)=y(L)=0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $y=\frac{aP}{P_1-P}\sin\frac{\pi x}L$ for $P<P_1$.\item Loads of 10, 20, 30 and 35~kN push the middle of a column 1.0, 3.0, 9.0 and 21.0~mm to the side. (Invented data.) Show that $\frac yP$ against $y$ is a line, and find $P_1$ and $a$ from it, without breaking the column.\item What happens at $P=P_1$? Use Theorem~\ref{thm:m85alt}.\end{mbrow}
+\end{problem}
+\begin{problem}
+A shaft of the length $L$ lies in two bearings that act as hinges, and turns with the angular velocity $\omega$. If it is bent by $y(x)$, its own mass pulls it outward: $EI\,y''''=\mu\omega^2y$, with $\mu$ in kg/m and $y=y''=0$ at the ends. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\sin\frac{\pi x}L$ solves this at one speed, and find it.\item How many turns a minute are that for our steel rod ($L=1$~m, $EI=1{,}571$~N\,m$^2$, $\mu=2.47$~kg/m)?\item A load $P$ along the shaft adds the term $Py''$ on the left. How does the critical speed depend on $P$? What happens at $P_1$?\item A bridge inspector measures how fast a hinged steel strut vibrates (the same equation). It has 80\% of the frequency that it had without load. Which share of $P_1$ does it carry?\end{mbrow}
+\end{problem}
+\begin{problem}
+A copper bar of the length $L$ is wrapped so that no heat leaves through its side or ends. A heater and a cooler inside give it $h(x)$ watts per cubic meter ($h<0$ where it is cooled). In the steady state $\kappa T''=-h(x)$ and $T'(0)=T'(L)=0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item For which $h$ is there a solution, and how many? What does this mean?\item Let $h=h_0$ on the left half and $h=-h_0$ on the right one. Find the difference between the two ends for $h_0=2.0\cdot10^6$~W/m$^3$, $L=10$~cm, $\kappa=400$~W/(m\,K).\item How do you see (a) in the matrix $A$ of Section~5.6?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that a round rod of the thickness $d$ stands up to the height $L=\left(\frac{7.837\,E\,d^2}{16\,\rho g}\right)^{1/3}$.\item Which length can a stick of dry spaghetti have before it falls over? Take $d=1.9$~mm, $E=4.0$~GPa, $\rho=1{,}500$~kg/m$^3$.\item A tree has a trunk 0.50~m thick and is 30~m high. Take $E=10$~GPa and $\rho=900$~kg/m$^3$ and treat it as a rod. Which share of the largest height does it reach?\item How must the thickness grow with the height if this share is to stay the same?\end{mbrow}
+\end{problem}
+\begin{problem}
+Four ways to hold a column: we know hinges at both ends ($P_1$) and a clamped foot with a free top ($\frac14P_1$). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Now clamp both ends, so that they can neither move nor turn: $EIy''''+Py''=0$ with $y=y'=0$ at both ends. Show that $1-\cos\frac{2\pi x}L$ solves it for $P=4P_1$. (It is the smallest $P$.)\item With a clamped foot at 0 and a hinge at $L$, $y=y'=0$ at 0 and $y=y''=0$ at $L$. With $k^2=\frac P{EI}$ all solutions with $y(0)=y'(0)=0$ are $y=A(1-\cos kx)+B(kx-\sin kx)$. Show that $\tan kL=kL$.\item Find the smallest positive solution with Newton's method and the load as a multiple of $P_1$.\item Sketch the four shapes. Which is best, and which part of each looks like the hinged one?\end{mbrow}
+\end{problem}
+\begin{problem}
+In the steady state the density $\varphi$ of the neutrons in a block of nuclear fuel satisfies $\varphi''+\frac mx\varphi'+B^2\varphi=0$, with $\varphi=0$ at the surface and $\varphi>0$ inside. Here $m=0$ for a slab, 1 for a long cylinder and 2 for a ball, $x$ is the distance from the center, and $B$ depends on the fuel. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the exponents at 0 for $m=2$. Then show that $\varphi=\frac{\sin Bx}x$ is a solution. Which solution isn't allowed?\item Find the \emph{critical} thickness of the slab and the radii of cylinder and ball in terms of $B$.\item Calculate them for $B=8.0$~m$^{-1}$.\item What does it mean that only one size fits?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $P_3$ from the recurrence for Legendre's equation and $P_3(1)=1$.\item Check by integration that $P_1$ and $P_3$ are orthogonal on $[-1,1]$. Why is $\int_{-1}^1P_2P_3\,dx=0$ clear without a calculation?\item Write $x^3$ as a combination of $P_1$ and $P_3$.\item Which line $cx$ makes $\int_{-1}^1(x^3-cx)^2dx$ smallest? Use (c) and Volume~M5, Chapter~4.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A column with two hinges has a round cross section whose area varies as $A_0\,a(x)$ with $a(x)=1+c\left(\frac{6x(L-x)}{L^2}-1\right)$ and $0\le c<1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the volume doesn't depend on $c$, and that $I=I_0\,a^2$.\item Write $EI(x)y''=-Py$ in the form for \cmd{rodmodes}.\item Find $P_1$ for $c=0,0.1,\dots,0.9$ in multiples of the load for $c=0$. Which $c$ is best, and how much do you win?\item For which $c$ are the ends as thick as half the middle (in diameter)? Why does it make sense to take material away there?\end{mbrow}
+\end{problem}
+\begin{problem}
+Airy's equation $y''=xy$ on $x\ge0$ has growing solutions and one that dies out. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the recurrence, and the solutions $y_1$ with $(c_0,c_1)=(1,0)$ and $y_2$ with $(0,1)$ up to $x^6$ and $x^7$.\item Let $y(0)=1$ and $y(X)=0$. Show that $y'(0)=-\frac{y_1(X)}{y_2(X)}$.\item (Computer.) Calculate this for $X=2,3,4,5$ with 100 terms. Which value belongs to $X\to\infty$?\item Why would it be hard to find this solution with \cmd{ode45} from starting values?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) A student solves $y''+y=1$ with $y(0)=y(\pi)=0$ with the matrix of Section~5.6: \cmd{y = (eye(N) - A/h\^{}2)\textbackslash ones(N, 1)}. For $N=50$, 100, 200 the largest value is about 3{,}900, 15{,}500, 61{,}900. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Repeat this. What is true about the problem itself?\item Explain the numbers with the first eigenvalue of $\frac1{h^2}A$. Why do they grow like $N^2$?\item Now take \cmd{cos(x)} in place of \cmd{ones(N, 1)}. Why is the result harmless, although the problem again has the critical length? Which one of the endlessly many solutions does the computer return?\item Write a rule for your notes: how do you notice such a case?\end{mbrow}
+\end{problem}
+\begin{problem}
+$(1+x^2)y''+2xy'=0$ with $y(0)=0$, $y'(0)=1$ has the solution $\arctan x$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its series from the recurrence. Calculate the partial sums with 5, 10 and 20 terms at $x=0.9$ and at $x=1.2$.\item A friend says: ``The solution is smooth for all $x$, so the series must converge for all $x$.'' What is wrong, and where does the equation show the limit?\item How can you reach $y(2)$ with power series all the same? Give the center and the first two coefficients of the next series.\end{mbrow}
+\end{problem}
+\begin{problem}
+Two quick estimates for the tallest rod: Mia puts the whole weight $wL$ on the top, Ben puts it at half the height. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which number replaces 7.837 in each case?\item Explain without a calculation why Mia's rod must be too short. Can you say the same about Ben's?\item At which height should you put the whole weight to get the right answer?\item In which other problem did you replace a load that is spread out by a single one, and what was right then?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(When the series stops.)\index{Hermite polynomial} Take Hermite's equation $y''-2xy'+\lambda y=0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the recurrence, and show that a polynomial solution $\ne0$ exists exactly if $\lambda=2n$ with $n=0,1,2,\dots$, and that it has the degree $n$ and is unique up to a factor.\item Find these polynomials for $n=0,\dots,4$, scaled so that $x^n$ has the factor $2^n$. They are the \emph{Hermite polynomials} $H_n$.\item Prove that $\int_{-\infty}^\infty H_mH_n\,e^{-x^2}dx=0$ for $m\ne n$.\item Let $u=H_n(x)e^{-x^2/2}$. Show that $-u''+x^2u=(2n+1)u$. (This is a quantum mechanical spring, and $2n+1$ gives its energies.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Where the logarithm comes from.) For the chain equation $xy''+y'+y=0$ write $L[y]=xy''+y'+y$, and let $y(x,r)=x^r\sum_{n=0}^\infty c_n(r)x^n$ with $c_0=1$ and $(n+r)^2c_n(r)=-c_{n-1}(r)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $L[y(x,r)]=r^2x^{r-1}$.\item Differentiate by $r$, put $r=0$, and conclude that $y_2=\frac{\partial y}{\partial r}\big|_{r=0}$ is a second solution. (You may exchange the order of the derivatives and the sum.)\item Show that $y_2=y_1\ln x-2\sum_{n=1}^\infty\frac{(-1)^nH_n}{(n!)^2}x^n$ with $H_n=1+\frac12+\dots+\frac1n$.\item Check the terms up to $x^1$ by putting $y_2$ into the equation.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How good is the matrix?) Let $A$ be the matrix of Section~5.6 for two fixed ends, $L=1$, $h=\frac1N$, and $v_k=\sin\left(n\pi(k-\frac12)h\right)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $A\vc v=4\sin^2\left(\frac{n\pi h}2\right)\vc v$, the first and last row included. For which $n$ do you get all $N$ eigenvectors?\item Show that the relative error of $\frac1{h^2}A$ is about $-\frac{(n\pi h)^2}{12}$ for small $n\pi h$.\item Compare the largest eigenvalue with $(N\pi)^2$. What does this say about the upper part of the list?\item Let $\Lambda_N$ be the computed value for a fixed $n$. Show that $\frac{4\Lambda_{2N}-\Lambda_N}3$ has an error of the order $h^4$. Try it for $n=1$, $N=5$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A bound from a guessed shape.)\index{Rayleigh quotient} Let $w$ be continuous on $[0,1]$ and positive for $x>0$, and let $\theta_1$ be the first eigenfunction of $-\theta''=\lambda w\theta$ with $\theta'(0)=0$, $\theta(1)=0$. You may use that $\theta_1>0$ on $[0,1)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $\theta$ have a continuous derivative with $\theta(1)=0$. Show that for $x<1$ $\displaystyle(\theta')^2-\lambda_1w\theta^2=\left(\theta'-\frac{\theta_1'}{\theta_1}\theta\right)^2+\left(\frac{\theta_1'}{\theta_1}\theta^2\right)'.$\item Conclude that $\lambda_1\le\int_0^1(\theta')^2dx\Big/\int_0^1w\theta^2dx$ for every such $\theta\ne0$. When does equality hold?\item For the rod under its own weight, $w=x$, guess $\theta=1-x^p$ with $p\ge1$. Show that the bound is $\frac{2(p+1)(p+2)}{2p-1}$, and find the best $p$. How good is the number?\item Why does a guess give the load much better than the shape? What does the bound mean for safety?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The zeros of $J_0$.)\index{Bessel function!zeros} Let $u=\sqrt x\,J_0(x)$ for $x>0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $u''+\left(1+\frac1{4x^2}\right)u=0$.\item Let $a>0$ and $v=\sin(x-a)$. Show that $(u'v-uv')'=-\frac{uv}{4x^2}$.\item Suppose that $u>0$ on all of $[a,a+\pi]$, integrate (b), and find a contradiction. So $J_0$ has a zero in every interval $[a,a+\pi]$, and endlessly many in all.\item Let $b>0$ and $\omega=\sqrt{1+\frac1{4b^2}}$. Show in the same way that two neighboring zeros $s<t$ with $s\ge b$ are more than $\frac\pi\omega$ apart. What follows for the distances far out?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

@@ -1,0 +1,395 @@
+\chapter{Transfer Functions and the z-Transform}
+\chaptermark{Transfer functions and the z-transform}
+
+\begin{opening}
+Can one fraction tell you everything a machine will do? And can another one take the echo out of a recorded voice?
+\end{opening}
+
+\bigpicture
+
+In Chapter~1 a machine at rest turned the input $x$ into $Y=H(s)X$ with a fraction $H$. Now look at $H$ itself. The zeros of its bottom, the \emph{poles}, tell you whether the machine is stable, how fast it settles and whether it swings. Its value at $s=i\omega$ says what becomes of a tone. And if you connect machines, even in a loop, you calculate with their fractions.
+
+A computer works in steps. Its recurrences also become fractions, now in a variable $z$. Powers $z^n$ take the place of $e^{st}$, and the inside of the unit circle that of the left half plane. An echo is such a fraction. The filter that removes it is one over this fraction.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\newcommand{\stem}[4]{\begin{scope}[xshift=#1]\draw[black!50](0,0)--(4.1,0);\foreach\n/\v in{#2}{\draw[mbblue,line width=1.3pt](0.3+\n*0.62,0)--++(0,\v*0.95);\fill[mbblue](0.3+\n*0.62,\v*0.95)circle(1.7pt);\node[font=\scriptsize]at(0.3+\n*0.62+#4,{\v*0.95+(\v>0?0.2:-0.2)}){$\v$};}\node[anchor=north,align=center]at(2.0,-0.95){#3};\end{scope}}
+\stem{0cm}{0/1,1/0.6}{a click and its echo:\\$1+0.6\,z^{-d}$}{0}
+\stem{5.3cm}{0/1,1/-0.6,2/0.36,3/-0.22,4/0.13,5/-0.08}{the filter's answer to a click:\\$1/(1+0.6\,z^{-d})$}{0}
+\stem{10.6cm}{0/1}{one after the other:\\only the click is left}{0}
+\node at(4.65,0.35){and};\node at(10.0,0.35){$\to$};
+\end{tikzpicture}
+\caption{An echo of the strength 0.6 and the filter that removes it. The marks are $d$ samples apart.}\label{fig:m82open}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Poles tell the motion}
+
+\keyidea{From rest, $Y=H(s)X$. Each pole $p$ of $H$ puts $e^{pt}$ into the answer. Its real part says how fast this dies out, its imaginary part how fast it swings.}
+
+A ``machine'' here is a linear differential equation with constant coefficients between an input $x$ and an output $y$. ``From rest'' means that $x$, $y$ and their derivatives are 0 before $t=0$.
+
+\begin{definition}{Transfer function}
+If $a_ny^{(n)}+\dots+a_1y'+a_0y=b_mx^{(m)}+\dots+b_1x'+b_0x$ with $a_n\ne0$, the \term{transfer function} is
+\[H(s)=\frac{b_ms^m+\dots+b_1s+b_0}{a_ns^n+\dots+a_1s+a_0},\qquad\text{so that }Y=H(s)X\text{ from rest}.\]
+$n$ is the \term[order of a machine]{order}, and $H$ is \term[proper fraction]{proper} if $m\le n$. After canceling common factors, the zeros of the top are the \term[zero of a transfer function]{zeros} of $H$, and those of the bottom are its poles.
+\end{definition}
+
+With several inputs each has its own $H$, and the outputs add up. The answer to the input 1 from rest is the \term{step response}. If it settles, it goes to $H(0)$.
+
+Split $Y=HX$ into partial fractions. The poles of $X$ give terms that belong to the input. A pole $p$ of $H$ gives $e^{pt}$, and also $te^{pt},\dots$ if it is a multiple one. A pair $\sigma\pm i\omega$ gives $e^{\sigma t}$ times a wave. After a while you see only the \emph{dominant} pole, the one farthest to the right, because its term dies out last.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.9]
+\fill[mbtint](-6.9,0)rectangle(0,4.0);
+\draw[-latex,black!75](-6.9,0)--(6.6,0)node[anchor=north east]{$\operatorname{Re}s$};\draw[-latex,black!75](0,-0.2)--(0,4.3)node[anchor=west]{$\operatorname{Im}s$};
+\newcommand{\pc}[2]{\draw[mbblue,line width=1.3pt](#1-0.1,#2-0.1)--(#1+0.1,#2+0.1)(#1-0.1,#2+0.1)--(#1+0.1,#2-0.1);}
+\newcommand{\ins}[3]{\begin{scope}[shift={(#1,#2)}]\fill[white](-0.08,-0.5)rectangle(2.12,0.55);\draw[black!45](0,0)--(2.05,0);\draw[main,line width=0.9pt]plot[domain=0:2.0,samples=110,variable=\t](\t,{#3});\draw[mbmid](-0.08,-0.5)rectangle(2.12,0.55);\end{scope}}
+\pc{-5.4}{0}\ins{-6.4}{0.78}{0.48*exp(-4*\t)}
+\pc{-1.7}{0}\ins{-2.75}{0.78}{0.48*exp(-0.9*\t)}
+\pc{0}{0}
+\pc{3.2}{0}\ins{2.2}{0.78}{0.06*exp(1.0*\t)}
+\pc{-5.4}{2.2}\ins{-6.4}{2.95}{0.48*exp(-2.6*\t)*cos(400*\t)}
+\pc{-1.7}{2.2}\ins{-2.75}{2.95}{0.48*exp(-0.8*\t)*cos(400*\t)}
+\pc{0}{3.3}\ins{0.42}{3.3}{0.42*cos(600*\t)}
+\pc{3.7}{2.2}\ins{2.9}{2.95}{0.06*exp(1.0*\t)*cos(400*\t)}
+\node[anchor=west,inner sep=1pt]at(0.15,0.4){constant};
+\node[anchor=north]at(-3.4,-0.08){dies out: stable};
+\node[anchor=north]at(2.2,-0.08){grows: unstable};
+\end{tikzpicture}
+\caption{Poles (crosses) and the motion that belongs to each. The partners below the real axis aren't drawn.}\label{fig:m82poles}
+\end{figure}
+
+Most machines are judged by one pair of poles. Compare with the oscillator of Volume~M7, Chapter~3:
+
+\begin{property}{The standard second-order machine}\label{prop:m82second}\index{overshoot}\index{settling time}
+Let $0<\zeta<1$. The step response of $H=\dfrac{\omega_0^2}{s^2+2\zeta\omega_0s+\omega_0^2}$ is highest at $t=\frac\pi{\omega_d}$, with $\omega_d=\omega_0\sqrt{1-\zeta^2}$. It goes beyond its final value 1 by the \emph{overshoot} $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$. After about $\frac4{\zeta\omega_0}$, the \emph{settling time}, it stays within 2\% or so of 1.
+\end{property}
+
+The poles are $-\zeta\omega_0\pm i\omega_d$. The derivative of the step response is $h=\frac{\omega_0^2}{\omega_d}e^{-\zeta\omega_0t}\sin\omega_dt$, and it is 0 first at $\frac\pi{\omega_d}$. The distance from 1 shrinks by $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ in each half swing, and $e^{-4}\approx0.018$. For $\zeta=0.5$ the overshoot is 16\%, for $\zeta=0.7$ it is 5\%. (With zeros the numbers change.)
+
+\quickq{A machine without zeros has the poles $-3\pm4i$ and $H(0)=2$. Find $H$, $\zeta$, the overshoot in percent and the settling time.}
+
+\section{Stability}
+
+\keyidea{A machine is stable exactly if all its poles lie to the left of the imaginary axis.}
+
+\begin{theorem}{Stable machines}\label{thm:m82stable}\index{stable machine}
+A machine is called \term[stable machine]{stable} if, from rest, every bounded input gives a bounded output. If $H$ is proper, this is so exactly if all poles have $\operatorname{Re}p<0$.
+\end{theorem}
+\begin{proof}[Proof]
+\emph{All poles on the left.} Partial fractions give $h=c\,\delta(t)+h_1$, where $h_1$ is a sum of terms $t^ke^{pt}$. So $M=\int_0^\infty|h_1|\,dt$ is finite. If $|x|\le B$, then $|y|=|c\,x+h_1*x|\le(|c|+M)B$.
+
+\emph{A pole with $\operatorname{Re}p>0$.} The input 1 has $Y=\frac{H(s)}s$, which still has the pole $p$. So $y$ contains $e^{pt}$ and grows.
+
+\emph{A pole $p=i\omega$.} The bounded input $\cos\omega t$ (or 1, if $p=0$) has a pole at the same place. So $Y$ has at least a double one there, and $y$ contains $t\cos\omega t$ or $t\sin\omega t$. This is resonance without friction. (``Proper'' is needed: $H=s$ has no pole, but it turns the bounded $\sin t^2$ into $2t\cos t^2$.)
+\end{proof}
+
+\begin{mistake}
+Canceling a bad pole. $y''-y=x'-x$ has $H=\frac{s-1}{(s-1)(s+1)}=\frac1{s+1}$, and from rest it behaves well. But $e^t$ solves the equation without input. If the start isn't exactly 0, the machine runs away. Look at the bottom \emph{before} you cancel.
+\end{mistake}
+
+\quickq{Which of these are stable? (a)~$\frac{s-2}{s^2+s+1}$, (b)~$\frac1{s(s+1)}$, (c)~$\frac1{s^3+s^2+s+1}$ (a zero of the bottom is $-1$).}
+
+\section{What becomes of a tone}
+
+\keyidea{A stable machine turns the wave $\cos\omega t$ into a wave of the same frequency. The complex number $H(i\omega)$ gives its amplitude and its phase.}
+
+\begin{theorem}{Frequency response}\label{thm:m82freq}\index{frequency response}
+Let $H$ be proper and stable. For the input $\cos\omega t$ the output from rest comes closer and closer to
+\[|H(i\omega)|\cos(\omega t+\varphi),\qquad\varphi=\text{the angle of }H(i\omega).\]
+\end{theorem}
+\begin{proof}[Proof]
+Take $x=e^{i\omega t}$, so $Y=\frac{H(s)}{s-i\omega}$. By the cover-up rule its pole $i\omega$ gives $H(i\omega)e^{i\omega t}$. The poles of $H$ give terms that die out. Take the real part.
+\end{proof}
+
+$|H(i\omega)|$ is the \term{gain}. For $\frac1{s^2+0.4s+1}$ it is $\frac1{0.4}=2.5$ at $\omega=1$, the $\frac1{2\zeta}$ of Volume~M7. Engineers write $j$ for $i$ and count gains in \term[decibel]{decibels}, $20\log_{10}|H|$~dB. So a factor 10 is 20~dB, a factor 2 is 6~dB and $\frac1{\sqrt2}$ is $-3$~dB, and for machines in a row the decibels add.
+
+\begin{minipage}[c]{80mm}\setlength{\parskip}{0.6em}
+\textbf{A filter from two parts.}\index{low-pass filter} A resistor $R$ and a capacitor $C$ give $RCy'+y=x$, where $x$ is the voltage that comes in and $y$ the one at the capacitor. So $H=\frac1{RCs+1}$ and
+\[|H(i\omega)|=\frac1{\sqrt{1+(\omega/\omega_c)^2}},\quad\omega_c=\frac1{RC}.\]
+Far below the \emph{corner} $\omega_c$ tones pass. Far above it the gain is $\frac{\omega_c}\omega$, a line that falls by 20~dB for each factor 10. At $\omega_c$ it is $-3$~dB. With 1~k$\Omega$ and 16~nF the corner is at $\frac{\omega_c}{2\pi}=9.9$~kHz.
+\end{minipage}\hfill\begin{minipage}[c]{72mm}\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm,height=5.2cm,xmode=log,xmin=0.05,xmax=30,ymin=-45,ymax=14,xtick={0.1,1,10},xticklabels={0.1,1,10},ytick={-40,-20,0},xlabel={$\omega/\omega_c$ or $\omega/\omega_0$},ylabel={gain (dB)},grid=major,grid style={mbgrid},ticklabel style={font=\scriptsize},label style={font=\small},ylabel shift=-2mm,samples=120]
+\addplot[main,domain=0.05:30]{-10*log10(1+x^2)};
+\addplot[black,semithick,domain=0.05:16]{-10*log10((1-x^2)^2+(0.4*x)^2)};
+\node[font=\scriptsize,mbblue,anchor=south west]at(axis cs:6,-15){$\frac1{RCs+1}$};
+\node[font=\scriptsize,anchor=east]at(axis cs:3.0,-27){$\zeta=0.2$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\quickq{For $H=\frac{10}{s+2}$ and $x=3\cos2t$, what is $y$ after a long time?}
+
+\section{Loops}
+
+\keyidea{Machines in a row multiply, side by side they add, and a loop that subtracts its own output has $\frac G{1+GK}$. A loop moves the poles. So it can save an unstable machine, or ruin a stable one.}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,bl/.style={draw=mbblue,line width=0.7pt,fill=mbtint,minimum width=9mm,minimum height=7mm},ar/.style={-{Latex[length=1.9mm]},semithick},su/.style={draw,circle,fill=white,semithick,inner sep=0pt,minimum size=3.4mm}]
+\begin{scope}
+\node[bl](a)at(1.25,0){$H_1$};\node[bl](b)at(2.75,0){$H_2$};
+\draw[ar](0,0)node[anchor=south west,inner xsep=0pt]{$x$}--(a);\draw[ar](a)--(b);\draw[ar](b)--(4.0,0)node[anchor=south east,inner xsep=0pt]{$y$};
+\node at(2,-1.6){in a row: $H_1H_2$};
+\end{scope}
+\begin{scope}[xshift=4.95cm]
+\node[bl](a)at(1.55,0.5){$H_1$};\node[bl](b)at(1.55,-0.5){$H_2$};\node[su](p)at(2.75,0){};
+\draw[semithick](0,0)node[anchor=south west,inner xsep=0pt]{$x$}--(0.65,0);\fill(0.65,0)circle(1.4pt);
+\draw[ar](0.65,0)|-(a);\draw[ar](0.65,0)|-(b);\draw[ar](a)-|(p);\draw[ar](b)-|(p);\draw[ar](p)--(3.8,0)node[anchor=south east,inner xsep=0pt]{$y$};
+\node[font=\scriptsize]at(2.98,0.32){$+$};\node[font=\scriptsize]at(2.98,-0.32){$+$};
+\node at(1.9,-1.6){side by side: $H_1+H_2$};
+\end{scope}
+\begin{scope}[xshift=9.7cm]
+\node[su](p)at(0.95,0){};\node[bl](a)at(2.45,0){$G$};\node[bl](b)at(2.45,-0.95){$K$};
+\draw[ar](0,0)node[anchor=south west,inner xsep=0pt]{$x$}--(p);\draw[ar](p)--(a)node[midway,above]{$e$};\draw[ar](a)--(4.8,0)node[anchor=south east,inner xsep=0pt]{$y$};
+\fill(3.7,0)circle(1.4pt);\draw[ar](3.7,0)|-(b);\draw[ar](b)-|(p);
+\node[font=\scriptsize]at(0.6,0.2){$+$};\node[font=\scriptsize]at(1.17,-0.36){$-$};
+\node at(2.45,-1.62){loop: $G/(1+GK)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Boxes are transfer functions, arrows are signals. This is a \emph{block diagram}.}\label{fig:m82blocks}\index{block diagram}
+\end{figure}
+
+The first two follow from $Y=HX$. In the loop, $G$ gets the signal $E=X-KY$. So $Y=G(X-KY)$, and $(1+GK)Y=GX$. (We assume that no box changes what another one does. An RC filter that must feed a second one directly breaks this rule.) Sending the output back is called \term{feedback}. Where $|GK|$ is large, the loop is close to $\frac1K$, whatever $G$ is. So a strong but inexact machine becomes as exact as its sensor $K$.
+
+\textbf{Saved.} $G=\frac1{s-1}$ runs away by itself. Compare its output with the wanted $x$, and feed it with $k$ times the difference. Then $\frac{kG}{1+kG}=\frac k{s-1+k}$, and for $k>1$ the pole $1-k$ is on the left.
+
+\textbf{What error is left?}\index{steady error} If the output itself is compared with $x$, the error $E=X-GE$ is $\frac X{1+G}$. For the input 1, and if the loop is stable, the final value theorem gives $\frac1{1+G(0)}$. With $G=\frac{10}{0.5s+1}$ that is $\frac1{11}$. A factor $\frac1s$ in $G$, an \emph{integrator}, makes $G(0)$ infinite and the error 0: the control keeps pushing as long as an error is left.
+
+\begin{example}{Too eager}\label{ex:m82six}
+A motor turns an antenna to the angle $y$. The loop has $G=\frac K{s(s+1)(s+2)}$, and you choose $K$. How large may it be?
+
+\solution
+\begin{minipage}[c]{78mm}\setlength{\parskip}{0.55em}
+The loop $\frac G{1+G}$ has the bottom
+\[s(s+1)(s+2)+K=s^3+3s^2+2s+K.\]
+The zeros of $s^3+as^2+bs+c$ all lie on the left exactly if $a,b,c>0$ and $ab>c$ (Problem~21). So $0<K<6$. At $K=6$ it is $(s+3)(s^2+2)$, with the poles $\pm i\sqrt2$: the antenna swings for ever.
+
+The integrator $\frac1s$ makes the error 0 for every stable $K$. A small $K$ is slow, a large one swings. For 10\% overshoot take $K=0.85$ (Problem~19).
+\end{minipage}\hfill\begin{minipage}[c]{70mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=7.3cm,height=4.9cm,xmin=0,xmax=18.6,ymin=0,ymax=2.4,xtick={5,10,15},ytick={0.5,1,1.5,2},xlabel={$t$},ylabel={$y$},samples=150,domain=0:15]
+\addplot[main]{1-0.100867*exp(-2.32472*x)+exp(-0.33764*x)*(-0.899134*cos(32.2174*x)-0.956946*sin(32.2174*x))};
+\addplot[black,semithick]{1-0.181818*exp(-3*x)-0.818182*cos(81.0285*x)-0.385695*sin(81.0285*x)};
+\node[font=\scriptsize,anchor=south]at(axis cs:2.6,1.92){$K=6$};\node[font=\scriptsize,mbblue,anchor=west,fill=white,inner sep=1.5pt]at(axis cs:15.1,1.0){$K=1$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{example}
+
+You can also read stability from the curve of $G(i\omega)$ alone, even for a measured machine (Volume~M9, Chapter~4).
+
+\quickq{$G=\frac6{s+2}$ is put into a loop with $K=1$. Compare $H(0)$ and the time in which the motion shrinks by $e$ with those of $G$ alone.}
+
+\section{Machines that count in steps}
+
+\keyidea{The $z$-transform writes a list $x_n$ as $\sum x_nz^{-n}$. A delay by one step is a factor $z^{-1}$. So a recurrence becomes a fraction $H(z)$ that you can read off.}
+
+A computer gets samples $x_0,x_1,x_2,\dots$ and calculates each output from old outputs and from inputs:
+\begin{equation}\label{eq:m82rec}
+y_n+a_1y_{n-1}+\dots+a_Ny_{n-N}=b_0x_n+b_1x_{n-1}+\dots+b_Mx_{n-M}.
+\end{equation}
+This is a \term{digital filter}, and the same form describes many things. $y_n=(1+q)\,y_{n-1}-x_n$ is a debt with interest $q$ and payments $x_n$. $y_n=\frac13(x_n+x_{n-1}+x_{n-2})$ is a moving average. $y_n=x_n+0.6x_{n-d}$ is a voice with an echo. \emph{From rest} means that all values with $n<0$ are 0.
+
+\begin{definition}{z-transform}
+The \term{z-transform} of $x_0,x_1,\dots$ is $\displaystyle X(z)=\sum_{n=0}^\infty x_nz^{-n}=x_0+\frac{x_1}z+\frac{x_2}{z^2}+\cdots$. If $|x_n|\le CR^n$ for all $n$, it converges absolutely for all complex $z$ with $|z|>R$, outside a disc.
+\end{definition}
+
+It is the generating function of Volume~M2, Chapter~3 with $\frac1z$ as its variable. So $X(z)$ determines every $x_n$, because the coefficients of a power series are unique. Geometric sums give the pairs: $1,p,p^2,\dots$ has $\sum\left(\frac pz\right)^n=\frac z{z-p}$. With $p=re^{\pm i\theta}$ you get waves.
+
+\begin{table}[H]\centering\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{@{}l@{\hspace{5mm}}l@{\hspace{11mm}}l@{\hspace{5mm}}l@{}}\toprule
+$x_n$, $n\ge0$ & $X(z)$ & rule & transform\\\midrule
+$\delta_n$:\enspace1, 0, 0, \dots & $1$ & $x_{n-k}$, from rest & $z^{-k}X$\\
+$1$ & $\frac z{z-1}$ & $x_{n+1}$ & $zX-zx_0$\\
+$p^n$,\quad$n\,p^n$ & $\frac z{z-p}$,\quad$\frac{pz}{(z-p)^2}$ & $n\,x_n$ & $-zX'(z)$\\
+$r^n\cos n\theta$ & $\frac{z(z-r\cos\theta)}{z^2-2rz\cos\theta+r^2}$ & $p^nx_n$ & $X(z/p)$\\
+$r^n\sin n\theta$ & $\frac{rz\sin\theta}{z^2-2rz\cos\theta+r^2}$ & $\sum_{k=0}^nh_kx_{n-k}$ & $H(z)X(z)$\\\bottomrule
+\end{tabular}
+\caption{Pairs and rules, for large $|z|$. $\delta_n$ is the \emph{unit pulse}.}\label{tab:m82}
+\end{table}
+
+\begin{theorem}{The fraction of a recurrence}\label{thm:m82H}\index{transfer function!of a recurrence}\index{pulse response}
+From rest, (\ref{eq:m82rec}) becomes $Y=H(z)X$ with
+\[H(z)=\frac{b_0+b_1z^{-1}+\dots+b_Mz^{-M}}{1+a_1z^{-1}+\dots+a_Nz^{-N}}.\]
+The answer to the unit pulse is the \term{pulse response} $h_n$, the list with the transform $H$, and $y_n=\sum_{k=0}^nh_kx_{n-k}$ for every input.
+\end{theorem}
+\begin{proof}[Proof]
+Delay by $k$: $\sum_{n\ge k}x_{n-k}z^{-n}=z^{-k}X$. So each delay in (\ref{eq:m82rec}) is a factor. Convolution: in the product of $\sum h_kz^{-k}$ and $\sum x_mz^{-m}$ the terms with $k+m=n$ collect at $z^{-n}$, and $\sum_{k+m=n}h_kx_m$ is the sum. The rule for $nx_n$ comes from differentiating the series.
+\end{proof}
+
+\textbf{The link to $s$.} Samples $x_n=x(nT)$ are like blows $\sum x_n\delta(t-nT)$. Their Laplace transform is $\sum x_ne^{-snT}$, which is $X(z)$ at $z=e^{sT}$. If $\operatorname{Re}s<0$, then $|z|<1$. So the left half plane becomes the inside of the unit circle.
+
+\quickq{Find $H(z)$ and the first four $h_n$ of (a)~the moving average above, (b)~$y_n=0.5\,y_{n-1}+x_n+x_{n-1}$.}
+
+\section{From the fraction back to the list}
+
+\keyidea{Split $\frac Yz$, not $Y$, into partial fractions. Then every term $\frac{Az}{z-p}$ is a line of the table and gives $Ap^n$.}
+
+For a few values, divide top by bottom in powers of $z^{-1}$, or run the recurrence. For a formula use partial fractions (or an integral, Volume~M9, Chapter~3). The poles are the zeros of the bottom \emph{in $z$}: first multiply top and bottom by a power of $z$ to remove negative powers.
+
+\begin{example}{A tablet every six hours}\label{ex:m82tablet}
+In six hours 60\% of what is in the stomach goes into the blood, and half of what was in the blood leaves it. A patient takes one tablet at the steps $n=0,1,2,\dots$ How much is in the blood at each step?
+
+\solution
+Let $u_n$ be the amount in the stomach right after a tablet and $y_n$ the amount in the blood, both in tablets. Then $u_n=0.4u_{n-1}+x_n$ and $y_n=0.5y_{n-1}+0.6u_{n-1}$ with $x_n=1$. Two machines in a row multiply:
+\[H=\frac1{1-0.4z^{-1}}\cdot\frac{0.6z^{-1}}{1-0.5z^{-1}}=\frac{0.6z}{(z-0.4)(z-0.5)},\qquad Y=H\cdot\frac z{z-1}.\]
+Cover up in $\dfrac Yz=\dfrac{0.6z}{(z-0.4)(z-0.5)(z-1)}=\dfrac4{z-0.4}-\dfrac6{z-0.5}+\dfrac2{z-1}$. So
+\[y_n=2-6\cdot0.5^n+4\cdot0.4^n:\qquad0,\ 0.60,\ 1.14,\ 1.51,\ 1.73,\ \dots\]
+The blood fills up to 2 tablets, and after a day 86\% of this is reached. The final value is $H(1)=\frac{0.6}{0.6\cdot0.5}$, as $H(0)$ was for a machine in $t$.
+\end{example}
+
+\quickq{A list has $Y=\frac{z}{(z-1)(z-0.5)}$. Find $y_n$ and check $y_0$, $y_1$, $y_2$ by division.}
+
+\section{The unit circle}
+
+\keyidea{A pole $p$ gives $p^n$. So a digital filter is stable exactly if all poles lie inside the unit circle. On the circle itself, $H(e^{i\theta})$ says what happens to a tone.}
+
+\begin{theorem}{Stability and tones in steps}\label{thm:m82disc}\index{stable machine!in steps}\index{unit circle}\index{frequency response!of a digital filter}
+\begin{parts}
+\item From rest, every bounded input of (\ref{eq:m82rec}) gives a bounded output exactly if all poles of $H(z)$ have $|p|<1$, and exactly if $\sum|h_n|$ is finite.
+\item Then the output for $x_n=\cos n\theta$ comes closer and closer to $|H(e^{i\theta})|\cos(n\theta+\varphi)$, where $\varphi$ is the angle of $H(e^{i\theta})$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) $h_n$ is a sum of terms $n^kp^n$, apart from its first few values. If all $|p|<1$, then $M=\sum|h_n|$ is finite, and $|x_n|\le B$ gives $|y_n|\le\sum|h_k||x_{n-k}|\le MB$. If some $|p|>1$, the unit pulse has the unbounded output $h_n$. If the largest $|p|$ is 1, say $p=e^{i\theta}$, the input $\cos n\theta$ makes this pole of $Y$ double, and $y_n$ contains $n\cos n\theta$ or $n\sin n\theta$. In both cases $h_n$ doesn't go to 0, so $\sum|h_n|$ is infinite.
+
+(b) For $x_n=e^{in\theta}$, $y_n=\sum_{k=0}^nh_ke^{i(n-k)\theta}=e^{in\theta}\sum_{k=0}^nh_ke^{-ik\theta}$, and the last sum goes to $H(e^{i\theta})$. Take the real part.
+\end{proof}
+
+A tone of $f$ hertz, sampled $f_s$ times a second, moves on by $\theta=2\pi\frac f{f_s}$ in each step. A moving average has no $a_k$, so its $h_n$ ends after a few steps: a \emph{finite} memory, always stable. The smoother $y_n=0.9y_{n-1}+0.1x_n$ has $H=\frac{0.1z}{z-0.9}$ and $h_n=0.1\cdot0.9^n$. Its memory never ends, but it needs only one stored number.
+
+\begin{minipage}[c]{80mm}\setlength{\parskip}{0.6em}
+\textbf{Read the gain from the picture.}\index{gain!from poles and zeros} $|H(e^{i\theta})|$ is a product of distances: from $e^{i\theta}$ to all zeros, divided by those to all poles, times a constant. Near a pole the gain is high, and a zero on the circle kills a tone. The smoother has its pole at 0.9, near $e^{i0}=1$. Slow changes pass, fast ones are weakened down to $\frac{0.1}{1.9}=5\%$.
+\end{minipage}\hfill\begin{minipage}[c]{72mm}\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.55]
+\draw[fill=mbtint,draw=mbblue,thick](0,0)circle(2);\draw[-latex,black!75](-2.35,0)--(2.7,0);\draw[-latex,black!75](0,-2.35)--(0,2.6);
+\coordinate(Q)at(60:2);\fill(Q)circle(3pt);\node[anchor=south west,inner sep=1pt]at(Q){$e^{i\theta}$};
+\draw[helper](Q)--(1.8,0);\draw[line width=1.2pt](1.68,-0.12)--(1.92,0.12)(1.68,0.12)--(1.92,-0.12);
+\draw[helper](Q)--(0,0);\draw[fill=white,line width=1pt](0,0)circle(3.2pt);
+\end{scope}
+\begin{axis}[xshift=2.35cm,yshift=-1.3cm,mbaxis,axis x line=bottom,axis y line=left,width=4.6cm,height=4.1cm,xmin=0,xmax=3.5,ymin=0,ymax=1.12,xtick={1.5708,3.1416},xticklabels={$\frac\pi2$,$\pi$},ytick={0.5,1},xlabel={$\theta$},ylabel={gain},samples=120,domain=0:3.1416]
+\addplot[main]{0.1/sqrt(1.81-1.8*cos(deg(x)))};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Out with the echo.}\index{echo} An echo of the strength $c$ after $d$ steps has $H=1+cz^{-d}$. To undo it, use $\frac1H=\frac1{1+cz^{-d}}$, which is the recurrence $r_n=y_n-c\,r_{n-d}$. Its poles satisfy $z^d=-c$, so all have $|z|=c^{1/d}$. For $0<c<1$ they are inside the circle, and small errors in the recording die out. For an echo louder than the voice they are outside. The formula is still exact, but every rounding error grows.
+
+\quickq{For which $c$ is $y_n=c\,y_{n-2}+x_n$ stable? Which motion does it have for $c=-1$?}
+
+\lab{Too eager, and out with the echo}{\cmd{filter}, \cmd{sound}}
+
+\cmd{y = filter(b, a, x)} runs the recurrence (\ref{eq:m82rec}) from rest. \cmd{b} holds $b_0,b_1,\dots$ and \cmd{a} holds $1,a_1,\dots$ with the signs of the \emph{left} side. \cmd{machine} (in the box) gives the step response of the loop in Example~\ref{ex:m82six}. The second part puts an echo on a synthetic voice and takes it out again, also after the recording was rounded to 16 bits as in a sound file.
+
+\labcode{labs/ch02_echo.m}
+\labout{labs/out/ch02_echo.txt}
+
+\begin{keepbox}{Everything about one fraction, in $s$ and in $z$}
+\labcode{labs/machine.m}
+\labcode{labs/digital.m}
+\end{keepbox}
+
+\enlargethispage{\baselineskip}\textbf{Now you.} (a)~Listen: \cmd{sound(y, fs)} plays a list at \cmd{fs} samples a second. Take your own voice with \cmd{audioread}. From which delay on do you hear an echo? (b)~Explain both errors for the strength 1.1. How often does a wrong sound go around in 4~s, and what does this do to $1.5\cdot10^{-5}$? (c)~Plot the gain of $1+0.6z^{-8}$ with \cmd{digital}. Why does it look like a comb?
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{31mm}L{57mm}L{57mm}@{}}\toprule
+ & in time $t$ & in steps $n$\\\midrule
+one factor & $s$: a derivative & $z^{-1}$: a delay by one step\\
+from rest & $Y=H(s)X$, $\ y=h*x$ & $Y=H(z)X$, $\ y_n=\sum h_kx_{n-k}$\\
+a pole $p$ gives & $e^{pt}$ & $p^n$ (and $p=e^{sT}$)\\
+stable & $\operatorname{Re}p<0$ for all poles & $|p|<1$ for all poles\\
+constant input 1 & goes to $H(0)$ & goes to $H(1)$\\
+tone & gain $|H(i\omega)|$ & gain $|H(e^{i\theta})|$, $\ \theta=2\pi f/f_s$\\
+loop & \multicolumn{2}{l}{$\frac G{1+GK}$; test the poles of the whole loop}\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+For $2y''+8y'+6y=x'+2x$ find \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $H$, its poles and zeros,\item the impulse response,\item where $y$ goes from rest if $x=3$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Stable or not? \begin{mbrow}[itemjoin=\hspace{0.7em}]\item $\frac1{s^2+4}$\item $\frac{s-3}{s^2+2s+5}$\item $\frac1{s^3+2s^2+3s+7}$\item $\frac1{1-1.2z^{-1}+0.35z^{-2}}$\item $\frac{z+2}{z^2+1}$\end{mbrow}
+\end{problem}
+\begin{problem}
+$H=\frac{20}{s^2+4s+20}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\omega_0$, $\zeta$, the overshoot and the settling time.\item Find the gain at $\omega=0$, 4 and 40, also in decibels.\end{mbrow}
+\end{problem}
+\begin{problem}
+A small loop feeds $G=\frac1{s+1}$ with its input minus 2 times its own output. This loop, an amplifier $K$ and an integrator $\frac1s$ stand in a row, and the last output is compared with $x$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Draw this and find the transfer function.\item For which $K$ is there no overshoot?\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the $z$-transforms: \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $1,0,1,0,1,\dots$\item $n\,2^n$\item $0,0,1,3,9,27,\dots$\item $\cos\frac{n\pi}3$\end{mbrow}
+\end{problem}
+\begin{problem}
+Which lists belong to \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $\frac{z+1}{z^2}$,\item $\frac z{(z-0.5)^2}$,\item $\frac{z^2}{(z-1)(z-0.8)}$,\item $\frac{z^2+z}{z^2-z-1}$ (four terms)?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Two stable machines in a row are stable.\item Two stable machines in a loop are stable.\item A stable machine never gives more than it gets: $|x|\le1$ implies $|y|\le1$.\item A digital filter with finite memory is always stable.\item The step response of a stable machine never goes beyond its final value.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+An instrument gets a sudden step. Its display rises to 125\% of the final value after 0.40~s and then settles. Take it as a standard second-order machine with $H(0)=1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\zeta$, $\omega_0$ and $H$.\item What is its largest gain for a vibration?\end{mbrow}
+\end{problem}
+\begin{problem}
+A slow sensor signal has a hum of 50~Hz. You use an RC filter with its corner at 5.0~Hz. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $RC$.\item How much of the hum and how much of a tone of 1.0~Hz passes? Give the hum in dB too.\item And with two such filters in a row that don't disturb each other?\end{mbrow}
+\end{problem}
+\begin{problem}
+The motor of Section~1.5 also has a load $w$: $0.5v'+v=x-w$. A controller compares $v$ with the wanted speed $r$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item With $x=9(r-v)$, find $V$ from $R$ and $W$. What do constant $r$ and $w$ leave in the end?\item With $x=K\int_0^t(r-v)\,d\tau$, show that constant loads leave no error. Which $K$ gives 5\% overshoot for a step of $r$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A rod that stands on a cart tips over by $\theta''=9\theta-x$, where $x$ comes from the motor of the cart. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $x=k\theta$ can't make it stable, whatever $k$ is.\item With $x=k\theta+c\theta'$, for which $k$ and $c$ is it stable?\item Choose $k$ and $c$ so that both poles are at $-3$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Someone borrows \$20{,}000 at 0.6\% per month and pays back the same amount $R$ at the end of each of 60 months. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write the debt after $n$ months as a sum and find $R$.\item The payment at the end of month 12 is missed. What is still owed after month 60? Use the pulse response.\item Is a debt a stable machine?\end{mbrow}
+\end{problem}
+\begin{problem}
+A store orders goods at the end of each week, and they arrive two weeks later: $y_n=y_{n-1}+K(x-y_{n-2})$, where $y_n$ is the stock and $x$ the wanted stock. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $H(z)$ and its poles for $K=\frac14$ and $K=1$. How does the stock move from 0 to 1?\item For which $K>0$ is it stable? (For complex poles $|p|^2$ is their product.)\item Why does $K=1$, ``order what is missing'', go wrong?\end{mbrow}
+\end{problem}
+\begin{problem}
+The strain in a bridge is sampled 400 times a second, and the signal has a hum of 50~Hz. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which two zeros on the unit circle remove the hum?\item Put poles at 0.95 times these numbers and choose the factor so that $H(1)=1$. Write the recurrence.\item What do you keep at 40~Hz? When has the filter's own motion died out to 1\%?\end{mbrow}\index{notch filter}
+\end{problem}
+\begin{problem}
+Reported cases of a disease have a weekly rhythm, because offices close on weekends. You use the mean of the last 7 days. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that a mean of $M$ values has the gain $\left|\frac{\sin(M\theta/2)}{M\sin(\theta/2)}\right|$.\index{moving average}\item Why is every weekly rhythm gone, whatever its shape?\item How much is left of a wave with a period of 28 days, and by how many days is it late?\end{mbrow}
+\end{problem}
+\begin{problem}
+A sensor follows $\tau y'+y=x$. Its input is constant between the samples: $x=x_n$ from $nT$ to $(n+1)T$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $y_{n+1}=ry_n+(1-r)x_n$ with $r=e^{-T/\tau}$, and compare the pole with that of $H(s)$.\item At 100 samples a second, which $\tau$ belongs to the smoother with 0.9?\item After how many samples has it reached 95\% of a step?\end{mbrow}
+\end{problem}
+\begin{problem}
+In a museum the hall follows the temperature outside, $y'=-0.5(y-x)$, and the archive follows the hall, $w'=-0.25(w-y)$, $t$ in hours. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the transfer function from $x$ to $w$ and its dominant pole.\item Outside, the temperature swings by $\pm8$~K in 24 hours. How far does the archive swing, and how many hours later is it warmest?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Find the mistakes. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Dana: ``$y_n=2y_{n-1}+x_n$ has $H=\frac1{1-2z^{-1}}$. The bottom is 0 at $\frac12$, inside the circle, so it is stable.''\item Efe: ``$H=\frac1{s^2+1}$ has an infinite gain at $\omega=1$. So the input $\cos t$ gives an infinite output at once.''\item Finn: ``$G=\frac{10}{s-20}$ in a loop with $K=1$ has $H(0)=\frac{10}{-20+10}=-1$, so the step response goes to $-1$.''\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Take the loop $\frac K{s^3+3s^2+2s+K}$ of Example~\ref{ex:m82six}. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find with \cmd{machine} the $K$ that gives 10\% overshoot.\item From which $K$ on is there a complex pair of poles?\item Find the largest gain on $0\le\omega\le3$ for $K=1$, 3, 5 and 5.9. What does it warn of?\end{mbrow}
+\end{problem}
+\begin{problem}
+A recording has the echo $1+0.6z^{-d}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item You remove it with the strength 0.55. Expand $\frac{1+0.6z^{-d}}{1+0.55z^{-d}}$. What is left, and how loud is it?\item You use the right strength but the delay $d+1$. For which tones is this harmless, and for which is it worse than no filter?\end{mbrow}
+\end{problem}
+\enlargethispage{1.5\baselineskip}\problemgroup{Starred problems}
+\begin{starproblem}
+(Three poles.)\index{Routh's criterion} Let $a,b,c$ be real and $P(s)=s^3+as^2+bs+c$. Show that all zeros of $P$ have negative real parts exactly if $a,b,c>0$ and $ab>c$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write $P=(s+r)(s^2+ps+q)$ with real $r,p,q$. When do all zeros lie on the left?\item Show that $ab-c=p\,(r^2+pr+q)$.\item Prove both directions.\item For which $K>0$ is the loop with $G=\frac K{s(s+3)(s+5)}$ stable?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The triangle.) Let $a_1,a_2$ be real. Show that both zeros of $z^2+a_1z+a_2$ lie inside the unit circle exactly if $|a_2|<1$ and $|a_1|<1+a_2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Do complex zeros first.\item For real zeros, look at the signs of the polynomial at $z=1$ and $z=-1$.\item Draw the region in the plane of $a_1$ and $a_2$, and mark where $h_n$ swings.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A computer at the wheel.)\index{digital control} A computer looks at a machine every $T$ seconds and holds its command $u$ constant until the next look. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The machine is $x'=u$, the command $u=-kx$. Find all $k$ for which $x$ goes to 0, and the $k$ that stops it in one step.\item And if the computer were infinitely fast?\item Now $x''=u$ with $u=-kx-cx'$. Find the matrix from one look to the next, and show with Problem~22 that the machine is stable exactly if $k>0$ and $\frac{kT}2<c<\frac2T$.\item Which $k$ and $c$ stop it in two steps, from every start?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(From $s$ to $z$.)\index{bilinear rule} To run a stable, proper $H(s)$ on a computer you replace $s$ by a fraction in $z$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Euler's method puts $\frac{z-1}T$ for $s$. Where does a pole $p$ of $H$ go? What happens in one second to a spring without friction that swings once a second, with 50 steps?\item The trapezoid rule, $y_{n+1}-y_n=\frac T2(x_{n+1}+x_n)$ for $y'=x$, puts $\frac2T\cdot\frac{z-1}{z+1}$ for $s$. Show that a stable $H$ stays stable for every $T$.\item Show that at the angle $\theta$ the new gain is $|H(i\omega)|$ with $\omega=\frac2T\tan\frac\theta2$.\item Do this for an RC filter with the corner 5~Hz and 100 samples a second. Where is the new corner?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(An echo louder than the voice.) Let $y_n=x_n+cx_{n-d}$ with $c>1$, and let the recording end in silence, so $x_n=0$ from some $n$ on. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Solve for $x_n$ from the end backward. If each $y_n$ has an error of at most $\varepsilon$, show that the result has an error of at most $\frac\varepsilon{c-1}$.\item Show that $c+z^{-d}$ and $1+cz^{-d}$ have the same gain for every tone, and that $\frac1{c+z^{-d}}$ is stable.\item After it, the voice has gone through $A=\frac{1+cz^{-d}}{c+z^{-d}}$. Find its pulse response, and show that the sum of its squares is 1. What do you hear?\item What can't be repaired for $c=1$?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

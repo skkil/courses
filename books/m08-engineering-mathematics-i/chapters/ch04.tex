@@ -1,0 +1,294 @@
+\chapter{Sampling and the Discrete Fourier Transform}
+\chaptermark{Sampling and the discrete Fourier transform}
+
+\begin{opening}
+Why do wheels turn backward in films?
+\end{opening}
+
+\bigpicture
+
+A film shows 24 pictures a second. Suppose a wheel with six equal spokes turns $48\dg$ to the right between two pictures. After $60\dg$ it would look exactly as before. So your eye can't tell $48\dg$ to the right from $12\dg$ to the left, and it believes the smaller turn (Figure~\ref{fig:m84wheel}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\foreach\n in{0,1,2,3}{\begin{scope}[xshift=\n*3.35cm]
+\draw[black!55,line width=1.6pt](0,0)circle(1.0);
+\foreach\j in{0,...,5}\draw[black!40,line width=0.9pt](0,0)--({90-48*\n+60*\j}:0.97);
+\draw[helper](0,0)--(0,1.3);
+\draw[black,line width=1.9pt](0,0)--({90+12*\n}:0.97);
+\ifnum\n>0\draw[mbblue,line width=1.9pt](0,0)--({90-48*\n}:0.97);\fi
+\fill[mbblue]({90-48*\n}:1.0)circle(3pt);\fill[black!55](0,0)circle(2.6pt);
+\end{scope}}
+\end{tikzpicture}
+\caption{Four pictures in a row. The dot shows the true turn, $48\dg$ to the right each time. Without it you follow the black spoke, $12\dg$ to the left.}\label{fig:m84wheel}
+\end{figure}
+
+A computer hears in the same way. It gets a sound as a list of numbers, say 44{,}100 a second, and different tones can give the same list. But if you remove the tones that are too fast \emph{before} you sample, the list contains the whole sound, also what happens between the numbers.
+
+Then the integrals of Chapter~3 become sums, a matrix with orthogonal columns. A clever order of the work makes it so fast that a phone can find the notes of a song while it plays.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7.4\baselineskip}}\predisplaypenalty=100
+\section{Two tones, one list}
+
+\keyidea{Tones whose frequencies differ by a multiple of the sampling rate have the same samples. So every sampled tone seems to lie below half the sampling rate.}
+
+To \term[sampling]{sample} a signal $x(t)$ means to keep only the numbers $x_n=x(n/f_s)$ for whole $n$. Here $f_s$ is the \term{sampling rate}, in samples per second. In this chapter $f$ is always a frequency in Hz, so the wave is $e^{2\pi ift}$ and $\omega=2\pi f$.
+
+\begin{theorem}{Aliasing}\label{thm:m84alias}
+The waves $e^{2\pi if_1t}$ and $e^{2\pi if_2t}$ have the same samples exactly if $f_1-f_2$ is a whole multiple of $f_s$.
+\end{theorem}
+\begin{proof}[Proof]
+The quotient of the samples number $n$ is $e^{2\pi i(f_1-f_2)n/f_s}$. For $n=1$ it is 1 only if $\frac{f_1-f_2}{f_s}$ is whole, and then it is 1 for all $n$.
+\end{proof}
+
+\begin{minipage}[c]{86mm}\setlength{\parskip}{0.6em}
+So subtract the multiple of $f_s$ that brings $f$ into the range from $-\frac{f_s}2$ to $\frac{f_s}2$. The result is the \term{alias} of $f$, the frequency that you seem to see. If it is negative, a wheel turns backward: at 24 pictures a second, spokes that pass 23 times a second seem to pass once a second the other way. A real tone $\cos2\pi ft$ consists of the waves $f$ and $-f$, so for it only the size of the alias counts. A tone of 5{,}000~Hz, sampled at 8{,}000~Hz, becomes one of 3{,}000~Hz. As $f$ grows, the alias goes up to $\frac{f_s}2$ and down again, as if the axis were folded.
+\end{minipage}\hfill\begin{minipage}[c]{66mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=6.9cm,height=4.2cm,xmin=0,xmax=2.3,ymin=0,ymax=0.66,xtick={0.5,1,1.5,2},xticklabels={$\frac12f_s$,$f_s$,$\frac32f_s$,$2f_s$},ytick={0.5},yticklabels={$\frac12f_s$},xlabel={$f$},ylabel={|alias|}]
+\addplot[main]coordinates{(0,0)(0.5,0.5)(1,0)(1.5,0.5)(2,0)(2.2,0.2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+After sampling, nobody can remove the false tone, because a true tone of 3{,}000~Hz would have given the same numbers. So a sound card has an \term{anti-alias filter}, a low-pass filter that the signal passes \emph{before} it is sampled. A program that keeps only every second sample must filter first, too.
+
+\quickq{A temperature with a daily rhythm is read every 25 hours. Which period does the list show?}
+
+\section{What the samples keep}
+
+\keyidea{If a signal has no content at or above half the sampling rate, its samples fix it completely, also between the samples.}
+
+\begin{theorem}{Sampling theorem}\label{thm:m84sampling}\index{sampling theorem}
+Let $x$ be continuous and absolutely integrable, let its transform $\hat x$ be 0 for $|\omega|\ge2\pi B$, and let $f_s\ge2B$. Then for every $t$
+\[x(t)=\sum_{n=-\infty}^\infty x_n\,\frac{\sin\pi(f_st-n)}{\pi(f_st-n)},\]
+where the quotient is 1 for $f_st=n$.
+\end{theorem}
+
+This isn't proved here (Volume~M33, Chapter~5, for all $x$ of finite energy), but the idea is short. On $[-\pi f_s,\pi f_s]$ write $\hat x$ as a Fourier series in the variable $\omega$, with the waves $e^{-in\omega/f_s}$. By the inverse formula, its coefficients are $\frac1{2\pi f_s}\int\hat x(\omega)e^{i\omega n/f_s}d\omega=\frac{x_n}{f_s}$. So the samples \emph{are} the coefficients of the spectrum. Now put the series for $\hat x$ into the inverse formula. The integral of the term number $n$ over $[-\pi f_s,\pi f_s]$ gives $x_n\frac{\sin u}u$ with $u=\pi(f_st-n)$.
+
+So each sample carries one curve, which is 1 at its own time and 0 at the times of all others. If all samples of such a signal are 0 except $x_0=3$, $x_1=6$, $x_2=3$, then halfway between the first two $x=3\cdot\frac2\pi+6\cdot\frac2\pi-3\cdot\frac2{3\pi}=\frac{16}\pi=5.09$, and not 4.5 as on a straight line.
+
+For an endless tone the rate must really be \emph{larger} than twice its frequency: $\sin\pi f_st$ has only the samples 0. We hear up to about 20~kHz, and a CD has 44{,}100 samples a second. This leaves the filter some room between 20 and 22.05~kHz.
+
+\quickq{A sensor is to record the vibrations of a bridge up to 15~Hz. Is $f_s=30$~Hz a good choice?}
+
+\section{The discrete Fourier transform}
+
+\keyidea{$N$ samples have $N$ coefficients. The matrix between them has orthogonal columns, so the way back is the same sum with the other sign, divided by $N$.}
+
+\begin{definition}{DFT}\label{def:m84dft}
+The \term{discrete Fourier transform} (DFT) of $x_0,\ldots,x_{N-1}$ is $\ \displaystyle X_k=\sum_{n=0}^{N-1}x_n\,e^{-2\pi ikn/N}$ for $k=0,\ldots,N-1$.
+\end{definition}
+
+With $\zeta=e^{2\pi i/N}$ this is $X_k=p(\zeta^{-k})$ for the polynomial $p(z)=x_0+x_1z+\cdots+x_{N-1}z^{N-1}$. So the DFT gives the values of a polynomial at the roots of unity (and of the z-transform of Chapter~2 at $z=\zeta^k$), and you know from Volume~M1 (Problem~25) how to get the coefficients back. As a matrix, $X=Fx$ with the entries $F_{kn}=\zeta^{-kn}$. Read indices beyond $N-1$ in a circle: $x_{n+N}=x_n$.
+
+\begin{theorem}{Inverse, energy, convolution}\label{thm:m84dft}\index{discrete Fourier transform!inverse}\index{DFT|see{discrete Fourier transform}}
+\begin{parts}
+\item $\overline F^{\,T}F=N\,I$. So $\displaystyle x_n=\frac1N\sum_{k=0}^{N-1}X_k\,e^{2\pi ikn/N}$ and $\displaystyle\sum_n|x_n|^2=\frac1N\sum_k|X_k|^2$.
+\item The \term[convolution!circular]{circular convolution} $y_n=\sum_{m=0}^{N-1}h_mx_{n-m}$ has the DFT $Y_k=H_kX_k$.
+\item If $x$ is real, $X_{N-k}=\overline{X_k}$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) The entry $(m,n)$ of $\overline F^{\,T}F$ is $\sum_k\zeta^{km}\zeta^{-kn}=\sum_k\zeta^{k(m-n)}$. This is $N$ for $m=n$, and otherwise a geometric sum $\frac{\zeta^{(m-n)N}-1}{\zeta^{m-n}-1}=0$. So $x=\frac1N\overline F^{\,T}X$, and $\sum|X_k|^2=\overline{Fx}^{\,T}Fx=N\sum|x_n|^2$. (b) $Y_k=\sum_n\sum_mh_m\zeta^{-km}x_{n-m}\zeta^{-k(n-m)}$. For each $m$ the sum over $n$ is $X_k$. (c) Conjugate the sum and use $\zeta^{-(N-k)n}=\zeta^{kn}$.
+\end{proof}
+
+For $x=(1,0,-1,0)$ we get $X_k=1-(-i)^{2k}=1-(-1)^k$, so $X=(0,2,0,2)$. This is a cosine with one period in four samples: one half is at $k=1$, the other at $k=3$, which means $-1$.
+
+What do the $X_k$ say about the signal behind the samples? Let $T=\frac N{f_s}$ be the length of the recording. By Theorem~\ref{thm:m84alias}, the wave number $k$, or \emph{line} $k$ of the spectrum, is the tone $f_k=\frac kT=k\frac{f_s}N$ for $k<\frac N2$, and for $k>\frac N2$ better the tone $\frac{k-N}T$. If $x(t)$ has the period $T$ and Fourier coefficients with $\sum|c_m|<\infty$, put its series into the DFT. All waves $m=k,k\pm N,k\pm2N,\ldots$ have the same samples, the others are orthogonal, so
+\begin{equation}\label{eq:m84fold}
+X_k=N\sum_{j=-\infty}^\infty c_{k+jN}.
+\end{equation}
+So $\frac{X_k}N$ is $c_k$ plus its aliases, and close to $c_k$ if the $c_m$ fall quickly and $|k|$ is well below $\frac N2$.\index{Fourier coefficients!from samples}
+
+\quickq{$N=1{,}000$ samples are taken at 500~Hz. Which frequencies belong to $k=40$ and $k=990$?}
+
+\section{The fast algorithm}
+
+\keyidea{Split the samples into even and odd ones. Two transforms of half the length give the whole one, and if you go on splitting, $N^2$ multiplications shrink to about $\frac N2\log_2N$.}
+
+\begin{theorem}{One splitting step}\label{thm:m84fft}\index{fast Fourier transform}\index{FFT|see{fast Fourier transform}}
+Let $N=2M$, and let $E$ and $O$ be the DFTs (of the length $M$) of $x_0,x_2,x_4,\ldots$ and of $x_1,x_3,x_5,\ldots$ For $k=0,\ldots,M-1$
+\[X_k=E_k+\zeta^{-k}O_k,\qquad X_{k+M}=E_k-\zeta^{-k}O_k.\]
+\end{theorem}
+\begin{proof}[Proof]
+$X_k=\sum_mx_{2m}\zeta^{-2mk}+\zeta^{-k}\sum_mx_{2m+1}\zeta^{-2mk}$, and $\zeta^2=e^{2\pi i/M}$, so the two sums are DFTs of the length $M$. For $k+M$ in place of $k$ they are the same, and $\zeta^{-(k+M)}=-\zeta^{-k}$.
+\end{proof}
+
+For $x=(1,2,3,4)$ we have $E=(4,-2)$ from $(1,3)$ and $O=(6,-2)$ from $(2,4)$. With $\zeta^{-1}=-i$ this gives $X=(10,-2+2i,-2,-2-2i)$. One step costs $\frac N2$ multiplications. If $N$ is a power of 2, you can split $\log_2N$ times, and each round costs $\frac N2$ in all. For $N=2^{20}$, about 24~s from a CD, these are 10 million multiplications in place of $10^{12}$. This is the \term{fast Fourier transform} (FFT). James Cooley and John Tukey published it in 1965. Gauss had used the idea around 1805, but nobody noticed. There are versions for every $N$ (Problem~25), and \cmd{fft} chooses for you.
+
+The FFT also makes filters fast. For $y=h*x$ with long lists, transform both, multiply, and go back. The circle in (b) must not close too early: first add zeros until $N$ is at least the length of the result.\index{convolution!fast}
+
+\quickq{How many multiplications do you save for $N=1{,}024$, by which factor?}
+
+\section{Leakage and windows}
+
+\keyidea{A tone that doesn't fit a whole number of times into the recording leaks into all $X_k$. Fade the recording in and out, and nearly all of the leakage is gone.}
+
+The DFT treats the recording as one period. If a tone makes 100.5 turns in it, the end doesn't fit the beginning, and a jump has harmonics everywhere. How strong are they, and how do you get rid of them? Let the recording start and end softly: multiply the samples by weights $w_n$, a \term{window}. The \term{Hann window} is $w_n=\frac12\bigl(1-\cos\frac{2\pi n}N\bigr)$. It rises from 0 to 1 and falls back.
+
+\begin{theorem}{A tone between the lines}\label{thm:m84leak}\index{leakage}
+Let $x_n=Ae^{2\pi ifn/f_s}$ for $n=0,\ldots,N-1$. Let $d=fT-k$ be its distance from the line $k$, counted in lines, and let $|d|$ be much smaller than $N$. Then (with the limits at $d=0$ and $d=\pm1$)
+\[|X_k|\approx N|A|\left|\frac{\sin\pi d}{\pi d}\right|\ \text{ without a window,}\qquad\frac N2|A|\left|\frac{\sin\pi d}{\pi d\,(1-d^2)}\right|\ \text{ with Hann.}\]
+\end{theorem}
+\begin{proof}[Proof]
+$X_k=A\sum_ne^{2\pi idn/N}=A\,\frac{e^{2\pi id}-1}{e^{2\pi id/N}-1}\approx AN\,\frac{e^{2\pi id}-1}{2\pi id}$, since $e^u-1\approx u$ for small $u$. And $|e^{2\pi id}-1|=2|\sin\pi d|$. The cosine in $w_n$ moves the spectrum by one line up and down, so the window gives $\frac12X_k-\frac14X_{k-1}-\frac14X_{k+1}$. On the neighboring lines $d$ is larger or smaller by 1, and $e^{2\pi id}$ is the same. So $\frac1d$ becomes $\frac14\bigl(\frac2d-\frac1{d-1}-\frac1{d+1}\bigr)=\frac1{2d(1-d^2)}$.
+\end{proof}
+
+A tone on a line ($d$ whole) leaks nowhere. In between the plain spectrum falls only like $\frac1d$, the windowed one like $\frac1{d^3}$. The price is a peak that is twice as wide.
+\begin{center}\small\index{Hann window}
+\begin{tabular}{@{}lcccc@{}}\toprule
+& amplitude of a real tone & first zeros & highest side peak & reading at $d=\frac12$\\\midrule
+no window & $\frac2N|X_k|$ & $d=\pm1$ & 21.7\% & 36\% too low\\
+Hann & $\frac4N|X_k|$ & $d=\pm2$ & 2.7\% & 15\% too low\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=13.6cm,height=3.8cm,xmin=70,xmax=152,ymin=-6,ymax=0.5,xtick={80,90,...,150},ytick={-6,-4,-2,0},yticklabels={$10^{-6}$,$10^{-4}$,$10^{-2}$,1},xlabel={Hz},ylabel={}]
+\addplot[black!60,line width=0.9pt]coordinates{(70,-2.048)(71,-2.031)(72,-2.014)(73,-1.996)(74,-1.977)(75,-1.958)(76,-1.938)(77,-1.918)(78,-1.897)(79,-1.874)(80,-1.851)(81,-1.827)(82,-1.802)(83,-1.776)(84,-1.748)(85,-1.719)(86,-1.688)(87,-1.654)(88,-1.619)(89,-1.581)(90,-1.539)(91,-1.493)(92,-1.443)(93,-1.387)(94,-1.323)(95,-1.248)(96,-1.159)(97,-1.048)(98,-0.900)(99,-0.676)(100,-0.197)(101,-0.195)(102,-0.670)(103,-0.890)(104,-1.035)(105,-1.142)(106,-1.228)(107,-1.298)(108,-1.359)(109,-1.411)(110,-1.458)(111,-1.500)(112,-1.538)(113,-1.572)(114,-1.604)(115,-1.633)(116,-1.661)(117,-1.686)(118,-1.710)(119,-1.733)(120,-1.754)(121,-1.774)(122,-1.793)(123,-1.811)(124,-1.829)(125,-1.845)(126,-1.861)(127,-1.877)(128,-1.891)(129,-1.905)(130,-1.889)(131,-1.932)(132,-1.944)(133,-1.957)(134,-1.968)(135,-1.980)(136,-1.991)(137,-2.001)(138,-2.012)(139,-2.022)(140,-2.032)(141,-2.041)(142,-2.050)(143,-2.060)(144,-2.068)(145,-2.077)(146,-2.085)(147,-2.093)(148,-2.101)(149,-2.109)(150,-2.117)};
+\addplot[main]coordinates{(70,-4.952)(71,-4.908)(72,-4.863)(73,-4.816)(74,-4.768)(75,-4.717)(76,-4.665)(77,-4.611)(78,-4.554)(79,-4.494)(80,-4.432)(81,-4.367)(82,-4.298)(83,-4.225)(84,-4.148)(85,-4.067)(86,-3.979)(87,-3.886)(88,-3.785)(89,-3.676)(90,-3.557)(91,-3.426)(92,-3.279)(93,-3.115)(94,-2.926)(95,-2.704)(96,-2.435)(97,-2.092)(98,-1.615)(99,-0.770)(100,-0.071)(101,-0.071)(102,-0.770)(103,-1.615)(104,-2.092)(105,-2.435)(106,-2.704)(107,-2.925)(108,-3.115)(109,-3.279)(110,-3.425)(111,-3.557)(112,-3.676)(113,-3.785)(114,-3.886)(115,-3.979)(116,-4.066)(117,-4.148)(118,-4.225)(119,-4.297)(120,-4.366)(121,-4.431)(122,-4.493)(123,-4.552)(124,-4.609)(125,-4.663)(126,-4.715)(127,-4.766)(128,-4.814)(129,-2.824)(130,-2.523)(131,-2.824)(132,-4.991)(133,-5.031)(134,-5.071)(135,-5.109)(136,-5.146)(137,-5.182)(138,-5.217)(139,-5.251)(140,-5.285)(141,-5.317)(142,-5.349)(143,-5.380)(144,-5.410)(145,-5.440)(146,-5.468)(147,-5.497)(148,-5.524)(149,-5.551)(150,-5.578)};
+\node[font=\small,anchor=west]at(axis cs:112,-0.75){no window};
+\node[font=\small,mbblue,anchor=east]at(axis cs:119,-5.2){Hann};
+\end{axis}
+\end{tikzpicture}
+\caption{One second of a tone of 100.5~Hz with the amplitude 1 and one of 130~Hz with 0.003. The leakage at 130~Hz, about $\frac1{29.5\pi}=0.011$, hides the weak tone, until a window removes it.}\label{fig:m84leak}
+\end{figure}
+
+\quickq{A recording lasts 0.5~s. How many Hz from a tone are the first zeros of its peak, without and with the Hann window?}
+
+\section{Reading a spectrum}
+
+\keyidea{The sampling rate sets the highest frequency that you see, and the length of the recording sets how close two tones may be.}
+
+\begin{method}{Before you believe a peak}\label{met:m84read}\index{spectrum!how to read it}
+\begin{parts}
+\item \emph{Axis.} The lines are $\frac1T=\frac{f_s}N$ apart and end at $\frac{f_s}2$. Two tones of similar strength need a distance of about $\frac1T$, with a Hann window $\frac2T$.
+\item \emph{Height.} A line shows the amplitude if you use $\frac2N$ or $\frac4N$. The mean ($k=0$) and $\frac{f_s}2$ have no partner and need half of that.
+\item \emph{Alias?} Record again with another $f_s$. True tones stay, and aliases move. \emph{Noise?} Cut a long recording into pieces and average their $|X_k|^2$. Noise becomes a flat floor, and tones stand out.
+\end{parts}
+\end{method}
+
+A higher sampling rate doesn't separate close tones, and neither do zeros added at the end (\term{zero padding}). They only give more points on the same curve. But the top of a \emph{single} peak can be found much better than to one line (Problem~22).
+
+Noise of the typical size $\sigma$ gives each $X_k$ the typical size $\sigma\sqrt N$, because its $N$ terms point in random directions (Volume~M10, Chapter~3). So in amplitudes the floor is near $\frac{2\sigma}{\sqrt N}$ (with Hann 1.2 times as high), and in a long recording a tone comes out of the noise.\index{noise floor}
+
+\projectstep{Take \cmd{spectrum} (below) of overlapping pieces of the song. A note gives a line at its frequency $g$ and lines at $2g,3g,\ldots$, and one of these overtones may be the largest. So look for the $g$ that fits them all. To find $g$ to 3~Hz you need pieces of 0.3~s, or shorter ones and Problem~22.}
+
+\quickq{You want to see up to 2~kHz and separate tones 4~Hz apart with a Hann window. Choose $f_s$, $T$ and $N$.}
+
+\lab{Find the pitch}{\cmd{fft}, \cmd{ifft}}
+
+\cmd{X = fft(x)} is the DFT, with $X_0$ in \cmd{X(1)}, and \cmd{ifft} the way back. The function \cmd{spectrum} in the box does what the method says. The script finds the pitch of a whistle with an overtone and a small constant error, samples 5{,}000~Hz too slowly, and measures the leakage of a tone halfway between two lines.
+
+\labcode{labs/ch04_whistle.m}
+\labout{labs/out/ch04_whistle.txt}
+
+The theorem promises $\frac{\sin50.5\pi}{50.5\pi}:\frac2\pi=0.99\%$ without a window. The other half of the real tone, at $-100.5$, adds the rest.
+
+\begin{keepbox}{A spectrum that you can trust}
+\labcode{labs/spectrum.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Record a whistle, as in the lab of Volume~M7, Chapter~3, and find its pitch and its overtones. (b)~Turn Theorem~\ref{thm:m84fft} into a function \cmd{myfft} that calls itself, for $N=2^p$, and compare it with \cmd{fft}. (c)~What does \cmd{spectrum} say if you use only the first 0.05~s of the whistle? Why?
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{31mm}L{118mm}@{}}\toprule
+Aliasing & $f$ and $f+mf_s$ have the same samples; filter before you sample\\
+Sampling theorem & nothing at or above $B$ and $f_s\ge2B$: the samples fix the signal\\
+DFT & $X_k=\sum x_ne^{-2\pi ikn/N}$; back with $+$ and $\frac1N$; $h*x\to H_kX_k$ in a circle\\
+Meaning & line $k$ is $\frac kT$ Hz; $X_k=N(c_k+\text{aliases})$\\
+FFT & $X_k=E_k\pm\zeta^{-k}O_k$; $\frac N2\log_2N$ multiplications\\
+Windows & leakage $1/d$ without, $1/d^3$ with Hann; the peak twice as wide\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Tones of 300, 700, 1{,}000, 1{,}250 and 2{,}900~Hz are sampled at 1{,}000~Hz. Find the alias of each. Which would look like a wheel that turns backward?
+\end{problem}
+\begin{problem}
+Find the DFT of \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $(1,1,1,1)$\item $(0,1,0,0)$\item $(2,0,1,3)$\end{mbrow} \ and check the energies in (c).
+\end{problem}
+\begin{problem}
+Let $x_n=3+4\cos\frac{2\pi\cdot2n}{16}-2\sin\frac{2\pi\cdot5n}{16}$ for $n=0,\ldots,15$. Write down all $X_k\ne0$ without adding 16 terms.
+\end{problem}
+\begin{problem}
+$N=4{,}096$ samples are taken at $f_s=8{,}000$~Hz. How long is the recording, and how far apart are the lines? At which two $k$ is $|X_k|$ largest for a tone $\cos2\pi ft$ of 440~Hz?
+\end{problem}
+\begin{problem}
+A signal satisfies the conditions of the sampling theorem. All its samples are 0 except $x_0=2$ and $x_1=-1$. Find $x$ at $f_st=\frac12$ and at $f_st=\frac32$.
+\end{problem}
+\begin{problem}
+Put zeros between the samples of $(1,2,3,4)$. Use Theorem~\ref{thm:m84fft} to find the DFT of $(1,0,2,0,3,0,4,0)$. What has happened to the spectrum?
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A higher $f_s$ always separates close tones better.\item For real $x$ and even $N$, $X_0$ and $X_{N/2}$ are real.\item One recording alone can show that a peak is an alias.\item If you delay $x$ in a circle by one sample, no $|X_k|$ changes.\item With a Hann window, a tone exactly on a line gives only one $X_k\ne0$ for $k<\frac N2$.\item The FFT is an approximation of the DFT.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A bicycle wheel of 0.68~m diameter has 32 spokes. It is filmed with 30 pictures a second at 3.9~m/s. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How many spokes pass a second? How fast does the wheel seem to turn, and which way?\item Now one spoke has a white tape. What does the tape seem to do?\end{mbrow}
+\end{problem}
+\begin{problem}
+(A stroboscope.) A machine turns 50 times a second in a dark room. A lamp flashes $f_s$ times a second. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item For which $f_s$ near 50 does a mark on the machine seem to turn once in 4~s? Which of them shows the right direction?\item What do you see for $f_s=25$ and for $f_s=100$?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Tides.) The tide of the Moon has the period 12.42~h, that of the Sun 12.00~h. A student reads the water level every day at noon. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which period does the tide of the Moon seem to have?\item What becomes of the tide of the Sun?\item Now the level is read every hour. How many days do you need until the two tides are one line apart?\end{mbrow}
+\end{problem}
+\begin{problem}
+A sensor measures vibrations up to 50~Hz with $f_s=1{,}000$~Hz. A motor adds a disturbance of 950~Hz, as strong as the signal. In front of the sampler sits a filter $H(s)=\frac1{1+s/\omega_c}$ with $\omega_c=2\pi\cdot100$~s$^{-1}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Where does the disturbance appear, and how strong is it compared with a signal of 50~Hz?\item A colleague keeps the filter, samples at 10{,}000~Hz and removes the disturbance in the computer. Why does this work?\end{mbrow}
+\end{problem}
+\begin{problem}
+Speech is recorded at 48{,}000~Hz. To save space, a program keeps every third sample. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Where does a hiss of 10~kHz appear?\item What must the program do first? Describe a way that uses only \cmd{fft} and \cmd{ifft}.\end{mbrow}
+\end{problem}
+\begin{problem}
+Two guitar strings should both have 110~Hz, but one has 110.5~Hz. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How long must a recording be so that they are one line apart?\item You record only 0.25~s and add zeros up to that length. What do you see?\item Every string also sounds at the multiples of its frequency. How long must you record if you look at the fifth harmonic?\end{mbrow}
+\end{problem}
+\begin{problem}
+A tone with the amplitude 1 lies halfway between the lines 10 and 11, and $N$ is large. Which amplitudes do you read at $k=10$, 11, 15 and 30, without a window and with Hann?
+\end{problem}
+\begin{problem}
+(The impostor.) A motor turns 23 times a second and drives a gear with 60 teeth. A sensor without a filter shows peaks at 23, 100 and 380~Hz for $f_s=1{,}000$~Hz, and at 23, 100 and 180~Hz for $f_s=1{,}200$~Hz. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which peak is an alias? List the frequencies that fit each recording.\item What makes this sound? Do the two recordings alone prove it?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Sing in a cathedral.)\index{convolution!fast} You have 10~s of a voice and the impulse response of a cathedral, 2~s long, both at 44{,}100~Hz. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How many multiplications does $h*x$ need directly?\item Which power of 2 do you need for the way over the FFT, and how many multiplications does it take?\item What do you hear if you take $N=441{,}000$, the length of the voice, without adding zeros?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) \cmd{x = sin(2*pi*1000*t.\^{}2)} is a tone that rises for $0\le t\le4$. Its frequency at the time $t$ is the derivative of $1{,}000\,t^2$. It is sampled at 8{,}000~Hz. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What do you expect to hear at $t=1$, 2, 3, 4~s?\item Cut pieces of 0.1~s out of \cmd{x} and find the largest line of each with \cmd{spectrum}. Plot it against $t$, and play \cmd{0.2*x}.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Plot $x_n=\sin(2\pi\cdot0.48\,n)$ for $n=0,\ldots,50$ and join the points by lines. The tone seems to swell and fade. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Explain this with $0.48=0.5-0.02$.\item The sampling theorem says that it is a tone of constant strength. Who is right, and how does a sound card make a true tone out of such numbers?\item Why do builders of filters stay away from $\frac{f_s}2$?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Hide a tone in noise: \cmd{x = 0.1*sin(2*pi*130*t) + randn(size(t))} for 100~s at 1{,}000~Hz. (\cmd{randn} gives random numbers of the typical size 1.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Can you see the tone in the spectrum of the first second?\item Average $A^2$ from \cmd{spectrum} over the 100 pieces of 1~s, then take one spectrum of all 100~s. Where is the floor each time, and how clear is the tone?\item Explain both results.\end{mbrow}
+\end{problem}
+\begin{problem}
+Mia records 0.25~s of a chord at 8~kHz and sees one peak near 440~Hz where she expects 440 and 442~Hz. She records again at 48~kHz, sees one peak, adds zeros up to 4~s, sees a fine smooth peak, and says: ``Now I have lines every 0.25~Hz, so it is a single tone of 441~Hz.'' Find her mistakes, and say what she should do.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(What commutes with a turn.)\index{circulant matrix} Let $S$ be the $N\times N$ matrix of the shift in a circle, $(Sx)_n=x_{n-1}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $CS=SC$ exactly if $C$ is a circular convolution, $(Cx)_n=\sum_mh_mx_{n-m}$. How do you find $h$ in $C$?\item Show that the waves $\vc v_k=(\zeta^{kn})_n$ are eigenvectors of every such $C$. What are the eigenvalues? Write $C$ with $F$ and a diagonal matrix.\item $N$ equal masses $m$ sit on a ring, neighbors joined by springs $k$: $mx_n''=k(x_{n-1}-2x_n+x_{n+1})$. Find all natural frequencies.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The tuner's trick.)\index{spectrum!peak between two lines} A wave $e^{2\pi ifn/f_s}$ lies at $fT=p+\varepsilon$ with whole $p$ and $0<|\varepsilon|\le\frac12$. Let $N$ be large, and let $a,b,c$ be the sizes of its lines $p-1$, $p$, $p+1$ with the Hann window. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use Theorem~\ref{thm:m84leak} to show that $\dfrac ab=\dfrac{1-\varepsilon}{2+\varepsilon}$ and $\dfrac cb=\dfrac{1+\varepsilon}{2-\varepsilon}$.\item Conclude that $\varepsilon=\dfrac{2(c-a)}{a+2b+c}$.\item A tuner uses $f_s=8{,}000$~Hz and $N=4{,}096$. The largest line is $k=225$ with 1{,}013, its neighbors have 416 and 609. Find the frequency. How far is it from 440~Hz in cents? (A cent is the factor $2^{1/1200}$.)\item How long must a recording be whose lines are as close as this error? Why is that no contradiction?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Why the trapezoid rule is so good.)\index{trapezoid rule!for periodic functions} Let $f$ have the period $T$ and coefficients with $\sum|c_n|<\infty$, and let $M_N=\frac1N\sum_{n=0}^{N-1}f\bigl(\frac{nT}N\bigr)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $M_N$ is the trapezoid rule for the mean of $f$, and that its error is $\sum_{j\ne0}c_{jN}$.\item How fast does the error fall if $f$ has corners? If $f$ has continuous derivatives of every order?\item For $f=e^{\sin t}$ we have $c_4=2.737\cdot10^{-3}$ and $c_8=9.96\cdot10^{-8}$. Predict the errors for $N=4$ and $N=8$ and check them. The mean is 1.2660658778.\item What does the rule give for $\cos8t$ with $N=8$, and why?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Samples are coordinates.) Let $s_n(t)=\sqrt{f_s}\,\frac{\sin\pi(f_st-n)}{\pi(f_st-n)}$. For functions of finite energy you may use the inverse formula and equal energy for products, $\int x\,\overline y\,dt=\frac1{2\pi}\int\hat x\,\overline{\hat y}\,d\omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $s_n$ is the function with $\hat s_n(\omega)=\frac1{\sqrt{f_s}}e^{-i\omega n/f_s}$ for $|\omega|<\pi f_s$ and 0 beyond.\item Show that the $s_n$ are orthonormal.\item Let $x$ satisfy the conditions of the sampling theorem. Show that $\int x\,s_n\,dt=\frac{x_n}{\sqrt{f_s}}$ and that the energy of $x$ is $\frac1{f_s}\sum|x_n|^2$, if sums and integrals may be exchanged.\item A signal contains frequencies above $\frac{f_s}2$. Which function without such frequencies is closest to it in energy? What does this say about the ideal anti-alias filter?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A fast transform for every $N$.)\index{Bluestein's algorithm} Splitting needs even lengths. What if $N$ is a prime number? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $kn=\frac12\bigl(k^2+n^2-(k-n)^2\bigr)$ turns the DFT into $X_k=\overline{b_k}\displaystyle\sum_{n=0}^{N-1}(x_n\overline{b_n})\,b_{k-n}$ with $b_n=e^{\pi in^2/N}$.\item Show how to get this sum for $k=0,\ldots,N-1$ from a circular convolution of any length $M\ge2N-1$.\item Take the prime number $N=1{,}000{,}003$. Which power of 2 do you choose for $M$, and how many multiplications do you need, compared with $N^2$?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

@@ -1,0 +1,64 @@
+\answersfor{4}{Sampling and the Discrete Fourier Transform}
+\answerhead{Quick questions and lab}
+\qans{4.1}{There are $\frac{24}{25}=0.96$ readings a day, and the rhythm has the frequency 1. So the alias is $1-0.96=0.04$ a day, a period of 25 days.}
+\qans{4.2}{No. A vibration of exactly 15~Hz can vanish in the samples, and no real filter stops at once at 15~Hz. Take 40~Hz or more.}
+\qans{4.3}{The lines are 0.5~Hz apart: 20~Hz, and $\frac{990-1{,}000}2=-5$~Hz.}
+\qans{4.4}{$512\cdot10=5{,}120$ in place of $1{,}048{,}576$, a factor of 205.}
+\qans{4.5}{$\frac1T=2$~Hz, so 2~Hz and 4~Hz.}
+\qans{4.6}{$f_s$ somewhat above 4~kHz, say 5~kHz, with a filter at 2~kHz. $\frac2T=4$~Hz gives $T=0.5$~s and $N=2{,}500$.}
+\qans{Lab}{(a) A whistle has nearly only one strong line. (b) With \cmd{N = numel(x)}: if $N=1$ then \cmd{X = x}, otherwise \cmd{E = myfft(x(1:2:N))}, \cmd{O = exp(-2i*pi*(0:N/2-1)/N).*myfft(x(2:2:N))} and \cmd{X = [E + O, E - O]}. For 1{,}024 random numbers the two agree up to about $10^{-14}$. (c) Now the lines are 20~Hz apart, and 987.5~Hz lies between 980 and 1{,}000. You get 980~Hz with the amplitude 0.274. The length of the recording, not \cmd{fs}, sets how exact the pitch is.}
+\answerhead{Problems}
+\ans{1}{300, $-300$, 0, 250 and $-100$~Hz. The tones of 700 and 2{,}900~Hz look backward, and 1{,}000~Hz stands still.}
+\ans{2}{(a) $(4,0,0,0)$. (b) $(1,-i,-1,i)$. (c) $(6,1+3i,0,1-3i)$. Energies: $4+1+9=14$ and $\frac14(36+10+0+10)=14$.}
+\ans{3}{$X_0=48$. The cosine has two halves with 2: $X_2=X_{14}=32$. $-2\sin u=ie^{iu}-ie^{-iu}$: $X_5=16i$, $X_{11}=-16i$.}
+\ans{4}{$T=0.512$~s, lines every 1.95~Hz. $440\cdot0.512=225.3$, so $k=225$ and $4{,}096-225=3{,}871$.}
+\ans{5}{$2\cdot\frac2\pi-1\cdot\frac2\pi=\frac2\pi=0.64$, and $2\cdot\bigl(-\frac2{3\pi}\bigr)-\frac2\pi=-\frac{10}{3\pi}=-1.06$.}
+\ans{6}{$O=0$, so $X=(E,E)$ with $E=(10,-2+2i,-2,-2-2i)$. The spectrum appears twice. The zeros double $f_s$, and the second copy is the alias above the old limit. A low-pass filter now would fill in the values between the samples.}
+\ans{7}{(a) False, the length $T$ counts. (b) True: $X_{N-k}=\overline{X_k}$ for $k=0$ (with $X_N=X_0$) and $k=\frac N2$. (c) False, the numbers are the same as those of a true tone. (d) True, $X_k$ gets the factor $\zeta^{-k}$. (e) False: the neighbors have half of the size, since $\frac{\sin\pi d}{\pi d(1-d^2)}\to\frac12$ for $d\to\pm1$. (f) False, it is the same sum in a clever order.}
+\ans{8}{(a) $\frac{3.9}{0.68\pi}=1.826$ turns, so 58.4 spokes a second. $58.4-60=-1.6$: it seems to turn backward, $\frac{1.6}{32}=0.05$ turns a second, once in 20~s. (b) The tape passes 1.8 times a second, far below 15, so it goes forward at the true speed.}
+\ans{9}{(a) The alias is $50-f_s=\pm\frac14$, so 49.75 and 50.25. At 49.75 the machine turns a little more than once between two flashes: the right direction. (b) At 25 it turns exactly twice between two flashes, and the mark stands still. At 100 it turns half around: two marks opposite each other.}
+\ans{10}{(a) $\frac{24}{12.42}=1.9324$ a day. The alias is $1.9324-2=-0.0676$, a period of 14.8 days. (b) It has exactly 2 periods a day, so it looks like a constant and shifts the mean level. (c) $T=\frac1{1/12-1/12.42}=355$~h $=14.8$ days, the same number: both times ask when the two tides are one full period apart.}
+\ans{11}{(a) At $950-1{,}000=-50$, so exactly at 50~Hz. The filter leaves $\frac1{\sqrt{1+9.5^2}}=0.105$ of it and $\frac1{\sqrt{1+0.5^2}}=0.894$ of the signal, so it still has 12\% of the signal's strength. (b) Now 950~Hz lies below 5{,}000~Hz and keeps its own place. A digital filter can remove it without touching the 50~Hz.}
+\ans{12}{(a) $f_s=16$~kHz, so at $|10-16|=6$~kHz. (b) Remove everything from 8~kHz up: take \cmd{X = fft(x)}, set all lines with $|f_k|\ge8{,}000$~Hz to 0 (also those with $k>\frac N2$), and go back with \cmd{ifft}. Then keep every third sample.}
+\ans{13}{(a) $\frac1{0.5}=2$~s. (b) Lines every 0.5~Hz, but one smooth peak about 4~Hz wide to each side. (c) There the difference is 2.5~Hz, so 0.4~s.}
+\ans{14}{The distances are $\frac12$, $-\frac12$, $-4.5$, $-19.5$. Without a window: 0.64, 0.64, 0.071, 0.016. With Hann: 0.85, 0.85, 0.0037, 0.00004.}
+\ans{15}{(a) The third one moves. From $1{,}000m\pm380$: 380, 620, 1{,}380, 1{,}620, 2{,}380, $\ldots$, from $1{,}200m\pm180$: 180, 1{,}020, 1{,}380, 2{,}220, $\ldots$ The first that fits both is 1{,}380~Hz. (b) $23\cdot60=1{,}380$ teeth meet a second. The next common one is 4{,}620~Hz, so the recordings alone don't prove it.}
+\ans{16}{(a) $441{,}000\cdot88{,}200=3.9\cdot10^{10}$. (b) The result has $529{,}199$ samples, more than $2^{19}=524{,}288$, so $N=2^{20}$. Three FFTs and one product: $3\cdot2^{19}\cdot20+2^{20}=3.3\cdot10^7$, 1{,}200 times fewer. (c) The circle closes too early. The echo that should follow after the end sounds at the beginning, over the first 2~s.}
+\ans{17}{(a) The true frequency is $2{,}000t$: 2, 4, 6, 8~kHz. You hear 2 and 4~kHz, and then the tone falls to 2~kHz and to 0. (b) A zigzag. In 0.1~s the frequency changes by 200~Hz, so the top is only roughly at $2{,}000t$.}
+\ans{18}{(a) $\sin(2\pi\cdot0.48n)=-(-1)^n\sin(2\pi\cdot0.02n)$: a zigzag in a slow envelope. (b) The theorem. The straight lines are wrong. A sound card adds the curves $\frac{\sin u}u$ (or uses a good low-pass filter), and they fill the peaks between the samples. (c) The curve $\frac{\sin u}u$ falls slowly. Near $\frac{f_s}2$ the sum needs very many samples, so the filter must be long.}
+\ans{19}{(a) Hardly. The noise has lines near 0.08 and some up to 0.2. (b) After averaging, the floor is flat at $A\approx0.077$, and at 130~Hz you see about 0.126. In the long spectrum the floor is near 0.008, its highest lines near 0.025, and the tone has 0.1. (c) Averaging doesn't lower the floor, but it makes it even, and squares add: $0.077^2+0.1^2=0.126^2$. In the long recording $N$ is 100 times as large, so the floor is $\sqrt{100}$ times lower. The tone keeps its amplitude. (With Hann the floor is $\frac{2\sigma}{\sqrt N}$ times $\sqrt{1.5}$.)}
+\ans{20}{Tones with the distance 2~Hz need $T\ge\frac12$~s, with a Hann window 1~s. $f_s$ doesn't matter here. Zeros only give more points on the curve of the 0.25~s, whose peak reaches 4~Hz to each side. So the data can't tell whether there are one or two tones. She should record 1 to 2~s, at either rate.}
+\answerhead{Starred problems}
+\fullsol{21}{(a) Let $\vc e_0=(1,0,\ldots,0)$ and $h=C\vc e_0$, the first column of $C$. The unit vector $\vc e_m$ is $S^m\vc e_0$. If $CS=SC$, then $C\vc e_m=S^mC\vc e_0=S^mh$, with the entries $h_{n-m}$. So $(Cx)_n=\sum_mx_mh_{n-m}$, and this is $\sum_mh_mx_{n-m}$ when you count the other way round. If on the other hand $C$ is such a sum, then $(CSx)_n=\sum_mh_mx_{n-m-1}=(Cx)_{n-1}=(SCx)_n$.
+
+(b) $(C\vc v_k)_n=\sum_mh_m\zeta^{k(n-m)}=\zeta^{kn}\sum_mh_m\zeta^{-km}=H_k\zeta^{kn}$. So the eigenvalues are the DFT of $h$. The $\vc v_k$ are the columns of $\overline F^{\,T}$. With $D=\operatorname{diag}(H_0,\ldots,H_{N-1})$ we get $C\overline F^{\,T}=\overline F^{\,T}D$ and $C=\frac1N\overline F^{\,T}DF$. This is Theorem~4.4(b) again: transform, multiply, go back.
+
+(c) The forces are $-kCx$ with $h=(2,-1,0,\ldots,0,-1)$, and $H_j=2-\zeta^{-j}-\zeta^j=2-2\cos\frac{2\pi j}N=4\sin^2\frac{\pi j}N$. Along $\vc v_j$ the equation is $mc''=-kH_jc$, so $\omega_j=2\sqrt{\frac km}\sin\frac{\pi j}N$ for $j=0,\ldots,N-1$. $\omega_0=0$ is the free turning of the ring, and $j$ and $N-j$ have the same frequency.}
+\fullsol{22}{(a) The distances from the lines $p-1,p,p+1$ are $1+\varepsilon$, $\varepsilon$ and $\varepsilon-1$. All three have the same $|\sin\pi d|=|\sin\pi\varepsilon|$, so the sizes are to each other as $\frac1{|d(1-d^2)|}$. Now $|1-(1+\varepsilon)^2|=|\varepsilon|(2+\varepsilon)$ and $|1-(\varepsilon-1)^2|=|\varepsilon|(2-\varepsilon)$, so
+\[\frac ab=\frac{|\varepsilon|(1-\varepsilon^2)}{(1+\varepsilon)|\varepsilon|(2+\varepsilon)}=\frac{1-\varepsilon}{2+\varepsilon},\qquad\frac cb=\frac{|\varepsilon|(1-\varepsilon^2)}{(1-\varepsilon)|\varepsilon|(2-\varepsilon)}=\frac{1+\varepsilon}{2-\varepsilon}.\]
+
+(b) $\frac{c-a}b=\frac{(1+\varepsilon)(2+\varepsilon)-(1-\varepsilon)(2-\varepsilon)}{4-\varepsilon^2}=\frac{6\varepsilon}{4-\varepsilon^2}$ and $\frac{a+2b+c}b=2+\frac{4+2\varepsilon^2}{4-\varepsilon^2}=\frac{12}{4-\varepsilon^2}$. The quotient of the two is $\frac\varepsilon2$.
+
+(c) $\varepsilon=\frac{2\cdot193}{3{,}051}=0.1265$, so $f=225.1265\cdot\frac{8{,}000}{4{,}096}=439.70$~Hz. $1200\log_2\frac{439.70}{440}=-1.2$ cents.
+
+(d) Lines 0.30~Hz apart need 3.3~s, but the tuner has only 0.51~s. The distance of the lines says how close \emph{two} tones may be. Here we know that there is only one, and look for the top of its peak. Another tone nearby or strong noise would spoil the formula.}
+\fullsol{23}{(a) The trapezoid rule adds the values with the weight $\frac TN$, and the two ends with half of it. Since $f(0)=f(T)$, the ends join to one full value. Divided by $T$ this is $M_N$. And $M_N=\frac{X_0}N$ for the samples $x_n=f\bigl(\frac{nT}N\bigr)$. By~(\ref{eq:m84fold}) this is $\sum_jc_{jN}$, and $c_0$ is the mean.
+
+(b) Corners: $|c_n|\le\frac C{n^2}$ (Chapter~3), so the error is at most $\frac{2C}{N^2}\bigl(1+\frac14+\frac19+\cdots\bigr)$, like $\frac1{N^2}$, as usual for this rule. With derivatives of every order, $|c_n|$ is below $\frac{C_k}{n^k}$ for every $k$, so the error falls faster than every power of $\frac1N$.
+
+(c) $f$ and $c_4$ are real, so $c_{-4}=c_4$. The error is about $2c_4=5.47\cdot10^{-3}$. And $M_4=\frac14(1+e+1+e^{-1})=1.2715403$ is too large by $5.4744\cdot10^{-3}$. For $N=8$: $2c_8=1.99\cdot10^{-7}$, and that is what the computer finds.
+
+(d) It gives 1 in place of 0. All eight samples are 1: $\cos8t$ is an alias of the constant.}
+\fullsol{24}{(a) The inverse formula gives $\frac1{2\pi}\int_{-\pi f_s}^{\pi f_s}\frac1{\sqrt{f_s}}e^{i\omega(t-n/f_s)}d\omega=\frac1{\sqrt{f_s}}\cdot\frac{\sin\pi f_s(t-n/f_s)}{\pi(t-n/f_s)}$. This is $\sqrt{f_s}\,\frac{\sin\pi(f_st-n)}{\pi(f_st-n)}=s_n(t)$.
+
+(b) $\int s_ms_n\,dt=\frac1{2\pi}\int_{-\pi f_s}^{\pi f_s}\frac1{f_s}e^{i\omega(n-m)/f_s}d\omega$. This is the mean of $e^{i(n-m)\theta}$ over $-\pi<\theta<\pi$ with $\theta=\frac\omega{f_s}$: 1 for $m=n$ and 0 otherwise.
+
+(c) $\int x\,s_n\,dt=\frac1{2\pi}\int\hat x(\omega)\frac1{\sqrt{f_s}}e^{i\omega n/f_s}d\omega=\frac1{\sqrt{f_s}}x\bigl(\frac n{f_s}\bigr)$. The sampling theorem reads $x=\sum\frac{x_n}{\sqrt{f_s}}s_n$, so $\int|x|^2dt=\sum_m\sum_n\frac{x_m\overline{x_n}}{f_s}\int s_ms_n\,dt=\frac1{f_s}\sum|x_n|^2$.
+
+(d) Let $g$ be such a function. By equal energy $\int|x-g|^2dt=\frac1{2\pi}\int_{|\omega|>\pi f_s}|\hat x|^2d\omega+\frac1{2\pi}\int_{|\omega|<\pi f_s}|\hat x-\hat g|^2d\omega$. This is smallest for $\hat g=\hat x$ inside the band. So the closest signal is what the ideal low-pass filter makes of $x$, the projection of $x$ onto the functions $\sum a_ns_n$. In this sense the ideal filter is the best that you can do before you sample.}
+\fullsol{25}{(a) $e^{-2\pi ikn/N}=e^{-\pi ik^2/N}e^{-\pi in^2/N}e^{\pi i(k-n)^2/N}=\overline{b_k}\,\overline{b_n}\,b_{k-n}$. Put this into $X_k=\sum x_ne^{-2\pi ikn/N}$.
+
+(b) The sum needs $b_j$ only for $j=k-n$ from $-(N-1)$ to $N-1$, and these are $2N-1$ numbers. Let $u_n=x_n\overline{b_n}$ for $n<N$ and $u_n=0$ for $N\le n<M$. Write the $b_j$ on a circle of the length $M$: $v_j=b_j$ for $0\le j<N$, $v_{M-j}=b_j$ for $1\le j<N$ (since $b_{-j}=b_j$), and 0 between them. For $M\ge2N-1$ the two parts don't overlap. So for $k<N$ the circular convolution of $u$ and $v$ is $\sum_{n<N}u_nb_{k-n}$. For $k\ge N$ it gives other numbers, which we throw away.
+
+(c) $M\ge2{,}000{,}005$, so $M=2^{21}=2{,}097{,}152$. Three FFTs take $3\cdot2^{20}\cdot21=6.6\cdot10^7$ multiplications, the product in the middle $2.1\cdot10^6$, and the factors $\overline{b_n}$ and $\overline{b_k}$ another $2\cdot10^6$. Together about $7\cdot10^7$, in place of $10^{12}$: 14{,}000 times fewer.}
+\countanswers

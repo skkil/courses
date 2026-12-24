@@ -1,0 +1,43 @@
+\section*{Project: take a song apart}\addcontentsline{toc}{section}{Project}
+\textbf{Step 1.} If \cmd{notename} is wrong by an octave, you probably forgot the \cmd{- 1}, and if it is wrong only near C, you rounded after the division by 12. Tone 60 is C4 and tone 59 is B3.
+
+\textbf{Step 2.} (a) About 1, since the Hann window takes away half of the sum and the negative frequency holds another half. 437.5~Hz is exactly row 57, but 440~Hz lies a third of the way to the next row, and there the peak shows only 0.94.
+
+(b) A piece lasts 0.128~s, and the rows are 7.8~Hz apart. With $M=256$ (32~ms, 31~Hz) the starts are sharp, but neighboring half tones flow into each other. With $M=4{,}096$ (0.51~s, 2~Hz) the lines are thin, but one piece holds parts of two notes. You can't have both, by the last section of Chapter~3.
+
+\textbf{Step 3.} (c) Our largest error is far below 0.01~Hz. An error of some hertz means that the peak isn't corrected ($d$ left out, or with the wrong sign), one of 7.8~Hz that you forgot that row 1 is 0~Hz.
+
+(d) $g$ gets $0.4+0.9\cdot1+0.8\cdot0.6+0.7\cdot0.3=1.99$. For $\frac g2$ only the second and the fourth place hit a tone: $0.9\cdot0.4+0.7\cdot1=1.06$. For $2g$ it is $1+0.9\cdot0.3=1.27$. With equal weights the whistle fails. Then $g$, $\frac g2$, $\frac g3$ and $\frac g4$ get the same points, and the program takes the first one it meets, which is too low.
+
+\textbf{Step 4.} Our table:
+\begin{center}\small
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+note & G4 & A4 & B4 & B4 & D5 & A4 & D4 & G3\\\midrule
+start (s) & 0.192 & 0.592 & 0.992 & 1.296 & 1.600 & 2.192 & 2.800 & 3.296\\
+true start & 0.20 & 0.60 & 1.00 & 1.30 & 1.60 & 2.20 & 2.80 & 3.30\\
+length & 0.400 & 0.400 & 0.304 & 0.304 & 0.512 & 0.352 & 0.496 & 0.512\\
+true length & 0.38 & 0.38 & 0.28 & 0.28 & 0.58 & 0.35 & 0.48 & 0.60\\\bottomrule
+\end{tabular}
+\end{center}
+The largest error is 8~ms, and the pitches are right to 0.01~Hz. The two long notes seem too short, because they have died out to 30\% before they end. If you find 7 notes, you looked for changes of pitch. If the names are right but the first one belongs to a moment before the note, you measured the pitch at the start itself.
+
+(e) A piece that has just touched the new note holds a very short bit of it, and a short sound has a broad spectrum. So many rows get a little, and the sum of their amplitudes is already large. The sum of the \emph{squares} is the energy. It grows fastest when the middle of the window passes the start.
+
+(f) Up to about $s=0.08$, more than half of the tune's own root-mean-square value 0.14. Beyond that the noise itself makes jumps larger than a tenth, and extra notes appear where the tune is quiet. With 0.3 in place of 0.1 the program works up to $s=0.15$. But then it misses soft notes.
+
+\textbf{Step 5.} (g) Four values $\frac12-\frac12\cos\alpha$ with angles $\alpha$ that are a quarter turn apart: the cosines add up to 0, and $4\cdot\frac12=2$. Our error is $3\cdot10^{-16}$. If yours is about 0.5, you forgot the division by 2, and if it is large only at the beginning, the zeros in front.
+
+(h) With $\frac{3n}{256}$ of the storage:
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}\toprule
+$n$ & 1 & 2 & 3 & 5 & 10 & 20 & 40\\\midrule
+error (\%) & 68.4 & 61.4 & 45.6 & 29.9 & 17.2 & 12.2 & 8.4\\
+storage (\%) & 1.2 & 2.3 & 3.5 & 5.9 & 11.7 & 23.4 & 46.9\\
+right names & 5 & 5 & 8 & 8 & 8 & 8 & 8\\\bottomrule
+\end{tabular}
+\end{center}
+From $n=3$ on all names are right, with 96.5\% of the storage saved. With $n=1$ little more than the first overtone is left. An error of 46\% looks bad, but it compares the curves of $\vc x$ and $\vc y$ point by point. The names depend only on which tones are strong.
+
+\textbf{Step 6.} Typical differences: one sung note becomes two, because the voice slides (ask for more neighbors than 6). An echo of the room makes notes longer. The last note is missing, because it is softer than a third of the loudest (its energy is below a tenth). Two notes at once get one name.
+
+\textbf{Going further.} If you sort all numbers together, an average of 7 per piece gives the error 17\%, in place of 10: a third less storage.
