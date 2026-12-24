@@ -1,0 +1,341 @@
+% Notation of this volume (set here): u = 2^{-53} unit roundoff, fl(x), \delta relative rounding error with |\delta| <= u,
+% \kappa condition, \hat y computed value, e_n = x_n - r error of step n, order p and constant C, q bound for |g'|, tol, h step size.
+% Chapter 2 adds nodes x_0,...,x_n, p_n, T_n, error constants C h^p. Files for all chapters: labs/saferoot, newtonsys, cubspline, adapt, gaussrule, chebfit, chebval.
+\chapter{Computer Arithmetic and Roots}
+
+\begin{opening}
+A computer says that $0.1+0.2$ is not $0.3$. How can the same computer find the root of an equation to 15 digits in five steps?
+\end{opening}
+
+\bigpicture
+
+Ask for $0.1+0.2-0.3$, and the answer is $5.55\cdot10^{-17}$. The machine has only finitely many numbers. It stores the nearest one in place of $0.1$, and it rounds after every operation. Each of these errors is tiny, about one part in $10^{16}$, and most calculations never notice it. But one subtraction can turn an error in the 16th digit into an error in the first, and then the printed result is noise.
+
+Most numerical methods have a second error of their own, because they stop early. Newton's method for $E-\frac12\sin E=1$ has the errors 0.08, 0.0015, $6\cdot10^{-7}$ and $9\cdot10^{-14}$, and the fifth step reaches the level of rounding, where all further work is wasted. So two questions run through this volume. How fast does the error of the method fall? And how large does rounding get on the way?
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[axis y line=none,axis x line=bottom,axis line style={-latex},width=7.4cm,height=3.2cm,xmin=0,xmax=8.7,ymin=0,ymax=3.4,xtick={0.5,1,2,4,8},xticklabels={$\frac12$,1,2,4,8},ticklabel style={font=\small}]
+\addplot[main,ycomb,mark=none,line width=1pt]coordinates{(0.5,1)(0.625,1)(0.75,1)(0.875,1)(1,1)(1.25,1)(1.5,1)(1.75,1)(2,1)(2.5,1)(3,1)(3.5,1)(4,1)(5,1)(6,1)(7,1)(8,1)};
+\draw[black!70,line width=0.4pt,|-|](axis cs:4,1.7)--(axis cs:5,1.7);\node[font=\small,anchor=south]at(axis cs:4.5,1.8){1};
+\draw[black!70,line width=0.4pt,|-|](axis cs:2,1.7)--(axis cs:2.5,1.7);\node[font=\small,anchor=south]at(axis cs:2.25,1.8){$\frac12$};
+\end{axis}
+\end{tikzpicture}\hspace{3mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[ymode=log,axis lines=left,axis line style={-latex},grid=major,grid style={mbgrid},width=8.2cm,height=5.4cm,xmin=0,xmax=13.4,ymin=1e-17,ymax=20,every axis y label/.style={at={(0,1.02)},anchor=south west},ylabel={error},every axis x label/.style={at={(1.01,0)},anchor=west},xlabel={$n$},ticklabel style={font=\scriptsize},ytick={1e-15,1e-10,1e-5,1},xtick={0,2,...,12}]
+\addplot[black!60,semithick,mark=*,mark size=1pt]coordinates{(0,0.499)(1,0.0013)(2,0.249)(3,0.124)(4,0.0612)(5,0.03)(6,0.0143)(7,0.00651)(8,0.00261)(9,0.000654)(10,0.000322)(11,0.000166)(12,0.0000782)};
+\addplot[black,semithick,densely dashed,mark=*,mark size=1pt,mark options={solid}]coordinates{(0,0.499)(1,0.078)(2,0.00432)(3,0.00016)(4,5.78e-6)(5,2.08e-7)(6,7.5e-9)(7,2.7e-10)(8,9.72e-12)(9,3.5e-13)(10,1.26e-14)};
+\addplot[black,semithick,mark=*,mark size=1pt]coordinates{(0,0.499)(1,0.501)(2,0.0632)(3,0.00731)(4,0.000121)(5,2.3e-7)(6,7.22e-12)(7,4.4e-16)};
+\addplot[main,line width=1.2pt,mark=*,mark size=1.3pt]coordinates{(0,0.499)(1,0.0778)(2,0.00151)(3,5.87e-7)(4,8.92e-14)(5,2.2e-16)};
+\node[font=\small,anchor=south]at(axis cs:10.4,1.5e-3){bisection};\node[font=\small,anchor=west]at(axis cs:8.0,8e-10){fixed point};
+\node[font=\small,anchor=west](s)at(axis cs:7.7,3e-16){secant};\node[font=\small,anchor=east,mbblue]at(axis cs:3.9,6e-13){Newton};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the numbers from $\frac12$ to 8 of a toy computer with three binary digits. The gaps double at each power of 2. Right: errors for $E-\frac12\sin E=1$ after $n$ steps. The best two curves end where rounding begins.}\label{fig:m13-1open}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{5.5mm plus 2mm}{2mm}\tcbset{mbframe/.append style={before skip=3.2mm,after skip=3.2mm,top=2.2mm,bottom=2.2mm}}\setlength{\parskip}{0.45em plus 0.15em}
+\section{Numbers with 53 binary digits}
+
+\keyidea{The machine's numbers have a fixed count of digits, not a fixed gap. So every rounding is a small relative error, at most $2^{-53}\approx1.1\cdot10^{-16}$.}
+
+A \term{floating-point number} is $\pm s\cdot2^e$ with a fraction $s=1.b_1b_2\dots b_{52}$ in base 2, so $1\le s<2$, and a whole exponent $-1022\le e\le1023$. It fills 64 bits: one for the sign, 11 for $e$ and 52 for the digits after the point. (These are the rules of the standard IEEE~754. The first digit is always 1 and isn't stored.) Between $2^e$ and $2^{e+1}$ the gap is $2^{e-52}$. After 1 comes $1+2^{-52}$. This gap, $2.2\cdot10^{-16}$, is the command \cmd{eps}, and \cmd{eps(x)} is the gap at $x$. For a real number $x$ let $\operatorname{fl}(x)$ be the nearest number of the machine (in a tie, the one whose last digit is 0).
+
+\begin{theorem}{Rounding is a small relative error}\label{thm:m13-1round}\index{rounding}\index{unit roundoff}
+Let $u=2^{-53}\approx1.11\cdot10^{-16}$, the \textbf{unit roundoff}. If $|x|$ lies between the smallest $2^{-1022}$ and the largest number of the form above, then
+\[\operatorname{fl}(x)=x(1+\delta)\qquad\text{with}\qquad|\delta|\le u.\]
+The standard demands the same of each single operation $+,-,\times,\div$ and $\sqrt{\phantom x}$: the machine returns the exact result, rounded once.
+\end{theorem}
+\begin{proof}
+Let $2^e\le|x|<2^{e+1}$. The gap there is $2^{e-52}$, so the nearest number is at most $2^{e-53}$ away. Divide by $|x|\ge2^e$.
+\end{proof}
+
+In base 2, $0.1=0.000110011\dots$ never ends, so it can't be stored. The machine's $0.1$ and $0.2$ are a little too large, its $0.3$ a little too small. The sum is rounded up to the next number above that $0.3$, and the difference is one gap, $2^{-54}$. So never test computed numbers with \cmd{==}. Ask if $|a-b|$ is small.
+
+Beyond $1.8\cdot10^{308}$ comes \term{overflow}: the result is \cmd{Inf}. Below $2.2\cdot10^{-308}$ numbers lose digits and end in 0. $0/0$ and $\infty-\infty$ give \cmd{NaN} (``not a number''), which differs even from itself. \term[single precision]{Single precision} uses 32 bits, 24 digits and $u=2^{-24}\approx6\cdot10^{-8}$. It is common in graphics and machine learning because it is small and fast.
+
+\quickq{Which of the numbers 0.75, 0.7, $2^{60}+1$ does the machine have? What is \cmd{(1e16 + 1) - 1e16}?}
+
+\section{Lost digits}
+
+\keyidea{If you subtract nearly equal numbers, the good digits cancel and the wrong ones are left. Rewrite the formula so that this doesn't occur.}
+
+Let $\hat a=a(1+\delta_1)$ and $\hat b=b(1+\delta_2)$ with $|\delta_i|\le\delta$. Then $\hat a-\hat b$ misses $a-b$ by up to $\delta\,(|a|+|b|)$, and the relative error can be $\delta\cdot\frac{|a|+|b|}{|a-b|}$. For $a\approx b$ the fraction is huge. This is \term{cancellation}. The subtraction itself is exact here (Problem~25). It only shows the old errors.
+
+\textbf{A quadratic.} $x^2-10^8x+1=0$ has the roots $\frac12\bigl(10^8\pm\sqrt{10^{16}-4}\bigr)$, near $10^8$ and $10^{-8}$. The machine returns $7.45\cdot10^{-9}$ for the small one, 25\% too little. But the product of the roots is 1. So calculate the large one, where nothing cancels, and divide: $x_2=\frac1{x_1}=1.00\cdot10^{-8}$, right to all digits.
+
+\begin{keepbox}{Eight dangerous formulas and their cure}
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{38mm}L{25mm}L{73mm}@{}}\toprule
+formula & bad for & instead\\\midrule
+$\frac{-b\pm\sqrt{b^2-4ac}}{2a}$ & $b^2\gg|4ac|$ & the root without cancellation, then $x_2=\frac c{a\,x_1}$\\
+$\sqrt{x+1}-\sqrt x$ & large $x$ & $\frac1{\sqrt{x+1}+\sqrt x}$\\
+$1-\cos x$ & small $x$ & $2\sin^2\frac x2$\\
+$e^x-1$ and $\ln(1+x)$ & small $x$ & \cmd{expm1(x)} and \cmd{log1p(x)}\\
+$x^2-y^2$ & $x\approx y$ & $(x-y)(x+y)$\\
+$\sqrt{x^2+y^2}$ & huge or tiny $x,y$ & \cmd{hypot(x, y)}, no overflow of the squares\\
+mean of $x_i^2$ minus $\bar x^2$ & $\bar x$ large & mean of $(x_i-\bar x)^2$\\
+$\sum\frac{x^k}{k!}$ & $x\ll0$ & $1\big/e^{-x}$, with a sum of positive terms\\\bottomrule
+\end{tabular}}
+\end{keepbox}
+
+\quickq{For $x=10^{-8}$ the machine gives $\frac{1-\cos x}{x^2}=0$. Why? What is the right value?}
+
+\section{Condition, stability and long sums}
+
+\keyidea{Is a wrong result the fault of the problem, which magnifies every small change of its data, or of the method? Two numbers tell them apart.}
+
+\begin{definition}{Condition and backward error}\label{def:m13-1cond}\index{condition}\index{backward error}\index{stable method}
+\begin{parts}
+\item For $x\ne0$ and $f(x)\ne0$ the \textbf{condition} of ``calculate $f(x)$'' is $\kappa=\bigl|\frac{x\,f'(x)}{f(x)}\bigr|$.
+\item Let $\hat y$ be computed in place of $y=f(x)$. The \textbf{forward error} is $\frac{|\hat y-y|}{|y|}$. The \textbf{backward error} is the smallest $|\eta|$ for which $\hat y=f\bigl(x(1+\eta)\bigr)$: how far the data must be changed to make the result exact.
+\item A method is \textbf{stable} if its backward error is a small multiple of $u$ for all data. (The full name is \emph{backward stable}.)
+\end{parts}
+\end{definition}
+
+\begin{theorem}{Forward error $\lesssim$ condition $\times$ backward error}\label{thm:m13-1fwd}\index{forward error}
+Let $x,f(x)\ne0$, and let $f$ have a continuous second derivative near $x$. For $\hat y=f\bigl(x(1+\eta)\bigr)$ and small $\eta$ we have $\ \dfrac{|\hat y-y|}{|y|}\le\kappa\,|\eta|+C\eta^2$, with a constant $C$ that doesn't depend on $\eta$.
+\end{theorem}
+\begin{proof}
+By Taylor's theorem $f(x+x\eta)=f(x)+f'(x)\,x\eta+\frac12f''(c)\,x^2\eta^2$. Subtract $f(x)$ and divide by $|f(x)|$.
+\end{proof}
+
+The data themselves are rounded, so an error of the size $\kappa u$ can't be avoided: with $\kappa=10^6$ you lose six digits. A stable method loses hardly more.
+
+\begin{example}{Whose fault?}\label{ex:m13-1fault}
+\emph{(a)} $\ln x$ has $\kappa=\frac1{|\ln x|}$. At $x=1.000001$ this is $10^6$. If $x$ comes from a measurement or a rounded calculation, no program can help.
+
+\emph{(b)} $1-\cos x$ for small $x$ has $\kappa=\frac{x\sin x}{1-\cos x}\approx2$, a harmless problem. But the formula goes through $c=\cos x$, and the step $c\mapsto1-c$ has the condition $\frac{c}{1-c}\approx\frac2{x^2}$. For $x=10^{-8}$ this is $2\cdot10^{16}$, and it magnifies the rounding of $c$. The formula is to blame, and $2\sin^2\frac x2$ cures it.
+\end{example}
+
+\textbf{Long sums} are the simplest example of a stable method: the result is the exact sum of slightly changed numbers.
+
+\begin{theorem}{Error of a sum}\label{thm:m13-1sum}\index{sum!rounding error of a}
+Let $\hat s$ be the sum of the machine numbers $x_1,\dots,x_n$, added in this order. Then
+\[|\hat s-s|\le\bigl((1+u)^{n-1}-1\bigr)\sum_{i=1}^n|x_i|\approx(n-1)\,u\sum_{i=1}^n|x_i|.\]
+\end{theorem}
+\begin{proof}
+The partial sums are $\hat s_1=x_1$ and $\hat s_k=(\hat s_{k-1}+x_k)(1+\delta_k)$. Multiply out: in $\hat s=\hat s_n$ each $x_i$ stands with a product of at most $n-1$ factors $1+\delta_k$. Such a product differs from 1 by at most $(1+u)^{n-1}-1$, since $|\delta_k|\le u$. (Expand it and use the triangle inequality.) Add over $i$.
+\end{proof}
+
+If all terms have the same sign, the relative error is at most about $n\,u$. If they cancel, $\sum|x_i|$ is much larger than $|\sum x_i|$, and the \emph{problem} is badly conditioned. Terms that are added late pass through fewer roundings, so add the small ones first.
+
+The worst case does happen. In single precision 0.1, added a million times, gives 100{,}958, because over long stretches every rounding goes the same way. \term[compensated summation]{Compensated summation} keeps what each addition loses and gives it back in the next step:
+\begin{center}
+$y=x_k-c,\qquad z=t+y,\qquad c=(z-t)-y,\qquad t=z$\qquad(start with $t=c=0$).
+\end{center}
+Without rounding $c$ would be 0. In the machine it is what was added too much. The error is then at most about $2u\sum|x_i|$ if $nu$ is small (not proved here), and the sum above becomes 100{,}000.
+
+\quickq{(a)~Find the condition of $x^5$ and of $x-a$. When is the second one large? (b)~You add $10^5$ payments of about 100 dollars in double precision. Is the total right to a cent?}
+
+\section{Brackets, and how well a root can be known}
+
+\keyidea{Halving a bracket gains one binary digit per step. But near the root rounding blurs the sign of $f$, and at a multiple root the blur is wide.}
+
+Bisection (Volume~M3, Chapter~1) keeps $f(a)$ and $f(b)$ of different sign and halves $[a,b]$. After $n$ steps the root of a continuous $f$ is known to $\frac{b-a}{2^n}$. Three decimals cost ten steps, and this never fails. Allow at least an error of $2\,\text{\cmd{eps}}\cdot|b|$, because a bracket of two neighbors can't be halved.
+
+\begin{property}{The best that any method can do}\label{prop:m13-1best}\index{root!attainable accuracy}\index{condition!of a root}
+Let $f$ near $r$ be wrong by up to $\delta$, through rounding or inexact coefficients. Then its sign is uncertain where $|f(x)|\le\delta$. To first order this is the zone
+\[|x-r|\le\frac{\delta}{|f'(r)|}\ \text{ at a simple root},\qquad|x-r|\le\Bigl(\frac{m!\,\delta}{|f^{(m)}(r)|}\Bigr)^{1/m}\ \text{ at a root of order }m.\]
+\end{property}
+
+For near $r$ Taylor's theorem gives $f(x)\approx\frac{f^{(m)}(r)}{m!}(x-r)^m$. Set the size equal to $\delta$.
+
+The polynomial $x^3-6x^2+12x-8$ is $(x-2)^3$. At 2 its terms have the sizes 8, 24, 24, 8, together 64, so $\delta\approx64u=7\cdot10^{-15}$ and the zone reaches $1.9\cdot10^{-5}$ to each side. And indeed \cmd{saferoot} (Section~1.6) with the tolerance $10^{-12}$ on $[1,2.7]$ returns 1.99999, five digits instead of twelve. The computed $f$ is exactly 0 there. Simple roots can be as bad: if you change the coefficient $-55$ of $x^9$ in $(x-1)(x-2)\cdots(x-10)$ in its ninth digit, to $-55\,(1+10^{-8})$, then at 7 the value changes by $55\cdot10^{-8}\cdot7^9=22$. There $|f'(7)|=4320$, so the root moves by 0.005.
+
+\quickq{Bisection starts with $[0,8]$. How many steps give an error below $10^{-9}$?}
+
+\section{Fixed points}
+
+\keyidea{Write the equation as $x=g(x)$ and put $x$ into $g$ again and again. If $|g'|\le q<1$, each step shrinks the error by the factor $q$ or more.}
+
+\begin{theorem}{Fixed-point iteration}\label{thm:m13-1fix}\index{fixed-point iteration}\index{linear convergence}
+Let $g$ map $[a,b]$ into itself, with $|g'(x)|\le q<1$ there. Then $g$ has exactly one fixed point $r=g(r)$ in $[a,b]$. From every start $x_0$ in $[a,b]$ the steps $x_{n+1}=g(x_n)$ converge to $r$, with
+\[|x_n-r|\le q^n\,|x_0-r|\qquad\text{and}\qquad|x_n-r|\le\frac q{1-q}\,|x_n-x_{n-1}|.\]
+If $g'$ is continuous and no $x_n$ equals $r$, then $\frac{x_{n+1}-r}{x_n-r}\to g'(r)$.
+\end{theorem}
+\begin{proof}
+$g(x)-x$ is $\ge0$ at $a$ and $\le0$ at $b$, so it has a root $r$. By the mean value theorem $|g(x)-g(z)|\le q\,|x-z|$. Two fixed points would give $|r-r'|\le q\,|r-r'|$, so $r=r'$. With $z=r$ each step shrinks the error by $q$. For the second bound,
+\[|x_n-r|\le q\,|x_{n-1}-r|\le q\,|x_{n-1}-x_n|+q\,|x_n-r|,\]
+and solve for $|x_n-r|$. The quotient is $g'(c)$ with $c$ between $x_n$ and $r$, and $c\to r$.
+\end{proof}
+
+Kepler's equation $E-\frac12\sin E=1$ gives $g(E)=1+\frac12\sin E$. It maps $[1,2]$ into itself with $|g'|\le\frac12\cos1<0.28$, and at the root $g'(r)=0.036$. So each step gains 1.4 digits (dashed in Figure~\ref{fig:m13-1open}). An equation has many forms $x=g(x)$. If $|g'(r)|>1$, the steps run away, and you need another form.
+
+\quickq{$x^3=x+4$ has the root 1.796. Which form converges, $x=x^3-4$ or $x=\sqrt[3]{x+4}$? How fast?}
+
+\section{Newton, secant and the order of convergence}
+
+\keyidea{Newton's method doubles the number of digits in a step. The secant method multiplies it by 1.618, without a derivative, and inside a bracket it can't fail.}
+
+\begin{definition}{Order of convergence}\label{def:m13-1order}\index{order!of convergence}
+Let $x_n\to r$ with the errors $e_n=x_n-r\ne0$. The \textbf{order} is $p$ if $\frac{|e_{n+1}|}{|e_n|^p}\to C$ with $0<C<\infty$. For $p=1$ we need $C<1$. This is \textbf{linear} convergence with the \textbf{rate} $C$.
+\end{definition}
+
+Taking logarithms of three errors in a row, $p\approx\dfrac{\ln|e_{n+1}/e_n|}{\ln|e_n/e_{n-1}|}$. If you don't know $r$, use the steps $x_{n+1}-x_n$ in place of the errors.
+
+\textbf{Newton.}\index{Newton's method!order} $x-\frac{f(x)}{f'(x)}$ is a fixed-point iteration, with $g'=\frac{f\,f''}{f'^2}$, which is 0 at a simple root. So it is faster than linear. The proof in Volume~M3, Chapter~4 gives more: $e_{n+1}/e_n^2\to f''(r)/(2f'(r))$, for our Kepler equation 0.259. One case is safe from bad starts: if $f'>0$ and $f''\ge0$ to the right of $r$, the steps from every start there fall to $r$. The curve lies above its tangent, so the tangent meets the axis between $r$ and $x_n$, and the limit $x$ of the falling steps satisfies $f(x)=0$. At a root of order $m$ Newton's method is only linear, with the rate $1-\frac1m$ (also there).
+
+\begin{theorem}{The secant method}\label{thm:m13-1sec}\index{secant method}\index{order!of the secant method}
+Let $f$ have a continuous second derivative near $r$, $f(r)=0$, $f'(r)\ne0$, and let
+\[x_{n+1}=x_n-f(x_n)\,\frac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})}.\]
+If $x_0\ne x_1$ are close enough to $r$ and no $x_n$ equals $r$, then $x_n\to r$ and $\dfrac{e_{n+1}}{e_n\,e_{n-1}}\to C$ with $C=\dfrac{f''(r)}{2f'(r)}$. If also $C\ne0$, the order is $\varphi=\frac{1+\sqrt5}2\approx1.618$.
+\end{theorem}
+\begin{proof}
+Write $f(r+e)=e\,k(e)$ with $k(e)=\int_0^1f'(r+te)\,dt$. Then $k'(e)=\int_0^1t\,f''(r+te)\,dt$ is continuous, and $k'(0)=\frac12f''(r)$. Put $f(x_n)=e_nk_n$ into the rule and use one denominator:
+\[e_{n+1}=e_n-e_nk_n\frac{e_n-e_{n-1}}{e_nk_n-e_{n-1}k_{n-1}}=e_n\,e_{n-1}\,\frac{k_n-k_{n-1}}{f(x_n)-f(x_{n-1})}=e_n\,e_{n-1}\,\frac{k'(\xi)}{f'(\eta)}.\]
+In the last step the mean value theorem gave $e_n-e_{n-1}$ above and below. Near $r$ the last fraction is bounded by some $K$. If $|e_0|,|e_1|\le\frac1{2K}$ (and close enough), each error is at most half of the one before, so $e_n\to0$. Then $\xi,\eta$ tend to 0 and $r$, and the fraction to $C$.
+
+\emph{The order.} Let $y_n=\ln|Ce_n|$. We know $y_{n+1}=y_n+y_{n-1}+\varepsilon_n$ with $\varepsilon_n\to0$. Let $z_n=y_{n+1}-\varphi y_n$. Since $\varphi^2=\varphi+1$, we have $1-\varphi=-\frac1\varphi$, so $z_n=-\frac1\varphi z_{n-1}+\varepsilon_n$. Each step shrinks $z$ and adds something that tends to 0, so $z_n\to0$. This says $\frac{|e_{n+1}|}{|e_n|^\varphi}\to|C|^{\varphi-1}$.
+\end{proof}
+
+A Newton step costs two values, $f$ and $f'$, a secant step only one. Two secant steps multiply the number of digits by $\varphi^2=2.6$, so for equal work the secant method usually wins. Near the end $f(x_n)-f(x_{n-1})$ is a cancellation, but it spoils only the step, which is tiny.
+
+\textbf{Safe and fast.} \cmd{saferoot} below takes the secant step if it lands between the best point so far and the middle of the bracket. Otherwise, or if the bracket hasn't halved within three steps, it bisects. No step is shorter than half the tolerance, so that the last point jumps over the root and closes the bracket. \cmd{fzero} works on the same plan.
+
+\begin{keepbox}{A root finder that can't fail}
+\labcode[belowskip=1mm]{labs/saferoot.m}
+\end{keepbox}
+
+\projectstep{This is the first of your six routines. For Kepler's equation on $[0,3]$ and the tolerance $10^{-12}$ it needs 11 values of $f$, bisection 44. Test it on a triple root too.}
+
+\quickq{A method has the errors $10^{-2}$, $10^{-3}$, $2\cdot10^{-5}$. Estimate its order. Which method may it be, and what comes next?}
+
+\mbneed{12\baselineskip}
+\section{Several equations}
+
+\keyidea{Replace the curve's tangent by the Jacobian matrix: each step solves a linear system. Far from the solution shorten the step until $|\vc F|$ falls.}
+
+\begin{method}{Newton's method with damping}\label{met:m13-1sys}\index{Newton's method!several unknowns}\index{damping}
+To solve $\vc F(\vc x)=\vc0$ with $n$ equations and $n$ unknowns, repeat:
+\begin{enumerate}[itemsep=0pt,topsep=1pt]
+\item Solve $J(\vc x)\,\vc s=-\vc F(\vc x)$, where $J$ is the Jacobian matrix (Volume~M6, Chapter~1).
+\item Take $\vc x+t\vc s$ with the first $t$ of $1,\frac12,\frac14,\dots$ for which $|\vc F(\vc x+t\vc s)|\le|\vc F(\vc x)|$.
+\end{enumerate}
+\end{method}
+
+If $J(\vc r)$ is invertible and the second derivatives of $\vc F$ are continuous, then near $\vc r$ the full steps converge quadratically (Problem~24). Each step estimates the error of the point before it: $\vc x-\vc r\approx J^{-1}\vc F(\vc x)$. So a small $|\vc F|$ means a small error only if $J$ is well away from singular.
+
+\begin{example}{A position from three masts}\label{ex:m13-1mast}
+A phone measures its distances to masts at $(0,0)$, $(8,16)$ and $(11,-2)$ (in km) by the time that a signal takes. Its clock is wrong, so all three come out too long by the same unknown $b$: 5.6, 13.6 and 10.6~km. Find $(x,y)$ and $b$. (In space you need four satellites.)
+
+\solution
+The equations are $\sqrt{(x-a_i)^2+(y-c_i)^2}+b=d_i$. A row of $J$ is $\bigl(\frac{x-a_i}{R_i},\frac{y-c_i}{R_i},1\bigr)$, where $R_i$ is the distance. From $(5,5,0)$ the steps give $(2.863,\,4.045,\,0.715)$, then $(3.0013,\,3.9999,\,0.6012)$, and after four steps $(3,4)$ and $b=0.6$ to 15 digits. From $(20,20,0)$ the full steps run away, to $(-97,-113,154)$ and then to thousands. With damping seven steps are enough.
+\end{example}
+
+When no good start is known, put a parameter into the equation, solve it where that is easy, and move the parameter in small steps, with each solution as the next start (\term{continuation}, Problem~17).
+
+\quickq{Do one Newton step for $x+y=3$, $xy=1$ from $(3,0)$.}
+
+\lab{Rounding, rates and a position}{\cmd{single}, \cmd{eps}}
+
+\cmd{single(x)} rounds to single precision. \cmd{newtonsys(F, J, x)}, in the folder \cmd{labs}, is Method~\ref{met:m13-1sys} in ten lines.
+
+\labcode{labs/ch01_machine.m}
+\labout{labs/out/ch01_machine.txt}
+
+The columns are bisection, fixed point, secant and Newton. The last number is rounding and may differ.
+
+\textbf{Now you.} (a)~Plot the four columns with \cmd{semilogy}, and estimate the last three orders from three errors each. (b)~Compute $\frac{1-\cos x}{x^2}$ for $x=10^{-1},10^{-2},\dots,10^{-9}$ as it stands and with the cure. Where is the bad formula best, compared with $\frac12$ or with the cure? (c)~Call \cmd{saferoot} for $x^3-6x^2+12x-8$ on $[1,\,2.7]$ and plot $f$ on $2\pm3\cdot10^{-5}$ with 500 points. What do you see? (d)~Start \cmd{newtonsys} from $(20,20,0)$ and from $(60,-40,0)$.
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{31mm}L{119mm}@{}}\toprule
+Rounding & $\operatorname{fl}(x)=x(1+\delta)$, $|\delta|\le u=2^{-53}\approx1.1\cdot10^{-16}$, the same for each operation\\
+Condition, stability & $\kappa=\bigl|\frac{xf'}{f}\bigr|$; $\ $ forward error $\lesssim\kappa\,\times$ backward error; cancellation: rewrite\\
+Sum & error $\lesssim(n-1)\,u\sum|x_i|$, compensated about $2u\sum|x_i|$\\
+Best accuracy & $\delta/|f'(r)|$ at a simple root, $(m!\,\delta/|f^{(m)}(r)|)^{1/m}$ at order $m$\\
+Fixed point & $|x_n-r|\le\frac q{1-q}|x_n-x_{n-1}|$, linear with the rate $|g'(r)|$\\
+Orders & Newton 2, $e_{n+1}\approx Ce_n^2$; secant 1.618, $e_{n+1}\approx Ce_ne_{n-1}$; $\ C=\frac{f''(r)}{2f'(r)}$\\
+Systems & solve $J\vc s=-\vc F$, halve the step until $|\vc F|$ falls\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\setlength{\parskip}{0.4em plus 0.2em}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Find the gap between neighboring numbers at 1, at 1{,}000 and at $10^{10}$. Up to which whole number does double precision have \emph{every} whole number? Answer the last question for single precision too.
+\end{problem}
+\begin{problem}
+Rewrite so that nothing cancels: \begin{mbrow}[itemjoin=\hspace{1em}]\item $x-\sqrt{x^2-1}$ for large $x$\item $\ln(x+1)-\ln x$ for large $x$\item $\sin(x+h)-\sin x$ for small $h$\item $\dfrac1{1-x}-\dfrac1{1+x}$ for small $x$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the condition of \begin{mbrow}[itemjoin=\hspace{1em}]\item $\sqrt x$\item $e^x$ at $x=10$\item $\ln x$ at $x=1.01$\item $\tan x$ at $x=1.57$.\end{mbrow} How many digits do you lose in each case?
+\end{problem}
+\begin{problem}
+Solve $x^2-60x+1=0$ as a computer with four decimal digits would: round every result to four digits. Do it with the usual formula, then with the product of the roots. The small root is 0.016671.
+\end{problem}
+\begin{problem}
+$x^3+x=1$ can be written as $x=\frac1{1+x^2}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $g(x)=\frac1{1+x^2}$ satisfies Theorem~\ref{thm:m13-1fix} on $[0,1]$ with $q=\frac{3\sqrt3}8\approx0.65$.\item Start from 0.7. After how many steps is the error surely below $10^{-6}$?\item The root is 0.68233. Find the true rate.\end{mbrow}
+\end{problem}
+\begin{problem}
+Estimate the order of each method from its errors, and predict the next error.
+\begin{rowparts}\item $0.04,\ 0.012,\ 0.0036$\item $0.1,\ 0.003,\ 2.7\cdot10^{-6}$\item $10^{-1},\ 10^{-2},\ 4\cdot10^{-4}$\end{rowparts}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item In the machine $(a+b)+c=a+(b+c)$.\item $x-x$ is always 0.\item If a method is stable, its result has a small relative error.\item If $|x_n-x_{n-1}|<10^{-6}$ in a fixed-point iteration, then $|x_n-r|<10^{-6}$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+In 1991 a Patriot missile battery in Dhahran counted time in tenths of a second. The official report says that the change to seconds lost digits because the registers had only 24 bits. Suppose that 0.1 was cut off after 23 binary places. (This gives the error that the report states.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the error of this 0.1. (\cmd{floor(0.1*2\^{}23)/2\^{}23} helps.)\item The battery had run for about 100 hours. How far off was its time, and how far does a missile fly in this time at 1{,}676~m/s?\item Name two changes that would have avoided this.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Four readings of a scale are $10^8+4$, $10^8+7$, $10^8+13$ and $10^8+16$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Calculate the variance as the mean of the squares minus the square of the mean, and as the mean of $(x_i-\bar x)^2$.\item The exact squares need 54 binary digits. Explain the result of the first way.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Add the series $e^x=\sum\frac{x^k}{k!}$ for $x=-20$ until the terms no longer matter. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Compare with $e^{-20}=2.0612\cdot10^{-9}$.\item The largest term is about $4.3\cdot10^7$. Use Theorem~\ref{thm:m13-1sum} to explain the size of the error.\item Is the problem or the method at fault? Find the condition.\end{mbrow}
+\end{problem}
+\begin{problem}
+The pressure lost in a pipe depends on a friction factor $f$, which engineers find from Colebrook's equation. For a certain pipe and flow $y=\frac1{\sqrt f}$ satisfies
+\[y=-2\log_{10}\bigl(5.41\cdot10^{-5}+2.51\cdot10^{-5}\,y\bigr).\]
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Do two steps from $y=7$.\item Show that $|g'|\le0.11$ for $y\ge6$, and bound the error after the second step.\item Find $f$ to three digits.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A comet moves on a long ellipse with $e=0.97$. Its position follows from Kepler's equation $E-0.97\sin E=0.05$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Iterate $E\mapsto0.05+0.97\sin E$ from 0.05. How many steps are needed for an error of $10^{-10}$? Compare with $g'(r)$ at the root $r=0.588296$.\item Show that Newton's method converges from $E=\pi$, and count its steps.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item With \cmd{roots(poly(1:n))} the machine multiplies out $(x-1)\cdots(x-n)$ and finds the roots again. Find the largest error for $n=5,10,15,20$.\item Let every coefficient $a_k$ be off by the relative error $u$. Show that to first order the root $r$ moves by at most $\frac{u}{|p'(r)|}\sum|a_k|\,r^k$, and compare for $n=10$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A robot arm has a first part 3~dm and a second part 2~dm long, at the angles $\alpha$ and $\beta$ to the $x$-axis. Its hand should reach $(4,1)$: $\ 3\cos\alpha+2\cos\beta=4$, $\ 3\sin\alpha+2\sin\beta=1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Do one Newton step from $\alpha=0$, $\beta=\frac\pi2$.\item Show that $\det J=6\sin(\beta-\alpha)$. In which positions does the method fail, and what does the arm look like there?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Faster for free.)\index{Aitken's extrapolation} Suppose that the errors of a linear method are exactly $e_{n+1}=\lambda e_n$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $r=x_{n+2}-\frac{(x_{n+2}-x_{n+1})^2}{x_{n+2}-2x_{n+1}+x_n}$.\item Kepler's fixed-point steps from 1 are 1.4207354924, 1.4943809926, 1.4985408844, and the root is 1.4987011335. Apply the formula to these three.\item What about rounding in this formula, once the steps are tiny?\end{mbrow}
+\end{problem}
+\begin{problem}
+Somebody wants to avoid finding out the order $m$ of a root and uses Newton's method for $w(x)=\frac{f(x)}{f'(x)}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $f(x)=(x-r)^mg(x)$ with $g(r)\ne0$ and $g$ smooth. Show that $w$ has a simple root at $r$.\item Write the step with $f,f',f''$.\item The order is 2 again. Why can't you still find the triple root of $x^3-6x^2+12x-8$ to 15 digits?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Below a critical temperature iron is magnetic. In a simple model its magnetization $x>0$ satisfies $x=\tanh(\beta x)$, where $\beta>1$ falls as the iron gets hotter. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Follow the positive solution from $\beta=3$ down to 1.01, with each solution as the start for the next Newton iteration.\item Find $f'(r)$ for $f(x)=x-\tanh(\beta x)$ and $\beta=3$, 1.2, 1.01. Why does the task get harder?\item Show that $x\approx\sqrt{3(\beta-1)}$ near $\beta=1$.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Add $\frac1{k^2}$ for $k=1,\dots,10^6$ in single precision, once from $k=1$ up and once from $k=10^6$ down. The exact sum is 1.644933. Explain both results, and find the $k$ after which the first sum no longer changes.
+\end{problem}
+\begin{problem}
+Two programs return bad values. The first calculates $\sqrt{x+1}-\sqrt x$ at $x=10^{12}$ and gives $5.00004\cdot10^{-7}$ in place of $5.00000\cdot10^{-7}$. The second calculates $\ln x$ for $x=1+10^{-12}$, typed in this way, and gives $1.0000889\cdot10^{-12}$ in place of $1.0000000\cdot10^{-12}$. Which of the two can be repaired without changing its input, and what should the user of the other one do?
+\end{problem}
+\begin{problem}
+Find what is wrong, and repair it. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item \cmd{x = 0; while x \~{}= 1, x = x + 0.1; end} never ends.\item A bisection stops when \cmd{b - a < 1e-16}, and for a root near 5 it never does.\item A student measures the order of Newton's method from the last three errors $8.9\cdot10^{-14}$, $4.4\cdot10^{-16}$, $2.2\cdot10^{-16}$, finds $p=0.13$ and doubts the theorem.\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Horner's rule.)\index{Horner's rule} $p(x)=a_nx^n+\dots+a_0$ is computed by $\hat b_n=a_n$ and $\hat b_k=\operatorname{fl}(\hat b_{k+1}x+a_k)$ down to $\hat b_0$, with one rounding for the product and one for the sum. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\hat b_0$ is the exact value at $x$ of a polynomial with the coefficients $a_k(1+\theta_k)$, where $|\theta_k|\le(1+u)^{2n}-1$. So Horner's rule is stable.\item Conclude that the error is at most about $2n\,u\sum|a_k||x|^k$.\item Apply this to $x^3-6x^2+12x-8$ at $x=2+\varepsilon$. For which $\varepsilon$ is even the sign of the result uncertain by this bound?\item Why does the form $(x-2)^3$ have no such zone?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Iterating with errors.) Let $g$, $q$ and $r$ be as in Theorem~\ref{thm:m13-1fix}, but in the machine $x_{n+1}=g(x_n)+\delta_n$ with $|\delta_n|\le\delta$. Assume that all $x_n$ stay in $[a,b]$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $|x_n-r|\le q^n|x_0-r|+\frac\delta{1-q}$.\item Why does it not matter that the errors of early steps were large? Compare with a sum of $n$ terms.\item In Newton's method the derivative is wrong by a relative error of up to $\frac1{100}$. What becomes of the order, and what of the final accuracy?\item In (a) let $g$ depend on the data as well, and $q=0.999$. What does the bound say about the condition of the problem?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(One derivative, two steps.) Let $f$ have a continuous second derivative, with $f(r)=0\ne f'(r)$. From $x$ calculate $y=x-\frac{f(x)}{f'(x)}$ and then $x^+=y-\frac{f(y)}{f'(x)}$, with the \emph{old} derivative. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $C=\frac{f''(r)}{2f'(r)}$. Show that $\frac{x^+-r}{(x-r)^3}\to2C^2$ as $x\to r$. So the order is 3 if $C\ne0$.\item If $f$ and $f'$ cost the same, compare the gain per value with Newton and the secant method.\item For a system of $n$ equations, what does the second step save?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Newton in $\mathbb R^n$.) Let $\vc F(\vc r)=\vc0$, and let $\vc F$ be differentiable on a ball $B$ around $\vc r$. For all $\vc x,\vc y$ in $B$ let $\|J(\vc x)-J(\vc y)\|\le\gamma\,|\vc x-\vc y|$ and $\|J(\vc x)^{-1}\|\le\beta$, where $\|A\|$ is the largest singular value. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\vc F(\vc r)-\vc F(\vc x)-J(\vc x)(\vc r-\vc x)$ is at most $\frac\gamma2|\vc r-\vc x|^2$ long. (Integrate along the line from $\vc x$ to $\vc r$.)\item Deduce $|\vc x^+-\vc r|\le\frac{\beta\gamma}2|\vc x-\vc r|^2$ for a full Newton step $\vc x^+$.\item From which starts does the method surely converge?\item Show that for the damped method $\vc s$ always points in a direction in which $|\vc F|^2$ falls, if $\vc F(\vc x)\ne\vc0$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The exact subtraction.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $x,y$ be machine numbers with $y\le x\le2y$ and $y\ge2^{-1022}$. Show that $x-y$ is a machine number, so that the subtraction makes no error. (Write both as whole multiples of the gap at $y$.)\item A flat triangle has the sides $a\ge b\ge c$, all machine numbers. Its area is $\frac14\sqrt{(a+(b+c))(c-(a-b))(c+(a-b))(a+(b-c))}$. Show that $a-b$ is computed exactly, and that no bracket suffers from cancellation of rounded numbers.\item (Computer.) In single precision compare it with Heron's formula $\sqrt{s(s-a)(s-b)(s-c)}$, $s=\frac{a+b+c}2$, for $a=2$, $b=1.0001$, $c=1$. The exact area for the three \emph{stored} sides is 0.01000095.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

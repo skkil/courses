@@ -1,0 +1,335 @@
+% Notation: nodes x_0,...,x_n; p_n interpolation polynomial; f[x_0,...,x_k] divided difference; T_n Chebyshev, P_n Legendre polynomial;
+% spline s with m_i = s''(x_i), h_i = x_{i+1}-x_i; T(h) trapezoid rule; w_i weights; \delta error of one value of f; order h^p as in M7, Chapter 2.
+\chapter{Approximation and Integration}
+
+\begin{opening}
+Why can a curve through more points be a worse curve? And how can five values of a function give its area to nine digits?
+\end{opening}
+
+\bigpicture
+
+A computer never knows a function, only some of its values. To draw it, differentiate it or find its area, put a polynomial through the values and work with that. This is easy, and with equally spaced points it can go badly wrong. Eleven points on the harmless curve $\frac1{1+25x^2}$ give a polynomial that swings up to 1.9 where the curve is almost 0. With 21 points the error is 60.
+
+The remedy is a better choice of points, not fewer of them. Points that crowd toward the ends of the interval make the error 0.11 in the first case and 0.015 in the second. A mathematical library computes sines with such polynomials. Areas gain even more. For $\int_{-1}^1e^x\,dx$ the trapezoid rule with 200 points errs by $2\cdot10^{-5}$, and five well-chosen points with suitable weights err by $8\cdot10^{-10}$.
+
+If you can't choose the points, use many short cubics that join smoothly, a spline. And if the function is wild in one place only, let the program find that place and put its points there.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,width=7.8cm,height=5.3cm,xmin=0,xmax=1.09,ymin=-0.4,ymax=2.25,xtick={0.5,1},ytick={1,2},ylabel={},xticklabel style={anchor=north west,inner sep=2pt}]
+\addplot[black,semithick,smooth]coordinates{(0.000,1.000)(0.025,0.990)(0.050,0.959)(0.075,0.909)(0.100,0.843)(0.125,0.765)(0.150,0.679)(0.175,0.589)(0.200,0.500)(0.225,0.417)(0.250,0.343)(0.275,0.282)(0.300,0.235)(0.325,0.205)(0.350,0.191)(0.375,0.190)(0.400,0.200)(0.425,0.217)(0.450,0.235)(0.475,0.249)(0.500,0.254)(0.525,0.244)(0.550,0.216)(0.575,0.167)(0.600,0.100)(0.625,0.017)(0.650,-0.073)(0.675,-0.159)(0.700,-0.226)(0.725,-0.257)(0.750,-0.231)(0.775,-0.131)(0.800,0.059)(0.825,0.345)(0.850,0.719)(0.875,1.152)(0.900,1.579)(0.925,1.892)(0.940,1.959)(0.950,1.924)(0.960,1.804)(0.963,1.759)(0.975,1.423)(0.985,0.999)(0.990,0.726)(1.000,0.038)};
+\addplot[main,line width=1.2pt,smooth]coordinates{(0.000,1.000)(0.025,0.992)(0.050,0.969)(0.075,0.932)(0.100,0.881)(0.125,0.820)(0.150,0.749)(0.175,0.672)(0.200,0.591)(0.225,0.509)(0.250,0.430)(0.275,0.354)(0.300,0.286)(0.325,0.226)(0.350,0.176)(0.375,0.138)(0.400,0.110)(0.425,0.094)(0.450,0.088)(0.475,0.090)(0.500,0.099)(0.525,0.111)(0.550,0.126)(0.575,0.139)(0.600,0.149)(0.625,0.153)(0.650,0.150)(0.675,0.140)(0.700,0.122)(0.725,0.099)(0.750,0.072)(0.775,0.045)(0.800,0.021)(0.825,0.006)(0.850,0.003)(0.875,0.013)(0.900,0.035)(0.925,0.064)(0.940,0.079)(0.950,0.086)(0.960,0.087)(0.963,0.086)(0.975,0.075)(0.985,0.054)(0.990,0.039)(1.000,-0.005)};
+\addplot[helper,domain=0:1,samples=70]{1/(1+25*x^2)};
+\addplot[only marks,mark=*,mark size=1.3pt,black]coordinates{(0.0000,1.0000)(0.2000,0.5000)(0.4000,0.2000)(0.6000,0.1000)(0.8000,0.0588)(1.0000,0.0385)};
+\addplot[only marks,mark=o,mark size=1.7pt,mbblue,thick]coordinates{(0.9898,0.0392)(0.9096,0.0461)(0.7557,0.0654)(0.5406,0.1204)(0.2817,0.3351)(0.0000,1.0000)};
+\node[font=\small,anchor=east]at(axis cs:0.84,1.45){equal spacing};
+\node[font=\small,anchor=west,mbblue](c)at(axis cs:0.27,0.8){Chebyshev points};\draw[mbblue!70,line width=0.4pt](axis cs:0.6,0.68)--(axis cs:0.61,0.17);
+\end{axis}
+\end{tikzpicture}\hspace{3mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[ymode=log,xmode=log,axis lines=left,axis line style={-latex},grid=major,grid style={mbgrid},width=7.6cm,height=5.3cm,xmin=0.9,xmax=320,ymin=1e-11,ymax=8,every axis y label/.style={at={(0,1.02)},anchor=south west},ylabel={error},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-10pt},xlabel={values of $f$},ticklabel style={font=\scriptsize},ytick={1e-9,1e-6,1e-3,1},xtick={1,10,100}]
+\addplot[black,semithick,mark=*,mark size=1.1pt]coordinates{(2,0.7358)(3,0.1927)(5,0.04876)(9,0.01223)(17,0.00306)(33,0.0007651)(200,1.978e-5)};
+\addplot[black,semithick,densely dashed,mark=*,mark size=1.1pt,mark options={solid}]coordinates{(3,0.01165)(5,0.0007924)(9,5.063e-5)(17,3.182e-6)(33,1.992e-7)(65,1.245e-8)};
+\addplot[main,line width=1.2pt,mark=*,mark size=1.3pt]coordinates{(1,0.3504)(2,0.007706)(3,6.546e-5)(4,2.951e-7)(5,8.248e-10)};
+\node[font=\small,anchor=south west]at(axis cs:20,2.5e-3){trapezoid};\node[font=\small,anchor=west]at(axis cs:34,2.2e-6){Simpson};\node[font=\small,anchor=west,mbblue]at(axis cs:5.6,1.2e-9){Gauss};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the curve $\frac1{1+25x^2}$ (dashed) and two polynomials of degree 10 through 11 of its points on $[-1,1]$, right half. Right: errors for $\int_{-1}^1e^x\,dx$ with three rules.}\label{fig:m13-2open}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{8\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{5.5mm plus 2mm}{2mm}\tcbset{mbframe/.append style={before skip=3.2mm,after skip=3.2mm,top=2.2mm,bottom=2.2mm}}\setlength{\parskip}{0.45em plus 0.15em}
+\section{One polynomial through the points}
+
+\keyidea{Through $n+1$ points goes exactly one polynomial of degree at most $n$. Its error is a derivative of $f$ times the product of the distances to the nodes.}
+
+Let $x_0,\dots,x_n$ be different numbers, the \term[node]{nodes}. Two polynomials of degree at most $n$ that agree at $n+1$ nodes are equal, because their difference has too many roots (Volume~M1). To build the polynomial, add one node at a time.
+
+\begin{method}{Two forms of the interpolation polynomial $p_n$}\label{met:m13-2forms}\index{interpolation}\index{divided difference}\index{Newton form}\index{barycentric formula}\index{Lagrange form}
+\textbf{Newton form}, by hand: $\ p_n(x)=\sum\limits_{k=0}^nf[x_0,\dots,x_k]\,(x-x_0)\cdots(x-x_{k-1})$ with the \textbf{divided differences}
+\[f[x_i]=f(x_i),\qquad f[x_i,\dots,x_k]=\frac{f[x_{i+1},\dots,x_k]-f[x_i,\dots,x_{k-1}]}{x_k-x_i}.\]
+\textbf{Barycentric form}, for a computer:
+\[p_n(x)=\sum_{j=0}^n\frac{w_j\,f(x_j)}{x-x_j}\Bigm/\sum_{j=0}^n\frac{w_j}{x-x_j}\qquad\text{with}\qquad w_j=\prod_{k\ne j}\frac1{x_j-x_k}.\]
+\end{method}
+\begin{proof}
+\emph{Newton.} $p_k-p_{k-1}$ is 0 at $x_0,\dots,x_{k-1}$, so it is $c\,(x-x_0)\cdots(x-x_{k-1})$, and $c$ is the leading coefficient of $p_k$. Let $q$ pass through the points $1$ to $k$. Then $\frac{(x-x_0)\,q-(x-x_k)\,p_{k-1}}{x_k-x_0}$ passes through all of them, so it is $p_k$. Compare the coefficients of $x^k$. \emph{Barycentric.} The Lagrange polynomial $\ell_j(x)=\prod_{k\ne j}\frac{x-x_k}{x_j-x_k}$ is 1 at $x_j$ and 0 at the other nodes, so $p_n=\sum f(x_j)\,\ell_j$. Write $\ell_j=\frac{w_j}{x-x_j}\prod_k(x-x_k)$, and divide by the same formula for the function 1.
+\end{proof}
+
+For $(0,1)$, $(1,3)$, $(3,1)$ the divided differences are $1,3,1$, then $2,-1$, then $-1$. So $p_2(x)=1+2x-x(x-1)$. A fourth point adds one term. The barycentric form needs only a few times $n$ operations per point $x$ once the $w_j$ are known. Avoid the powers $1,x,x^2,\dots$ at high degree: their coefficients are badly conditioned.
+
+\begin{theorem}{Error of interpolation}\label{thm:m13-2err}\index{interpolation!error of}
+Let $f$ be $n+1$ times differentiable on an interval that contains the nodes and $x$. Then there is a $c$ in it with
+\[f(x)-p_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}\,(x-x_0)(x-x_1)\cdots(x-x_n).\]
+\end{theorem}
+\begin{proof}
+Let $x$ be no node and $w(t)=(t-x_0)\cdots(t-x_n)$. Choose the number $K$ so that $\varphi(t)=f(t)-p_n(t)-K\,w(t)$ is 0 at $t=x$. Then $\varphi$ has $n+2$ zeros. By Rolle's theorem $\varphi'$ has $n+1$, and so on, and $\varphi^{(n+1)}$ has one, $c$. There $0=f^{(n+1)}(c)-K\,(n+1)!$.
+\end{proof}
+
+If you add $x$ as a node, the Newton form gives the same error as $f[x_0,\dots,x_n,x]\,w(x)$. So $f[x_0,\dots,x_k]=\frac{f^{(k)}(c)}{k!}$ for some $c$ between the nodes.
+
+\quickq{A table lists $\sin x$ in steps of 0.01. How wrong can a straight line between two entries be?}
+
+\section{Where to put the points}
+
+\keyidea{Equally spaced nodes make the product $\prod(x-x_i)$ huge near the ends. Take the zeros of a Chebyshev polynomial, and its largest value is as small as it can be.}
+
+For 21 equal nodes on $[-1,1]$ the product $|w(x)|$ is at most $5\cdot10^{-9}$ for $|x|\le0.1$, but reaches $2\cdot10^{-4}$ near the ends. The derivatives of $\frac1{1+25x^2}$ grow fast as well (like $5^n\,n!$), and together they make \term{Runge's example} in Figure~\ref{fig:m13-2open}. We can't change $f$, but we can change $w$.
+
+\begin{theorem}{Chebyshev polynomials}\label{thm:m13-2cheb}\index{Chebyshev polynomial}\index{Chebyshev points}
+Let $T_n(x)=\cos(n\theta)$ for $x=\cos\theta$, so $T_0=1$, $T_1=x$ and $T_{n+1}=2x\,T_n-T_{n-1}$. Its zeros are the \textbf{Chebyshev points} $\cos\frac{(2j+1)\pi}{2n}$, $j=0,\dots,n-1$.
+\begin{parts}
+\item Every polynomial $x^n+\dots$ of degree $n\ge1$ reaches at least the size $2^{1-n}$ somewhere on $[-1,1]$, and $2^{1-n}T_n$ doesn't exceed it.
+\item With the $n+1$ zeros of $T_{n+1}$ as nodes, $|f(x)-p_n(x)|\le\dfrac{\max|f^{(n+1)}|}{2^n\,(n+1)!}$ on $[-1,1]$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+The recurrence is $\cos(n+1)\theta+\cos(n-1)\theta=2\cos\theta\cos n\theta$. It shows that $T_n$ has the leading term $2^{n-1}x^n$. (a) $2^{1-n}T_n$ takes the values $\pm2^{1-n}$ in turn at the $n+1$ points $\cos\frac{k\pi}n$. If $q=x^n+\dots$ were smaller in size everywhere, $2^{1-n}T_n-q$ would have the signs $+,-,+,\dots$ at these points, so $n$ zeros. But its degree is below $n$, a contradiction. (b) Now $w=2^{-n}T_{n+1}$. Use Theorem~\ref{thm:m13-2err}.
+\end{proof}
+
+On $[a,b]$ take the points $\frac{a+b}2+\frac{b-a}2\cos\theta$. The largest errors for Runge's curve are:
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+degree&10&20&40\\\midrule
+equal spacing&1.92&59.8&$1.0\cdot10^5$\\
+Chebyshev points&0.11&0.015&0.00029\\\bottomrule
+\end{tabular}
+\end{center}
+If $f$ has a power series around every point of $[-1,1]$, the error at Chebyshev points falls like $\rho^{-n}$ with some $\rho>1$ (not proved here). For Runge's curve $\rho=1.22$, for $e^x$ or $\sin x$ it falls faster than any such power.
+
+\quickq{Find $T_2$ and $T_3$. Which three nodes on $[0,2]$ are best for a parabola?}
+
+\section{How a library computes a sine}
+
+\keyidea{Reduce the argument to a short interval, then use one short polynomial. The Chebyshev form gives its coefficients as cosine sums, and the last ones tell you the error.}
+
+Write $p_n=\sum_{k=0}^nc_kT_k$. With $x_j=\cos\theta_j$ this is a sum of cosines in $\theta$, and on the grid $\theta_j=\frac{(2j+1)\pi}{2n+2}$ these waves are orthogonal (Volume~M5, Chapter~4). So\index{Chebyshev series}
+\[c_k=\frac2{n+1}\sum_{j=0}^nf(x_j)\cos k\theta_j,\qquad c_0\text{ half of that}.\]
+For smooth $f$ the $c_k$ fall quickly. Since $|T_k|\le1$, dropping terms costs at most the sum of the dropped $|c_k|$.
+
+\begin{example}{Sine to nine digits with four coefficients}\label{ex:m13-2sine}
+Subtract the nearest multiple of $\frac\pi2$ from $x$. What is left is $r$ with $|r|\le\frac\pi4$, and $\sin x$ is $\pm\sin r$ or $\pm\cos r$. For $\sin r$ take the degree 7. The Taylor polynomial errs by up to $3.1\cdot10^{-7}$, at the ends. The one through 8 Chebyshev points errs by $2.4\cdot10^{-9}$ and also has only the four odd terms. At degree 11 the error is a few $10^{-15}$. The library \cmd{fdlibm}, used in Android for example, takes degree 13 on this interval and tunes the coefficients down to rounding.
+\end{example}
+
+\textbf{What is best?}\index{best approximation} If you measure the error by $\int_{-1}^1(f-p)^2\,dx$, the best $p$ is the projection $\sum c_kP_k$ on the orthogonal Legendre polynomials, $c_k=\frac{2k+1}2\int_{-1}^1fP_k\,dx$ (Volumes~M5, Chapter~4, and M9, Chapter~2). If you measure it by the \emph{largest} error, there is exactly one best polynomial of degree $\le n$, and its error reaches its largest size at $n+2$ points or more, with alternating signs (not proved here; Problem~25 shows that such a polynomial is best). Chebyshev points come close to it: for $n=20$ their error is at most 3.9 times the smallest possible one. With equal spacing the factor is 11{,}000 (Problem~21).
+
+\quickq{Why not use one polynomial for all $|x|\le10$ and save the reduction?}
+
+\section{Cubic splines}
+
+\keyidea{Use a separate cubic between any two nodes, and let slopes and second derivatives agree where they meet. One linear system gives the curve, which bends as little as possible.}
+
+A \term{cubic spline} $s$ through $(x_i,y_i)$, $i=0,\dots,n$, is a cubic on each piece $[x_i,x_{i+1}]$ and has a continuous second derivative. Let $h_i=x_{i+1}-x_i$ and $d_i=\frac{y_{i+1}-y_i}{h_i}$. The unknowns are $m_i=s''(x_i)$.
+
+\begin{theorem}{The spline system}\label{thm:m13-2spline}\index{spline!natural}\index{spline!clamped}
+\begin{parts}
+\item At the inner nodes $\ h_{i-1}m_{i-1}+2(h_{i-1}+h_i)\,m_i+h_im_{i+1}=6\,(d_i-d_{i-1})$. With $m_0=m_n=0$ (\textbf{natural} spline), or with given slopes at both ends (\textbf{clamped}), there is exactly one solution.
+\item The natural spline bends least: $\int_{x_0}^{x_n}s''^2\,dx\le\int_{x_0}^{x_n}g''^2\,dx$ for every $g$ with a continuous second derivative through the same points.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) On a piece $s''$ is the line from $m_i$ to $m_{i+1}$. Integrate twice and use the values at the ends. With $h=h_i$, $u=x_{i+1}-x$ and $v=x-x_i$ this is
+\[s=\frac{m_iu^3+m_{i+1}v^3}{6h}+\Bigl(\frac{y_i}h-\frac{m_ih}6\Bigr)u+\Bigl(\frac{y_{i+1}}h-\frac{m_{i+1}h}6\Bigr)v.\]
+At $x_i$ this gives the slope $d_i-\frac{h_i}6(2m_i+m_{i+1})$ on the right and $d_{i-1}+\frac{h_{i-1}}6(m_{i-1}+2m_i)$ on the left. Set them equal. (A given end slope gives one equation of the same kind.) If all right sides are 0, look at the row of the largest $|m_i|$: $2(h_{i-1}+h_i)|m_i|\le(h_{i-1}+h_i)|m_i|$, so all $m_i=0$. A square system with this property has exactly one solution.
+
+(b) Let $v=g-s$, so $v(x_i)=0$. Then $\int s''v''=\bigl[s''v'\bigr]_{x_0}^{x_n}-\int s'''v'$. The bracket is 0, since $s''=0$ at the ends. On each piece $s'''$ is constant and $\int v'=0$. So $\int g''^2=\int s''^2+\int v''^2$.
+\end{proof}
+
+Each equation has only three unknowns, so $n$ nodes cost about $8n$ operations (Chapter~3). For clamped ends with the true slopes $|f-s|\le\frac5{384}h^4\max|f''''|$ with the largest $h_i$ (not proved here), order 4. The natural spline has only order 2 near the ends if $f''\ne0$ there. If you know nothing about the ends, use MATLAB's \cmd{spline(x, y, t)}. It lets the first two pieces be one cubic, and the last two as well. A change in one $y_i$ hardly moves the curve five nodes away (Problem~24), and there is no Runge effect: 20 pieces give Runge's curve to 0.003, better than both polynomials of degree 20.
+
+\projectstep{\cmd{cubspline(x, y, t, d)} in \cmd{labs} is the second routine, with end slopes \cmd{d} or natural without. Test its order on $\cos x$ with clamped ends: the error falls 16 times when $h$ is halved.}
+
+\quickq{Find the natural spline's $m_1$ for the points $(0,0)$, $(1,1)$, $(2,0)$, and $s(\frac12)$.}
+
+\section{Slopes, and the best step}
+
+\keyidea{A smaller step makes the formula better and the rounding worse. The sum of both errors is smallest at a step that you can calculate.}
+
+By Taylor's theorem (Volume~M3, Chapter~4) $\frac{f(a+h)-f(a)}h$ misses $f'(a)$ by $\frac h2f''(c)$, order 1, and
+\[\frac{f(a+h)-f(a-h)}{2h}=f'(a)+\frac{h^2}6f'''(c),\qquad\frac{f(a+h)-2f(a)+f(a-h)}{h^2}=f''(a)+\frac{h^2}{12}f''''(c).\]
+(In the first formula add $f(a\pm h)=f(a)\pm hf'+\frac{h^2}2f''\pm\frac{h^3}6f'''(c_\pm)$, and take the mean of the two $f'''$ values, which $f'''$ takes somewhere between. The second goes in the same way.)
+
+\begin{property}{Best step for the central difference}\label{prop:m13-2step}\index{step size!best}\index{difference formula}
+Let $|f'''|\le K$ near $a$, and let each value of $f$ be wrong by up to $\delta$. Then the error of the central difference is at most $\frac K6h^2+\frac\delta h$. This bound is smallest for $h=\bigl(\frac{3\delta}K\bigr)^{1/3}$.
+\end{property}
+
+Two values that are wrong by $\delta$ give the quotient the error $\frac{2\delta}{2h}$, and $\frac K3h-\frac\delta{h^2}=0$ gives the best $h$. For $\sin x$ at 1 with $\delta\approx u$ this is $h\approx10^{-5}$, with an error near $10^{-11}$. With $h=10^{-11}$ the error is $10^{-6}$. About a third of the digits is always lost. Data have a larger $\delta$ and need a larger step: if positions are known to 3~m and $|f'''|\le2$~m/s$^3$, take $h=1.7$~s, not 0.1~s.
+
+\textbf{Two bad values make a good one.}\index{Richardson extrapolation} Let $A(h)=A+Ch^p+{}$smaller terms. Then
+\[A\approx A(\tfrac h2)+\frac{A(\frac h2)-A(h)}{2^p-1},\]
+because the terms with $C$ cancel. This is \term{Richardson extrapolation}. The fraction is also an estimate of the error of $A(\frac h2)$, the same that you know from Volume~M7, Chapter~2.
+
+\quickq{Central differences of a function give 0.5394 for $h=0.2$ and 0.5400 for $h=0.1$. Find a better value.}
+
+\section{Better trapezoids}
+
+\keyidea{Extrapolation turns a few trapezoid values into many digits. For a full period of a smooth wave the plain trapezoid rule is already excellent.}
+
+Integrate the interpolation polynomial, and you have a rule for the integral. On equal nodes the degrees 1 and 2 give the trapezoid rule $T(h)$ and Simpson's rule (Volume~M4, Chapter~2). These and their relatives are the \term[Newton-Cotes rule]{Newton-Cotes rules}. Their high degrees inherit Runge's trouble: with 9 nodes some weights are already negative. So cut $[a,b]$ into panels and keep the degree low.
+
+For smooth $f$ the trapezoid rule has the error $c_1h^2+c_2h^4+c_3h^6+\dots$ with only even powers (not proved here; Volume~M30, Chapter~2). So extrapolate again and again, with $2^p=4,16,64,\dots$ This is \term{Romberg's method}. For $\int_{-1}^1e^x\,dx=2.3504024$ with 1, 2, 4 and 8 panels:
+\begin{center}\small
+\begin{tabular}{@{}rllll@{}}\toprule
+panels&$T(h)$&$p=2$&$p=4$&$p=6$\\\midrule
+1&3.0861613&&&\\
+2&2.5430806&2.3620538&&\\
+4&2.3991663&2.3511948&2.3504709&\\
+8&2.3626313&2.3504530&2.3504036&2.3504025\\\bottomrule
+\end{tabular}
+\end{center}
+The nine values of $f$ that give the last $T$ with the error 0.012 also give $10^{-7}$. (The column $p=2$ is Simpson's rule.)
+
+\textbf{Whole periods.}\index{trapezoid rule!for a periodic function} If $f$ has the period $b-a$, the sum over $n$ equal steps is exact for each wave in its Fourier series, except for those with $n$, $2n,\dots$ swings, because the others add up to 0 on the grid (Volume~M5, Chapter~4). For smooth $f$ these waves are tiny. For $\int_0^{2\pi}e^{\cos x}\,dx=7.95493$ eight values err by $1.3\cdot10^{-6}$ and twelve by $6.5\cdot10^{-12}$. Don't improve this with Simpson's weights.
+
+\quickq{Do one step of Richardson extrapolation for $\int_0^1x^4\,dx$ from $T(1)$ and $T(\frac12)$. What is the error?}
+
+\section{Gauss rules}
+
+\keyidea{Choose the $n$ nodes as well as the $n$ weights. Then the rule is exact up to the degree $2n-1$, twice as far as you would expect.}
+
+\begin{theorem}{Gauss's rule}\label{thm:m13-2gauss}\index{Gauss rule}\index{Legendre polynomial!zeros of}
+Let $x_1,\dots,x_n$ be the zeros of the Legendre polynomial $P_n$, and let $w_i=\int_{-1}^1\ell_i(x)\,dx$. The rule
+\[\int_{-1}^1f(x)\,dx\approx w_1f(x_1)+\dots+w_nf(x_n)\]
+is exact for all polynomials of degree at most $2n-1$. All $w_i$ are positive. No rule with $n$ nodes is exact for all polynomials of degree $2n$.
+\end{theorem}
+\begin{proof}
+\emph{The zeros} are $n$ different points in $(-1,1)$. If $P_n$ changed its sign there at only $k<n$ points $t_i$, then $P_n\cdot\prod(x-t_i)$ would never change its sign, but its integral is 0, because $P_n$ is orthogonal to all polynomials of lower degree. \emph{Exact.} By construction the rule is exact up to the degree $n-1$. Divide: $f=q\,P_n+r$ with $q$ and $r$ of degree at most $n-1$. Then $\int f=\int r$ by orthogonality. The rule gives $\sum w_if(x_i)=\sum w_ir(x_i)=\int r$ too. \emph{Weights.} $\ell_i^2$ has the degree $2n-2$, so $0<\int\ell_i^2=\sum_jw_j\ell_i(x_j)^2=w_i$. \emph{Not more.} For any nodes $\prod(x-x_i)^2$ has a positive integral, but the rule gives 0.
+\end{proof}
+
+For $n=2$ the nodes are $\pm\frac1{\sqrt3}$ with the weights 1, for $n=3$ they are $0,\pm\sqrt{0.6}$ with the weights $\frac89,\frac59,\frac59$. In general they are the eigenvalues of a small symmetric matrix (Problem~22), and \cmd{gaussrule} below finds them. For $[a,b]$ put $x=\frac{a+b}2+\frac{b-a}2t$ and multiply by $\frac{b-a}2$. Five points on $e^x$ err by $8\cdot10^{-10}$. Positive weights mean that errors in the values aren't magnified. For other weight functions, such as the bell curve $e^{-x^2/2}$ on the whole line, other orthogonal polynomials play the part of $P_n$ (Problem~14).
+
+\quickq{Find $\int_0^1x^3\,dx$ with two Gauss points, and check that it is exact.}
+
+\mbneed{11\baselineskip}
+\section{Adaptive rules and many dimensions}
+
+\keyidea{Estimate the error on each piece, and halve only the pieces where it is too large. In many dimensions every grid is too expensive, and random points win.}
+
+\begin{method}{Adaptive Simpson}\label{met:m13-2adapt}\index{adaptive integration}
+On $[a,b]$ calculate Simpson's rule $S_1$ with one parabola and $S_2$ with two. The error of $S_2$ is about $E=\frac{|S_2-S_1|}{15}$. If $E\le\text{tol}$, return $S_2+\frac{S_2-S_1}{15}$. Otherwise treat both halves in the same way, each with the tolerance $\frac{\text{tol}}2$.
+\end{method}
+
+For $\int_0^1\sqrt x\,dx$ the slope is infinite at 0. With the tolerance $10^{-8}$ \cmd{adapt} needs 317 values and puts most of them near 0. Simpson's rule with equal panels needs about 40{,}000 for an error of $10^{-8}$. MATLAB's \cmd{integral(f, a, b)} works on the same plan with better rules.
+
+\begin{mistake}
+Trusting the estimate blindly. For $1+e^{-10^6(x-0.3)^2}$ on $[0,1]$ the first five values are all 1. So $E=0$, and \cmd{adapt} returns 1 at once. The peak is worth 0.0018. If you know where something happens, cut the interval there. And if $f$ is infinite at an end, as $\frac1{\sqrt x}$ at 0, substitute first ($x=t^2$).
+\end{mistake}
+
+\textbf{Many dimensions.}\index{curse of dimension}\index{Monte Carlo method!against a grid} A grid with $N$ points in $d$ dimensions has the step $N^{-1/d}$, so a rule of order $p$ has an error of the size $N^{-p/d}$. Random points give $\frac{\sigma}{\sqrt N}$ in every dimension (Volume~M10, Chapter~4). So Simpson's rule, with $p=4$, loses to chance for $d>8$.
+
+\quickq{A rule of order 4 needs 10 points per direction for an error of $10^{-4}$. How many are these for $d=6$? How many random points with $\sigma=1$?}
+
+\lab{Points for curves, sines and areas}{\cmd{...} at the end of a line}
+
+\cmd{chebfit} and \cmd{chebval}, in \cmd{labs}, find the $c_k$ and add up the series. The estimate, the size of the last two $c_k$, is usually too large. Three dots continue a line.
+
+\labcode{labs/ch02_approx.m}
+\labout{labs/out/ch02_approx.txt}
+
+\cmd{polyfit} may warn that its powers are badly conditioned.
+
+\textbf{Now you.} (a)~Plot the error of the central difference for $\sin x$ at 1 against $h=10^{-1},10^{-1.5},\dots,10^{-14}$ with \cmd{loglog}. Read off the two slopes of the V and the best $h$. (b)~Draw a letter: choose about ten points $(x_i,y_i)$ on it, let $t_i=i$, and plot the splines $x(t)$ and $y(t)$ against each other. (c)~Collect the points that \cmd{adapt} uses for \cmd{g} and plot them on the curve. (d)~Test \cmd{adapt} with the tolerance $10^{-8}$ on $e^x$, $\frac1{1+x^2}$ and $\cos50x$ on $[0,1]$. Is the estimate always larger than the error?
+
+\begin{keepbox}{Two integrators}
+\labcode[belowskip=1mm]{labs/adapt.m}
+\labcode[belowskip=1mm]{labs/gaussrule.m}
+\end{keepbox}
+
+\projectstep{\cmd{adapt} is the third routine. Give your own the same output, value, estimate and number of values, and a test on integrals that you know.}
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{31mm}L{119mm}@{}}\toprule
+Interpolation & $f-p_n=\frac{f^{(n+1)}(c)}{(n+1)!}\prod(x-x_i)$; compute with the barycentric form\\
+Nodes & zeros of $T_{n+1}$, product at most $2^{-n}$ on $[-1,1]$; equal spacing fails at the ends\\
+Spline & tridiagonal system for $m_i=s''(x_i)$, order 4 with the right end slopes\\
+Slopes & central: $\frac K6h^2+\frac\delta h$, best $h=(3\delta/K)^{1/3}$\\
+Richardson & $A(\frac h2)+\frac{A(h/2)-A(h)}{2^p-1}$; repeated on trapezoids: Romberg\\
+Gauss & zeros of $P_n$, exact to the degree $2n-1$, positive weights\\
+Adaptive & $E=\frac{|S_2-S_1|}{15}$ per piece; $N^{-p/d}$ on grids, $N^{-1/2}$ at random\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\setlength{\parskip}{0.4em plus 0.2em}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Find the polynomial through $(0,2)$, $(1,3)$, $(3,-1)$ by divided differences. Then add the point $(-1,-5)$ with as little work as possible.
+\end{problem}
+\begin{problem}
+Before there were calculators, people used tables. How small must the step of a table of $\ln x$ for $1\le x\le2$ be so that straight lines between the entries err by at most $10^{-6}$? How many entries are these?
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write $x^3$ as a sum of Chebyshev polynomials.\item Which polynomial of degree 2 or less comes closest to $x^3$ on $[-1,1]$, and how large is its error?\item Where is the error largest? How does this fit the rule of alternating signs?\end{mbrow}
+\end{problem}
+\begin{problem}
+A natural spline goes through $(0,0)$, $(1,2)$, $(2,2)$, $(3,0)$. Write the two equations and solve them. What is the height at $x=1.5$? Compare with the parabola through the first three points.
+\end{problem}
+\begin{problem}
+You know the values of $f$ to $10^{-4}$, and $|f''|$ and $|f'''|$ are at most 1. Find the best step and the bound on the error for the central difference, and in the same way for the forward difference.
+\end{problem}
+\begin{problem}
+Find $\int_1^3\frac{dx}x=\ln3=1.098612$ with two and with three Gauss points. Compare with Simpson's rule on three points.
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If $f$ is a cubic, then $p_3=f$ for any four nodes.\item A cubic is its own natural spline.\item At Chebyshev points $p_n$ is the polynomial with the smallest largest error.\item A Gauss rule with 4 points is exact for $x^9$ on $[-1,1]$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A pump was tested at four flows (invented data): 0, 10, 20, 30 liters per second gave the heights 32, 31, 27, 19~m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $p_3$ in Newton's form and the height at 15 liters per second.\item Which flow gives 25~m? Do two secant steps for $p_3(q)=25$ from 20 and 25.\item Would you trust $p_3(35)$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A chip without a cosine needs $\cos x$ for $|x|\le\frac\pi4$ with an error below $10^{-8}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which degree does Theorem~\ref{thm:m13-2cheb} guarantee? (Mind the length of the interval.)\item Which degree would Taylor's polynomial need?\item How do you get $\cos1000$? (You may use a sine of the same accuracy.) How exactly must you know $\pi$ for it?\end{mbrow}
+\end{problem}
+\begin{problem}
+A receiver gives the position of a car once per second, each value wrong by up to 3~m. The third derivative of the position is at most 2~m/s$^3$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which central difference is best, with $h=1$, 2 or 3~s? Bound its error.\item The same receiver could give 10 positions per second. A colleague uses $h=0.1$ ``for more precision''. What is the bound now?\item Use the fast data better.\end{mbrow}
+\end{problem}
+\begin{problem}
+Find $\int_0^1\frac{dx}{1+x}=\ln2$ by hand from the five values at $0,\frac14,\frac12,\frac34,1$ with Romberg's method. How large are the errors of the best trapezoid value, of Simpson's rule and of the last entry?
+\end{problem}
+\begin{problem}
+A meridian of the Earth is nearly an ellipse with the half axes $a=6378.137$~km and $b=6356.752$~km. Its length is $\int_0^{2\pi}\sqrt{a^2\sin^2t+b^2\cos^2t}\,dt$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use the trapezoid rule with 4 and with 8 steps, and compare with the exact 40{,}007.862~km.\item Do the same for $a=2$, $b=1$ with 8, 16 and 32 steps. (Exact: 9.688448221.) Why is the first case so easy?\end{mbrow}
+\end{problem}
+\begin{problem}
+$\int_0^1\frac{\cos x}{\sqrt x}\,dx=1.8090485$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What do Simpson's rule and \cmd{adapt} do with it?\item Three Gauss points avoid 0 and give 1.5600. Why is this so bad?\item Substitute $x=t^2$ and use three Gauss points again.\end{mbrow}
+\end{problem}
+\begin{problem}
+(An average over the bell curve.)\index{Gauss rule!for the normal law} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $Z$ be standard normal. Find $a$ and weights $w_0,w_1$ so that $\mathrm E\,f(Z)\approx w_1f(-a)+w_0f(0)+w_1f(a)$ is exact for $1,x^2,x^4$. (The moments are 1, 1, 3.) Up to which degree is it exact?\item A cost is $e^{Y}$, where $Y$ is normal with the mean 2 and the standard deviation 0.5. Estimate the mean cost with these three points, and compare with the exact $e^{2+0.125}$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Across a river 30~m wide the depth was measured every 5~m (invented data): 0, 1.8, 3.1, 3.6, 2.9, 1.5, 0~m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that a spline has over one piece the area $\frac{h}2(y_i+y_{i+1})-\frac{h^3}{24}(m_i+m_{i+1})$.\item (Computer.) Find the area of the cross section with the natural spline, and compare with trapezoids and Simpson.\item The water flows at 0.8~m/s on average. How much passes per second, and which digits do you report?\end{mbrow}
+\end{problem}
+\begin{problem}
+You need the integral of a smooth function over the cube $[0,1]^d$. The rule with three Gauss points in each direction is exact up to degree 5 in each variable. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How many values does it take for $d=2$, 10, 20?\item For $f=e^{-|\vc x|^2}$ and $d=10$ the grid gives the relative error $1.3\cdot10^{-4}$. The spread of $f$ is $\sigma=0.054$ and its mean is 0.054. How many random points give the same accuracy with one standard error?\item Which method would you take for $d=2$, 10 and 20 if one value costs a millisecond?\end{mbrow}
+\end{problem}
+\begin{problem}
+The regular $n$-gon in a circle of diameter 1 has the perimeter $A_n=n\sin\frac\pi n$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $A_n=\pi+\frac{c_1}{n^2}+\frac{c_2}{n^4}+\dots$\item For 4, 8 and 16 sides it is 2.82842712, 3.06146746 and 3.12144515. Extrapolate twice. How many digits of $\pi$ do you get?\item How many sides would you need without extrapolation?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) A shop has its sales of 20 months. A student puts the polynomial of degree 19 through them and reads off month 21. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The prediction is $\sum\ell_j(20)\,y_j$ for the nodes $0,\dots,19$. Show that $|\ell_j(20)|=\binom{20}j$, so that the sum of these sizes is $2^{20}-1$.\item The sales vary by chance by 2 units. By how much can the prediction vary?\item What would you do instead?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Find the errors of the trapezoid rule with $n=4,8,16,32$ on $[0,1]$ for $e^x$, for $e^{\cos2\pi x}$ (exact: 1.266065878) and for $\sqrt x$. Estimate the order in each case, and explain why only one of them is 2. For which of the three does Romberg's method help?
+\end{problem}
+\begin{problem}
+(Computer.) A program adds up the area under a curve with one Gauss rule of 20 points for the whole interval. For $e^x$ on $[0,1]$ it is right to 15 digits, but for $|x-0.3|$ it errs by about $10^{-4}$. The author wants to go to 200 points. Test this, explain the slow gain, and suggest a change that makes four values enough.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(How far from the best?)\index{Lebesgue constant} Let $\Lambda=\max\limits_{[a,b]}\sum_{j=0}^n|\ell_j(x)|$ for given nodes, and $\|f\|=\max_{[a,b]}|f|$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The values $f(x_j)$ are wrong by up to $\delta$. Show that $p_n$ changes by at most $\Lambda\delta$, and that this can happen.\item Let $q$ be any polynomial of degree $\le n$. Show that $\|f-p_n\|\le(1+\Lambda)\|f-q\|$. So $p_n$ is at most $1+\Lambda$ times worse than the best one.\item (Computer.) Find $\Lambda$ on $[-1,1]$ for $n=10$ and 20 with equal nodes and with Chebyshev points.\item What do (a) and (c) say about 21 equally spaced measurements with an error of 1\%?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Nodes as eigenvalues.) The Legendre polynomials satisfy $(k+1)P_{k+1}=(2k+1)x\,P_k-k\,P_{k-1}$ and $\int_{-1}^1P_k^2=\frac2{2k+1}$. Let $q_k=\sqrt{\frac{2k+1}2}\,P_k$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $x\,q_k=b_{k+1}q_{k+1}+b_kq_{k-1}$ with $b_k=\frac k{\sqrt{4k^2-1}}$ and $b_0=0$.\item Let $J$ be the symmetric $n\times n$ matrix with $b_1,\dots,b_{n-1}$ beside the diagonal and 0 elsewhere. Show that for a zero $x_i$ of $P_n$ the vector $\vc v=(q_0(x_i),\dots,q_{n-1}(x_i))$ satisfies $J\vc v=x_i\vc v$.\item Show that $w_i=\frac1{|\vc v|^2}$. (Apply the rule to $q_jq_k$.) Explain the last line of \cmd{gaussrule}.\item Find the rule for $n=3$ in this way.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A slope without cancellation.)\index{complex step} Let $f(x)=\sum a_k(x-a)^k$ near the real point $a$, with real $a_k$, and let the program for $f$ accept complex numbers. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\dfrac{\operatorname{Im}f(a+ih)}h=f'(a)-\dfrac{h^2}6f'''(a)+\dots$\item Why is there no best step here? What does $h=10^{-20}$ give?\item Show that $\operatorname{Re}f(a+ih)$ gives $f''(a)$, but with cancellation.\item (Computer.) Compare with the central difference for $f(x)=\frac{e^x}{1+x^2}$ at 2, where $f'(2)=\frac{e^2}{25}$. For which program steps does the trick fail?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How far does a change reach?) The nodes of a spline have the distance 1. Only $y_0$ is changed, by 1, far from the ends. Think of infinitely many nodes $\dots,-1,0,1,\dots$, and let $m_i$ be the changes of $s''$, which stay bounded. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $m_{i-1}+4m_i+m_{i+1}=0$ for $|i|\ge2$, and that $m_i=C\lambda^{|i|}$ for $|i|\ge1$ with $\lambda=\sqrt3-2\approx-0.268$.\item Find $m_0$ and $C$.\item By which factor does the change fade over five nodes? Compare with $p_n$ through the same points.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The best line, and a square root.)\index{alternation} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $p$ have degree $\le n$, and let $f-p$ take the values $+E,-E,+E,\dots$ (or with opposite signs) at $n+2$ points of $[a,b]$, where $E=\max|f-p|$. Show that no polynomial of degree $\le n$ has a smaller largest error.\item Find the best line for $\sqrt x$ on $[\frac14,1]$, and its error.\item A processor writes $z=x\cdot4^k$ with $\frac14\le x<1$ and starts the rule $y\mapsto\frac12(y+\frac xy)$ from this line. Show that the relative error $\varepsilon$ of $y$ becomes $\frac{\varepsilon^2}{2(1+\varepsilon)}$. How many steps give $\sqrt z$ to 16 digits?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

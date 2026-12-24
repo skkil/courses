@@ -1,0 +1,352 @@
+\chapter{Numerical Linear Algebra}
+
+\begin{opening}
+How do you solve a million equations when the full matrix doesn't even fit into the memory, and how many digits of the answer are right?
+\end{opening}
+
+\bigpicture
+
+Cut a heated plate into $1000\times1000$ points. In the steady state each temperature depends on its four neighbors: one equation per point. The matrix has $10^{12}$ entries, or 8~terabytes. Elimination would take months on a laptop. But only five entries in a row aren't 0. Store just those, and 100~megabytes and a few seconds are enough.
+
+So first ask which zeros and which symmetry a matrix has. Then ask how many digits survive. You lose about $\log_{10}\kappa(A)$ of 16. The usual formula for a best fit squares this condition number $\kappa(A)$ without need.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[axis equal image,width=5.2cm,xmin=0,xmax=26,ymin=0,ymax=26,y dir=reverse,xtick=\empty,ytick=\empty,axis line style={mbblue}]
+\addplot[only marks,mark=square*,mark size=0.95pt,mbblue]coordinates{(1,1)(6,1)(2,1)(2,2)(7,2)(3,2)(1,2)(3,3)(8,3)(4,3)(2,3)(4,4)(9,4)(5,4)(3,4)(5,5)(10,5)(4,5)(6,6)(11,6)(1,6)(7,6)(7,7)(12,7)(2,7)(8,7)(6,7)(8,8)(13,8)(3,8)(9,8)(7,8)(9,9)(14,9)(4,9)(10,9)(8,9)(10,10)(15,10)(5,10)(9,10)(11,11)(16,11)(6,11)(12,11)(12,12)(17,12)(7,12)(13,12)(11,12)(13,13)(18,13)(8,13)(14,13)(12,13)(14,14)(19,14)(9,14)(15,14)(13,14)(15,15)(20,15)(10,15)(14,15)(16,16)(21,16)(11,16)(17,16)(17,17)(22,17)(12,17)(18,17)(16,17)(18,18)(23,18)(13,18)(19,18)(17,18)(19,19)(24,19)(14,19)(20,19)(18,19)(20,20)(25,20)(15,20)(19,20)(21,21)(16,21)(22,21)(22,22)(17,22)(23,22)(21,22)(23,23)(18,23)(24,23)(22,23)(24,24)(19,24)(25,24)(23,24)(25,25)(20,25)(24,25)};
+\end{axis}
+\end{tikzpicture}\hspace{5mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[width=9.3cm,height=4.7cm,xmode=log,ymode=log,axis lines=left,axis line style={-latex},grid=major,grid style={mbgrid},xmin=1,xmax=9e4,ymin=2e-9,ymax=60,every axis y label/.style={at={(0,1.02)},anchor=south west},ylabel={$|\vc b-A\vc x_k|/|\vc b|$},every axis x label/.style={at={(1.01,0)},anchor=west},xlabel={steps},ticklabel style={font=\scriptsize},ytick={1e-8,1e-6,1e-4,1e-2,1},xtick={1,10,100,1000,10000}]
+\addplot[black,semithick]coordinates{(1,9.82e-01)(2,9.71e-01)(5,9.46e-01)(10,9.17e-01)(20,8.76e-01)(40,8.17e-01)(70,7.52e-01)(120,6.70e-01)(200,5.68e-01)(350,4.25e-01)(600,2.64e-01)(1000,1.24e-01)(1800,2.71e-02)(3000,2.78e-03)(5000,6.23e-05)(7500,5.41e-07)(9603,9.99e-09)};
+\addplot[black,semithick,densely dashed]coordinates{(1,9.73e-01)(2,9.55e-01)(5,9.19e-01)(10,8.77e-01)(20,8.18e-01)(40,7.35e-01)(70,6.43e-01)(120,5.26e-01)(200,3.88e-01)(350,2.19e-01)(600,8.50e-02)(1000,1.86e-02)(1800,8.92e-04)(3000,9.37e-06)(4803,9.97e-09)};
+\addplot[main,line width=1.3pt]coordinates{(1,3.46)(2,3.32)(3,3.43)(5,3.23)(7,3.00)(10,2.69)(13,2.25)(16,1.91)(20,1.45)(25,9.23e-01)(30,4.55e-01)(35,8.99e-02)(40,4.98e-02)(45,2.42e-02)(50,1.02e-02)(55,3.36e-03)(60,8.36e-04)(65,1.37e-04)(70,2.62e-05)(75,4.26e-06)(80,6.44e-07)(85,1.62e-07)(90,3.46e-08)(93,8.39e-09)};
+\node[font=\small,anchor=east,mbblue,align=right,fill=white,inner sep=1pt]at(axis cs:50,3e-5){conjugate\\gradients: 93};
+\node[font=\footnotesize,anchor=east,align=right,fill=white,inner sep=1pt]at(axis cs:2600,4e-7){Gauss-Seidel:\\4{,}803};
+\node[font=\small,anchor=south west,fill=white,inner sep=1pt]at(axis cs:2700,2.5e-2){Jacobi: 9{,}603};
+\end{axis}
+\end{tikzpicture}
+\caption{Nonzero entries for $5\times5$ points, and three ways to solve $50\times50$ points.}\label{fig:m13-3plate}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{5.5mm plus 2mm}{2mm}\tcbset{mbframe/.append style={before skip=3mm,after skip=3mm,top=1.8mm,bottom=1.8mm}}
+\section{Elimination with the largest pivot}
+
+\keyidea{Exchange rows so that each pivot is the largest number left in its column. Then the computed $\vc x$ is the exact solution of a system very close to yours.}
+
+\textbf{The cost.} Step $k$ of elimination changes $(n-k)^2$ entries, with a multiplication and a subtraction each. The sum is about $\frac23n^3$ operations. The two triangular systems $L\vc y=\vc b$ and $U\vc x=\vc y$ need only $2n^2$. So keep $L$ and $U$ for more right sides.
+
+\textbf{The danger.} Take $10^{-20}x+y=1$, $\;x+y=2$. The solution is almost $(1,1)$. Without an exchange the second row becomes $(1-10^{20})\,y=2-10^{20}$. The computer rounds both numbers to $-10^{20}$, and the second equation is lost. It finds $y=1$ and then $x=10^{20}\,(1-1)=0$. With the rows exchanged you get $(1,1)$.
+
+\begin{method}{Elimination with partial pivoting}\label{me:m13-3piv}\index{pivoting}\index{LU factorization@$LU$ factorization!with pivoting}
+In column $k$, look on and below the diagonal for the entry of the largest size, and exchange its row with row $k$. Then eliminate. This gives $PA=LU$ with $|\ell_{ij}|\le1$.
+\end{method}
+
+It works for every square $A$: the proof in Volume~M5, Chapter~1 allows any nonzero entry as pivot, so also the largest. Rounding is then nearly harmless. The computed $\hat{\vc x}$ satisfies $(A+E)\hat{\vc x}=\vc b$ exactly for some matrix $E$ with (in the operator norm, $\|A\|=\sigma_1$)
+\begin{equation}\label{eq:m13-3back}
+\|E\|\le c_n\,\gamma\,u\,\|A\|.
+\end{equation}
+Here $c_n$ grows like a power of $n$, and the \term{growth factor} $\gamma$ compares the largest entry that appears on the way with the largest one of $A$. (Volume~M37, Chapter~3 has the proof.) In the worst case $\gamma$ is $2^{n-1}$ (Problem~18), but in practice it is almost always small. So elimination with pivoting is \emph{backward stable} in the sense of Chapter~1.
+
+\quickq{(a) Factor the matrix with the rows $(1,2)$, $(4,2)$ with partial pivoting. (b)~A computer solves 2{,}000 equations in 0.2~s. How long will it take for 20{,}000?}
+
+\section{How many digits survive?}
+
+\keyidea{The answer can be wrong by $\kappa(A)$ times the relative error in the equations. A small residual doesn't protect you.}
+
+The condition number of an invertible $A$ is $\kappa(A)=\|A\|\,\|A^{-1}\|=\frac{\sigma_1}{\sigma_n}$. In Volume~M5, Chapter~5 only $\vc b$ had an error. Now $A$ has one too, like the $E$ of (\ref{eq:m13-3back}).
+
+\begin{theorem}{The condition bound}\label{thm:m13-3cond}\index{condition number!of a matrix}
+Let $A\vc x=\vc b\ne\vc0$ and $(A+E)\hat{\vc x}=\vc b+\vc e$. Put $\varepsilon=\frac{\|E\|}{\|A\|}$ and $\delta=\frac{|\vc e|}{|\vc b|}$, and let $\kappa(A)\,\varepsilon<1$.
+\begin{parts}
+\item $\displaystyle\frac{|\hat{\vc x}-\vc x|}{|\vc x|}\le\frac{\kappa(A)}{1-\kappa(A)\,\varepsilon}\,(\varepsilon+\delta)$.
+\item If $\vc r=\vc b-A\hat{\vc x}$ is the residual of any vector $\hat{\vc x}$, then $\displaystyle\frac{|\hat{\vc x}-\vc x|}{|\vc x|}\le\kappa(A)\,\frac{|\vc r|}{|\vc b|}$.
+\item The nearest singular matrix has the relative distance $\varepsilon=\frac1{\kappa(A)}$ from $A$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) Let $\vc d=\hat{\vc x}-\vc x$. Subtract the two systems: $A\vc d=\vc e-E\vc x-E\vc d$. With $|\vc b|\le\|A\||\vc x|$ we get
+\[|\vc d|\le\|A^{-1}\|\bigl(\delta\,\|A\||\vc x|+\varepsilon\|A\||\vc x|+\varepsilon\|A\||\vc d|\bigr)=\kappa(A)\bigl((\delta+\varepsilon)|\vc x|+\varepsilon|\vc d|\bigr).\]
+Solve for $|\vc d|$. (b) is (a) with $E=0$ and $\vc e=-\vc r$. (c) The nearest singular matrix has the distance $\sigma_n$ (Volume~M5, Chapter~5), and $\frac{\sigma_n}{\|A\|}=\frac{\sigma_n}{\sigma_1}$.
+\end{proof}
+
+With pivoting, $\varepsilon$ is about $10^{-16}$. So you lose about $\log_{10}\kappa(A)$ digits, and for $\kappa(A)>10^{16}$ the computer can't tell $A$ from a singular matrix. The Hilbert matrix \cmd{hilb(8)} with the entries $\frac1{i+j-1}$ has $\kappa=1.5\cdot10^{10}$. If the exact solution is a list of ones, the computed one has errors up to about $10^{-6}$. For \cmd{hilb(12)} with $\kappa\approx10^{16}$ there are errors of the size 1. Both times the residual is about $10^{-16}$.
+
+\begin{mistake}
+``The residual is $10^{-16}$, so the solution is right.'' The residual tells you that $\hat{\vc x}$ solves a system \emph{near} yours. Whether it is near $\vc x$ depends on $\kappa(A)$, which is \cmd{cond(A)}, or \cmd{condest(A)} for a large sparse matrix.
+\end{mistake}
+
+\quickq{Your data are right to four digits (a relative error of $10^{-4}$), and $\kappa(A)=300$. How large can the relative error of $\vc x$ be? And if only the computer rounds?}
+
+\section{Use the zeros and the symmetry}
+
+\keyidea{A positive definite matrix needs half the work, a band matrix almost none. In a sparse matrix the order of the unknowns decides how many zeros survive.}
+
+\textbf{Positive definite.}\index{Cholesky factorization} $A=LL^T$ (Volume~M5, Chapter~5) costs $\frac13n^3$ operations, half as many as $LU$. It needs no exchanges: row $i$ of $L$ satisfies $\sum_j\ell_{ij}^2=a_{ii}$, so nothing can grow.
+
+\textbf{Tridiagonal.}\index{tridiagonal matrix} If only the diagonal and its two neighbors aren't 0, each row has one number to eliminate. With $a_i$ below, $d_i$ on and $c_i$ above the diagonal, downward for $i=2,\dots,n$, and then backward for $x_i$,
+\begin{equation}\label{eq:m13-3tri}
+m=\frac{a_i}{d_{i-1}},\quad d_i\leftarrow d_i-m\,c_{i-1},\quad b_i\leftarrow b_i-m\,b_{i-1};\qquad x_i=\frac{b_i-c_ix_{i+1}}{d_i}.
+\end{equation}
+These are $8n$ operations in all. No exchanges are needed if $A$ is positive definite or strictly diagonally dominant (Section~3.4). The splines of Chapter~2 and the rods of Chapter~4 are solved in this way.
+
+\textbf{Sparse.} A matrix is \term[sparse matrix]{sparse} if it pays to store only the nonzero entries, each with its row and column. Our main example is the plate from Volume~M9, Chapter~1, now with a heat source: $-(u_{xx}+u_{yy})=f$ on a square with $u=0$ on its edge. With $n\times n$ inner points at the distance $h=\frac1{n+1}$, differences give (Section~4.8)
+\begin{equation}\label{eq:m13-3five}
+4u_{i,j}-u_{i-1,j}-u_{i+1,j}-u_{i,j-1}-u_{i,j+1}=h^2f_{i,j}.
+\end{equation}
+
+\begin{minipage}[c]{104mm}\setlength{\parskip}{0.6em}
+Elimination fills zeros with new numbers, the \term{fill-in}. In the picture, the left matrix fills completely: row 1 is subtracted from all others and has no zeros. In the right one the same unknown comes last, and nothing new appears. For the plate with $n=50$, the lower half of $A$ has 7{,}400 nonzeros. $L$ has 125{,}049 if you number the points row by row, and about 35{,}000 after \cmd{p = symamd(A)}, a good order for \cmd{A(p, p)}. If $A$ is stored as sparse, backslash looks for such an order by itself.
+\end{minipage}\hfill\begin{minipage}[c]{46mm}\centering
+\begin{tikzpicture}[x=3.2mm,y=-3.2mm]
+\foreach\i in{0,...,5}{\fill[mbblue](\i,\i)rectangle++(0.86,0.86);\fill[mbblue](0,\i)rectangle++(0.86,0.86);\fill[mbblue](\i,0)rectangle++(0.86,0.86);}
+\draw[mbgrey](-0.2,-0.2)rectangle(6.06,6.06);
+\begin{scope}[xshift=23mm]\foreach\i in{0,...,5}{\fill[mbblue](\i,\i)rectangle++(0.86,0.86);\fill[mbblue](5,\i)rectangle++(0.86,0.86);\fill[mbblue](\i,5)rectangle++(0.86,0.86);}
+\draw[mbgrey](-0.2,-0.2)rectangle(6.06,6.06);\end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+Never calculate \cmd{inv(A)} to solve a system. It costs more time and more digits than backslash, and the inverse of a sparse matrix is usually full.
+
+\quickq{Let the two matrices in the picture have the size 1{,}000. How many nonzeros does $L$ have in each case?}
+
+\section{Jacobi and Gauss-Seidel}
+
+\keyidea{Split $A=M-N$ with an easy $M$ and improve a guess again and again. This converges for every start exactly if all eigenvalues of $M^{-1}N$ are smaller than 1 in size.}
+
+In three dimensions even a good order fills the memory. An iteration needs only $A$ itself: $A\vc x=\vc b$ says $M\vc x=N\vc x+\vc b$, so repeat
+\begin{equation}\label{eq:m13-3split}
+M\vc x_{k+1}=N\vc x_k+\vc b,\qquad\text{or}\qquad\vc x_{k+1}=\vc x_k+M^{-1}(\vc b-A\vc x_k).
+\end{equation}
+\textbf{Jacobi's method}\index{Jacobi's method} takes the diagonal of $A$ as $M$: solve each equation for its own unknown, with old values for the others. The \textbf{Gauss-Seidel method}\index{Gauss-Seidel method} takes the lower triangle with the diagonal: it uses each new value at once. A matrix is \term[diagonally dominant matrix]{strictly diagonally dominant} if in each row $|a_{ii}|>\sum_{j\ne i}|a_{ij}|$.
+
+\begin{theorem}{When a splitting converges}\label{thm:m13-3split}
+Let $M$ and $A=M-N$ be invertible and $G=M^{-1}N$. The \term{spectral radius} $\rho(G)$ is the largest size of an eigenvalue of $G$.
+\begin{parts}
+\item $\vc x_k\to\vc x$ for every start exactly if $\rho(G)<1$. The error then shrinks in the long run by $\rho(G)$ per step.
+\item If $A$ is strictly diagonally dominant, both methods converge.
+\item If $A$ is symmetric and positive definite, Gauss-Seidel converges (Problem~21).
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) Subtract $M\vc x=N\vc x+\vc b$: the errors satisfy $\vc e_{k+1}=G\vc e_k$, so $\vc e_k=G^k\vc e_0$. Let $G=PDP^{-1}$ be diagonalizable. (In general use Volume~M16, Chapter~3.) Then $G^k=PD^kP^{-1}$, and $D^k\to0$ exactly if all $|\lambda_i|<1$.
+
+(b) Let $q<1$ be the largest of the numbers $\sum_{j\ne i}\frac{|a_{ij}|}{|a_{ii}|}$, and $m_k$ the largest $|e_i|$ after $k$ steps. In Jacobi's method $|e_i|\le\sum_{j\ne i}\frac{|a_{ij}|}{|a_{ii}|}m_k\le q\,m_k$. In Gauss-Seidel the new values from the rows above are at most $q\,m_k\le m_k$ by the same argument, row after row. So $m_{k+1}\le q\,m_k$.
+\end{proof}
+
+\begin{example}{How long does the plate take?}\label{ex:m13-3steps}
+For $v_{i,j}=\sin(ip\pi h)\sin(jq\pi h)$ the mean of its four neighbors is $\frac12(\cos p\pi h+\cos q\pi h)\,v_{i,j}$, because $\sin(\alpha+\beta)+\sin(\alpha-\beta)=2\sin\alpha\cos\beta$. So these $v$ are the eigenvectors of Jacobi's $G$, and $\rho=\cos\pi h\approx1-\frac{\pi^2h^2}2$. For $n=50$, $\rho=0.99810$, and an error of $10^{-8}$ needs $\frac{\ln10^{-8}}{\ln\rho}\approx9{,}700$ steps. We counted 9{,}603. Gauss-Seidel has $\rho=\cos^2\pi h$ (Problem~22) and needs half as many. Half the $h$ makes it four times as many for both.
+\end{example}
+
+\quickq{For the rows $(4,1)$, $(2,5)$ find $\rho$ for both methods. How many steps does each need for an error of $10^{-6}$?}
+
+\section{Conjugate gradients}
+
+\keyidea{For a positive definite $A$ the solution is the lowest point of a bowl. Go down along directions that don't disturb each other, and you arrive after at most $n$ steps.}
+
+The solution is the only minimum of the energy $E(\vc x)=\frac12\vc x^TA\vc x-\vc b\cdot\vc x$ (Volume~M5, Chapter~5), and the residual $\vc r=\vc b-A\vc x=-\nabla E$ points straight downhill. If you always go in this direction, you run in a zigzag. \term[conjugate gradients]{Conjugate gradients} correct the direction a little, so that it is \emph{orthogonal in $A$} to the last one: $\vc p_{k+1}^TA\,\vc p_k=0$.
+
+\labcode{labs/cgsolve.m}
+
+\begin{theorem}{The end of conjugate gradients}\label{thm:m13-3cg}\index{conjugate gradients!finite end}
+Let $A$ be symmetric and positive definite. As long as the residuals $\vc r_k$ aren't $\vc0$, they are orthogonal to each other, and the directions $\vc p_k$ are orthogonal in $A$. Each $\vc x_{k}$ is the lowest point of $E$ among all combinations of $\vc p_0,\dots,\vc p_{k-1}$. So after at most $n$ steps $\vc r=\vc0$.
+\end{theorem}
+\begin{proof}
+With $\alpha_k=\frac{|\vc r_k|^2}{\vc p_k^TA\vc p_k}$ and $\beta_k=\frac{|\vc r_{k+1}|^2}{|\vc r_k|^2}$ the program does $\vc r_{k+1}=\vc r_k-\alpha_kA\vc p_k$ and $\vc p_{k+1}=\vc r_{k+1}+\beta_k\vc p_k$. Suppose that the claim holds up to $k$. Note $\vc r_k\cdot\vc p_k=|\vc r_k|^2$, since $\vc r_k$ is orthogonal to $\vc p_{k-1}$, a combination of earlier residuals.
+
+\emph{Residuals:} $\vc r_{k+1}\cdot\vc p_k=|\vc r_k|^2-\alpha_k\vc p_k^TA\vc p_k=0$. For $j<k$ both parts of $\vc r_{k+1}\cdot\vc p_j$ are 0. Each $\vc r_j$ is a combination of $\vc p_j$ and $\vc p_{j-1}$, so $\vc r_{k+1}$ is orthogonal to all earlier residuals. \emph{Directions:} since $A\vc p_j=\frac{\vc r_j-\vc r_{j+1}}{\alpha_j}$, we have $\vc r_{k+1}^TA\vc p_j=0$ for $j<k$, so $\vc p_{k+1}^TA\vc p_j=0$. For $j=k$ it is $-\frac{|\vc r_{k+1}|^2}{\alpha_k}+\beta_k\vc p_k^TA\vc p_k$, and this is 0 by the choice of $\beta_k$.
+
+\emph{Lowest point.} At $\vc x_{k+1}$ the slope $-\vc r_{k+1}\cdot\vc p_j$ of $E$ is 0 in all these directions, and $E$ is a bowl. In $\mathbb R^n$ there are at most $n$ orthogonal vectors other than $\vc0$, so some $\vc r_k$ with $k\le n$ is $\vc0$.
+\end{proof}
+
+In practice you stop much earlier. The error, measured by the root of its energy $\vc e^TA\vc e$, falls at least like $2\bigl(\frac{\sqrt\kappa-1}{\sqrt\kappa+1}\bigr)^k$ (Volume~M37, Chapter~7). So the steps grow like $\sqrt{\kappa(A)}$, for the plate like $n$ and not like $n^2$. We counted 93, 187, 369 and 734 for $n=50$, 100, 200, 400. For a large $\kappa$ one solves $C^{-1}A\vc x=C^{-1}\vc b$ instead, with a positive definite $C$ that is close to $A$ and easy to invert. Such a \term{preconditioner} (Volume~M37, Chapter~8) can be given to \cmd{pcg}.
+
+\quickq{Do conjugate gradients by hand from $\vc x=\vc0$ for the rows $(2,-1)$, $(-1,2)$ and $\vc b=(1,0)$.}
+
+\section{Least squares without the squares}
+
+\keyidea{$A^TA$ has the squared condition number, so the normal equations lose twice as many digits as necessary. Reflections make $A$ triangular without this loss.}
+
+Fit a polynomial of degree 12 to 50 points on $[0,1]$. The matrix $A$ of the powers has $\kappa(A)=\frac{\sigma_1}{\sigma_{13}}=6.8\cdot10^8$. Let all coefficients be 1, and calculate $\vc b$ from them. The normal equations $A^TA\vc x=A^T\vc b$ of Volume~M5, Chapter~4 give the coefficients back with errors up to about 50. No digit is right, although the curve still passes the points within about $10^{-6}$. The QR factorization of $A$ gives all of them with an error below $10^{-7}$.
+
+The reason: $A^TA$ has the eigenvalues $\sigma_i^2$, so $\kappa(A^TA)=\kappa(A)^2=4.6\cdot10^{17}$, more than $10^{16}$.
+
+\begin{method}{QR by reflections}\label{me:m13-3hh}\index{Householder reflection}\index{QR factorization@$QR$ factorization!by reflections}
+Let $\vc a\ne\vc0$ be the first column. Take $\vc v=\vc a+\operatorname{sign}(a_1)\,|\vc a|\,\vc e_1$ (with $\operatorname{sign}(0)=1$), divide it by its length, and put $H=I-2\vc v\vc v^T$. The reflection $H$ sends $\vc a$ to $-\operatorname{sign}(a_1)\,|\vc a|\,\vc e_1$, all zeros below the first entry. Apply it to all columns. Then do the same with the part of the matrix below row 1 and right of column 1, and so on.
+\end{method}
+
+(See Problem~22 of Volume~M5, Chapter~4.) After $n$ steps $H_n\cdots H_1A=R$ is upper triangular, so $A=QR$ with the orthogonal $Q=H_1\cdots H_n$. This exists for every $A$ with $m\ge n$. The sign avoids cancellation: $|a_1|$ and $|\vc a|$ are added, never subtracted. An orthogonal matrix keeps lengths, so it keeps rounding errors small as well, and $\kappa(R)=\kappa(A)$. Multiply $\vc b$ by the same reflections:
+\[|A\vc x-\vc b|^2=|R\vc x-Q^T\vc b|^2=|R_1\vc x-\vc c_1|^2+|\vc c_2|^2,\]
+where $R_1$ and $\vc c_1$ are the first $n$ rows of $R$ and $Q^T\vc b$, and $\vc c_2$ is the rest of $Q^T\vc b$. So $R_1\vc x=\vc c_1$ gives the solution, and $|\vc c_2|$ is the smallest residual. This costs about $2mn^2$ operations, twice as many as the normal equations. (A \emph{single} entry is removed by a rotation of two rows.)\index{rotation!in QR@in $QR$}
+
+\textbf{Dependent columns.}\index{rank!numerical} Bring at each step the column with the largest remaining part to the front. Then $|r_{11}|\ge|r_{22}|\ge\cdots$, and the columns behind the first tiny $r_{kk}$ bring nothing new. Give them the coefficient 0.
+
+\quickq{Find $H$ for the column $(3,4)$. Why don't we send it to $(+5,0)$?}
+
+\section{One eigenvalue at a time}
+
+\keyidea{Multiply by $A$ again and again, and the largest eigenvalue wins. Solve with $A-\mu I$ instead, and the one nearest to $\mu$ wins, much faster.}
+
+From Volume~M5, Chapter~3 you know \term{power iteration}: $\vc x\leftarrow A\vc x$, divided by its length. For $A$ with a basis of eigenvectors, $|\lambda_1|>|\lambda_2|\ge\cdots$ and a start with a part along $\vc v_1$, the error in the direction shrinks like $\bigl|\frac{\lambda_2}{\lambda_1}\bigr|^k$. The best guess for the eigenvalue is the \term{Rayleigh quotient} $q(\vc x)=\vc x^TA\vc x\,/\,\vc x^T\vc x$. For symmetric $A$ its error is of the size of the \emph{square} of the error in the direction (Problem~23). This gives only $\lambda_1$, and slowly if $|\lambda_2|$ is close. But $(A-\mu I)^{-1}$ has the eigenvectors of $A$ with the eigenvalues $\frac1{\lambda_i-\mu}$, and now the one nearest to $\mu$ is the largest.
+
+\begin{method}{Inverse iteration}\label{me:m13-3inv}\index{inverse iteration}
+Choose $\mu$ near the eigenvalue you want, and factor $A-\mu I$ once. Repeat: solve $(A-\mu I)\vc y=\vc x$ and put $\vc x=\frac{\vc y}{|\vc y|}$. If $\lambda_i$ is nearest and $\lambda_j$ next to $\mu$, the error shrinks by $\bigl|\frac{\lambda_i-\mu}{\lambda_j-\mu}\bigr|$ per step. If you take $\mu=q(\vc x)$ anew in each step, a symmetric $A$ triples the digits every time (\textbf{Rayleigh iteration}, Problem~23).
+\end{method}
+
+The rows $(2,1,0)$, $(1,3,1)$, $(0,1,4)$ have the eigenvalues $3\pm\sqrt3$ and 3. Start at $(1,1,1)$, where $q=4.33$. Six steps of power iteration give $4.7311$, with the error $10^{-3}$. Three steps of Rayleigh iteration give the errors 0.025, $4.5\cdot10^{-6}$ and about $10^{-15}$.
+
+\quickq{$A$ is symmetric with the eigenvalues 10, 9 and 1. By which factor does the error in the direction shrink per step with power iteration? With inverse iteration and $\mu=0$, and with $\mu=8.9$?}
+
+\section{All eigenvalues, and singular values}
+
+\keyidea{Factor $A=QR$, multiply in the other order, repeat. The matrix keeps its eigenvalues and becomes triangular, so you read them off the diagonal.}
+
+\begin{theorem}{The QR algorithm}\label{thm:m13-3qr}\index{QR algorithm@$QR$ algorithm}
+Let $A_0=A$ be square. Factor $A_k=Q_kR_k$ and put $A_{k+1}=R_kQ_k$.
+\begin{parts}
+\item $A_{k+1}=Q_k^TA_kQ_k$. So all $A_k$ have the same eigenvalues, and they stay symmetric if $A$ is.
+\item $A^k=(Q_0Q_1\cdots Q_{k-1})(R_{k-1}\cdots R_1R_0)$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) $R_k=Q_k^TA_k$. (b) Let $\tilde Q_k=Q_0\cdots Q_{k-1}$. By (a) $A_k=\tilde Q_k^TA\tilde Q_k$, so $A\tilde Q_k=\tilde Q_kA_k=\tilde Q_kQ_kR_k=\tilde Q_{k+1}R_k$. If (b) holds for $k$, then $A^{k+1}=A\tilde Q_k(R_{k-1}\cdots R_0)=\tilde Q_{k+1}R_kR_{k-1}\cdots R_0$.
+\end{proof}
+
+In a product $QR$ the first $j$ columns of $Q$ and of $QR$ span the same space (for invertible $A$). So the first $j$ columns of $\tilde Q_k$ span what $A^k$ makes of $\vc e_1,\dots,\vc e_j$: it is power iteration for all columns at once, kept orthonormal. Let $|\lambda_1|>|\lambda_2|>\cdots$. Then this space turns in general toward the one of the first $j$ eigenvectors, and the entry of $A_k$ below the diagonal at $(j+1,j)$ shrinks like $\bigl|\frac{\lambda_{j+1}}{\lambda_j}\bigr|^k$. For our $3\times3$ matrix the two entries are 0.050 and 0.00086 after 10 steps, and $5\cdot10^{-6}$ and $3\cdot10^{-11}$ after 30. The diagonal is then $4.7320508$, $3.0000000$, $1.2679492$.
+
+\cmd{eig} does this with two additions. Reflections from both sides, $HAH$, first bring $A$ to \term{Hessenberg form}, with zeros below the first diagonal under the main one (tridiagonal if $A$ is symmetric), and this makes each step cheap. And each step works with $A_k-\mu I$ for a $\mu$ near the last eigenvalue, and adds $\mu I$ again. Then the last row converges in two or three steps and can be cut off. (Volume~M37, Chapters~4 and~5, has the details.) For a symmetric matrix the results are safe: a symmetric error $E$ in $A$ moves no eigenvalue by more than $\|E\|$ (Volume~M26, Chapter~2).
+
+\textbf{Singular values}\index{singular value decomposition!computing} from the eigenvalues of $A^TA$ would lose every $\sigma_i$ below about $10^{-8}\sigma_1$. So \cmd{svd} works on $A$ itself, with \emph{different} reflections from the left and from the right (Volume~M37, Chapter~4). Rounding leaves small $\sigma_i>0$, so the rank is a decision: \cmd{rank(A)} counts the $\sigma_i$ above about $\max(m,n)\cdot2u\cdot\sigma_1$. If your data are good to three digits, drop all $\sigma_i<10^{-3}\sigma_1$ in the pseudoinverse (Volume~M5, Chapter~5).
+
+\quickq{$A$ is symmetric with the eigenvalues 8, 4 and 1. How fast do the two entries below the diagonal shrink? How fast does the last one with $\mu=0.9$?}
+
+\lab{A plate, four solvers, and a bad fit}{\cmd{spdiags}, \cmd{kron}, \cmd{speye}, \cmd{nnz}, \cmd{tic}, \cmd{toc}, \cmd{cond}}
+
+\cmd{sparse(i, j, v, n, n)} builds a sparse matrix from three lists, \cmd{spdiags} from its diagonals, and \cmd{speye(n)} is the sparse identity. \cmd{kron(B, C)} replaces each entry $b_{ij}$ by the block $b_{ij}C$. So the first \cmd{kron} couples neighbors within a row of points, the second those in neighboring rows. \cmd{nnz} counts the nonzeros, and \cmd{toc} gives the seconds since \cmd{tic}.
+
+\labcode{labs/ch03_plate.m}
+\mbneed{6\baselineskip}
+\labout{labs/out/ch03_plate.txt}
+
+The times are those of our computer. The condition of $B^TB$ (truly $4.6\cdot10^{17}$) and the 53 come from rounding, so you may see other numbers there, and a warning.
+
+\textbf{Now you.} (a)~Predict the steps of all three methods for $n=100$ (Example~\ref{ex:m13-3steps}), then count. (b)~Compare \cmd{nnz(chol(A))} with \cmd{nnz(chol(A(p, p)))} for \cmd{p = symamd(A)}. (c)~Heat only one point: set \cmd{b} to 0 except at one place in the middle. How many steps do conjugate gradients need now? (d)~Write power iteration and 30 steps of the QR algorithm for the matrix of Section~3.7. Do the errors shrink as predicted?
+
+\begin{keepbox}{Which method for which matrix?}\vspace{-5mm}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{54mm}L{45mm}L{36mm}@{}}\toprule
+Matrix & Method & Operations\\\midrule
+full, square & $PA=LU$ & $\frac23n^3$, then $2n^2$ per $\vc b$\\
+full, positive definite & Cholesky & $\frac13n^3$\\
+tridiagonal & formula (\ref{eq:m13-3tri}) & $8n$\\
+sparse, 1 or 2 space dimensions & backslash on a \cmd{sparse} matrix & depends on the fill-in\\
+sparse, positive definite, very large & \cmd{cgsolve}, \cmd{pcg} & one $A\vc p$ per step\\
+$m\times n$, least squares & \cmd{[Q, R] = qr(A, 0)}, \cmd{qrfit} & $2mn^2$\\
+full, all eigenvalues & \cmd{eig} & $\sim n^3$, many times $LU$\\
+a few eigenvalues, large matrix & inverse iteration, \cmd{eigs} & one solution per step\\\bottomrule
+\end{tabular}
+\end{center}\end{keepbox}
+
+\projectstep{\cmd{cgsolve} solves the steady board. You'll write \cmd{qrfit} with Method~\ref{me:m13-3hh}.}
+
+\mbneed{5\baselineskip}
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{34mm}L{117.5mm}@{}}\toprule
+Pivoting & largest entry of the column first; $PA=LU$, $|\ell_{ij}|\le1$, backward stable\\
+Condition & $\frac{|\hat{\vc x}-\vc x|}{|\vc x|}\le\kappa(A)\frac{|\vc r|}{|\vc b|}$; you lose about $\log_{10}\kappa(A)$ digits\\
+$A=M-N$ & converges exactly if $\rho(M^{-1}N)<1$; $\frac{\ln\text{tol}}{\ln\rho}$ steps\\
+Conjugate gradients & positive definite $A$; at most $n$ steps, usually like $\sqrt{\kappa(A)}$\\
+Least squares & reflections: $R_1\vc x=\vc c_1$; normal equations square $\kappa$\\
+Eigenvalues & power iteration $\bigl|\frac{\lambda_2}{\lambda_1}\bigr|^k$, inverse iteration $\bigl|\frac{\lambda_i-\mu}{\lambda_j-\mu}\bigr|^k$; all: $A_{k+1}=R_kQ_k$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\setlength{\parskip}{0.4em plus 0.2em}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Find $PA=LU$ with partial pivoting for the matrix with the rows $(2,1,4)$, $(4,4,2)$, $(1,3,5)$. Use it to solve $A\vc x=(7,10,9)$.
+\end{problem}
+\begin{problem}
+Your computer factors a full matrix with $n=5{,}000$ in 4~s. How long do these take at the same speed? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $n=15{,}000$\item one more right side for $n=5{,}000$\item Cholesky for $n=5{,}000$\item a tridiagonal system with a million unknowns\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $A$ have the rows $(1,1)$, $(1,1.0001)$, and let $\vc b=(2,2.0001)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\vc x$, and the residual of the guess $\hat{\vc x}=(2,0)$.\item Which condition number must $A$ have at least, by Theorem~\ref{thm:m13-3cond}(b)? The true one is 40{,}002.\end{mbrow}
+\end{problem}
+\begin{problem}
+Six tanks stand in a ring, and pipes join neighbors. So the matrix has nonzeros on the diagonal, beside it, and in the corners $(1,6)$ and $(6,1)$. Mark the nonzeros of $L$ after elimination without exchanges. How many are new, for 6 and for $n$ tanks?
+\end{problem}
+\begin{problem}
+Find $\rho$ for Jacobi and for Gauss-Seidel. Which of the four cases converge? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item rows $(1,3)$, $(4,2)$\item the same rows in the other order\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If $\det A=10^{-30}$, then $A$ is nearly singular.\item $\kappa(cA)=\kappa(A)$ for every $c\ne0$.\item Conjugate gradients also end after $n$ steps if $A$ isn't symmetric.\item A step $A_k\to A_{k+1}$ of the QR algorithm keeps the trace.\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $A$ have the columns $(2,-1,2)$ and $(1,1,4)$, and let $\vc b=(1,4,1)$. Do one step of Method~\ref{me:m13-3hh}. Find the least-squares solution and the smallest residual from the result.
+\end{problem}
+\mbneed{7\baselineskip}
+\problemgroup{Use them}
+\begin{problem}
+Four equal weights hang on five equal springs between ceiling and floor. In suitable units their displacements satisfy $-x_{i-1}+2x_i-x_{i+1}=1$ with $x_0=x_5=0$. Solve by (\ref{eq:m13-3tri}), and use the symmetry as a check. What is special about the numbers $d_i$?
+\end{problem}
+\begin{problem}
+A table of 50 rows and 3 columns has the singular values 5, 2 and $3\cdot10^{-9}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\kappa(A)$ and $\kappa(A^TA)$.\item The computer finds the eigenvalues of $A^TA$ with errors of about $u\,\|A^TA\|$. What does it say about the smallest singular value?\item The table is good to four digits. Which rank would you use?\end{mbrow}
+\end{problem}
+\begin{problem}
+\index{iterative refinement}A graphics card factors $A$ in single precision, $u_s=6\cdot10^{-8}$. Then repeat in double precision: $\vc r=\vc b-A\vc x$, solve $A\vc d=\vc r$ with the old $L$ and $U$, and put $\vc x\leftarrow\vc x+\vc d$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Why does each round multiply the error by about $\kappa(A)\,u_s$? When does this fail?\item (Computer.) Try it for \cmd{A = hilb(5)} and an $\vc x$ of ones, with \cmd{[L, U, P] = lu(single(A))}.\end{mbrow}
+\end{problem}
+\begin{problem}
+A house with three equal floors sways with the frequencies $f=\frac1{2\pi}\sqrt{\lambda\,s}$, where $s=900$~s$^{-2}$ is the stiffness of a floor divided by its mass, and $\lambda$ is an eigenvalue of the matrix with the rows $(2,-1,0)$, $(-1,2,-1)$, $(0,-1,1)$. Find the \emph{lowest} frequency by hand: two steps of inverse iteration with $\mu=0$ from $(1,2,3)$, and a Rayleigh quotient. The next eigenvalue is 1.555. How much does each step gain?
+\end{problem}
+\begin{problem}
+Do a step of the QR algorithm for the rows $(3,4)$, $(4,-3)$. What happens, and why doesn't it contradict Section~3.8? Now do a step with the shift $\mu=-3$.
+\end{problem}
+\begin{problem}
+(Computer.)\index{overrelaxation} \textbf{Overrelaxation} changes each unknown by $\omega$ times the change of Gauss-Seidel, with $1<\omega<2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that this is the splitting $M=\frac1\omega D+L$, where $D$ is the diagonal of $A$ and $L$ the part below it.\item Count the steps for the plate of the lab with $\omega=1$, 1.5, 1.8, 1.9, 1.95 and $\omega=\frac2{1+\sin\pi h}$.\end{mbrow}
+\end{problem}
+\begin{problem}
+In a network of $n=10{,}000$ pipes one pipe is replaced. This changes the matrix to $A+\vc u\vc v^T$, and you still have $L$ and $U$ of $A$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $A\vc y=\vc b$ and $A\vc z=\vc u$. Show that $\vc x=\vc y-\frac{\vc v\cdot\vc y}{1+\vc v\cdot\vc z}\,\vc z$ solves $(A+\vc u\vc v^T)\vc x=\vc b$. What if the denominator is 0?\item How much cheaper is this than a new $LU$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A line $y=c_0+c_1t$ is fitted to 21 yearly values, $t=2001,\dots,2021$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $s=t-2011$. Find $\kappa(A)$ for the columns $1$ and $s$ by hand.\item Show that $\det A^TA$ is the same for the columns $1$ and $t$, and conclude that there $\kappa(A)\approx6.7\cdot10^5$. (The larger eigenvalue is nearly the trace.)\item How many digits do the normal equations lose in both cases?\end{mbrow}
+\end{problem}
+\begin{problem}
+A cube with $100\times100\times100$ inner points has seven nonzeros in each row. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Numbered layer by layer, neighbors are up to $w=10^4$ numbers apart. A band Cholesky costs about $Nw^2$ operations and stores $Nw$ numbers. Find both.\item As for the plate, $\kappa(A)=\cot^2\frac{\pi h}2$. Estimate the steps of conjugate gradients for a factor $10^{-8}$, and their cost at $25N$ a step.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A square drum with the side 1 sounds at $f=\frac c{2\pi}\sqrt\lambda$, where $\lambda=2\pi^2$ is the smallest eigenvalue of $-(u_{xx}+u_{yy})=\lambda u$ with $u=0$ on the edge. Find it from the matrix of the lab, divided by $h^2$, by inverse iteration for $n=20$, 40, 80. Which order do you see?
+\end{problem}
+\mbneed{5\baselineskip}
+\problemgroup{Explore and explain}
+\begin{problem}
+Let $W_n$ have 1 on the diagonal and in the last column, $-1$ below the diagonal, and 0 elsewhere.\index{growth factor} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Do the elimination for $n=4$. Show that partial pivoting makes no exchange and that the last entry of $U$ is $2^{n-1}$.\item (Computer.) Solve $W_{60}\,\vc x=\vc b$, where $\vc b$ belongs to an $\vc x$ with entries $\pm1$ in turn. What is \cmd{cond}? What do \cmd{lu} and \cmd{qr} give?\item Why do programs use partial pivoting all the same?\end{mbrow}
+\end{problem}
+\begin{problem}
+A student runs Jacobi's method for a plate with $n=50$ and stops when no value changes by more than $10^{-6}$ in a step. ``So I have six digits after the point.'' How large may the error still be? What should the student test instead?
+\end{problem}
+\begin{problem}
+An engineer multiplies the first equation of $10^{-20}x+y=1$, $x+y=2$ by $10^{21}$ and solves with partial pivoting. ``Now the first pivot is 10, the largest in its column.'' What does the computer find? What would help?
+\end{problem}
+\mbneed{7\baselineskip}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Gauss-Seidel goes downhill.) Let $A$ be symmetric and positive definite with the diagonal $D$, and $M$ its lower triangle with the diagonal, so $M+M^T=A+D$. Let $\vc e$ be an error before a step and $\vc e'$ after it. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\vc e'=\vc e-\vc y$ with $M\vc y=A\vc e$.\item Show that $\vc e'^TA\vc e'=\vc e^TA\vc e-\vc y^TD\vc y$.\item Conclude that all eigenvalues of $G=I-M^{-1}A$ satisfy $|\lambda|<1$. (For a complex eigenvector $\vc p+i\vc q$ add the results for $\vc p$ and $\vc q$.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Twice as fast.) For the plate (\ref{eq:m13-3five}) let $\vc v$ be an eigenvector of Jacobi's matrix with the eigenvalue $\mu\ne0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write down the equations for an eigenvector $\vc w$ of the Gauss-Seidel matrix with the eigenvalue $\lambda$. Which neighbors get the factor $\lambda$?\item Show that $w_{i,j}=\mu^{i+j}v_{i,j}$ solves them with $\lambda=\mu^2$.\item Show the converse for $\lambda\ne0$ and conclude $\rho_{\text{Gauss-Seidel}}=\rho_{\text{Jacobi}}^2$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Three times as many digits.)\index{Rayleigh quotient} Let $A$ be symmetric, $A\vc v=\lambda\vc v$ with $|\vc v|=1$, and let all other eigenvalues be at least $d>0$ away from $\lambda$. Write a unit vector as $\vc x=\cos\theta\,\vc v+\sin\theta\,\vc w$ with a unit vector $\vc w\perp\vc v$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $q(\vc x)-\lambda=\sin^2\theta\,(\vc w^TA\vc w-\lambda)$. How large is it at most?\item Let $\theta'$ be the angle after one step of inverse iteration with $\mu=q(\vc x)\ne\lambda$, and let $|\mu-\lambda|\le\frac d2$. Show that $|\tan\theta'|\le\frac2d\,|\mu-\lambda|\,|\tan\theta|\le C\,|\tan\theta|^3$.\item Compare with the errors of the example in Section~3.7.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Few eigenvalues, few steps.) Conjugate gradients start at $\vc x_0=\vc0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show from the program that $\vc p_0,\dots,\vc p_{k-1}$ are combinations of $\vc b,A\vc b,\dots,A^{k-1}\vc b$. Why do they span the same space, as long as no residual is $\vc0$?\item Let $A$ have only $m$ different eigenvalues. Find a polynomial $p$ of degree $m$ with $p(0)=1$ and $p(A)=0$. Conclude that conjugate gradients end after at most $m$ steps.\item How many steps are needed for $A=I+\vc u\vc u^T$? What does this say about a good preconditioner?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Which system did I solve?)\index{backward error} Let $\hat{\vc x}\ne\vc0$ be any vector and $\vc r=\vc b-A\hat{\vc x}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that every $E$ with $(A+E)\hat{\vc x}=\vc b$ has $\|E\|\ge\frac{|\vc r|}{|\hat{\vc x}|}$, and that $E=\frac{\vc r\,\hat{\vc x}^T}{|\hat{\vc x}|^2}$ reaches this.\item The system $2.00x+3.00y=5.00$, $4.00x+6.01y=10.01$ has the solution $(1,1)$. The four coefficients were measured, each to $\pm0.01$. Show that nobody can say that $(2.5,0)$ is wrong.\item Combine (a) with Theorem~\ref{thm:m13-3cond}(a) for $\vc e=\vc0$, and explain in words: forward error, condition, backward error.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

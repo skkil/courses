@@ -1,0 +1,380 @@
+\chapter{Differential Equations on the Computer}
+\chaptermark{Differential equations on the computer}
+
+\begin{opening}
+Why does a simulation of heat explode when the time step is 2 percent too large?
+\end{opening}
+
+\bigpicture
+
+Cut a rod into 20 cells, heat its middle, and let every point move toward the mean of its neighbors. Up to a certain time step the heat spreads and fades, as it should. With a step 2\% larger a zigzag appears, and after 200 steps it is 22 times as high as the first spike.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[width=6.9cm,height=4.4cm,ymode=log,axis lines=left,axis line style={-latex},grid=major,grid style={mbgrid},xmin=0,xmax=215,ymin=0.008,ymax=60,every axis y label/.style={at={(0,1.02)},anchor=south west},ylabel={largest $|u|$},every axis x label/.style={at={(1.01,0)},anchor=west},xlabel={steps},ticklabel style={font=\scriptsize},ytick={0.01,0.1,1,10},xtick={0,50,100,150,200}]
+\addplot[black,semithick]coordinates{(0,1)(2,0.5000)(8,0.2734)(14,0.2095)(20,0.1762)(32,0.1395)(44,0.1172)(56,0.1003)(68,0.0862)(80,0.0743)(98,0.0594)(116,0.0475)(134,0.0380)(152,0.0304)(170,0.0243)(188,0.0195)(200,0.0168)};
+\addplot[main,line width=1.3pt]coordinates{(0,1)(2,0.5206)(8,0.3243)(14,0.2869)(20,0.2822)(26,0.2935)(32,0.3163)(44,0.3909)(56,0.5064)(68,0.6733)(80,0.9088)(98,1.4488)(116,2.3344)(134,3.7810)(152,6.1398)(170,9.9830)(188,16.2417)(200,22.4712)};
+\node[font=\small,mbblue,fill=white,inner sep=1pt]at(axis cs:62,3.2){2\% too large};\node[font=\small,fill=white,inner sep=1pt]at(axis cs:162,0.2){at the limit};
+\end{axis}
+\end{tikzpicture}\hspace{1mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,width=6.4cm,height=4.4cm,xmin=0,xmax=1.06,ymin=-26,ymax=28,xtick=\empty,ytick={-20,20},ylabel={$u$ after 200 steps},xticklabel style={fill=white,inner sep=1pt}]
+\addplot[main,mark=*,mark size=1pt]coordinates{(0.00,0.00)(0.05,-3.51)(0.10,6.94)(0.15,-10.19)(0.20,13.21)(0.25,-15.88)(0.30,18.18)(0.35,-20.01)(0.40,21.37)(0.45,-22.18)(0.50,22.47)(0.55,-22.18)(0.60,21.37)(0.65,-20.01)(0.70,18.18)(0.75,-15.88)(0.80,13.21)(0.85,-10.19)(0.90,6.94)(0.95,-3.51)(1.00,0.00)};
+\end{axis}
+\end{tikzpicture}
+\caption{A spike of height 1 in a rod with 20 cells (Section~4.5).}\label{fig:m13-4boom}
+\end{figure}
+
+Each step makes a small new error. If the later steps don't magnify it, the method is \emph{stable}, and the error at the end is small. For ordinary and partial differential equations one number decides: the factor by which a step multiplies a pattern. For fast patterns it is easily larger than 1. The cure is to use the slope at the end of the step.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{5.5mm plus 2mm}{2mm}\tcbset{mbframe/.append style={before skip=3mm,after skip=3mm,top=1.8mm,bottom=1.8mm}}
+\section{Small errors, added up}
+
+\keyidea{If one step errs by about $h^{p+1}$ and the steps don't magnify old errors too much, the error at the end is about $h^p$.}
+
+A \term{one-step method} for $y'=f(t,y)$ calculates $y_{n+1}=y_n+h\,\Phi(t_n,y_n)$ with some average slope $\Phi$ that may depend on $h$. Euler's method has $\Phi=f$, and RK4 has a better average (Volume~M7, Chapter~2). The \term{local error} $\tau_n=y(t_n+h)-y(t_n)-h\,\Phi(t_n,y(t_n))$ is what one step from the true curve misses.
+
+\begin{theorem}{Convergence of one-step methods}\label{thm:m13-4conv}\index{convergence!of one-step methods}
+Let $|\tau_n|\le C\,h^{p+1}$ for all steps in $[t_0,T]$ (the method is \term[consistent method]{consistent} of order $p$), and let $|\Phi(t,y)-\Phi(t,z)|\le L\,|y-z|$ with $L>0$. If $y_0=y(t_0)$, then
+\[|y_n-y(t_n)|\le\frac{C\,h^p}L\,\bigl(e^{L(t_n-t_0)}-1\bigr).\]
+\end{theorem}
+\begin{proof}
+For $e_n=|y_n-y(t_n)|$ subtract the two steps: $e_{n+1}\le e_n+hL\,e_n+C\,h^{p+1}\le e^{hL}e_n+C\,h^{p+1}$. With $e_0=0$ a geometric sum gives $e_n\le C\,h^{p+1}\,\frac{e^{nhL}-1}{e^{hL}-1}$. Use $e^{hL}-1\ge hL$.
+\end{proof}
+
+The proof holds for vectors too, with lengths in place of absolute values. RK4 for $y'=-2ty^2$, $y(0)=1$ (exactly $\frac1{1+t^2}$) has at $t=2$ the errors $6.5\cdot10^{-7}$ with 20 steps and $4.0\cdot10^{-8}$ with 40. The quotient is 16.5, near $2^4$.
+
+\quickq{A step of the midpoint method has a local error of about $0.2\,h^3$. About how large is the error after a time of 10, if old errors neither grow nor shrink? Which $h$ gives $10^{-6}$?}
+
+\section{Runge-Kutta methods, and who chooses the step}
+
+\keyidea{A Runge-Kutta method is a table of numbers. Four equations for them give order 3. A second list of weights estimates the error, and then the program can choose $h$.}
+
+An explicit \term{Runge-Kutta method} with $s$ stages computes the slopes $k_1,\dots,k_s$ and adds
+\begin{equation}\label{eq:m13-4rk}
+k_i=f\Bigl(t+c_ih,\;y+h\sum_{j<i}a_{ij}k_j\Bigr),\qquad y_{\text{new}}=y+h\sum_{i=1}^sb_ik_i,\qquad c_i=\sum_{j<i}a_{ij}.
+\end{equation}
+
+\begin{theorem}{Order conditions}\label{thm:m13-4ord}\index{order conditions}\index{Runge-Kutta method!order conditions}
+For smooth $f$ the method has order 1 if $\sum b_i=1$, order 2 if also $\sum b_ic_i=\frac12$, and order 3 if also
+\[\sum b_ic_i^2=\tfrac13\qquad\text{and}\qquad\sum_{i,j}b_ia_{ij}c_j=\tfrac16.\]
+\end{theorem}
+\begin{proof}
+Take $y'=f(y)$ with one unknown. (With $t$ or more unknowns the same conditions come out.) By the chain rule $y''=f'f$ and $y'''=f''f^2+f'^2f$, so the true step is
+\[h f+\tfrac{h^2}2f'f+\tfrac{h^3}6\,(f''f^2+f'^2f)+O(h^4).\]
+In the method $k_j=f+hc_jf'f+O(h^2)$. Put this into $k_i$ and use Taylor's formula once more:
+\[k_i=f+h\,c_i\,f'f+h^2\Bigl(\sum_ja_{ij}c_j\,f'^2f+\tfrac12c_i^2\,f''f^2\Bigr)+O(h^3).\]
+Compare $h\sum b_ik_i$ with the true step, term by term.
+\end{proof}
+
+With 1, 2, 3 and 4 stages you can reach the orders 1 to 4, but order 5 needs 6 stages (quoted; Volume~M38, Chapter~1, has more on such limits). The table on the left has order 3, and with the second line of weights the same slopes give order 2 (Problem~1). It is the pair of \cmd{ode23}.\index{embedded pair}
+
+\begin{minipage}[c]{58mm}\centering\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|cccc}
+$0$\\$\frac12$&$\frac12$\\$\frac34$&0&$\frac34$\\$1$&$\frac29$&$\frac13$&$\frac49$\\\hline
+order 3&$\frac29$&$\frac13$&$\frac49$&0\\order 2&$\frac7{24}$&$\frac14$&$\frac13$&$\frac18$
+\end{tabular}
+\end{minipage}\hfill\begin{minipage}[c]{96mm}\setlength{\parskip}{0.5em}
+The difference $E$ of the two results estimates the error of the \emph{weaker} one, about $C\,h^3$. A step with $\alpha h$ would have $\alpha^3E$. So accept the better value if $E\le\text{tol}$, or else repeat the step, in both cases with\index{adaptive step size}
+\begin{equation}\label{eq:m13-4step}
+h_{\text{new}}=0.9\,h\left(\frac{\text{tol}}E\right)^{1/3},
+\end{equation}
+\end{minipage}
+
+\smallskip but never change $h$ by more than a factor 5. The last slope $k_4$ is taken at the new point, so it serves as $k_1$ of the next step. The function \cmd{rkpair} in \cmd{labs} does all this in 15 lines. For output \emph{between} steps, put a cubic through the values and slopes at both ends.
+
+\quickq{(a) Show that $\sum b_ic_i=\frac12$ and $\sum b_ic_i^2=\frac13$ for the first line of weights. (b)~A step with $h=0.1$ has $E=8\cdot10^{-6}$, and tol is $10^{-6}$. What happens?}
+
+\section{Multistep methods}
+
+\keyidea{Use the slopes of earlier steps in place of new ones. One new slope per step is enough for any order, but a badly chosen formula explodes for every $h$.}
+
+Put a polynomial through the last slopes $f_n,f_{n-1},\dots$ (Chapter~2) and integrate it from $t_n$ to $t_{n+1}$. This gives the \term[Adams method]{Adams methods}. If $f_{n+1}$ is one of the points, the method is implicit and more accurate:
+\begin{align*}
+\text{explicit, order 2:}\quad&y_{n+1}=y_n+\tfrac h2\,(3f_n-f_{n-1})\\
+\text{implicit, order 3:}\quad&y_{n+1}=y_n+\tfrac h{12}\,(5f_{n+1}+8f_n-f_{n-1})
+\end{align*}
+The usual way is \term[predictor and corrector]{predict and correct}: the explicit formula gives a guess for $y_{n+1}$, its slope goes into the implicit one. That costs two slopes per step. The first values must come from a one-step method.
+
+What about the formula $y_{n+1}=-4y_n+5y_{n-1}+h\,(4f_n+2f_{n-1})$? It has order 3, the best of all explicit formulas with two steps. For $y'=-y$ on $[0,1]$ its error is 7 with 10 steps, $5\cdot10^6$ with 20 and $3\cdot10^{19}$ with 40. The reason shows already for $y'=0$. Then $y_{n+1}=-4y_n+5y_{n-1}$ has the solutions $r^n$ with $r^2+4r-5=0$, so $r=1$ and $r=-5$ (Volume~M2, Chapter~3). Each small error grows by a factor 5 in every step.
+
+\begin{theorem}{Root condition}\label{thm:m13-4root}\index{root condition}
+Apply a multistep method to $y'=0$ and put $y_n=r^n$. The method is \emph{stable} if all roots have $|r|\le1$, and those with $|r|=1$ are simple. A multistep method that is consistent of order $p\ge1$ with good starting values converges for every smooth $f$ exactly if it is stable, and then with the order $p$.
+\end{theorem}
+(This isn't proved here, see Volume~M38, Chapter~1.) Adams methods have $r^2-r=0$, so $r=1$ and $r=0$, and are stable.
+
+\quickq{Which are stable, by their $y$ terms? (a)~$y_{n+1}=y_{n-1}+\dots$, (b)~$y_{n+1}=2y_n-y_{n-1}+\dots$, (c)~$y_{n+1}=\frac43y_n-\frac13y_{n-1}+\dots$}
+
+\section{Stability regions and stiff problems}
+
+\keyidea{On $y'=\lambda y$ a step multiplies by $R(z)$ with $z=h\lambda$. If $|R(z)|>1$ for a fast decay, the step is too large, even if this decay is over long ago.}
+
+A one-step method for $y'=\lambda y$ gives $y_{n+1}=R(h\lambda)\,y_n$. The set of all complex $z$ with $|R(z)|\le1$ is its \term{stability region}. For a system the $\lambda$ are the eigenvalues of the Jacobian matrix $\partial\vc f/\partial\vc y$, and all $h\lambda$ with $\operatorname{Re}\lambda<0$ should lie in this region. A method whose region contains the whole left half plane is called \term{A-stable}. It never forces a small step on you.
+
+\begin{theorem}{Four stability regions}\label{thm:m13-4reg}\index{backward Euler method}\index{trapezoidal method}
+\begin{parts}
+\item Euler: $R=1+z$, the disc $|z+1|\le1$ with $-2\le z\le0$ on the real axis.
+\item RK4: $R=1+z+\frac{z^2}2+\frac{z^3}6+\frac{z^4}{24}$, bounded, with $-2.785\le z\le0$ on the real axis.
+\item Backward Euler, $y_{n+1}=y_n+hf_{n+1}$: $R=\frac1{1-z}$, all $z$ with $|z-1|\ge1$. A-stable.
+\item Trapezoid, $y_{n+1}=y_n+\frac h2(f_n+f_{n+1})$: $R=\frac{1+z/2}{1-z/2}$, exactly $\operatorname{Re}z\le0$. A-stable.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) and (c) follow from the formulas for $R$, and for $\operatorname{Re}z\le0$ we have $|1-z|\ge1$. (b) $R$ is the Taylor polynomial of $e^z$ (Volume~M7, Chapter~2). It tends to $\infty$ with $|z|$, and for $z<0$ it is positive and first reaches 1 where $1+\frac z2+\frac{z^2}6+\frac{z^3}{24}=0$, at $z=-2.785$. (d) For $z=x+iy$, $\;|1+\frac z2|^2-|1-\frac z2|^2=2x$, so $|R|\le1$ exactly if $x\le0$.
+\end{proof}
+
+\begin{minipage}[c]{103mm}\setlength{\parskip}{0.5em}
+\textbf{A stiff reaction.}\index{stiff equation} An enzyme E turns a substance S into a product, $\text{S}+\text{E}\rightleftharpoons\text{C}\to\text{P}+\text{E}$. With the concentrations $s$ and $c$ in mM and $e_0=0.001$~mM of enzyme
+\begin{align*}
+s'&=-1000\,(e_0-c)\,s+100\,c,\\
+c'&=1000\,(e_0-c)\,s-200\,c.
+\end{align*}
+Start with $s=1$, $c=0$. After 5~ms $c$ has settled, and then $s$ falls slowly for 10~s. But the fast eigenvalue stays, about $-1200$ to $-460$. The region of \cmd{rkpair} ends at $z=-2.51$ (Problem~4), so its steps stay near 0.003~s. It takes 3{,}226 of them for a tolerance of $10^{-3}$, and 3{,}244 for $10^{-7}$. The tolerance hardly matters: this is what \emph{stiff} means. Backward Euler with 50 steps has an error below 1\%.
+\end{minipage}\hfill\begin{minipage}[c]{49mm}\centering\captionsetup{width=48mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis equal image,width=6.3cm,xmin=-3.6,xmax=2.7,ymin=-3.4,ymax=3.7,xtick=\empty,ytick=\empty,xlabel={},ylabel={},axis on top]
+\fill[mbtint](axis cs:-3.6,-3.4)rectangle(axis cs:0,3.4);
+\addplot[main,fill=white,fill opacity=0.75]coordinates{(0.00,0.00)(0.00,0.95)(0.02,1.27)(0.08,1.57)(0.15,1.83)(0.20,2.03)(0.23,2.20)(0.24,2.35)(0.22,2.48)(0.18,2.59)(0.13,2.68)(0.07,2.77)(-0.01,2.83)(-0.09,2.88)(-0.18,2.92)(-0.28,2.94)(-0.39,2.93)(-0.50,2.91)(-0.61,2.87)(-0.72,2.81)(-0.84,2.72)(-0.97,2.59)(-1.12,2.44)(-1.30,2.28)(-1.52,2.14)(-1.73,2.02)(-1.91,1.91)(-2.08,1.80)(-2.22,1.69)(-2.35,1.56)(-2.45,1.43)(-2.55,1.28)(-2.62,1.13)(-2.68,0.96)(-2.72,0.79)(-2.75,0.60)(-2.77,0.41)(-2.78,0.21)(-2.79,0.00)(-2.78,-0.21)(-2.77,-0.41)(-2.75,-0.60)(-2.72,-0.79)(-2.68,-0.96)(-2.62,-1.13)(-2.55,-1.28)(-2.45,-1.43)(-2.35,-1.56)(-2.22,-1.69)(-2.08,-1.80)(-1.91,-1.91)(-1.73,-2.02)(-1.52,-2.14)(-1.30,-2.28)(-1.12,-2.44)(-0.97,-2.59)(-0.84,-2.72)(-0.72,-2.81)(-0.61,-2.87)(-0.50,-2.91)(-0.39,-2.93)(-0.28,-2.94)(-0.18,-2.92)(-0.09,-2.88)(-0.01,-2.83)(0.07,-2.77)(0.13,-2.68)(0.18,-2.59)(0.22,-2.48)(0.24,-2.35)(0.23,-2.20)(0.20,-2.03)(0.15,-1.83)(0.08,-1.57)(0.02,-1.27)(0.00,-0.95)(0.00,0.00)};
+\draw[black,semithick,fill=mbmid!45](axis cs:-1,0)circle[radius=1];
+\draw[black!70,densely dashed,semithick](axis cs:1,0)circle[radius=1];
+\node[font=\scriptsize]at(axis cs:-1,0.42){Euler};\node[font=\scriptsize,mbblue]at(axis cs:-1.1,1.6){RK4};\node[font=\scriptsize,anchor=north east,inner sep=1pt]at(axis cs:-2.8,-0.1){$-2.8$};\node[font=\scriptsize,anchor=north west,inner sep=1pt]at(axis cs:2.05,-0.1){2};\node[font=\scriptsize,anchor=west,inner sep=2pt]at(axis cs:0.25,2.65){$2.8i$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Stable inside the thin circle (Euler), inside the blue curve (RK4), outside the dashed circle (backward Euler), left of the axis (trapezoid)}\label{fig:m13-4reg}
+\end{minipage}
+
+\smallskip\textbf{The price.} An implicit step is an equation for $\vc y_{n+1}$. Solve $\vc y-h\vc f(\vc y)=\vc y_n$ by Newton's method (Chapter~1) with the matrix $I-hJ$. The function \cmd{beuler} in \cmd{labs} does this. Fixed-point iteration $\vc y\leftarrow\vc y_n+h\vc f(\vc y)$ is no help: it needs about $|h\lambda|<1$ for every eigenvalue of $J$, the limit you wanted to escape.
+
+\textbf{Which one?} The trapezoidal method has order 2, but $R\to-1$ for $z\to-\infty$: a very fast part isn't damped, it flips its sign forever. Backward Euler has $R\to0$ but only order 1. The \term[BDF methods]{BDF methods} join both. They set the slope of the polynomial through the last values equal to $f_{n+1}$, for instance
+\begin{equation}\label{eq:m13-4bdf}
+\tfrac32y_{n+1}-2y_n+\tfrac12y_{n-1}=h\,f_{n+1}\qquad\text{(order 2, Problem~23)}.
+\end{equation}
+\cmd{ode15s} uses close relatives of them, of the orders 1 to 5. No A-stable linear multistep method has an order above 2. (G.~Dahlquist proved this in 1963, see Volume~M38, Chapter~2.)
+
+\quickq{A circuit has the eigenvalues $-10^6$ and $-20\pm300i$ per second. Which $h$ does RK4 allow? Its region reaches $\pm2.83i$ on the imaginary axis.}
+
+\section{The heat equation, step by step}
+
+\keyidea{The explicit scheme is stable exactly if $r=\frac{a\,\Delta t}{\Delta x^2}\le\frac12$. Then its errors shrink like $\Delta x^2$. Half the cell needs a quarter of the time step.}
+
+Let $u_t=a\,u_{xx}+f$ on $0<x<L$ with $u$ given at both ends (Volume~M9, Chapter~1; $f=\frac sC$). Write $u_j^n$ for the value at $x_j=j\Delta x$, $t_n=n\Delta t$. The simplest scheme takes the slope in time forward:
+\begin{equation}\label{eq:m13-4ex}
+u_j^{n+1}=u_j^n+r\,(u_{j-1}^n-2u_j^n+u_{j+1}^n)+\Delta t\,f_j^n,\qquad r=\frac{a\,\Delta t}{\Delta x^2}.
+\end{equation}
+
+\begin{theorem}{Convergence of the explicit scheme}\label{thm:m13-4heat}\index{heat equation!explicit scheme}\index{maximum principle!for a scheme}
+Let $|u_{tt}|\le M_2$ and $|u_{xxxx}|\le M_4$, and let $r\le\frac12$. Then for all $j$ and all $t_n\le T$
+\[|u_j^n-u(x_j,t_n)|\le T\Bigl(\frac{\Delta t}2M_2+\frac{a\,\Delta x^2}{12}M_4\Bigr).\]
+\end{theorem}
+\begin{proof}
+By Taylor's formula (Chapter~2) the true $u$ satisfies (\ref{eq:m13-4ex}) up to an error $\Delta t\,\tau$ with $|\tau|\le\frac{\Delta t}2M_2+\frac{a\Delta x^2}{12}M_4$. So the errors $e_j^n$ satisfy
+\[e_j^{n+1}=r\,e_{j-1}^n+(1-2r)\,e_j^n+r\,e_{j+1}^n+\Delta t\,\tau.\]
+For $r\le\frac12$ the three weights are at least 0 and add up to 1. So the first three terms are a mean, and the largest error grows by at most $\Delta t\,|\tau|$ in a step. There are $\frac{t_n}{\Delta t}$ steps.
+\end{proof}
+
+What happens for $r>\frac12$? Follow one wave, $u_j^n=g^ne^{ikx_j}$. This is \term{von Neumann's method}, with the \term{amplification factor} $g$, by which one step multiplies the wave. From $e^{ik\Delta x}-2+e^{-ik\Delta x}=-4\sin^2\frac{k\Delta x}2$ we get
+\begin{equation}\label{eq:m13-4von}
+g=1-4r\,S,\qquad S=\sin^2\tfrac{k\,\Delta x}2.
+\end{equation}
+All waves have $|g|\le1$ exactly if $4r\le2$, so if $r\le\frac12$. For $r=0.51$ and 20 cells the shortest wave between fixed ends has $S=0.9938$ and $g=-1.0274$. After 200 steps that is a factor $1.0274^{200}\approx220$. It is the zigzag of Figure~\ref{fig:m13-4boom}. If you look only at space, the scheme is Euler's method for the system $u_j'=\frac a{\Delta x^2}(u_{j-1}-2u_j+u_{j+1})$ with the eigenvalues $\lambda=-\frac{4a}{\Delta x^2}S$, and $g$ is its $R(\lambda\Delta t)$ from Section~4.4. So on a fine grid the heat equation is a stiff problem.
+
+\quickq{The steel slab of Volume~M9 has $a=1.2\cdot10^{-5}$~m$^2$/s and is 0.1~m thick. How many explicit steps do 233~s need with 50 cells, and with 100?}
+
+\section{Implicit schemes}
+
+\keyidea{Take the new values on the right side. Then every time step is stable, for the price of one tridiagonal system per step.}
+
+Weight the new values with $\theta$ and the old ones with $1-\theta$. With $\delta u_j=u_{j-1}-2u_j+u_{j+1}$
+\begin{equation}\label{eq:m13-4th}
+u_j^{n+1}-\theta r\,\delta u_j^{n+1}=u_j^n+(1-\theta)\,r\,\delta u_j^n+\Delta t\,f_j,\qquad g=\frac{1-4(1-\theta)rS}{1+4\theta rS}.
+\end{equation}
+$\theta=1$ is backward Euler and $\theta=\frac12$ the \term{Crank-Nicolson scheme}, the trapezoidal method. Both have $|g|\le1$ for \emph{all} $r>0$. A step costs $8n$ operations for $n$ points (Section~3.3). The errors at $t=0.1$ for $u_t=u_{xx}$ with the start $\sin\pi x$:
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llll@{}}\toprule
+cells & explicit, $r=\frac12$ & backward Euler & Crank-Nicolson\\\midrule
+10 & $6.2\cdot10^{-3}$ (20 steps) & $2.0\cdot10^{-2}$ (10 steps) & $2.7\cdot10^{-3}$ (10 steps)\\
+20 & $1.5\cdot10^{-3}$ (80 steps) & $9.6\cdot10^{-3}$ (20 steps) & $6.8\cdot10^{-4}$ (20 steps)\\
+40 & $3.8\cdot10^{-4}$ (320 steps) & $4.7\cdot10^{-3}$ (40 steps) & $1.7\cdot10^{-4}$ (40 steps)\\\bottomrule
+\end{tabular}
+\end{center}
+Crank-Nicolson has order 2 in $\Delta t$ and in $\Delta x$, so both may be halved together. Its weak point is a jump in the data. There short waves are strong, and for large $r$ their $g$ is near $-1$: the values swing for many steps. Begin with a few small steps of backward Euler, or use (\ref{eq:m13-4bdf}).
+
+\quickq{Find $g$ of all three schemes for $S=1$ and $r=10$.}
+
+\section{Waves}
+
+\keyidea{In one step the scheme passes news to the next grid point only. If the true wave is faster than this, no small step can help.}
+
+For $u_{tt}=c^2u_{xx}$\index{wave equation!explicit scheme} use second differences in both directions, with $q=\frac{c\,\Delta t}{\Delta x}$:
+\begin{equation}\label{eq:m13-4wave}
+u_j^{n+1}=2u_j^n-u_j^{n-1}+q^2\,\delta u_j^n,\qquad u_j^1=u_j^0+\Delta t\,u_t(x_j,0)+\tfrac{q^2}2\,\delta u_j^0.
+\end{equation}
+
+\begin{minipage}[c]{101mm}\setlength{\parskip}{0.5em}
+\begin{theorem}{CFL condition}\label{thm:m13-4cfl}\index{CFL condition}
+$c\,\Delta t\le\Delta x$ is necessary for convergence. The amplification factors of (\ref{eq:m13-4wave}) satisfy $|g|\le1$ for all waves exactly if $q\le1$.
+\end{theorem}
+\begin{proof}
+$u(x,t)$ depends on the start between $x-ct$ and $x+ct$ (d'Alembert), but $u_j^n$ only on the points between $x_j\pm n\Delta x$. If $q>1$, you can change the start outside these points. The true solution changes, the computed one doesn't. Put $u_j^n=g^ne^{ikx_j}$ into (\ref{eq:m13-4wave}): $g^2-2(1-2q^2S)\,g+1=0$. The product of the roots is 1. If $|1-2q^2S|\le1$, they are complex conjugates with $|g|=1$, or both 1 or both $-1$. If not, they are real, and one is larger than 1 in size. $S$ comes as close to 1 as you like, so the limit is $q=1$.
+\end{proof}
+\end{minipage}\hfill\begin{minipage}[c]{50mm}\centering
+\begin{tikzpicture}[fig,scale=0.62]
+\fill[mbtint](3,3)--(0,0)--(6,0)--cycle;
+\foreach\x in{0,...,6}\foreach\y in{0,...,3}\fill[black!45](\x,\y)circle(1.6pt);
+\foreach\y in{0,...,3}\foreach\x in{0,...,6}{\pgfmathparse{abs(\x-3)<=3-\y?1:0}\ifnum\pgfmathresult=1\fill[mbblue](\x,\y)circle(2.4pt);\fi}
+\draw[black,semithick,densely dashed](-0.6,0)--(3,3)--(6.6,0);
+\draw[-latex](-0.8,-0.45)--(7,-0.45)node[anchor=north east]{$x$};
+\node[anchor=south]at(3,3.1){$u_j^n$};\node[anchor=west,font=\scriptsize,inner sep=1pt]at(5.05,1.5){true wave};
+\end{tikzpicture}
+
+{\small The scheme uses the blue points, the wave needs all between the dashed lines ($q=1.2$).}
+\end{minipage}
+
+\smallskip For $q=1$ the scheme is exact (Problem~14). For $q<1$ short waves travel too slowly, and a sharp pulse gets a tail of ripples. This is \term{numerical dispersion} (Problem~25). A narrow pulse on 100 cells crosses the string once with an error of 3\% at $q=0.5$. With $q=1.02$ it looks perfect for 60 steps and is destroyed at 100.
+
+\quickq{A guitar string of 0.65~m with $c=143$~m/s is cut into 130 cells. What is the largest $\Delta t$? How many steps is one period at 110~Hz?}
+
+\section{Steady states, and how to test a code}
+
+\keyidea{Five points per equation give order 2. Before you believe a program, give it a problem whose answer you have made yourself, and refine the grid.}
+
+\begin{theorem}{Error of the five-point formula}\label{thm:m13-4five}\index{five-point formula}\index{Poisson's equation!on a grid}
+Let $-(u_{xx}+u_{yy})=f$ on the unit square with $u=0$ on the edge and $|u_{xxxx}|,|u_{yyyy}|\le M$. Then the solution of the five-point equations (Section~3.3) differs from $u$ by at most $\frac1{48}M\,h^2$ at every point.
+\end{theorem}
+\begin{proof}
+Let $A_hv_{ij}=\frac1{h^2}(4v_{ij}-{}$its four neighbors$)$. By Taylor's formula the error $e$ satisfies $|A_he|\le\frac{h^2}6M=:\tau$. If $A_hv\le0$ inside, each value is at most the mean of its neighbors, so $v$ is largest on the edge. Now take $\varphi=\frac12x(1-x)$. Its second difference is exact, so $A_h\varphi=1$, and $0\le\varphi\le\frac18$. Then $A_h(\pm e-\tau\varphi)\le0$, and on the edge $\pm e-\tau\varphi\le0$. So $|e|\le\tau\varphi\le\frac\tau8$.
+\end{proof}
+
+A given edge value moves to the right side of its equation. At an \emph{insulated} edge the outer neighbor doesn't exist. Replace it by its mirror image one step inside, or balance the heat flows of cells, as in the project.\index{insulated edge} In general, a consistent scheme for a linear problem converges exactly if it is stable (Volume~M38, Chapter~5). Curved regions need finite elements (Volume~M48, Chapter~2).
+
+\begin{method}{Four tests for a program}\label{met:m13-4test}\index{testing a code}\index{manufactured solution}
+\begin{enumerate}[itemsep=0pt,topsep=0pt]
+\item \textbf{Made solution.} Choose a smooth $u$, calculate its $f$ and edge values, compare.
+\item \textbf{Refinement.} Halve the steps. The errors must fall by $2^p$, with the $p$ you proved.
+\item \textbf{Balance.} In a steady state heat in equals heat out.
+\item \textbf{Symmetry.} Turn or mirror the problem. The answer must turn too.
+\end{enumerate}
+\end{method}
+
+For $u=\sin\pi x\sin\pi y$, $f=2\pi^2u$, the largest errors with 10, 20 and 40 cells per side are $8.3\cdot10^{-3}$, $2.1\cdot10^{-3}$ and $5.1\cdot10^{-4}$. The quotients are 4. (For 10 cells the bound is $2.0\cdot10^{-2}$.)
+
+\quickq{You test the five-point formula with $u=x(1-x)\,y(1-y)$ and get errors of $10^{-16}$ on every grid. Is the program right? Is it a good test?}
+
+\lab{An explosion, and its cure}{}
+
+\cmd{heatgrid}, printed below, solves $u_t=a\,u_{xx}+f$ on $[0,1]$ by (\ref{eq:m13-4th}). The script takes the enzyme, then the spike of the first page, and in the end a made solution.
+
+\labcode{labs/ch04_steps.m}
+\mbneed{6\baselineskip}
+\labout{labs/out/ch04_steps.txt}
+
+\textbf{Now you.} (a)~Write \cmd{rkpair} yourself from the table and (\ref{eq:m13-4step}). Measure its order on $y'=-2ty^2$, $y(0)=1$ up to $t=2$: plot the error against the number of steps on logarithmic axes, for tolerances from $10^{-4}$ to $10^{-9}$. (b)~Cool a rod with the start $u=1$, 50 cells and 4 steps of $r=20$, with \cmd{th = 1/2} and \cmd{th = 1}. Explain the zigzag near the ends. (c)~Write (\ref{eq:m13-4wave}) in ten lines, for a string on $[0,1]$ with $c=1$ and the start $e^{-400(x-0.3)^2}$ at rest. Try $q=1$, 0.5 and 1.02 with 100 cells. At $t=1$ the true $u$ is the start, upside down and mirrored in the middle.
+
+\begin{keepbox}{A solver for a rod, and rules for the step}
+\labcode[belowskip=1mm]{labs/heatgrid.m}
+Not stiff: \cmd{ode45}. If the steps hardly depend on the tolerance: \cmd{ode15s}. Heat: implicit, with $\Delta t$ chosen for accuracy. Waves: explicit with $q\le1$.
+\end{keepbox}
+
+\projectstep{The heating of the board is a stiff system. You'll solve it with (\ref{eq:m13-4bdf}).}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{34mm}L{117.5mm}@{}}\toprule
+One-step methods & local error $C\,h^{p+1}$ gives $\frac{C\,h^p}L(e^{L(T-t_0)}-1)$ at the end\\
+Order 3 & $\sum b_i=1$, $\sum b_ic_i=\frac12$, $\sum b_ic_i^2=\frac13$, $\sum b_ia_{ij}c_j=\frac16$; $\;h_{\text{new}}=0.9\,h\,(\frac{\text{tol}}E)^{1/3}$\\
+Multistep & consistent, all roots $|r|\le1$, and those with $|r|=1$ simple\\
+Stiff & $|R(h\lambda)|\le1$ needed for all $\lambda$; backward Euler, trapezoid: for every $h$\\
+Heat & $g=1-4rS$: $r\le\frac12$; implicit schemes for every $r$\\
+Waves & $c\,\Delta t\le\Delta x$\\
+Poisson & error at most $\frac{Mh^2}{48}$ on the unit square\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\setlength{\parskip}{0.4em plus 0.2em}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Check all four conditions of Theorem~\ref{thm:m13-4ord} for the first line of weights in Section~4.2, and show that the second line has order 2 but not 3.
+\end{problem}
+\begin{problem}
+Do one step of the pair for $y'=y-t$, $y(0)=0.5$ with $h=0.5$. Is it accepted for tol $=10^{-3}$? What is the next $h$? (Exactly $y(0.5)=0.6756$.)
+\end{problem}
+\begin{problem}
+Find the explicit Adams formula with three slopes, $y_{n+1}=y_n+h\,(\beta_0f_n+\beta_1f_{n-1}+\beta_2f_{n-2})$, so that it is exact for $f=1$, $t$ and $t^2$. Is it stable?
+\end{problem}
+\begin{problem}
+Find $R(z)$ of \cmd{rkpair}. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Where does its stability region end on the negative axis?\item Show that $iy$ belongs to it for $y^2\le3$.\item A part swings undamped at 50~Hz. Which $h$ is allowed?\end{mbrow}
+\end{problem}
+\begin{problem}
+A rod has 4 cells, ends at 0, and the start $(0,0,16,0,0)$. Do two steps of the explicit scheme with $r=\frac14$ and with $r=1$.
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item With $r=\frac12$, half the $\Delta x$ makes the explicit scheme for a rod 8 times as expensive.\item An A-stable method has a small error for every $h$.\item The explicit scheme for waves also needs $\Delta t$ proportional to $\Delta x^2$.\item With Crank-Nicolson, half the $\Delta t$ alone always divides the error by 4.\end{mbrow}
+\end{problem}
+\begin{problem}
+Solve $-(u_{xx}+u_{yy})=1$ on the unit square, $u=0$ on the edge, by hand with $h=\frac14$. (Use the symmetry: there are only three different unknowns.) The true value in the center is 0.0737.
+\end{problem}
+\mbneed{7\baselineskip}
+\problemgroup{Use them}
+\begin{problem}
+Find all methods (\ref{eq:m13-4rk}) with two stages and order 2. For which $c_2$ does it also satisfy the first condition of order 3? Why can no method with two stages have order 3?
+\end{problem}
+\begin{problem}
+Predict and correct: solve $y'=y-t$, $y(0)=0.5$ with $h=0.5$ up to $t=1$. Take $y_1=0.6756$ as given, predict with the explicit Adams formula and correct once with the implicit one. Compare both with $y(1)=0.6409$.
+\end{problem}
+\begin{problem}
+A hot filament cools by radiation, in suitable units $y'=-200\,y^4$, $y(0)=1$. Do one step of $h=0.01$ with Euler and one with backward Euler. (Use Newton's method from $y=1$, three steps.) The true value is 0.5228. Comment on both.
+\end{problem}
+\begin{problem}
+(Remove the fast part.)\index{stiff equation!without the fast part} After the first milliseconds the $c$ of the enzyme is nearly in balance with $s$. Put $c'=0$ in Section~4.4. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $s'=-\frac{0.1\,s}{0.2+s}$.\item Find the time until $s=0.265$ by integration, and compare with the lab.\item Why can \cmd{rkpair} take long steps for this equation?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Cool the steel slab of Volume~M9 from $900\dg$C with both faces at $30\dg$C for 233~s. With $x$ in units of the thickness, \cmd{heatgrid} needs $a=1.2\cdot10^{-3}$ per second. Take 50 cells. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How warm is the center with the explicit scheme at its limit, and with 50 steps of Crank-Nicolson?\item How many steps does backward Euler need to come within 1.5~degrees of the true 100.14?\end{mbrow}
+\end{problem}
+\begin{problem}
+Show that the scheme (\ref{eq:m13-4th}) has $|g|\le1$ for every $r>0$ if $\theta\ge\frac12$. Find the limit of $r$ for $0\le\theta<\frac12$.
+\end{problem}
+\begin{problem}
+Show that for $q=1$ the wave scheme (\ref{eq:m13-4wave}) is satisfied \emph{exactly} by every $u=F(x-ct)+G(x+ct)$. Why does this still not mean that $q=1$ is always possible, for example if $c$ depends on $x$?
+\end{problem}
+\begin{problem}
+(A river.)\index{upwind scheme} A river carries a poison at $c=1.2$~m/s: $u_t+c\,u_x=0$. Take $q=\frac{c\Delta t}{\Delta x}$ and two schemes, (A) $u_j^{n+1}=u_j^n-q\,(u_j^n-u_{j-1}^n)$ and (B) $u_j^{n+1}=u_j^n-\frac q2\,(u_{j+1}^n-u_{j-1}^n)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $g$ and $|g|^2$ for both. Which one is useless?\item Let $\Delta x=100$~m. Which $\Delta t$ does the other one allow?\item What does it do to a short cloud of poison for $q=\frac12$?\end{mbrow}
+\end{problem}
+\begin{problem}
+An insulated rod is cut into $N$ cells with the temperatures $u_1,\dots,u_N$. In a step the heat $r\,(u_{j+1}-u_j)$ passes from cell $j+1$ to cell $j$, and nothing through the ends. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write down the scheme for $u_1$, for an inner cell and for $u_N$.\item Show that the sum of all $u_j$ never changes, for every $r$.\item Do two steps with $r=\frac14$ from $(100,0,0,0)$. Where does it end?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Solve Problem~7 with 10, 20, 40 and 80 cells per side. Find the order from the center values, and improve the last two by Richardson's step (Chapter~2). How many digits of 0.0736714 do you get?
+\end{problem}
+\mbneed{7\baselineskip}
+\problemgroup{Explore and explain}
+\begin{problem}
+A student halves $\Delta x$ three times and keeps $\Delta t$. The errors are 4.10, 3.20, 2.98 and 2.92, all times $10^{-3}$. ``The scheme has a bug, the order should be 2.'' Find another explanation, predict the next error, and say what to do.
+\end{problem}
+\begin{problem}
+The explicit scheme with 20 cells and $r=0.51$ starts at the smooth $u=\sin\pi x$. For 800 steps all looks fine: the largest $|u|$ is $4\cdot10^{-5}$, as it should be. At step 1{,}500 it is 11, and 27 if you add the three terms in another order. The start contains no zigzag at all. Where does it come from? Estimate when it reaches the size 1.
+\end{problem}
+\begin{problem}
+A program with a pair of orders 3 and 2 needs 3{,}226, 3{,}232 and 3{,}244 steps for tolerances of $10^{-3}$, $10^{-5}$ and $10^{-7}$. How would the numbers of steps grow for a problem that isn't stiff? What do you conclude, and which solver do you try?
+\end{problem}
+\mbneed{7\baselineskip}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(No explicit method is A-stable.)\index{Chebyshev polynomial!for long steps} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that an explicit Runge-Kutta method with $s$ stages has a polynomial $R$ of degree at most $s$. Conclude that if it has order 1 or more, its region can't contain the left half plane, not even the negative axis.\item Let $T_s$ be the Chebyshev polynomial (Chapter~2) and $R(z)=T_s\bigl(1+\frac z{s^2}\bigr)$. Show that $R(0)=R'(0)=1$ and that $|R|\le1$ on $[-2s^2,0]$.\item A method with this $R$ and 10 stages solves the heat equation on a grid. How much longer may its steps be than Euler's, and how much work does it save?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A better idea that never works.)\index{Du Fort-Frankel scheme} Use a central difference in time as well: $u_j^{n+1}=u_j^{n-1}+2r\,\delta u_j^n$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that for every $r>0$ and every wave with $S>0$ one amplification factor has $|g|>1$.\item Repair it: replace $2u_j^n$ inside $\delta u_j^n$ by $u_j^{n+1}+u_j^{n-1}$. Show that the new scheme is explicit and that $|g|\le1$ for all waves and all $r$.\item It can't be that good. Show by Taylor's formula that it is consistent with $u_t=a\,u_{xx}$ only if $\frac{\Delta t}{\Delta x}\to0$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(BDF of order 2.)\index{BDF methods!order 2} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Derive (\ref{eq:m13-4bdf}): find numbers $\alpha,\beta,\gamma$ so that for smooth $y$ we have $\alpha y(t)+\beta y(t-h)+\gamma y(t-2h)=h\,y'(t)+O(h^3)$.\item Check the root condition.\item Apply it to $y'=\lambda y$ with real $\lambda<0$. Show that both roots have $|r|<1$ for every $h>0$, and that they tend to 0 for $h\lambda\to-\infty$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Stable and never negative.)\index{maximum principle!for implicit schemes} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Prove that the bound of Theorem~\ref{thm:m13-4heat} holds for backward Euler for \emph{every} $r>0$. (Look at the point where the new error is largest.)\item Show that a step of Crank-Nicolson with $r\le1$ and no source keeps $u$ between the smallest and the largest of the old and the edge values.\item Take 2 cells and $r=2$, with 0 at the ends. What does Crank-Nicolson make of a positive value in the middle? Which of the two schemes would you use for the concentration of a poison?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How many points does a wave need?)\index{numerical dispersion} Let $q\le1$ in (\ref{eq:m13-4wave}). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Put $g=e^{-i\omega\Delta t}$ and show that $\sin\frac{\omega\Delta t}2=q\,\sin\frac{k\Delta x}2$.\item Show that the numerical wave has the speed $\frac\omega k\approx c\,\bigl(1-\frac{1-q^2}{24}(k\Delta x)^2\bigr)$ for small $k\Delta x$.\item A sound wave must cross a hall that is 50 wavelengths long and be late by at most a twentieth of a wavelength. How many points per wavelength are necessary for $q=\frac12$?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems
