@@ -1,0 +1,88 @@
+\chapter*{Project: The Least Metal}
+\addcontentsline{toc}{chapter}{Project: The Least Metal}
+\markboth{Project: the least metal}{}
+
+\begingroup\renewcommand{\Needspace}[1]{}\titlespacing*{\section}{0pt}{5mm plus 2mm}{1.5mm}
+
+\textbf{What you will make.} A report of one page about a drink can from your kitchen. You measure it with a ruler, write its metal as a function of the radius, and find the best radius in three ways: by formula, with your own Newton solver, and with a library search. The best can and the real one will differ. The report says by how much and why.
+
+\begin{figure}[H]\centering
+\newcommand{\pcan}[4]{\begin{scope}[xshift=#1mm]\draw[main,fill=mbblue!12](-#2,0)arc(180:360:#2 and 0.22*#2)--(#2,#3)arc(0:180:#2 and 0.22*#2)--cycle;\draw[main,fill=mbblue!5](0,#3)ellipse(#2 and 0.22*#2);\node[anchor=north,align=center]at(0,-0.85){#4};\end{scope}}
+\begin{tikzpicture}[fig,x=3.1mm,y=3.1mm]
+\pcan{0}{3.3}{11.52}{a real can\\$6.6\times11.5$~cm}\pcan{44}{3.973}{7.947}{the best if the metal is\\equally thick everywhere}\pcan{88}{2.844}{15.51}{the best if the ends are\\2.7 times as thick}
+\end{tikzpicture}
+\caption*{Three cylinders with the same volume, drawn to scale.}
+\end{figure}
+
+\textbf{Tools.} MATLAB or Octave, a ruler, a strip of paper and a real can. \textbf{Chapters used.} 3 (the best design, \cmd{fminbnd}) and 4 (errors, Newton's method). \textbf{Time.} About 6 hours: half an hour each for Steps 1, 2 and 4, a little more than an hour each for Steps 3, 5 and 6, and an hour for one task of ``Going further''.
+
+\section*{Step 1: measure}
+
+Measure the height $H$. The diameter is hard to measure with a ruler. Wrap a strip of paper around the can, mark where it meets, and divide this length by $\pi$. (Why does the error of the ruler get smaller in this way?) Then calculate the volume of the cylinder, $V=\pi\bigl(\frac d2\bigr)^2H$, and its possible error with Section~4.1.
+
+Our example is the usual can for 330~ml. A large manufacturer gives $d=66$~mm and $H=115.2$~mm. That makes $V=394$~cm$^3$, and with errors of 0.5~mm in both lengths it is known to $2\cdot\frac{0.5}{66}+\frac{0.5}{115.2}\approx1.9\%$. But the label says 330~ml. Look at your can and find out where the rest is. If you have a kitchen scale, weigh the empty can, and weigh it again filled with water up to the edge.
+
+Use the volume $V$ of \emph{your cylinder} from now on, not the number on the label. Otherwise only one of the two cans has room for a neck and some gas.
+
+\section*{Step 2: from the can to a function}
+
+Fill in the sheet from Chapter~3. With the same thickness everywhere the metal is measured by the area
+\[A(r)=2\pi r^2+\frac{2V}r,\qquad r>0.\]
+Find $A'$ and $A''$, the best radius $r_1$ as a formula in $V$, and the reason why it is the global minimum. Then put in your $V$. For ours, $r_1=3.973$~cm. The best can is 7.95~cm high, and the real one needs 3.3\% more metal.
+
+\section*{Step 3: Newton's method}
+
+Now act as if there were no formula. Find the root of $A'$ with your \cmd{newton} from Chapter~4, which needs $A'$ and its derivative $A''$:
+\begin{code}
+A   = @(r) 2*pi*r^2 + 2*V/r;              % lengths in cm, V in cm^3
+dA  = @(r) 4*pi*r - 2*V/r^2;
+ddA = @(r) 4*pi + 4*V/r^3;
+[r2, steps] = newton(dA, ddA, 2)
+\end{code}
+Before you trust the result, test the two derivatives. A centered difference of \cmd{A} at some radius must agree with \cmd{dA}, and one of \cmd{dA} with \cmd{ddA}. A wrong $A''$ often shows in no other way: the method still finds the root, only slowly.
+
+Then try the starts 0.1, 1, 10 and 100, and write down the steps. Next solve $2\pi r^3-V=0$ from the same starts. It has the same root. Which form behaves better, and what does Problem~22 of Chapter~4 say about it?
+
+\section*{Step 4: a library search}
+
+\cmd{fminbnd} needs only $A$. Give it an interval in which the best radius surely lies, and a small tolerance:
+\begin{code}
+r3 = fminbnd(A, 1, 10, optimset('TolX', 1e-6))
+\end{code}
+Print the three radii and their largest difference in millimeters. They should agree far better than 0.01~mm. If they don't, look for a wrong unit or a wrong derivative first. Then leave out the option and see what happens to the digits.
+
+\section*{Step 5: a better model}
+
+The real can was designed by experts, so the model must be too simple. The bottom has to hold the pressure of the gas, and the lid has to carry the opener. A training text of the aluminum industry gives about 0.30~mm for the bottom of such a can and 0.11~mm for most of the side. We know no value for the lid of our can, so we take 0.30~mm there too.
+
+Let both ends be $k$ times as thick as the side, and count the metal as the area that it would have at the thickness of the side:
+\[A_k(r)=2\pi k\,r^2+\frac{2V}r.\]
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Show that the best can now has the height $h=k\cdot2r$, which is $k$ times its diameter.
+\item Which $k$ makes \emph{your} can the best one?
+\item Run all three methods for $k=\frac{0.30}{0.11}\approx2.73$. For our can this gives $r=2.844$~cm and the height 15.5~cm. The real can lies between the two models.
+\item What does the model say about the weight? Multiply $A_k$ of the real can by 0.011~cm and by the density of aluminum, 2.70~g/cm$^3$. Compare with your scale.
+\end{enumerate}
+
+\section*{Step 6: the report}
+
+One page, with a drawing of the real can and the best one to the same scale, a table (radius, height, metal in percent of the best) and your answers to these questions.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item How much metal would the best can save in each model, in percent and in grams? Is this more than the error of your measurement? (Careful: how does an error of $V$ change the \emph{ratio} of the two areas?)
+\item Between which radii does a can need at most 5\% more metal than the best one, if the thickness is the same everywhere? (Use the ratio in Example~\ref{ex:m33can}.)
+\item Give two reasons for the real shape, each with a number that you measured or calculated. Some ideas: the thickness of the ends, a hand that has to reach around the can, lids of one size for cans of several heights, the space on a shelf, the waste when round lids are cut from a sheet.
+\item Which of your numbers do you trust least?
+\end{enumerate}
+
+\textbf{Done when} the three radii agree within 0.01~mm for both models, and your report gives two reasons, each with a number, why the real can differs from the best one.
+
+\section*{Going further}
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Waste.} Round lids are cut from a flat sheet. In the best pattern every disc sits in a regular hexagon that touches it, and the corners are waste. What percentage is that? Which $k$ describes it, if the waste is counted as metal of the ends?
+\item \textbf{Other cans.} Measure cans for fish, tomatoes and paint. Find the $k$ of Step~5(b) for each. What do the ones with small and with large $k$ have in common?
+\item \textbf{Two sizes from one lid.} A factory makes cans for 330 and 500~ml with the same diameter. Which radius needs the least metal for one of each together?
+\end{itemize}
+
+Our script is \cmd{least\_metal.m} in the folder \cmd{project}. Look at it when your three radii agree.
+\endgroup

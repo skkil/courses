@@ -1,0 +1,309 @@
+\chapter{Approximation and Newton's Method}
+
+\begin{opening}
+How can you find the square root of 10 to eight digits in three steps by hand?
+\end{opening}
+
+\bigpicture
+
+$\sqrt{10}$ is the place where the curve $f(x)=x^2-10$ crosses the $x$-axis. Guess 3. There the curve has the height $-1$ and the slope 6. Follow the \emph{tangent} instead of the curve: it reaches the axis after a step of $\frac16$, at $3.1667$. Start again from there, and again:
+\[3,\qquad3.16666667,\qquad3.16228070,\qquad3.1622776602.\]
+The last number is wrong by only $1.5\cdot10^{-12}$. The same idea works for almost any equation.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=9.8cm,height=4.0cm,xmin=1.7,xmax=3.95,ymin=-7.2,ymax=4.6,axis y line=none,ytick=\empty,xtick=\empty,grid=none,xlabel={$x$}]
+\addplot[main,very thick,domain=1.85:3.78]{x^2-10};
+\addplot[other,domain=1.9:3.5]{-6+4*(x-2)};\addplot[other,domain=3.05:3.75]{2.25+7*(x-3.5)};
+\addplot[helper]coordinates{(2,0)(2,-6)};\addplot[helper]coordinates{(3.5,0)(3.5,2.25)};
+\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(2,-6)(3.5,2.25)};
+\addplot[only marks,mark=*,mark size=1.5pt,black]coordinates{(2,0)(3.5,0)(3.17857,0)};
+\node[anchor=south]at(axis cs:2,0.1){\small$x_0=2$};\node[anchor=north west,inner sep=2pt]at(axis cs:3.5,-0.15){\small$x_1=3.5$};
+\node[anchor=south east,inner sep=2pt]at(axis cs:3.17,0.15){\small$x_2=3.179$};
+\node[anchor=west]at(axis cs:2.55,-5){\small$y=x^2-10$};\draw[-latex,black!60](axis cs:2.55,-4.95)--(axis cs:2.3,-4.75);
+\end{axis}
+\end{tikzpicture}
+\caption{Newton's method, from the worse guess 2 so that you can see something.}\label{fig:m34newton}
+\end{figure}
+
+Why so fast? Near the point where it touches, a tangent misses the curve by at most a constant times the \emph{square} of the distance. So an error of $10^{-3}$ becomes one of about $10^{-6}$ and then $10^{-12}$. The same bound gives quick estimates with a guarantee and shows how errors of measurement pass through a formula.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}
+\section{The tangent line and its error}
+
+\keyidea{Near $a$ you may replace $f$ by its tangent. A step $h$ away the error is at most $\frac M2h^2$, where $M$ is a bound for $|f''|$.}
+
+The function $L(x)=f(a)+f'(a)(x-a)$ is the \term{linear approximation} of $f$ at $a$.
+
+\begin{theorem}{Error of the tangent}\label{thm:m34error}
+Let $f$ be twice differentiable on an interval that contains $a$ and $a+h$, and let $|f''|\le M$ there. Then
+\[f(a+h)=f(a)+f'(a)\,h+E\qquad\text{with}\qquad|E|\le\frac M2h^2.\]
+\end{theorem}
+\begin{proof}[Proof]
+Let $h>0$. (For $h<0$ use the mirror image $f(-x)$.) The error at the point $a+t$ is
+\[g(t)=f(a+t)-f(a)-f'(a)\,t\qquad(0\le t\le h).\]
+Then $g(0)=0$, $g'(0)=0$ and $g''(t)=f''(a+t)$. The mean value theorem for $g'$ gives $|g'(t)|\le Mt$. So $g(t)-\frac M2t^2$ has the derivative $g'(t)-Mt\le0$. It starts at 0 and never rises, hence $g(h)\le\frac M2h^2$. In the same way $g(t)+\frac M2t^2$ never falls, hence $g(h)\ge-\frac M2h^2$.
+\end{proof}
+
+The sign of $f''$ tells the side: for $f''>0$ the curve lies above its tangent (Chapter~3), and the estimate is too small. The tangents at 0 give for small $h$
+\[(1+h)^r\approx1+rh,\qquad e^h\approx1+h,\qquad\ln(1+h)\approx h,\qquad\sin h\approx h.\]
+\textbf{A satellite's clock.} While a clock with the speed $v$ shows 1 second, $(1-u)^{-1/2}$ seconds pass on the ground, with $u=\bigl(\frac vc\bigr)^2$ and the speed of light $c=299{,}792$~km/s. A GPS satellite moves at 3.874~km/s, so $u=1.670\cdot10^{-10}$, and a calculator with ten digits shows only 1. The tangent at 0 gives $(1-u)^{-1/2}-1\approx\frac u2=8.35\cdot10^{-11}$. In a day of $86{,}400$~s the clock loses $7.2\cdot10^{-6}$~s. Since $|f''|<0.76$ on this tiny interval, $\frac u2$ is wrong by at most $0.38u^2\approx10^{-20}$. The loss of a day matters: in $7.2\cdot10^{-6}$~s light covers more than 2~km. (Weaker gravity has the opposite, larger effect. The satellites correct for both.)
+
+\textbf{Errors of measurement.} If $x$ is off by $\Delta x$, then $f(x)$ is off by about $f'(x)\,\Delta x$. This is the \term{differential} of $f$, written $df=f'(x)\,dx$. The \term{relative error} is the error divided by the value.
+
+\begin{property}{Relative errors}\label{prop:m34rel}
+Let $y=C\,x^r\,z^s$ with $x,z>0$ and constants $C>0$, $r$, $s$. For small changes
+\[\frac{\Delta y}y\approx r\,\frac{\Delta x}x+s\,\frac{\Delta z}z,\qquad\text{at most about}\qquad|r|\,\Bigl|\frac{\Delta x}x\Bigr|+|s|\,\Bigl|\frac{\Delta z}z\Bigr|.\]
+\end{property}
+\begin{proof}
+Take logarithms: $\ln y=\ln C+r\ln x+s\ln z$. The change of $\ln x$ is $\ln\bigl(1+\frac{\Delta x}x\bigr)\approx\frac{\Delta x}x$, and so for $y$ and $z$. For the bound use the triangle inequality.
+\end{proof}
+
+Is a metal ball with the diameter $d=20.0\pm0.1$~mm and the mass $m=32.7\pm0.1$~g made of steel, with the density 7.85~g/cm$^3$? Its volume is $\frac\pi6d^3$, so $\rho=\frac{6m}{\pi d^3}=7.81$~g/cm$^3$. The relative errors are 0.3\% for $m$ and 0.5\% for $d$. But $d$ has the exponent $-3$, so together they make at most $0.3\%+3\cdot0.5\%=1.8\%$, or 0.14~g/cm$^3$. It may be steel. To be surer, measure the \emph{diameter} better.
+
+\quickq{Estimate $\sqrt{102}$ with the tangent of $\sqrt x$ at 100, and bound the error.}
+
+\section{Newton's method}
+
+\keyidea{Follow the tangent at your guess to the $x$-axis. That is your next guess. Repeat.}
+
+\begin{method}{Newton's method}\label{met:m34newton}\index{Newton's method}
+Write the equation as $f(x)=0$, choose a start $x_0$ near the root, and repeat
+\[x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}\]
+as long as $f'(x_n)\ne0$. Stop when the last step is smaller than the error you allow, or after a fixed number of steps. Then test: $f$ should change its sign close to the result.
+\end{method}
+
+For the tangent $y=f(x_n)+f'(x_n)(x-x_n)$ is 0 exactly at $x=x_{n+1}$. For $x^2-c$ the rule is $x-\frac{x^2-c}{2x}=\frac12\bigl(x+\frac cx\bigr)$, the one from the first lab of Volume~M1.
+
+\begin{example}{Where is the satellite now?}\label{ex:m34kepler}
+A navigation receiver finds the place of each satellite from \term{Kepler's equation} $E-e\sin E=M$. The angle $M$ grows evenly with time, $e$ (here not the number 2.718\ldots) says how much the orbit differs from a circle, and the angle $E$ gives the place on it. No formula solves the equation for $E$. Let $e=0.2$ and $M=1$.
+
+\solution
+$f(E)=E-0.2\sin E-1$ and $f'(E)=1-0.2\cos E$. $E$ should be near $M$, so start with 1.
+
+\begin{minipage}[c]{74mm}\small
+\begin{tabular}{@{}cll@{}}\toprule
+$n$ & $E_n$ & error\\\midrule
+0 & 1 & $-0.19$\\
+1 & 1.1886834136572 & $\phantom-0.0034$\\
+2 & 1.1853253347740 & $\phantom-1.1\cdot10^{-6}$\\
+3 & 1.1853242038615 & $\phantom-1.3\cdot10^{-13}$\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill\begin{minipage}[c]{74mm}
+And $f(1.185324)<0<f(1.185325)$, so by the intermediate value theorem there is a root between them. It is the only one, because $f'\ge0.8$.
+\end{minipage}
+\end{example}
+
+Bisection on $[1,2]$ needs 40 halvings for an error of $10^{-12}$. But it never fails.
+
+\quickq{Do one step for $x^3=7$ from $x_0=2$.}
+
+\section{Fast convergence and failure}
+
+\keyidea{Near a root with $f'\ne0$ each step squares the error, up to a constant factor. Far from the root there is no promise.}
+
+A root $r$ with $f'(r)\ne0$ is called \emph{simple}.\index{simple root}
+
+\begin{theorem}{Newton's method converges quadratically}\label{thm:m34quad}\index{quadratic convergence}
+Let $f(r)=0$. On an open interval $J$ around $r$ let $f$ be twice differentiable with $|f''|\le M$ and $|f'|\ge m>0$. If $x_n$ is in $J$, then
+\[|x_{n+1}-r|\le C\,|x_n-r|^2\qquad\text{with}\qquad C=\frac M{2m}.\]
+If $x_0$ is close enough to $r$, all $x_n$ stay in $J$, and $x_n\to r$.
+\end{theorem}
+\begin{proof}[Proof]
+Use Theorem~\ref{thm:m34error} at $a=x_n$ with the step to $r$:
+\[0=f(r)=f(x_n)+f'(x_n)(r-x_n)+E,\qquad|E|\le\tfrac M2(r-x_n)^2.\]
+By the rule of the method, $f(x_n)=f'(x_n)(x_n-x_{n+1})$. Put this in, and $f'(x_n)(r-x_{n+1})+E=0$. So $|r-x_{n+1}|=\frac{|E|}{|f'(x_n)|}\le\frac M{2m}|r-x_n|^2$.
+
+For the second part choose $\delta>0$ so small that all points with $|x-r|\le\delta$ are in $J$ and $C\delta\le\frac12$. If $|x_n-r|\le\delta$, then $|x_{n+1}-r|\le C\delta\,|x_n-r|\le\frac12|x_n-r|$. So the steps stay in this zone, and by induction $|x_n-r|\le2^{-n}\delta\to0$.
+\end{proof}
+
+So near a simple root the number of correct digits roughly doubles. In Example~\ref{ex:m34kepler} the factor $\frac{f''}{2f'}$ is about 0.10 at the root, and indeed $0.10\cdot0.00336^2\approx1.1\cdot10^{-6}$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=6.6cm,height=3.6cm,xmin=-2.2,xmax=1.9,ymin=-2.4,ymax=4.2,xtick=\empty,ytick=\empty,grid=none]
+\addplot[main,very thick,domain=-2.05:1.55]{x^3-2*x+2};
+\addplot[other,domain=0:1.0]{2-2*x};\addplot[other,domain=-0.5:1.0]{x};
+\addplot[helper]coordinates{(1,0)(1,1)};
+\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(0,2)(1,1)};
+\node[anchor=south west,inner sep=2pt]at(axis cs:0.05,2.05){\small start 0};\node[anchor=west,inner sep=2pt]at(axis cs:1.55,1.05){\small then 1};\draw[-latex,black!60](axis cs:1.55,1.05)--(axis cs:1.1,1.0);
+\end{axis}
+\begin{axis}[mbaxis,xshift=7.6cm,width=7cm,height=3.6cm,xmin=-3.4,xmax=3.4,ymin=-1.9,ymax=1.9,xtick=\empty,ytick=\empty,grid=none]
+\addplot[main,very thick,domain=-3.3:3.3,samples=90]{rad(atan(x))};
+\addplot[other,domain=-1.694:1.5]{0.98279+0.307692*(x-1.5)};\addplot[other,domain=-1.694:2.32]{-1.03754+0.2584*(x+1.69408)};
+\addplot[helper]coordinates{(1.5,0)(1.5,0.98279)};\addplot[helper]coordinates{(-1.69408,0)(-1.69408,-1.03754)};
+\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(1.5,0.98279)(-1.69408,-1.03754)};
+\node[anchor=south,inner sep=4pt]at(axis cs:1.35,1.15){\small start 1.5};\node[anchor=south east,inner sep=2pt]at(axis cs:-1.72,0.05){\small$-1.69$};\node[anchor=south,inner sep=3pt]at(axis cs:2.45,0){\small$2.32$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: $x^3-2x+2=0$, from 0 to 1 and back. Right: $\arctan x=0$, from 1.5 farther and farther out.}\label{fig:m34fail}
+\end{figure}
+
+Three things can go wrong. The steps can run in a cycle or run away, as in Figure~\ref{fig:m34fail}. Where $f'(x_n)$ is nearly 0, the next guess lies far away. And at a root with $f'(r)=0$ the method is slow: for $(x-1)^2=0$ every step only halves the error (Problem~21). So good programs keep an interval with a change of sign and bisect it when a step would leave it.
+
+\begin{mistake}
+A small $|f(x)|$ doesn't prove that a root is near. For $f(x)=e^{-x}$ every step is $+1$. After 20 steps from 0, $f(x)$ is below $10^{-8}$, but there is no root. A change of sign proves that there is one.
+\end{mistake}
+
+\quickq{For $x^2=10$ an error $\varepsilon$ becomes about $\frac{\varepsilon^2}{2\sqrt{10}}$. Try $\varepsilon=1.5\cdot10^{-12}$.}
+
+\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}\section{L'H\texorpdfstring{\^o}{o}pital's rule}
+
+\keyidea{If $f$ and $g$ both tend to 0, their quotient has the same limit as the quotient of their slopes, $\frac{f'}{g'}$, provided that this limit exists.}
+
+If $f(a)=g(a)=0$, the tangents say $f(a+h)\approx f'(a)h$ and $g(a+h)\approx g'(a)h$, and in the quotient $h$ cancels.
+
+\begin{theorem}{L'H\^opital's rule for $\frac00$}\label{thm:m34hop}\index{L'Hopital's rule@L'H\^opital's rule}
+Near $a$, except perhaps at $a$ itself, let $f$ and $g$ be differentiable with $g'(x)\ne0$. Let $f(x)\to0$ and $g(x)\to0$ for $x\to a$. If $\frac{f'(x)}{g'(x)}\to L$, where $L$ is a number or $\pm\infty$, then $\frac{f(x)}{g(x)}\to L$. The same holds for one-sided limits and for $x\to\pm\infty$.
+\end{theorem}
+\begin{proof}[Proof]
+We need one point $c$ for both functions. \emph{Cauchy's mean value theorem}\index{mean value theorem!Cauchy's} gives it: if $f$ and $g$ are continuous on $[a,b]$ and differentiable on $(a,b)$, then $\bigl(f(b)-f(a)\bigr)g'(c)=\bigl(g(b)-g(a)\bigr)f'(c)$ for some $c$ in $(a,b)$. For the function $\bigl(f(b)-f(a)\bigr)g(x)-\bigl(g(b)-g(a)\bigr)f(x)$ has the same value $f(b)g(a)-g(b)f(a)$ at $a$ and at $b$. Use Rolle's theorem.
+
+Now put $f(a)=g(a)=0$. Then both are continuous at $a$. Take $x\ne a$ near $a$. By the mean value theorem $g(x)=g(x)-g(a)\ne0$, because $g'$ is never 0. Cauchy's theorem between $a$ and $x$ says $\frac{f(x)}{g(x)}=\frac{f'(c)}{g'(c)}$ with some $c$ between $a$ and $x$. When $x\to a$, also $c\to a$, and the right side tends to $L$. For $x\to\infty$ write $x=\frac1t$ and let $t\to0^+$. By the chain rule the extra factor $-\frac1{t^2}$ cancels.
+\end{proof}
+
+The rule also holds if $f$ and $g$ both tend to $\pm\infty$. (The proof is in Volume~M14, Chapter~5.) You may use it twice, if the form is $\frac00$ again:
+\[\lim_{x\to0}\frac{x-\sin x}{x^3}=\lim_{x\to0}\frac{1-\cos x}{3x^2}=\lim_{x\to0}\frac{\sin x}{6x}=\frac16.\]
+Test the form each time. $\frac{x^2+1}{x+1}\to1$ for $x\to1$ by just putting in 1, but the derivatives would give 2. And if $\frac{f'}{g'}$ has \emph{no} limit, the rule says nothing about $\frac fg$. Other forms must first become a quotient. For $\bigl(1+\frac1x\bigr)^x$ with $x\to\infty$ take the logarithm and put $t=\frac1x$:
+\[\ln\Bigl(1+\frac1x\Bigr)^x=\frac{\ln(1+t)}t\ \longrightarrow\ \lim_{t\to0}\frac{1/(1+t)}1=1,\qquad\text{so}\quad\Bigl(1+\frac1x\Bigr)^x\to e.\]
+So compound interest (Volume~M1) leads to the same $e$ as the slope in Chapter~2.
+
+\quickq{A loan with the monthly rate $i$, paid back in $n$ equal payments, costs the fraction $p(i)=\frac i{1-(1+i)^{-n}}$ of the loan each month. At $i=0$ this is $\frac00$. Find $\lim\limits_{i\to0}p(i)$.}
+
+\section{Antiderivatives}
+
+\keyidea{An antiderivative of $f$ has the derivative $f$. On an interval any two of them differ by a constant, and one known value fixes the constant.}
+
+$F$ is an \term{antiderivative} of $f$ on an interval $I$ if $F'(x)=f(x)$ for all $x$ in $I$. If $F$ and $G$ are two of them, $(F-G)'=0$, so $F-G$ is constant (Chapter~3). All antiderivatives are $F(x)+C$. To find one, read your table of derivatives backward, and test by differentiating:
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l|cccccc@{}}
+$f(x)$ & $x^r\ (r\ne-1)$ & $\frac1x$ & $e^{kx}\ (k\ne0)$ & $\cos kx$ & $\sin kx$ & $\frac1{1+x^2}$\\\hline
+$F(x)$ & $\frac{x^{r+1}}{r+1}$ & $\ln|x|$ & $\frac1ke^{kx}$ & $\frac1k\sin kx$ & $-\frac1k\cos kx$ & $\arctan x$
+\end{tabular}
+\end{center}
+Sums and constant factors carry over, but products don't (Volume~M4, Chapter~2). For $\frac1x$ work on $x>0$ or on $x<0$, since the constants on two separate intervals may differ.
+
+\textbf{From acceleration to distance.} A train starts from rest with the acceleration $a(t)=1.2-0.02t$ m/s$^2$ for the first 60 seconds. How far does it get? $v'=a$, so $v(t)=1.2t-0.01t^2+C$, and $v(0)=0$ gives $C=0$. Then $s'=v$, so $s(t)=0.6t^2-\frac{t^3}{300}$, again with the constant 0 because $s(0)=0$. At $t=60$ the speed is 36~m/s, about 130~km/h, and the distance $2160-720=1440$~m. Each step back from a derivative needs an \term{initial value} like $v(0)=0$.
+
+\quickq{Find the function with $F'(x)=6x^2-\sin x$ and $F(0)=5$.}
+
+\lab{Newton's method, and which root it finds}{\cmd{break}, \cmd{warning}, \cmd{NaN}}
+
+The solver takes the functions $f$ and $f'$ as inputs. \cmd{break} leaves the loop at once. The solver believes its result only if the last step was tiny \emph{and} $f$ is nearly 0. Otherwise \cmd{warning} prints a message, and the result is \cmd{NaN}, ``not a number''. Try it on $\cos x=x$ and on $x^3-x=0$.
+
+\labcode{labs/newton.m}
+
+\labcode{labs/ch04_newton.m}
+\labout{labs/out/ch04_newton.txt}
+
+For $\cos x=x$ about 0, 1, 4, 9 and then all 15 digits are correct. (The error is measured against the last guess.) For $x^3-x=0$ starts from 0 to 0.44 lead to the root 0, starts above 0.58 to the root 1. In between, a tiny change of the start can change the root.
+
+\textbf{Now you.} (a)~Solve $x^3+x=3$ and Kepler's equation with $e=0.9$, $M=1$. (b)~Try $x^3-2x+2$ from 0, $(x-1)^2$ from 2 and $x^2+1$ from 2. What does your solver say, and is it right each time? (c)~For $x^3-x$ run through \cmd{x0 = linspace(-1.5, 1.5, 1001)} and plot the root against \cmd{x0} with dots. Then zoom in between 0.4472 and 0.4478. (d)~The starts that lead to 0 end at $\frac1{\sqrt5}\approx0.44721$. Show that this start leads to $-\frac1{\sqrt5}$ and back.
+
+\begin{keepbox}{A Newton solver that doubts itself}
+\cmd{r = newton(f, df, x0)} is a root or \cmd{NaN}, \cmd{[r, steps] = newton(f, df, x0)} also gives all guesses. If it warns, look at the graph and try another start.
+\end{keepbox}
+
+\projectstep{Step~3 uses this solver to find the best can as the root of $A'$.}
+
+\begin{chaptersummary}
+\vspace{-4mm}\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{34mm}L{114mm}@{}}
+\toprule
+Tangent & $f(a+h)=f(a)+f'(a)h+E$, $\ |E|\le\frac M2h^2$ if $|f''|\le M$\\
+Relative error & $y=Cx^rz^s$: at most about $|r|\,\bigl|\frac{\Delta x}x\bigr|+|s|\,\bigl|\frac{\Delta z}z\bigr|$\\
+Newton's method & $x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$; near a simple root the error is squared\\
+L'H\^opital's rule & form $\frac00$: $\lim\frac fg=\lim\frac{f'}{g'}$, if the right side exists\\
+Antiderivatives & $F'=f$; on an interval all are $F+C$; one value fixes $C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\endgroup
+\begin{problem}
+Estimate with a tangent, without a calculator. Say whether the estimate is too large or too small, and bound the error in (a). \begin{rowparts}\item $\sqrt{98}$\item $e^{0.03}$\item $1.02^{-2}$\item $\ln0.97$\end{rowparts}
+\end{problem}
+\begin{problem}
+About how many percent? \begin{mbrow}[itemjoin=\enspace]\item The radius of a disc is known to 2\%. And its area? \item The power of the wind grows like $v^3$. The wind is 5\% slower than expected. \item The volume of a cube is known to 3\%. And its edge? \item A resistance is $R=\frac UI$, with $U$ known to 1\% and $I$ to 2\%.\end{mbrow}
+\end{problem}
+\begin{problem}
+Do two steps of Newton's method for $x^3=30$ from $x_0=3$. Then prove that the root lies between 3.107 and 3.108.
+\end{problem}
+\begin{problem}
+Find the limits for $x\to0$, but (b) for $x\to1$: \begin{rowparts}\item $\dfrac{e^{3x}-1}{\sin x}$\item $\dfrac{\ln x}{x-1}$\item $\dfrac{1-\cos x}{x^2+x}$\item $\dfrac{\sqrt{1+x}-1-\frac x2}{x^2}$\end{rowparts}
+\end{problem}
+\begin{problem}
+Find $F$: (a) $F'(x)=9x^2-2$, $F(2)=10$; (b) $F'(x)=\frac1{\sqrt x}$ for $x>0$, $F(4)=1$; (c) $F'(x)=\cos2x$, $F(0)=3$; (d) $F'(x)=e^{-x/2}$, $F(0)=0$.
+\end{problem}
+\begin{problem}
+You know $f(2)=3$, $f'(2)=-1.5$ and $f''(x)>0$ for all $x$. \begin{mbrow}[itemjoin=\enspace]\item Estimate $f(2.1)$. Is it too large or too small? \item Where does Newton's method go from 2? \item Can $f$ have a root in $(2,4)$?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. \begin{mbrow}[itemjoin=\enspace]\item If $|f''|\le2$ everywhere, the tangent at 0 misses $f(0.1)$ by at most 0.01. \item For a linear $f$ that isn't constant, Newton's method needs one step. \item If $f,g\to0$ and $\frac{f'}{g'}$ has no limit, then $\frac fg$ has none. \item Two antiderivatives of $f$ on an interval that agree at one point agree everywhere.\end{mbrow}
+\end{problem}
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
+\problemgroup{Use them}
+\begin{problem}
+You measure a width of 20~m with a tape, but one end is 0.5~m off to the side. So the tape shows $\sqrt{20^2+0.5^2}$~m. \begin{mbrow}[itemjoin=\enspace]\item Find the error with a tangent, and bound the error of your estimate. \item How far off may the end be if the result must be right to 1~mm?\end{mbrow}
+\end{problem}
+\begin{problem}
+From a point 50.0~m away you see the top of a tree at the angle $\theta=32\dg\pm0.5\dg$. \begin{mbrow}[itemjoin=\enspace]\item Find the height and its possible error. (Which unit must $\Delta\theta$ have?) \item You may choose the distance freely, and the angle always has the same error. At which $\theta$ is the \emph{relative} error of the height smallest?\end{mbrow}
+\end{problem}
+\begin{problem}
+Blood flows through a narrow vessel at a rate proportional to $r^4$. \begin{mbrow}[itemjoin=\enspace]\item A deposit makes the vessel 5\% narrower. Compare the estimate for the loss of flow with the exact value. \item Which narrowing halves the flow, by the linear estimate and exactly? \item Why does the estimate give too large a loss both times?\end{mbrow}
+\end{problem}
+\begin{problem}
+A steel rail 1000~m long is fixed at both ends. In the sun it becomes 0.5~m longer and bends up into an arc of a circle. \begin{mbrow}[itemjoin=\enspace]\item With $R$ for the radius and $2x$ for the angle of the arc at the center, show that $\sin x=\frac{1000}{1000.5}\,x$. \item The equation also has the root 0. Find a good start from $\sin x\approx x-\frac{x^3}6$ (Section~4.4), and solve it. \item How high is the middle of the arc? Guess before you calculate.\end{mbrow}
+\end{problem}
+\begin{problem}
+Water flows into a tank at the rate $3+2\cos\frac{\pi t}6$ m$^3$ per hour, with $t$ in hours. At $t=0$ it holds 20~m$^3$. \begin{mbrow}[itemjoin=\enspace]\item Find the volume $V(t)$. \item When does the tank hold 50~m$^3$? Use Newton's method, and explain why there is only one such time.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A shop lends you 10{,}000 dollars for 24 monthly payments of 460 dollars. Without interest it would be 417. \begin{mbrow}[itemjoin=\enspace]\item Show that the monthly rate $i$ satisfies $10{,}000\,i=460\bigl(1-(1+i)^{-24}\bigr)$. \item Which root of this equation is useless? Find the other one with \cmd{newton}. \item What is the rate per year, with compound interest?\end{mbrow}
+\end{problem}
+\begin{problem}
+A car drives at 25~m/s. A child runs onto the road. The driver reacts after 1.0~s and then brakes with 7~m/s$^2$. \begin{mbrow}[itemjoin=\enspace]\item Derive $v(t)$ and $s(t)$ from the acceleration. How long is the way until the car stops? \item A second car drives beside it at 30~m/s. Its driver reacts at the same moment and brakes equally hard. How fast is this car at the place where the first one stops?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Dividing without division.) Let $a>0$. \begin{mbrow}[itemjoin=\enspace]\item Show that Newton's method for $f(x)=\frac1x-a$ is $x_{n+1}=x_n(2-ax_n)$. \item Let $e_n=1-ax_n$ be the relative error. Show that $e_{n+1}=e_n^2$. Which starts find $\frac1a$? \item Find $\frac17$ from 0.1. After how many steps is the relative error below $10^{-15}$?\end{mbrow}
+Some processors divide in this way.
+\end{problem}
+\begin{problem}
+Find the limits: \begin{rowparts}\item $\lim\limits_{x\to0}\bigl(\frac1x-\frac1{e^x-1}\bigr)$\item $\lim\limits_{x\to\infty}x\ln\dfrac{x+3}{x-1}$\item $\lim\limits_{x\to\infty}\Bigl(1+\dfrac2x\Bigr)^{3x}$\item $\lim\limits_{x\to0}(\cos x)^{1/x^2}$\end{rowparts}
+\end{problem}
+\begin{problem}
+(Computer.) You calculate $f'(a)$ as $\frac{f(a+h)-f(a)}h$. Each value of $f$ has a rounding error of at most $\eta$, and $|f''|\le M$. \begin{mbrow}[itemjoin=\enspace]\item Show that the total error is at most $\frac{Mh}2+\frac{2\eta}h$. \item Which $h$ makes this bound smallest, and how small is it? \item Test this for $e^x$ at 0 with $\eta=1.1\cdot10^{-16}$ and $h=10^{-1},10^{-2},\ldots,10^{-15}$. Plot the errors with \cmd{loglog}.\end{mbrow}
+\end{problem}
+\mbneed{9\baselineskip}\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) For $\arctan x=0$ Newton's method converges from 1 and runs away from 1.5. \begin{mbrow}[itemjoin=\enspace]\item At the border between these cases a start $x$ leads to $-x$. Show that then $2x=(1+x^2)\arctan x$, and solve this equation with \cmd{newton}. \item Test starts a little below and a little above. \item Let $q(x)=\frac{(1+x^2)\arctan x}x$ for $x>0$. Show with $q$ that the steps shrink below the border and grow above it. (You may use that $q$ is strictly increasing.)\end{mbrow}
+\end{problem}
+\begin{problem}
+A student writes: ``By L'H\^opital, $\lim\limits_{x\to0}\frac{\sin x}x=\lim\limits_{x\to0}\frac{\cos x}1=1$. So the long proof in Chapter~1 wasn't necessary.'' Another one writes: ``$\lim\limits_{x\to0}\frac{x^2\sin\frac1x}{\sin x}$ doesn't exist, because $\frac{2x\sin\frac1x-\cos\frac1x}{\cos x}$ has no limit.'' What do you answer to each?
+\end{problem}
+\begin{problem}
+$x^2+1=0$ has no real root. What does Newton's method do? \begin{mbrow}[itemjoin=\enspace]\item Show that $x_{n+1}=\frac12\bigl(x_n-\frac1{x_n}\bigr)$. \item Put $x_n=\frac1{\tan t}$ and show that $x_{n+1}=\frac1{\tan2t}$. \item Find a start from which the steps jump between two values forever, and one from which the third step is impossible. \item Follow the start 2 for 30 steps. What do you see, and how does (b) explain it?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Let $f(x)=(x-r)^mg(x)$ with a whole number $m\ge2$, where $g$ has a continuous derivative near $r$ and $g(r)\ne0$. (A root of \emph{order}~$m$.)\index{order of a root} \begin{mbrow}[itemjoin=\enspace]\item Show that for Newton's method $\frac{x_{n+1}-r}{x_n-r}\to1-\frac1m$ as $x_n\to r$. \item Show that with the step $m\,\frac{f(x_n)}{f'(x_n)}$ the error is squared again, up to a constant factor. \item Do three steps of each kind for $x^3-3x+2$ from 2. \item You don't know $m$. How can you guess it from the numbers $x_n$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A case that can't fail.) Let $f'>0$ and $f''\ge0$ on an interval $I$ that contains a root $r$ of $f$. \begin{mbrow}[itemjoin=\enspace]\item Let $x_0>r$ be in $I$. Show that $r\le x_{n+1}\le x_n$ for all $n$. \item Show that $x_n\to r$. (You may use that a sequence that never rises and stays above $r$ has a limit.) \item Show that Newton's method solves Kepler's equation $E-e\sin E=M$ for every $0\le e<1$ and $0<M<\pi$ if it starts at $\pi$. \item Show that for $x^k=c$ with $c>0$ and whole $k\ge2$ every start $x_0>0$ works.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $|f'''|\le K$ on $[a-h,a+h]$. \begin{mbrow}[itemjoin=\enspace]\item Show that $\bigl|f(a+h)-f(a)-f'(a)h-\frac12f''(a)h^2\bigr|\le\frac K6h^3$. (Use Theorem~\ref{thm:m34error} for $f'$ and the idea of its proof.) \item Deduce that the centered quotient of Chapter~2 satisfies $\Bigl|\frac{f(a+h)-f(a-h)}{2h}-f'(a)\Bigr|\le\frac K6h^2$. \item Show that $\frac{f(a+h)-2f(a)+f(a-h)}{h^2}$ misses $f''(a)$ by at most $\frac K3h$. \item With rounding errors as in Problem~17, which $h$ is best in (b)?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Without a derivative.) The \emph{secant method}\index{secant method} replaces the tangent by the secant through the last two points. \begin{mbrow}[itemjoin=\enspace]\item Show that for $f(x)=x^2-c$ it gives $x_{n+1}=\frac{x_nx_{n-1}+c}{x_n+x_{n-1}}$. \item Let $e_n=x_n-\sqrt c$. Show that $e_{n+1}=\frac{e_ne_{n-1}}{x_n+x_{n-1}}$. \item Suppose that all $x_n\ge\sqrt c$ and put $d_n=\frac{e_n}{2\sqrt c}$. Show that $d_{n+1}\le d_nd_{n-1}$. If $d_0,d_1\le q<1$, deduce $d_n\le q^{F_{n+1}}$ with the Fibonacci numbers $F_1=F_2=1$. \item A Newton step needs two function values, $f$ and $f'$, and a secant step only one new value. Which method is faster for the same number of values?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $f$ be twice differentiable on $\mathbb R$ with $f\ge0$ and $|f''|\le M$, $M>0$. \begin{mbrow}[itemjoin=\enspace]\item Show that $f\Bigl(x-\frac{f'(x)}M\Bigr)\le f(x)-\frac{f'(x)^2}{2M}$ for every $x$. \item Deduce that $f'(x)^2\le2M\,f(x)$. So a function that is nearly 0 and never negative must be nearly level. \item Start anywhere and repeat $x_{n+1}=x_n-\frac{f'(x_n)}M$. Show that $f'(x_n)\to0$. (Add the inequalities of (a).) \item Does $x_n$ have to approach a minimum of $f$? Look at $f(x)=\frac1{1+x^2}$ and at a local maximum.\end{mbrow}
+This rule is \emph{gradient descent}\index{gradient descent} in one variable (Volume~M27, Chapter~5). With millions of variables, versions of it train neural networks.
+\end{starproblem}
+\endgroup
+\countproblems

@@ -1,0 +1,433 @@
+\chapter{The Derivative and Its Rules}
+
+\begin{opening}
+A radar shows only how far away a rocket is. How fast does the rocket climb?
+\end{opening}
+
+\bigpicture
+
+The radar stands 3~km from the launch pad. Let $h$ be the height of the rocket and $D$ its distance from the radar, in km, so $D=\sqrt{h^2+9}$. It shows $D=5$, growing by 0.4~km/s, so $h=4$. Put the curve of $D$ under a microscope at this point (Figure~\ref{fig:m32radar}). Close enough, it looks like a straight line of slope $\frac45$: for each small step up, the distance grows by $\frac45$ of the step. If the rocket climbs $v$~km in a second, the distance grows by $\frac45v$. So $\frac45v=0.4$, and $v=0.5$~km/s.
+
+The slope that you see in the microscope is the \emph{derivative}. It is a limit, but you will take this limit for a few basic functions only: powers, $e^x$ and the sine. Then a handful of rules gives the derivative of every formula. The most useful one we have just used: linked rates multiply.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[x=0.78cm,y=0.62cm]
+\draw[black!60](-0.6,0)--(3.8,0);
+\foreach\h in{1,2.4}{\draw[mbmid,line width=1pt](0,0)--(3,\h);\node[dot,fill=mbmid]at(3,\h){};}
+\draw[main,very thick](0,0)--node[anchor=south east,inner sep=1pt,black]{$D=5$}(3,4);\draw[thick](3,0)--(3,4);
+\node[anchor=west]at(3.1,1.7){$h=4$};\node[anchor=north]at(1.5,-0.05){3 km};
+\node[dot]at(3,4){};\node[dot,fill=black]at(0,0){};\node[anchor=north east,inner sep=2pt]at(0.2,-0.05){radar};
+\draw[maparrow](3,4.1)--(3,5.1);\node[anchor=west]at(3.1,4.7){$v$ = ?};
+\end{scope}
+\pgfplotsset{zoom/.style={width=3.6cm,height=2.7cm,scale only axis,grid=major,grid style={mbgrid},ticklabel style={font=\scriptsize},samples=60,axis line style={black!60},title style={font=\footnotesize,yshift=-1.5mm}}}
+\begin{axis}[zoom,xshift=4.9cm,yshift=0.1cm,xmin=0,xmax=8,ymin=2,ymax=8,xtick={0,4,8},ytick={2,5,8},title={$D=\sqrt{h^2+9}$}]
+\addplot[main,very thick,domain=0:7.4]{sqrt(x^2+9)};\draw[black,thick](axis cs:3.2,4.4)rectangle(axis cs:4.8,5.6);
+\end{axis}
+\begin{axis}[zoom,xshift=9.9cm,yshift=0.1cm,xmin=3.2,xmax=4.8,ymin=4.4,ymax=5.6,xtick={3.5,4,4.5},ytick={4.6,5,5.4},title={5 times larger}]
+\addplot[other,black!60,domain=3.25:4.75,samples=2]{5+0.8*(x-4)};\addplot[main,very thick,domain=3.25:4.7]{sqrt(x^2+9)};
+\draw[black](axis cs:3.5,4.6)-|node[pos=0.25,anchor=north,font=\scriptsize,inner sep=2pt]{1}node[pos=0.75,anchor=west,font=\scriptsize,inner sep=2pt]{0.8}(axis cs:4.5,5.4);
+\end{axis}
+\end{tikzpicture}
+\caption{The radar, and $D$ as a function of $h$. The slope in the last window is 0.8.}\label{fig:m32radar}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\predisplaypenalty=100 \let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}
+\section{The slope at one point}
+
+\keyidea{The derivative $f'(a)$ is the slope of the line that you see when you zoom in on the graph at $a$. It says how fast $f(x)$ changes there.}
+
+Take the points of the graph above $a$ and above $a+h$. The line through them, a \term{secant line}, has the slope $\frac{f(a+h)-f(a)}h$, the \term{difference quotient}. When $h$ goes to 0, the second point moves into the first, and the secants turn toward one line. For $x^2$ at 3 the slopes are $\frac{(3+h)^2-9}h=6+h\to6$.
+
+\begin{definition}{Derivative}\label{def:m32deriv}
+Let $f$ be defined on an open interval that contains $a$. The \term{derivative} of $f$ at $a$ is
+\[f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h=\lim_{x\to a}\frac{f(x)-f(a)}{x-a},\]
+if this limit exists as a number. Then $f$ is \term[differentiable function]{differentiable} at $a$, and the line $y=f(a)+f'(a)(x-a)$ is the \term{tangent line} at $a$. The function $f'$ (``$f$ prime'') has the value $f'(x)$ wherever it exists.
+\end{definition}
+
+\begin{example}{Two derivatives from the definition}\label{ex:m32two}
+Find the derivatives of $\frac1x$ and $\sqrt x$, and the tangent of $\frac1x$ at $x=2$.
+
+\solution
+Leave $x$ as a letter, and cancel the $h$ in the bottom. For the root use the conjugate. For $x\ne0$, and then for $x>0$,
+\[\frac1h\Bigl(\frac1{x+h}-\frac1x\Bigr)=\frac{-h}{h\,(x+h)x}\to-\frac1{x^2},\qquad
+\frac{\sqrt{x+h}-\sqrt x}h=\frac1{\sqrt{x+h}+\sqrt x}\to\frac1{2\sqrt x}.\]
+At $x=2$ the height is $\frac12$ and the slope $-\frac14$, so the tangent is $y=\frac12-\frac14(x-2)=1-\frac x4$.
+\end{example}
+
+In the notation of Leibniz, a change $\Delta x$ of $x$ changes $y=f(x)$ by $\Delta y$, and $\frac{dy}{dx}=\lim_{\Delta x\to0}\frac{\Delta y}{\Delta x}=f'(x)$. Read $\frac{dy}{dx}$ as one symbol, and $\frac d{dx}$ as ``the derivative of''. Its unit is that of $y$ per unit of $x$. If a tank holds $V(t)$ liters after $t$ minutes, $V'(t)$ is the inflow in liters per minute. If the first $x$ meters of a rod have the mass $m(x)$, $m'(x)$ is the density at $x$. If $q$ chairs cost $C(q)$ dollars, $C'(q)$ is the \term{marginal cost} in dollars per chair, about the cost of one more. For small steps $\Delta y\approx f'(a)\,\Delta x$, and the next theorem says how good this is.
+
+\begin{theorem}{The tangent is the best line}\label{thm:m32best}\index{tangent line!as best line}
+Let $f$ be defined near $a$, and for small $h\ne0$ write $f(a+h)=f(a)+mh+r(h)\,h$. Then $r(h)\to0$ for $h\to0$ if and only if $f$ is differentiable at $a$ and $f'(a)=m$.
+\end{theorem}
+\begin{proof}
+$r(h)=\frac{f(a+h)-f(a)}h-m$ goes to 0 exactly if the quotient goes to $m$.
+\end{proof}
+
+So the gap $r(h)h$ between curve and tangent is small even \emph{compared with the step} $h$. This is why it disappears under the microscope. For any other slope it stays about a fixed fraction of $h$.
+
+\quickq{Find the derivative of $\sqrt{x^2+9}$ from the definition, and its value at $x=4$.}
+
+\section{Differentiable or not}
+
+\keyidea{Where a function has a derivative, it is continuous. The converse is false: a corner stays a corner at any magnification.}
+
+\begin{theorem}{Differentiable implies continuous}\label{thm:m32cont}
+If $f$ is differentiable at $a$, then $f$ is continuous at $a$.
+\end{theorem}
+\begin{proof}[Proof]
+$f(a+h)-f(a)=\frac{f(a+h)-f(a)}h\cdot h\to f'(a)\cdot0=0$ for $h\to0$, by the product law.
+\end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\pgfplotsset{sm/.style={mbaxis,width=4.7cm,height=3.4cm,grid=none,xtick=\empty,ytick=\empty,xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,xlabel={},ylabel={},title style={font=\small,at={(0.5,-0.03)},anchor=north}}}
+\begin{axis}[sm,title={corner: $|x|$}]
+\addplot[main,very thick]coordinates{(-1,1)(0,0)(1,1)};
+\end{axis}
+\begin{axis}[sm,xshift=3.75cm,title={vertical tangent: $\sqrt[3]x$}]
+\addplot[main,very thick,domain=-1:1,samples=60](x^3,x);
+\end{axis}
+\begin{axis}[sm,xshift=7.5cm,xmin=-0.36,xmax=0.36,ymin=-0.36,ymax=0.36,title={no slope: $x\sin\frac1x$}]
+\addplot[helper]coordinates{(-0.33,-0.33)(0.33,0.33)};\addplot[helper]coordinates{(-0.33,0.33)(0.33,-0.33)};
+\addplot[main,domain=3:50,samples=500](1/x,{sin(deg(x))/x});\addplot[main,domain=3:50,samples=500](-1/x,{sin(deg(x))/x});
+\end{axis}
+\begin{axis}[sm,xshift=11.25cm,xmin=-0.36,xmax=0.36,ymin=-0.13,ymax=0.13,title={slope 0: $x^2\sin\frac1x$}]
+\addplot[helper,domain=-0.33:0.33]{x^2};\addplot[helper,domain=-0.33:0.33]{-x^2};
+\addplot[main,domain=3:50,samples=500](1/x,{sin(deg(x))/x^2});\addplot[main,domain=3:50,samples=500](-1/x,{-sin(deg(x))/x^2});
+\end{axis}
+\end{tikzpicture}
+\caption{All four are continuous at 0 (the last two with the value 0 there). Only the last one has a derivative at 0. Its height is drawn enlarged.}\label{fig:m32no}
+\end{figure}
+
+Look at the difference quotients at 0. For $|x|$ it is $\frac{|h|}h$, so 1 on the right and $-1$ on the left. For $\sqrt[3]x$ it is $h^{-2/3}$, which grows beyond every bound: you see a line, but a vertical one. For $x\sin\frac1x$ it is $\sin\frac1h$, which has no limit. For $x^2\sin\frac1x$ it is $h\sin\frac1h$, which goes to 0.
+
+At a corner each side has its own slope. The \term[one-sided derivative]{right derivative} is the limit of the quotient for $h\to0^+$, the \emph{left derivative} the one for $h\to0^-$, and $f'(a)$ exists exactly if both exist and are equal. At the ends of $[a,b]$ ``differentiable'' means one-sided. There are even continuous functions without a derivative at any point (Volume~M14, Chapter~8 builds one).
+
+\quickq{Is $f(x)=|x^2-1|$ differentiable at $x=1$? Is $x|x|$ at 0?}
+
+\section{Powers, products and quotients}
+
+\keyidea{$(x^n)'=nx^{n-1}$, sums and constant factors pass through, and in a product each factor takes its turn: $(fg)'=f'g+fg'$.}
+
+Factor $x^n-a^n=(x-a)(x^{n-1}+x^{n-2}a+\dots+a^{n-1})$. (Multiply out, and everything between $x^n$ and $a^n$ cancels.) So the difference quotient $\frac{x^n-a^n}{x-a}$ is the second bracket. It has $n$ terms, and for $x\to a$ each goes to $a^{n-1}$. So the derivative of $x^n$ at $a$ is $na^{n-1}$.
+
+\begin{theorem}{The first rules}\label{thm:m32rules}\index{power rule}\index{sum rule}
+For whole $n\ge1$, $(x^n)'=nx^{n-1}$, with $x^0=1$. If $f$ and $g$ are differentiable at $x$ and $c$ is a number, so are the functions on the left (the quotient if $g(x)\ne0$), and
+\[(c)'=0,\quad(cf)'=cf',\quad(f+g)'=f'+g',\quad\underbrace{(fg)'=f'g+fg'}_{\text{\term{product rule}}},\quad\underbrace{\Bigl(\frac fg\Bigr)'=\frac{f'g-fg'}{g^2}}_{\text{\term{quotient rule}}}.\]
+\end{theorem}
+
+\begin{minipage}[c]{98mm}\setlength{\parskip}{0.6em}
+\emph{Proof.} The rules for constants and sums are limit laws.
+
+\emph{Products.} Let $\Delta f=f(x+h)-f(x)$ and $\Delta g=g(x+h)-g(x)$. The rectangle in Figure~\ref{fig:m32rect} grows by two strips and a corner. So the difference quotient of $fg$ is
+\[\frac{\Delta f}h\,g(x)+f(x)\,\frac{\Delta g}h+\frac{\Delta f}h\,\Delta g.\]
+The limit is $f'(x)g(x)+f(x)g'(x)+f'(x)\cdot0$, because $g$ is continuous by Theorem~\ref{thm:m32cont}.
+\end{minipage}\hfill\begin{minipage}[c]{55mm}\centering\captionsetup{width=54mm}
+\begin{tikzpicture}[fig,x=0.62cm,y=0.62cm]
+\draw[main,fill=mbtint](0,0)rectangle(5,2.8);
+\draw[main,fill=mbmid](5,0)rectangle(6.3,2.8);
+\draw[main,fill=mbmid](0,2.8)rectangle(5,3.9);
+\draw[main,fill=black!30](5,2.8)rectangle(6.3,3.9);
+\node at(2.5,1.4){$f(x)\,g(x)$};\node at(2.5,3.35){$f(x)\,\Delta g$};\node[rotate=90]at(5.65,1.4){$\Delta f\,g(x)$};
+\node[anchor=north]at(2.5,-0.05){$f(x)$};\node[anchor=north]at(5.65,-0.05){$\Delta f$};
+\node[anchor=east]at(-0.05,1.4){$g(x)$};\node[anchor=east]at(-0.05,3.35){$\Delta g$};
+\end{tikzpicture}
+\captionof{figure}{A product as an area. Divided by $h$, the gray corner still goes to 0.}\label{fig:m32rect}
+\end{minipage}
+
+\emph{Quotients.} Since $g$ is continuous, $g(x+h)\ne0$ for small $h$. For $\frac1g$ the difference quotient is $-\frac{\Delta g}h\cdot\frac1{g(x+h)g(x)}\to-\frac{g'(x)}{g(x)^2}$. The product rule for $f\cdot\frac1g$ gives the rest.\hfill\qedsymbol
+
+So $2x^5-\frac14x^4+7x-3$ has the derivative $10x^4-x^3+7$. With $f=1$ and $g=x^n$ you get $(x^{-n})'=-nx^{-n-1}$, so the power rule holds for \emph{all} whole exponents, where $x\ne0$ if the exponent is negative. The battery of Volume~M1 gives a device of $R$ ohms the power $P=\frac{144R}{(R+2)^2}$. Since $(R+2)^2=R^2+4R+4$ has the derivative $2(R+2)$,
+\[P'(R)=\frac{144(R+2)^2-144R\cdot2(R+2)}{(R+2)^4}=\frac{144(2-R)}{(R+2)^3}.\]
+Below 2~ohms $P'>0$ and the power rises with $R$, above 2~ohms it falls. So it is highest at $R=2$. (Chapter~3 proves that you may read the sign in this way.)
+
+\quickq{Differentiate $\dfrac{2x-1}{x+3}$. Why can't $(fg)'$ be $f'g'$? (Try $x\cdot x$.)}
+
+\section{Motion, and rates from data}
+
+\keyidea{Differentiate again, and you see how the slope itself changes. For a motion this is the acceleration.}
+
+The \term{second derivative} is $f''=(f')'$, also written $\frac{d^2y}{dx^2}$, and the $n$th derivative is $f^{(n)}=\bigl(f^{(n-1)}\bigr)'$ with $f^{(0)}=f$. If $s(t)$ is the position on a line at the time $t$, then $v=s'$ is the velocity, $|v|$ the \term{speed}, $a=s''$ the \term{acceleration} and $s'''$ the \term{jerk}. While $f''>0$ the slope grows and the graph bends like a bowl. While $f''<0$ it bends like a hill (exactly in Chapter~3). Each step lowers the degree of a polynomial by one: after $n$ steps $x^n$ has become the constant $n!$, and after one more 0.
+
+\begin{example}{A camera on a rail}\label{ex:m32cart}
+A camera has the position $s(t)=t^3-9t^2+24t$ (in cm, $0\le t\le5$ in s). When does it turn around, when does it get faster, and how far does it travel?
+
+\solution
+$v=3t^2-18t+24=3(t-2)(t-4)$ changes its sign at 2 and at 4: there it turns. $a=6t-18$. The speed grows when $v$ and $a$ have the \emph{same} sign, because then $v$ moves away from 0: for $2<t<3$, both negative, and for $4<t\le5$, both positive. The positions at 0, 2, 4 and 5 are 0, 20, 16 and 20, so it travels $20+4+4=28$~cm.
+\end{example}
+
+For measured values there is no limit to take. Use the neighbors on both sides:
+\[f'(a)\approx\frac{f(a+h)-f(a-h)}{2h},\qquad f''(a)\approx\frac{f(a+h)-2f(a)+f(a-h)}{h^2}.\]
+The first is the \term{centered difference quotient}, the mean of the slopes to the right and to the left. The errors of the two nearly cancel. For $x^3$ at 1 with $h=0.01$ the slope to the right is 3.0301, but the centered one is $3+h^2=3.0001$. The second is the slope of the slopes. The air pressure in the standard atmosphere is 1013, 899 and 795~hPa at 0, 1 and 2~km. So at 1~km it falls by about $\frac{1013-795}2=109$~hPa per km, or 0.33~hPa on the 3~m to the next floor. The sensor of a phone can notice this.
+
+\quickq{A ball has the height $1+9.8t-4.9t^2$ (in m, $t$ in s). When is it highest? Find its velocity and its acceleration at that moment.}
+
+\section{The chain rule}
+
+\keyidea{Linked rates multiply. The derivative of $f(g(x))$ is the derivative of the outer function, taken at the inner function, times the derivative of the inner function.}
+
+A car that uses 0.07~L per kilometer and drives 90~km/h uses $0.07\,\frac{\text L}{\text{km}}\cdot90\,\frac{\text{km}}{\text h}=6.3\,\frac{\text L}{\text h}$: the kilometers cancel.
+
+\begin{theorem}{Chain rule}\label{thm:m32chain}\index{chain rule}
+If $g$ is differentiable at $a$, and $f$ is differentiable at $g(a)$, then $f\circ g$ is differentiable at $a$ and
+\[(f\circ g)'(a)=f'\bigl(g(a)\bigr)\cdot g'(a).\qquad\text{With $y=f(u)$ and $u=g(x)$:}\quad\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}.\]
+\end{theorem}
+\begin{proof}[Proof]
+You can't just write $\frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}$, because $\Delta u$ may be 0 although $\Delta x$ isn't. So we describe $f$ near $b=g(a)$ without a fraction. By Theorem~\ref{thm:m32best}
+\[f(b+k)=f(b)+f'(b)\,k+r(k)\,k\qquad\text{with }r(k)\to0\text{ for }k\to0.\]
+Put $r(0)=0$. Then this holds for $k=0$ too, and $r$ is continuous there. For small $h\ne0$ let $k=g(a+h)-g(a)$, so $g(a+h)=b+k$. Then
+\[\frac{f(g(a+h))-f(g(a))}h=\frac{f(b+k)-f(b)}h=\bigl(f'(b)+r(k)\bigr)\cdot\frac{g(a+h)-g(a)}h.\]
+For $h\to0$ we have $k\to0$, because $g$ is continuous at $a$. So $r(k)\to0$, and the right side goes to $f'(b)\,g'(a)$.
+\end{proof}
+
+Work from the outside to the inside, one factor for each layer. The inside stays as it is while you differentiate the outside:
+\[\frac d{dx}\frac1{(x^2+1)^3}=-3(x^2+1)^{-4}\cdot2x,\qquad\frac d{dx}\sqrt{1+(3x-1)^4}=\frac1{2\sqrt{1+(3x-1)^4}}\cdot4(3x-1)^3\cdot3.\]
+The outermost layer is the operation that you would do \emph{last} for a number $x$. If that is a product, as in $x\sqrt{25-x^2}$, begin with the product rule.
+
+\quickq{A balloon rises at 4~m/s, and the air gets colder by $6.5\dg$C per 1000~m of height. How fast does the temperature at the balloon change, per minute?}
+
+\section{Exponential functions and the sine}
+
+\keyidea{$e^x$ is its own derivative. In radians, the slope of the sine is the cosine. Each needs only a limit at 0.}
+
+For a base $a>0$ the laws of exponents give $\frac{a^{x+h}-a^x}h=a^x\cdot\frac{a^h-1}h$. There is no $x$ in the last factor. So the slope of $a^x$ is always the same multiple of its height, and this multiple is the slope at 0: about 0.69 for $a=2$ and 1.10 for $a=3$. The base with the multiple 1 is $e$:
+\begin{equation}\label{eq:m32e}
+\lim_{h\to0}\frac{e^h-1}h=1.
+\end{equation}
+We take this limit, and the laws for real exponents, from Volume~M4, Chapter~1, which proves them. It fits the $e$ of Volume~M1: $\frac{a^h-1}h=1$ for $h=\frac1n$ means $a=\left(1+\frac1n\right)^n$.
+
+\begin{theorem}{Exponential functions, sine, cosine, tangent}\label{thm:m32exp}\index{exponential function!derivative}\index{sine!derivative}\index{cosine!derivative}\index{tangent function!derivative}
+For all real $x$ and $k$ and every base $a>0$, with angles in radians and $\cos x\ne0$ in $\tan x$,
+\[(e^{kx})'=k\,e^{kx},\ \ (a^x)'=a^x\ln a,\ \ (\sin x)'=\cos x,\ \ (\cos x)'=-\sin x,\ \ (\tan x)'=1+\tan^2x.\]
+\end{theorem}
+\begin{proof}[Proof]
+By~(\ref{eq:m32e}) the quotient $e^x\cdot\frac{e^h-1}h$ goes to $e^x$. The chain rule gives $k\,e^{kx}$, and $a^x=e^{x\ln a}$. For the sine, the addition formula gives
+\[\frac{\sin(x+h)-\sin x}h=\cos x\cdot\frac{\sin h}h-\sin x\cdot\frac{1-\cos h}{h^2}\cdot h\ \to\ \cos x\cdot1-\sin x\cdot\tfrac12\cdot0,\]
+by Section~1.4. Then $\cos x=\sin(x+\frac\pi2)$ has the derivative $\cos(x+\frac\pi2)=-\sin x$, and the quotient rule for $\frac{\sin x}{\cos x}$ gives $\frac{\cos^2x+\sin^2x}{\cos^2x}$, which is $1+\tan^2x$ and also $\frac1{\cos^2x}$.
+\end{proof}
+
+By the chain rule $(e^{-x^2/2})'=-x\,e^{-x^2/2}$. The \term{secant} $\sec x=\frac1{\cos x}$ has the derivative $\sec x\tan x$. In degrees, every derivative of a sine would carry an extra factor $\frac\pi{180}$. A derivative needn't be continuous: that of $x^2\sin\frac1x$ is 0 at 0, but for $x\ne0$ it is $2x\sin\frac1x-\cos\frac1x$, which has no limit at 0.
+
+These functions are the solutions of the two most common laws of change. The equation $y'=ky$ says that the rate is proportional to the amount, and $y=Ce^{kx}$ solves it for any constant $C$. (Chapter~3 shows that nothing else does.)\index{growth and decay} A syringe of fluorine-18, half-life 110 minutes, shows $4.0\cdot10^8$ decays per second. The number $N$ of its atoms obeys $N'=-kN$ with $k=\frac{\ln2}{6600\text{ s}}$, so $N=\frac{4.0\cdot10^8}k\approx3.8\cdot10^{12}$: you count atoms by their rate. And $y=A\sin\omega t$ and $A\cos\omega t$ satisfy $y''=-\omega^2y$, the law of a weight on a spring, which is pulled back harder the farther it is out (Volume~M7, Chapter~3).
+
+\begin{property}{Hyperbolic functions}\label{prop:m32hyp}\index{hyperbolic function}\index{hyperbolic cosine}\index{hyperbolic sine}\index{hyperbolic tangent}
+$\cosh x=\frac{e^x+e^{-x}}2$ and $\sinh x=\frac{e^x-e^{-x}}2$ are the even and the odd part of $e^x$, and $\tanh x=\frac{\sinh x}{\cosh x}$. For all $x$
+\[\cosh^2x-\sinh^2x=1,\quad(\sinh x)'=\cosh x,\quad(\cosh x)'=\sinh x,\quad(\tanh x)'=\frac1{\cosh^2x}.\]
+\end{property}
+
+(The first is $(\cosh x+\sinh x)(\cosh x-\sinh x)=e^xe^{-x}$.) A hanging cable has the shape $y=a\cosh\frac xa$, a \term{catenary}, where $a$ is the pull at the lowest point divided by the weight per meter (Problem~24). Between pylons 300~m apart with $a=1200$~m it sags by $1200\,(\cosh0.125-1)\approx9.39$~m.
+
+\quickq{Differentiate $x^2e^{-3x}$, $\cos^2x$ and $\cos(x^2)$.}
+
+\section{Inverse functions and logarithms}
+
+\keyidea{If $f$ has the slope $m\ne0$ at $(a,b)$, its inverse has the slope $\frac1m$ at $(b,a)$. This gives the logarithm, every power, $\arcsin$ and $\arctan$.}
+
+The graph of the inverse is the mirror image in the line $y=x$, and the mirror exchanges rise and run.
+
+\begin{theorem}{Inverse functions}\label{thm:m32inverse}\index{inverse function!derivative}
+Let $f$ be continuous and one-to-one on an open interval and differentiable at a point $a$ of it with $f'(a)\ne0$. Then $f^{-1}$ is differentiable at $b=f(a)$, and $(f^{-1})'(b)=\dfrac1{f'(a)}$.
+\end{theorem}
+\begin{proof}[Proof]
+For small $h\ne0$ let $k=f^{-1}(b+h)-a$. Then $f(a+k)=b+h$, so $h=f(a+k)-f(a)$ and $k\ne0$. So
+\[\frac{f^{-1}(b+h)-f^{-1}(b)}h=\frac k{f(a+k)-f(a)}.\]
+$f^{-1}$ is continuous (Section~1.7). So $h\to0$ makes $k\to0$, and the right side is the reciprocal of a difference quotient that goes to $f'(a)\ne0$.
+\end{proof}
+
+If $f'(a)=0$, the mirror image has a vertical tangent, like $\sqrt[3]x$ at 0.
+
+\begin{theorem}{Logarithms, powers and inverse trigonometric functions}\label{thm:m32ln}\index{logarithm!derivative}\index{power rule!real exponents}\index{arcsine!derivative}\index{arctangent!derivative}\index{inverse hyperbolic function}
+\[(\ln|x|)'=\frac1x\ \ (x\ne0),\qquad(x^r)'=r\,x^{r-1}\ \ (x>0,\ r\text{ any real number}),\]
+\[(\arcsin x)'=\frac1{\sqrt{1-x^2}}\ \ (|x|<1),\qquad(\arctan x)'=\frac1{1+x^2},\qquad(\operatorname{arsinh}x)'=\frac1{\sqrt{x^2+1}}.\]
+\end{theorem}
+\begin{proof}[Proof]
+At $y=\ln x$ the curve $e^y$ has the slope $e^y=x$, so $\ln$ has the slope $\frac1x$. For $x<0$, $\bigl(\ln(-x)\bigr)'=\frac{-1}{-x}=\frac1x$. Then $x^r=e^{r\ln x}$ has the derivative $e^{r\ln x}\cdot\frac rx=rx^{r-1}$. For $y=\arcsin x$ the sine has the slope $\cos y=\sqrt{1-\sin^2y}=\sqrt{1-x^2}$, with $+$ because $|y|<\frac\pi2$. For $y=\arctan x$ the tangent has the slope $1+\tan^2y=1+x^2$. $\operatorname{arsinh}$ is the inverse of $\sinh$, which rises through all real numbers with the slope $\cosh y=\sqrt{1+\sinh^2y}=\sqrt{1+x^2}$. Take reciprocals.
+\end{proof}
+
+So $\arccos x=\frac\pi2-\arcsin x$ has the derivative $-\frac1{\sqrt{1-x^2}}$, and $\log_ax=\frac{\ln x}{\ln a}$ has $\frac1{x\ln a}$. Solve $x=\sinh y=\frac12(e^y-e^{-y})$ for $e^y$, and you find $\operatorname{arsinh}x=\ln\bigl(x+\sqrt{x^2+1}\bigr)$.
+
+\begin{example}{Where should you stand?}\label{ex:m32picture}
+A picture 3~m high hangs on a wall with its lower edge 1~m above your eyes. From which distance $x$ do you see it under the largest angle?
+
+\solution
+The upper edge appears at the angle $\arctan\frac4x$, the lower one at $\arctan\frac1x$. For a constant $c$ the chain rule gives $\bigl(\arctan\frac cx\bigr)'=\frac{-c/x^2}{1+c^2/x^2}=-\frac c{x^2+c^2}$. So the angle $\theta=\arctan\frac4x-\arctan\frac1x$ has
+\[\theta'=\frac1{x^2+1}-\frac4{x^2+16}=\frac{12-3x^2}{(x^2+1)(x^2+16)},\]
+positive before $x=2$ and negative after it. The best place is 2~m from the wall, with $\theta\approx36.9\dg$.
+\end{example}
+
+\textbf{Take the logarithm first.}\index{logarithmic differentiation} For $f>0$, $(\ln f)'=\frac{f'}f$. This is the \term{relative growth rate}, for example 0.03 per year, or 3\%. Since $\ln(fg)=\ln f+\ln g$, relative rates of factors add. And $f'=f\cdot(\ln f)'$ helps where base and exponent both vary: $f=x^x$ has $\ln f=x\ln x$, so $(x^x)'=x^x(\ln x+1)$. If $x$ also counts in percent, use the \term{elasticity} $x\,\frac{f'(x)}{f(x)}$: by about how many percent $f$ grows when $x$ grows by 1\%. For $f=Cx^r$ it is always $r$. A steel pendulum has the period $T=2\pi\sqrt{L/g}$, so 0.012\% more length, from $10\dg$C more warmth, gives 0.006\% more period. Its clock loses about 5~s of the 86{,}400 in a day.
+
+\quickq{Find $f'$ for $f(x)=\arctan x+\arctan\frac1x$, $x>0$, and $f(1)$. What do you suspect? Find the slope of the inverse of $x^3+2x$ at 12.}
+
+\section{Differentiate an equation}
+
+\keyidea{If two quantities satisfy an equation, differentiate the equation as it stands. You get an equation between their rates.}
+
+The circle $x^2+y^2=25$ is no graph, but near most of its points a piece of it is one, $y=y(x)$. Differentiate both sides, with the chain rule for $y^2$: $2x+2yy'=0$, so $y'=-\frac xy$. At $(3,4)$ the slope is $-\frac34$, perpendicular to the radius with the slope $\frac43$. Once more, and $y''=-\frac{y-xy'}{y^2}=-\frac{25}{y^3}$. In a motion both sides depend on the time instead. For the rocket $D^2=h^2+9$ gives
+\[2D\,\frac{dD}{dt}=2h\,\frac{dh}{dt},\qquad\text{so}\qquad\frac{dh}{dt}=\frac{D}{h}\,\frac{dD}{dt}=\frac{5\cdot0.4}4=0.5\text{ km/s}.\]
+
+\begin{method}{Implicit differentiation and related rates}\label{met:m32rates}\index{implicit differentiation}\index{related rates}
+\begin{enumerate}[leftmargin=6mm,itemsep=0mm,topsep=0.5mm]
+\item Draw a \emph{general} moment, name everything that changes, and find an equation that holds at all times (or at all points of the curve).
+\item Differentiate both sides with respect to $t$ (or $x$). Every other quantity brings its own rate: $y^3$ gives $3y^2y'$, and $xy$ gives $y+xy'$.
+\item Solve for the rate that you want. Insert the numbers of the moment \emph{only now}, and check units and sign.
+\end{enumerate}
+\end{method}
+
+This assumes that $y$ is a differentiable function near the point. For equations like ours it is one wherever the factor in front of $y'$ isn't 0 (stated in Volume~M6, Chapter~1, proved in Volume~M15, Chapter~7).
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+\begin{example}{A loop}\label{ex:m32folium}
+Find the slope of the curve $x^3+y^3=6xy$ at $(3,3)$, and the highest point of its loop (Figure~\ref{fig:m32folium}).
+
+\solution
+$3x^2+3y^2y'=6y+6xy'$, so $y'=\frac{2y-x^2}{y^2-2x}$. At $(3,3)$ this is $\frac{6-9}{9-6}=-1$. At the top $y'=0$, so $y=\frac{x^2}2$. In the equation this gives $x^3+\frac{x^6}8=3x^3$, so $x^3=16$ or $x=0$: the point is about $(2.52,3.17)$. At $(0,0)$ the formula says $\frac00$, and the curve crosses itself.
+\end{example}
+\end{minipage}\hfill\begin{minipage}[c]{52mm}\centering\captionsetup{width=50mm}
+\begin{tikzpicture}
+\begin{axis}[mbsquare,width=5.6cm,height=5.6cm,xmin=-3.2,xmax=5,ymin=-3.2,ymax=5,xtick={-2,2,4},ytick={-2,2,4}]
+\addplot[main,very thick,domain=-29:119,samples=220]({6*sin(x)*cos(x)/(sin(x)^3+cos(x)^3)*cos(x)},{6*sin(x)*cos(x)/(sin(x)^3+cos(x)^3)*sin(x)});
+\addplot[other,domain=1.4:4.6]{6-x};
+\addplot[only marks,mark=*,mark size=1.8pt,mbblue]coordinates{(3,3)(2.52,3.175)};
+\draw[other](axis cs:1.5,3.175)--(axis cs:3.1,3.175);
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{$x^3+y^3=6xy$ with two tangents.}\label{fig:m32folium}
+\end{minipage}
+
+\textbf{A leaking cone.} A water tank is a cone with the tip down, 3~m high and with the radius 1.5~m at the top. It loses 20~liters a minute. How fast does the level fall when the water is 1~m deep? At the depth $h$ the surface has the radius $r=\frac h2$, by similar triangles, at all times. So $V=\frac13\pi r^2h=\frac\pi{12}h^3$ and $\frac{dV}{dt}=\frac\pi4h^2\frac{dh}{dt}$. With $\frac{dV}{dt}=-0.02$~m$^3$ per minute and $h=1$ you get $\frac{dh}{dt}=-\frac{0.08}\pi\approx-0.025$, so 2.5~cm per minute. At half the depth it falls four times as fast.
+
+\begin{mistake}
+If you insert too early and write $D^2=4^2+9$ for the rocket, then $2D\frac{dD}{dt}=0$, as if it stood still. The number 4 is the height at one moment only.
+\end{mistake}
+
+\projectstep{A can with the volume $V=\pi r^2h$ keeps it when $r$ changes: $0=2\pi rh+\pi r^2\frac{dh}{dr}$, so $\frac{dh}{dr}=-\frac{2h}r$. A can that is 1\% wider must be about 2\% lower.}
+
+\quickq{Oil spreads on water in a disk whose area grows by 20~m$^2$ per minute. How fast does the radius grow when it is 10~m?}
+
+\lab{The radar}{\cmd{diff}, \cmd{end} as an index, \cmd{round}, \cmd{drawnow}, \cmd{sprintf}, \cmd{subplot}, \cmd{axis tight}, \cmd{fzero}}
+
+A rocket has the height $0.02t^2$~km after $t$ seconds, so its true speed is $0.04t$. The radar gets only the distance, every half second, rounded to 0.1~m. The function \cmd{slopes} finds its rate $D'$, and $v=\frac{D\,D'}{\sqrt{D^2-9}}$.
+
+\begin{keepbox}{Slopes from three neighbors}
+\labcode{labs/slopes.m}
+\cmd{y} holds values at equal steps \cmd{h}, and the results belong to all places but the first and the last. \cmd{y(end)} is the last entry, and \cmd{diff(y)} gives the differences of neighbors. For a formula call \cmd{slopes(f([a-h, a, a+h]), h)}, with $h=10^{-5}$ for \cmd{s} and $10^{-4}$ for \cmd{c}.
+\end{keepbox}
+
+\cmd{round} gives the nearest whole number, \cmd{axis([x1 x2 y1 y2])} fixes the window, and \cmd{sprintf} works like \cmd{fprintf}, but returns the text. \cmd{drawnow} shows the picture before the loop goes on, which makes an animation.
+\labcode{labs/ch02_radar.m}
+\labout{labs/out/ch02_radar.txt}
+
+After 5~s the error stays below 1\%. Before that the radar is nearly blind: in the first second the rocket climbs 20~m, but the distance grows by only 7~cm, and the rounding decides.
+
+\textbf{Now you.} (a)~Take \cmd{dt = 1}, \cmd{0.25} and \cmd{0.1}. Why isn't the smallest step the best? (b)~Test the rules: with \cmd{d = @(f, x) (f(x + 1e-5) - f(x - 1e-5))/2e-5} compare \cmd{d(@(x) x.\^{}x, x)} and $x^x(\ln x+1)$ at \cmd{x = 0.1:0.1:3}. Then test two rules from the table below, and the false rule $(2^x)'=x\,2^{x-1}$. (c)~\cmd{fzero(g, [2 3])} is MATLAB's own search for a root of \cmd{g} between 2 and 3. Solve $\frac{a^h-1}h=1$ for $h=10^{-3}$, $10^{-6}$ and $10^{-12}$. What do you find, and why does a smaller $h$ not always help? (d)~Draw $x^3-6x^2+9x$ for \cmd{x = 0:0.1:3} and below it the results of \cmd{slopes} over \cmd{x(2:end-1)}: \cmd{subplot(3, 1, k)} draws in row \cmd{k} of 3, and \cmd{axis tight} fits the window to the curve. Where is the slope 0, and where does the bend change?
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{25mm}L{127mm}@{}}
+\toprule
+Derivative & $\frac{f(a+h)-f(a)}h\to f'(a)$; $\ f(a+h)=f(a)+f'(a)h+r(h)h$ with $r(h)\to0$\\
+Rules & $(fg)'=f'g+fg'$; $\ \bigl(\frac fg\bigr)'=\frac{f'g-fg'}{g^2}$; $\ f(g(x))'=f'(g(x))\,g'(x)$; $\ (f^{-1})'(b)=\frac1{f'(a)}$\\
+Change & $y=Ce^{kx}$: $\ y'=ky$; $\ y=A\sin\omega t$: $\ y''=-\omega^2y$; motion: $\ v=s'$, $\ a=s''$\\
+\bottomrule
+\end{tabular}
+
+\smallskip\small
+\begin{tabular}{@{}lll@{\hspace{7mm}}lll@{\hspace{7mm}}lll@{}}
+$x^r$ & $rx^{r-1}$ & $x>0\,^*$ & $\sin x$ & $\cos x$ & & $\arcsin x$ & $\frac1{\sqrt{1-x^2}}$ & $|x|<1$\\
+$e^{kx}$ & $k\,e^{kx}$ & & $\cos x$ & $-\sin x$ & & $\arctan x$ & $\frac1{1+x^2}$ &\\
+$a^x$ & $a^x\ln a$ & $a>0$ & $\tan x$ & $1+\tan^2x$ & $\cos x\ne0$ & $\sinh x$ & $\cosh x$ &\\
+$\ln|x|$ & $\frac1x$ & $x\ne0$ & $\tanh x$ & $\frac1{\cosh^2x}$ & & $\cosh x$ & $\sinh x$ &\\
+\bottomrule
+\end{tabular}
+
+$^*$ Also for $x<0$ if $r$ is whole, or $r=\frac pq$ in lowest terms with odd $q$.
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{5\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\endgroup
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\partopsep=0pt
+\begin{problem}
+Work from the definition. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Let $f(x)=x^2-3x$. Find the slope of the secant between 2 and $2+h$, then $f'(2)$ and the tangent at 2.\item $f'(1)$ for $f(x)=\frac1{x+1}$\item $f'(4)$ for $f(x)=\sqrt{2x+1}$\item Which derivative is $\lim_{x\to1}\frac{x^{10}-1}{x-1}$, and how large is it?\end{mbrow}
+\end{problem}
+\begin{problem}
+Differentiate: \begin{mbrow}[itemjoin=\hspace{5mm}]\item $3x^5-\frac{x^4}2+\pi^3$\item $\frac{x^3+4}{2x}$\item $\frac{x^2}{x+4}$\item $(4-3x)^5$\item $\sqrt{x^2+6x}$\item $x(x^2+1)^4$\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $f(2)=4$, $f'(2)=-3$, $f'(3)=5$, $g(2)=3$ and $g'(2)=2$. Differentiate at 2: \begin{mbrow}[itemjoin=\hspace{5mm}]\item $fg$\item $f/g$\item $f(g(x))$\item $\sqrt{f(x)}$\item $e^{g(x)}$\item $\ln f(x)$\end{mbrow}
+\end{problem}
+\begin{problem}
+Differentiate: \begin{mbrow}[itemjoin=\hspace{5mm}]\item $x^3e^x$\item $3^{2x}$\item $\cos4x$\item $\sin(x^3)$\item $\tan^2x$\item $e^{-x}\cos2x$\item $\frac{e^x}{1+e^x}$\end{mbrow}
+\end{problem}
+\begin{problem}
+Differentiate where defined: \begin{mbrow}[itemjoin=\hspace{4mm}]\item $x\ln x-x$\item $\frac6{\sqrt[3]x}$\item $\ln(4x^2+1)$\item $\arcsin\frac x5$\item $x\arctan x-\frac12\ln(1+x^2)$\item $x^{1/x}$, $x>0$\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Find the tangent of $x^2+xy+y^2=7$ at $(1,2)$. At which points is the tangent vertical?\item $f(x)=x^3+4x$ is one-to-one. Find $f^{-1}(16)$ and the slope of $f^{-1}$ there, and estimate the solution of $x^3+4x=16.3$.\item Find $\sinh(\ln3)$ and $\cosh(\ln3)$ as fractions, and the slope of $\sinh2x$ where $2x=\ln3$.\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item If $f'(2)$ exists, then $f(x)\to f(2)$ for $x\to2$.\item A body with negative acceleration slows down.\item If $f'=f$, then $f(x)=e^x$.\item If $f$ is differentiable and even, then $f'$ is odd.\item If $f$ has a derivative at $a$ and $g$ has none, then $f+g$ has none.\item The same for $fg$.\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Use them}
+\begin{problem}
+A ramp for wheelchairs joins two level floors, one 0.3~m higher than the other. It runs from $(0,0)$ to $(L,0.3)$ on the graph of $y=ax^3+bx^2$. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Find $a$ and $b$ (with $L$ in them) so that there is no corner at either end.\item Show that $y'=\frac{1.8\,x(L-x)}{L^3}$. Where is the ramp steepest?\item In the USA the slope may be at most $\frac1{12}$. How long must the ramp be?\end{mbrow}
+\end{problem}
+\begin{problem}
+Making $q$ pieces a day costs $C(q)$ dollars. The average cost is $A(q)=\frac{C(q)}q$. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Show that $A'(q)=\frac{C'(q)-A(q)}q$. When does the average cost fall?\item For $C(q)=1800+5q+0.02q^2$, where is $A'(q)=0$? Compare average and marginal cost there.\end{mbrow}
+\end{problem}
+\begin{problem}
+The concentration of a substance that decays was measured every 10 minutes, from $t=0$ to $t=50$: $c=1.000$, 0.670, 0.449, 0.301, 0.202 and 0.135~mol/L. Estimate $c'$ at 10, 20, 30 and 40 minutes, and divide it by $c$. Which law do you see, and which function $c(t)$ follows it? After how many minutes is half of the substance gone?
+\end{problem}
+\begin{problem}
+A swinging door comes to rest. Its angle is $y=e^{-2t}\cos5t$. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Show that $y''+4y'+29y=0$.\item At which times $t>0$ is $y'=0$?\item Show that $y$ at each of these times is about $-0.28$ times its value at the time before.\end{mbrow}
+\end{problem}
+\begin{problem}
+In a harbor the water is $d(t)=3.1+1.6\cos\frac{2\pi t}{12.4}$ meters deep, $t$ hours after high water. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item When does it first fall fastest, and by how many centimeters per minute?\item For how long, between high and low water, does it fall at more than half of this speed?\end{mbrow}
+\end{problem}
+\begin{problem}
+A lens of focal length $f=50$~mm makes a sharp picture at the distance $b$ behind it, where $\frac1a+\frac1b=\frac1f$ and $a$ is the distance of the object. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Show that $b'=-\bigl(\frac ba\bigr)^2a'$.\item A child runs toward the camera at 1~m/s. How fast must the autofocus move the lens when the child is 2~m away, and when it is 0.5~m away?\end{mbrow}
+\end{problem}
+\begin{problem}
+A satellite in a circular orbit of radius $r$ (from the center of the Earth) needs the time $T=\frac{2\pi}{\sqrt{GM}}\,r^{3/2}$ for one turn, with $GM=398{,}600$~km$^3$/s$^2$. The space station flies at 420~km above the surface ($R=6371$~km) and sinks by about 2~km in a month. Find $T$ in minutes, the elasticity of $T$, and with it the change of $T$ in seconds during that month.
+\end{problem}
+\begin{problem}
+A camera stands 20~m from a straight race track and turns to follow a car that passes at 80~m/s. Let $x$ be the distance of the car from the point of the track nearest to the camera, and $\theta$ the angle of the camera from the direction of this point. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Find the turning rate $\frac{d\theta}{dt}$ as a function of $x$.\item How large is it when the car is nearest, in degrees per second?\item At which $x$ has it dropped to half, and to a tenth?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A chain hangs in the shape $y=a\cosh\frac xa$ between two hooks at the same height, 4~m apart, and sags by 1~m. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Show that $a\left(\cosh\frac2a-1\right)=1$, and find $a$ with \cmd{fzero}.\item At which angle does the chain meet the hooks?\item How far apart are the chain and the parabola with the same lowest point and hooks at $x=1$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A skydiver falls with the speed $v(t)=V\tanh\frac{gt}V$, with constants $V$ and $g$. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Show that $v'=g\left(1-\frac{v^2}{V^2}\right)$.\item What does this say about the acceleration at the start and after a long time? What is the meaning of $V$?\item Take $V=55$~m/s and $g=9.8$~m/s$^2$. When does the skydiver reach 90\% of $V$? (Solve for $e^{2gt/V}$ first.)\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) A sensor measures $s(t)=4.9t^2$ (in m) and rounds to centimeters. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item For $h=0.5$, $0.1$ and $0.01$ take \cmd{t = 0:h:2} and \cmd{s = round(100*4.9*t.\^{}2)/100}, and use \cmd{slopes(s, h)}. In which range is the acceleration?\item Each value is wrong by at most 0.005. Show that this can change the slope by at most $\frac{0.005}h$ and the second derivative by at most $\frac{0.02}{h^2}$.\item Why isn't the smallest step the best?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two students differentiate $f(x)=x^x$. Ann uses the power rule and gets $x\cdot x^{x-1}$. Ben uses the rule for exponential functions and gets $x^x\ln x$. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Each treats something as constant that isn't. What?\item Show that the sum of their answers is right.\item Show that this is no accident: for $f=u(x)^{v(x)}$ with $u>0$ the sum of the two is always right.\end{mbrow}
+\end{problem}
+\begin{problem}
+A ladder of 5~m leans against a wall, and its foot is pulled away at 0.5~m/s. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item How fast does the top slide down when the foot is 3~m, 4~m and 4.9~m from the wall?\item What does the formula say as the foot comes close to 5~m? Why can this not happen to a real ladder, and which equation stops being true?\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Starred problems}
+\begin{starproblem}
+Let $a>0$, and let $(x_0,y_0)$ be a point of the curve $x^{2/3}+y^{2/3}=a^{2/3}$ with $x_0,y_0\ne0$. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Find the tangent at this point, and the places where it meets the two axes.\item Show that the piece of the tangent between the axes has the length $a$, whatever the point is.\item The foot of the ladder in Problem~20 is 3~m from the wall. At which point does the ladder touch the curve with $a=5$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+The graph of $a^x$ with $a>1$ and the graph of its inverse $\log_ax$ may cross, miss each other or touch. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Show that every common point lies on the line $y=x$.\item For which $a$ do the graphs touch, that is, have a common point with the same slope? Find the point.\item How many common points are there for $a=\sqrt2$? (Guess two of them. Then look at $\frac{\ln x}x$. A function rises where its derivative is positive and falls where it is negative.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $y$ satisfy $y''=-y$ for all $x$. You may use that a function whose derivative is 0 everywhere is constant (Chapter~3). \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Show that $y^2+(y')^2$ is constant.\item Deduce that $y$ is 0 everywhere if $y(0)=0$ and $y'(0)=0$.\item Show that $y(x)=y(0)\cos x+y'(0)\sin x$. So sine and cosine give \emph{all} solutions.\item Apply (c) to $\sin(x+c)$. What appears?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A cable weighs $w$ newtons per meter. At its lowest point, $x=0$, it is pulled horizontally with the force $H$. The piece from there to the point above $x>0$ has the length $s(x)$, and the pull at its upper end points along the cable. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Balance the horizontal and vertical forces on this piece and show $y'=\frac wH\,s$.\item A short piece of the curve is nearly straight, so $s'=\sqrt{1+(y')^2}$ by the Pythagorean theorem. Show that $u=y'$ satisfies $u'=\frac1a\sqrt{1+u^2}$ with $a=\frac Hw$.\item Differentiate $\operatorname{arsinh}u(x)$, and deduce $y'=\sinh\frac xa$ and $y=a\cosh\frac xa+C$. (Use the fact about constant functions from Problem~23.)\item The cable of a suspension bridge carries a heavy level road that weighs $w$ newtons per meter of \emph{road}. Which curve does it form, if you neglect its own weight?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$. You may use that $u^ne^{-u^2}\to0$ as $u\to\pm\infty$, for every whole number $n\ge0$. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Find $f'(x)$ for $x\ne0$, and $f'(0)$ from the definition.\item Show by induction that for $x\ne0$ every derivative has the form $f^{(n)}(x)=P_n\left(\frac1x\right)e^{-1/x^2}$ with a polynomial $P_n$.\item Show that $f^{(n)}(0)=0$ for every $n$. (So at 0 all derivatives agree with those of the function 0.)\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

@@ -1,0 +1,380 @@
+\chapter{Limits and Continuity}
+
+\begin{opening}
+Is there always a place on the equator that is exactly as warm as the opposite one?
+\end{opening}
+
+\bigpicture
+
+Yes, at every moment. Let $T(t)$ be the temperature at the place with the angle $t$ on the equator, and compare each place with the opposite one: $g(t)=T(t)-T(t+\pi)$. If $g(0)=0$, we are done. Otherwise say $g(0)=6$ degrees. Halfway around, the two points have changed places, so $g(\pi)=T(\pi)-T(2\pi)=T(\pi)-T(0)=-6$. Temperature changes gradually from place to place, so on the way from 6 to $-6$ the difference $g$ couldn't jump over 0. Somewhere it was exactly 0.
+
+Two ideas are at work here. One is ``gradually'': the temperature near a place is as close as you like to the temperature \emph{at} the place, if you go near enough. Made exact, this is a \emph{limit}, and a function whose limit at each place is its value there is \emph{continuous}. The other idea is that the line has no holes where $g$ could slip past 0. We state it as an axiom. Together they show that roots and highest values exist, and the proof even finds the root. We begin with limits. They also tell you what the speed at one instant is.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.72]
+\draw[main,fill=mbtint](0,0)circle(1.15);
+\coordinate(A)at(35:1.15);\coordinate(B)at(215:1.15);\draw[helper](A)--(B);
+\node[dot]at(A){};\node[dot]at(B){};\node[anchor=south west]at(A){$t$};\node[anchor=north east]at(B){$t+\pi$};
+\draw[maparrow](50:1.45)arc(50:95:1.45);\draw[maparrow](230:1.45)arc(230:275:1.45);
+\end{scope}
+\begin{scope}[xshift=40mm,yscale=0.55]
+\draw[-latex](0,0)--(7.0,0)node[anchor=west]{$t$};\draw[-latex](0,-1.9)--(0,2.0)node[anchor=south]{$g$};
+\draw[main]plot[domain=0:360,samples=90,smooth](\x/60,{0.5*(3*cos(\x-50)+cos(3*\x))});
+\draw(3,-0.08)--(3,0.08)(6,-0.08)--(6,0.08);
+\node[anchor=south]at(3.12,0.08){$\pi$};\node[anchor=north]at(6,-0.1){$2\pi$};
+\node[dot]at(0,1.464){};\node[dot]at(3,-1.464){};\node[dot]at(2.416,0){};\node[dot]at(5.416,0){};
+\node[anchor=east]at(-0.05,1.464){$6$};\node[anchor=north]at(3,-1.55){$-6$};
+\node[anchor=west]at(1.75,1.6){equal temperatures here};\draw[-latex,black!60](2.75,1.25)--(2.45,0.2);
+\end{scope}
+\end{tikzpicture}
+\caption{The equator from above, and the difference $g$ of two opposite temperatures.}\label{fig:m31equator}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\predisplaypenalty=100 \let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}
+\section{As close as you like}
+
+\keyidea{$f(x)$ has the limit $L$ if you can meet every tolerance $\varepsilon$ for the output by a tolerance $\delta$ for the input.}
+
+A falling stone covers $4.9t^2$ meters in $t$ seconds. How fast is it at exactly $t=1$? In one instant it covers no distance in no time, so take the average speed over a short time $h\ne0$ after it:
+\[\frac{4.9(1+h)^2-4.9}h=\frac{9.8h+4.9h^2}h=9.8+4.9h.\]
+The shorter the time, the closer this comes to 9.8~m/s, and it comes as close as you like. So we call 9.8 the \term[velocity at an instant]{velocity at the instant} 1. We never put $h=0$ into the fraction. We only look where it is heading. Here is ``as close as you like'' as an exact sentence.
+
+\begin{definition}{Limit}\label{def:m31limit}
+Let $f$ be defined for all $x$ in an open interval around $a$, except perhaps at $a$ itself. Then $f$ has the \term{limit} $L$ at $a$, written $\displaystyle\lim_{x\to a}f(x)=L$, or $f(x)\to L$ for $x\to a$, if for every $\varepsilon>0$ there is a $\delta>0$ such that
+\[0<|x-a|<\delta\quad\Rightarrow\quad|f(x)-L|<\varepsilon.\]
+\end{definition}
+
+\begin{minipage}[c]{97mm}\setlength{\parskip}{0.6em}
+Read $|x-a|$ as a distance. The part $0<|x-a|$ leaves out $x=a$, so the value $f(a)$ plays no role, and there may be none. The order counts: $\varepsilon$ is named first, and then you choose $\delta$. It may depend on $\varepsilon$, but not on $x$, because one $\delta$ has to serve all $x$ in the interval. If a $\delta$ works, every smaller one does too.
+
+In practice, look for a fixed number $C$ with $|f(x)-L|\le C|x-a|$. Then $\delta=\frac\varepsilon C$ works. If you find $C$ only near $a$, say for $|x-a|<r$, take the smaller of the two: $\delta=\min\bigl(r,\frac\varepsilon C\bigr)$.
+\end{minipage}\hfill\begin{minipage}[c]{56mm}\centering\captionsetup{width=54mm}
+\begin{tikzpicture}[fig,scale=0.72]
+\fill[mbtint](0,1.49)rectangle(4.1,2.89);\fill[mbmid!60](2.18,1.49)rectangle(3.02,2.89);
+\draw[-latex](0,0)--(4.4,0)node[anchor=west]{$x$};\draw[-latex](0,0)--(0,3.6)node[anchor=south]{$y$};
+\draw[helper](2.18,0)--(2.18,2.89)(3.02,0)--(3.02,2.89)(0,1.49)--(4.1,1.49)(0,2.89)--(4.1,2.89);
+\draw[main]plot[domain=0:3.45,samples=50](\x,{0.25*\x*\x+0.5});
+\draw[helper](2.6,0)--(2.6,2.19)--(0,2.19);\draw[main,fill=white](2.6,2.19)circle(2pt);
+\node[anchor=east]at(-0.05,2.89){$L+\varepsilon$};\node[anchor=east]at(-0.05,2.19){$L$};\node[anchor=east]at(-0.05,1.49){$L-\varepsilon$};
+\node[anchor=north]at(1.6,-0.05){$a-\delta$};\node[anchor=north]at(2.6,-0.08){$a$};\node[anchor=north]at(3.6,-0.05){$a+\delta$};
+\end{tikzpicture}
+\captionof{figure}{Between $a-\delta$ and $a+\delta$ the curve stays in the band.}\label{fig:m31eps}
+\end{minipage}
+
+\begin{example}{A limit, and a function without one}\label{ex:m31two}
+Prove (a) that $x^2\to9$ for $x\to3$, and (b) that $\sin\frac1x$ has no limit at 0.
+
+\solution
+(a) \emph{On scrap paper.} The output error is $|x^2-9|=|x+3|\,|x-3|$. The factor $|x+3|$ changes with $x$, so we bound it: if $|x-3|<1$, then $2<x<4$ and $|x+3|<7$. This gives $r=1$ and $C=7$. \emph{On the page, four lines.} Let $\varepsilon>0$. Choose $\delta=\min\bigl(1,\frac\varepsilon7\bigr)$. Let $0<|x-3|<\delta$. Then $|x+3|<7$, and therefore $|x^2-9|<7\cdot\frac\varepsilon7=\varepsilon$.
+
+(b) Now we need the opposite of the definition: an $\varepsilon$ for which every $\delta$ fails. $\sin\frac1x$ is 1 at the places $x=\frac1{\pi/2+2\pi n}$ and $-1$ at $x=\frac1{3\pi/2+2\pi n}$, for $n=0,1,2,\ldots$ Suppose there were a limit $L$, and take $\varepsilon=1$. Whatever $\delta$ is, for large $n$ there are places of both kinds in $(0,\delta)$. So $|1-L|<1$ and $|-1-L|<1$, and by the triangle inequality $2=|1-(-1)|<2$, a contradiction.
+\end{example}
+
+\quickq{$5x+1\to11$ for $x\to2$. Which $\delta$ do you choose for $\varepsilon=0.1$? And for any $\varepsilon$?}
+
+\section{The limit laws}
+
+\keyidea{Limits pass through sums, products and quotients. So for most formulas you put in the number. If that gives $\frac00$, cancel first.}
+
+\begin{theorem}{Limit laws}\label{thm:m31laws}
+Let $f(x)\to L$ and $g(x)\to M$ for $x\to a$.\\
+(a) There is no second limit: if also $f(x)\to L'$, then $L'=L$.\\[1mm]
+(b) $f(x)+g(x)\to L+M$, $\quad f(x)\,g(x)\to LM$, $\quad$and $\ \dfrac{f(x)}{g(x)}\to\dfrac LM\ $ if $M\ne0$.\\[1mm]
+(c) If $L>c$, then $f(x)>c$ for $x\ne a$ near $a$. If $f(x)\le g(x)$ for $x\ne a$ near $a$, then $L\le M$.
+\end{theorem}
+\begin{proof}[Proof]
+Let $\varepsilon>0$. Each condition below holds for all $x\ne a$ closer to $a$ than some $\delta$. For several conditions take the smallest $\delta$. (a) Near $a$, $|L-L'|\le|L-f(x)|+|f(x)-L'|<2\varepsilon$. For $\varepsilon=\frac12|L-L'|>0$ this would say $|L-L'|<|L-L'|$.
+
+(b) \emph{Sum.} Ask for $|f(x)-L|<\frac\varepsilon2$ and $|g(x)-M|<\frac\varepsilon2$. The errors add up to less than $\varepsilon$. \emph{Product.} Split the error so that each part has one small factor:
+\[|f(x)g(x)-LM|=\bigl|(f(x)-L)\,g(x)+L\,(g(x)-M)\bigr|\le|f(x)-L|\,|g(x)|+|L|\,|g(x)-M|.\]
+Ask first for $|g(x)-M|<1$, which gives $|g(x)|<|M|+1$. Then ask for $|f(x)-L|<\frac\varepsilon{2(|M|+1)}$ and $|g(x)-M|<\frac\varepsilon{2(|L|+1)}$. Each part is now less than $\frac\varepsilon2$. \emph{Quotient.} By the product law $\frac1{g(x)}\to\frac1M$ is enough. Ask for $|g(x)-M|<\frac{|M|}2$, so that $|g(x)|>\frac{|M|}2$. Then $\left|\frac1{g(x)}-\frac1M\right|=\frac{|g(x)-M|}{|g(x)|\,|M|}<\frac2{M^2}\,|g(x)-M|$, and this is less than $\varepsilon$ if also $|g(x)-M|<\frac{M^2}2\varepsilon$.
+
+(c) Take $\varepsilon=L-c$. Then $f(x)>L-\varepsilon=c$ near $a$. If $L>M$, then $f-g\to L-M>0$, so $f(x)>g(x)$ near $a$.
+\end{proof}
+
+From $x\to a$ and $c\to c$ the laws build every polynomial and every quotient of polynomials: \emph{if $q(a)\ne0$, then $\frac{p(x)}{q(x)}\to\frac{p(a)}{q(a)}$.} If top and bottom both go to 0, the quotient law says nothing, and any answer is possible. But the limit doesn't look at $x=a$, so you may cancel the factor $x-a$. If there is a root, multiply top and bottom by the conjugate first:
+\[\frac{x^2-x-6}{x^2-9}=\frac{(x-3)(x+2)}{(x-3)(x+3)}\xrightarrow[x\to3]{}\frac56,\quad\ \frac{\sqrt{x+9}-3}x=\frac{(x+9)-9}{x(\sqrt{x+9}+3)}=\frac1{\sqrt{x+9}+3}\xrightarrow[x\to0]{}\frac16.\]
+The second limit uses $\sqrt u\to3$ for $u\to9$, which holds because $|\sqrt u-3|=\frac{|u-9|}{\sqrt u+3}\le\frac13|u-9|$. So $\sqrt{9+x}\approx3+\frac x6$ for small $x$: for $\sqrt{9.06}$ this gives 3.01, and the true value is 3.00998.
+
+\quickq{Find $\displaystyle\lim_{x\to4}\frac{x^2-4x}{x^2-16}$.}
+
+\section{From one side, far away, without bound}
+
+\keyidea{Change ``near $a$'' or ``near $L$'' in the definition, and you get limits from one side, limits far away, and values that grow beyond every bound.}
+
+\begin{definition}{The other limits}\label{def:m31others}
+\begin{tabular}{@{}l@{\enspace}l@{}}
+$x\to a^+$, or $x\to a^-$ & from the right, or left: only the $x>a$, or $x<a$, count\\
+$x\to\infty$, or $x\to-\infty$ & in place of $\delta$ there is an $N$, and all $x>N$, or all $x<N$, count\\
+sequence $a_n$, $n\to\infty$ & there is an $N$, and all whole $n>N$ count\\
+$f(x)\to\infty$, or $\to-\infty$ & for every $K$ (in place of $\varepsilon$) we want $f(x)>K$, or $f(x)<K$
+\end{tabular}
+\end{definition}
+
+For example $\frac1n\to0$: given $\varepsilon>0$, choose $N=\frac1\varepsilon$, and $n>N$ gives $\frac1n<\varepsilon$. A sequence with a limit is called \term[convergent sequence]{convergent}. The limit laws and their proofs stay the same for all limits $L$ in this table, but $\infty$ isn't a number, and the laws don't apply to it. \emph{$f(x)\to L$ for $x\to a$ exactly if both one-sided limits are $L$}: take the smaller $\delta$. And \emph{if $f(x)\to L$ for $x\to a$, and $x_n\to a$ with $x_n\ne a$, then $f(x_n)\to L$}: from some $N$ on, $|x_n-a|<\delta$.
+
+If the bottom of a quotient goes to 0 and the top to another number, the size of the quotient grows beyond every bound, and the graph has a vertical asymptote. The sign can be different on the two sides, so find it for each. Without air, a body shot straight up at the speed $v$ rises to $H(v)=\frac{Rv^2}{v_e^2-v^2}$, with $R=6371$~km and $v_e=11.186$~km/s. For $v\to v_e^-$ the bottom goes to 0 from above, so $H(v)\to\infty$. This $v_e$ is the \term{escape velocity}.
+
+Far away, divide top and bottom by the highest power in the bottom. In a difference of two large terms use the conjugate. For $x\to\infty$,
+\[\frac{3x^2-x}{5x^2+8}=\frac{3-1/x}{5+8/x^2}\to\frac35,\qquad\sqrt{x^2+8x}-x=\frac{8x}{\sqrt{x^2+8x}+x}=\frac8{\sqrt{1+8/x}+1}\to4.\]
+
+\quickq{Find $\displaystyle\lim_{x\to-3^+}\frac{x-1}{x+3}$ and $\displaystyle\lim_{n\to\infty}\frac{4n-1}{2n+7}$.}
+
+\section{Squeezing, and the sine near zero}
+
+\keyidea{Catch a function between two others that have the same limit. This gives $\frac{\sin x}x\to1$, which no algebra can find.}
+
+\begin{theorem}{Squeeze theorem}\label{thm:m31squeeze}\index{squeeze theorem}
+If $g(x)\le f(x)\le h(x)$ for all $x\ne a$ near $a$, and $g(x)\to L$ and $h(x)\to L$ for $x\to a$, then $f(x)\to L$. The same holds for one-sided limits, for $x\to\pm\infty$ and for sequences.
+\end{theorem}
+\begin{proof}[Proof]
+For $\varepsilon>0$ and all $x\ne a$ close enough to $a$, $L-\varepsilon<g(x)\le f(x)\le h(x)<L+\varepsilon$.
+\end{proof}
+
+A common use is \emph{bounded times small}: if $|b(x)|\le B$ and $u(x)\to0$, then $b(x)u(x)\to0$, because it lies between $-B|u(x)|$ and $B|u(x)|$. So $x\sin\frac1x\to0$ for $x\to0$, although $\sin\frac1x$ has no limit there.
+
+\begin{theorem}{Sine and cosine near 0}\label{thm:m31sine}
+For $0<|x|<\frac\pi2$, in radians, $\cos x<\frac{\sin x}x<1$. For $x\to0$, $\,\frac{\sin x}x\to1\,$ and $\,\frac{1-\cos x}{x^2}\to\frac12$.
+\end{theorem}
+
+\begin{minipage}[c]{103mm}\setlength{\parskip}{0.6em}
+\emph{Proof.} Let $0<x<\frac\pi2$. In Figure~\ref{fig:m31unit} the triangle $OAP$ has the area $\frac12\sin x$, the sector $\frac12x$ and the triangle $OAQ$ $\frac12\tan x$. So $\sin x<x<\tan x$. Divide the left part by $x$, and multiply the right part by $\frac{\cos x}x$: this is $\cos x<\frac{\sin x}x<1$. Both functions are even, so this holds for $-x$ too.
+
+Now $\cos x=1-2\sin^2\frac x2\ge1-\frac{x^2}2$, since $|\sin u|\le|u|$. So $1-\frac{x^2}2<\frac{\sin x}x<1$, and squeezing gives the first limit. For the second, $u=\frac x2\to0$ gives $\ \frac{1-\cos x}{x^2}=\frac{2\sin^2u}{4u^2}=\frac12\left(\frac{\sin u}u\right)^2\to\frac12$.\hfill\qedsymbol
+\end{minipage}\hfill\begin{minipage}[c]{50mm}\centering\captionsetup{width=50mm}
+\begin{tikzpicture}[fig,scale=2.9]
+\coordinate(O)at(0,0);\coordinate(A)at(1,0);\coordinate(P)at(40:1);\coordinate(T)at(1,{tan(40)});\coordinate(F)at({cos(40)},0);
+\fill[mbtint](O)--(A)--(T)--cycle;\fill[mbmid!55](O)--(A)arc(0:40:1)--cycle;\fill[mbmid](O)--(A)--(P)--cycle;
+\draw[main](A)arc(0:40:1);\draw[main](O)--(A)--(T)--cycle;\draw[main](A)--(P);\draw[helper](P)--(F);
+\draw(0.17,0)arc(0:40:0.17);\node at(20:0.24){$x$};
+\node[anchor=north east,inner sep=1pt]at(O){$O$};\node[anchor=north west,inner sep=1pt]at(A){$A$};\node[anchor=south east]at(P){$P$};\node[anchor=south]at(T){$Q$};
+\node[anchor=west]at(1.01,0.42){$\tan x$};\node[anchor=north]at(0.5,-0.01){1};\node[fill=mbmid,inner sep=1pt,anchor=east]at(0.755,0.25){$\sin x$};
+\end{tikzpicture}
+\captionof{figure}{Three areas, each inside the next.}\label{fig:m31unit}
+\end{minipage}
+
+The area of a sector rests on the area of the disk, which Volume~M4, Chapter~3 calculates. For small $x$ the theorem says $\sin x\approx x$ and $\cos x\approx1-\frac{x^2}2$.
+
+\quickq{Find $\displaystyle\lim_{x\to0}\frac{\sin5x}{2x}$ (put $u=5x$) and $\displaystyle\lim_{x\to\infty}\frac{\cos x}x$.}
+
+\section{Continuous functions}
+
+\keyidea{A function is continuous at $a$ if its limit there is its value. Then a nearly right input gives a nearly right output.}
+
+\begin{definition}{Continuity}\label{def:m31cont}
+Let $f$ be defined at $a$ and near $a$. Then $f$ is \term[continuous function]{continuous} at $a$ if $\displaystyle\lim_{x\to a}f(x)=f(a)$. In other words: for every $\varepsilon>0$ there is a $\delta>0$ such that $|x-a|<\delta\ \Rightarrow\ |f(x)-f(a)|<\varepsilon$.
+
+$f$ is continuous on an interval if it is continuous at each of its points. At an endpoint in the interval the limit is one-sided.
+\end{definition}
+
+So, by Section~1.3, \emph{if $f$ is continuous at $a$ and $x_n\to a$, then $f(x_n)\to f(a)$}.
+
+\begin{theorem}{Building continuous functions}\label{thm:m31build}
+(a) If $f$ and $g$ are continuous at $a$, so are $f+g$, $fg$, and $\frac fg$ if $g(a)\ne0$.\\
+(b) If $g(x)\to L$ for $x\to a$ and $f$ is continuous at $L$, then $f(g(x))\to f(L)$. So $f\circ g$ is continuous at $a$ if $g$ is continuous at $a$ and $f$ at $g(a)$.
+\end{theorem}
+\begin{proof}[Proof]
+(a) These are the limit laws. (b) For $\varepsilon>0$ there is an $\eta>0$ such that $|u-L|<\eta$ implies $|f(u)-f(L)|<\varepsilon$. Use $\eta$ as the tolerance for $g$: for some $\delta>0$, $0<|x-a|<\delta$ implies $|g(x)-L|<\eta$, and so $|f(g(x))-f(L)|<\varepsilon$. (If $f$ has only a limit $K$ at $L$, this gives $f(g(x))\to K$ as long as $g(x)\ne L$ for $x\ne a$. So you may put $u=5x$ in a limit.)
+\end{proof}
+
+Part (a) builds all polynomials and rational functions. The sine is continuous because two points of the unit circle differ in height by at most the arc between them, $|\sin x-\sin a|\le|x-a|$, and the same holds for the cosine. For $a^x$ we take it for granted until Volume~M4, Chapter~1 constructs it. Roots, logarithms and inverse trigonometric functions follow in Section~1.7. So nearly every formula is continuous wherever it is defined, and limits go inside: for $x\to0$, $\cos\left(\frac{\pi\sin x}{3x}\right)\to\cos\frac\pi3=\frac12$.
+
+If $f$ is defined near $a$ but isn't continuous there, or has no value there, it has a \term{discontinuity} at $a$. There are four kinds. At a \textbf{removable} one the limit exists but isn't the value, and the right value repairs it: $\frac{x^2-4}{x-2}$ with the value 4 at 2 is $x+2$. At a \textbf{jump} the two one-sided limits differ. (In a function defined in pieces, look at the seams.) If one of them is $\pm\infty$, the discontinuity is \textbf{infinite}, like that of $\frac1{x^2}$ at 0. All other cases are \textbf{oscillating}, like $\sin\frac1x$.\index{removable discontinuity}\index{jump}\index{infinite discontinuity}\index{oscillating discontinuity}
+
+\quickq{Which kind of discontinuity is at 0? (a)~$\frac{|x|}x$, (b)~$\frac{\sin x}x$, (c)~$\frac1{x^3}$, (d)~$\cos\frac1x$}
+
+\section{No holes, so no value is skipped}
+
+\keyidea{Halving an interval again and again always closes in on a number. So a continuous function can't get from negative to positive values without being 0 on the way.}
+
+\begin{definition}{Completeness axiom}\label{def:m31complete}\index{completeness}
+A number $b$ is an \term{upper bound} of a set $S$ of real numbers if $s\le b$ for all $s$ in $S$. \emph{Axiom:} if $S$ isn't empty and has an upper bound, it has a smallest one in $\mathbb R$, the \term{least upper bound} or \term{supremum} $\sup S$.
+\end{definition}
+
+It may belong to $S$ or not: $\sup[0,1]=\sup[0,1)=1$. The rules of arithmetic can't prove the axiom, because the fractions obey them too, and fail here. The fractions $r$ with $r^2<2$ have no least upper bound among the fractions, since $\sqrt2$ isn't one: this is a hole. Volume~M14, Chapter~1 constructs the real numbers and proves the axiom for them.
+
+\begin{theorem}{Nested intervals}\label{thm:m31nested}\index{nested intervals}
+Let $[a_n,b_n]$ for $n=1,2,\ldots$ be closed intervals, each inside the one before, with lengths that go to 0. Then exactly one point $c$ lies in all of them, and $a_n\to c$ and $b_n\to c$.
+\end{theorem}
+\begin{proof}[Proof]
+Every right end $b_m$ is an upper bound of the set of all left ends: if $k$ is the larger of $n$ and $m$, then $a_n\le a_k\le b_k\le b_m$. So this set has a least upper bound $c$. Then $c\ge a_n$ for all $n$, and $c\le b_m$ for all $m$, because $c$ is the \emph{least} one. Two such points can't be farther apart than any $b_n-a_n$, so there is only one. And $0\le c-a_n\le b_n-a_n$, so $a_n\to c$ by squeezing. In the same way $b_n\to c$.
+\end{proof}
+
+\begin{theorem}{Intermediate value theorem}\label{thm:m31ivt}\index{intermediate value theorem}
+Let $f$ be continuous on $[a,b]$, and let $N$ be a number between $f(a)$ and $f(b)$. Then $f(c)=N$ for at least one $c$ in $[a,b]$.
+\end{theorem}
+\begin{proof}[Proof]
+Let $f(a)\le N\le f(b)$. (Otherwise use $-f$ and $-N$.) Halve $[a,b]$ at $m$. If $f(m)\ge N$, keep the left half, else the right half. In both cases $f\le N$ at the left end and $f\ge N$ at the right end of the part you keep. Repeat this. The lengths $\frac{b-a}{2^n}$ go to 0, so there is a point $c$ with $a_n\to c$ and $b_n\to c$. Since $f$ is continuous, $f(a_n)\to f(c)$ and $f(b_n)\to f(c)$. By the limit law for $\le$, $f(c)\le N$ and $f(c)\ge N$, so $f(c)=N$.
+\end{proof}
+
+For $g$ on $[0,\pi]$ and $N=0$ this answers the opening question. (Continuity on the whole interval is needed: $\frac1x$ is $-1$ at $-1$ and 1 at 1, but it has no root.) The proof is also a recipe, called \term{bisection}. After $n$ halvings the middle of the interval is off by at most $\frac{b-a}{2^{n+1}}$.
+
+\begin{example}{An equation without a formula}\label{ex:m31quintic}
+Show that $x^5=x+1$ has exactly one real solution, and find it with an error below $10^{-6}$.
+
+\solution
+$f(x)=x^5-x-1$ is continuous, $f(1)=-1$ and $f(2)=29$, so there is a root in $[1,2]$. A root satisfies $x(x^4-1)=1$. For $x\ge1$ the left side is strictly increasing, so there is only one. For $|x|<1$ it is smaller than 1, since both factors are at most 1 in size, and for $x\le-1$ it isn't positive. The error after $n$ halvings is at most $\frac1{2^{n+1}}$. This is below $10^{-6}$ for $n=19$, and you get $1.167304$. No formula with roots gives it (Volume~M18, Chapter~8).
+\end{example}
+
+\quickq{You crumple a string that lay from 0 to 30~cm along a ruler and drop it between these marks. Is some point back at its old mark? (Subtract the marks.)}
+
+\section{Highest values and inverses}
+
+\keyidea{On a closed interval a continuous function has a highest and a lowest value. If it is one-to-one, it always rises or always falls, and its inverse is continuous too.}
+
+$f(c)$ is the \term{maximum} of $f$ on a set if $f(c)\ge f(x)$ for all $x$ in it, the \term{minimum} if $f(c)\le f(x)$. Both are \term[extreme value]{extreme values}. $f$ is \term[bounded function]{bounded} if $|f(x)|\le B$ for some $B$ and all $x$.
+
+\begin{theorem}{Extreme value theorem}\label{thm:m31evt}\index{extreme value theorem}
+If $f$ is continuous on the closed interval $[a,b]$, then $f$ is bounded and has a maximum and a minimum on $[a,b]$.
+\end{theorem}
+\begin{proof}[Proof]
+Halve the interval into two closed halves. Keep the right half if for every $x$ on the left there is a $y$ on the right with $f(y)\ge f(x)$. If not, some value on the left is larger than all values on the right, and then keep the left half. In both cases every value of $f$ is matched or beaten in the part you keep. Repeat this. The intervals $I_n$ have exactly one common point $c$. Let $x$ be any point of $[a,b]$. Each $I_n$ contains a point $y_n$ with $f(y_n)\ge f(x)$. Since $y_n\to c$, also $f(y_n)\to f(c)$, and so $f(c)\ge f(x)$. So $f(c)$ is the maximum. The minimum belongs to the maximum of $-f$. A function between two numbers is bounded.
+\end{proof}
+
+Both conditions are needed. On the open interval $(0,1)$ the function $x$ has no maximum. On $[0,1]$ the function $x-\lfloor x\rfloor$ has none either: its values come close to 1, but at $x=1$ it jumps down to 0. \emph{Where} the highest value is, derivatives will tell (Chapter~3). They need this theorem to know that there is something to find. Both theorems together: \emph{a continuous function turns a closed interval into a closed interval}.
+
+\begin{theorem}{Continuous inverse}\label{thm:m31inv}\index{inverse function!continuity}
+Let $f$ be continuous and one-to-one on an interval $I$. Then (a) $f$ is strictly increasing or strictly decreasing on $I$, and (b) $f^{-1}$ is continuous.
+\end{theorem}
+\begin{proof}[Proof]
+(a) Take two pairs $a<b$ and $c<d$ in $I$. Move the first pair to the second: $x(t)=(1-t)a+tc$ and $y(t)=(1-t)b+td$ for $0\le t\le1$. Always $x(t)<y(t)$, so $h(t)=f(y(t))-f(x(t))$ is never 0, and it is continuous. By the intermediate value theorem $h(0)=f(b)-f(a)$ and $h(1)=f(d)-f(c)$ have the same sign. So $f$ rises for every pair, or falls for every pair.
+
+(b) Let $f$ be increasing (otherwise take $-f$), and let $y_0=f(x_0)$, where $x_0$ isn't an endpoint. Take $\varepsilon>0$ so small that $x_0\pm\varepsilon$ lie in $I$, and for $\delta$ the smaller of $f(x_0+\varepsilon)-y_0$ and $y_0-f(x_0-\varepsilon)$. If $|y-y_0|<\delta$, then $y$ lies between $f(x_0-\varepsilon)$ and $f(x_0+\varepsilon)$. So $y=f(x)$ for some $x$ between $x_0-\varepsilon$ and $x_0+\varepsilon$, which says $|f^{-1}(y)-f^{-1}(y_0)|<\varepsilon$. At an endpoint one side is enough.
+\end{proof}
+
+So for whole $n\ge1$ every $y\ge0$ has exactly one $n$th root $\sqrt[n]y\ge0$, and the root function is continuous, because $x^n$ is continuous and strictly increasing on $[0,\infty)$, starts at 0 and passes every bound. In the same way $\log_a$, $\arcsin$, $\arccos$ and $\arctan$ are continuous. And in (b) you even get the largest $\delta$ (Problem~9).
+
+\quickq{Can a continuous $f$ on $[0,1]$ with $f(0)=1$, $f(\frac12)=3$, $f(1)=2$ be one-to-one?}
+
+\lab{Close in on it}{\cmd{interp1}}
+
+The proof of the intermediate value theorem is a program. It finds opposite points of equal temperature on a ring with 13 readings (invented). \cmd{interp1(place, temp, t)} joins the readings by straight lines and gives the value at \cmd{t}, so \cmd{T} is continuous. \cmd{mod} makes it go around.
+
+\begin{keepbox}{Bisection}
+\begin{minipage}[c]{78mm}
+\labcode{labs/bisect.m}
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\setlength{\parskip}{0.5em}
+For a continuous $f$ with different signs at the ends you get an interval no longer than \cmd{tol} with one root in it, but not the other roots. \cmd{n} counts the halvings, about $\log_2\frac{b-a}{\text{tol}}$.
+
+If \cmd{f(a)*f(m) <= 0}, the signs differ or one value is 0, so a root is in the left half.
+\end{minipage}
+\end{keepbox}
+
+\labcode{labs/ch01_ring.m}
+\labout{labs/out/ch01_ring.txt}
+
+\textbf{Now you.} (a)~Find the place $123.75\dg$ by hand from the table. Then solve $x^5=x+1$ with the tolerance $10^{-12}$. (b)~Solve $x^2=9.1$ on $[3,4]$ to find the largest $\delta$ for $x^2\to9$ and $\varepsilon=0.1$. Compare with $\frac\varepsilon7$ from the proof. (c)~Take \cmd{T = @(t) mod(t, 360)}, which rises all the way around and jumps back at $360\dg$. Show that no two opposite places agree. What does \cmd{bisect} return, and which condition is missing? (d)~With the tolerance $10^{-17}$ the search in (a) never ends (stop it with Ctrl+C). Why? Repair it with one more condition after \cmd{while}.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}L{22mm}L{130mm}@{}}
+\toprule
+Limit at $a$ & for every $\varepsilon>0$ there is a $\delta>0$: $\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$\\
+Laws & sum, product, quotient (bottom not $\to0$), $\le$; for $\frac00$ cancel first\\
+Squeeze & $g\le f\le h$, $\ g,h\to L$ give $f\to L$; $\ \frac{\sin x}x\to1$, $\ \frac{1-\cos x}{x^2}\to\frac12$ for $x\to0$\\
+Continuity & $\lim_{x\to a}f(x)=f(a)$; then $x_n\to a$ gives $f(x_n)\to f(a)$\\
+On $[a,b]$ & continuous $f$ takes all values between $f(a)$ and $f(b)$, has max and min\\
+Inverse & if $f$ is continuous and one-to-one on an interval, so is $f^{-1}$; both rise or fall\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{5\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\endgroup
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\partopsep=0pt
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{1.7mm}]\item A drone has climbed $6t-0.5t^2$ meters after $t$ seconds. Find its average velocity between the times 2 and $2+h$, its velocity at $t=2$, and the instant at which it stops climbing.\item Prove with the four lines that $4x-5\to7$ for $x\to3$, and that $x^2+3x\to4$ for $x\to1$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Which of these say the same as $f(x)\to L$ for $x\to a$? For the others give a function that shows the difference.
+\begin{mbrow}[itemjoin=\hspace{1.7mm}]\item For every $\varepsilon>0$ there is a $\delta>0$ such that $0<|x-a|<\delta\Rightarrow|f(x)-L|<5\varepsilon$.\item There is a $\delta>0$ such that for every $\varepsilon>0$: $0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$.\item For every $\delta>0$ there is an $\varepsilon>0$ such that $0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{minipage}[t]{0.44\linewidth}
+For $a=-1$, $2$ and $4$ read off $f(a)$, both one-sided limits, and the limit, if they exist. Which discontinuity can you repair with a single value?
+\end{minipage}\hfill\begin{minipage}[t]{0.54\linewidth}\vspace{-6mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=80mm,height=31mm,xmin=-3.4,xmax=5.6,ymin=-0.7,ymax=3.6,xtick={-3,-2,-1,1,2,3,4,5},ytick={1,2,3}]
+\addplot[main,line width=1.2pt]coordinates{(-3,1)(-1,3)};\addplot[main,line width=1.2pt]coordinates{(-1,0.5)(2,2)(4,1)(5,0.5)};
+\addplot[only marks,mark=*,mbblue]coordinates{(-3,1)(-1,0.5)(4,3)(5,0.5)};
+\addplot[only marks,mark=*,mbblue,mark options={fill=white}]coordinates{(-1,3)(4,1)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{problem}
+\begin{problem}
+Find the limits (or $\pm\infty$): \begin{mbrow}[itemjoin=\hspace{2.5mm}]\item $\displaystyle\lim_{x\to5}\frac{\sqrt{x+4}-3}{x-5}$\item $\displaystyle\lim_{h\to0}\frac1h\Bigl(\frac1{2+h}-\frac12\Bigr)$\item $\displaystyle\lim_{x\to2^-}\frac{x+1}{x-2}$\item $\displaystyle\lim_{x\to-\infty}\frac{6-x}{2x+1}$\item $\displaystyle\lim_{n\to\infty}\frac{2n^3+1}{n^2+n}$\item $\displaystyle\lim_{x\to1}\frac{x^3-1}{x^2-1}$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the limits: \begin{mbrow}[itemjoin=\hspace{2.5mm}]\item $\displaystyle\lim_{x\to0}\frac{\sin2x}{\sin7x}$\item $\displaystyle\lim_{x\to0}\frac{1-\cos4x}{x^2}$\item $\displaystyle\lim_{x\to0^+}\sqrt x\,\sin\frac\pi x$\item $\displaystyle\lim_{x\to\infty}\frac{\lfloor x\rfloor}x$\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{1.7mm}]\item For which $c$ is $f(x)=cx+1$ for $x\le3$, $f(x)=x^2-2$ for $x>3$, continuous?\item Find $\sup S$, and say if it belongs to $S$: $\ S=\bigl\{1-\frac1n:n=1,2,\ldots\bigr\}$, $\ S=\{x:x^2\le5\}$, $\ S=\{x:x^2<3x\}$.\item Which have a maximum, and which a minimum? Where does the extreme value theorem apply? $\ x^2-4x$ on $[0,3]$, $\ \frac1{1+x^2}$ on $\mathbb R$, $\ \tan x$ on $\bigl[0,\frac\pi2\bigr)$.\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item If $f(x)<3$ for all $x$ and $f(x)\to L$ for $x\to a$, then $L<3$.\item If $fg$ and $f$ have limits at $a$, so has $g$.\item If $|f|$ is continuous at $a$, so is $f$.\item A continuous function on $\mathbb R$ with $f(0)=0$, $f(1)=2$ and $f(2)=1$ takes some value at least twice.\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Use them}
+\begin{problem}
+A sensor on a rail follows a cart whose true position is $0.8t^2$ meters. It reports 7.20~m at $t=3$ and at 3.001, 7.25~m at 3.01, 7.69~m at 3.1 and 12.80~m at 4, rounded to a centimeter. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Find the average velocity from $t=3$ to each later time, and compare with the velocity at $t=3$. Why do the shortest intervals fail?\item For an interval of length $h$, show that the result is off by at most $0.8h+\frac{0.01}h$. Which $h$ makes this bound smallest? (Use the inequality of the means.)\end{mbrow}
+\end{problem}
+\begin{problem}
+A cube-shaped tank should hold 8~liters, with an error of less than 0.1~liter. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Show that $|x^3-8|<19\,|x-2|$ if $0<|x-2|<1$, and find a $\delta$ for the side $x$ in decimeters.\item The volume rises with $x$. So find the largest $\delta$ as in Theorem~\ref{thm:m31inv}(b), rounded down to 0.01~mm.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Find $\lim_{x\to0}\frac{\sin(x\dg)}x$, where $x\dg$ is an angle of $x$ degrees.\item Pilots use the ``1 in 60 rule'': whoever flies 60~miles on a course that is $1\dg$ wrong ends about 1 mile off. Explain it. How far from the right course, measured straight across, are they exactly?\end{mbrow}
+\end{problem}
+\begin{problem}
+Families with an income of at most 30{,}000 dollars get a support of 3{,}000 dollars a year. Everybody pays 20\% tax on the income above 10{,}000. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Is the tax a continuous function of the income? Is the money that is left, with the support?\item For which incomes above 30{,}000 is a family worse off than with exactly 30{,}000?\item Suggest a continuous rule for the support that never punishes a raise.\end{mbrow}
+\end{problem}
+\begin{problem}
+A wooden ball of radius 1 has 0.6 times the density of water and floats. It sinks in to the depth $x$ with $x^3-3x^2+2.4=0$ and $0<x<2$. (The part under water has the volume $\frac\pi3x^2(3-x)$, and a floating body pushes aside its own weight of water.) \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Where does the equation come from?\item Show that there is a solution in $[1,2]$, and do four halvings.\item How many halvings give an error of at most $10^{-6}$?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) You borrow 10{,}000 dollars and pay back 3{,}700 after one, two and three years. The yearly rate $i$ satisfies $\frac{3700}{1+i}+\frac{3700}{(1+i)^2}+\frac{3700}{(1+i)^3}=10{,}000$. Show that it has a solution between 5\% and 10\% and no other positive one. Find it to 0.01\%.
+\end{problem}
+\begin{problem}
+A flat piece of metal has the area $A$ and fits between the lines $x=0$ and $x=w$. It is nowhere higher than $H$. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Let $L(x)$ be the area to the left of the vertical line at $x$. Show that $|L(x)-L(y)|\le H|x-y|$, and that some vertical cut halves the piece.\item Find the cut for the L-shape made of the rectangle $0\le x\le1$, $0\le y\le4$ and the rectangle $1\le x\le4$, $0\le y\le1$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A closed can with the volume 330~cm$^3$ and the radius $r$ needs the metal $A(r)=2\pi r^2+\frac{660}r$ (in cm$^2$). \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item What does $A(r)$ do for $r\to0^+$ and for $r\to\infty$? Why doesn't the extreme value theorem apply to $(0,\infty)$?\item Calculate $A(4)$, and show that $A(r)>A(4)$ for $r\le1$ and for $r\ge10$.\item Prove that there is a best radius. (You will find it in the project.)\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Let $p(x)=x^3+ax^2+bx+c$. Show that $\frac{p(x)}{x^3}\to1$ for $x\to\pm\infty$, and prove that $p$ has a real root.\item For which degrees does your proof work?\item Calculate $x^3-6x+2$ for $x=-3,-2,0,1,2,3$, and conclude that it has exactly three real roots.\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the limits. Where is continuity used? \begin{mbrow}[itemjoin=\hspace{2mm}]\item $\displaystyle\lim_{x\to0}\cos\frac{\pi(\sqrt{x+1}-1)}x$\item $\displaystyle\lim_{n\to\infty}2^{(n+1)/n}$\\ \item $\displaystyle\lim_{x\to\infty}\bigl(\sqrt{x^2+6x}-x\bigr)$\item $\displaystyle\lim_{x\to-\infty}\frac{\sqrt{9x^2+x}}{2x-1}$\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Try to fool \cmd{bisect}. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Run it for $\tan x$ on $[1,2]$. What does it find? What is $f$ there?\item Run it for $x^3-6x+2$ on $[-3,3]$. Which root do you get, and why? Find the other two.\item Why does it refuse $(x-1)^2$ on $[0,3]$?\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the mistake in each argument, and correct the result or the reason.
+\begin{parts}\item $\displaystyle\lim_{x\to0}x^2\sin\tfrac1x=\lim_{x\to0}x^2\cdot\lim_{x\to0}\sin\tfrac1x=0\cdot\lim_{x\to0}\sin\tfrac1x=0$\item $\displaystyle\lim_{n\to\infty}\Bigl(\frac1n+\frac1n+\dots+\frac1n\Bigr)=0+0+\dots+0=0$, with $n$ terms in the bracket\item ``A function that takes every value between any two of its values can't jump, so it is continuous.'' (Test it with $f(x)=\sin\frac1x$ for $x\ne0$ and $f(0)=0$.)\end{parts}
+\end{problem}
+\begin{problem}
+Back to the equator. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Are there always two points $120\dg$ apart with the same temperature? And at any other fixed angle $\alpha$ apart? (Look at $T(t)-T(t+\alpha)$ where $T$ has its maximum, and where it has its minimum.)\item Which theorem gives you these two places, and why does it apply although a circle has no ends?\item Some opposite points have equal temperature, and some have equal air pressure. Why doesn't this chapter show that one pair has both?\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Starred problems}
+\begin{starproblem}
+Let $f(x)=\frac1q$ if $x=\frac pq$ is rational, in lowest terms with $q\ge1$, and $f(x)=0$ if $x$ is irrational. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Find $f(0.75)$, $f(2)$, $f(\pi)$. How many $x$ in $[0,1]$ have $f(x)\ge\frac15$?\item Prove that $\lim_{x\to a}f(x)=0$ for every real $a$.\item At which $a$ is $f$ continuous?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Let $f$ be continuous on $[0,1]$ with $f(0)=f(1)$, and let $n$ be a positive whole number. Show that $f(x)=f\bigl(x+\frac1n\bigr)$ for some $x$ in $\bigl[0,1-\frac1n\bigr]$.\item A runner covers 10~km in 50 minutes. Show that some piece of exactly 1~km took exactly 5 minutes.\item Let $f(x)=\sin^2\frac{5\pi x}2-x$. Show that $f(0)=f(1)$, but never $f(x)=f(x+0.4)$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(a) Find the limit of $\frac{1-\cos x\cos2x}{x^2}$ for $x\to0$. (Write $1-ab=(1-a)+a(1-b)$.) (b) Find the limit of $\frac{1-\cos x\cos2x\cos3x\cdots\cos nx}{x^2}$ for $x\to0$ and every $n\ge1$, with a proof.
+\end{starproblem}
+\begin{starproblem}
+Use the completeness axiom. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Prove that no real number is an upper bound of $\mathbb N$. (Suppose $s=\sup\mathbb N$ exists, and look at $s-1$.)\item Where did Sections~1.1 and 1.3 use this?\item Prove that between any two real numbers $x<y$ there is a fraction. (Choose $n$ with $\frac1n<y-x$.)\item A continuous function on $\mathbb R$ is 0 at every fraction. Prove that it is 0 everywhere.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $f$ be strictly increasing on $[a,b]$, not necessarily continuous, and let $a<c<b$. \begin{mbrow}[itemjoin=\hspace{1.7mm}]\item Let $\lambda$ be the supremum of all $f(x)$ with $a\le x<c$. Prove that $\lim_{x\to c^-}f(x)=\lambda$ and $\lambda\le f(c)$.\item Conclude that at $c$ the function is continuous or has a jump, and no other kind of discontinuity.\item Prove: if $f$ takes every value between $f(a)$ and $f(b)$, then $f$ is continuous on $[a,b]$.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

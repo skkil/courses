@@ -1,0 +1,28 @@
+\section*{Project: the least metal}\addcontentsline{toc}{section}{Project}
+These are the numbers of our can. Yours will differ, but not in kind.
+
+\textbf{Step 1.} The strip of paper gives the circumference, about 207~mm, with the same error of the ruler, 0.5~mm. Division by $\pi$ also divides the error, so the diameter is known to 0.16~mm. The cylinder is 64~cm$^3$ larger than the contents. The bottom is pressed inward like a dome, the can gets narrower at the neck, and some room is left for gas.
+
+\textbf{Step 2.} $A'(r)=4\pi r-\frac{2V}{r^2}=\frac{4\pi}{r^2}(r^3-r_1^3)$ with $r_1=\sqrt[3]{V/(2\pi)}$. It is negative before $r_1$ and positive after it. For $V=394.1$~cm$^3$: $r_1=3.973$~cm, $A(r_1)=297.6$~cm$^2$, and $A(3.3)=307.3$~cm$^2$.
+
+\textbf{Step 3.} For $A'$ one step is $r_{\text{new}}=\frac{3Vr}{2\pi r^3+2V}$. This is always positive, so the method can't leave the domain. But a start far to the right jumps to a tiny radius, for instance from 20 to 0.46, and from there each step only multiplies $r$ by about 1.5. For $g(r)=2\pi r^3-V$ we have $g'>0$ and $g''>0$ on $r>0$. By Problem~22 it falls steadily to the root from every start above it, and a start below the root needs one jump more. If that jump is long, the way back takes many steps too, because each one only takes off about a third. From 0.1, 1, 10 and 100 our solver takes 14, 9, 8 and 19 steps for $A'$ and 22, 10, 7 and 13 for $g$. So neither form is always faster.
+
+\textbf{Step 4.} The three radii agree to about $10^{-6}$~mm. Without the option \cmd{fminbnd} stops at about $10^{-4}$~cm, which is still good enough.
+
+\textbf{Step 5.} (a) $A_k'(r)=4\pi kr-\frac{2V}{r^2}=0$ gives $V=2\pi kr^3$, and $h=\frac V{\pi r^2}=2kr$. $A_k'$ changes its sign only there, from $-$ to $+$. (b) $k=\frac Hd=1.745$. (c) See the table of our script:
+\begin{code}[style=mbout]
+ends 2.73 times as thick as the side; test of A' and A'': 1e-05
+radius: formula 2.84385, Newton 2.84385, fminbnd 2.84385
+largest difference 2e-07 mm
+best height 15.51, height/diameter 2.727
+the real can has 1.745 and needs 2.3 percent more metal
+\end{code}
+(d) $A_k(3.3)=425.5$~cm$^2$ of side metal, times 0.011~cm and 2.70~g/cm$^3$, is 12.6~g. An American can for 355~ml weighed about 14~g in 2011, so the model is not far off.
+
+\textbf{Step 6.} (a) With equal thickness the saving is 3.3\%, or 9.7~cm$^2$, and at 0.011~cm that is 0.3~g. With thick ends it is 2.3\%, also 0.3~g. The volume is known only to 1.9\%, but this hardly matters. The ratio $\frac{A(d/2)}{A(r_1)}$ depends only on $\frac Hd$, which is known to about 1.2\%. Between $\frac Hd=1.72$ and $1.77$ the extra metal stays between 3.1\% and 3.4\%. (b) $\frac13\bigl(s^2+\frac2s\bigr)\le1.05$ holds for $0.794\le s\le1.239$: from 3.15 to 4.92~cm. Our can is just inside.
+
+(c) Two reasons. First, thick ends favor a narrow can. With $k=2.73$ the best height is 2.7 times the diameter, and the real 1.75 lies between this and 1. One manufacturer also sells 330~ml in a slim can of $58.1\times145.4$~mm. Its ratio is 2.50, near the second model. Second, one size of lid and one set of machines serve cans of several heights. In the list of that manufacturer all cans from 250 to 500~ml in the main series are 66.5~mm wide, and so the radius can't be the best for each. The price is small: by the formula of Example~\ref{ex:m33can} with $s=\frac{3.3}{2.844}=1.16$, the usual 330~ml can needs 2.3\% more metal than the best one.
+
+(d) Probably the thickness of the lid, which we guessed. If you find a source or an instrument for it, let lid and bottom have different $k$.
+
+\textbf{Going further.} \emph{Waste:} a disc of radius $r$ fills $\frac{\pi r^2}{2\sqrt3\,r^2}=90.7\%$ of its hexagon, so 9.3\% is waste. Counted as metal of the ends this is $k=\frac{2\sqrt3}\pi=1.10$. \emph{Two sizes:} minimize $4\pi kr^2+\frac{2(V_1+V_2)}r$. The best radius is that of a single can with the mean of the two volumes.

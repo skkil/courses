@@ -1,0 +1,417 @@
+\chapter{The Mean Value Theorem and Optimization}
+
+\begin{opening}
+What shape of can uses the least metal for a given volume, and how can you be sure that no other shape is better?
+\end{opening}
+
+\bigpicture
+
+The best can is exactly as high as it is wide. A thin, tall can has too much side wall, and a flat, wide one too much lid and bottom. Between them the metal, as a function of the radius $r$, has a lowest point, where the slope is 0. For 330~ml it is at $r=3.745$~cm.
+
+But why is no other radius better? Because the slope is negative at all smaller radii and positive at all larger ones, so the metal first falls and then rises. This step needs a theorem: a slope belongs to a single point, while ``falling'' compares two. The \emph{mean value theorem} connects them. With it you can read a curve from $f'$ and $f''$, prove that a design is the best, and see why light bends in water.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,width=8.4cm,height=3.4cm,xmin=0,xmax=7.6,ymin=220,ymax=440,xtick={2,4,6},ytick={250,350},xlabel={$r$ (cm)},ylabel={$A$ (cm$^2$)},every axis x label/.style={at={(axis description cs:1,-0.13)},anchor=north east}]
+\addplot[main,very thick,domain=1.62:7.1,samples=80]{2*pi*x^2+660/x};
+\addplot[other,domain=2.5:5.0]{264.36};
+\addplot[only marks,mark=*,mark size=2pt,mbblue]coordinates{(2.3,320.2)(3.745,264.36)(5.5,310.1)};
+\node[anchor=south west,inner sep=3pt]at(axis cs:2.3,321){1};\node[anchor=south,inner sep=4pt]at(axis cs:3.745,265){2};\node[anchor=south east,inner sep=3pt]at(axis cs:5.45,311){3};
+\end{axis}
+\newcommand{\onecan}[4]{\begin{scope}[xshift=#1cm]\draw[main,fill=mbblue!12](-#2,0)arc(180:360:#2 and 0.22*#2)--(#2,#3)arc(0:180:#2 and 0.22*#2)--cycle;\draw[main,fill=mbblue!5](0,#3)ellipse(#2 and 0.22*#2);\node[anchor=north]at(0,-0.35){#4};\end{scope}}
+\onecan{8.6}{0.276}{2.383}{1}\onecan{9.95}{0.449}{0.899}{2}\onecan{11.7}{0.66}{0.417}{3}
+\end{tikzpicture}
+\caption{Three cans for 330~ml and the metal they need. Can~2 is as high as it is wide.}\label{fig:m33can}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}
+\section{The mean value theorem}
+
+\keyidea{Somewhere on the way the slope of a smooth curve equals its average slope.}
+
+Two cameras 10~km apart photograph your car 5 minutes apart: an average of 120~km/h. The theorem says that at some instant your speed was \emph{exactly} 120~km/h.
+
+\begin{minipage}[c]{93mm}\setlength{\parskip}{0.6em}
+A function $f$ has a \term{local maximum} at $c$ if $f(c)\ge f(x)$ for all $x$ of its domain in some open interval around $c$. With $\le$ it is a \term{local minimum}. Either one is a \term{local extremum}. At the top of a smooth hill the slope is 0, and this is where the proof starts: a curve with ends at the same height is level at its top or bottom. For other curves, tilt the picture.
+\end{minipage}\hfill\begin{minipage}[c]{59mm}\centering\captionsetup{width=58mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=58mm,height=39mm,xmin=0,xmax=5.9,ymin=0,ymax=11.9,xtick={5},ytick={10},xlabel={min},ylabel={km},grid=none]
+\draw[helper](axis cs:5,0)--(axis cs:5,10)--(axis cs:0,10);
+\addplot[other,domain=0:5]{2*x};
+\addplot[main,very thick,domain=0:5]{2*x+0.12*x*(5-x)*(x-3)};
+\draw[black,line width=1.2pt](axis cs:0.7137,0.4423)--(axis cs:1.7137,2.4423)(axis cs:3.6196,7.7265)--(axis cs:4.6196,9.7265);
+\node[dot]at(axis cs:1.2137,1.4423){};\node[dot]at(axis cs:4.1196,8.7265){};\node[dot]at(axis cs:0,0){};\node[dot]at(axis cs:5,10){};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Here two tangents have the average slope.}\label{fig:m33car}
+\end{minipage}
+
+\begin{theorem}{Level points and average slopes}\label{thm:m33mvt}\index{Rolle's theorem}\index{mean value theorem}
+\begin{parts}
+\item Let $f$ be differentiable at $c$. If $f$ has a local extremum at $c$ and is defined on both sides of $c$, then $f'(c)=0$.
+\end{parts}
+In (b) and (c) let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
+\begin{parts}[start=2]
+\item \emph{Rolle's theorem:} if $f(a)=f(b)$, then $f'(c)=0$ for some $c$ in $(a,b)$.
+\item \emph{Mean value theorem:} there is always a $c$ in $(a,b)$ with
+\[f'(c)=\frac{f(b)-f(a)}{b-a},\qquad\text{that is,}\qquad f(b)-f(a)=f'(c)(b-a).\]
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) Take a local maximum. For small $h$ we have $f(c+h)-f(c)\le0$. Divide by $h$: for $h>0$ the quotient is $\le0$, so its limit $f'(c)$ is $\le0$. For $h<0$ it is $\ge0$, so $f'(c)\ge0$. Together $f'(c)=0$. For a minimum use $-f$.
+
+(b) By the extreme value theorem (Chapter~1), $f$ has a maximum and a minimum on $[a,b]$. If one of them is taken at a $c$ in $(a,b)$, then $f'(c)=0$ by (a). If not, both are taken at the ends, where the values are equal. Then $f$ is constant, and every $c$ will do.
+
+(c) Let $m$ be the average slope. Then $g(x)=f(x)-mx$ has $g(b)-g(a)=f(b)-f(a)-m(b-a)=0$. So by (b) there is a $c$ with $0=g'(c)=f'(c)-m$.
+\end{proof}
+
+The theorem doesn't say where $c$ is. Usually you can't find it, and you don't need to. But the derivative must exist at every inner point: on $[-1,2]$ the function $|x|$ has the average slope $\frac13$, and its only slopes are $-1$ and $1$.
+
+Rolle's theorem also counts solutions. Between two zeros of $f$ lies a zero of $f'$, so if $f'$ has $n$ zeros on an interval, $f$ has at most $n+1$ there. For example, $f(x)=e^x-4x$ has $f'(x)=0$ only at $\ln4$, so $e^x=4x$ has at most two solutions. And $f(0)=1$, $f(1)\approx-1.28$ and $f(3)\approx8.09$ change their sign twice, so there are exactly two.
+
+\quickq{Find the $c$ of the mean value theorem for $\sqrt x$ on $[1,9]$.}
+
+\section{What the sign of the slope says}
+
+\keyidea{On an interval, $f'>0$ means rising, $f'<0$ falling and $f'=0$ constant. If $f'$ changes from negative to positive only once, the lowest value of all is there.}
+
+\begin{theorem}{Sign and size of the derivative}\label{thm:m33sign}\index{increasing function!sign of the derivative}\index{constant function}
+Let $f,g$ be continuous on an \emph{interval} $I$ and differentiable inside. If for all $x$ inside $I$
+\begin{parts}
+\item $f'(x)>0$, then $f$ is strictly increasing on $I$; if $f'(x)<0$, it is strictly decreasing;
+\item $f'(x)=0$, then $f$ is constant on $I$; if $f'(x)=g'(x)$, then $f=g+C$, $C$ constant;
+\item $|f'(x)|\le M$, then $|f(b)-f(a)|\le M\,|b-a|$ for all $a,b$ in $I$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+For $x_1<x_2$ in $I$ the mean value theorem says $f(x_2)-f(x_1)=f'(c)(x_2-x_1)$ with some $c$ between them. The last factor is positive, so the change of $f$ has the sign of $f'(c)$, and its size is at most $M(x_2-x_1)$. For $f'=g'$ use $f-g$.
+\end{proof}
+
+By the same proof $f$ never falls if $f'\ge0$, and never rises if $f'\le0$. Single points with $f'=0$ do no harm in (a): cut $I$ there and join the pieces. So $x^3$ is strictly increasing on $\mathbb R$. But a gap does harm. $\arctan x+\arctan\frac1x$ has the derivative 0 for all $x\ne0$, and still it is $\frac\pi2$ for $x>0$ and $-\frac\pi2$ for $x<0$.
+
+Part (b) shows that some equations have no hidden solutions. If $y'=ky$ on an interval, then $(y\,e^{-kx})'=(y'-ky)e^{-kx}=0$. So $y\,e^{-kx}$ is a constant $C$, and $y=Ce^{kx}$ is the \emph{only} formula for growth at a constant rate. Part (c) is a guarantee: the slopes of the sine lie between $-1$ and 1, so $|\sin a-\sin b|\le|a-b|$. And (a) gives a test for the best value.
+
+\begin{theorem}{First derivative test}\label{thm:m33first}\index{first derivative test}
+Let $f$ be continuous on an interval $I$ with $c$ inside. If $f'(x)<0$ for all $x<c$ and $f'(x)>0$ for all $x>c$ inside $I$, then $f(c)$ is the smallest value on $I$, and it is taken only at $c$. If the signs hold only near $c$, the minimum is local. With the signs reversed you get a maximum.
+\end{theorem}
+(By Theorem~\ref{thm:m33sign}(a), $f$ falls strictly up to $c$ and rises strictly from there.) A smallest value on the whole domain is called a \term{global minimum}. A best design must be global.
+
+\textbf{Inequalities} become questions about a smallest value. The difference $d(x)=x-\ln(1+x)$, $x>-1$, has the derivative $1-\frac1{1+x}=\frac x{1+x}$, negative before 0 and positive after it. So $d(0)=0$ is the smallest value:
+\begin{equation}\label{eq:m33ln}\ln(1+x)\le x\quad\text{for all }x>-1,\text{ with equality only at }x=0.\end{equation}
+If a bank adds the yearly rate $r>0$ in $n$ equal parts, put $x=\frac rn$: then $n\ln\left(1+\frac rn\right)<r$, so $\left(1+\frac rn\right)^n<e^r$. However often the interest is added, it never beats continuous growth.
+
+\quickq{Where does $f(x)=xe^{-x}$ rise and fall? What is its largest value?}
+
+\section{Bending up, bending down}
+
+\keyidea{Where $f''>0$, the slopes grow and the curve bends up like a bowl. It lies below its chords and above its tangents, so a level point is the lowest point.}
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+``Prices rise faster'' and ``prices still rise, but more slowly'' both mean $f'>0$. The difference is the sign of $f''$. The exact word for a bowl is:
+
+\begin{definition}{Convex and concave}\label{def:m33convex}
+$f$ is \term[convex function]{convex} on an interval $I$ if no chord lies below the graph: for all $a,b$ in $I$ and $0\le t\le1$
+\[f\bigl((1-t)a+tb\bigr)\le(1-t)f(a)+tf(b).\]
+$f$ is \term[concave function]{concave} if $-f$ is convex.
+\end{definition}
+\end{minipage}\hfill\begin{minipage}[c]{61mm}\centering\captionsetup{width=59mm}
+\begin{tikzpicture}[fig,x=1.12cm,y=0.72cm]
+\draw[-latex](0.1,0)--(5.2,0)node[anchor=south east]{$x$};
+\draw[main,very thick]plot[domain=0.35:4.75,samples=60](\x,{0.6+0.42*(\x-2)*(\x-2)});
+\draw[other](0.8,1.2048)--(4.4,3.0192);
+\draw[other,mbmid!80!black](1.75,-0.03)--(4.75,2.49);
+\draw[helper](0.8,0)--(0.8,1.2048)(4.4,0)--(4.4,3.0192)(2.0,0)--(2.0,1.8096)(3.0,0)--(3.0,1.02);
+\node[dot]at(0.8,1.2048){};\node[dot]at(4.4,3.0192){};\node[dot]at(3.0,1.02){};\node[dot]at(2.0,1.8096){};\node[dot]at(2.0,0.6){};
+\node[anchor=north]at(0.8,-0.05){$a$};\node[anchor=north]at(4.4,-0.05){$b$};\node[anchor=north]at(1.9,-0.05){$(1-t)a+tb$};\node[anchor=north]at(3.05,-0.12){$c$};
+\node[anchor=south]at(2.2,2.05){chord};\node at(3.73,0.45){tangent};
+\end{tikzpicture}
+\captionof{figure}{A convex function lies below its chords and above its tangents.}\label{fig:m33convex}
+\end{minipage}
+
+As $t$ runs from 0 to 1, $(1-t)a+tb$ runs from $a$ to $b$, and the right side runs along the chord. Many calculus texts say \emph{concave up} for convex and \emph{concave down} for concave. If $f$ is continuous at $c$ and $f''$ has different signs on the two sides of $c$, then $\bigl(c,f(c)\bigr)$ is an \term{inflection point}.
+
+\begin{theorem}{Convex functions}\label{thm:m33convex}\index{second derivative!sign}
+Let $f$ be differentiable on an open interval $I$, and let $f'$ never decrease there. (If $f''$ exists, this says $f''\ge0$.) Then
+\begin{parts}
+\item $f(x)\ge f(c)+f'(c)(x-c)$ for all $x,c$ in $I$: the graph lies above its tangents;
+\item $f$ is convex;
+\item if $f'(c)=0$, then $f(c)$ is the global minimum on $I$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) By the mean value theorem $f(x)-f(c)=f'(\xi)(x-c)$ with $\xi$ between $c$ and $x$. If $x>c$, then $f'(\xi)\ge f'(c)$. If $x<c$, then $f'(\xi)\le f'(c)$, but $x-c$ is negative. In both cases the product is at least $f'(c)(x-c)$.
+
+(b) Let $m=(1-t)a+tb$, and use the tangent at $m$: $f(a)\ge f(m)+f'(m)(a-m)$ and $f(b)\ge f(m)+f'(m)(b-m)$. Multiply the first by $1-t$, the second by $t$, and add. The terms with $f'(m)$ cancel because $(1-t)a+tb-m=0$. What remains is the definition. (c) Put $f'(c)=0$ into (a).
+\end{proof}
+
+If $f''>0$, the same proof gives $>$ in (a) for $x\ne c$, so the minimum is taken only at $c$. For convex functions with corners, like $|x|$, a local minimum at $c$ is global too: if $f(b)<f(c)$, the chord from $c$ to $b$ runs below the height $f(c)$, and near $c$ the graph would have to do the same.
+
+If you know $f''$ only at $c$, you learn only what happens near $c$. This is the \term{second derivative test}: \emph{let $f'(c)=0$. If $f''(c)>0$, $f$ has a local minimum at $c$, and if $f''(c)<0$, a local maximum.} For $f''(c)=0$ it says nothing. The reason is $f''(c)=\lim\limits_{x\to c}\frac{f'(x)-f'(c)}{x-c}=\lim\limits_{x\to c}\frac{f'(x)}{x-c}$: if this is positive, $f'(x)$ has the sign of $x-c$ near $c$, and Theorem~\ref{thm:m33first} applies. If it is negative, look at $-f$.
+
+\begin{mistake}
+Zeros of $f'$ and $f''$ are only \emph{candidates}. $x^3$ has $f'(0)=0$ and no extremum at 0. $x^4$ has $f''(0)=0$ and no inflection point there. What counts is a change of sign.
+\end{mistake}
+
+\quickq{Where is $f(x)=x^4-4x^3$ convex and where concave? Find its inflection points and its global minimum.}
+
+\section{A full sketch}
+
+\keyidea{Domain, symmetry, limits and the signs of $f'$ and $f''$ fix the shape of a graph.}
+
+Collect in this order: domain and gaps, symmetry, zeros, the limits at $\pm\infty$ and on both sides of each gap, and then the signs of $f'$ and $f''$. Between neighboring zeros or gaps a continuous $f'$ can't change its sign, so one test value for each piece is enough. The same holds for $f''$.
+
+\begin{example}{The torque of an electric motor}\label{ex:m33sketch}
+The most common electric motor turns a little slower than the magnetic field that drives it. If $x$ measures this lag in suitable units, the turning force (torque) is nearly $2T\,f(x)$ with $f(x)=\frac x{x^2+1}$ and a constant $T$. Sketch $f$ for all real $x$. What does the motor do?
+
+\solution
+$f$ is defined everywhere and odd, its only zero is 0, and $f(x)=\frac{1/x}{1+1/x^2}\to0$ for $x\to\pm\infty$. So the $x$-axis is an asymptote. By the quotient rule
+\[f'(x)=\frac{1-x^2}{(x^2+1)^2},\qquad f''(x)=\frac{2x(x^2-3)}{(x^2+1)^3}.\]
+Mark the zeros $\pm1$ of $f'$ and $0,\pm\sqrt3$ of $f''$. Because $f$ is odd, the table for $x\ge0$ is enough.
+
+\smallskip
+\begin{minipage}[c]{76mm}\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l|cccccc@{}}
+$x$&$0$&&$1$&&$\sqrt3$&\\\hline
+$f'$&$+$&$+$&0&$-$&$-$&$-$\\
+$f''$&0&$-$&$-$&$-$&0&$+$\\\hline
+$f$&0&rises&$\frac12$&falls&$\frac{\sqrt3}4$&falls\\
+&inflection&&max.&&inflection&
+\end{tabular}
+\end{minipage}\hfill\begin{minipage}[c]{74mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=74mm,height=38mm,xmin=-5.4,xmax=5.8,ymin=-0.66,ymax=0.72,xtick={-3,-1,1,3},ytick=\empty,grid=none]
+\addplot[main,very thick,domain=-5.2:5.3,samples=160]{x/(x^2+1)};
+\addplot[helper,domain=0:1]{0.5};
+\foreach\x/\y in{-1/-0.5,1/0.5,0/0,1.732/0.433,-1.732/-0.433}{\edef\t{\noexpand\node[dot]at(axis cs:\x,\y){};}\t}
+\node[font=\scriptsize,anchor=east]at(axis cs:0,0.5){$\frac12$};
+\node[font=\scriptsize,anchor=south west,inner sep=2pt]at(axis cs:1.8,0.41){inflection};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+
+The largest torque is $2T\cdot\frac12=T$, at $x=1$. For $0<x<1$ more load makes the motor lag more, and then it pulls harder. Beyond $x=1$ it pulls less when it lags more, and it stalls.
+\end{example}
+
+\quickq{For $g(x)=\frac x{x^2+4}$ find the signs of $g'$ and the largest value.}
+
+\section{The best design}
+
+\keyidea{Write what you care about as a function of one variable. Its best value lies where $f'=0$, where $f'$ doesn't exist, or at an end of the domain. Prove which one it is.}
+
+The quantity that should be largest or smallest is the \term{objective}. The condition that ties the variables together is the \term{constraint}. For the can the objective is the area $A=2\pi r^2+2\pi rh$ and the constraint the volume, $\pi r^2h=V$. So $h=\frac V{\pi r^2}$, and one free variable is left:
+\begin{equation}\label{eq:m33can}
+A(r)=2\pi r^2+\frac{2V}r,\qquad r>0.
+\end{equation}
+A \term{critical point} of $f$ is a $c$ inside the domain with $f'(c)=0$ or without a derivative.
+
+\begin{theorem}{Where the best values are}\label{thm:m33where}
+(a) A continuous function on $[a,b]$ has a largest and a smallest value, and each place where it takes one is $a$, $b$ or a critical point.\\
+(b) Let $f$ be continuous on an open interval, which may be infinite. If $f\to\infty$ at both ends, $f$ has a smallest value. If $f$ is positive and $f\to0$ at both ends, it has a largest one. Each is taken at a critical point.
+\end{theorem}
+\begin{proof}[Proof]
+(a) The values exist by the extreme value theorem. If one is taken inside, where $f$ has a derivative, then $f'=0$ by Theorem~\ref{thm:m33mvt}(a). (b) Pick any $x_0$. Near the ends $f$ is larger than $f(x_0)$ in the first case and smaller in the second, since $f(x_0)>0$. On the closed interval that remains, use (a). The best place can't be one of its ends.
+\end{proof}
+
+So there are \textbf{three ways to be sure}: compare $f$ at the few places named in (a), or show that $f'$ changes its sign only once (Theorem~\ref{thm:m33first}), or that $f''\ge0$ everywhere (Theorem~\ref{thm:m33convex}).
+
+\begin{example}{The can, and what a miss costs}\label{ex:m33can}
+Find the can with the least metal. How much more does the usual radius, 3.3~cm, need?
+
+\solution
+$A'(r)=4\pi r-\frac{2V}{r^2}=\frac{4\pi}{r^2}\bigl(r^3-r_0^3\bigr)$ with $r_0^3=\frac V{2\pi}$. This is negative before $r_0$ and positive after it, so $r_0$ is the best of all. (Or: $A''=4\pi+\frac{4V}{r^3}>0$.) Then $h=\frac V{\pi r_0^2}=2r_0$: the height is the diameter, whatever the volume. For $V=330$~cm$^3$, $r_0=\sqrt[3]{52.52}\approx3.745$~cm.
+
+For any other radius $r=s\,r_0$, put $V=2\pi r_0^3$ into (\ref{eq:m33can}): $\ \frac{A(sr_0)}{A(r_0)}=\frac13\bigl(s^2+\frac2s\bigr)$. The radius 3.3~cm is 12\% too small and costs only 1.5\% more metal. Near a smooth minimum a small miss is cheap.
+\end{example}
+
+The end of the domain can win too. With wages and fuel, one km in a truck costs $K(v)=\frac{36}v+2.5\cdot10^{-5}v^2$ dollars at $v$~km/h, $50\le v\le80$. $K'(v)=0$ gives $v^3=720{,}000$, $v\approx89.6$, which isn't allowed. Only the ends are left, $K(50)\approx0.78$ and $K(80)=0.61$: drive at 80.
+
+\quickq{A battery gives a device of $R$ ohms the power $P(R)=\frac{U^2R}{(R+s)^2}$, $R>0$, with constants $U,s>0$. Which $R$ gets the most, and why are you sure?}
+
+\section{The fastest path}
+
+\keyidea{Light goes from $A$ to $B$ on the path that takes the least time. Where it enters a slower material, the path bends toward the perpendicular, and the sines of the angles are in the ratio of the speeds.}
+
+\begin{minipage}[c]{73mm}\setlength{\parskip}{0.6em}
+The first sentence is a law of physics, \term{Fermat's principle}. We take it as given. (Exactly: the time has the derivative 0.) The second one is calculus. Let $A$ have the height $p$ above the surface and $B$ the depth $q$ below it, at the horizontal distance $d$. The only free variable is $x$.
+\end{minipage}\hfill\begin{minipage}[c]{80mm}\centering\captionsetup{width=78mm}
+\begin{tikzpicture}[fig,scale=0.6]
+\fill[mbblue!12](-0.6,0)rectangle(6.4,-2.1);\draw[line width=0.8pt](-0.6,0)--(6.4,0);
+\coordinate(A)at(0,2);\coordinate(P)at(3.6,0);\coordinate(B)at(5.3,-1.9);
+\draw[helper](A)--(0,0)(B)--(5.3,0)(3.6,1.75)--(3.6,-1.75);
+\coordinate(U)at(3.6,1.5);\coordinate(W)at(3.6,-1.5);
+\pic[ang,angle radius=7mm]{angle=U--P--A};\pic[ang,angle radius=8mm]{angle=W--P--B};
+\draw[main,very thick](A)--(P)--(B);
+\node at(2.95,1.28){$\alpha$};\node at(4.2,-1.62){$\beta$};
+\node[dot]at(A){};\node[dot]at(B){};\node[anchor=east]at(-0.05,2.0){$A$};\node[anchor=west]at(5.4,-1.85){$B$};
+\node[anchor=east]at(-0.05,0.95){$p$};\node[anchor=west]at(5.35,-0.9){$q$};
+\draw[latex-latex](0,-0.28)--(3.55,-0.28)node[midway,below]{$x$};\draw[latex-latex](3.65,0.28)--(5.3,0.28)node[midway,above]{$d-x$};
+\node[anchor=west,align=left]at(6.5,0.9){air,\\speed $v_1$};\node[anchor=west,align=left]at(6.5,-1.0){water,\\$v_2<v_1$};
+\end{tikzpicture}
+\captionof{figure}{The path of light into water.}\label{fig:m33snell}
+\end{minipage}
+
+\begin{theorem}{Law of refraction}\label{thm:m33snell}\index{refraction}\index{Snell's law|see{refraction}}
+For $d>0$ there is exactly one fastest path from $A$ to $B$, and its angles with the perpendicular (Figure~\ref{fig:m33snell}) satisfy $\frac{\sin\alpha}{\sin\beta}=\frac{v_1}{v_2}$.
+\end{theorem}
+\begin{proof}[Proof]
+The time is $T(x)=\dfrac{\sqrt{p^2+x^2}}{v_1}+\dfrac{\sqrt{q^2+(d-x)^2}}{v_2}$. The second derivative of $\sqrt{p^2+x^2}$ is $p^2(p^2+x^2)^{-3/2}>0$, and the other root is of the same kind. So $T''>0$, $T$ is convex and $T'$ strictly increasing. By the chain rule
+\[T'(x)=\frac x{v_1\sqrt{p^2+x^2}}-\frac{d-x}{v_2\sqrt{q^2+(d-x)^2}}=\frac{\sin\alpha}{v_1}-\frac{\sin\beta}{v_2}.\]
+Since $T'(0)<0<T'(d)$, $T'$ has exactly one zero, and there $T$ has its global minimum.
+\end{proof}
+
+The \term{refractive index} $n$ of a material is the speed of light in empty space divided by the speed in the material: 1.33 for water, nearly 1 for air. So $n_1\sin\alpha=n_2\sin\beta$, often called \emph{Snell's law}. Light that meets water at $\alpha=60\dg$ goes on at $\sin\beta=\frac{\sin60\dg}{1.33}$, $\beta\approx40.6\dg$. For a mirror you don't need calculus: reflect $B$ in it to $B'$. A path over the mirror to $B$ is as long as the one to $B'$, and the shortest of those is straight. So it meets the mirror at equal angles.
+
+\quickq{A ray passes from water into glass ($n=1.5$). Which way does it bend? Find $\frac{\sin\alpha}{\sin\beta}$.}
+
+\section{Cost, price and profit}
+
+\keyidea{Produce more as long as one more piece brings in more than it costs. The profit is largest where these two amounts are equal.}
+
+Let it cost $C(q)$ to make $q$ pieces, and let $R(q)$ be the money you get for them, the \term{revenue}. $C'(q)$ is the marginal cost (Chapter~2), about the cost of one more piece, and $R'(q)$ the \term{marginal revenue}. The profit $P=R-C$ has $P'=0$ where $R'(q)=C'(q)$. If $P''\le0$ everywhere, $-P$ is convex, and this is the global maximum.
+
+For example, a workshop sells $q$ lamps a week at the price $90-0.3q$ dollars, and making them costs $1200+18q+0.06q^2$. Then $R'=90-0.6q$ equals $C'=18+0.12q$ for $q=100$. The price is 60 dollars, the profit $6000-3600=2400$, and $P''=-0.72<0$.
+
+Seen from the price $p$, the demand is a falling function $q(p)$ with the elasticity $E=\frac{p\,q'(p)}{q(p)}$ (Chapter~2). The revenue $p\,q(p)$ has the derivative $q+p\,q'=q\,(1+E)$. So a higher price brings in more money if $E>-1$, and less if $E<-1$.
+
+\textbf{How much to order?} A shop needs $D$ rolls of paper a year, at an even rate. A delivery costs $K$ dollars, and storing a roll for a year $H$ dollars. With $Q$ rolls in each order there are $\frac DQ$ deliveries, and since the stock falls evenly from $Q$ to 0, on average $\frac Q2$ rolls are stored. The yearly cost $T(Q)=\frac{DK}Q+\frac{HQ}2$ has $T'(Q)=-\frac{DK}{Q^2}+\frac H2$ and $T''(Q)=\frac{2DK}{Q^3}>0$. So $Q_0=\sqrt{2DK/H}$ is the global minimum. For $D=900$, $K=50$ and $H=4$ it is 150 rolls. Then deliveries and storage cost 300 dollars each. At $Q_0$ the two are always equal.
+
+\quickq{A factory makes 500 pumps a week. There $R'=120$ and $C'=90$ dollars. Should it make a few more or a few fewer, and what does it gain per pump?}
+
+\lab{Search every valley}{\cmd{fminbnd}, \cmd{optimset}, \cmd{sign}, choosing with true and false}
+
+\cmd{fminbnd(f, a, b)} looks for a minimum of \cmd{f} between \cmd{a} and \cmd{b}. It needs no derivative: it compares values and keeps the part around the lowest one. So it goes down into \emph{one} valley and never sees the others. Look at samples first. \cmd{diff(f(t))} gives the steps between neighbors, and \cmd{sign} turns them into $-1$, 0 or 1. A valley lies where $-1$ is followed by 1. If \cmd{q} is a list of true and false, \cmd{t(q)} keeps the entries of \cmd{t} where \cmd{q} is true. The two outputs of \cmd{fminbnd} are the place and the value, and \cmd{x(end+1) = c} adds an entry to \cmd{x}.
+
+\labcode{labs/valleys.m}
+
+Test it on light from $(0,1)$ in air (speed 1) to $(1,-1)$ in water and on a wavy function:
+
+\labcode{labs/ch03_valleys.m}
+\labout{labs/out/ch03_valleys.txt}
+
+The ray obeys the law, and the single search missed the best valley. With \cmd{optimset('TolX', 1e-8)} the place is right to about $10^{-8}$. At a flat minimum this changes the value by only about $10^{-16}$, less than the rounding. For more digits solve $f'(x)=0$ with \cmd{fzero}.
+
+\textbf{Now you.} (a)~Make the lid and bottom of the 330~ml can twice as thick as the side, which doubles the first term of $A$. Find $r$ and the ratio of height to diameter. (b)~Run \cmd{valleys} for $x^4-4x^3$ on $[-1.2,4.4]$. Then find its inflection points from the samples: where do the second differences \cmd{diff(y, 2)} change their sign? (c)~Try \cmd{valleys(f, -6, 6, n)} for \cmd{n} = 5, 10, 20 and 40. What do you need to know about $f$ to trust the result?
+
+\begin{keepbox}{A sheet for design problems}
+\begin{tabular}{@{}L{0.55\linewidth}@{\enspace}L{0.40\linewidth}@{}}
+1\enspace Drawing, variables with units & $r$, $h$ in cm\\
+2\enspace Objective: what should be best? & $A=2\pi r^2+2\pi rh$, smallest\\
+3\enspace Constraint: what is fixed? & $\pi r^2h=330$\\
+4\enspace One variable, with its domain & $A(r)=2\pi r^2+\frac{660}r$, $r>0$\\
+5\enspace Candidates: $f'=0$, no $f'$, ends (or \cmd{valleys}) & $r_0=3.745$\\
+6\enspace Why the best? List, sign of $f'$, or convex & $A'<0$ before $r_0$, $A'>0$ after it\\
+7\enspace Sensitivity: what does a miss cost? & $r=3.3$: 1.5\% more metal
+\end{tabular}
+\end{keepbox}
+
+\projectstep{Measure a can from your kitchen and fill in this sheet for it.}
+
+\begin{chaptersummary}
+\vspace{-4mm}\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{34mm}L{118mm}@{}}
+\toprule
+Mean value theorem & $f(b)-f(a)=f'(c)(b-a)$ for some $c$ in $(a,b)$; Rolle: $f(a)=f(b)$\\
+On an interval & $f'>0$ rising, $f'<0$ falling, $f'=0$ constant; $|f'|\le M$: $|\Delta f|\le M|\Delta x|$\\
+Convex, $f''\ge0$ & below its chords, above its tangents; $f'(c)=0$: global minimum\\
+Best value on $[a,b]$ & compare $f$ at both ends and at the critical points\\
+Refraction, money & $\frac{\sin\alpha}{\sin\beta}=\frac{v_1}{v_2}$; largest profit where $R'=C'$; best order $\sqrt{2DK/H}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\endgroup
+\begin{problem}
+Does Rolle's theorem apply? If yes, find all possible $c$: (a) $x^2-4x+1$ on $[0,4]$, (b) $|x-1|$ on $[0,2]$, (c) $\frac1{x^2}$ on $[-1,1]$. Find the $c$ of the mean value theorem for (d) $\ln x$ on $[1,e]$ and (e) $x^2$ on $[a,b]$, for any $a<b$.
+\end{problem}
+\begin{problem}
+Where does the function rise and fall? Find all local extrema. \begin{rowparts}\item $x^3-12x+5$\item $x\ln x$, $x>0$\item $x-2\arctan x$\item $x^4e^{-x}$\item $x^{2/3}$\end{rowparts}
+\end{problem}
+\begin{problem}
+Where is the function convex, and where concave? Find the inflection points. \begin{rowparts}\item $x^3-6x^2+4$\item $\ln(1+x^2)$\item $x^4+x^2$\item $xe^{-x}$\end{rowparts}
+\end{problem}
+\begin{problem}
+\begin{minipage}[t]{76mm}
+The figure shows the graph of the \emph{derivative} $f'$. Where does $f$ rise? Where does it have local extrema and inflection points? Where is it convex?
+\end{minipage}\hfill\begin{minipage}[t]{68mm}\vspace{-4mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=66mm,height=33mm,xmin=-2.1,xmax=3.9,ymin=-2.3,ymax=2.6,xtick={-2,1,2,3},extra x ticks={-1},extra x tick labels={},ytick={-2,2},ylabel={$f'(x)$}]
+\node[font=\footnotesize,anchor=south east,inner sep=2pt]at(axis cs:-1,0){$-1$};
+\addplot[main,very thick,domain=-1.31:3.18,samples=80]{0.4*(x+1)*(x-2)^2};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{problem}
+\begin{problem}
+Find the largest and the smallest value on the interval: \begin{mbrow}[itemjoin=\enspace\ ]\item $2x^3-9x^2+12x$, $[0,3]$\item $x+\frac9x$, $[1,9]$\item $xe^{-x/2}$, $[0,6]$\item $|x^2-3x|$, $[-1,4]$\end{mbrow}
+\end{problem}
+\begin{problem}
+The refractive index of a glass is 1.5. (a) Light in air meets it at $40\dg$ to the perpendicular. At which angle does it go on? (b) Now the light comes from inside the glass at $30\dg$. At which angle does it leave? (c) For which angles inside the glass does the law have no solution? (Then all light is reflected. Glass fibers work this way.)
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. \begin{mbrow}[itemjoin=\enspace]\item If $f$ is differentiable and strictly increasing on $\mathbb R$, then $f'(x)>0$ for all $x$. \item A polynomial of degree 3 has exactly one inflection point. \item If $f'(x)\to0$ for $x\to\infty$, then $f(x)$ has a limit. \item The product of two convex functions is convex. \item If $f$ is differentiable on an interval, has only one critical point, and this is a local minimum, then it is the global minimum.\end{mbrow}
+\end{problem}
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
+\problemgroup{Use them}
+\begin{problem}
+On a toll road the limit is 130~km/h, and each ticket shows where and when you entered and left. \begin{mbrow}[itemjoin=\enspace]\item Driver A needs 1 hour and 50 minutes for 255~km. What does the ticket prove? \item What is the shortest time for this distance that proves nothing? \item Driver B drives 250~km in exactly 2 hours, but a camera at a rest stop shows the car parked for 12 of these minutes. Show that B was too fast.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\enspace]\item Show that $x\ge e\ln x$ for all $x>0$, with equality only at $x=e$. \item Which is larger, $e^\pi$ or $\pi^e$? Decide without a calculator. \item Put $x=\sqrt t$ in (a) to show that $\frac{\ln t}t\to0$ for $t\to\infty$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Make the table for $f(x)=\dfrac{x^2}{x-1}=x+1+\dfrac1{x-1}$ and sketch it with its asymptotes. For which numbers $k$ has $f(x)=k$ no solution?
+\end{problem}
+\begin{problem}
+The bell curve is $f(x)=e^{-\frac12\left(\frac{x-\mu}\sigma\right)^2}$ with $\sigma>0$. \begin{mbrow}[itemjoin=\enspace]\item Show that its inflection points are exactly at $\mu-\sigma$ and $\mu+\sigma$. \item How high is it there, compared with the top? \item The heights of the men in a town follow this curve with the top at 176~cm, and it is steepest at 169~cm. What is $\sigma$?\end{mbrow}
+\end{problem}
+\begin{problem}
+After a tablet the concentration of a drug in the blood is $c(t)=A\left(e^{-0.2t}-e^{-t}\right)$, with $t$ in hours and $A>0$. \begin{mbrow}[itemjoin=\enspace]\item When is it highest? \item When does it fall fastest? \item Show for $c(t)=A\left(e^{-pt}-e^{-qt}\right)$ with $0<p<q$ that the second time is always exactly twice the first.\end{mbrow}
+\end{problem}
+\begin{problem}
+A gas tank is a cylinder of radius $r$ and length $L$ with a half-ball at each end. Its volume $V$ is fixed. \begin{mbrow}[itemjoin=\enspace]\item Show that the surface is $S(r)=\frac43\pi r^2+\frac{2V}r$, and find the largest possible $r$. \item Which shape has the smallest surface, and where in the domain does it lie? \item Then why are tanks on trucks long?\end{mbrow}
+\end{problem}
+\begin{problem}
+Cars of length $\ell=5$~m drive at the speed $v$ (in m/s) with a safe distance: 1 second of reaction time plus the braking distance $\frac{v^2}{2a}$ with $a=6$~m/s$^2$. \begin{mbrow}[itemjoin=\enspace]\item Show that $N(v)=v\big/\bigl(\ell+v+\frac{v^2}{2a}\bigr)$ cars pass a point per second in one lane. \item At which speed is $N$ largest, and how many cars per hour is that? (Look at $\frac1N$.)\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A lifeguard stands 20~m from a straight waterline. A swimmer in trouble is 30~m from the line on the other side, and 50~m farther along the beach. The lifeguard runs at 7~m/s and swims at 1.8~m/s. \begin{mbrow}[itemjoin=\enspace]\item Find the best point to enter the water with \cmd{fminbnd}, and test the law of refraction there. \item How many seconds does this save compared with a straight line? And with running until the swimmer is straight ahead?\end{mbrow}
+\end{problem}
+\begin{problem}
+An app sells $q=Ap^{-3}$ copies a month at the price $p$. Each copy costs $c$ dollars in fees. \begin{mbrow}[itemjoin=\enspace]\item What is the elasticity? \item Show that the best price is $1.5c$. \item The fee rises by 1 dollar. By how much should the price rise? \item What goes wrong if the demand is $q=Ap^{-1/2}$?\end{mbrow}
+\end{problem}
+\begin{problem}
+Your way to work took 21, 22, 23, 24 and 60 minutes. Which one number $x$ fits best? \begin{mbrow}[itemjoin=\enspace]\item Show that the sum of the squares $S(x)=\sum(x-a_i)^2$ is smallest at the mean. \item The sum of the distances $W(x)=\sum|x-a_i|$ has corners. Find its slope between them and the place of its minimum. This number, with as many data on its left as on its right, is the \term{median}. \item What did the one bad day do to each of the two?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Plot $f(x)=3x^4-12.2x^3+0.3x^2+49.2x$ for $-2\le x\le3$. \begin{mbrow}[itemjoin=\enspace]\item How many hills and valleys do you see? \item Check that $f'(x)=12(x+1)(x-2)(x-2.05)$. How many are there really? \item How deep is the hidden valley, measured from the hill next to it? \item Does \cmd{valleys} find it with $n=1000$ on $[-2,3]$? And with $n=50$? Why?\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the error in each argument, and say what is true. \begin{mbrow}[itemjoin=\enspace]\item ``$\tan x$ has the derivative $1+\tan^2x>0$ everywhere, so $\tan\frac{3\pi}4>\tan\frac\pi4$.'' \item ``For the can, $A=2\pi r^2+2\pi rh$, so $A'=4\pi r+2\pi h$. This is 0 for $h=-2r$. A negative height is impossible, so there is no best can.'' (Repair it \emph{without} solving the constraint for $h$: treat $h$ as a function of $r$ and differentiate both equations.) \item ``The number of cases still rises, so the measures have no effect.''\end{mbrow}
+\end{problem}
+\begin{problem}
+A hiker's path has two valleys. \begin{mbrow}[itemjoin=\enspace]\item Explain why there must be a highest point between them. State and prove this for a continuous function with strict local minima at $a<b$. (Strict means $f(x)>f(a)$ for all $x\ne a$ near $a$.) \item In a landscape, must two lakes have a mountain top between them? What do they have there instead?\end{mbrow} (Volume~M6, Chapter~2.)
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Let $f$ be differentiable on $[a,b]$ (one-sided at the ends), and let $k$ lie strictly between $f'(a)$ and $f'(b)$. We don't assume that $f'$ is continuous. \begin{mbrow}[itemjoin=\enspace]\item Say $f'(a)<k<f'(b)$, and let $g(x)=f(x)-kx$. Show that the minimum of $g$ on $[a,b]$ is taken neither at $a$ nor at $b$. \item Conclude that $f'(c)=k$ for some $c$ in $(a,b)$. What do you change if $f'(a)>k>f'(b)$? \item Is there a function on $\mathbb R$ whose derivative is $-1$ for $x<0$ and $1$ for $x\ge0$?\end{mbrow}\index{derivative!takes all values between}
+\end{starproblem}
+\begin{starproblem}
+\begin{mbrow}[itemjoin=\enspace]\item Let $f$ have $n$ derivatives on an interval and $n+1$ different zeros there. Show that $f^{(n)}$ has at least one zero there. \item Let $f$ have a second derivative on $[a,b]$, let $\ell$ be the line through $(a,f(a))$ and $(b,f(b))$, and let $a<x_0<b$. Show that there is a $c$ in $(a,b)$ with $f(x_0)-\ell(x_0)=\frac12f''(c)(x_0-a)(x_0-b)$. (Look at $h(x)=f(x)-\ell(x)-k(x-a)(x-b)$ and choose $k$ so that $h(x_0)=0$.) \item A table lists $\sin x$ in steps of $1\dg$, and you join its values by straight lines. How large can the error be?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$, with values in $[a,b]$ and with $|f'(x)|\le q$ for a number $q<1$. \begin{mbrow}[itemjoin=\enspace]\item Show that there is a \emph{fixed point}\index{fixed point}, a number $p$ in $[a,b]$ with $f(p)=p$. \item Show that there is only one. \item Start with any $x_0$ in $[a,b]$ and let $x_{n+1}=f(x_n)$. Show that $|x_n-p|\le q^n|x_0-p|$, so $x_n\to p$. \item Press the cosine key of a calculator (in radians) again and again. Show that (c) applies to $\cos x$ on $[0,1]$. How many steps are enough for an error below $10^{-6}$ from every start in $[0,1]$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $f$ be convex on an interval $I$. Let $x_1,\ldots,x_n$ be in $I$, and let $w_1,\ldots,w_n\ge0$ with $w_1+\cdots+w_n=1$. \begin{mbrow}[itemjoin=\enspace]\item Prove $f(w_1x_1+\cdots+w_nx_n)\le w_1f(x_1)+\cdots+w_nf(x_n)$. (This is \emph{Jensen's inequality}\index{Jensen's inequality}. Use induction.) \item Deduce for positive $a_1,\ldots,a_n$ that $a_1^{w_1}a_2^{w_2}\cdots a_n^{w_n}\le w_1a_1+\cdots+w_na_n$. \item A fund grows by the factors 1.5, 0.7 and 1.1 in three years. Show without multiplying that its average yearly factor is at most 1.1. Then calculate it. \item Let $p,q>1$ with $\frac1p+\frac1q=1$. Deduce \emph{Young's inequality}\index{Young's inequality} $xy\le\frac{x^p}p+\frac{y^q}q$ for all $x,y\ge0$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+In a rainbow, a ray of sunlight enters a drop of water at the angle $\alpha$ to the perpendicular, is reflected once at the back and leaves. Inside, all angles are $\beta$ with $\sin\alpha=n\sin\beta$. \begin{mbrow}[itemjoin=\enspace]\item Each refraction turns the ray by $\alpha-\beta$ and the reflection by $\pi-2\beta$, all in the same sense, together $D(\alpha)=\pi+2\alpha-4\beta$. Show that $D'(\alpha)=0$ for $\cos^2\alpha=\frac{n^2-1}3$. \item Show that this is the minimum of $D$ on $\bigl[0,\frac\pi2\bigr]$. \item Calculate the angle $180\dg-D$ at which you see the light, for red ($n=1.331$) and for violet ($n=1.342$). Which color is on the outside? \item Rays arrive with all $\alpha$. Why do you see a bright arc just at the minimum of $D$?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems
