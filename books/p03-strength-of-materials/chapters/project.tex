@@ -1,0 +1,104 @@
+\chapter*{Project: Build a Bridge \mbox{and Break It}}
+\addcontentsline{toc}{chapter}{Project: Build a Bridge and Break It}
+\markboth{Project: build a bridge and break it}{}
+
+\begingroup\renewcommand{\Needspace}[1]{\par\penalty-50}\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}
+
+\textbf{What you will make.} A bridge of 60~cm span from craft sticks and wood glue, and then a broken bridge. Before you load it, you test single sticks and write down three things: which bar will fail, how it will fail, and at how many kilograms. Then you hang a bucket from the bridge and pour in water until it breaks. In the end you explain the gap between your number and the bucket. If you have no sticks, break our made-up bridge \cmd{simbridge}, which has 46 slightly different sticks and hidden faults. We tested every step with \cmd{simbridge}, but we did not build the wooden bridge. So take the building instructions as a plan, and expect to change details.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[x=0.0165cm,y=0.0165cm]
+\foreach\k in{0,...,5}{\coordinate(b\k)at({100*\k},0);\coordinate(t\k)at({100*\k+50},86.6);}\coordinate(b6)at(600,0);
+\foreach\k in{0,...,5}{\pgfmathtruncatemacro\n{\k+1}\draw[mbblue,line width=1.5pt](b\k)--(b\n);}
+\foreach\k in{0,...,4}{\pgfmathtruncatemacro\n{\k+1}\draw[black,line width=1.9pt](t\k)--(t\n);}
+\foreach\k in{0,...,5}{\pgfmathtruncatemacro\n{\k+1}\draw[black!50,line width=1.2pt](b\k)--(t\k)(t\k)--(b\n);}
+\foreach\k in{0,...,6}\filldraw[fill=white,line width=0.6pt](b\k)circle(2.2pt);\foreach\k in{0,...,5}\filldraw[fill=white,line width=0.6pt](t\k)circle(2.2pt);
+\foreach\k/\n in{0/1,1/2,2/3,3/4,4/5,5/6}\node[font=\scriptsize,mbblue,anchor=south,inner sep=2.5pt]at({100*\k+50},0){\n};
+\foreach\k/\n in{0/7,1/8,2/9,3/10,4/11}\node[font=\scriptsize,anchor=south,inner sep=3pt]at({100*\k+100},86.6){\n};
+\node[font=\scriptsize,anchor=east,inner sep=3pt]at(27,48){12};\node[font=\scriptsize,anchor=west,inner sep=3pt]at(573,48){23};
+\foreach\x in{0,600}\fill[black!20](\x-22,-7)rectangle(\x+22,-45);
+\draw[line width=0.8pt](300,-5)--(300,-42);\draw[body](272,-42)--(328,-42)--(320,-95)--(280,-95)--cycle;\node at(300,-68){$W$};
+\draw[dim](0,-120)--(600,-120);\node[anchor=north,inner sep=3pt]at(300,-120){6 panels of 100 mm};
+\draw[dim](655,0)--(655,86.6);\node[anchor=west,inner sep=3pt]at(655,43){86.6 mm};\draw[helper](608,0)--(665,0)(558,86.6)--(665,86.6);
+\end{scope}
+\begin{scope}[xshift=13.3cm,x=0.0165cm,y=0.0165cm]
+\draw[black!50,line width=1.2pt](0,0)--(0,86.6)(100,0)--(100,86.6);\draw[line width=1.5pt](-7,86.6)--(107,86.6)(-7,0)--(107,0);
+\draw[line width=0.8pt](50,0)--(50,-42);\draw[body](22,-42)--(78,-42)--(70,-95)--(30,-95)--cycle;
+\draw[dim](0,-120)--(100,-120);\node[anchor=north,inner sep=3pt]at(50,-120){100 mm};
+\end{scope}
+\end{tikzpicture}
+\caption*{One of the two trusses with the numbers of its bars (diagonals 12 to 23 from left to right), and the bridge seen from its end. Sticks across join the trusses at every joint, top and bottom.}
+\end{figure}
+
+\textbf{Tools.} MATLAB or Octave with \cmd{truss} (Volume~P2) and \cmd{column}. Work in the folder \cmd{project} and type \cmd{addpath ../labs} first. For the real bridge the parts below. \textbf{Chapters used.} 1 (average stress, scatter), 3 (proof test, safety factor), 4 (columns). From Volume~P2 the trusses. \textbf{Time.} About seven hours: one for Step 1, one for Step 2, half an hour for Step 3, two or three for building, one for breaking, one for the report. The glue needs a night.
+
+\textbf{The plan.} Two equal trusses stand side by side. All bars have the length 100~mm from joint to joint. The load $W$ hangs in the middle, from the bottom joints of both trusses. Our sticks are 114~mm long, 10~mm wide and 2~mm thick. If yours differ, measure them and use your own numbers everywhere.
+
+\section*{Step 1: the forces}
+
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt,series=brid]
+\item Write \cmd{N = bridge(W)}. It builds the 13 joints and 23 bars of one truss, puts half of $W$ on its middle bottom joint, and calls \cmd{truss}. Is the truss statically determinate?
+\item Check the bars 9 and 3 by hand with one cut each. Which bar is pressed most, and which is pulled most, as a multiple of $W$?
+\item The stick stands in the truss like this: its 10~mm lie in the plane of the truss and its 2~mm across. To which side can a pressed bar buckle? What do the sticks across have to do with it?
+\end{enumerate}
+
+\section*{Step 2: test your sticks}
+
+\textbf{Be careful.} From here on, you and everyone who watches wear eye protection. Sticks and glue joints break suddenly and throw splinters, and the bucket falls. Keep your face away from anything under load, and hands and feet out from under it.
+
+\textbf{Glue.} Glue two sticks end over end, 14~mm on each other, as in the bridge. Let them dry for a night under a clothespin. Hang the bucket from this pair, just above the floor, and fill it to 10~kg. Do this with six pairs. This is a proof test: if all of them hold, you know that such a joint bears at least 98~N. In Step~3 you will see whether that is enough. (Or call \cmd{simbridge('pull', k)} for $k=1$ to 6. It gives the pull in newtons that breaks the pair~$k$.)
+
+\textbf{Columns.} Press a stick upright on a scale, slowly, until it jumps to the side, then stop at once. Press with a small thick board or wear work gloves, because your hand drops when the stick gives way. Read the greatest value. Hold its ends in shallow notches, so that they can turn. A bathroom scale is good. If it doesn't show small loads, put a crate of 10~kg on it first and press on top of that. Test six sticks with a free length of 110~mm and six cut to 80~mm. (Or call \cmd{simbridge('press', L, k)}, which gives kilograms.)
+\begin{enumerate}[resume*=brid]
+\item Find the mean and the scatter for each length. Does the ratio of the two means fit Euler's $\frac1{L^2}$?
+\item Find $E$ and the bow of a stick with \cmd{column} and \cmd{fminsearch}, so that both means come out right. Take $Y=60$~MPa and $K=1$, and let the bow grow in proportion to the length. (Minimize the sum of the squares of the two relative errors. Give \cmd{fminsearch} two unknowns of similar size, such as $E$ in units of 10~GPa and the bow of a 100~mm stick in mm, and start at \cmd{[1 0.5]}. With $E$ in MPa it can get lost.) How much does $Y$ matter?
+\end{enumerate}
+
+\section*{Step 3: the prediction}
+
+Write this down with the date, before you build.
+\begin{enumerate}[resume*=brid]
+\item At which $W$, in kilograms, does the first pressed bar buckle? Treat each bar as a column of 100~mm with pins at its ends.
+\item At which $W$ would the first glued joint tear, and at which the first diagonal buckle?
+\item So name the bar that will fail and how. From the scatter of your sticks, give a lowest and a highest value for $W$.
+\end{enumerate}
+
+\section*{Step 4: build it}
+
+\textbf{Parts.} About 100 craft sticks (70 for the bridge, the others for tests), wood glue, clothespins, a bucket of 15~L, strong cord, a short stiff rod, two sturdy tables of the same height, a measuring jug, a funnel with 1~m of hose, and a phone on a stand.
+
+Draw one truss in full size on paper and cover it with baking paper. Glue the bars of the bottom and the top on one side and the diagonals on the other, 14~mm on each other at the joints. Press each joint with a clothespin. Build the second truss on the same drawing, so that both are equal. After a night stand them 100~mm apart and glue sticks across, one at each of the 13 pairs of joints. Then glue one diagonal stick into each square between the top bars, and do the same between the bottom bars. Without these, the whole top could swing to the side. Scrape loose glue off the joints above the supports, so that the bridge sits flat.
+
+Lay the rod across the two middle bottom joints, and hang the bucket from its center. If the bucket hangs off center, one truss carries more than the other.
+
+\section*{Step 5: break it}
+
+Use a cord so long that the bucket hangs 3~cm above a folded towel on the floor. Then it can't fall far. Stay an arm's length away and pour through the hose, so that your hand is never under the bridge. Keep cables and chargers away from the water. The bars 9 bow to the side, so put the phone above them, looking straight down, with a ruler in the picture at the same height. Film everything. A second phone at the side helps.
+\begin{enumerate}[resume*=brid]
+\item Weigh bucket, cord and rod. Then add water in steps of 0.25~kg (0.25~L), and write down the load each time. (With \cmd{simbridge} use a loop, \cmd{[state, bow] = simbridge('load', m)}, where \cmd{m} includes the bucket.) Stop at 15~kg, even if the bridge still holds, and let the water out through the hose.
+\item From half of your predicted load on, also find how far the two bars 9 bow to the side. Take it from the film, not with your face at the bridge. In Chapter~4, Problem~17, such numbers gave the load of a column \emph{before} it buckled. Stop and do this for each truss as soon as one bow has reached about 1.5~mm (9~kg in \cmd{simbridge}). Does it change your mind about the prediction? Write down the new one, and then go on.
+\item Which bar failed first? Look at the film frame by frame, because the other bars break a moment later.
+\end{enumerate}
+
+\textbf{Done when} your report names the bar that failed and how, compares the breaking load with the prediction from Step~3, and closes most of the gap with a second calculation (within about 15\%).
+
+\section*{Step 6: a report of one or two pages}
+
+Show your bridge, the table of stick tests, the forces, both predictions and the result, and answer these questions.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item \textbf{The second calculation.} Between the glued patches a bar is free only over $100-14=86$~mm, and the patches hold its ends a little. What does your prediction become with this length? Which value of $K$ in Section~4.6 would do the same?
+\item What pushes the breaking load the other way? Think of the bucket, of the weakest of the sticks, and of the fact that top bars and diagonals lie in different planes.
+\item Real bridges are designed with a safety factor. Which load would you allow on yours, if a person's safety hung on it, and why is the scatter of the sticks more important here than their mean?
+\item The sticks weigh about 1.4~g each. How many times its own weight did the bridge carry? Why is it unfair to compare this number with that of a real bridge? (If you make everything 100 times larger, how do weight and buckling load grow?)
+\end{enumerate}
+
+\section*{Going further: strengthen one bar}
+
+Build the bridge again, or repair it, and glue a second stick onto the bar that failed, in both trusses. Glue it over the full length, so that the two bend as one.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item By which factor does the Euler load of this bar grow? Which bar is the weakest now, and by which factor does the load of the \emph{bridge} grow? Predict it with the lesson of your report, and then test. The limit of 15~kg stays, so your real bridge may hold to the end. Then you know only that it bears more than 15~kg, and \cmd{simbridge} shows the rest. (The third input of \cmd{simbridge} takes the bars that you double, for example \cmd{simbridge('load', m, 9)}.)
+\item Which bars would you double next, one step at a time, if you want the most load per stick? Use \cmd{simbridge} for this. When does another way of failing take over?
+\end{itemize}
+If you like CAD, draw one joint in FreeCAD with all sticks in their true positions, and see how far the lines of force miss each other. (We haven't tested this part either.) Our files are in the folder \cmd{project}. Look at them when yours work.
+\endgroup

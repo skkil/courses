@@ -1,0 +1,432 @@
+\chapter{Stress, Strain and Torsion}
+
+\begin{opening}
+A solid rod and a tube have the same weight per meter. If you pull them, they are equally strong. Why is the tube so much better as soon as you twist them?
+\end{opening}
+
+\bigpicture
+
+A steel rod 30~mm thick and a steel tube with 50~mm outside and 40~mm inside have the same area of metal, 707~mm$^2$. Pull each with 100~kN, the weight of ten tonnes. Every square millimeter carries the same share, 141~N, in the rod and in the tube. Only the area counts. Now twist each with 500~N\,m, about what a strong car engine gives (Figure~\ref{fig:p31rod}). In the rod the stress reaches 94~N/mm$^2$, in the tube only 35, and the rod twists 4.6 times as far.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+% 1 mm = 0.05 cm; pull 141 MPa = 0.8 cm; shear 94.3 MPa = 0.90 cm
+\begin{scope}
+\draw[body](0,-0.75)rectangle(1.5,0.75);\foreach\y in{-0.6,-0.3,0,0.3,0.6}\draw[force,line width=0.9pt](1.5,\y)--(2.3,\y);
+\draw[helper](-0.15,0)--(1.4,0);\node at(1.0,-1.65){rod, pulled};
+\end{scope}
+\begin{scope}[xshift=3.7cm]
+\fill[black!6](0,-1.0)rectangle(1.5,1.0);
+\draw[body](0,1.0)rectangle(1.5,1.25)(0,-1.25)rectangle(1.5,-1.0);\draw[mbblue,line width=0.5pt](1.5,-1)--(1.5,1);
+\foreach\y in{-1.2,-1.05,1.05,1.2}\draw[force,line width=0.9pt](1.5,\y)--(2.3,\y);
+\draw[helper](-0.15,0)--(1.7,0);\node at(1.0,-1.65){tube, pulled};
+\end{scope}
+\begin{scope}[xshift=9.0cm]
+\draw[body](0,0)circle(0.75);
+\foreach\a in{0,90,180,270}{\draw[helper](0,0)--(\a:0.75);\foreach\r/\l in{0.25/0.30,0.5/0.60,0.75/0.90}\draw[-{Latex[length=1.6mm]},mbblue,line width=0.9pt](\a:\r)--++({\a+90}:\l);}
+\node at(0,-1.65){rod, twisted};
+\end{scope}
+\begin{scope}[xshift=12.8cm]
+\draw[body,even odd rule](0,0)circle(1.25)circle(1.0);
+\foreach\a in{0,45,...,315}{\foreach\r/\l in{1.0/0.263,1.25/0.329}\draw[-{Latex[length=1.2mm]},mbblue,line width=0.9pt](\a:\r)--++({\a+90}:\l);}
+\node at(0,-1.65){tube, twisted};
+\end{scope}
+\end{tikzpicture}
+\caption{The force on each bit of a cut through the rod and through the tube. Arrows of the two pulled bars have the same scale, and so do those of the two twisted ones.}\label{fig:p31rod}
+\end{figure}
+
+You can see the reason in the way the bars deform. A pull stretches all fibers alike. A twist turns each section a little against the next one, so the metal at the surface is moved a lot and the metal on the axis not at all. The core of the rod carries almost nothing, and what it carries has a short lever arm. A tube has all its metal where the twist can use it.
+
+This argument has five steps: how the body deforms, which strain that means, which stress the material answers with, which load these stresses balance, and what that says about strength and stiffness. Beams, vessels and columns take the same steps with other shapes.
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Stress}
+
+\keyidea{Stress is force per area on a cut. The part at right angles to the cut is $\sigma$, the part along the cut is $\tau$. A metal yields at about the same stress in a small and in a large piece.}
+
+\begin{definition}{Normal stress and shear stress}\label{def:p31stress}\index{stress}
+Cut a body. On a small piece $\Delta A$ of the cut the other side acts with a force $\Delta\vc F$. Divide its part at right angles to the cut by $\Delta A$ and let $\Delta A\to0$: this is the \term{normal stress} $\sigma$, positive for a pull. The part along the cut gives the \term{shear stress} $\tau$. The unit is 1~Pa $=$ 1~N/m$^2$, and 1~MPa $=$ 1~N/mm$^2$.
+\end{definition}
+
+With newtons and millimeters, stresses come out in MPa, and this is how you calculate by hand. If a bar is pulled along the line through the centroids of its sections, all fibers stretch alike and $\sigma=\frac FA$ on the whole cut. This fails close to the ends, where the load enters. About one width of the bar farther in, you no longer notice how the bar is held (\term{Saint-Venant's principle}).
+
+\begin{minipage}[c]{90mm}\setlength{\parskip}{0.6em}
+\textbf{A fork and a pin.}\index{pin!shear stress in}\index{double shear} A steel bar of 20~mm diameter pulls with 50~kN on a fork. In the bar $\sigma=\frac{50{,}000}{\pi\cdot10^2}=159$~MPa. The pin would have to be cut at \emph{two} places before the bar comes free, so each cut carries 25~kN. If you allow an average of $\tau=100$~MPa, the pin needs 250~mm$^2$, so a diameter of 17.8~mm. The true shear stress is up to a third higher in the middle of the pin (Chapter~2), but the allowed values come from tests that use the same average.
+\end{minipage}\hfill\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}[fig,scale=0.93]
+\draw[body](-0.4,-0.36)rectangle(2.1,0.36);
+\draw[body,fill=black!10,draw=black!60](-2.0,0.40)rectangle(0.55,0.72)(-2.0,-0.72)rectangle(0.55,-0.40)(-2.0,-0.72)rectangle(-1.6,0.72);
+\draw[line width=0.8pt,fill=mbmid](-0.12,-0.95)rectangle(0.28,0.95);
+\draw[line width=1pt,densely dashed](-0.45,0.38)--(0.7,0.38)(-0.45,-0.38)--(0.7,-0.38);
+\draw[force](2.1,0)--(3.15,0);\node[anchor=south]at(2.68,0.08){50 kN};\draw[force](-2.0,0)--(-3.05,0);\node[anchor=south]at(-2.58,0.08){50 kN};
+\node[anchor=west]at(0.3,0.95){pin, cut twice};
+\end{tikzpicture}
+\end{minipage}
+
+The allowed stress is the strength from a test, divided by a \term{safety factor} for all that you don't know well enough: loads, material, model. If the bar yields at 250~MPa, its factor is $\frac{250}{159}=1.6$.
+
+\begin{minipage}[c]{112mm}
+\begin{property}{Equal shear on crossing faces}\label{prop:p31cross}\index{shear stress!on crossing faces}
+If a shear stress $\tau$ acts on a face, then the same $\tau$ acts on the face at right angles to it. Both point toward their common edge, or both away from it.
+\end{property}
+\end{minipage}\hfill\begin{minipage}[c]{38mm}\centering
+\begin{tikzpicture}[fig]
+\draw[body](-0.55,-0.55)rectangle(0.55,0.55);
+\draw[force,line width=1pt](0.68,-0.45)--(0.68,0.5);\draw[force,line width=1pt](-0.68,0.45)--(-0.68,-0.5);
+\draw[force,line width=1pt](-0.45,0.68)--(0.5,0.68);\draw[force,line width=1pt](0.45,-0.68)--(-0.5,-0.68);
+\node[anchor=west]at(0.72,0){$\tau$};\node[anchor=south]at(0,0.7){$\tau$};
+\end{tikzpicture}
+\end{minipage}
+\begin{proof}[Proof]
+Take a tiny cube with the edge $a$. The forces $\tau a^2$ on its left and right faces form a couple $\tau a^3$. Only shear on the top and the bottom can balance it, with the same $\tau$. (The weight of the cube has a moment with $a^4$, which vanishes in the limit.)
+\end{proof}
+
+So a twisted dowel has shear stress along its length too, and there wood splits.
+
+\quickq{A punch presses a round hole of 20~mm diameter into sheet steel 3~mm thick. The steel gives way at a shear stress of 300~MPa. Which force does the punch need?}
+
+\section{Strain and the tensile test}
+
+\keyidea{Strain is stretch per length. A tensile test draws stress against strain, and a few numbers from this curve describe a metal: how stiff it is, when it stays bent, when it breaks.}
+
+\begin{definition}{Normal strain and shear strain}\label{def:p31strain}\index{strain}
+A short line of the length $l$ in a body becomes longer by $\Delta l$. Its \term{normal strain} is $\varepsilon=\frac{\Delta l}l$. Two lines at right angles are no longer at right angles after the load. The change of the angle, in radians, is the \term{shear strain} $\gamma$. Both are pure numbers.
+\end{definition}
+
+In a \term{tensile test} a machine slowly stretches a bar. Figure~\ref{fig:p31test} shows the force, divided by the area \emph{before} the test, against the strain.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=8.1cm,height=4.6cm,xmin=0,xmax=30.5,ymin=0,ymax=520,xtick={5,10,...,25},ytick={100,200,...,500},xlabel={$\varepsilon$ (\%)},ylabel={$\sigma$ (MPa)}]
+\addplot[main,line width=1.2pt]coordinates{(0,0)(0.125,250)(1.6,250)};
+\addplot[main,line width=1.2pt,domain=1.6:18,samples=60]{400-150*((18-x)/16.4)^2.6};
+\addplot[main,line width=1.2pt,domain=18:27,samples=40]{400-100*((x-18)/9)^2};
+\node[mbblue]at(axis cs:27,300){$\times$};
+\addplot[helper,domain=1.6:18,samples=50]{(400-150*((18-x)/16.4)^2.6)*(1+x/100)};
+\addplot[black,line width=0.7pt]coordinates{(10,376.8)(9.81,0)};
+\node[font=\scriptsize,anchor=west]at(axis cs:0.6,215){$Y=250$};
+\node[font=\scriptsize,anchor=south]at(axis cs:20.2,400){$\sigma_u=400$};
+\node[font=\scriptsize,anchor=south east]at(axis cs:17,455){true stress};
+\node[font=\scriptsize,anchor=west,align=left]at(axis cs:10.0,130){unloading};
+\node[font=\scriptsize,anchor=north,align=center]at(axis cs:22.6,365){neck};
+\end{axis}
+\begin{axis}[xshift=8.4cm,mbaxis,axis x line=bottom,axis y line=left,width=6.5cm,height=4.6cm,xmin=0,xmax=1.12,ymin=0,ymax=345,xtick={0.2,0.4,...,1},ytick={100,200,300},xlabel={$\varepsilon$ (\%)},ylabel={$\sigma$ (MPa)}]
+\addplot[main,line width=1.2pt,domain=0:273.5,samples=140,variable=\t]({100*(t/69000+0.002*(t/255)^28.7)},{t});
+\addplot[helper]coordinates{(0.2,0)(0.6246,293)};
+\node[dot]at(axis cs:0.5696,255){};
+\node[font=\scriptsize,anchor=north west]at(axis cs:0.585,250){$Y=255$};
+\node[font=\scriptsize,anchor=west]at(axis cs:0.385,85){offset 0.2\%};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: structural steel. Right: the first percent for an aluminum alloy. Both curves are drawn from the numbers of Table~\ref{tab:p31mat}, not measured.}\label{fig:p31test}
+\end{figure}
+
+First the curve is a straight line with the slope $E$, \term{Young's modulus}. In this \term{elastic} range the bar goes back to its old length when the load is gone. At the \term{yield stress} $Y$ the atomic layers of steel begin to slip (Volume~P18, Chapter~2), and it gets longer under a constant stress. Then it hardens. If you unload now, it goes back on a line parallel to the first one, and the rest of the strain stays. For metals without a clear bend, $Y$ is the stress that leaves a strain of 0.2\%.
+
+At the top, the \term{ultimate stress} $\sigma_u$, the bar begins to form a neck, where it breaks in the end. The curve only seems to fall because we divide by the old area. Slipping doesn't change the volume, so before the neck the area is $\frac A{1+\varepsilon}$, and the \term{true stress} is $\sigma(1+\varepsilon)$. A material that can stretch by many percent is \term{ductile}. Glass, concrete and cast iron are \term{brittle}. They break near the end of the straight line, almost without warning. Table~\ref{tab:p31mat} has typical numbers, rounded from several tables. Such tables differ by 5 to 15\% for the metals and by much more for the other materials, so we had to choose. A real design needs the data of the maker.
+
+\quickq{You stretch the aluminum of Figure~\ref{fig:p31test} until the strain is 1.0\%. The stress is then 265~MPa. Which strain is left when you take the load off?}
+
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+& density & $E$ & $G$ & $\nu$ & $\alpha$ & $Y$ & $\sigma_u$\\
+& (kg/m$^3$) & (GPa) & (GPa) & & ($10^{-6}$/K) & (MPa) & (MPa)\\\midrule
+structural steel & 7{,}850 & 200 & 77 & 0.30 & 12 & 250 & 400\\
+strong steel, heat treated & 7{,}850 & 205 & 80 & 0.29 & 12 & 1{,}240 & 1{,}550\\
+aluminum alloy 6061-T6 & 2{,}700 & 69 & 26 & 0.33 & 24 & 255 & 290\\
+concrete & 2{,}400 & 30 & 13 & 0.2 & 11 & & 3 (pressed 30)\\
+window glass & 2{,}500 & 65 & 26 & 0.23 & 9 & & 35\\
+softwood, along the grain & 420 & 11 & 0.8 & & 4 & & 50\\
+compact bone & 2{,}000 & 14 & 3.5 & & & & 100\\
+nylon & 1{,}100 & 3 & 1 & 0.4 & 100 & 40 & 55\\\bottomrule
+\end{tabular}
+\caption{Typical values, rounded. $G$, $\nu$ and $\alpha$ follow in the next two sections. An empty place means that there is no clear yielding, or that we give no value.}\label{tab:p31mat}
+\end{table}
+
+\section{Hooke's law and the stretch of a bar}
+
+\keyidea{Below yielding, strain grows in proportion to stress. A bar is a spring with $k=EA/L$.}
+
+\begin{law}{Hooke's law for a material}\label{law:p31hooke}\index{Hooke's law!for a material}
+In the straight part of the curve, a pull or push along one direction gives
+\[\varepsilon=\frac\sigma E\ \text{ along the load},\qquad\varepsilon_\perp=-\nu\,\frac\sigma E\ \text{ across it},\]
+and a shear stress gives $\gamma=\frac\tau G$. \term{Poisson's ratio} $\nu$ and the \term{shear modulus} $G$ belong to the material, like $E$.
+\end{law}
+
+The law holds well for metals and glass up to yielding or breaking, roughly for concrete and wood, and for plastics only under short loads. If a material is the same in all directions (wood isn't), $G=\frac E{2(1+\nu)}$ (Chapter~3).
+
+\begin{theorem}{Stretch of a bar}\label{thm:p31bar}\index{bar!stretch of}
+A straight slender bar has the area $A(x)$, which changes only slowly, and the normal force $N(x)$. In the elastic range it becomes longer by
+\[\Delta L=\int_0^L\frac{N}{EA}\,dx,\qquad\text{and by}\quad\Delta L=\frac{FL}{EA}\quad\text{if $N=F$, $E$ and $A$ are constant.}\]
+\end{theorem}
+\begin{proof}[Proof]
+On each cut $\sigma=\frac NA$. So the slice $dx$ gets longer by $\varepsilon\,dx=\frac N{EA}\,dx$. Add up the slices.
+\end{proof}
+
+\textbf{A rope in a mine.} A cage of 5{,}000~kg hangs in a shaft on 1{,}000~m of steel rope with 400~mm$^2$ of metal. The rope itself weighs 3.14~kg per meter. At the height $x$ above the cage $N=mg+\rho gA\,x$, so
+\[\Delta L=\frac{mgL}{EA}+\frac{\rho gL^2}{2E}=0.613+0.193=0.81\text{ m}.\]
+The second part doesn't contain $A$: a thicker rope stretches just as far under its own weight. Now 1{,}000~kg of ore are loaded. The cage sinks by another 12~cm. The greatest stress, at the top, was 200~MPa before the ore. (That is for solid steel. The strands of a rope settle: tests gave $E\approx90$~GPa, so it stretches twice as far.)
+
+\quickq{A wire of 2~mm and a rod of 20~mm diameter, of the same steel and the same length, each carry 500~N. Which one is in danger? How many times as far does it stretch as the other?}
+
+\section{Heat, and bars that share a load}
+
+\keyidea{A bar that is free to grow feels no stress from heat. If something stops it, stress comes, and the geometry gives the equation that the balance of forces lacks.}
+
+Warming by $\Delta T$ adds the strain $\alpha\,\Delta T$, with the \term{coefficient of thermal expansion} $\alpha$:\index{thermal strain}
+\begin{equation}\label{eq:p31heat}
+\varepsilon=\frac\sigma E+\alpha\,\Delta T.
+\end{equation}
+If the ends can't move, $\varepsilon=0$, so $\sigma=-E\alpha\,\Delta T$. For steel this is 2.4~MPa per kelvin. A rail that is welded without gaps and gets 50~K warmer is pressed with 120~MPa, whatever its length and its thickness. The force, $120\text{ MPa}\cdot A$, does grow with the area.\index{rail!heated}
+
+\begin{method}{Bars that are statically indeterminate}\label{met:p31indet}\index{statically indeterminate!bars}
+(1) \emph{Balance}: write the equations of equilibrium. (2) \emph{Geometry}: say how the stretches are tied together, as equal, zero in sum, or equal to a gap. (3) \emph{Material}: replace each stretch by $\Delta L=\frac{NL}{EA}+\alpha\,\Delta T\,L$, with $N$ positive for a pull, and solve.
+\end{method}
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+\textbf{A bolt in an engine.}\index{bolt!heated} A steel bolt with 113~mm$^2$ holds an aluminum sleeve with 300~mm$^2$. At first the nut just touches. Then both get 60~K warmer. The aluminum wants to grow twice as much. \emph{Balance}: the bolt is pulled with $N$, and the sleeve is pressed with the same force. \emph{Geometry}: both keep equal lengths, so equal strains. \emph{Material}:
+\[\frac N{E_sA_s}+\alpha_s\Delta T=-\frac N{E_aA_a}+\alpha_a\Delta T.\]
+\end{minipage}\hfill\begin{minipage}[c]{50mm}\centering
+\begin{tikzpicture}[fig]
+\draw[body,draw=black!60,fill=black!10](0,0.24)rectangle(2.8,0.62)(0,-0.62)rectangle(2.8,-0.24);
+\draw[body,fill=mbmid](-0.35,-0.17)rectangle(3.3,0.17);
+\draw[body,fill=mbmid](-0.35,-0.5)rectangle(0,0.5)(2.8,-0.5)rectangle(3.12,0.5);
+\node[anchor=south]at(1.4,0.62){aluminum sleeve};\node[anchor=north]at(1.4,-0.62){steel bolt inside};
+\draw[force,line width=1pt](1.4,0)--(2.1,0);\draw[force,line width=1pt](1.4,0)--(0.7,0);
+\end{tikzpicture}
+\end{minipage}
+\[N=\frac{(\alpha_a-\alpha_s)\,\Delta T}{\frac1{E_sA_s}+\frac1{E_aA_a}}=\frac{12\cdot10^{-6}\cdot60}{\frac1{22.6\cdot10^6\text{ N}}+\frac1{20.7\cdot10^6\text{ N}}}=7{,}780\text{ N}.\]
+So the bolt has 69~MPa and the sleeve $-26$~MPa. Again the length cancels. Two bars side by side that must stretch alike share $F$ in the ratio of their stiffnesses $\frac{EA}L$: the stiffer one carries more.
+
+\quickq{A concrete column has steel bars along its length that fill 2\% of its section. A load presses on its flat top. Which share does the steel carry, and how do the two stresses compare?}
+
+\section{Holes and notches}
+
+\keyidea{Beside a hole or a sharp corner the stress is several times the average. A brittle part breaks there. A ductile one under a steady load yields a little there and holds.}
+
+\begin{minipage}[c]{101mm}\setlength{\parskip}{0.6em}
+The \term[stress concentration]{stress concentration factor} $K$ is the greatest stress divided by a nominal one. It is 3 at a small round hole in a wide plate that is pulled (Volume~P50, Chapter~1). One diameter away from the edge the stress is almost normal again. In a strip of the width $w$ with a hole of the diameter $d$ in the middle,
+\[K\approx2+\Bigl(1-\frac dw\Bigr)^3\]
+is right within about 2\% up to $d=0.7w$. Here the nominal stress is $F$ divided by the metal that is \emph{left}, $(w-d)\,t$.
+\end{minipage}\hfill\begin{minipage}[c]{50mm}\centering
+\begin{tikzpicture}[fig]
+% hole radius 0.45, plate half-width 2.0, far stress = 0.4 cm ; Kirsch: s/2*(2+u^2+3u^4)
+\fill[mbtint](-1.9,0)rectangle(1.9,-1.35);\draw[mbblue,line width=0.8pt](-1.9,0)--(-1.9,-1.35)(1.9,0)--(1.9,-1.35);
+\fill[white](-0.45,0.01)arc[start angle=180,end angle=360,radius=0.45]--cycle;\draw[mbblue,line width=0.8pt](-0.45,0)arc[start angle=180,end angle=360,radius=0.45];
+\draw[mbblue,line width=0.8pt](-1.9,0)--(-0.45,0)(0.45,0)--(1.9,0);
+\foreach\x in{0.47,0.62,0.8,1.0,1.25,1.55,1.85}{\pgfmathsetmacro{\u}{0.45/\x}\pgfmathsetmacro{\h}{0.2*(2+\u*\u+3*\u^4)}
+ \draw[-{Latex[length=1.5mm]},mbblue,line width=0.9pt](\x,0)--(\x,\h);\draw[-{Latex[length=1.5mm]},mbblue,line width=0.9pt](-\x,0)--(-\x,\h);}
+\draw[helper,domain=0.45:1.9,samples=50]plot(\x,{0.2*(2+(0.45/\x)^2+3*(0.45/\x)^4)});
+\draw[helper,domain=0.45:1.9,samples=50]plot(-\x,{0.2*(2+(0.45/\x)^2+3*(0.45/\x)^4)});
+\node[anchor=west]at(0.55,1.12){$3\,\sigma$};\node[anchor=south]at(1.65,0.45){$\sigma$};
+\foreach\x in{-1.6,-0.8,0,0.8,1.6}\draw[-{Latex[length=1.5mm]},mbblue,line width=0.9pt](\x,-1.4)--(\x,-1.8);
+\end{tikzpicture}
+
+{\small Stress on the cut beside a small hole in a wide plate.}
+\end{minipage}
+
+\textbf{A strip with a bolt hole.} A steel strip of $60\times5$~mm with an empty hole of 12~mm is pulled with 20~kN. On the 240~mm$^2$ beside the hole the average is 83~MPa, and $K=2.51$, so the peak is 209~MPa, just below yielding. With 30~kN the edge of the hole yields. But the yielded metal keeps its 250~MPa, and its neighbors take more. The strip breaks only when the whole section has reached about 400~MPa, near 96~kN. Glass and cast iron can't do this. Loads that come back a million times also break ductile metal at such a place (\term{fatigue}, Volume~P18, Chapter~6). So give inner corners a generous radius.
+
+\quickq{A thin plate of plastic has a crack that grows from its edge. Someone drills a small round hole at the tip of the crack. Why does this help?}
+
+\section{Torsion}
+
+\keyidea{In a round shaft shear strain and shear stress grow evenly with the distance from the axis. The polar second moment $J$ tells you how well the section uses its metal.}
+
+\begin{theorem}{Torsion of round shafts}\label{thm:p31tors}\index{torsion formula}\index{angle of twist}
+A straight elastic shaft has round sections, solid or hollow, with $J=\int r^2\,dA=\frac\pi{32}(D^4-d^4)$, outside diameter $D$, inside $d$. If the torque in it is $T$, the shear stress at the distance $r$ from the axis and the \term{angle of twist} between its ends (in radians) are
+\[\tau=\frac{Tr}J,\qquad\phi=\int_0^L\frac T{GJ}\,dx\quad\Bigl(=\frac{TL}{GJ}\text{ if all is constant}\Bigr).\]
+\end{theorem}
+
+\begin{minipage}[c]{90mm}\setlength{\parskip}{0.5em}
+\emph{Proof.}\enspace Away from the ends all sections deform alike. Could they bulge? Turn the shaft end for end. The load looks the same as before, but a bulge to the right would now be one to the left. So sections stay flat, and by the same argument radii stay straight. Each section turns as a whole, by $\phi(x)$. On a slice $dx$ a line parallel to the axis, at the distance $r$ from it, has its ends shifted by $r\,d\phi$, so
+\[\gamma=r\,\frac{d\phi}{dx}\qquad\text{and}\qquad\tau=G\gamma=Gr\,\frac{d\phi}{dx}.\]
+\end{minipage}\hfill\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}[fig]
+\fill[mbtint](0,-0.95)rectangle(4.2,0.95);\draw[mbblue,line width=0.8pt](0,0.95)--(4.2,0.95)(0,-0.95)--(4.2,-0.95);
+\draw[mbblue,line width=0.8pt](0,0.95)arc[start angle=90,end angle=270,x radius=0.42,y radius=0.95];
+\draw[body](4.2,0)ellipse[x radius=0.42,y radius=0.95];
+\draw[helper](-0.42,0)--(3.78,0);
+\draw[main](-0.42,0)--(3.87,-0.59);
+\draw[helper](4.2,0)--(3.78,0);\draw[main,line width=0.8pt](4.2,0)--(3.87,-0.59);
+\node[anchor=north,inner sep=1.5pt]at(1.95,-0.35){$\gamma$};\draw[line width=0.5pt](1.45,0)arc[start angle=0,end angle=-7.9,radius=1.87];
+\draw[dim](0,-1.15)--(4.2,-1.15);\node[anchor=north]at(2.1,-1.15){$L$};
+\draw[maparrow](4.75,-0.62)arc[start angle=-60,end angle=60,x radius=0.35,y radius=0.75];\node[anchor=west]at(4.95,0){$T$};
+\node[anchor=east,inner sep=1pt]at(3.74,0.2){$\phi$};\draw[line width=0.4pt](3.76,0.14)--(3.93,-0.1);\draw[line width=0.5pt](4.2,0)--(4.41,0.82);\node[anchor=east,inner sep=1.5pt]at(4.28,0.5){$r$};
+\end{tikzpicture}
+
+{\small A straight line on the surface becomes a screw line.}
+\end{minipage}
+
+The stresses must balance the torque: $T=\int r\,\tau\,dA=G\,\frac{d\phi}{dx}\int r^2\,dA=GJ\,\frac{d\phi}{dx}$. This gives $\frac{d\phi}{dx}$, and with it $\tau$ and $\phi$.\hfill\qedsymbol
+
+(Volume~P2 wrote $I_p$ for $J$.) The tube of the opening has $J=3.62\cdot10^5$~mm$^4$, the rod $0.80\cdot10^5$. The greatest stress, at the surface, is $\frac{16T}{\pi D^3}$ in a solid shaft. A shaft is also a spring: $T=\frac{GJ}L\,\phi$. Under 500~N\,m each meter of the rod twists by $4.7\dg$, each meter of the tube by $1.0\dg$.
+
+The proof needs a round section. A square or flat bar doesn't keep its sections flat when you twist it (\term{warping}, Volume~P52, Chapter~2). It is softer than the formula with $J=\int r^2\,dA$ says.
+
+\begin{mistake}
+Putting $\phi$ or $\gamma$ into these formulas in degrees. They hold for radians.
+\end{mistake}
+
+\quickq{You double the diameter of a solid shaft and keep the torque. By which factors do the greatest stress and the twist per meter fall?}
+
+\section{Shafts that carry power}
+
+\keyidea{A shaft that turns with $\omega$ carries the power $P=T\omega$. So fast shafts can be thin. Size a shaft for stress and for twist, and take the larger diameter.}
+
+Take a motor of 75~kW at 1{,}500 turns a minute. Here $\omega=157$~s$^{-1}$, so $T=\frac P\omega=477$~N\,m.\index{shaft!sizing}\index{power!of a shaft} Allow $\tau=60$~MPa. A tube with the bore ratio $k=\frac dD$ has $J=\frac\pi{32}D^4(1-k^4)$, so
+\[D=\sqrt[3]{\frac{16\,T}{\pi\,\tau\,(1-k^4)}}\quad\text{for the stress},\qquad D=\sqrt[4]{\frac{32\,T}{\pi\,G\,\phi'\,(1-k^4)}}\quad\text{for the twist $\phi'$ per meter.}\]
+A solid shaft needs 34.3~mm. With $k=0.8$ it is 40.9~mm, and this tube has only 51\% of the metal. But the solid one twists by $2.6\dg$ per meter. If you allow $1\dg$, it needs 43.6~mm, and the stress is far below its limit. In long, slender shafts the twist usually decides, and then a stronger steel doesn't help, because all steels have nearly the same $G$.
+
+\textbf{Shafts with one support too many}\index{statically indeterminate!shafts} follow Method~\ref{met:p31indet}, with angles in place of stretches. If a sleeve is glued around a core, both twist alike, and they share $T$ in the ratio of their $GJ$. If a shaft is held at both ends and a torque $T$ acts at the distance $a$ from the left end and $b$ from the right one, then $T_A+T_B=T$ and $\frac{T_Aa}{GJ}=\frac{T_Bb}{GJ}$, so $T_A=\frac{Tb}{a+b}$. The nearer end takes more.
+
+\quickq{A gearbox makes a shaft turn 40 times as slowly. The power stays the same. How many times as thick must the slow shaft be for the same stress?}
+
+\section{Thin closed tubes}
+
+\keyidea{In a thin closed tube of any shape, $\tau$ times wall thickness is the same all the way around. The area inside the wall decides how much torque the tube carries.}
+
+\begin{theorem}{Thin closed tubes}\label{thm:p31tube}\index{tube!thin closed}\index{torsion!of thin closed tubes}
+A closed tube has a wall whose thickness $t$ is small against the size of the section and may change along the wall. $A_m$ is the area inside the middle line of the wall. Under a torque $T$ the \term{shear flow} $q=\tau t$ is constant along the wall, and
+\[\tau=\frac T{2A_m\,t},\qquad\phi=\frac{TL}{4A_m^2G}\oint\frac{ds}t.\]
+\end{theorem}
+
+\begin{minipage}[c]{104mm}\setlength{\parskip}{0.5em}
+\begin{proof}[Proof]
+Cut a piece out of the wall with two cuts along the tube, of the length $dx$. On them acts the same $\tau$ as in the section beside them (Property~\ref{prop:p31cross}). No other force acts along the tube, so $\tau_1t_1\,dx=\tau_2t_2\,dx$, and $q$ is constant.
+
+The force $q\,ds$ on a piece of the wall has the moment $h\,q\,ds$ about a point $O$ inside, and $\frac12h\,ds$ is the area of the triangle from $O$ to $ds$. The sum of the triangles is $A_m$, so $T=2A_mq$.
+
+For the twist use energy. As $\tau$ grows from 0, it does the work $\frac12\tau\gamma=\frac{\tau^2}{2G}$ in each unit of volume. The torque does $\frac12T\phi$. So $\frac12T\phi=L\oint\frac{q^2}{2Gt^2}\,t\,ds$, and $q=\frac T{2A_m}$ gives $\phi$.
+\end{proof}
+\end{minipage}\hfill\begin{minipage}[c]{47mm}\centering
+\begin{tikzpicture}[fig]
+\draw[mbblue,line width=4.4pt,fill=mbtint](0,0)..controls(0.2,1.5)and(2.2,1.8)..(3.0,1.0)..controls(3.8,0.1)and(2.6,-0.9)..(1.4,-0.8)..controls(0.4,-0.75)and(-0.1,-0.6)..(0,0);
+\draw[mbmid,line width=3.2pt](0,0)..controls(0.2,1.5)and(2.2,1.8)..(3.0,1.0)..controls(3.8,0.1)and(2.6,-0.9)..(1.4,-0.8)..controls(0.4,-0.75)and(-0.1,-0.6)..(0,0);
+\coordinate(O)at(1.35,0.25);\fill(O)circle(1.3pt);\node[anchor=north east,inner sep=1.5pt]at(O){$O$};
+\draw[line width=0.5pt](O)--(2.55,1.34)(O)--(3.0,1.0);\draw[helper](O)--(2.31,1.52)(2.55,1.34)--(2.12,1.665);
+\draw[force,line width=1pt](3.25,0.98)--(2.6,1.52);\node[anchor=south west,inner sep=1pt]at(2.95,1.3){$q\,ds$};
+\node[anchor=east]at(1.85,1.05){$h$};\node at(1.7,-0.4){$A_m$};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{The arm of a robot} is an aluminum box of $60\times40$~mm with walls of 2~mm. The middle line encloses $58\cdot38=2{,}204$~mm$^2$ and is 192~mm long. A torque of 300~N\,m gives $\tau=34$~MPa and a twist of $3.3\dg$ per meter. If you need it stiffer, enlarge the section: $A_m$ counts squared, the thickness only once.
+
+Why closed? Saw a slit along the tube of the opening. Now $\tau$ must turn around within the wall, up on one side and down on the other, with a lever arm of a few millimeters. The torsion stiffness falls to about $\frac1{60}$, and the stress grows about 12 times (Volume~P50, Chapter~4). So a bicycle frame is made of closed tubes, and a car body becomes stiffer when its open channels are closed with a welded sheet.
+
+\quickq{One wall of a closed box is made twice as thick as the other three. Where is the shear stress greatest under a torque? Where would you drill a small hole, if you must?}
+
+\projectstep{Test a few sticks of the bridge in tension, each with the same grip. Write down $\frac FA$ for each. The scatter matters as much as the mean.}
+
+\lab{Stretch a line, then size a shaft}{}
+
+Hang weights on 2~m of nylon fishing line and read off how far the end goes down. The file \cmd{ch01\_line.txt} has made-up readings for a line of 0.50~mm: the mass, the stretch while loading for the first time, and while loading again. The script fits a line to each loading. Then it sizes the shaft of Section~1.7 for 60~MPa and $1.5\dg$ per meter.
+
+\labcode{labs/ch01_line.m}
+\labout{labs/out/ch01_line.txt}
+
+The first loading also straightens the long molecules, and part of that stretch stays. The second modulus is the one that you can repeat. In both shafts the twist decides.
+
+\begin{keepbox}{A shaft for any power}
+\cmd{[D, m, tau, twist] = shaft(P, rpm, tmax, twmax, k, G, rho)} gives the outside diameter, the mass per meter, the greatest stress and the twist in degrees per meter. \cmd{k} is the bore ratio, 0 for a solid shaft. The file sizes for stress and for twist and takes the larger diameter.
+\end{keepbox}
+
+\textbf{Now you.} (a)~Measure your own line, with at most 1~kg. Wear glasses, let the weight hang a hand's breadth above a cushion, and wait a minute before each reading. Reading errors of 0.5~mm are normal. Is your second modulus within 0.2~GPa when you repeat it? (b)~Plot the mass per meter against the bore ratio from 0 to 0.95. Which limit governs where? What stops you from going to 0.99? (If you have FreeCAD, draw the tube with $D$ and $k$ as parameters, and compare the mass.) (c)~\cmd{bars.m} solves chains and bundles of bars with loads, gaps and heat. Read \cmd{help bars}, and check the bolt of Section~1.4 with it.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.12}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Bar & $\sigma=\frac NA$, $\ \Delta L=\frac{NL}{EA}+\alpha\,\Delta T\,L$ & away from the ends\\
+Material & $\varepsilon=\frac\sigma E+\alpha\,\Delta T$, $\ \varepsilon_\perp=-\nu\frac\sigma E$, $\ \gamma=\frac\tau G$ & below yielding\\
+Too many bars & balance, geometry, material & stiffness $\frac{EA}L$ shares the load\\
+Hole in a strip & $K=2+(1-\frac dw)^3$ on the net section & elastic\\
+Round shaft & $\tau=\frac{Tr}J$, $\ \phi=\frac{TL}{GJ}$, $\ J=\frac\pi{32}(D^4-d^4)$, $\ P=T\omega$ & elastic, round only\\
+Thin closed tube & $\tau t=\frac T{2A_m}$, $\ \phi=\frac{TL}{4A_m^2G}\oint\frac{ds}t$ & no slit\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Find the average stress and say whether it is $\sigma$ or $\tau$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A person of 60~kg stands on one heel of 1.0~cm$^2$.\item A screw with a core of 6.6~mm diameter holds a lamp frame with a pull of 5.0~kN.\item Two strips of wood overlap by $25\times40$~mm, are glued there, and are pulled apart along their length with 2.0~kN.\item The pin of garden shears has a diameter of 5~mm. One blade pushes on it with 800~N, the other holds against it.\end{mbrow}
+\end{problem}
+\begin{problem}
+A round test bar has a diameter of 10.0~mm and two marks 50.0~mm apart. At 15.0~kN the marks are 50.046~mm apart. At 27.5~kN the bar begins to yield. The greatest force is 39.3~kN, and there the distance is 58.0~mm. After the break the two pieces, put together, measure 62.0~mm between the marks. Find $E$, $Y$, $\sigma_u$, the true stress at the greatest force, and the strain that is left.
+\end{problem}
+\begin{problem}
+A steel guitar string of 0.33~mm diameter and 650~mm length is pulled with 73~N. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its stress. Which steel of Table~\ref{tab:p31mat} would do?\item How far did you stretch it while tuning?\item The string gets 10~K warmer, but the guitar keeps its length. By how many percent does the pull fall?\end{mbrow}
+\end{problem}
+\begin{problem}
+An aluminum rod with a diameter of 40.000~mm and a length of 300~mm carries a pull of 150~kN. By how much does it become longer and thinner? Does it stay elastic?
+\end{problem}
+\begin{problem}
+A steel bridge of 80~m lies fixed at one end and on rollers at the other. It must bear temperatures from $-25$ to $+40\dg$C. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How far does its free end move?\item Dirt fills part of the joint, so on the way from the lowest to the highest temperature the bridge can move only 50~mm. Which stress does it get?\end{mbrow}
+\end{problem}
+\begin{problem}
+The steel blade of a screwdriver is 6.0~mm thick and 150~mm long. You turn it with 5.0~N\,m. Find the greatest shear stress and the angle of twist in degrees.
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Strong steel stretches much less than structural steel under the same small stress.\item Of two equal wires with equal loads, one is twice as long. It has twice the strain.\item If you heat a plate with a hole, the hole gets larger.\item A bar that is held firmly at both ends and then heated has more stress if it is longer.\item On the axis of a twisted shaft there is no shear strain.\item You make the wall of a thin tube twice as thick, on both sides of the same middle line. Under the same torque the shear stress halves.\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Use them}
+\begin{problem}
+The drawbar of a trailer is a flat steel bar 10~mm thick that ends in a fork. A pin goes through both. The pull is 30~kN. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which diameter does the pin need for 80~MPa? Which one if the bar lay on one side only?\item You take a pin of 16~mm. How wide must the bar be, so that the metal beside the hole carries 100~MPa on average?\item How far must the bar continue beyond the \emph{edge} of the hole, so that the pin doesn't tear a strip out? Allow 60~MPa there.\end{mbrow}
+\end{problem}
+\begin{problem}
+A round bar gets evenly thicker, from the diameter $d_1$ at one end to $d_2$ at the other. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that a pull $F$ makes it longer by $\frac{4FL}{\pi E\,d_1d_2}$.\item An aluminum leg of a table, 600~mm long, goes from 20 to 40~mm and carries 20~kN in a test. How much shorter does it get?\item By how many percent is the result wrong if you use the mean diameter everywhere?\end{mbrow}
+\end{problem}
+\begin{problem}
+Take the thigh bone of an adult as a tube, 27~mm thick outside, with a hole of 13~mm. In a patient with an artificial hip that measures forces, jogging loaded the joint with about 5.5 times the body weight. For 70~kg this is 3.8~kN. Let it press along the bone. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the stress and the safety factor.\item How much shorter does the bone get, if this part is 450~mm long?\item Along its axis the bone could carry 44~kN. Why do falls and twists break it with much smaller forces?\end{mbrow}
+\end{problem}
+\begin{problem}
+A concrete column of $400\times400$~mm contains eight steel bars of 20~mm diameter along its length. It is pressed with 1.5~MN through a stiff plate. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find both stresses and the shortening of the column, which is 3.0~m high.\item Under a load that lasts for years, concrete creeps: it goes on getting shorter. Calculate as if its modulus were only 10~GPa. What are the stresses then?\end{mbrow}
+\end{problem}
+\begin{problem}
+Take the bolt and the sleeve of Section~1.4, both 200~mm long. The bolt's thread moves the nut by 1.75~mm in one turn. The nut just touches. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item You turn it by another sixth of a turn. Find both stresses. (Geometry: the stretch of the bolt and the shortening of the sleeve add up to the distance that the nut moved.)\item Now it all gets 60~K warmer. Find the stresses.\item At which cooling, from the start of (b), would the nut come loose?\end{mbrow}
+\end{problem}
+\begin{problem}
+A strip of clear plastic, 80~mm wide and 4.0~mm thick, breaks without yielding when the stress reaches 40~MPa somewhere. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which pull does it bear without a hole, with a hole of 20~mm in the middle, and with one of 2~mm?\item Compare the last two and explain. What would be different for mild steel?\end{mbrow}
+\end{problem}
+\begin{problem}
+The rotor of a wind turbine turns 15 times a minute and delivers 3.0~MW. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which torque is in the main shaft? Which outside diameter does it need with $k=0.5$ and 50~MPa?\item A gearbox turns the generator at 1{,}500 turns a minute. Which diameter does a solid shaft need there?\end{mbrow}
+\end{problem}
+\begin{problem}
+On ships you find the power from the twist of the propeller shaft. A solid steel shaft of 400~mm diameter turns 110 times a minute. Two marks 2.50~m apart are turned against each other by $0.170\dg$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the torque, the power and the greatest shear stress.\item The angle is known to within $0.005\dg$. How well do you know the power?\end{mbrow}
+\end{problem}
+\begin{problem}
+An aluminum sleeve with 45~mm outside is glued onto a solid steel shaft of 30~mm. A torque of 1.2~kN\,m twists both. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which share does the steel carry?\item Find the greatest shear stress in each metal and the twist per meter.\item Sketch $\tau$ from the axis to the surface. Why does it jump at 30~mm diameter, though $\gamma$ doesn't?\end{mbrow}
+\end{problem}
+\begin{problem}
+The side member of a truck is an aluminum box, 80~mm wide and 50~mm high outside. The two walls of 80~mm are 2~mm thick, the other two 4~mm. It carries a torque of 400~N\,m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the shear stress in each wall and the twist per meter.\item Spread the same metal evenly along the same middle line. What are stress and twist now?\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Explore and explain}
+\begin{problem}
+Hair breaks at about 200~MPa. Estimate to a power of ten how many human hairs it takes to hold a person. Then compare with the number of hairs on a head, about 100{,}000.
+\end{problem}
+\begin{problem}
+(Computer.) An aluminum bar and a steel bar, each 500~mm long and with 400~mm$^2$, lie end to end between two stiff walls. There is a gap of 0.50~mm at the end of the steel. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use \cmd{bars.m} to plot the force on the walls while the bars get up to 150~K warmer. Where does it begin?\item Find the force and the shift of the joint between the metals at 100~K.\item Check both with a calculation by hand.\end{mbrow}
+\end{problem}
+\begin{problem}
+A hot steam pipe runs straight between two solid walls. It is heated by 100~K, and Kim finds 240~MPa in it. ``Too much,'' says Kim. ``I'll take twice the wall thickness. Then the stress is half.'' What really happens to the stress, and to the force on the walls? What would you do?
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Starred problems}
+\begin{starproblem}
+A steel rope hangs straight down and carries the load $F$ at its lower end. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How must its area $A(x)$ grow with the height $x$, so that the stress is the same $\sigma$ everywhere?\item A rope of 10~km must carry 100~kN with $\sigma=800$~MPa. Find its area at both ends and its mass.\item What would a rope with constant area weigh? Which length can't it reach at all, even without a load? Does the shaped rope have such a limit?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A thin closed tube is to have a middle line of the given length $S$ and a given amount of metal $\oint t\,ds$ per unit of length. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that for each shape an even wall gives both the smallest stress and the smallest twist. (For the twist, apply the Cauchy-Schwarz inequality to $\sqrt t$ and $\frac1{\sqrt t}$.)\item Of all closed curves of the length $S$, the circle encloses the largest area. What follows for the shape?\item By how much are a square tube and one with three equal sides worse in stress and stiffness?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+When does a bar begin to form a neck? Use the true stress $s=\frac FA$ with the area $A$ of the moment, and the \emph{true strain} $e=\ln(1+\varepsilon)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The volume stays the same. Show that the force is greatest where $\frac{ds}{de}=s$. Why does the bar stretch evenly before this point but not after it?\item Many metals follow $s=Ke^n$. Show that the neck begins at $e=n$ and that $\sigma_u=Kn^n\exp(-n)$.\item Calculate both strains and both stresses there for $K=700$~MPa, $n=0.20$. In deep drawing, a sheet is pulled over a die. Why do you want a large $n$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A solid shaft with the radius $c$ yields in shear at $\tau_Y$. After that $\tau$ stays at $\tau_Y$ while $\gamma$ grows. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the torque $T_Y$ at which yielding begins.\item Now only the core up to the radius $\rho$ is still elastic. Show that $T=\frac43T_Y\bigl(1-\frac{\rho^3}{4c^3}\bigr)$.\item The whole shaft has yielded, and you take the torque off. The unloading is elastic. Which stresses stay at the surface and near the axis?\item Springs of heavy vehicles are twisted beyond yielding once in the factory. How large may the torque be from then on, in the same direction and in the other one, without new yielding?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A bolt holds two plates together and is tightened to the pull $N_0$. The bolt is a spring with the stiffness $k_b$, the pressed metal around it one with $k_c$. Now an outside force $F$ pulls the plates apart. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the pull in the bolt becomes $N_0+\frac{k_b}{k_b+k_c}F$ as long as the plates touch. At which $F$ do they part?\item Let $k_c=5k_b$ and $N_0=40$~kN. $F$ goes up and down between 0 and 20~kN a million times. Between which values does the pull in the bolt change? And if the nut is only finger-tight?\item Why does a loose bolt break by fatigue while a tight one doesn't, though the tight one carries more?\end{mbrow}
+\end{starproblem}
+\countproblems
+
+\endgroup

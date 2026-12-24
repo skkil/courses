@@ -1,0 +1,404 @@
+\chapter{Deflection and Buckling}
+
+\begin{opening}
+A board can be five times as strong as its load requires and still be a bad shelf. Stand it up and press on its end, and it gives way to the side long before it breaks. What is it short of?
+\end{opening}
+
+\bigpicture
+
+Take a wooden meter stick, 30~mm wide and 5~mm thick. Lay it flat on two supports and hang a bottle with 5~N in the middle. The stress is 10~MPa, a fifth of what the wood bears, but the stick sags by 30~mm. Now put it upright on the floor and press on its upper end. At 30~N nothing happens. At 34~N, the weight of 3.5~kg, it jumps out to the side. To crush the wood you would need about 6{,}000~N.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+% beam 6 cm = 1 m, sag drawn 4 times: 30 mm -> 0.72 cm
+\begin{scope}
+\draw[helper](0,0)--(6,0);
+\draw[mbblue,line width=2.2pt,domain=0:3,samples=30]plot(\x,{-0.72*(3*(\x/6)-4*(\x/6)^3)});\draw[mbblue,line width=2.2pt,domain=3:6,samples=30]plot(\x,{-0.72*(3*((6-\x)/6)-4*((6-\x)/6)^3)});
+\foreach\x in{0,6}{\draw[fill=white,line width=0.8pt](\x,-0.06)--(\x-0.2,-0.42)--(\x+0.2,-0.42)--cycle;}
+\ground{(-0.4,-0.42)}{(0.4,-0.42)}\ground{(5.6,-0.42)}{(6.4,-0.42)}
+\draw[force](3,-0.76)--(3,-1.5)node[anchor=west,black]{5 N};\draw[dim](3,0)--(3,-0.68);\node[anchor=west,inner sep=2pt]at(3.05,-0.27){30 mm};
+\node at(3,-2.2){(a) sag, drawn 4 times too large};
+\end{scope}
+\begin{scope}[xshift=8.6cm,yshift=-1.55cm]
+\ground{(-0.5,0)}{(0.5,0)}\draw[mbblue,line width=2.2pt](0,0)--(0,3.0);\draw[force](0,3.9)--(0,3.04);\node[anchor=west]at(0.08,3.6){30 N};
+\ground{(2.2,0)}{(3.2,0)}\draw[helper](2.7,0)--(2.7,3.0);\draw[mbblue,line width=2.2pt,domain=0:2.9,samples=40]plot({2.7+0.5*sin(180*\x/2.9)},\x);\draw[force](2.7,3.8)--(2.7,2.94);\node[anchor=west]at(2.78,3.5){34 N};
+\node at(1.35,-0.65){(b) pressed at its end};
+\end{scope}
+\end{tikzpicture}
+\caption{A meter stick is strong enough in both cases, but it isn't stiff enough.}\label{fig:p34stick}
+\end{figure}
+
+What the stick lacks is stiffness. How far it sags and when it jumps depend on $EI$, and not on the strength of the wood. The same differential equation, $EIv''=M$, describes both. For the shelf the load makes $M$. For the upright stick the load times the sideways motion makes $M$, so the more the stick bends, the more it is bent. From a certain load on, it can't straighten itself any more.
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{The beam equation}
+
+\keyidea{The bending moment decides how strongly a beam curves. Integrate $\frac M{EI}$ once for the slope and once more for the deflection.}
+
+Let $v(x)$ be the deflection of the beam's axis, positive upward. In Chapter~2, $M$ curves the beam with $\kappa=\frac M{EI}$. The curvature of a graph is $v''/(1+v'^2)^{3/2}$, and for a slope of 0.1, already a lot for a beam, this differs from $v''$ by only 1.5\%.
+
+\begin{theorem}{The beam equation}\label{thm:p34beam}\index{beam equation}\index{deflection of a beam}
+A straight elastic beam with small slopes and a load $w(x)$ downward satisfies
+\[EI\,v''=M\qquad\text{and, if $EI$ is constant,}\qquad EI\,v'''=V,\quad EI\,v''''=-w.\]
+At its ends $v=0$ and $M=0$ on a pin or roller, $v=0$ and $v'=0$ at a clamp, and $M=0$ and $V=0$ at a free end without a load.
+\end{theorem}
+\begin{proof}[Proof]
+$\kappa=v''$ for small slopes, and $M'=V$, $V'=-w$ (Volume~P2, Chapter~3).
+\end{proof}
+
+This counts bending only. The shear force makes a beam sag a little more, which matters for short beams (Volume~P50, Chapter~2).
+
+\textbf{A cantilever}\index{cantilever} of the length $L$, clamped at $x=0$, carries $P$ at its free end. Then $M=-P(L-x)$. Integrate twice, with $v(0)=v'(0)=0$:
+\[EIv'=-P\Bigl(Lx-\frac{x^2}2\Bigr),\qquad EIv=-P\Bigl(\frac{Lx^2}2-\frac{x^3}6\Bigr),\qquad v(L)=-\frac{PL^3}{3EI},\quad v'(L)=-\frac{PL^2}{2EI}.\]
+A steel ruler with a section of $30\times1$~mm sticks out over the edge of a table by 250~mm. Flat, 1~N at its end makes it sag by $\frac{1\cdot250^3}{3\cdot200{,}000\cdot2.5}=10$~mm. On edge $I$ is 900 times as large, and you see nothing.
+
+\quickq{What happens to the sag of the ruler if it sticks out twice as far? And to the greatest stress?}
+
+\section{Step functions}
+
+\keyidea{A bracket that is zero before the load and $(x-a)^n$ behind it gives one formula for the whole beam. Then only two constants remain.}
+
+A point load gives $M$ a corner, so you would need one formula to its left and another to its right. Avoid this with the \term[step function!for beams]{bracket}
+\[\langle x-a\rangle^n=\begin{cases}0&\text{for }x<a\\(x-a)^n&\text{for }x\ge a\end{cases}\qquad\text{with}\qquad\int\langle x-a\rangle^n\,dx=\frac{\langle x-a\rangle^{n+1}}{n+1}+C.\]
+
+\begin{method}{Deflection with brackets}\label{met:p34brack}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Go from left to right and write $M$ with a term for each load that you pass: $R\langle x-a\rangle$ for an upward force, $-P\langle x-a\rangle$ for a downward one, $-\frac w2\langle x-a\rangle^2$ for a spread load that starts at $a$ (add $+\frac w2\langle x-b\rangle^2$ if it stops at $b$), and $-C\langle x-a\rangle^0$ for a counterclockwise couple.
+\item Integrate $EIv''=M$ twice. This brings $C_1x+C_2$.
+\item Find $C_1$ and $C_2$ from $v$ and $v'$ at the supports.
+\end{enumerate}
+\end{method}
+
+\begin{minipage}[c]{94mm}\setlength{\parskip}{0.6em}
+\textbf{A load off the middle.} The beam rests on its ends and carries $P$ at $a$, with $b=L-a$. The left support carries $\frac{Pb}L$. So $M=\frac{Pb}Lx-P\langle x-a\rangle$, and
+\[EIv=\frac{Pb}{6L}x^3-\frac P6\langle x-a\rangle^3+C_1x+C_2.\]
+\end{minipage}\hfill\begin{minipage}[c]{58mm}\centering
+\begin{tikzpicture}[fig,scale=0.9]
+\draw[helper](0,0)--(5,0);
+% a = 3.75, b=1.25, L=5 ; v ~ scaled
+\draw[mbblue,line width=1.8pt,domain=0:3.75,samples=40]plot(\x,{-0.075*1.25/5*\x*(25-1.5625-\x*\x)*0.9});
+\draw[mbblue,line width=1.8pt,domain=3.75:5,samples=20]plot(\x,{-0.075*(1.25/5*\x*(25-1.5625-\x*\x)+(\x-3.75)^3)*0.9});
+\foreach\x in{0,5}{\draw[fill=white,line width=0.8pt](\x,-0.05)--(\x-0.18,-0.37)--(\x+0.18,-0.37)--cycle;}
+\draw[force](3.75,0.75)--(3.75,-0.56);\node[anchor=west]at(3.8,0.5){$P$};
+\draw[dim](0,0.95)--(3.75,0.95);\node[anchor=south,inner sep=2pt]at(1.87,0.95){$a$};\draw[dim](3.75,0.95)--(5,0.95);\node[anchor=south,inner sep=2pt]at(4.37,0.95){$b$};
+\fill(2.795,-0.737)circle(1.6pt);\draw[helper](2.795,-0.72)--(2.795,-1.05);\draw[helper](2.5,0)--(2.5,-1.05);
+\end{tikzpicture}
+\end{minipage}
+
+$v(0)=0$ gives $C_2=0$. At $x=L$ the bracket is $b^3$, so $v(L)=0$ gives $C_1=-\frac{Pb}{6L}(L^2-b^2)$. The sag under the load is $\frac{Pa^2b^2}{3EIL}$, and in the middle, for $a=b$, it is $\frac{PL^3}{48EI}$. For $a>b$ the slope is zero at $x=\sqrt{\frac{L^2-b^2}3}$. Even for a load right beside the end, this is only at $0.577L$. So the greatest sag of a beam on end supports is always near its middle.
+
+\quickq{Write $M$ with brackets for a beam on end supports that carries $w$ per meter on its right half only.}
+
+\section{Adding cases, and beams with too many supports}
+
+\keyidea{The equation is linear, so deflections of several loads add up. If there is one support too many, take it away, and find the force that closes the gap.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.45}\index{deflection of a beam!table}
+\begin{tabular}{@{}lll@{}}\toprule
+Beam and load & greatest deflection & slope, or moment at the clamps\\\midrule
+cantilever, $P$ at the free end & $\frac{PL^3}{3EI}$ & end slope $\frac{PL^2}{2EI}$\\
+cantilever, even load $w$ & $\frac{wL^4}{8EI}$ & end slope $\frac{wL^3}{6EI}$\\
+cantilever, couple $C$ at the free end & $\frac{CL^2}{2EI}$ & end slope $\frac{CL}{EI}$\\
+end supports, $P$ in the middle & $\frac{PL^3}{48EI}$ & end slope $\frac{PL^2}{16EI}$\\
+end supports, even load $w$ & $\frac{5wL^4}{384EI}$ & end slope $\frac{wL^3}{24EI}$\\
+both ends clamped, $P$ in the middle & $\frac{PL^3}{192EI}$ & $\frac{PL}8$ at the clamps\\
+both ends clamped, even load $w$ & $\frac{wL^4}{384EI}$ & $\frac{wL^2}{12}$ at the clamps\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{method}{Release and close}\label{met:p34rel}\index{statically indeterminate!beams}
+Remove supports until the beam is statically determinate. Find the deflection (or slope) where they were. Put unknown forces (or couples) there, and choose them so that the deflection has the value that the support allows. This is zero, or the distance by which the support has moved.
+\end{method}
+
+\textbf{A propped beam}\index{propped beam} is clamped at one end, lies on a support at the other, and carries $w$. Without the support its end sags by $\frac{wL^4}{8EI}$. A force $B$ lifts the end by $\frac{BL^3}{3EI}$. These are equal for
+\[B=\tfrac38wL,\]
+so the clamp carries $\frac58wL$ and the moment $\frac{wL^2}2-BL=\frac{wL^2}8$. 
+
+\textbf{A support that sinks}\index{settlement of a support} by $\delta$ leaves a smaller gap to close, so $B$ falls by $\frac{3EI\delta}{L^3}$, and the moment at the clamp grows by $\frac{3EI\delta}{L^2}$. For a steel beam with $I=8.36\cdot10^7$~mm$^4$ (300~mm high) and $L=6.0$~m, 10~mm of sinking adds 14~kN\,m. In a statically determinate beam a sinking support changes no force at all. Here the change grows with $EI$, so a stiffer beam suffers more.
+
+\quickq{Both ends of a beam with the load $w$ are clamped. Use the slopes in the table to show that the moment at each clamp is $\frac{wL^2}{12}$.}
+
+\section{Strong enough, but not stiff enough}
+
+\keyidea{Long, slender beams sag too much before they are overloaded. Then a stronger material doesn't help, only a stiffer or deeper section does.}
+
+A floor that sags too far cracks its ceiling and shakes when you walk on it. Usual limits for the sag are $\frac L{300}$ to $\frac L{500}$.\index{deflection of a beam!limits}
+
+\textbf{A wooden floor joist} of $45\times195$~mm spans 4.0~m and carries 1.5~kN/m, with $E=11$~GPa. Its stress is only 10.5~MPa. But it sags by $\frac{5\cdot1.5\cdot4{,}000^4}{384\cdot11{,}000\cdot2.78\cdot10^7}=16.3$~mm, more than $\frac L{300}=13.3$~mm.
+
+When does this happen? For an even load on end supports $M=\frac{wL^2}8$ and $\sigma=\frac{Mh}{2I}$, with the depth $h$ of a symmetric section. Put both into the formula for the sag:
+\[\frac{\text{sag}}L=\frac{5ML}{48EI}=\frac5{24}\cdot\frac\sigma E\cdot\frac Lh.\]
+With the limit $\frac1{300}$, stiffness decides if $\frac Lh>0.016\,\frac E\sigma$, where $\sigma$ is the allowed stress. For wood at 10~MPa that is $\frac Lh>18$, for structural steel at 160~MPa $\frac Lh>20$. Strong steel at 500~MPa has the same $E$ and the limit 6.4, so its strength is wasted on most beams.
+
+If you double the depth of a rectangle, the stress falls to $\frac14$ and the sag to $\frac18$. If you double the span, the stress grows 4 times and the sag 16 times.
+
+\quickq{Which depth does the joist need for $\frac L{300}$? How large is its stress then?}
+
+\section{Euler's load}
+
+\keyidea{A pressed column has a load at which it can stay bent by itself. This load depends on $E$, $I$ and the length. The strength of the material isn't in it.}
+
+\begin{minipage}[c]{116mm}\setlength{\parskip}{0.6em}
+Press a straight column with pins at both ends with the force $P$. Suppose it bows sideways by $v(x)$. Cut it at $x$. The force $P$ acts on the line through the pins, so it has the lever arm $v$ about the cut, and it bends the column further in the direction in which it is already bent. Where $v$ is positive, the column curves back toward the line, so $v''$ and $M$ are negative. Hence $M=-Pv$ and
+\begin{equation}\label{eq:p34euler}
+EI\,v''+P\,v=0,\qquad v(0)=v(L)=0.
+\end{equation}
+\begin{theorem}{Euler's load}\label{thm:p34euler}\index{Euler's load}\index{buckling}\index{column}
+For $P$ below
+\[P_{cr}=\frac{\pi^2EI}{L^2}\]
+the only solution of (\ref{eq:p34euler}) is $v=0$. At $P=P_{cr}$ every $v=A\sin\frac{\pi x}L$ solves it. Here $I$ is the smaller principal second moment, if the pins let the column bend in all directions.
+\end{theorem}
+\end{minipage}\hfill\begin{minipage}[c]{34mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\ground{(-0.5,0)}{(0.5,0)}
+\draw[helper](0,0)--(0,5.4);
+\draw[mbblue,line width=2pt,domain=0:3.2,samples=40]plot({0.85*sin(180*\x/5.4)},\x);
+\draw[mbblue!35,line width=2pt,domain=3.2:5.4,samples=30]plot({0.85*sin(180*\x/5.4)},\x);
+\filldraw[fill=white,line width=0.8pt](0,0.02)circle(0.09)(0,5.4)circle(0.09);
+\draw[force](0,-0.95)--(0,-0.1);\node[anchor=west]at(0.05,-0.6){$P$};
+\draw[force](0.814,4.5)--(0.814,3.24);\node[anchor=west]at(0.86,4.3){$P$};
+\draw[dim](0,3.2)--(0.78,3.2);\node[anchor=north,inner sep=3pt]at(0.33,3.2){$v$};
+\draw[maparrow](1.15,2.95)arc[start angle=-55,end angle=55,radius=0.35];\node[anchor=west]at(1.3,3.24){$M$};
+\draw[dim](-0.35,0)--(-0.35,3.2);\node[anchor=east,inner sep=2pt]at(-0.38,1.6){$x$};
+\end{tikzpicture}
+\end{minipage}
+\begin{proof}[Proof]
+With $k^2=\frac P{EI}$ all solutions of the equation are $v=A\sin kx+B\cos kx$ (Volume~M7, Chapter~3). $v(0)=0$ gives $B=0$, and $v(L)=0$ gives $A\sin kL=0$. So $A=0$, unless $kL$ is a multiple of $\pi$. The first such load has $kL=\pi$.
+\end{proof}
+
+This is an eigenvalue problem: only certain loads allow a shape other than the straight one. The next ones, $n^2P_{cr}$ with $n$ half waves, matter only if something holds the column at the points between the waves. To see why the straight shape is unsafe above $P_{cr}$, push the column a little into the shape $A\sin\frac{\pi x}L$. Its elasticity straightens it with the moment $EI\bigl(\frac\pi L\bigr)^2v=P_{cr}v$, and the load bends it with $Pv$. For $P<P_{cr}$ it springs back. For $P>P_{cr}$ it goes on.
+
+\textbf{A steel rod} of 10~mm diameter and 1.0~m length has $I=\frac{\pi}{64}\cdot10^4=491$~mm$^4$ and buckles at $\frac{\pi^2\cdot200{,}000\cdot491}{1{,}000^2}=969$~N. At $Y=250$~MPa it could carry 19.6~kN, 20 times as much. A stronger steel would change nothing.
+
+\begin{mistake}
+Taking the wrong $I$. A board of $45\times195$~mm has $I=2.78\cdot10^7$~mm$^4$ as a joist. As a column it doesn't use this value. It bends across its thin side, with $I=1.48\cdot10^6$~mm$^4$, and buckles at $\frac1{19}$ of the load.
+\end{mistake}
+
+\quickq{You need a column that is twice as long and carries the same load. By which factor must the diameter of a round rod grow?}
+
+\section{The ends of a column}
+
+\keyidea{Other ends change only the length of the half wave of the sine. Call it $KL$ and use Euler's formula with it.}
+
+If the ends are held in other ways, sideways forces and couples can act there. On a slice $dx$ the two forces $P$ act on lines that are $dv$ apart, so $M'=V-Pv'$ in place of $M'=V$. Without a load from the side $V'=0$, and with $M=EIv''$ and constant $EI$
+\[EI\,v''''+P\,v''=0,\qquad v=A\sin kx+B\cos kx+Cx+D,\qquad k^2=\frac P{EI}.\]
+The four end conditions decide for which $k$ there is a solution other than zero.
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+\begin{theorem}{Effective length}\label{thm:p34ends}\index{effective length}\index{column!end conditions}
+$P_{cr}=\dfrac{\pi^2EI}{(KL)^2}\ $ with
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Ends & $K$ & load\\\midrule
+clamped, free & 2 & $\frac14$\\
+pinned, pinned & 1 & 1\\
+clamped, pinned & 0.70 & 2.05\\
+clamped, clamped & 0.5 & 4\\\bottomrule
+\end{tabular}
+\end{center}
+The last column compares with two pins.
+\end{theorem}
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}[fig,scale=0.92]
+\foreach\x/\n in{0/2,1.75/1,3.5/0.7,5.25/0.5}{\ground{(\x-0.45,0)}{(\x+0.45,0)}\node at(\x,-0.6){$\n$};}
+% clamped-free: 1-cos(pi x/2L)
+\draw[helper](0,0)--(0,3.6);\draw[mbblue,line width=1.8pt,domain=0:3.5,samples=30]plot({0.6*(1-cos(90*\x/3.5))},\x);\draw[pull](0.6,4.2)--(0.6,3.55);
+\draw[helper](1.75,0)--(1.75,3.5);\draw[mbblue,line width=1.8pt,domain=0:3.5,samples=40]plot({1.75+0.45*sin(180*\x/3.5)},\x);\filldraw[fill=white,line width=0.8pt](1.75,0.02)circle(0.08)(1.75,3.5)circle(0.08);\draw[pull](1.75,4.2)--(1.75,3.6);
+\draw[line width=0.8pt](1.35,3.3)--(1.35,3.7);\draw[line width=0.8pt](2.15,3.3)--(2.15,3.7);
+% clamped-pinned  k=4.4934: v = sin kx - k L cos kx + kL(1-x) with x/L ; scaled; max approx 6.28
+\draw[helper](3.5,0)--(3.5,3.5);\draw[mbblue,line width=1.8pt,domain=0:1,samples=50]plot({3.5+0.072*(sin(257.453*\x)-4.4934*cos(257.453*\x)+4.4934*(1-\x))},{3.5*\x});\filldraw[fill=white,line width=0.8pt](3.5,3.5)circle(0.08);\draw[pull](3.5,4.2)--(3.5,3.6);
+\draw[line width=0.8pt](3.1,3.3)--(3.1,3.7);\draw[line width=0.8pt](3.9,3.3)--(3.9,3.7);
+\draw[helper](5.25,0)--(5.25,3.5);\draw[mbblue,line width=1.8pt,domain=0:3.5,samples=50]plot({5.25+0.23*(1-cos(360*\x/3.5))},\x);\fill[pattern=north east lines,pattern color=mbgrey](4.9,3.5)rectangle(5.6,3.68);\draw[line width=0.8pt](4.9,3.5)--(5.6,3.5);\draw[pull](5.25,4.3)--(5.25,3.72);
+\draw[dim](4.98,0.875)--(4.98,2.625);\node[anchor=east,inner sep=1.5pt]at(4.98,1.75){\scriptsize$KL$};\draw[dim](2.95,1.053)--(2.95,3.5);\node[anchor=east,inner sep=1.5pt]at(2.95,2.28){\scriptsize$KL$};
+\end{tikzpicture}
+\end{minipage}
+\begin{proof}[Proof]
+Clamped at 0 and free at $L$: at the free end $M=0$, and the column is one half of a pinned column of the length $2L$, reflected at the clamp. Two clamps: $v=1-\cos kx$ has $v=v'=0$ at 0, and at $L$ for the first time if $kL=2\pi$. Clamped at 0, pinned at $L$: $v(0)=v'(0)=0$ gives $D=-B$ and $C=-kA$. At $L$, $v''=0$ gives $B=-A\tan kL$, and then $v(L)=0$ becomes $\tan kL=kL$. The smallest solution is $kL=4.493$, so $K=\frac\pi{4.493}=0.70$.
+\end{proof}
+
+A real joint lies between a pin and a clamp, and a clamp that gives way a little no longer reaches $K=0.5$. If you aren't sure, take the larger $K$.
+
+\quickq{A flagpole with a clamped foot buckles at 2~kN. At which load does it buckle if a pin holds its top against sideways motion?}
+
+\section{Crooked columns}
+
+\keyidea{No column is quite straight and no load quite centered. So a real column bends from the start, and its sag grows like $\frac1{1-P/P_{cr}}$.}
+
+A rod from the shop is bowed by a millimeter or so per meter, and a load hardly ever sits exactly on the axis. Then the column doesn't wait for Euler's load.
+
+\begin{theorem}{Crooked, or pressed off its center}\label{thm:p34crook}\index{column!crooked}\index{secant formula}\index{eccentric load}
+A pinned column of the length $L$ is pressed with $P<P_{cr}$.
+\begin{parts}
+\item If its axis has the shape $a\sin\frac{\pi x}L$ without a load, the bow in the middle grows to $\frac a{1-P/P_{cr}}$.
+\item If it is straight but $P$ acts at both ends at the distance $e$ from the axis, the middle moves by $v_m=e\left(\sec\frac{kL}2-1\right)$ with $k=\sqrt{\frac P{EI}}$, and the greatest stress is
+\[\sigma_{\max}=\frac PA\Bigl(1+\frac{ec}{r^2}\sec\frac{kL}2\Bigr),\qquad r=\sqrt{\tfrac IA}.\]
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) Only the \emph{change} of the shape $v_0=a\sin\frac{\pi x}L$ needs a moment: $EI(v''-v_0'')=-Pv$. Try $v=b\sin\frac{\pi x}L$. Then $-P_{cr}(b-a)=-Pb$, so $b=\frac a{1-P/P_{cr}}$.
+
+(b) The lever arm is $v+e$, so $EIv''=-P(v+e)$ and $v+e=e\cos kx+B\sin kx$. By symmetry $v'=0$ at $\frac L2$, so $B=e\tan\frac{kL}2$. In the middle $v_m+e=e\sec\frac{kL}2$. Add $\frac PA$ and $\frac{P(v_m+e)c}I$, where $c$ is the distance of the outer fiber, and $I=Ar^2$.
+\end{proof}
+
+\textbf{The steel rod again.} Let it be bowed by 1.0~mm. At half of its Euler load the bow is 2.0~mm, at 80\% it is 5.0~mm, at 90\% it is 10~mm. The stress is \emph{not} in proportion to the load, because the lever arm grows too. So it isn't enough to keep the stress at $\frac Yn$. Apply the safety factor $n$ to the load.
+
+\quickq{A column is pressed until its bow has grown to 3 times its first value. Which part of $P_{cr}$ is this?}
+
+\section{Real columns and thin walls}
+
+\keyidea{Short columns yield, long ones buckle, and those between do both at once. If the wall is thin, it can also buckle in small waves long before the column does.}
+
+Divide Euler's load by $A$. The result depends on one pure number, the \term{slenderness} $\lambda=\frac{KL}r$, where $r=\sqrt{I/A}$ is the \term{radius of gyration}:
+\[\sigma_E=\frac{\pi^2E}{\lambda^2}.\]
+For steel with $Y=250$~MPa this is $Y$ at $\lambda=89$. A perfect column would yield below this value and buckle above it.
+
+\begin{property}{Load of a crooked column}\label{prop:p34perry}\index{column!design curve}
+A pinned column with the bow $a$ begins to yield at the average stress $\sigma=\frac PA$ that is the smaller solution of
+\[(Y-\sigma)(\sigma_E-\sigma)=\frac{ac}{r^2}\,\sigma\,\sigma_E.\]
+\end{property}
+
+\begin{minipage}[c]{82mm}\setlength{\parskip}{0.6em}
+\begin{proof}[Proof]
+By Theorem~\ref{thm:p34crook}(a) the greatest stress is $\sigma+\sigma\frac{ac}{r^2}\cdot\frac1{1-\sigma/\sigma_E}$. Set it equal to $Y$ and multiply by $\sigma_E-\sigma$.
+\end{proof}
+
+The figure shows this for round steel rods with $a=\frac L{500}$. Near $\lambda=89$ the column loses nearly half of what the two simple limits promise. Building codes use curves of this kind and choose the bow so that they fit tests on real columns, which also contain stresses from rolling and welding.
+\end{minipage}\hfill\begin{minipage}[c]{70mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=7.3cm,height=5.4cm,xmin=0,xmax=215,ymin=0,ymax=330,xtick={50,100,150,200},ytick={100,200,250},xlabel={$\lambda$},ylabel={$\frac PA$ (MPa)}]
+\addplot[helper]coordinates{(0,250)(88.86,250)};\addplot[helper,domain=78:205,samples=60]{1973921/x^2};
+\addplot[main,domain=1:205,samples=110]{((250+(1+0.004*x)*1973921/x^2)-sqrt((250+(1+0.004*x)*1973921/x^2)^2-4*250*1973921/x^2))/2};
+\node[font=\scriptsize,anchor=south]at(axis cs:40,252){yield};\node[font=\scriptsize,anchor=west]at(axis cs:108,175){Euler, $\sigma_E$};
+\node[font=\scriptsize,mbblue,anchor=north east,align=right]at(axis cs:76,165){bow $L/500$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{A scaffold tube} of 48.3~mm diameter with a wall of 3.2~mm stands 2.0~m high between two joints that act like pins. It has $A=453$~mm$^2$, $r=16.0$~mm and $\lambda=125$. It would yield at 113~kN, and Euler's load is 57~kN. With a bow of $\frac L{500}=4$~mm, \cmd{column} of the lab gives 44~kN. A diagonal at half height halves $\lambda$, which is why scaffolds are full of them.
+
+\textbf{Thin walls.}\index{local buckling}\index{buckling!of thin walls} To save metal, spread it out: a tube has a larger $r$ than a solid bar of the same mass. But a flat wall of the width $b$ and thickness $t$ buckles in waves at
+\[\sigma=C\,E\left(\frac tb\right)^2,\]
+with $C\approx3.6$ if both long edges are held, as in a square tube, and $C\approx0.4$ if one edge is free, as in an angle (stated here, derived in Volume~P50, Chapter~6). The length of the column isn't in it. A steel plate of 250~MPa held at both edges needs $\frac bt\le54$ to yield first. This is why sheet metal gets ribs and folded edges. Each fold divides $b$.
+
+Round thin shells like drink cans are worse. An empty can with $r=33$~mm and $t=0.10$~mm could carry about 2.7~kN if it were perfect, but measured shells fail at anything from 10\% to 90\% of the value for a perfect one. So you can stand on the can if you do it with care, and a small dent in its side is enough to crush it.
+
+\quickq{The wall of a square sheet metal tube buckles in small waves when the tube is pressed with 500~N. How much could a tube with twice the wall thickness carry?}
+
+\lab{The sag and the jump}{\cmd{cumtrapz} (Volume~M4) gives an integral up to each point}
+
+The script integrates the moment of the floor joist twice and compares the sag with the table and with the tool \cmd{beamsag}. Then it reads the greatest loads of drinking straws (made-up readings of a kitchen scale) and tests Euler's law on a log-log plot.
+
+\labcode{labs/ch04_sag.m}
+\labout{labs/out/ch04_sag.txt}
+
+The slope is near $-2$ for the long straws. The shortest one carries much less than Euler's load, because its wall gives way first.
+
+\begin{keepbox}{Any beam, any column}
+\cmd{[x, V, M, s, v, R] = beamsag(L, EI, S, P, w)} uses the brackets of Section~4.2 and finds the reactions of any number of supports: rows \cmd{[place kind rise]} in \cmd{S} (kind 1 support, 2 clamp), \cmd{[x force]} in \cmd{P}, \cmd{[x1 x2 load]} in \cmd{w}. \cmd{[P, Pcr] = column(E, Y, A, I, c, L, K, a)} gives the load of a column with the bow \cmd{a} (Property~\ref{prop:p34perry}, with $KL$ for $L$) and Euler's load. Use one set of units, such as N and mm.
+\end{keepbox}
+
+\textbf{Now you.} (a)~Clamp a wooden or plastic ruler to a table, let it stick out by 25~cm, hang small weights on its end and measure the sag. Plot sag against load, fit a line, and find $E$ from $\frac{PL^3}{3EI}$. Which measured length matters most for the error? (b)~Cut straws to five lengths and press each on a kitchen scale until it gives way. Add your points to the plot. Expect a scatter of about 20\%. (c)~Use \cmd{beamsag} for the joist with a third support in the middle. How large are the reactions and the sag now?
+
+\projectstep{Press six sticks with a free length of 110~mm and six of 80~mm on the scale, one at a time and with eye protection. Use \cmd{column} to find the $E$ and the bow that fit them. You need this curve for the bars that are pressed.}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.12}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Beam equation & $EIv''=M$, $\ EIv''''=-w$ & small slopes, bending only\\
+Cantilever & $\frac{PL^3}{3EI}$, $\ \frac{wL^4}{8EI}$ & load at the end, even load\\
+End supports & $\frac{PL^3}{48EI}$, $\ \frac{5wL^4}{384EI}$ & load in the middle, even load\\
+Too many supports & release one, close the gap; propped: $\frac38wL$ & sinking changes forces\\
+Stiffness decides & if $\frac Lh>0.016\frac E\sigma$ & even load, limit $L/300$\\
+Euler & $P_{cr}=\frac{\pi^2EI}{(KL)^2}$, $K=2,\ 1,\ 0.7,\ 0.5$ & straight, elastic; least $I$\\
+Crooked & bow grows by $\frac1{1-P/P_{cr}}$ & safety factor on the load\\
+Slenderness & $\lambda=\frac{KL}r$, $\ \sigma_E=\frac{\pi^2E}{\lambda^2}$; thin wall $CE\bigl(\frac tb\bigr)^2$ & between $Y$ and $\sigma_E$: Property~\ref{prop:p34perry}\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+A beam from $x=0$ to $L$ has the deflection $v=-\frac{w}{48EI}\,(2x^4-5Lx^3+3L^2x^2)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which load does it carry?\item How is it held at both ends?\item Find $M$ and $V$ at $x=0$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A shelf of chipboard ($E=3.0$~GPa) is 900~mm long, 250~mm wide and 18~mm thick. Books load it with 250~N/m. Find its sag if it lies loosely on two supports at its ends, and if both ends are clamped. Which one stays below $\frac L{300}$? How large is the stress in the first case?
+\end{problem}
+\begin{problem}
+A beam of 6~m rests on supports at 0 and 4~m. It carries 3.0~kN at 2~m and 2.0~kN/m from 4~m to its free end. Find the reactions, write $M$ with brackets, and check that $M=0$ at the free end. Where is $|M|$ greatest?
+\end{problem}
+\begin{problem}
+An aluminum tube ($E=69$~GPa) with an outer diameter of 30~mm and a wall of 2.0~mm is 1.5~m long. Find its Euler load for the four end conditions of Section~4.6. How large is the greatest of the four stresses $\frac PA$? Compare it with Table~1.1, and say why you must.
+\end{problem}
+\begin{problem}
+A pressed column has a bow of 4.0~mm at 5.0~kN and of 7.0~mm at 8.0~kN. Find its Euler load and its bow without a load.
+\end{problem}
+\begin{problem}
+A steel column ($Y=250$~MPa) of 5.0~m with pins at both ends has $A=5{,}380$~mm$^2$, $I_x=8.36\cdot10^7$ and $I_y=6.04\cdot10^6$~mm$^4$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find both slendernesses and its Euler load.\item A wall holds it at half height against bending about the weak axis. Find the new Euler load. Which other limit matters now?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Twice the $E$ halves the sag of a beam and doubles the Euler load of a column.\item Steel with twice the yield stress doubles the load of a very long column.\item A beam sags most where $M$ is greatest.\item If one support of a beam sinks, all bending moments change.\item A column at 90\% of its Euler load is safe if its stress $\frac PA$ is small.\item If you double the load on a beam, its sag doubles. If you double the load on a crooked column, its bow doubles.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A diving board of 4.0~m is held down by a hinge at its back end and lies on a roller at 1.5~m. It has $EI=40$~kN\,m$^2$. A diver of 800~N stands at the free end. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find both reactions.\item Find the sag at the diver. Add the sag of a clamped board of 2.5~m and the part that comes from the slope at the roller.\item The roller can be moved. How large is the sag with the roller at 2.0~m?\end{mbrow}
+\end{problem}
+\begin{problem}
+A steel rail for a hoist spans 6.0~m between its supports, with $I=5.79\cdot10^7$~mm$^4$. The hoist pulls down with 20~kN at 4.5~m from the left end. Find the sag under the hoist, the place of the greatest sag and its size. By how much is the sag in the middle smaller?
+\end{problem}
+\begin{problem}
+The beams of a wooden deck, $60\times120$~mm with $E=11$~GPa, carry 1.2~kN/m. Each spans two fields of 3.0~m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the reaction in the middle by taking this support away and closing the gap.\item Find the moment over the middle support, and compare it with that of two separate beams of 3.0~m.\item The greatest sag of the long beam is 5.5~mm. How large is that of the separate beams?\end{mbrow}
+\end{problem}
+\begin{problem}
+A steel bridge beam with $I=2.5\cdot10^9$~mm$^4$, 900~mm high, crosses two fields of 20~m and carries 30~kN/m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the reaction and the moment at the middle pier.\item Over the years the middle pier sinks by 20~mm. Find both again. Which stress does this change?\item Would a beam with twice the $I$ suffer less from the sinking?\end{mbrow}
+\end{problem}
+\begin{problem}
+A floor carries 1.5~kN per meter of each joist and spans 5.0~m. The joists are 45~mm wide, with $E=11$~GPa and an allowed stress of 10~MPa. The sag may be $\frac L{300}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which depth does the strength ask for, and which one the stiffness?\item Is there a span at which the two agree?\item A dealer offers glued wood with the same $E$ and twice the strength. Does it save anything here?\end{mbrow}
+\end{problem}
+\begin{problem}
+A ski pole is an aluminum tube ($E=69$~GPa) with 16~mm outer diameter, a wall of 1.0~mm and 1.2~m length. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item With which force can you lean on it, if both ends act like pins?\item Another pole has the same metal per meter, but a diameter of 20~mm. How thick is its wall, and which force does it bear?\item Why aren't poles made with a diameter of 60~mm?\end{mbrow}
+\end{problem}
+\begin{problem}
+The long welded rails of a railway can't get longer. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A rail has $A=7{,}670$~mm$^2$ and $I=5.12\cdot10^6$~mm$^4$ for bending to the side. It gets 40~K warmer than it was when it was laid. Find the force in it ($E=200$~GPa, $\alpha=12\cdot10^{-6}$~K$^{-1}$).\item Over which length could it buckle to the side if nothing held it there and both ends of this piece acted like clamps?\item Show that this length doesn't depend on $E$. What does the gravel of the track do?\end{mbrow}
+\end{problem}
+\begin{problem}
+A square steel tube with the side $b$ and a thin wall $t$ is pressed with 30~kN over 2.0~m between pins. It has $A\approx4bt$ and $I\approx\frac23b^3t$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the loads at which the column and at which its walls buckle, as functions of $b$ and $t$ ($C=3.6$).\item The lightest tube reaches both at 30~kN. Find $b$ and $t$, and check the stress for $Y=250$~MPa.\item How much heavier is a solid square bar?\end{mbrow}
+\end{problem}
+\begin{problem}
+A steel tube ($Y=250$~MPa) with 88.9~mm outer diameter and a wall of 5.0~mm stands 3.0~m high between pins. A bracket at each end brings the load of 30~kN down 60~mm beside its axis. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the greatest stress, first without the sideways motion and then with the secant formula.\item By which factor may the \emph{load} grow until the tube yields? Compare with $\frac Y{\sigma_{\max}}$.\end{mbrow} (Use the computer for (b).)
+\end{problem}
+\begin{problem}
+You want the Euler load of a wooden strip without breaking it. So you press it carefully and measure how far its middle moves to the side:
+\begin{center}\small\begin{tabular}{@{}lccccc@{}}\toprule $P$ (N)&800&1{,}200&1{,}500&1{,}700&1{,}850\\ $u$ (mm)&1.0&2.2&3.9&6.1&9.5\\\bottomrule\end{tabular}\end{center}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $u=P_{cr}\frac uP-a$, where $a$ is the bow at the start.\item Fit a line and find $P_{cr}$ and $a$.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+A tree can't grow higher than the height at which its own weight makes it buckle. Estimate this height to a power of ten for a trunk with a diameter of 0.5~m. Green wood has $E\approx10$~GPa and about 800~kg/m$^3$.
+\end{problem}
+\begin{problem}
+(Computer.) A shelf with an even load lies on two supports, each at the distance $a$ from its ends. Use \cmd{beamsag} to find the $a$ for which the greatest deflection is smallest. How much smaller is it than with supports at the ends? What is special about the shape? Compare with the $a$ that makes the greatest bending moment smallest (Volume~P2, Chapter~3, Problem~19).
+\end{problem}
+\begin{problem}
+A beam with an even load $w$ lies on three supports, at its ends and in the middle. Kim says: ``The load $wL$ acts like one force in the middle, right above the middle support. So this support carries all of it, and the ends carry nothing.'' Find the mistake and the true reactions. For which question may you replace a spread load by one force?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+A uniform bar is used as a standard of length. It lies on two supports, and its end faces must stay parallel although it bends under its own weight. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the bending moment must have the integral 0 from the middle to the end.\item Show that the supports must stand $\frac L{\sqrt3}$ apart.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A pinned column of the length $L$ has an elastic brace at its middle. It pushes back with $k\delta$ if the middle moves by $\delta$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A shape with two half waves doesn't touch the brace. At which load does it appear?\item Let the middle move by $\delta$. Solve $EIv''+Pv=\frac{k\delta}2x$ on the lower half and show that this shape is possible for $k=\dfrac{4P}{L\left(1-\frac{\tan u}u\right)}$ with $u=\frac L2\sqrt{\frac P{EI}}$.\item Find the least $k$ that makes the column choose two half waves. Calculate it for the steel rod of Section~4.5 and compare its force with $P$ for $\delta=1$~mm.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A pinned column with the mass $\mu$ per meter is pressed with $P$ and swings sideways. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The inertia of a slice acts like a load $\mu\ddot v$ per meter. Show that $EIv''''+Pv''+\mu\ddot v=0$, and find the natural frequency $\omega$ of the shape $\sin\frac{\pi x}L$.\item How does $\omega^2$ depend on $P$? What happens at $P_{cr}$?\item A strut swings with 31.0, 27.6, 23.7 and 19.0~Hz at 0, 2, 4 and 6~kN. Find its Euler load. Why is this a good test?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A beam with an even load $w$ crosses two equal fields of the length $l$. You may choose the height of the middle support. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let each end support carry $A$. Find the moments over the middle support and the greatest one in a field.\item For which $A$ is the greatest $|M|$ smallest? By how much is it smaller than with three supports at the same height?\item By how much must the middle support be lower than the ends? Compare this with the sag of a single beam of the length $l$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item A load $P$ at the place $a$ of a beam makes the deflection $v_1(x)$. The same load at the place $b$ makes $v_2(x)$. Show that both $P\,v_1(b)$ and $P\,v_2(a)$ are equal to $-\int_0^L\frac{M_1M_2}{EI}\,dx$, so $v_1(b)=v_2(a)$. The supports may be pins, rollers and clamps.\item Check this with the formula of Section~4.2 for a beam on end supports.\item You want to know how far a bridge sags at one quarter of its span while a truck drives over it. Traffic can't be stopped, but you can hang one weight on the bridge at night. What do you do?\end{mbrow}
+\end{starproblem}
+\countproblems
+
+\endgroup

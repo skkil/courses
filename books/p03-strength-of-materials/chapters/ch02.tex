@@ -1,0 +1,423 @@
+\chapter{Bending and Shear in Beams}
+
+\begin{opening}
+Four loose boards, stacked on each other, sag sixteen times as far under your weight as the same four boards glued together. What does the glue do?
+\end{opening}
+
+\bigpicture
+
+Lay four boards of $120\times20$~mm across a gap of 2~m, one on top of the other, and stand in the middle with 80~kg. Each board bends for itself. Its lower side gets longer and its upper side shorter, so at every joint a longer face lies on a shorter one, and the boards slide (Figure~\ref{fig:p32stack}). The stress reaches 12~MPa. Now glue the boards. The stack bends as one piece, only its lowest fibers are fully stretched and only its highest ones fully pressed, and these are 80~mm apart. Stiffness grows with the third power of the height, so the stack is 16 times stiffer. The stress falls to 3~MPa.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+% loose: centre of curvature above at R=7, half length 2.7, board 0.24 ; glued: 16 times flatter
+\begin{scope}
+\foreach\i in{0,1,2,3}{\pgfmathsetmacro{\ra}{7.0-0.24*\i}\pgfmathsetmacro{\rb}{\ra-0.24}\pgfmathsetmacro{\w}{deg(2.7/(\ra-0.12))}
+\draw[body,line width=0.6pt]({\ra*sin(-\w)},{7-\ra*cos(\w)})arc[start angle={270-\w},end angle={270+\w},radius=\ra]--({\rb*sin(\w)},{7-\rb*cos(\w)})arc[start angle={270+\w},end angle={270-\w},radius=\rb]--cycle;}
+\draw[force](0,1.75)--(0,0.97);
+\draw[force](-2.45,-0.38)--(-2.45,0.42);\draw[force](2.45,-0.38)--(2.45,0.42);
+\node at(0,-0.45){loose: the boards slide};
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\pgfmathsetmacro{\w}{deg(2.7/40)}
+\foreach\i in{0,1,2,3}{\pgfmathsetmacro{\ra}{40.48-0.24*\i}\pgfmathsetmacro{\rb}{\ra-0.24}
+\draw[body,line width=0.6pt]({\ra*sin(-\w)},{40.48-\ra*cos(\w)})arc[start angle={270-\w},end angle={270+\w},radius=\ra]--({\rb*sin(\w)},{40.48-\rb*cos(\w)})arc[start angle={270+\w},end angle={270-\w},radius=\rb]--cycle;}
+\draw[force](0,1.75)--(0,0.97);
+\draw[force](-2.45,-0.72)--(-2.45,0.07);\draw[force](2.45,-0.72)--(2.45,0.07);
+\node at(0,-0.45){glued: one tall beam};
+\end{scope}
+\end{tikzpicture}
+\caption{The same load on four loose boards and on four glued ones. (The sag is drawn much too large.)}\label{fig:p32stack}
+\end{figure}
+
+The glue does this by stopping the slide. Between the middle and each support, the middle layer of glue must hold the upper half against the lower half with 7.4~kN, nine times your weight, though on its large area that is only 0.06~MPa.
+
+So a beam has two jobs. The bending moment $M$ asks for material far from the middle of the height. The shear force $V$ asks for something that ties the outer parts together: glue, nails, or the web of a steel beam. The steps are those of Chapter~1: how does it deform, which strain, which stress, which balance. $V$ and $M$ along a beam are known from Volume~P2, Chapter~3, with $M$ positive if the beam bends like a bowl.
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Bending stress}
+
+\keyidea{A bent beam is stretched on one side and pressed on the other. The stress grows evenly with the distance from the neutral axis, and this axis passes through the centroid.}
+
+Take a piece of a beam on which only $M$ acts, the same everywhere (\term{pure bending}). Its \term[curvature!of a beam]{curvature} is $\kappa=\frac1R$, with the radius $R$ of the fiber that keeps its length. In a section this fiber is a line, the \term{neutral axis}. Measure $y$ \emph{upward} from it.
+
+\begin{theorem}{Bending stress and curvature}\label{thm:p32flex}\index{flexure formula}\index{bending stress}
+A straight elastic beam of one material has a section that is symmetric about the plane of bending. Then the neutral axis passes through the centroid of the section. With the second moment of area $I$ about it,
+\[\varepsilon=-\kappa y,\qquad\kappa=\frac M{EI},\qquad\sigma=-\frac{My}I.\]
+\end{theorem}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.5em}
+\emph{Proof.}\enspace All sections of the piece deform alike. Turn it end for end. The load looks the same, so its sections can't bulge to one side. They stay flat and lean toward each other. If two of them enclose the angle $d\theta$, the neutral fiber has the length $R\,d\theta$. The fiber at the height $y$ has only $(R-y)\,d\theta$, so $\varepsilon=-\frac yR=-\kappa y$. Hooke's law gives $\sigma=-E\kappa y$.
+
+These stresses must have no resultant force: $\int\sigma\,dA=-E\kappa\int y\,dA=0$. So $y=0$ is the centroid. And they must balance $M$:
+\[M=-\int y\,\sigma\,dA=E\kappa\int y^2\,dA=EI\kappa.\]
+Put $E\kappa=\frac MI$ into $\sigma=-E\kappa y$.\hfill\qedsymbol
+\end{minipage}\hfill\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+% centre at (0,3.4); neutral radius 3.4, half height 0.75
+\begin{scope}
+\fill[mbtint](252:4.15)arc[start angle=252,end angle=288,radius=4.15]--(288:2.65)arc[start angle=288,end angle=252,radius=2.65]--cycle;
+\draw[mbblue,line width=0.8pt](252:4.15)arc[start angle=252,end angle=288,radius=4.15]--(288:2.65)arc[start angle=288,end angle=252,radius=2.65]--cycle;
+\draw[helper](252:3.4)arc[start angle=252,end angle=288,radius=3.4];
+\draw[mbblue,line width=0.8pt](252:3.0)arc[start angle=252,end angle=288,radius=3.0];
+\draw[helper](252:2.65)--(0,0)--(288:2.65);\draw[line width=0.5pt](252:0.7)arc[start angle=252,end angle=288,radius=0.7];
+\node at(0,-0.95){$d\theta$};\fill(0,0)circle(1.2pt);
+\draw[dim](276:3.02)--(276:3.38);\node[anchor=east,inner sep=1.5pt]at(275:3.2){$y$};
+\node[anchor=east]at(259:2.0){$R$};
+\draw[maparrow]($(288:3.95)+(0.12,0)$)arc[start angle=-60,end angle=75,radius=0.7];\draw[maparrow]($(252:3.95)+(-0.12,0)$)arc[start angle=240,end angle=105,radius=0.7];
+\node[anchor=west]at(1.62,-3.45){$M$};
+\end{scope}
+\begin{scope}[xshift=3.1cm,yshift=-3.35cm]
+\draw[line width=0.8pt](0,-0.75)--(0,0.75);\draw[helper](-0.7,0)--(0.8,0);
+\foreach\y in{0.25,0.5,0.75}\draw[-{Latex[length=1.5mm]},mbblue,line width=0.9pt]({\y},\y)--(0,\y);
+\foreach\y in{-0.25,-0.5,-0.75}\draw[-{Latex[length=1.5mm]},mbblue,line width=0.9pt](0,\y)--({-\y},\y);
+\draw[helper](0.75,0.75)--(0,0)--(0.75,-0.75);
+\node[anchor=south]at(0.3,0.8){$\sigma$};
+\end{scope}
+\end{tikzpicture}
+
+{\small A bent slice, and the stress on its right face.}
+\end{minipage}
+
+If $V$ isn't zero, the sections do warp a little, but for beams much longer than they are high the formulas stay accurate (Volume~P52, Chapter~2). The load must act in the plane of symmetry, or at least along a principal axis (Volume~P50, Chapter~4 has the other cases).
+
+\textbf{A steel ruler} of $30\times1$~mm has $I=\frac{30\cdot1^3}{12}=2.5$~mm$^4$ lying flat and $\frac{1\cdot30^3}{12}=2{,}250$~mm$^4$ on its edge. On edge it is 900 times stiffer. You can bend it flat to a radius of 200~mm. The stress is then $E\kappa y=200{,}000\cdot\frac{0.5}{200}=500$~MPa. Structural steel would stay bent, spring steel comes back.
+
+\quickq{The steel blade of a band saw is 0.8~mm thick and runs over wheels with a diameter of 400~mm. Which stress does this bending cause? Which blade would you take for smaller wheels?}
+
+\section{Choosing a section}
+
+\keyidea{Strength in bending is allowed stress times section modulus. Put the metal far from the neutral axis, as in an I-beam.}
+
+The stress is greatest at the fiber farthest from the neutral axis, at the distance $c$:
+\[|\sigma|_{\max}=\frac{|M|}S\qquad\text{with the \term{section modulus} }S=\frac Ic.\]
+A rectangle has $S=\frac{bh^2}6$, a solid circle $\frac{\pi D^3}{32}$. So a wooden joist of $45\times195$~mm, for which you allow 10~MPa, has $S=285{,}000$~mm$^3$ and carries $M=2.85$~kN\,m. Laid flat, it carries 0.66~kN\,m.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=0.0125cm,y=0.0125cm]
+\draw[body](-29.45,0)circle(29.45);\node[anchor=north,align=center]at(-29,-112){round bar\\$S=20$};
+\begin{scope}[shift={(220,0)}]\draw[body](-26.1,-26.1)rectangle(26.1,26.1);\node[anchor=north,align=center]at(0,-112){square bar\\$S=24$};\end{scope}
+\begin{scope}[shift={(460,0)}]\draw[body](-15.07,-45.2)rectangle(15.07,45.2);\node[anchor=north,align=center]at(0,-112){$30\times90$\\$S=41$};\end{scope}
+\begin{scope}[shift={(720,0)}]\draw[body](-50,-100)--(50,-100)--(50,-91.5)--(2.8,-91.5)--(2.8,91.5)--(50,91.5)--(50,100)--(-50,100)--(-50,91.5)--(-2.8,91.5)--(-2.8,-91.5)--(-50,-91.5)--cycle;\node[anchor=north,align=center]at(0,-112){I-beam, 200 high\\$S=185$};\end{scope}
+\end{tikzpicture}
+\caption{Four steel sections with the same area, 2{,}725~mm$^2$, drawn to scale. $S$ in $10^3$~mm$^3$, for a level axis. Rolled beams also have round inner corners, which are left out here.}\label{fig:p32sect}
+\end{figure}
+
+Why not go on and make the beam ever higher and thinner? Because thin webs and pressed flanges buckle (Chapter~4), and because an I-beam is weak in the other direction: about its upright axis this one has $S=28$. Wide steel sections, square tubes and round tubes serve better if the load can come from the side.
+
+If a section isn't symmetric about its neutral axis, the two sides have different stresses. The T of Volume~P2, two boards of $100\times20$~mm, has its centroid 80~mm above the foot and $I=5.33\cdot10^6$~mm$^4$. With the flange up, $M=1$~kN\,m gives $15$~MPa at the foot and $-7.5$~MPa at the top. For cast iron or concrete, turn the wide side to where the beam is pulled.
+
+\begin{mistake}
+Adding the section moduli of the parts. Second moments add, if you take all of them about the \emph{same} axis, the neutral axis of the whole. Divide by $c$ only at the end. Four glued boards don't have the $S$ of one board times 4, but times 16.
+\end{mistake}
+
+\quickq{For the same wood you can double the width of a beam or its height. How do strength and stiffness change?}
+
+\section{Bending plus a pull or a push}
+
+\keyidea{Stresses add. A push that acts off the center presses one side more than the other, and beyond a small region in the middle it lifts the far side off.}
+
+As long as everything is elastic and the deflection is small, the stress of a normal force $N$ through the centroid and that of a moment $M$ add:
+\begin{equation}\label{eq:p32comb}
+\sigma=\frac NA-\frac{My}I.\index{combined stress!bending and axial force}
+\end{equation}
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+\textbf{A stone pier} with a section of $1.0\times0.6$~m carries 300~kN, but the load sits off the center by $e$ in the direction of the longer side $h$. This is the same as a load at the center and a couple $Pe$ (Volume~P2, Chapter~1). So the two edges have
+\[\sigma=-\frac PA\mp\frac{Pe}S=-\frac P{bh}\Bigl(1\pm\frac{6e}h\Bigr).\]
+For $e=100$~mm this is $-0.8$ and $-0.2$~MPa. At $e=\frac h6$ the far edge has no stress, and beyond it would be pulled.
+\end{minipage}\hfill\begin{minipage}[c]{51mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\begin{scope}
+\draw[body,fill=black!8,draw=black!60](0,0)rectangle(1.6,0.9);\draw[force](0.96,1.7)--(0.96,0.9);\node[anchor=west]at(1.0,1.5){$P$};
+\draw[helper](0.8,-0.1)--(0.8,1.35);\draw[dim](0.8,1.12)--(0.96,1.12);\node[anchor=east]at(0.78,1.15){$e$};
+\draw[fill=mbtint,draw=mbblue,line width=0.6pt](0,-0.15)--(1.6,-0.15)--(1.6,-0.95)--(0,-0.35)--cycle;
+\foreach\x/\l in{0.1/0.23,0.45/0.37,0.8/0.5,1.15/0.63,1.5/0.76}\draw[-{Latex[length=1.4mm]},mbblue,line width=0.7pt](\x,{-0.15-\l})--(\x,-0.17);
+\node at(0.8,-1.25){$e=\frac h{10}$};
+\end{scope}
+\begin{scope}[xshift=2.6cm]
+\draw[body,fill=black!8,draw=black!60](0,0)rectangle(1.6,0.9);\draw[force](1.2,1.7)--(1.2,0.9);\node[anchor=west]at(1.24,1.5){$P$};
+\draw[helper](0.8,-0.1)--(0.8,1.35);\draw[dim](0.8,1.12)--(1.2,1.12);\node[anchor=east]at(0.78,1.15){$e$};
+\draw[fill=mbtint,draw=mbblue,line width=0.6pt](0.4,-0.15)--(1.6,-0.15)--(1.6,-1.48)--cycle;
+\foreach\x/\l in{0.75/0.39,1.0/0.665,1.25/0.94,1.5/1.22}\draw[-{Latex[length=1.4mm]},mbblue,line width=0.7pt](\x,{-0.15-\l})--(\x,-0.17);
+\node at(0.45,-1.25){$e=\frac h4$};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+Masonry and soil can't be pulled. So the load should stay in the \term{middle third}, $|e|\le\frac h6$ (for loads in both directions this \term[kernel of a section]{kernel} is a rhombus). If the load is farther out, a gap opens, and (\ref{eq:p32comb}) no longer holds. The pressure is then a triangle whose centroid lies under $P$. So its length is $3\left(\frac h2-e\right)$. For $e=250$~mm only 750~mm still carry, and the edge is pressed with $\frac{2P}{3b\,(h/2-e)}=1.3$~MPa, 2.7 times the average that a centered load gives.
+
+\quickq{How far from the axis may the load on a solid round stone column with the diameter $D$ act, so that nothing is pulled?}
+
+\section{Beams of two materials}
+
+\keyidea{Both materials have the same strain at the same height, so the stiffer one gets more stress. Calculate as if there were one material, with the stiffer part made wider.}
+
+The argument that sections stay flat doesn't ask for the material. So $\varepsilon=-\kappa y$ still holds and $\sigma=-E\kappa y$ with the local $E$. At a joint of two materials the strain is continuous and the stress jumps in the ratio $n=\frac{E_1}{E_2}$.
+
+\begin{method}{Transformed section}\label{met:p32trans}\index{transformed section}\index{composite beam}
+Multiply all \emph{widths} of material 1 by $n=\frac{E_1}{E_2}$. The new section is of material 2 only. Find its centroid and its $I$. Then $\kappa=\frac M{E_2I}$, and the stress is $\sigma=-\frac{My}I$ in material 2 and $n$ times that in material 1.
+\end{method}
+
+This is only a way to write $\int E\,y\,dA=0$ and $M=\kappa\int E\,y^2dA$, which are the two steps of the proof of Theorem~\ref{thm:p32flex} with $E$ under the integral.
+
+\begin{minipage}[c]{96mm}\setlength{\parskip}{0.6em}
+\textbf{Reinforced concrete.}\index{reinforced concrete} Concrete bears a tenth as much pull as pressure. So steel bars lie where it will be pulled, and you count on the concrete there for nothing: it has cracked. Let the width be $b=300$~mm. Three bars of 20~mm, $A_s=942$~mm$^2$, lie at the depth $d=450$~mm below the upper face, and $n=\frac{200}{30}=6.7$. The pressed concrete reaches down to the depth $x$. The centroid condition is
+\[\frac{b\,x^2}2=nA_s\,(d-x),\quad\text{so }x=118\text{ mm}.\]
+The triangle of pressure acts at $\frac x3$, so the push $C$ and the pull $T$ of the bars have the lever arm $z=d-\frac x3=411$~mm. For $M=100$~kN\,m both are $\frac Mz=243$~kN. The steel has $\frac T{A_s}=258$~MPa (bars for concrete usually yield at 500~MPa), the upper edge of the concrete $\frac{2C}{bx}=13.8$~MPa.
+\end{minipage}\hfill\begin{minipage}[c]{54mm}\centering
+\begin{tikzpicture}[fig,x=0.0068cm,y=0.0075cm]
+\draw[draw=black!60,line width=0.8pt,fill=black!4](0,0)rectangle(300,500);\fill[mbmid](0,382)rectangle(300,500);\draw[black!60,line width=0.8pt](0,0)rectangle(300,500);
+\foreach\x in{60,150,240}\filldraw[fill=black,draw=black](\x,50)circle(10);
+\draw[helper](-20,382)--(560,382);\draw[helper](250,50)--(560,50);\draw[helper](300,500)--(560,500);
+\draw[mbblue,line width=0.6pt,fill=mbtint](350,382)--(350,500)--(480,500)--cycle;
+\draw[force](560,461)--(355,461);\node[anchor=west]at(560,461){$C$};\draw[force](350,50)--(560,50);\node[anchor=west]at(560,50){$T$};
+\draw[line width=0.6pt](350,30)--(350,500);
+\draw[dim](430,50)--(430,461);\node[anchor=west]at(430,230){$z$};
+\draw[dim](-45,382)--(-45,500);\node[anchor=east]at(-45,441){$x$};
+\draw[dim](-110,50)--(-110,500);\node[anchor=east]at(-115,250){$d$};\draw[helper](-120,50)--(50,50);\draw[helper](-120,500)--(0,500);
+\draw[dim](0,-35)--(300,-35);\node[anchor=north]at(150,-40){$b$};
+\foreach\x in{30,110,200,270}\draw[line width=0.4pt](\x,0)--(\x+8,90)--(\x-5,200)--(\x+4,300);
+\end{tikzpicture}
+\end{minipage}
+
+At 100~kN\,m a beam without steel would have broken long ago. Its lower edge reaches 3~MPa at $\frac{bh^2}6\cdot3=38$~kN\,m, if it is 500~mm high.
+
+\quickq{A strip of steel lies on a strip of aluminum of the same width. Both are 10~mm thick, and they are glued together. How high above the lower face is the neutral axis? Take $E$ from Table~1.1.}
+
+\section{Beyond yielding}
+
+\keyidea{A ductile beam doesn't fail when its edge begins to yield. The yielded zone grows inward until the whole section yields, and only then does the beam bend like a hinge.}
+
+Let the material yield at $Y$ in tension and in compression and keep this stress. The strain still grows evenly with $y$, but the stress stops at $\pm Y$. Yielding begins at $M_Y=YS$. In the limit one part of the section has $+Y$ and the other $-Y$. No resultant force means that both parts have the same \emph{area}. So the axis now halves the area, and
+\[M_p=Y\int|y|\,dA=YZ.\]
+$M_p$ is the \term{plastic moment}, $Z$ the \term{plastic section modulus}, and $\frac ZS$ the \term{shape factor}. For a rectangle each half pulls or presses with $Y\frac{bh}2$, and the lever arm is $\frac h2$. So $Z=\frac{bh^2}4$ and $\frac ZS=1.5$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\foreach\k/\c/\t in{0/1.0/{$M<M_Y$},1/1.0/{$M=M_Y$},2/0.5/{$M=1.375\,M_Y$},3/0.0/{$M_p=1.5\,M_Y$}}{
+\begin{scope}[xshift={\k*4.0cm}]
+\draw[line width=0.8pt](0,-1)--(0,1);\draw[helper](-1.1,0)--(1.2,0);
+\ifnum\k=0\draw[mbblue,line width=0.8pt,fill=mbtint](0,1)--(-0.6,1)--(0.6,-1)--(0,-1);\fi
+\ifnum\k=1\draw[mbblue,line width=0.8pt,fill=mbtint](0,1)--(-0.9,1)--(0.9,-1)--(0,-1);\fi
+\ifnum\k=2\draw[mbblue,line width=0.8pt,fill=mbtint](0,1)--(-0.9,1)--(-0.9,0.5)--(0.9,-0.5)--(0.9,-1)--(0,-1);\fi
+\ifnum\k=3\draw[mbblue,line width=0.8pt,fill=mbtint](0,1)--(-0.9,1)--(-0.9,0)--(0.9,0)--(0.9,-1)--(0,-1);\fi
+\draw[line width=0.8pt](0,-1)--(0,1);\node at(0,-1.4){\t};
+\ifnum\k>0\node[anchor=south]at(-0.9,0.97){$-Y$};\node[anchor=west]at(0.92,-0.75){$Y$};\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{Stress over the height of a rectangular beam as $M$ grows (pull to the right).}\label{fig:p32plast}
+\end{figure}
+
+So a square steel bar of 50~mm with $Y=250$~MPa begins to yield at 5.2~kN\,m, and only at 7.8~kN\,m does it form a \term{plastic hinge}. An I-beam has nearly all its metal at the edge already, and its shape factor is only about 1.14. Engineers use this reserve in steel frames (Volume~P53, Chapter~5). It isn't there in glass, cast iron or wood.
+
+\quickq{A bar has only two thin flanges and hardly any web. What is its shape factor? Why?}
+
+\section{Shear stress in beams}
+
+\keyidea{If the bending moment changes along the beam, the parts above and below any level cut want to slide past each other. The shear stress there is $VQ/(Ib)$, greatest near the neutral axis.}
+
+\begin{theorem}{Shear stress in a beam}\label{thm:p32shear}\index{shear formula}\index{shear stress!in beams}
+In the beam of Theorem~\ref{thm:p32flex} let the shear force be $V$. At the height $y_1$, where the section has the width $b$, the shear stress, averaged over the width, is
+\[\tau=\frac{VQ}{I\,b},\qquad Q=\int_{\text{above }y_1}y\,dA.\]
+$Q$ is the area beyond the cut times the distance of its centroid from the neutral axis.
+\end{theorem}
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.5em}
+\emph{Proof.}\enspace Take a slice $dx$ of the beam and of it the part above $y_1$. The bending stresses press on its left face with $\int\frac{My}I\,dA=\frac{MQ}I$. On its right face the moment is $M+dM$, so the push there is larger by $\frac{Q\,dM}I$. This part stays in place, so a force on its lower face must make up for the difference. It is $\tau\,b\,dx$. With $dM=V\,dx$ (Volume~P2, Chapter~3)
+\[\tau\,b\,dx=\frac{Q\,V\,dx}I.\]
+The same $\tau$ acts in the upright section at this height, since shear stresses on crossing faces are equal (Property~1.2).\hfill\qedsymbol
+\end{minipage}\hfill\begin{minipage}[c]{58mm}\centering
+\begin{tikzpicture}[fig]
+\draw[body,fill=black!4,draw=black!40](0,-1.1)rectangle(1.9,1.1);\draw[body](0,0.35)rectangle(1.9,1.1);
+\draw[helper](-1.2,0)--(2.9,0);
+\foreach\y in{0.47,0.725,0.98}{\draw[-{Latex[length=1.5mm]},mbblue,line width=0.9pt]({-0.72*\y},\y)--(-0.02,\y);\draw[-{Latex[length=1.5mm]},mbblue,line width=0.9pt]({1.9+1.05*\y},\y)--(1.92,\y);}
+\draw[force](0.45,0.27)--(1.45,0.27);\node[anchor=north]at(0.95,-0.02){$\tau\,b\,dx$};
+\node[anchor=south]at(-0.75,1.02){$\frac{MQ}I$};\node[anchor=south]at(2.75,1.02){$\frac{(M+dM)Q}I$};
+\draw[dim](-0.35,0)--(-0.35,0.35);\draw[helper](-0.5,0.35)--(0,0.35);\node[anchor=east,inner sep=1pt]at(-0.42,0.17){$y_1$};
+\draw[dim](0,-1.3)--(1.9,-1.3);\node[anchor=north]at(0.95,-1.3){$dx$};
+\end{tikzpicture}
+
+{\small The part of the slice above $y_1$.}
+\end{minipage}
+
+In a rectangle, the part above $y_1$ has the area $b\left(\frac h2-y_1\right)$ and its centroid at $\frac12\left(\frac h2+y_1\right)$. So
+\begin{equation}\label{eq:p32para}
+\tau=\frac V{2I}\Bigl(\frac{h^2}4-y_1^2\Bigr),\qquad\tau_{\max}=\frac32\,\frac V{bh}\ \text{ at the neutral axis}.
+\end{equation}
+This is a parabola, with 0 at the upper and lower edge, where no neighbor can push. In a solid round section the greatest value is $\frac43\frac VA$. That is the third that was missing for the pin in Chapter~1. The formula gives only the average over the width. It is good for narrow sections and poor in a wide flange.
+
+Now the opening is complete. $n$ loose boards have $I=n\,\frac{bt^3}{12}$, glued ones $\frac{b\,(nt)^3}{12}$, which is $n^2$ times as much. For this the middle layer of glue carries $\tau_{\max}b=\frac{3V}{2h}=7.4$~N on each millimeter of the length, which is 7.4~kN on one meter.
+
+\quickq{A joist of $45\times195$~mm carries $V=3.0$~kN. How large is the shear stress at the neutral axis, at a quarter of the height, and at the upper edge?}
+
+\section{Shear flow, nails and webs}
+
+\keyidea{A joint along the beam must carry $VQ/I$ on each unit of its length. In an I-beam the web takes nearly all of $V$ and the flanges most of $M$.}
+
+Leave out the width in the shear formula, and you get the \term{shear flow}\index{shear flow!in beams}
+\begin{equation}\label{eq:p32flow}
+q=\tau b=\frac{VQ}I,\quad\text{a force per length, with $Q$ of the part that the joint holds}.
+\end{equation}
+
+\textbf{A nailed T.}\index{nail spacing}\index{built-up beam} The two boards of the T-beam in Section~2.2 are nailed together, and $V=1.2$~kN. The nails hold the flange, 2{,}000~mm$^2$ with its centroid 30~mm above the neutral axis, so $Q=60{,}000$~mm$^3$ and $q=\frac{1{,}200\cdot60{,}000}{5.33\cdot10^6}=13.5$~N/mm. If a nail holds 400~N, you need one every 29~mm. Glue on the 20~mm wide joint gets only 0.68~MPa. This is why wooden beams are glued. A weld is calculated the same way. Where $V$ is smaller, the nails may be farther apart.
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+\textbf{An I-beam.}\index{I-beam!shear in} In the beam of Figure~\ref{fig:p32sect} the shear stress jumps where the flange meets the web, because the width falls from 100 to 5.6~mm while $q$ goes on evenly. Integrate $\tau$ over the web: it carries 96\% of $V$. Along its height $\tau$ changes little, so the quick estimate
+\[\tau\approx\frac V{h_wt_w}\quad(h_w,t_w\text{: height, thickness of the web})\]
+is only 4\% below the greatest value. The flanges carry 85\% of $M$.
+\end{minipage}\hfill\begin{minipage}[c]{63mm}\centering
+\begin{tikzpicture}[fig,x=0.0165cm,y=0.0165cm]
+\draw[body](-50,-100)--(50,-100)--(50,-91.5)--(2.8,-91.5)--(2.8,91.5)--(50,91.5)--(50,100)--(-50,100)--(-50,91.5)--(-2.8,91.5)--(-2.8,-91.5)--(-50,-91.5)--cycle;
+\foreach\y in{65,25,-15,-55}\draw[-{Latex[length=1.8mm]},mbblue,line width=1pt](-12,\y)--(-12,\y-27);
+\foreach\s in{1,-1}{\draw[-{Latex[length=1.6mm]},mbblue,line width=0.8pt](\s*47,110)--(\s*12,110);\draw[-{Latex[length=1.6mm]},mbblue,line width=0.8pt](\s*12,-110)--(\s*47,-110);}
+\node[anchor=east]at(-17,0){$q$};
+\begin{scope}[shift={(100,0)}]
+\draw[line width=0.8pt](0,-100)--(0,100);\draw[helper](-8,0)--(95,0);
+\draw[main,fill=mbtint,line width=0.9pt](0,-100)--(3.5,-91.5)--(62.1,-91.5)--plot[domain=-91.5:91.5,samples=31]({80*(1-0.2236*(\x/91.5)^2)},\x)--(3.5,91.5)--(0,100)--cycle;
+\draw[line width=0.8pt](0,-100)--(0,100);\node[anchor=south]at(45,97){$\tau$};
+\end{scope}
+\end{tikzpicture}
+
+{\small Shear flow on the right face for $V>0$, and $\tau$ over the height.}
+\end{minipage}
+
+In the flanges the shear runs sideways. Cut the flange lengthwise at the distance $s$ from its edge, and (\ref{eq:p32flow}) gives a flow that grows from 0 at the edge up to the web. The flows from both sides join and run down the web. In a channel, which has flanges on one side only, these sideways forces form a couple, and the beam twists if you load it above the web (Volume~P50, Chapter~4).
+
+\quickq{Two planks of $150\times20$~mm lie flat on each other and are nailed together. $V=600$~N, and a nail holds 300~N. How many nails do you need on each meter?}
+
+\projectstep{Two sticks glued flat on each other are a beam of double height only if the glue covers the whole face. Then they are four times as stiff as loose ones, also against buckling.}
+
+\section{When shear decides}
+
+\keyidea{Long beams fail in bending. Shear decides in short beams, in wood along the grain, and in the core of a sandwich.}
+
+Compare the two greatest stresses in a rectangular beam on end supports with a force $P$ in the middle. With $M=\frac{PL}4$ and $V=\frac P2$,
+\[\sigma=\frac{3PL}{2bh^2},\qquad\tau=\frac{3P}{4bh},\qquad\frac\sigma\tau=\frac{2L}h.\]
+The bending stress wins with the slenderness $\frac Lh$. (Under an even load the ratio is $\frac Lh$.) Steel yields in shear at a little more than half of $Y$ (Chapter~3), so there shear matters only in very short beams and thin webs. Wood is different. It splits along the grain, and by Property~1.2 the shear stress acts there too.\index{wood!shear along the grain} For a common class of softwood (C24) a table allows 7.5~MPa in bending and 0.7~MPa in shear. So with a force in the middle, shear decides for $\frac Lh<5.4$.
+
+\textbf{A short wooden beam} of $100\times200$~mm carries a machine, 40~kN in the middle of a span of 0.60~m. $\sigma=9.0$~MPa is a little above the allowed 7.5. But $\tau=1.5$~MPa is twice what is allowed. This beam is likely to split along its middle. (With $\frac Lh=3$ it is too short for exact values, but the shear stress is far over the limit.)
+
+\textbf{A sandwich}\index{sandwich panel} has two thin strong faces, each of the thickness $t$, glued to a light core. With the distance $d$ between the middles of the faces, the faces carry $\sigma\approx\frac M{b\,t\,d}$, and the core $\tau\approx\frac V{b\,d}$, almost evenly. Take aluminum faces of 1~mm on 20~mm of foam. The panel is about 330 times as stiff in bending as the same two sheets as one plate of 2~mm. But the foam must bear all of $V$. If $V$ is too large, the foam tears. Even before that it deforms in shear, and this adds to the sag (Volume~P50, Chapter~8). Skis, wind turbine blades and aircraft floors are built like this.
+
+\quickq{A joist of $45\times195$~mm spans 4~m and carries an even load. With the allowed values above, what decides, bending or shear?}
+
+\lab{The lightest beam, and two rulers}{}
+
+The file \cmd{ipe.txt} has the sizes of 18 standard steel beams. We leave out their round inner corners, so $S$ comes out about 5\% below the maker's tables. The script goes from the lightest to the heaviest and stops at the first that holds: 8~m long on supports at 0 and 6~m, 10~kN/m everywhere and 20~kN at the free end, with 160~MPa in bending and 90~MPa in shear. Then it adds up the stresses over 200{,}000 slices of the section and must get back no force and the moment $M$. \cmd{beamvm} comes from Volume~P2 and gives $V$ and $M$.
+
+\labcode{labs/ch02_beam.m}
+\labout{labs/out/ch02_beam.txt}
+
+\begin{keepbox}{Any section made of layers}
+\cmd{s = layers([20 100 1; 100 20 1])} takes one row \cmd{[width height E]} for each layer, from the bottom up, here for the T. It gives the neutral axis \cmd{s.y}, the stiffness \cmd{s.EI} (this is $I$ if all \cmd{E} are 1), the plastic modulus \cmd{s.Z}, the stresses \cmd{s.sigma(M)} at the edges of each layer, and the shear flow \cmd{s.q(V)} between the layers. For nails, divide what a nail holds by \cmd{s.q(V)}. Use N and mm.
+\end{keepbox}
+
+\textbf{Now you.} (a)~Lay the same beam on its side, with the web level. Which size do you need now? (b)~Put two equal wooden or plastic rulers flat on each other across a gap of 25~cm. Hang 100 to 500~g in the middle, a hand's breadth above the table, and measure the sag to 0.2~mm, for one ruler, for two loose ones, and for two glued with hard glue over the whole face. The theory gives $1:\frac12:\frac18$. (We haven't tried it with real rulers.) Then try soft double-sided tape. (c)~Check the concrete beam of Section~2.4 with \cmd{layers}: one thin layer for the steel, one with nearly no $E$, and one for the pressed concrete.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.12}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Bending & $\sigma=-\frac{My}I$, $\ \kappa=\frac M{EI}$, $\ |\sigma|_{\max}=\frac{|M|}S$, $\ S=\frac Ic$ & elastic, slender\\
+With a normal force & $\sigma=\frac NA-\frac{My}I$; middle third $|e|\le\frac h6$ & small deflection\\
+Two materials & widths times $n=\frac{E_1}{E_2}$; stress times $n$ there & well joined\\
+Plastic & $M_Y=YS$, $\ M_p=YZ$; rectangle $Z=\frac{bh^2}4$ & ductile, no buckling\\
+Shear & $\tau=\frac{VQ}{Ib}$, $\ q=\frac{VQ}I$; $\ \frac{3V}{2A}$ in a rectangle & average over the width\\
+Which decides & $\frac\sigma\tau=\frac{2L}h$ & rectangle, force in the middle\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+A pole for the pole vault is 40~mm thick and bends to a radius of 1.6~m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the greatest strain. Does it depend on the material?\item The fiberglass has $E=40$~GPa. Find the stress.\item Why can't you make this pole from the aluminum of Table~1.1?\end{mbrow}
+\end{problem}
+\begin{problem}
+Which moment can these steel bars carry at 160~MPa? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $20\times60$~mm on edge;\item the same bar flat;\item a round bar with a diameter of 40~mm;\item a rectangular tube, 60~mm high, 40~mm wide, with 3~mm walls.\end{mbrow} Compare the moment per area of metal.
+\end{problem}
+\begin{problem}
+\begin{minipage}[t]{105mm}
+A C-clamp presses with 2.0~kN. The line of its screw is 80~mm from the inner edge of its back, which has a section of $10\times25$~mm. Find the stresses at the inner and the outer edge of the back. Which share comes from the pull alone?
+\end{minipage}\hfill\begin{minipage}[t]{40mm}\vspace{-4mm}\centering
+\begin{tikzpicture}[fig,scale=0.62]
+\draw[body](0,0)--(3.2,0)--(3.2,0.6)--(0.8,0.6)--(0.8,2.4)--(3.2,2.4)--(3.2,3.0)--(0,3.0)--cycle;
+\draw[force](2.7,1.1)--(2.7,0.6);\draw[force](2.7,1.9)--(2.7,2.4);\draw[helper](2.7,-0.2)--(2.7,3.2);
+\draw[dim](0.8,1.5)--(2.7,1.5);\node[anchor=south]at(1.75,1.5){80};\draw[dim](0,-0.25)--(0.8,-0.25);\draw[helper](0.8,0.6)--(0.8,-0.35);\node[anchor=north]at(0.4,-0.25){25};
+\end{tikzpicture}
+\end{minipage}
+\end{problem}
+\begin{problem}
+The T-section of Section~2.2 (centroid 80~mm above the foot and 40~mm below the top, $I=5.33\cdot10^6$~mm$^4$) is cast in iron, for which you allow 30~MPa in tension and 90~MPa in compression. Which positive moment can it carry with the flange up, and which with the flange down?
+\end{problem}
+\begin{problem}
+The I-beam of Figure~\ref{fig:p32sect} carries $M=25$~kN\,m and $V=60$~kN at the same section. Find the greatest bending stress and, with the quick formula, the shear stress in the web. Where in the section does each act?
+\end{problem}
+\begin{problem}
+A wooden box beam is 200~mm high. Its top and bottom are boards of $160\times20$~mm, and between them stand two boards, each 20~mm wide and 160~mm high. The top board is nailed down into both side boards. $V=2.0$~kN, and a nail holds 350~N. How far apart may the nails be in each row?
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item At the same moment, a steel bar and an aluminum bar of the same size have the same bending stress.\item The bending stress is zero at half the height of every beam.\item Where the bending stress is greatest in a rectangular section, the shear stress is zero.\item In a beam with constant $M$ there is no shear stress.\item If you glue a strip of steel under a wooden beam, the neutral axis moves up.\item At $M_p$ the neutral axis passes through the centroid of every section.\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Use them}
+\begin{problem}
+The axle of a railroad car carries 100~kN at each end, 0.25~m outside each wheel. The rails push up on the wheels. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Sketch $V$ and $M$. Which part is in pure bending?\item Which diameter does a solid axle need for 100~MPa?\item The axle turns. What happens to the stress at one point of its surface during a turn, and why is the allowed stress so low?\end{mbrow}
+\end{problem}
+\begin{problem}
+Joists of $45\times195$~mm span 4.0~m and carry a floor with 2.5~kN on each square meter. The allowed stresses are 7.5~MPa in bending and 0.7~MPa in shear. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How far apart may the joists be?\item How much of the allowed shear stress is used then?\item What limits real floors before both of these?\end{mbrow}
+\end{problem}
+\begin{problem}
+The leaf spring of a truck consists of six steel strips of $70\times10$~mm that can slide on each other. Take it as a beam of 1.2~m on end supports with 9.0~kN in the middle. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the greatest stress.\item What would it be in one solid bar of $70\times60$~mm, and how many times as stiff is that bar?\item Both must sag by the same distance over a bump. Which one breaks? Why is the spring made of leaves?\end{mbrow}
+\end{problem}
+\begin{problem}
+A garden wall is 2.0~m high and 0.24~m thick, of brick with 1{,}900~kg/m$^3$. In a storm the wind presses on one side with 500~N/m$^2$. Take one meter of its length. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the normal force and the moment at its foot, and the distance $e$ of the resultant from the middle.\item Does the wall need mortar that can be pulled? Would it tip over without any mortar?\item How high may such a wall be, so that nothing is pulled?\end{mbrow}
+\end{problem}
+\begin{problem}
+An old wooden beam, 100~mm wide and 200~mm high ($E=11$~GPa), gets two steel plates of $6\times200$~mm, one bolted to each side over the full height. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which share of the moment do the plates take?\item With 7.5~MPa allowed in the wood and 160~MPa in the steel, how much does the moment that it can carry grow?\item What do the bolts have to do?\end{mbrow}
+\end{problem}
+\begin{problem}
+A concrete slab has steel bars of 10~mm diameter every 150~mm, with their centers 150~mm below the upper face. Take a strip 1~m wide and $n=6.7$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the depth of the pressed zone.\item Find the stresses in steel and concrete for $M=12$~kN\,m.\item Which moment brings the steel to 200~MPa? Which material decides here?\end{mbrow}
+\end{problem}
+\begin{problem}
+A guard post is a square steel tube, 60~mm outside with 4~mm walls and $Y=250$~MPa. It is clamped at its foot. A car pushes on it sideways at a height of 0.50~m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item At which force does it begin to yield, and at which does it fold over?\item Find the shape factor of the tube and that of a solid round bar. Why do they differ?\item Why is folding just what you want from such a post?\end{mbrow}
+\end{problem}
+\begin{problem}
+A bridge beam is welded from two flanges of $200\times15$~mm and a web of $270\times10$~mm between them. Each flange is joined to the web by two welds, one on each side. $V=250$~kN. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which force does each weld carry per millimeter?\item Find the greatest shear stress in the web, exactly and with the quick formula.\end{mbrow}
+\end{problem}
+\begin{problem}
+A wooden bracket, 100~mm wide, is clamped to a wall and carries 600~N at its free end, 1.5~m from the wall. Allow 10~MPa in bending. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which height $h(x)$ must it have at the distance $x$ from the load, so that every section is used fully?\item How much wood does this shape save against a beam with constant height?\item Near the load $h$ would go to 0. Which height does the shear force need there, with 0.7~MPa?\end{mbrow}
+\end{problem}
+\begin{problem}
+Laminated wood, 140~mm wide, is to carry 30~kN in the middle of its span. Allow 7.5~MPa in bending and 0.7~MPa in shear. Which height do you need for a span of 0.80~m, and which for 5.0~m? Say each time what decides.
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Explore and explain}
+\begin{problem}
+Estimate to a power of ten the sideways force at the top that bends a steel flagpole for good. Choose believable sizes.
+\end{problem}
+\begin{problem}
+(Computer.) A laminated beam consists of eight boards of $120\times30$~mm, glued flat on each other. Two of them are of strong wood with $E=14$~GPa, six of ordinary wood with 9~GPa. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use \cmd{layers} to find the stiffness for every place of the two strong boards. Which place is best, which is worst?\item By how many percent does the best place beat eight ordinary boards?\item Where is the neutral axis if both strong boards lie at the bottom?\end{mbrow}
+\end{problem}
+\begin{problem}
+A concrete balcony sticks out 1.5~m from the wall. It is 150~mm thick and carries its own weight and 2.5~kN on each square meter. By mistake the workers laid the steel bars near the \emph{lower} face. The balcony stands for years, then falls without warning. Find the bending stress in the concrete where the balcony meets the wall, and compare it with the 3~MPa of Table~1.1. Explain why it stood, what changed, and where the bars belong.
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Starred problems}
+\begin{starproblem}
+You saw a rectangular beam with the width $b$ and the height $h$ out of a round log with the diameter $D$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\frac hb$ for the strongest and for the stiffest beam.\item How much does each of them lose where the other is best? Which share of the log's own $S$ and $I$ do you get?\item A square bar lies with one diagonal upright. Show that it gets \emph{stronger} if you plane a little off the upper and the lower edge. How much should you take off, and what do you gain?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A beam has a triangular section with the base $b$ below and the height $h$. It carries the shear force $V$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\tau$ at the distance $z$ from the tip, and show that it is greatest at half the height, with $\frac32\frac VA$.\item $Q$ is greatest at the centroid. Why isn't $\tau$? How large is it there?\item Do the same for a square bar with one diagonal upright. Where is $\tau$ greatest?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A sheet of the thickness $t$ is bent around a tool with the radius $R$ (to the middle of the sheet) and springs back a little when it is let go. Take the material of Section~2.5. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The part $|y|<c$ stays elastic. Show that $c=\frac{YR}E$ and $M=M_p\left(1-\frac{4c^2}{3t^2}\right)$.\item Letting go is elastic. Show that for thin elastic cores the final radius $R_f$ follows from $\frac1{R_f}\approx\frac1R-\frac{3Y}{Et}$.\item Calculate $R_f$ for $R=50$~mm, $t=2.0$~mm for structural steel and for the aluminum of Table~1.1. Which stress stays at the surface of the sheet?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A bimetal strip consists of two metals with $E_1,\alpha_1$ and $E_2,\alpha_2$, each of the thickness $t$, joined over their whole length. It is straight at first and then gets warmer by $\Delta T$. No load acts on it. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use the three steps of Method~1.6: a pair of forces $\pm F$ and two moments in each section, equal strains at the joint, Hooke's law. Show that
+$\kappa=\dfrac{(\alpha_2-\alpha_1)\,\Delta T}{t\,(1+m)}$ with $m=\dfrac{(E_1+E_2)^2}{12\,E_1E_2}$.\item Find $R$ for steel and aluminum with $t=0.50$~mm and $\Delta T=80$~K. How far does the end of a clamped strip of 100~mm move?\item Why does the choice of $E$ hardly matter?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A sandwich panel must have a given bending stiffness $D$ per meter of width with the least mass. The faces have the modulus $E$, the density $\rho_f$ and the thickness $t$ each, the core has the density $\rho_c$ and the thickness $d$. Take $t\ll d$, so $D=\frac12Etd^2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that in the lightest panel the core weighs twice as much as both faces together.\item Find $t$, $d$ and the mass per square meter for $D=15.2$~kN\,m, aluminum faces, and foam with 60~kg/m$^3$. Compare with the panel of Section~2.8 and with a solid aluminum plate of the same stiffness.\item Now the moment is given and the stress in the faces is limited. Which rule holds then for the masses? What does this calculation leave out?\end{mbrow}
+\end{starproblem}
+\countproblems
+
+\endgroup

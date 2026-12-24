@@ -1,0 +1,496 @@
+\chapter{Stress at a Point and Yielding}
+
+\begin{opening}
+Why does a sausage in a hot pan split along its length, and a twisted piece of chalk along a spiral?
+\end{opening}
+
+\bigpicture
+
+Twist a piece of chalk, 10~mm thick, with 0.20~N\,m. Straight across, Chapter~1 finds a shear stress of 1.0~MPa and no pull at all. But the chalk doesn't break there. It breaks along a spiral. On a cut along the spiral, at $45\dg$ to the axis, the same point has no shear stress, but a pull of 1.0~MPa. Chalk is weak when it is pulled, so it opens there (Figure~\ref{fig:p33three}a).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+% (a) chalk : rod r = 0.45, front of the right end moves up
+\begin{scope}
+\draw[body](0,-0.45)--(3.6,-0.45)arc[start angle=-90,end angle=90,x radius=0.16,y radius=0.45]--(0,0.45)arc[start angle=90,end angle=270,x radius=0.16,y radius=0.45];
+\draw[body](3.6,0)ellipse(0.16 and 0.45);
+\draw[line width=1.2pt,domain=-90:90,samples=40]plot({0.95-0.45*\x*pi/180},{0.45*sin(\x)});
+\draw[maparrow](4.1,-0.5)arc[start angle=255,end angle=105,x radius=0.16,y radius=0.52];
+\draw[maparrow](-0.3,0.5)arc[start angle=105,end angle=255,x radius=0.16,y radius=0.52];
+\begin{scope}[shift={(2.45,0)},rotate=45]\draw[fill=white,line width=0.6pt](-0.15,-0.15)rectangle(0.15,0.15);
+\draw[force](0.15,0)--(0.85,0);\draw[force](-0.15,0)--(-0.85,0);\draw[force](0,0.62)--(0,0.16);\draw[force](0,-0.62)--(0,-0.16);\end{scope}
+\node at(1.8,-1.25){(a) chalk, twisted};
+\end{scope}
+% (b) sausage
+\begin{scope}[xshift=5.6cm]
+\draw[body,rounded corners=4.6mm](-0.1,-0.48)rectangle(3.7,0.48);
+\draw[line width=1.2pt](0.45,0.13)..controls(0.8,0.2)and(1.1,0.2)..(1.4,0.13)(0.45,0.13)..controls(0.8,0.06)and(1.1,0.06)..(1.4,0.13);
+\draw[fill=white,line width=0.6pt](2.3,-0.15)rectangle(2.6,0.15);
+\draw[force](2.45,0.15)--(2.45,0.95);\draw[force](2.45,-0.15)--(2.45,-0.95);\draw[force](2.6,0)--(3.0,0);\draw[force](2.3,0)--(1.9,0);
+\node at(1.8,-1.25){(b) sausage, inner pressure};
+\end{scope}
+% (c) steel
+\begin{scope}[xshift=11.1cm]
+\draw[body](0,-0.45)--(1.35,-0.45)arc[start angle=-90,end angle=90,x radius=0.16,y radius=0.45]--(0,0.45)arc[start angle=90,end angle=270,x radius=0.16,y radius=0.45];
+\draw[body](1.35,0)ellipse(0.16 and 0.45);
+\draw[body](1.75,-0.45)--(3.5,-0.45)arc[start angle=-90,end angle=90,x radius=0.16,y radius=0.45]--(1.75,0.45)arc[start angle=90,end angle=270,x radius=0.16,y radius=0.45];
+\draw[body](3.5,0)ellipse(0.16 and 0.45);
+\draw[maparrow](4.0,-0.5)arc[start angle=255,end angle=105,x radius=0.16,y radius=0.52];
+\draw[maparrow](-0.3,0.5)arc[start angle=105,end angle=255,x radius=0.16,y radius=0.52];
+\begin{scope}[shift={(2.65,0)}]\draw[fill=white,line width=0.6pt](-0.15,-0.15)rectangle(0.15,0.15);
+\draw[-{Latex[length=1.6mm]},mbblue,line width=0.9pt](0.22,-0.2)--(0.22,0.22);\draw[-{Latex[length=1.6mm]},mbblue,line width=0.9pt](-0.22,0.2)--(-0.22,-0.22);\draw[-{Latex[length=1.6mm]},mbblue,line width=0.9pt](-0.2,0.22)--(0.22,0.22);\draw[-{Latex[length=1.6mm]},mbblue,line width=0.9pt](0.2,-0.22)--(-0.22,-0.22);\end{scope}
+\node at(1.75,-1.25){(c) soft steel, twisted};
+\end{scope}
+\end{tikzpicture}
+\caption{Where three bodies break, and the stress at one point of each surface.}\label{fig:p33three}
+\end{figure}
+
+In a sausage, the steam pulls the skin around twice as hard as along, so it tears lengthwise. A bar of soft steel, twisted too far, breaks straight across, where the shear stress is greatest, because its layers slide.
+
+So the stress at a point depends on the cut you look at. First you need the greatest pull and the greatest shear stress among all cuts, then a rule that tells you what the material can't bear. Metals have one rule, chalk and concrete another, and the same picture also gives the push of soil against a wall.
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Three numbers at a point}
+
+\keyidea{If all stresses lie in one plane, three numbers give the stress on every cut through a point. Multiply a symmetric matrix by the normal of the cut.}
+
+Nothing acts on the free surface of a loaded body. So a small square plate cut out there has stresses in its own plane only. This is \term{plane stress}.\smallskip
+
+\begin{minipage}[c]{84mm}\setlength{\parskip}{0.6em}
+On the face that looks in the $+x$ direction there are the normal stress $\sigma_x$, positive as a pull, and the shear stress $\tau_{xy}$, positive if it points in the $+y$ direction. On the face that looks to $-x$ both are reversed. The $y$ faces have $\sigma_y$ and, so that the plate doesn't start to spin, the same $\tau_{xy}$ (Chapter~1).
+
+In a beam, a positive $V$ points down on the right face. So it makes a \emph{negative} $\tau_{xy}$, of the size $\frac{VQ}{Ib}$.
+\end{minipage}\hfill\begin{minipage}[c]{70mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\begin{scope}
+\draw[body](-0.5,-0.5)rectangle(0.5,0.5);
+\foreach\a in{0,90,180,270}\draw[force]({0.5*cos(\a)},{0.5*sin(\a)})--({1.1*cos(\a)},{1.1*sin(\a)});
+\draw[-{Latex[length=1.7mm]},mbblue,line width=0.9pt](0.62,-0.4)--(0.62,0.42);\draw[-{Latex[length=1.7mm]},mbblue,line width=0.9pt](-0.62,0.4)--(-0.62,-0.42);
+\draw[-{Latex[length=1.7mm]},mbblue,line width=0.9pt](-0.4,0.62)--(0.42,0.62);\draw[-{Latex[length=1.7mm]},mbblue,line width=0.9pt](0.4,-0.62)--(-0.42,-0.62);
+\node[anchor=west,inner sep=1pt]at(1.12,0){$\sigma_x$};\node[anchor=south,inner sep=1pt]at(0,1.12){$\sigma_y$};\node[anchor=south west,inner sep=1pt]at(0.62,0.45){$\tau_{xy}$};
+\end{scope}
+\begin{scope}[shift={(3.0,-0.85)}]
+\coordinate(O)at(0,0);\coordinate(A)at(0,1.905);\coordinate(B)at(1.1,0);
+\draw[body](O)--(A)--(B)--cycle;
+\coordinate(M)at(0.55,0.953);
+\draw[force](M)--++(30:1.0)node[anchor=west,inner sep=1pt,black]{$\sigma$};\draw[force](M)--++(120:0.85)node[anchor=south west,inner sep=1pt,black]{$\tau$};
+\draw[helper](M)--++(0.95,0);\node[font=\scriptsize]at($(M)+(14:0.62)$){$\theta$};
+\draw[force](0,0.95)--(-0.75,0.95)node[anchor=east,inner sep=1pt,black]{$\sigma_x$};\draw[-{Latex[length=1.7mm]},mbblue,line width=0.9pt](-0.14,1.4)--(-0.14,0.35);\node[anchor=north,inner sep=1pt]at(-0.3,0.34){$\tau_{xy}$};
+\draw[force](0.55,0)--(0.55,-0.6)node[anchor=north,inner sep=1pt,black]{$\sigma_y$};\draw[-{Latex[length=1.7mm]},mbblue,line width=0.9pt](1.0,-0.14)--(0.12,-0.14);
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{theorem}{Stress on a turned cut}\label{thm:p33cut}\index{stress!on a turned cut}
+Let a cut have the normal $\vc n=(\cos\theta,\sin\theta)$, with $\theta$ counterclockwise from $x$. The force per area on it is $S\vc n$ with $S=\left(\begin{smallmatrix}\sigma_x&\tau_{xy}\\\tau_{xy}&\sigma_y\end{smallmatrix}\right)$. Its parts along $\vc n$ and along $\vc t=(-\sin\theta,\cos\theta)$ are the normal and the shear stress of the cut. With $m=\frac{\sigma_x+\sigma_y}2$ and $d=\frac{\sigma_x-\sigma_y}2$,
+\begin{equation}\label{eq:p33turn}
+\sigma(\theta)=m+d\cos2\theta+\tau_{xy}\sin2\theta,\qquad\tau(\theta)=-d\sin2\theta+\tau_{xy}\cos2\theta.
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof]
+Cut a small wedge from the plate, with the area $A$ on its sloping face. Its other faces look to $-x$ and $-y$ and have the areas $A\cos\theta$ and $A\sin\theta$. If the wedge shrinks, its weight and its mass times acceleration go to zero faster than the areas, so the forces on its faces balance: $\vc sA=(\sigma_x,\tau_{xy})A\cos\theta+(\tau_{xy},\sigma_y)A\sin\theta$. This is $\vc s=S\vc n$. Then
+$\sigma=\vc n\cdot S\vc n=\sigma_x\cos^2\theta+\sigma_y\sin^2\theta+2\tau_{xy}\sin\theta\cos\theta$ and $\tau=\vc t\cdot S\vc n=(\sigma_y-\sigma_x)\sin\theta\cos\theta+\tau_{xy}(\cos^2\theta-\sin^2\theta)$. The double angles give (\ref{eq:p33turn}).
+\end{proof}
+
+The proof uses balance alone, so it holds for every material, elastic or not. Take $\sigma_x=80$, $\sigma_y=20$ and $\tau_{xy}=40$~MPa in a steel plate, with a weld whose normal has $\theta=30\dg$. The weld is pulled with $50+30\cos60\dg+40\sin60\dg=99.6$~MPa and sheared with only $-30\sin60\dg+40\cos60\dg=-6.0$~MPa. On the perpendicular cut the pull is $100-99.6=0.4$~MPa, because $\sigma(\theta)+\sigma(\theta+90\dg)=2m$ always.
+
+\quickq{A bar is pulled along its axis with 100~MPa. Find the normal and the shear stress on a cut at $45\dg$. On which cuts is there no shear stress?}
+
+\section{Mohr's circle and principal stresses}
+
+\keyidea{As the cut turns, its normal and shear stress run around a circle, twice as fast as the cut. The greatest and least normal stresses are the eigenvalues of $S$, and there is no shear on their cuts.}
+
+In (\ref{eq:p33turn}) the pair $(\sigma-m,\tau)$ is the vector $(d,\tau_{xy})$, turned by $-2\theta$. A turned vector keeps its length, so $(\sigma-m)^2+\tau^2=R^2$ with $R=\sqrt{d^2+\tau_{xy}^2}$. This is \term{Mohr's circle}\index{Mohr's circle!of stress} (Figure~\ref{fig:p33mohr}). Draw $\tau$ \emph{downward}. Then the point runs around the circle in the same direction in which you turn the cut, through twice the angle. The $x$ face is the point $X=(\sigma_x,\tau_{xy})$, and the $y$ face lies opposite, at $Y=(\sigma_y,-\tau_{xy})$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.038]
+\draw[axisline](-14,0)--(150,0)node[anchor=south east,inner sep=2pt]{$\sigma$ (MPa)};\draw[axisline](0,58)--(0,-62)node[anchor=west]{$\tau$ (MPa)};
+\draw[main](50,0)circle(50);
+\draw[helper](20,40)--(80,-40);
+\coordinate(C)at(50,0);\coordinate(X)at(80,-40);\coordinate(P)at(100,0);
+\pic[ang,angle radius=4mm]{angle=X--C--P};\node[font=\scriptsize]at(71.5,-9){$53.1\dg$};
+\foreach\p in{(80,-40),(20,40),(50,0),(100,0),(0,0)}\node[dot]at\p{};
+\node[anchor=north west,inner sep=2pt]at(80,-41){$X$ (80, 40)};\node[anchor=south east,inner sep=1pt]at(-3,41){$Y$ (20, $-40$)};
+\node[anchor=north west,inner sep=2pt]at(101,-1){$\sigma_1=100$};\node[anchor=south east,inner sep=2pt]at(-1,1){$\sigma_2=0$};
+\node[anchor=south west,inner sep=3pt]at(47,0){$m=50$};
+\draw[helper](50,0)--(50,-50);\node[anchor=east,inner sep=4pt]at(50,-28){$R=50$};
+\end{scope}
+\begin{scope}[xshift=8.4cm,yshift=0cm]
+\draw[body](-0.5,-0.5)rectangle(0.5,0.5);
+\draw[force](0.5,0)--(1.3,0)node[anchor=west,inner sep=1pt,black]{80};\draw[force](-0.5,0)--(-1.3,0);\draw[force](0,0.5)--(0,0.7);\node[anchor=south,inner sep=1pt]at(0,0.72){20};\draw[force](0,-0.5)--(0,-0.7);
+\draw[-{Latex[length=1.7mm]},mbblue,line width=0.9pt](0.62,-0.2)--(0.62,0.2);\draw[-{Latex[length=1.7mm]},mbblue,line width=0.9pt](-0.62,0.2)--(-0.62,-0.2);
+\draw[-{Latex[length=1.7mm]},mbblue,line width=0.9pt](-0.45,0.6)--(-0.08,0.6);\draw[-{Latex[length=1.7mm]},mbblue,line width=0.9pt](0.45,-0.6)--(0.08,-0.6);
+\node[anchor=south west,inner sep=1pt]at(0.6,0.2){40};
+\end{scope}
+\begin{scope}[xshift=12.0cm]
+\begin{scope}[rotate=26.565]\draw[body](-0.5,-0.5)rectangle(0.5,0.5);\draw[force](0.5,0)--(1.5,0);\draw[force](-0.5,0)--(-1.5,0);\end{scope}
+\draw[helper](0,0)--(1.5,0);\node[font=\scriptsize]at(1.25,0.27){$26.6\dg$};\node[anchor=south,inner sep=2pt]at(26.565:1.45){100};
+\end{scope}
+\end{tikzpicture}
+\caption{Mohr's circle for 80, 20 and 40~MPa, and the same point seen from two squares.}\label{fig:p33mohr}
+\end{figure}
+
+\begin{theorem}{Principal stresses}\label{thm:p33prin}\index{principal stress}\index{shear stress!greatest}
+The greatest and the least normal stress of these cuts are the eigenvalues of $S$,
+\[\sigma_{1,2}=m\pm R=\frac{\sigma_x+\sigma_y}2\pm\sqrt{\Bigl(\frac{\sigma_x-\sigma_y}2\Bigr)^2+\tau_{xy}^2},\qquad\tan2\theta_p=\frac{2\tau_{xy}}{\sigma_x-\sigma_y}.\]
+Their cuts are perpendicular to each other and carry no shear. The angle $2\theta_p$ of the vector $(d,\tau_{xy})$ belongs to $\sigma_1$. At $45\dg$ from these cuts the shear stress has its greatest size $R$, with the normal stress $m$.
+\end{theorem}
+\begin{proof}[Proof]
+All of this can be read from the circle. Or argue with the matrix: no shear on a cut means that $S\vc n$ is parallel to $\vc n$, so $\vc n$ is an eigenvector and $\sigma$ its eigenvalue. A symmetric matrix has perpendicular eigenvectors, and its eigenvalues are the extreme values of $\vc n\cdot S\vc n$ (Volume~M5, Chapter~5). The second moments of an area follow the same rule (Volume~P2, Chapter~3).
+\end{proof}
+
+\textbf{The third direction.} A cut parallel to the surface has no stress. So it is a principal cut too, with the principal stress 0. The same circle argument holds for cuts that turn between any two principal directions, so there are three circles. The greatest shear stress of all is half the difference between the greatest and the least of the \emph{three} numbers $\sigma_1,\sigma_2,0$.\index{shear stress!out of plane} (Problem~21 shows that slanted cuts don't beat this.) Deep inside a body $S$ is a symmetric $3\times3$ matrix with three principal stresses (Volume~P50, Chapter~1).
+
+\begin{mistake}
+Taking $R$ for the greatest shear stress when $\sigma_1$ and $\sigma_2$ have the same sign. For 100 and 60~MPa, $R=20$~MPa, but a cut that slants into the depth has $\frac{100-0}2=50$~MPa.
+\end{mistake}
+
+\quickq{Find the principal stresses and their directions for the twisted chalk, where $\sigma_x=\sigma_y=0$ and $\tau_{xy}=\tau$. What does the circle look like if $\sigma_x=\sigma_y$ and $\tau_{xy}=0$?}
+
+\section{Strain gauges}
+
+\keyidea{Strain turns by the same rules as stress, with $\frac\gamma2$ in place of $\tau$. So three strain gauges in different directions tell you everything about a point of a surface.}
+
+You can't see stress, but you can measure strain. A \term{strain gauge} is a zigzag of thin metal foil, glued to the surface. When it stretches with the surface, its electrical resistance grows in proportion. It measures the strain in its own direction only.
+
+\begin{minipage}[c]{106mm}\setlength{\parskip}{0.6em}
+\begin{property}{Strain in any direction}\label{prop:p33strain}\index{strain!in any direction}\index{Mohr's circle!of strain}
+For small strains $\varepsilon_x,\varepsilon_y,\gamma_{xy}$, a line at the angle $\theta$ from $x$ has the strain
+\[\varepsilon(\theta)=\varepsilon_x\cos^2\theta+\varepsilon_y\sin^2\theta+\gamma_{xy}\sin\theta\cos\theta.\]
+\end{property}
+\end{minipage}\hfill\begin{minipage}[c]{46mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\draw[helper](0,0)rectangle(2.2,1.5);
+\draw[body,fill opacity=0.5](0,0)--(2.5,0)--(3.0,1.72)--(0.5,1.72)--cycle;
+\draw[black,line width=0.8pt](0,0)--(2.2,1.5);\draw[main](0,0)--(3.0,1.72);
+\coordinate(O)at(0,0);\coordinate(X)at(2,0);\coordinate(D)at(2.2,1.5);\node at(18:0.95){$\theta$};
+\node[anchor=north]at(1.1,0){$dx$};\node[anchor=east]at(0,0.75){$dy$};
+\end{tikzpicture}
+\end{minipage}
+\begin{proof}[Proof]
+Take a rectangle with the sides $dx=ds\cos\theta$ and $dy=ds\sin\theta$, so that the line is its diagonal. The strains move the far corner by $\varepsilon_xdx+\gamma_{xy}dy$ to the right and by $\varepsilon_ydy$ up. For small strains only the part of this motion along the diagonal makes it longer: $(\varepsilon_xdx+\gamma_{xy}dy)\cos\theta+\varepsilon_ydy\sin\theta$. Divide by $ds$.
+\end{proof}
+
+This is $\sigma(\theta)$ of Theorem~\ref{thm:p33cut} with $\varepsilon_x,\varepsilon_y,\frac{\gamma_{xy}}2$ in place of $\sigma_x,\sigma_y,\tau_{xy}$. So there is a circle of strain, and there are principal strains $\varepsilon_{1,2}$ between which the angle stays $90\dg$. A \term{rosette} is a set of three gauges in one place. With gauges at $0\dg$, $45\dg$ and $90\dg$ the property gives $\varepsilon_{45}=\frac12(\varepsilon_0+\varepsilon_{90}+\gamma_{xy})$, so
+\[\varepsilon_x=\varepsilon_0,\qquad\varepsilon_y=\varepsilon_{90},\qquad\gamma_{xy}=2\varepsilon_{45}-\varepsilon_0-\varepsilon_{90}.\]
+
+\textbf{A bridge girder} shows 500, 300 and $-100$ microstrain ($10^{-6}$). So $\gamma_{xy}=200$, the center of the circle is at 200 and its radius is $\sqrt{300^2+100^2}=316$. The principal strains are 516 and $-116$ microstrain. The first lies at $\frac12\arctan\frac{100}{300}=9.2\dg$ from the first gauge, toward the second. The next section turns them into stresses.
+
+\quickq{Gauges at $0\dg$ and $90\dg$ both show 200 microstrain. What does a third one show at $45\dg$ if $\gamma_{xy}=0$? And if $\gamma_{xy}=100$ microstrain?}
+
+\section{Hooke's law in three dimensions}
+
+\keyidea{Each normal stress stretches its own direction and shrinks the two others. The two constants $E$ and $\nu$ also fix the shear modulus and the change of volume.}
+
+When several stresses act at once, add up the strains that Chapter~1 found for each. This holds for metals, glass, concrete and rubber. Wood and carbon fiber have other constants along the grain than across, so they need a longer law.
+
+\begin{law}{Hooke's law for a material that is the same in all directions}\label{law:p33hooke}\index{Hooke's law!in three dimensions}
+For small strains below yield,
+\[\varepsilon_x=\frac{\sigma_x-\nu(\sigma_y+\sigma_z)}E,\quad\varepsilon_y=\frac{\sigma_y-\nu(\sigma_z+\sigma_x)}E,\quad\varepsilon_z=\frac{\sigma_z-\nu(\sigma_x+\sigma_y)}E,\quad\gamma_{xy}=\frac{\tau_{xy}}G.\]
+A temperature change $\Delta T$ adds $\alpha\,\Delta T$ to each normal strain and nothing to $\gamma_{xy}$.
+\end{law}
+
+On a free surface $\sigma_z=0$. Where $\tau=0$ also $\gamma=0$, so both have the same principal directions:\index{rosette!stress from}
+\begin{equation}\label{eq:p33inv}
+\sigma_1=\frac E{1-\nu^2}(\varepsilon_1+\nu\varepsilon_2),\qquad\sigma_2=\frac E{1-\nu^2}(\varepsilon_2+\nu\varepsilon_1).
+\end{equation}
+The girder above, with $E=200$~GPa and $\nu=0.3$, has $\sigma_1=106$ and $\sigma_2=8.5$~MPa. In the second direction it gets \emph{shorter} although it is pulled a little.
+
+\begin{theorem}{Shear modulus and bulk modulus}\label{thm:p33GK}\index{shear modulus!from E and nu@from $E$ and $\nu$}\index{bulk modulus}
+For such a material $\ G=\dfrac E{2(1+\nu)}\ $ and $\ \dfrac{\Delta V}V=\dfrac{1-2\nu}E(\sigma_x+\sigma_y+\sigma_z)$. Under an equal pressure $p$ from all sides, $\frac{\Delta V}V=-\frac pK$ with the bulk modulus $K=\frac E{3(1-2\nu)}$.
+\end{theorem}
+\begin{proof}[Proof]
+Let there be only a shear stress $\tau$. Its principal stresses are $\tau$ and $-\tau$, so $\varepsilon_1=\frac{\tau-\nu(-\tau)}E=\frac{1+\nu}E\tau$ and $\varepsilon_2=-\varepsilon_1$. The circle of strain has the radius $\varepsilon_1$, and seen from the sheared square this radius is $\frac\gamma2$. So $\frac\gamma2=\frac{1+\nu}E\tau$, and $G=\frac\tau\gamma$. A box with the sides $a,b,c$ gets the volume $abc(1+\varepsilon_x)(1+\varepsilon_y)(1+\varepsilon_z)$. For small strains the relative change is $\varepsilon_x+\varepsilon_y+\varepsilon_z$. Add the three equations of the law.
+\end{proof}
+
+So steel has $G=77$~GPa. No material may swell under pressure, so $\nu\le\frac12$. Rubber, with $\nu\approx0.49$, hardly changes its volume. That matters in a steel hole, where it can't move sideways. With $\varepsilon_x=\varepsilon_y=0$ the first two equations give $\sigma_x=\sigma_y=\frac\nu{1-\nu}\sigma_z$, and the third gives
+\[\frac{\sigma_z}{\varepsilon_z}=\frac{(1-\nu)E}{(1+\nu)(1-2\nu)}=17\,E\ \text{ for }\nu=0.49.\]
+The rubber is now 17 times stiffer. If sideways motion is blocked in one direction only, as deep inside a long dam, you have \term{plane strain}: $\varepsilon_z=0$ needs the stress $\sigma_z=\nu(\sigma_x+\sigma_y)$.
+
+\quickq{How does the volume change in a pulled steel bar and in a twisted shaft?}
+
+\section{Thin pressure vessels}
+
+\keyidea{Pressure in a closed tube pulls its wall around twice as hard as along. In a ball the wall is pulled in all directions with the smaller of the two values.}
+
+Pipes, boilers, gas bottles and balloons have walls that are thin compared with their radius. Then the stress hardly changes over the thickness, and balance alone gives it.\smallskip
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+\begin{theorem}{Thin closed tube and thin ball}\label{thm:p33ves}\index{pressure vessel}\index{hoop stress}
+The wall has the thickness $t$ and the inner radius $r$, with $t\le\frac r{10}$. The pressure inside is higher than outside by $p$. Far from the ends of a closed tube, the \emph{hoop stress} $\sigma_h$ around it and the stress $\sigma_a$ along it are
+\[\sigma_h=\frac{pr}t\qquad\text{and}\qquad\sigma_a=\frac{pr}{2t}.\]
+In a ball the stress is $\frac{pr}{2t}$ in every direction of the wall.
+\end{theorem}
+\end{minipage}\hfill\begin{minipage}[c]{52mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\begin{scope}
+\draw[body,fill=mbmid](-1.2,0)arc[start angle=180,end angle=360,radius=1.2]--(1.05,0)arc[start angle=0,end angle=-180,radius=1.05]--cycle;
+\fill[mbtint](-1.05,0)arc[start angle=180,end angle=360,radius=1.05]--cycle;\draw[helper](-1.05,0)--(1.05,0);
+\draw[force](-1.125,0)--(-1.125,0.9);\draw[force](1.125,0)--(1.125,0.9);
+\foreach\x in{-0.8,-0.4,0,0.4,0.8}\draw[-{Latex[length=1.5mm]},mbblue,line width=0.6pt](\x,0.5)--(\x,0.02);
+\node[anchor=south]at(0,0.5){$p$};\node[anchor=west,inner sep=2pt]at(1.15,0.6){$\sigma_h$};
+\draw[dim](0,-0.02)--(-45:1.05);\node[anchor=north east,inner sep=1pt]at(0.42,-0.42){$r$};
+\end{scope}
+\begin{scope}[yshift=-2.2cm]
+\draw[body](0.5,0.6)--(-0.6,0.6)..controls(-1.35,0.6)and(-1.35,-0.6)..(-0.6,-0.6)--(0.5,-0.6);
+\draw[helper](0.5,0.6)--(0.5,-0.6);
+\draw[force](0.5,0.6)--(1.1,0.6);\draw[force](0.5,-0.6)--(1.1,-0.6);
+\foreach\y in{-0.35,0,0.35}\draw[-{Latex[length=1.5mm]},mbblue,line width=0.6pt](1.0,\y)--(0.52,\y);
+\node[anchor=west,inner sep=2pt]at(1.02,0){$p$};\node[anchor=west,inner sep=2pt]at(1.12,0.6){$\sigma_a$};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{proof}[Proof]
+Cut a piece of the length $L$ lengthwise, and keep half of the tube with the gas in it. The pressure on the flat face of the gas pushes with $p\cdot2rL$. The two cut walls pull with $\sigma_h\cdot2tL$. Now cut across. The gas pushes with $p\,\pi r^2$ and the wall pulls with $\sigma_a\cdot2\pi rt$, and it's the same for a ball. The pressure $p$ on the wall itself is small compared with $\frac{pr}t$.
+\end{proof}
+
+So the sausage splits along its length. \textbf{A drink can} of aluminum ($E=70$~GPa, $\nu=0.33$) with $r=33$~mm and $t=0.10$~mm at $p=0.35$~MPa has $\sigma_h=115$ and $\sigma_a=58$~MPa. The strains are $\varepsilon_h=\frac{pr}{2Et}(2-\nu)=1{,}378$ and $\varepsilon_a=\frac{pr}{2Et}(1-2\nu)=281$ microstrain. Their ratio is 4.9, not 2, because each stress also shrinks the other direction. A gauge on a full can shows all of this strain when you open it.
+
+\quickq{A gas tank is a tube with half balls as ends, all with the same wall. Where does it fail first? Which wall would give the ends the same greatest stress as the tube?}
+
+\section{When metal yields}
+
+\keyidea{Metal yields when it has to change its shape too much. Equal pressure from all sides doesn't count, so the criteria use only the differences of the principal stresses.}
+
+A tensile test gives the yield stress $Y$. Pressure from all sides, even far above $Y$, doesn't make a solid metal yield. Two rules agree with both facts and need no other test. They fit measurements and don't follow from the laws of mechanics (Volume~P53, Chapter~2).
+
+\begin{law}{Yield criteria}\label{law:p33yield}\index{Tresca criterion}\index{von Mises stress}\index{yield criterion}
+Let a ductile metal, the same in all directions, have the principal stresses $\sigma_1,\sigma_2,\sigma_3$.
+\begin{parts}
+\item \textbf{Tresca:} it yields when $\tau_{\max}$ reaches $\frac Y2$, its value in the tensile test.
+\item \textbf{von Mises:} it yields when the \emph{von Mises stress} $\sigma_e=\sqrt{\frac{(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2}2}$ reaches $Y$.
+\end{parts}
+\end{law}
+
+On a free surface $\sigma_3=0$. With $\sigma_1+\sigma_2=\sigma_x+\sigma_y$ and $\sigma_1\sigma_2=\det S=\sigma_x\sigma_y-\tau_{xy}^2$ this is
+\begin{equation}\label{eq:p33mises}
+\sigma_e=\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}=\sqrt{\sigma_x^2-\sigma_x\sigma_y+\sigma_y^2+3\tau_{xy}^2}.
+\end{equation}
+
+\begin{theorem}{Energy of a change of shape}\label{thm:p33energy}\index{strain energy!of volume and shape}
+The elastic energy per volume is the sum of two parts. The first belongs to the change of volume and contains only the mean stress $\sigma_m=\frac{\sigma_1+\sigma_2+\sigma_3}3$. The second belongs to the change of shape and is $\frac{1+\nu}{3E}\,\sigma_e^2$, so von Mises' rule limits this energy.
+\end{theorem}
+\begin{proof}[Proof]
+A stress that grows from 0 to $\sigma_1$ does the work $\frac12\sigma_1\varepsilon_1$ per volume, and with Hooke's law the three directions together store
+\[u=\frac1{2E}\bigl(\sigma_1^2+\sigma_2^2+\sigma_3^2-2\nu(\sigma_1\sigma_2+\sigma_2\sigma_3+\sigma_3\sigma_1)\bigr).\]
+Replace all three by $\sigma_m$ to get the part for pure volume change, $u_V=\frac{3(1-2\nu)}{2E}\sigma_m^2$. The remaining stresses $\sigma_i-\sigma_m$ have the sum 0, so they change no volume. And a stress $\sigma_m$ that is equal in all directions does no work if the volume stays the same. So the two energies add. Write $s$ for the sum of the squares and $q$ for the sum of the products. Then $9\sigma_m^2=s+2q$, and
+\[u-u_V=\frac{s-2\nu q}{2E}-\frac{(1-2\nu)(s+2q)}{6E}=\frac{1+\nu}{3E}(s-q)=\frac{1+\nu}{3E}\,\sigma_e^2.\qedhere\]
+\end{proof}
+
+Tests on metal tubes scatter around both rules, on average a little closer to von Mises. Tresca is on the safe side. Von Mises is one smooth formula, so programs use it.\smallskip
+
+\begin{minipage}[c]{84mm}\setlength{\parskip}{0.6em}
+In the plane of $\sigma_1$ and $\sigma_2$ the limits are an ellipse and a hexagon inside it. They touch at six points. They are farthest apart in pure shear, where Tresca allows $\tau=\frac Y2$ and von Mises $\frac Y{\sqrt3}=0.577\,Y$, 15\% more, and for a closed tube. There $\sigma_h$ and $\frac{\sigma_h}2$ give $\sigma_e=\frac{\sqrt3}2\sigma_h$. The can above has $\sigma_e=100$~MPa.
+\end{minipage}\hfill\begin{minipage}[c]{68mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis equal image,width=6.9cm,xmin=-1.4,xmax=1.55,ymin=-1.3,ymax=1.35,xtick=\empty,ytick=\empty,xlabel={$\frac{\sigma_1}Y$},ylabel={$\frac{\sigma_2}Y$}]
+\addplot[main,domain=0:360,samples=121]({cos(x)+sin(x)/sqrt(3)},{cos(x)-sin(x)/sqrt(3)});
+\addplot[black,line width=0.9pt]coordinates{(1,0)(1,1)(0,1)(-1,0)(-1,-1)(0,-1)(1,0)};
+\addplot[helper]coordinates{(-0.95,0.95)(0.95,-0.95)};
+\addplot[only marks,mark=*,mark size=1.6pt,mbblue]coordinates{(0.57735,-0.57735)(1.1547,0.57735)};
+\addplot[only marks,mark=*,mark size=1.6pt,black]coordinates{(0.5,-0.5)(1,0.5)};
+\node[font=\scriptsize,anchor=west]at(axis cs:0.68,-0.56){pure shear};\node[font=\scriptsize,anchor=north west,inner sep=1pt]at(axis cs:1.02,-0.02){1};\node[font=\scriptsize,anchor=south east,inner sep=1.5pt]at(axis cs:-0.02,1.02){1};\node[font=\scriptsize,anchor=south east,inner sep=1.5pt]at(axis cs:-1.02,0){$-1$};\node[font=\scriptsize,anchor=north west,inner sep=2pt]at(axis cs:0.0,-1.02){$-1$};
+\node[font=\scriptsize,anchor=west]at(axis cs:1.17,0.68){tube};
+\node[font=\scriptsize,mbblue,anchor=south east]at(axis cs:-0.5,0.95){von Mises};
+\node[font=\scriptsize,anchor=center,align=center]at(axis cs:-0.42,-0.45){Tresca};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\quickq{A steel has $Y=250$~MPa. Does it yield if $\sigma_1=200$~MPa and $\sigma_2$ is (a) 100, (b) $-100$~MPa?}
+
+\section{Loads together, and the safety factor}
+
+\keyidea{Stresses of different loads at the same point and on the same faces add up. Find the worst point first, then turn its stresses into one number and compare it with $Y$.}
+
+A crank, a sign post in the wind or a pipe under pressure carries several loads at once.
+
+\begin{method}{A body with several loads}\label{met:p33comb}\index{combined loads}\index{critical point}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Cut where the internal forces are large, and find $N$, $V$, $M$ and $T$ there.
+\item Pick the points that may be worst: where bending gives the greatest $\sigma$, where $V$ gives the greatest $\tau$, and where both are large, as at the joint of web and flange.
+\item At each point add $\frac NA$, $-\frac{My}I$, $\frac{pr}{2t}$ on the same face (the hoop stress $\frac{pr}t$ acts on the other one, so it is $\sigma_y$). Add the shear stresses from $V$ and $T$ with their signs. This needs an elastic body and small deflections.
+\item Find $\sigma_e$, or $\tau_{\max}$. The safety factor against yield is $n=\frac Y{\sigma_e}$.
+\end{enumerate}
+\end{method}
+
+\textbf{A drive shaft} of diameter $D$ carries a bending moment $M=600$~N\,m and a torque $T=800$~N\,m. The worst point lies on the surface, farthest from the neutral axis. There $\sigma=\frac{32M}{\pi D^3}$ and $\tau=\frac{16T}{\pi D^3}$ (Chapters~1 and~2), and the shear stress from $V$ is zero. So
+\[\sigma_e=\sqrt{\sigma^2+3\tau^2}=\frac{32}{\pi D^3}\sqrt{M^2+\tfrac34T^2},\qquad2\tau_{\max}=\sqrt{\sigma^2+4\tau^2}=\frac{32}{\pi D^3}\sqrt{M^2+T^2}.\]
+With $Y=250$~MPa and $n=2.5$, 100~MPa are allowed. That takes $D=45.4$~mm by von Mises and 46.7~mm by Tresca. But the shaft turns while $M$ stays, so each fiber is pulled and pressed in turn. After millions of turns it can crack far below $Y$, by fatigue (Volume~P18, Chapter~6).
+
+What does $n=2.5$ mean? If all stresses grow in proportion to the load, the load may grow 2.5 times before the first point yields. If one part stays fixed, as in a tightened bolt, or if the stress grows faster than the load, as in a column (Chapter~4), multiply the \emph{load} by $n$ and calculate again. The factor covers what you don't know about loads, material and model. A \term{proof test} takes some doubt away: a new gas bottle is filled with water and pressed well above its working pressure once.
+
+\quickq{Double all loads on the shaft. By which factor must $D$ grow?}
+
+\section{Brittle materials and soil}
+
+\keyidea{Materials that crack or slide apart are much stronger when they are pressed. Their limit depends on the pressure on the cut, and Mohr's circle shows when it is reached.}
+
+\textbf{Chalk, glass, concrete and cast iron}\index{brittle material} break before they yield. If they are only pulled, they crack at right angles to $\sigma_1$ when it reaches the tensile strength $S_t$. Their strength in compression, $S_c$, is several times larger, for concrete about ten times. If $\sigma_1\ge0\ge\sigma_2$, \emph{Mohr's criterion}\index{Mohr's criterion} draws a straight line between the two tests: they break when $\frac{\sigma_1}{S_t}-\frac{\sigma_2}{S_c}=1$. The chalk, with $\sigma_1=-\sigma_2$, breaks a little below $S_t$.
+
+\textbf{Soil} holds by friction between its grains, so a cut can take more shear if it is pressed harder. For soil, count \emph{pressure} as positive.
+
+\begin{law}{Strength of soil (Coulomb)}\label{law:p33soil}\index{soil!strength}\index{cohesion}
+Soil slides along a cut when the shear stress on it reaches $\tau=c+\sigma\tan\varphi$. Here $\sigma$ is the pressure between the grains, $c$ the \term{cohesion} (0 for dry sand, more for clay) and $\varphi$ the friction angle, about $30\dg$ to $40\dg$ for sand. Both are fitted to tests.
+\end{law}
+
+At the depth $z$ under level ground the soil above presses with $\sigma_v=\rho gz$. If a wall holds it from the side and gives way a little, the side pressure $\sigma_s$ falls. Mohr's circle grows until it touches the line of the law, and the soil slides down behind the wall. If the wall is pushed into the soil, $\sigma_s$ grows beyond $\sigma_v$ until the circle touches again.
+
+\begin{theorem}{Rankine's earth pressure}\label{thm:p33rank}\index{earth pressure}\index{Rankine's theory}
+Behind an upright smooth wall under level ground, the side pressure has the two limits
+\begin{align*}
+\text{\emph{active}, the wall gives way:}\quad&\sigma_s=K_a\sigma_v-2c\sqrt{K_a},&K_a&=\tan^2\bigl(45\dg-\tfrac\varphi2\bigr)=\tfrac{1-\sin\varphi}{1+\sin\varphi},\\
+\text{\emph{passive}, the wall is pushed in:}\quad&\sigma_s=K_p\sigma_v+2c\sqrt{K_p},&K_p&=\tan^2\bigl(45\dg+\tfrac\varphi2\bigr)=\tfrac1{K_a}.
+\end{align*}
+\end{theorem}
+
+\begin{proof}[Proof]
+A smooth wall takes no shear, so $\sigma_v$ and $\sigma_s$ are principal stresses. The circle has the center $m=\frac{\sigma_v+\sigma_s}2$ and the radius $\frac{|\sigma_v-\sigma_s|}2$. Its center has the distance $(c+m\tan\varphi)\cos\varphi=c\cos\varphi+m\sin\varphi$ from the line. In the active state this gives $\sigma_v-\sigma_s=2c\cos\varphi+(\sigma_v+\sigma_s)\sin\varphi$. Solve for $\sigma_s$ and use $\frac{\cos\varphi}{1+\sin\varphi}=\sqrt{K_a}$. In the passive state $\sigma_v$ and $\sigma_s$ change places.
+\end{proof}
+
+\begin{minipage}[c]{94mm}\setlength{\parskip}{0.6em}
+\textbf{A retaining wall} holds 4.0~m of dry sand with $\rho g=17$~kN/m$^3$ and $\varphi=30\dg$. The pressure grows with the depth like that of water, so each meter of wall gets $\frac12K_a\rho gh^2=45$~kN. It acts at $\frac h3$.
+
+Now rain fills the sand. The water presses in all directions, so its share isn't multiplied by $K_a$. The full sand weighs 20~kN/m$^3$, of which only $20-9.8=10.2$ press between the grains. That gives $\frac12\cdot\frac13\cdot10.2\cdot4^2=27$~kN from the grains and $\frac12\cdot9.81\cdot4^2=78$~kN from the water, 106~kN in all. So such walls have drains.
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[fig,scale=1.5]
+\draw[axisline](-0.1,0)--(3.45,0)node[anchor=south,xshift=-1mm]{$\sigma$};\draw[axisline](0,-0.12)--(0,1.6)node[anchor=west]{$\tau$};
+\draw[black,line width=0.9pt](0,0)--(2.65,1.53);\node[anchor=south east]at(2.1,1.24){$\tau=\sigma\tan\varphi$};
+\draw[main](1,0)arc[start angle=0,end angle=180,radius=0.3333];\draw[main](3,0)arc[start angle=0,end angle=180,radius=1];
+\draw[helper](0.6667,0)--(0.5,0.2887);\draw[helper](2,0)--(1.5,0.866);
+\foreach\p in{(0.3333,0),(1,0),(3,0)}\node[dot]at\p{};
+\node[anchor=north,inner sep=3pt,text height=1.6ex]at(0.36,0){$K_a\sigma_v$};\node[anchor=north,inner sep=3pt,text height=1.6ex]at(1,0){$\sigma_v$};\node[anchor=north,inner sep=3pt,text height=1.6ex]at(2.92,0){$K_p\sigma_v$};
+
+\end{tikzpicture}
+
+{\small Dry sand, $\varphi=30\dg$, $K_a=\frac13$, $K_p=3$. Small circle: active state, large one: passive.}
+\end{minipage}
+
+\quickq{Clay can stand upright without a wall. Down to which depth is $\sigma_s\le0$ in the active state?}
+
+\lab{How much pressure is in a can?}{\cmd{axis ij} lets the second axis point down}
+
+A rosette was glued to a full can, and it was read four times before and four times after the can was opened. (The readings are made up, with small errors, and the first gauge isn't quite in the hoop direction.) The script finds the pressure and draws Mohr's circle.
+
+\labcode{labs/ch03_can.m}
+\labout{labs/out/ch03_can.txt}
+
+The two pressures agree within 2\%, and the rosette sits $5\dg$ off.
+
+\begin{keepbox}{From gauges to safety factors}
+\cmd{v = rosette(e, a, E, nu)} turns the strains \cmd{e} of three or more gauges at the angles \cmd{a} into \cmd{[sx sy txy]}. \cmd{r = stresspoint(v, Y, St, Sc)} gives \cmd{r.s1}, \cmd{r.s2}, \cmd{r.theta}, \cmd{r.tmax}, \cmd{r.mises} and the safety factors \cmd{r.nT} (Tresca), \cmd{r.nM} (von Mises), \cmd{r.nB} (brittle). Leave out strengths you don't know.
+\end{keepbox}
+
+\textbf{Now you.} (a)~Suppose the rosette had only the gauges at $0\dg$ and $90\dg$, and you believe that they sit exactly around and along the can. Which pressures do you get? (b)~Twist a piece of chalk slowly until it breaks, and bend another one. Measure the angle between the broken edge and the axis. Expect $45\dg$ and $90\dg$, to within about $10\dg$. Wear glasses. (c)~Give \cmd{stresspoint} the state of the chalk, with $S_t=1$ and $S_c=10$~MPa. How does \cmd{nB} change if you also press the chalk along its axis with 1~MPa?
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.12}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Turned cut & $S\vc n$; $\ \sigma_{1,2}=m\pm\sqrt{d^2+\tau_{xy}^2}$, $\tan2\theta_p=\tau_{xy}/d$ & every material\\
+Greatest shear & half of greatest minus least of $\sigma_1,\sigma_2,0$ & free surface\\
+Strain & same rules with $\gamma/2$; $\gamma=2\varepsilon_{45}-\varepsilon_0-\varepsilon_{90}$ & small strains\\
+Hooke & $\varepsilon_x=\frac1E(\sigma_x-\nu\sigma_y-\nu\sigma_z)$; $G=\frac E{2(1+\nu)}$, $K=\frac E{3(1-2\nu)}$ & same in all directions\\
+Vessel & $\sigma_h=\frac{pr}t$, $\sigma_a=\frac{pr}{2t}$; ball $\frac{pr}{2t}$ & $t\le r/10$, far from ends\\
+Yield & $\tau_{\max}=\frac Y2$, or $\sigma_e=\sqrt{\sigma^2+3\tau^2}=Y$ for one $\sigma$ and $\tau$ & ductile metal\\
+Brittle & $\sigma_1/S_t-\sigma_2/S_c=1$ & $\sigma_1\ge0\ge\sigma_2$\\
+Soil & $\sigma_s=K\sigma_v$, $K_a=\tan^2(45\dg-\frac\varphi2)$; water extra & level, smooth wall, $c=0$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+A point of a steel plate has $\sigma_x=70$, $\sigma_y=-10$ and $\tau_{xy}=20$~MPa. Find the normal and the shear stress on the cuts with $\theta=30\dg$ and $\theta=-45\dg$. Then find $\sigma$ at $120\dg$ without the formula.
+\end{problem}
+\begin{problem}
+Find the principal stresses, the direction of $\sigma_1$ and the greatest shear stress of all cuts for $(\sigma_x,\sigma_y,\tau_{xy})$ equal to \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $(90,30,40)$\item $(-50,10,-40)$\item $(0,0,25)$~MPa.\end{mbrow}
+\end{problem}
+\begin{problem}
+On one cut the normal stress is 72~MPa and the shear stress 24~MPa. The least principal stress is 0. Find the other principal stress, the stresses on the perpendicular cut, and the angle between the first cut and the cut of $\sigma_1$.
+\end{problem}
+\begin{problem}
+In a delta rosette the gauges point to $0\dg$, $60\dg$ and $120\dg$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\varepsilon_x$, $\varepsilon_y$ and $\gamma_{xy}$ from the three readings.\item The readings are 400, 100 and $-50$ microstrain. Find the principal strains and their directions.\end{mbrow}
+\end{problem}
+\begin{problem}
+A sheet of aluminum ($E=70$~GPa, $\nu=0.33$) has the principal strains 1{,}200 and $-300$ microstrain. Find both principal stresses, the strain across the thickness and the greatest shear stress.
+\end{problem}
+\begin{problem}
+A steel gas bottle has the inner radius 100~mm, a wall of 5.5~mm and $Y=800$~MPa. It is filled to 20~MPa. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the hoop and the axial stress.\item Find the safety factor by both criteria.\item By how much does the radius grow? ($E=200$~GPa, $\nu=0.3$)\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If a cut has no normal stress, it has no shear stress.\item $\sigma_x+\sigma_y$ is the same for every pair of perpendicular directions.\item If $\sigma_1=\sigma_2$, no cut through this point, slanted ones included, has shear stress.\item A direction without stress has no strain.\item The formula for $\sigma_1,\sigma_2$ doesn't hold for wood.\item A bar that is pulled and a bar that is pressed with the same $|\sigma|$ have the same von Mises stress.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+You twist the chalk of the big picture (10~mm thick, 0.20~N\,m) and pull it along its axis with 80~N at the same time. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\sigma_1$ and the angle between the crack and the axis.\item Now press it with 80~N instead of pulling. Find both again. Does the chalk bear more torque now?\end{mbrow}
+\end{problem}
+\begin{problem}
+The solid shaft of a ship's propeller has a diameter of 300~mm. It carries a torque of 180~kN\,m, a thrust of 600~kN that presses it, and a bending moment of 30~kN\,m from its weight. The steel has $Y=235$~MPa. Find the worst point and its safety factor by von Mises. How large would $\sigma_e$ be with the torque alone?
+\end{problem}
+\begin{problem}
+\begin{minipage}[t]{112mm}
+A traffic sign of 3.0~m$^2$ hangs on the side of a steel pole. Its center is 6.0~m above the ground and 1.5~m beside the pole. The wind presses on it with 1.0~kPa, at right angles to the sign. The pole is a tube with an outer diameter of 168.3~mm and a wall of 6.0~mm. Leave out the wind on the pole and all weights. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $M$, $T$ and $V$ at the foot.\item Find $\sigma_e$ where the bending stress is greatest, and the safety factor for $Y=235$~MPa.\item Find $\sigma_e$ on the neutral axis. A thin tube has the greatest shear stress $\frac{2V}A$ from $V$. Does it matter?\end{mbrow}
+\end{minipage}\hfill\begin{minipage}[t]{34mm}\vspace{-2mm}\centering
+\begin{tikzpicture}[fig,scale=0.52]
+\ground{(-1.2,0)}{(3.4,0)}
+\draw[body,fill=mbmid](-0.12,0)rectangle(0.12,6.6);\draw[body](0.12,5.1)rectangle(2.9,6.6);
+\fill(1.5,5.85)circle(2.4pt);
+\draw[dim](-0.75,0.03)--(-0.75,5.85);\draw[helper](-1.0,5.85)--(1.4,5.85);\node[anchor=east,inner sep=2pt]at(-0.8,3){6.0 m};
+\draw[dim](0,4.5)--(1.5,4.5);\draw[helper](1.5,5.75)--(1.5,4.3);\node[anchor=north,inner sep=3pt]at(0.95,4.45){1.5 m};
+\end{tikzpicture}
+\end{minipage}
+\end{problem}
+\begin{problem}
+If you bend a very wide thin plate, it can't get narrower or wider, so $\varepsilon_z=0$ along its width. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\sigma_x=\frac E{1-\nu^2}\varepsilon_x$. How much stiffer than a narrow strip is a plate of steel ($\nu=0.3$)?\item A large steel plate is fixed along all its edges and gets 50~K warmer. Which stress arises? Compare it with a bar between two walls. ($E=200$~GPa, $\alpha=12\cdot10^{-6}$~K$^{-1}$)\end{mbrow}
+\end{problem}
+\begin{problem}
+A steel tank ($\nu=0.3$) consists of a tube and two half balls with the same radius $r$ and the wall thickness $t$ everywhere. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item By how much would the radius of each part grow under the pressure $p$ if they weren't joined? Find the ratio.\item What happens where they are welded together?\item Which wall $t_s$ of the ends would make both parts grow equally? Why isn't this a good design?\end{mbrow}
+\end{problem}
+\begin{problem}
+A closed steel pipe ($E=200$~GPa, $\nu=0.3$) has the inner radius 80~mm and a wall of 4.0~mm. It is under pressure, and somebody also twists it. A rosette shows 100 microstrain along the pipe, 522 at $45\dg$ and 425 around it. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the pressure in two ways.\item Find the torque.\item Find $\sigma_e$. Which part of it comes from the torque?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two wooden bars are glued end to end. The glue bears 5.0~MPa of pull across the joint and 3.0~MPa of shear along it. The normal of the joint makes the angle $\theta$ with the axis of the bars. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which stress $s$ in the bars does the joint bear for $\theta=0$ and for $45\dg$?\item Carpenters cut a \emph{scarf joint} with $\tan\theta=8$ or more. Which $s$ does it bear?\item The wood itself bears 20~MPa. Which $\tan\theta$ makes the joint as strong?\end{mbrow}
+\end{problem}
+\begin{problem}
+An I-beam is 200~mm high and 100~mm wide, with a web of 5.6~mm and flanges of 8.5~mm. At one support $M=40$~kN\,m and $V=150$~kN. Find $\sigma_e$ \begin{mbrow}[itemjoin=\hspace{0.6em}]\item at the outer fiber,\item in the web right below the flange,\item on the neutral axis.\end{mbrow} Which point yields first?
+\end{problem}
+\begin{problem}
+A basement wall is 2.5~m high. The soil behind it has $\rho g=18$~kN/m$^3$ and $\varphi=32\dg$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the force per meter of wall and its moment about the foot.\item The drain is blocked, and the ground water rises to the surface. The full soil weighs 20.5~kN/m$^3$. Find both again.\end{mbrow}
+\end{problem}
+\begin{problem}
+A long buried steel pipe for gas can't get longer or shorter, because the soil holds it. It has $r=400$~mm, $t=12$~mm, $p=7.0$~MPa, $Y=450$~MPa, $E=200$~GPa, $\nu=0.3$ and $\alpha=12\cdot10^{-6}$~K$^{-1}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the stress along it is $\sigma_a=\nu\sigma_h-E\alpha\,\Delta T$.\item Find $\sigma_e$ if the pipe is as warm as when it was laid, 40~K warmer and 40~K colder.\item At which temperature changes does it yield?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+You can cut an upright wall about 30~cm high into damp beach sand. Dry sand can't stand like this. Estimate to a power of ten the cohesion that the water gives to the sand.
+\end{problem}
+\begin{problem}
+(Computer.) Give \cmd{stresspoint} the states $\sigma_x=100\cos\alpha$, $\sigma_y=100\sin\alpha$~MPa, $\tau_{xy}=0$ for $\alpha=0\dg,1\dg,\dots,360\dg$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Where is \cmd{nM/nT} greatest, and where is it 1?\item Multiply each state by its safety factor and draw the limit curves of Tresca, von Mises and a cast iron with $S_t=200$ and $S_c=700$~MPa. Use $Y=250$~MPa. What do the three shapes say?\end{mbrow}
+\end{problem}
+\begin{problem}
+A strain gauge sits on a closed steel gas tank ($E=200$~GPa, $\nu=0.3$) and points along its axis. Under pressure it shows 60 microstrain. Kim calculates $\sigma_a=E\varepsilon=12$~MPa and, because the hoop stress is twice as large, $\sigma_h=24$~MPa. Find the mistake and the true stresses. Why is a gauge around the tank the better choice?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+A point has the principal stresses $\sigma_1>\sigma_2>\sigma_3$. A cut has the unit normal $(n_1,n_2,n_3)$ in the principal directions, the normal stress $\sigma$ and the shear stress of the size $\tau$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\sigma=\sum\sigma_in_i^2$ and $\sigma^2+\tau^2=\sum\sigma_i^2n_i^2$.\item Show that $(\sigma-\sigma_2)(\sigma-\sigma_3)+\tau^2=(\sigma_1-\sigma_2)(\sigma_1-\sigma_3)\,n_1^2$, and two equations like it.\item Conclude that $(\sigma,\tau)$ lies inside the largest of Mohr's three circles and outside the two smaller ones, or on them. What is the greatest shear stress of all cuts?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A closed tube of thin fibers in a soft skin holds the pressure $p$. The fibers wind around it at the angles $\alpha$ and $-\alpha$ to the axis, and they carry all of the load. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the fibers can only hold it at one angle, $\tan^2\alpha=2$, and find $\alpha$.\item Now the fibers don't stretch, but the tube starts with another angle. Its volume is proportional to $\sin^2\alpha\cos\alpha$. Why? For which $\alpha$ is it greatest, and what does this have to do with (a)?\item A rubber hose with a weave at $\alpha=25\dg$ is filled with air. Does it get longer or shorter? This is an artificial muscle.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Coulomb found the push of soil in another way. Dry sand behind a smooth upright wall of the height $h$ slides down on a flat surface that starts at the foot of the wall and rises at the angle $\alpha$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the force $P(\alpha)$ of the wall that just holds this wedge, from its balance with friction angle $\varphi$.\item The sand chooses the $\alpha$ for which the wall must push most. Find it, and show that $P$ is Rankine's force.\item Up to which distance behind a wall of 4.0~m does the sand move for $\varphi=30\dg$? What does this mean for a truck?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item A cut makes equal angles with all three principal directions. Show that its normal stress is $\sigma_m$ and its shear stress $\frac{\sqrt2}3\,\sigma_e$. So von Mises' rule is also a rule about a shear stress.\item Show that $\sqrt3\,\tau_{\max}\le\sigma_e\le2\,\tau_{\max}$ for every state of stress. When does each side hold with equality?\item What follows for the greatest difference between the two yield criteria?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A tank holds a gas with the pressure $p$ and the volume $V$. Its wall has the density $\rho$ and may carry the stress $\sigma$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the mass of a ball and of a long tube (leave out its ends). Why doesn't the size matter?\item Find the mass of a long tube of fibers as in Problem~22.\item Compare a steel tube ($\sigma=500$~MPa, 7{,}850~kg/m$^3$) with one of carbon fiber ($\sigma=1{,}500$~MPa, 1{,}800~kg/m$^3$) for 12~liters at 20~MPa.\item Show that in all three cases the sum of the principal stresses, times the volume of the wall, is $3pV$.\end{mbrow}
+\end{starproblem}
+\countproblems
+
+\endgroup
