@@ -1,45 +1,50 @@
-\chapter{Algebra and Functions}
+\chapter{Foundations}
 
 \begin{opening}
-Eight planets, eight distances from the Sun, eight lengths of the year. Which formula is behind the numbers?
+Eight planets, eight distances from the Sun, eight lengths of the year. Which formula is behind the numbers? And which numbers put a house on a screen and turn it?
 \end{opening}
 
 \bigpicture
 
-Take the Earth as the unit. Neptune is 30 times as far from the Sun, and its year is 164 times as long. So the year $T$ grows faster than the distance $a$. A \emph{function} turns one number into another, here $a$ into $T$, and to find the right one you need a small stock of candidates: lines and parabolas, polynomials, quotients, powers, exponentials. This chapter shows how to draw them, solve their equations and undo them.
+This chapter is a fast run through everything that calculus and linear algebra take for granted. Most of it you have met at school, so \textbf{skim it}. Do the nine questions below first. Question $k$ belongs to Section~1.$k$. If you get it right, read only the blue line and the boxes of that section. If not, read all of it.
 
-The last tool, the logarithm, answers the question. On axes where equal distances mean equal \emph{factors}, the eight points lie on a line of slope $\frac32$. That says $T=a^{3/2}$, Kepler's third law.
+\begin{enumerate}[itemsep=0.9mm,topsep=1mm,leftmargin=7mm]
+\item Solve $\sqrt{2x+6}=x-1$. For which $x$ is $|2x-3|<5$?
+\item Find the inverse of $f(x)=\frac{x+4}{x-2}$. Which number isn't in the range of $f$?
+\item Split $\frac{x+7}{(x-1)(x+3)}$ into partial fractions. For which $x$ is $\frac{(x-3)^2(x+1)}{x-5}\le0$?
+\item The amount of a medicine in the blood halves every 6 hours. When is 10\% left? On log-log axes, data lie on a line through $(1,3)$ and $(100,30)$. Which law is it?
+\item Find $\sin\frac{2\pi}3$ exactly. A wheel with the radius 0.35~m turns 4 times a second. How fast does it roll?
+\item Write $\sin x+\sqrt3\cos x$ as one wave, and find all $x$ in $[0,2\pi)$ where it is 1.
+\item How far is $(3,1,2)$ from the plane $2x-y+2z=3$? Reflect the point in this plane.
+\item Find the area of the triangle with the corners $(1,0,0)$, $(0,1,0)$, $(1,1,2)$, and an equation of its plane.
+\item Solve $z^4=-4$ in the form $a+bi$. One root of $x^3-5x^2+17x-13$ is $2+3i$. Find the others.
+\end{enumerate}
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[fig]
-\begin{axis}[mbaxis,width=74mm,height=38mm,xmin=0,xmax=34,ymin=0,ymax=185,xtick={10,20,30},ytick={50,100,150},xlabel={$a$},ylabel={$T$}]
+\begin{axis}[mbaxis,width=74mm,height=36mm,xmin=0,xmax=34,ymin=0,ymax=185,xtick={10,20,30},ytick={50,100,150},xlabel={$a$},ylabel={$T$}]
 \addplot[helper,domain=0:32]{x^1.5};
 \addplot[only marks,mark=*,mark size=1.6pt,mbblue]coordinates{(0.387,0.241)(0.723,0.615)(1,1)(1.52,1.88)(5.20,11.9)(9.57,29.4)(19.17,83.7)(30.18,163.7)};
 \node[anchor=south east,inner sep=3pt]at(axis cs:30.2,163.7){Neptune};
 \end{axis}
-\begin{axis}[xshift=82mm,width=74mm,height=38mm,xmode=log,ymode=log,xmin=0.25,xmax=50,ymin=0.1,ymax=400,grid=major,grid style={mbgrid},ticklabel style={font=\scriptsize},
+\begin{axis}[xshift=82mm,width=74mm,height=36mm,xmode=log,ymode=log,xmin=0.25,xmax=50,ymin=0.1,ymax=400,grid=major,grid style={mbgrid},ticklabel style={font=\scriptsize},
  xtick={1,10},xticklabels={1,10},ytick={0.1,1,10,100},yticklabels={0.1,1,10,100},axis line style={black!60},samples=20]
 \addplot[helper,domain=0.28:45]{x^1.5};
 \addplot[only marks,mark=*,mark size=1.6pt,mbblue]coordinates{(0.387,0.241)(0.723,0.615)(1,1)(1.52,1.88)(5.20,11.9)(9.57,29.4)(19.17,83.7)(30.18,163.7)};
 \node[anchor=north west,inner sep=3pt]at(axis cs:1,1){Earth};\node[anchor=south east,inner sep=3pt]at(axis cs:9.57,29.4){Saturn};
 \end{axis}
 \end{tikzpicture}
-\caption{The same eight planets on ordinary axes and on axes whose steps are factors.}\label{fig:m11planets}
+\caption{Distance $a$ from the Sun and length $T$ of the year, in units of the Earth's. On axes where equal steps are equal factors, they lie on a line of slope $\frac32$: $T=a^{3/2}$ (Section~1.4).}\label{fig:m11planets}
 \end{figure}
 
-% sections may start lower on a page than usual (until the problems)
 \begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{8\baselineskip}}
-\section{Numbers and safe steps}
+\section{Equations and inequalities}\index{quadratic formula}\index{triangle inequality}\index{inequality of the means}
 
-\keyidea{Some steps in an equation can be undone. Others add false solutions or lose true ones.}
+\keyidea{Some steps in an equation add false solutions or lose true ones. A square is never negative, and this solves quadratics and compares means.}
 
-A \term{rational number} is a fraction $\frac mn$ of whole numbers, $n\ne0$. Its decimals stop or repeat. The \term[real number]{real numbers} $\mathbb R$ are all decimals, the points of a line. Between any two of them there is a fraction, but some, like $\sqrt2$, aren't fractions themselves (proved in Volume~M2, Chapter~1). They are called \term[irrational number]{irrational}. That the line has no holes is made precise in Volume~M3, Chapter~1. An \term{interval} is an unbroken piece of it: $[a,b]$ means $a\le x\le b$, $(a,b)$ means $a<x<b$, and $[a,\infty)$ means $x\ge a$.
-
-\textbf{Powers.} One rule, $a^{r+s}=a^ra^s$, decides what every exponent means: $a^0=1$ (since $a^0a^n=a^n$), $a^{-n}=\frac1{a^n}$, and $a^{1/n}$ is the $n$th root (its $n$th power is $a$). For $a,b>0$ and rational exponents,
-\[a^{r+s}=a^ra^s,\qquad a^{r-s}=a^r/a^s,\qquad(a^r)^s=a^{rs},\qquad(ab)^r=a^rb^r,\qquad a^{m/n}=\sqrt[n]{a^m}.\]
-The condition matters: $\bigl((-1)^2\bigr)^{1/2}=1$, but $(-1)^{2\cdot1/2}=-1$. A square root is never negative. So $\sqrt9=3$, while $x^2=9$ has the solutions $\pm\sqrt9$, and $\sqrt{x^2}=|x|$. This \term{absolute value} $|x|$ is $x$ for $x\ge0$ and $-x$ for $x<0$.
-
-\textbf{Equations} are \term[equivalent equations]{equivalent}, written $\iff$, if they have the same solutions. A one-way step is written $\Rightarrow$: $u=v$ gives $u^2=v^2$, but $u^2=v^2$ gives only $u=v$ \emph{or} $u=-v$.
+The \term[real number]{real numbers} $\mathbb R$ are the points of a line. A \term{rational number} is a fraction $\frac mn$ of whole numbers, $n\ne0$. Numbers like $\sqrt2$ that aren't fractions are \term[irrational number]{irrational} (proof in Volume~M2, Chapter~1). An \term{interval} $[a,b]$ means $a\le x\le b$, and $(a,b)$ means $a<x<b$. For $a,b>0$ and rational $r,s$,
+\[a^{r+s}=a^ra^s,\quad(a^r)^s=a^{rs},\quad(ab)^r=a^rb^r,\quad a^0=1,\quad a^{-r}=\tfrac1{a^r},\quad a^{m/n}=\sqrt[n]{a^m}.\]
+A square root is never negative. So $\sqrt{x^2}=|x|$, the \term{absolute value}: $x$ for $x\ge0$ and $-x$ for $x<0$.
 
 \begin{method}{Is this step safe?}\label{met:m11safe}
 \begin{tabular}{@{}L{0.53\linewidth}@{\enspace}L{0.42\linewidth}@{}}
@@ -50,286 +55,394 @@ Take the root of both sides & write $\sqrt{u^2}=|u|$, or $\pm$
 \end{tabular}
 \end{method}
 
-So $x^2=5x$ becomes $x(x-5)=0$ and not $x=5$, which would lose 0. A product is 0 exactly when a factor is 0. And $\sqrt{x+7}=x-5$, squared, gives $x^2-11x+18=(x-9)(x-2)=0$. The test keeps $9$, since $\sqrt{16}=9-5$, and throws out 2, since $\sqrt9\ne2-5$.
-
-\quickq{Solve $\sqrt{2x+3}=x$.}
-
-\section{Quadratics and inequalities}\index{quadratic formula}
-
-\keyidea{A square is never negative. This one fact solves quadratic equations, finds the highest and lowest values, and compares means.}
-
-$x^2+6x$ is a square of side $x$ with two strips of width 3. The missing corner has the area 9, so $x^2+6x=(x+3)^2-9$. Done with letters, this step solves every quadratic equation:
+A safe step is written $\iff$, a one-way step $\Rightarrow$. So $x^2=5x$ becomes $x(x-5)=0$, not $x=5$. And $\sqrt{x+7}=x-5$, squared, gives $(x-9)(x-2)=0$, but only 9 passes the test.
 
 \begin{theorem}{The quadratic}\label{thm:m11quad}
 Let $a\ne0$ and let $D=b^2-4ac$, the \term{discriminant}.
 \begin{parts}
-\item $ax^2+bx+c=a(x-h)^2+k$ with $h=-\frac b{2a}$ and $k=-\frac D{4a}$. For $a>0$ the smallest value is $k$, for $a<0$ the largest, and only at $x=h$. The point $(h,k)$ is the \term{vertex} of the parabola.
+\item $ax^2+bx+c=a(x-h)^2+k$ with $h=-\frac b{2a}$ and $k=-\frac D{4a}$. The \term{vertex} $(h,k)$ is the lowest point of the parabola for $a>0$ and the highest for $a<0$.
 \item $ax^2+bx+c=0$ has the real solutions $x=\frac{-b\pm\sqrt D}{2a}$: two for $D>0$, one for $D=0$, none for $D<0$.
 \item If they are $x_1,x_2$ (equal for $D=0$), then $ax^2+bx+c=a(x-x_1)(x-x_2)$, $\ x_1+x_2=-\frac ba$ and $x_1x_2=\frac ca$.
 \end{parts}
 \end{theorem}
-\begin{proof}
-(a) Multiply out. The square $(x-h)^2$ is 0 at $h$ and positive elsewhere. (b) By (a) the equation says $(x-h)^2=\frac D{4a^2}$, and a square can't be negative. For $D\ge0$ take the root, with both signs. (c) The sum of the solutions is $2h=-\frac ba$ and the product $h^2-\frac D{4a^2}=\frac ca$. So $a(x-x_1)(x-x_2)$ multiplies out to $ax^2+bx+c$.
-\end{proof}
 
-\textbf{How high, how far?} A jet of water has the height $y=1+1.2x-0.2x^2$ meters at the distance $x$ from the nozzle. Complete the square: $y=-0.2(x-3)^2+2.8$, so it is highest 3~m away, at 2.8~m. On the ground $(x-3)^2=14$, and $x=3+\sqrt{14}\approx6.74$~m. The other solution, $3-\sqrt{14}$, lies behind the nozzle. The product of the two is $9-14=-5=\frac ca$, as it must be.
+Multiply out to see (a). Then (b) says $(x-h)^2=\frac D{4a^2}$, and (c) follows from the sum and the product of the two roots.
 
-\textbf{Inequalities.} You may add any number to both sides of an inequality and multiply both by a \emph{positive} one. A negative factor turns the sign around: $2<3$, but $-2>-3$. So never multiply by an expression whose sign you don't know. You will often meet $|x-a|<d$. It says that $x$ is closer to $a$ than $d$, so $a-d<x<a+d$, or that ``the error is less than $d$''.
+In an inequality a negative factor turns the sign around, so never multiply by an expression whose sign you don't know. The most useful inequality is $|x-a|<d\iff a-d<x<a+d$: ``$x$ is closer to $a$ than $d$''.
 
-\begin{theorem}{Two inequalities}\label{thm:m11ineq}\index{triangle inequality}\index{inequality of the means}
-\begin{parts}
-\item Triangle inequality: $|a+b|\le|a|+|b|$ for all real $a,b$.
-\item Geometric and arithmetic mean: $\sqrt{ab}\le\frac{a+b}2$ for $a,b\ge0$, equal only for $a=b$.
-\end{parts}
+\begin{theorem}{Two inequalities}\label{thm:m11ineq}
+(a) Triangle inequality: $|a+b|\le|a|+|b|$ for all real $a,b$. So errors at most add up.\\
+(b) Geometric and arithmetic mean: $\sqrt{ab}\le\frac{a+b}2$ for $a,b\ge0$, equal only for $a=b$.
 \end{theorem}
 \begin{proof}
-(a) $a+b\le|a|+|b|$, and also $-(a+b)\le|a|+|b|$. One of the two left sides is $|a+b|$.
-(b) $0\le\bigl(\sqrt a-\sqrt b\bigr)^2=a-2\sqrt{ab}+b$, and this is 0 only for $\sqrt a=\sqrt b$.
+(a) Both $a+b$ and $-(a+b)$ are at most $|a|+|b|$, and one of them is $|a+b|$. (b) $0\le\bigl(\sqrt a-\sqrt b\bigr)^2=a-2\sqrt{ab}+b$, and this is 0 only for $a=b$.
 \end{proof}
 
-By (a), errors at most add up. If two parts are 50~mm and 30~mm long, with errors $u$ and $v$ of at most 0.2~mm, then the total differs from 80~mm by $|u+v|\le|u|+|v|\le0.4$~mm.
+Take 60~m of fence for a rectangle of depth $a$ and width $b$ along a wall, $2a+b=60$. Then (b) for $2a$ and $b$ says $\sqrt{2ab}\le30$, so $ab\le450$~m$^2$, with equality for $2a=b=30$: 15~m deep and 30~m wide.
 
-By (b), for positive numbers, a product with a fixed sum is largest when its factors are equal, and a sum with a fixed product is smallest when its terms are. Take 60~m of fence for a rectangle of depth $a$ and width $b$ along a wall, so $2a+b=60$. For $2a$ and $b$, (b) says $\sqrt{2ab}\le30$, so $ab\le450$~m$^2$. Equality needs $2a=b=30$, so $a=15$~m and $b=30$~m.
+\section{Functions and inverses}
 
-\quickq{How small can $x+\frac{16}x$ be for $x>0$, and where?}
+\keyidea{A function gives one output for each allowed input. You can undo it exactly when different inputs always give different outputs.}
 
-\section{Functions and their graphs}
-
-\keyidea{A function gives exactly one output for each allowed input. Shift or stretch its graph, and you know the graph of a new one.}
-
-A \term{function} $f$ has a set of allowed inputs, its \term{domain}, and a rule that gives for each $x$ in the domain exactly one number $f(x)$. If a formula comes without a domain, take all real numbers for which it has a meaning. The points $\bigl(x,f(x)\bigr)$ form the \term{graph}, and no vertical line meets it twice. The set of all outputs is the \term{range}. A number $y$ is in it if $y=f(x)$ has a solution $x$. For $f(x)=\frac{2x+1}{x-3}$ this means $y(x-3)=2x+1\iff x(y-2)=3y+1$, and you find an $x$ for every $y$ except 2. (If $x$ appears squared, the discriminant tells you for which $y$ there is one.)
-
-The simplest graph is a line. Its \term{slope} $m=\frac{y_2-y_1}{x_2-x_1}$ is the same between any two of its points, so $y=y_1+m(x-x_1)$. Many others are copies of a few basic ones, moved and stretched.
+A \term{function} $f$ has a \term{domain}, the set of allowed inputs, and a rule that gives for each $x$ in it exactly one number $f(x)$. Its \term{range} is the set of all outputs. To find it, solve $y=f(x)$ for $x$: with $f(x)=\frac{2x+1}{x-3}$ you get $x(y-2)=3y+1$, so every $y$ except 2 is an output. (If $x$ appears squared, the discriminant tells you for which $y$ there is a solution.) A line has the \term{slope} $m=\frac{y_2-y_1}{x_2-x_1}$ and the equation $y=y_1+m(x-x_1)$.
 
 \begin{theorem}{Moving a graph}\label{thm:m11move}
-Let $c,k\ne0$. The graph of $\ y=c\,f\bigl(k(x-h)\bigr)+d\ $ consists of the points $\ \Bigl(h+\dfrac uk,\ c\,v+d\Bigr)$,\\[1mm] where $(u,v)$ runs through the graph of $f$.
+Let $c,k\ne0$. If $(u,v)$ is on the graph of $f$, then $\bigl(h+\frac uk,\,c\,v+d\bigr)$ is on the graph of $y=c\,f\bigl(k(x-h)\bigr)+d$.
 \end{theorem}
-\begin{proof}
-Every $x$ can be written as $x=h+\frac uk$ with $u=k(x-h)$. Then $y=c\,f(u)+d$, and $f(u)=v$.
-\end{proof}
 
-Outside, $c$ and $d$ do to the heights what you expect. Inside, $k$ \emph{divides} the widths and $h$ moves the graph to the \emph{right}. So $a(x-h)^2+d$ is the graph of $x^2$, stretched by $a$ and moved to the vertex $(h,d)$, and a recording $s(t)$ played at double speed is $s(2t)$, half as long. Take the factor out before you read off $h$: $f(2x+6)=f\bigl(2(x+3)\bigr)$ is $f(2x)$ moved 3 to the left, not 6.
+At $x=h+\frac uk$ the input of $f$ is $u$. Outside, $c$ and $d$ do what you expect. Inside, $k$ \emph{divides} the widths and $h$ moves to the \emph{right}. Take the factor out first: $f(2x+6)=f\bigl(2(x+3)\bigr)$ is $f(2x)$ moved 3 to the left. A function is \term[even function]{even} if $f(-x)=f(x)$, like $x^2$, and \term[odd function]{odd} if $f(-x)=-f(x)$, like $x^3$. Every $f$ whose domain is symmetric about 0 is the sum of the even function $\frac{f(x)+f(-x)}2$ and the odd one $\frac{f(x)-f(-x)}2$.
 
-A \term{piecewise function} has different formulas on different parts of its domain, as $|x|$ does. Suppose an income tax takes nothing up to 12{,}000 dollars, 20\% of the part from there to 40{,}000 and 40\% of the part above. Then it is $0.2(x-12{,}000)$ between the two limits and $5600+0.4(x-40{,}000)$ beyond. The pieces meet, so a raise never leaves you with less. The \term[floor function]{floor} $\lfloor x\rfloor$, the largest whole number that isn't above $x$, jumps: $\lfloor2.9\rfloor=2$, but $\lfloor3\rfloor=3$.
-
-\textbf{Symmetry.} Let the domain contain $-x$ whenever it contains $x$. Then $f$ is \term[even function]{even} if $f(-x)=f(x)$ for all $x$, like $x^2$: a mirror image in the $y$-axis. It is \term[odd function]{odd} if $f(-x)=-f(x)$, like $x^3$: the same after half a turn about the origin. Every $f$ on such a domain is the sum of an even and an odd function,
-\[f(x)=e(x)+o(x)\quad\text{with}\quad e(x)=\frac{f(x)+f(-x)}2,\quad o(x)=\frac{f(x)-f(-x)}2,\]
-and in only one way: $f=e+o$ gives $f(-x)=e(x)-o(x)$, so add or subtract, and these two formulas come out.
-
-\quickq{The point $(4,1)$ is on the graph of $f$. Which point does it give on the graph of $y=-3f(2x-2)+5$?}
-
-\section{Composition and inverses}
-
-\keyidea{You can undo a function exactly when different inputs always give different outputs.}
-
-The \term{composition} $f\circ g$ is $(f\circ g)(x)=f\bigl(g(x)\bigr)$, for all $x$ in the domain of $g$ for which $g(x)$ is in the domain of $f$. The function next to $x$ acts first, and the order matters: 20\% off and then a 10-dollar coupon is $0.8x-10$, the other way round $0.8(x-10)$.
-
-A function $f$ is \term[one-to-one function]{one-to-one} if $f(x_1)=f(x_2)$ happens only for $x_1=x_2$. Then its \term{inverse function} $f^{-1}$ gives for each $y$ in the range of $f$ the one $x$ with $f(x)=y$. (The $-1$ isn't an exponent: $x+3$ is undone by $x-3$.) No \emph{horizontal} line meets the graph of such a function twice. A quick test: $f$ is \term[increasing function]{strictly increasing} if $x_1<x_2$ always gives $f(x_1)<f(x_2)$, and \term[decreasing function]{strictly decreasing} if it always gives $f(x_1)>f(x_2)$.
+The \term{composition} is $(f\circ g)(x)=f\bigl(g(x)\bigr)$, so $g$ acts first. $f$ is \term[one-to-one function]{one-to-one} if $f(x_1)=f(x_2)$ only for $x_1=x_2$. Then the \term{inverse function} $f^{-1}$ gives for each $y$ in the range the one $x$ with $f(x)=y$. It isn't $\frac1f$. Its graph is the mirror image of the graph of $f$ in the line $y=x$.
 
 \begin{theorem}{When there is an inverse}\label{thm:m11mono}
-(a) A strictly increasing or strictly decreasing function is one-to-one.\\
-(b) If $f$ and $g$ are one-to-one, so is $f\circ g$, and $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$.
+A \term[increasing function]{strictly increasing} function ($x_1<x_2$ always gives $f(x_1)<f(x_2)$) is one-to-one, and so is a \term[decreasing function]{strictly decreasing} one. If $f$ and $g$ are one-to-one, then $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$.
 \end{theorem}
-\begin{proof}
-(a) Of two different inputs one is smaller, so their outputs differ too. (b) $y=f\bigl(g(x)\bigr)$ means $g(x)=f^{-1}(y)$, and this means $x=g^{-1}\bigl(f^{-1}(y)\bigr)$. So $y$ comes from exactly one $x$.
-\end{proof}
 
-On an interval, if the graph has no jumps, only the functions in (a) are one-to-one (Volume~M3, Chapter~1).
-
-\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
-To find an inverse, solve $y=f(x)$ for $x$. For $\frac{2x+1}{x-3}$ we did so in Section~1.3, and $f^{-1}(y)=\frac{3y+1}{y-2}$. On the graph $(a,b)$ becomes $(b,a)$, so the graph of $f^{-1}$ is the mirror image of the graph of $f$ in the line $y=x$ (Figure~\ref{fig:m11mirror}).
-
-If $f$ isn't one-to-one, keep a part of its domain on which it is. $x^2$ gives 9 for 3 and for $-3$, but on $[0,\infty)$ it has the inverse $\sqrt x$.
-\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering\captionsetup{width=58mm}
-\begin{tikzpicture}[fig]
-\begin{axis}[mbsquare,width=57mm,xmin=-2.3,xmax=4.4,ymin=-0.5,ymax=4.5,xtick={-2,-1,1,2,3,4},ytick={1,2,3,4}]
-\addplot[helper,domain=-0.45:4.3]{x};\addplot[helper,domain=-2.1:0]{x^2};\addplot[main,very thick,domain=0:2.1]{x^2};\addplot[other,very thick,domain=0:2.05]({x^2},{x});
-\addplot[only marks,mark=*,mbblue]coordinates{(1.7,2.89)(2.89,1.7)};
-\node[anchor=south east,inner sep=2pt]at(axis cs:1.68,2.95){$x^2$};\node[anchor=north west,inner sep=3pt]at(axis cs:2.95,1.68){$\sqrt x$};
-\end{axis}
-\end{tikzpicture}
-\captionof{figure}{$x^2$ and its inverse.}\label{fig:m11mirror}
-\end{minipage}
+To undo $f\circ g$, undo $f$ first, because it acted last. If $f$ isn't one-to-one, keep a part of its domain on which it is. On $[0,\infty)$ the inverse of $x^2$ is $\sqrt x$.
 
 \begin{example}{Reading a sensor}\label{ex:m11pt}
 A platinum wire has $R=100\,(1+AT+BT^2)$ ohms at $T$ degrees Celsius, $0\le T\le850$, with $A=3.9083\cdot10^{-3}$ and $B=-5.775\cdot10^{-7}$. The thermometer measures 150.00 ohms. What does it show?
 
 \solution
-The parabola opens downward from a vertex at $T=-\frac A{2B}\approx3384$, so $R$ is strictly increasing up to 850 and has an inverse. For $R=150$ solve $BT^2+AT-0.5=0$. The root to the left of the vertex is the one with the plus sign, because $B<0$: $\ T=\frac{-A+\sqrt{A^2+2B}}{2B}\approx130.45\ \dg$C.
+The parabola opens downward from a vertex at $T=-\frac A{2B}\approx3384$, so $R$ is strictly increasing up to 850 and has an inverse. Solve $BT^2+AT-0.5=0$. The root to the left of the vertex is $T=\frac{-A+\sqrt{A^2+2B}}{2B}\approx130.45\ \dg$C.
 \end{example}
 
-\quickq{Find the inverse of $f(x)=\sqrt{2x-6}$ with its domain.}
+\section{Polynomials and rational functions}
 
-\section{Polynomials}
+\keyidea{A polynomial of degree $n$ has at most $n$ roots, so $n+1$ points fix it. Divide a quotient of polynomials to see it far out, factor it to see its signs, split it to integrate it later.}
 
-\keyidea{A polynomial of degree $n$ has at most $n$ roots. So $n+1$ points leave no choice: exactly one polynomial of degree at most $n$ goes through them.}
+A \term{polynomial} of \term[degree of a polynomial]{degree} $n$ is $p(x)=a_nx^n+\cdots+a_1x+a_0$ with $a_n\ne0$.
 
-A \term{polynomial} of \term[degree of a polynomial]{degree} $n$ is $p(x)=a_nx^n+\cdots+a_1x+a_0$ with $a_n\ne0$. The zero polynomial has no degree. When you multiply polynomials, their degrees add.
-
-\begin{theorem}{Division and roots}\label{thm:m11roots}\index{division with remainder}
+\begin{theorem}{Division, roots, interpolation}\label{thm:m11roots}\index{division with remainder}\index{interpolation}
 \begin{parts}
-\item For polynomials $p$ and $d\ne0$ there is exactly one pair of polynomials $q,r$ with $p(x)=d(x)\,q(x)+r(x)$ and either $r=0$ or $\deg r<\deg d$.
+\item For polynomials $p$ and $d\ne0$ there is exactly one pair $q,r$ with $p=d\,q+r$ and $r=0$ or $\deg r<\deg d$.
 \item Dividing by $x-a$ leaves the remainder $p(a)$. So $x-a$ is a factor of $p$ exactly if $p(a)=0$.
-\item A polynomial of degree $n\ge0$ has at most $n$ different roots.
-\item Polynomials of degree at most $n$ that agree at $n+1$ numbers are the same.
+\item A polynomial of degree $n\ge0$ has at most $n$ different roots. If two polynomials of degree at most $n$ agree at $n+1$ numbers, they are the same.
+\item For different $x_0,\ldots,x_n$ and any $y_0,\ldots,y_n$ there is exactly one $p$ of degree at most $n$ with all $p(x_i)=y_i$. It is
+\[p(x)=y_0L_0(x)+\cdots+y_nL_n(x)\quad\text{with}\quad L_i(x)=\frac{x-x_0}{x_i-x_0}\cdots\frac{x-x_n}{x_i-x_n},\]
+where $L_i$ has no factor for $x_i$ itself.
 \end{parts}
 \end{theorem}
 \begin{proof}
-(a) Subtract multiples of $d$ with the same leading term. The degree falls each time, until it is below $\deg d$. What is left is $r$. If also $p=dq'+r'$, then $d(q-q')=r'-r$. For $q\ne q'$ the left side has at least the degree of $d$ and the right side less. So $q=q'$ and $r=r'$. (b) Here $r$ is a constant. Put in $x=a$. (c) If $p(x)=(x-a)q(x)$, every other root of $p$ is a root of $q$. So each root uses up one degree, and in the end a constant $\ne0$ is left. (d) The difference has $n+1$ roots, so by (c) it is zero.
+(a) Subtract multiples of $d$ until the degree is below $\deg d$. For two such pairs $d(q-q')=r'-r$, and the degrees fit only if both sides are 0. (b) Here $r$ is a constant. Put in $x=a$. (c) Each root splits off a factor and uses up one degree. The difference of two such polynomials has $n+1$ roots, so it is 0. (d) $L_i$ is 1 at $x_i$ and 0 at the other $x_j$. By (c) there is no second one.
 \end{proof}
 
-\textbf{Finding roots.} Cut squares of side $x$ from the corners of a sheet of 30~cm by 24~cm and fold up the sides. The box holds 1296~cm$^3$ if $x(30-2x)(24-2x)=1296$, or $x^3-27x^2+180x-324=0$. When all coefficients are whole, a root $\frac st$ in lowest terms has an $s$ that divides $a_0$ and a $t$ that divides $a_n$. (Multiply $p(\frac st)=0$ by $t^n$. Every term except $a_0t^n$ then contains $s$, and every term except $a_ns^n$ contains $t$.) So try the divisors of 324. 1 and 2 fail. To divide by $x-3$ there is a short scheme: bring down the first coefficient, 1, then again and again multiply by 3 and add the next one: $3\cdot1-27=-24$, $\ 3\cdot(-24)+180=108$, $\ 3\cdot108-324=0$. The last number is the remainder $p(3)$, the others are the quotient. So $(x-3)(x^2-24x+108)=(x-3)(x-6)(x-18)=0$. Squares of 3~cm and of 6~cm both work, 18~cm is too much.
+If all coefficients are whole, a root $\frac st$ in lowest terms has an $s$ that divides $a_0$ and a $t$ that divides $a_n$. So for $x^3-27x^2+180x-324$ try the divisors of 324: $p(3)=0$, division gives $(x-3)(x^2-24x+108)$, and the roots are 3, 6 and 18. A root $a$ has the \term[multiplicity of a root]{multiplicity} $k$ if $(x-a)^k$ is the highest power that is a factor. For odd $k$ the graph crosses the axis there, for even $k$ it touches and turns back.
 
-A root $a$ has the \term[multiplicity of a root]{multiplicity} $k$ if $p(x)=(x-a)^kq(x)$ with $q(a)\ne0$. Near $a$ the graph looks like $q(a)(x-a)^k$, so for odd $k$ it crosses the axis and for even $k$ it touches and turns back. Every real polynomial splits into linear factors and quadratic ones without real roots, like $x^2+1$ (Volume~M21, Chapter~3).
-
-\begin{theorem}{Interpolation}\label{thm:m11lagrange}\index{interpolation}
-Let $x_0,\ldots,x_n$ be different numbers and $y_0,\ldots,y_n$ any numbers. Exactly one polynomial $p$ of degree at most $n$ has $p(x_i)=y_i$ for all $i$. Its \term{Lagrange form} is
-\[p(x)=y_0L_0(x)+\cdots+y_nL_n(x),\quad L_i(x)=\frac{x-x_0}{x_i-x_0}\cdots\frac{x-x_n}{x_i-x_n}\ \text{ without the factor for }x_i.\]
-\end{theorem}
-\begin{proof}
-$L_i$ is 1 at $x_i$ and 0 at every other $x_j$, so $p(x_i)=y_i$. By Theorem~\ref{thm:m11roots}(d) there is no second one.
-\end{proof}
-
-\textbf{Sharing a secret.} A vault opens with $p(0)$ for a secret parabola $p$. Three guards know the points $(1,6)$, $(2,11)$ and $(3,18)$. Together they find
-\[p(0)=6\cdot\frac{(0-2)(0-3)}{(1-2)(1-3)}+11\cdot\frac{(0-1)(0-3)}{(2-1)(2-3)}+18\cdot\frac{(0-1)(0-2)}{(3-1)(3-2)}=18-33+18=3.\]
-Two guards know nothing: for \emph{every} number $s$ some polynomial of degree at most 2 goes through $(0,s)$ and their two points. Adi Shamir proposed this in 1979, calculating with remainders (Volume~M2, Chapter~4).
-
-\quickq{Find the parabola through $(0,0)$, $(2,8)$ and $(4,0)$.}
-
-\section{Rational functions}
-
-\keyidea{Divide to see a quotient of polynomials far out, factor to see its signs, and split it into simple pieces.}
-
-\begin{property}{The graph of a rational function}\label{prop:m11asym}
-Let $f=\frac pd$ be a quotient of polynomials, a \term{rational function}, defined where $d(x)\ne0$.
-\begin{parts}
-\item Cancel all common factors. If a zero $a$ of $d$ is then gone from the bottom, the graph has a \term[hole in a graph]{hole} there. If not, $|f(x)|$ grows beyond every bound near $a$: the line $x=a$ is a \term{vertical asymptote}.
-\item Divide: $f=q+\frac rd$. For large $|x|$ the fraction $\frac rd$ comes close to 0 and the graph close to that of $q$, a \term{horizontal asymptote} if $q$ is constant, a \term{slant asymptote} if $q$ has degree 1.
-\end{parts}
-\end{property}
-
-(For (b), divide the top and bottom of $\frac rd$ by the highest power in $d$: the top comes close to 0, the bottom to a constant $\ne0$.) Divide $x^3-3x^2+x-3$ by $x^2-4x+3=(x-1)(x-3)$: take away $x$ times the divisor, then once the divisor, and $2x-6$ is left. So
-\[f(x)=\frac{x^3-3x^2+x-3}{x^2-4x+3}=x+1+\frac{2(x-3)}{(x-1)(x-3)}=x+1+\frac2{x-1}\qquad(x\ne3).\]
-
-You read off the asymptotes $y=x+1$ and $x=1$ and a hole at $(3,5)$.
-
-\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
-\textbf{Signs.}\index{sign chart} Where is $f(x)\ge5$, the thick part in Figure~\ref{fig:m11asym}? Bring everything to one side and factor:
-\[f(x)-5=\frac{x^2-5x+6}{x-1}=\frac{(x-2)(x-3)}{x-1}\ge0.\]
-The sign can change only at a zero of top or bottom, and it does so where the multiplicity is odd. Far to the right it is $+$, so it is $-$ from 2 to 3, $+$ from 1 to 2, and $-$ before 1. Zeros of the top belong to $\ge$, zeros of the \emph{original} bottom never do: $1<x\le2$ or $x>3$.
-\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering\captionsetup{width=58mm}
-\begin{tikzpicture}[fig]
-\begin{axis}[mbaxis,width=60mm,height=57mm,xmin=-3.4,xmax=5.6,ymin=-5,ymax=8.9,xtick={2,4},ytick={-4,2,5,8}]
-\addplot[helper,domain=-3.3:5.4]{x+1};\draw[helper](axis cs:1,-5)--(axis cs:1,8.9);
-\draw[mbgrey](axis cs:-3.3,5)--(axis cs:5.5,5);
-\addplot[other,domain=-3.3:0.635,samples=120]{x+1+2/(x-1)};\addplot[other,domain=1.31:5.4,samples=140]{x+1+2/(x-1)};
-\addplot[mbblue,line width=1.7pt,domain=1.31:2,samples=40]{x+1+2/(x-1)};\addplot[mbblue,line width=1.7pt,domain=3:5.4,samples=40]{x+1+2/(x-1)};
-\addplot[only marks,mark=*,mbblue,mark size=1.7pt]coordinates{(2,5)};
-\addplot[only marks,mark=*,mark options={fill=white,draw=mbblue,line width=0.8pt},mark size=2.1pt]coordinates{(3,5)};
-\node[anchor=north west,inner sep=2pt,font=\scriptsize]at(axis cs:3.4,4.35){$y=x+1$};\node[anchor=west,inner sep=2pt,font=\scriptsize]at(axis cs:1.1,-4.3){$x=1$};\node[anchor=south east,inner sep=2pt,font=\scriptsize]at(axis cs:-1.5,5){$y=5$};
-\end{axis}
-\end{tikzpicture}
-\captionof{figure}{The function $f$.}\label{fig:m11asym}
-\end{minipage}
+A \term{rational function} is a quotient $\frac pd$ of polynomials. Cancel common factors first. Where the bottom is still 0 there is a \term{vertical asymptote}; where a zero of the bottom has gone there is only a \term[hole in a graph]{hole}. Far out, $\frac pd=q+\frac rd$ comes close to $q$, a \term{horizontal asymptote} if $q$ is constant and a \term{slant asymptote} if it has degree 1. For example,
+\[f(x)=\frac{x^3-3x^2+x-3}{x^2-4x+3}=\frac{x^2+1}{x-1}=x+1+\frac2{x-1}\qquad(x\ne3)\]
+has the asymptotes $x=1$ and $y=x+1$ and a hole at $(3,5)$. For its \textbf{signs}\index{signs of a quotient}, bring everything to one side and factor: $f(x)\ge5\iff\frac{(x-2)(x-3)}{x-1}\ge0$. The sign changes only at zeros of top or bottom with odd multiplicity. Far to the right it is $+$, so the solution is $1<x\le2$ or $x>3$ (3 itself isn't in the domain).
 
 \begin{method}{Partial fractions}\label{met:m11pf}\index{partial fractions}
 If the top doesn't have the smaller degree, divide first. Factor the bottom and take for each factor
 \[(x-a)^k:\quad\frac{A_1}{x-a}+\cdots+\frac{A_k}{(x-a)^k},\qquad\qquad x^2+bx+c\ \text{ without real roots:}\quad\frac{Bx+C}{x^2+bx+c},\]
-and one such term for each power if the quadratic is repeated. Multiply by the bottom. Then put in roots, or compare the coefficients of equal powers. (Problem~23 proves for simple roots that this always works, Volume~M18, Chapter~2 in general.)
+and one such term for each power if the quadratic is repeated. Multiply by the bottom. Then put in roots, or compare the coefficients of equal powers. (It always works: Volume~M18, Chapter~2.)
 \end{method}
 
-For example, set $\dfrac{6x^2-6x+4}{(x-1)^2(x^2+1)}=\dfrac A{x-1}+\dfrac B{(x-1)^2}+\dfrac{Cx+D}{x^2+1}$. Without fractions,
-\[6x^2-6x+4=A(x-1)(x^2+1)+B(x^2+1)+(Cx+D)(x-1)^2.\]
-The root $x=1$ gives $4=2B$, so $B=2$. Compare coefficients: $0=A+C$ for $x^3$, $4=-A+B+D$ for the constants, and $6=-A+B-2C+D$ for $x^2$. The last two differ by $2=-2C$. So $C=-1$, $A=1$ and $D=3$. Test it at $x=0$: the original is 4, and the pieces give $-1+2+3=4$.
+For $\frac{6x^2-6x+4}{(x-1)^2(x^2+1)}=\frac A{x-1}+\frac B{(x-1)^2}+\frac{Cx+D}{x^2+1}$ this means $6x^2-6x+4=A(x-1)(x^2+1)+B(x^2+1)+(Cx+D)(x-1)^2$. The root $x=1$ gives $B=2$. Compare coefficients: $0=A+C$ for $x^3$, $4=-A+B+D$ for the constants and $6=-A+B-2C+D$ for $x^2$. So $C=-1$, $A=1$ and $D=3$.
 
-\quickq{Split $\dfrac{3x+5}{(x-1)(x+3)}$.}
+\section{Exponentials, logarithms and finding the law}
 
-\section{Exponentials and logarithms}
+\keyidea{In equal steps an exponential function multiplies by the same factor. The logarithm brings an unknown exponent down and turns growth laws into lines.}
 
-\keyidea{In equal steps an exponential function multiplies by the same factor. Its inverse, the logarithm, brings an unknown exponent down.}
-
-For $a>0$, $a\ne1$ and $C\ne0$, $f(x)=C\,a^x$ is an \term{exponential function} with the domain $\mathbb R$. (Volume~M4, Chapter~1 shows what $a^x$ means for irrational $x$, and that the rules for powers stay true.) For $C>0$ the range is $(0,\infty)$, and $f$ is strictly increasing if $a>1$ and strictly decreasing if $a<1$. Since $f(x+h)=a^hf(x)$, equal steps give equal factors. If half is gone after each time $H$, the \term{half-life}, then $C\cdot2^{-t/H}$ is left at the time $t$. If a quantity doubles in each time $D$, the \term{doubling time}, it is $C\cdot2^{t/D}$.
-
-Loans and medicines lead to sums in which each term is $r$ times the one before. With a sigma sign, $\sum_{k=0}^nr^k$ means $1+r+r^2+\cdots+r^n$.
+For $a>0$, $a\ne1$, $f(x)=C\,a^x$ is an \term{exponential function}. It satisfies $f(x+h)=a^hf(x)$. A decay with the \term{half-life} $H$, the time in which half is gone, is $C\cdot2^{-t/H}$. (Volume~M4, Chapter~1 shows what $a^x$ means for irrational $x$.)
 
 \begin{theorem}{Geometric sum}\label{thm:m11geo}\index{geometric sum}
-For $r\ne1$, $\ \sum_{k=0}^{n}r^k=\frac{1-r^{n+1}}{1-r}$. If $|r|<1$, the sums come as close as you like to $\frac1{1-r}$ when $n$ grows, and one writes $\sum_{k=0}^{\infty}r^k=\frac1{1-r}$.
+For $r\ne1$, $\ \sum_{k=0}^{n}r^k=1+r+\cdots+r^n=\frac{1-r^{n+1}}{1-r}$. If $|r|<1$, the sums come as close as you like to $\frac1{1-r}$ when $n$ grows, written $\sum_{k=0}^{\infty}r^k=\frac1{1-r}$.
 \end{theorem}
 \begin{proof}
-Call the sum $S$. Then $S-rS=1-r^{n+1}$: everything between cancels. For $|r|<1$ the sum misses $\frac1{1-r}$ by $\frac{r^{n+1}}{1-r}$, and the powers of $r$ shrink below every bound (Problem~24).
+Call the sum $S$. In $S-rS=1-r^{n+1}$ everything between cancels. For $|r|<1$, $|r|^{n+1}$ falls below every positive number (Problem~21).
 \end{proof}
 
-\textbf{The number $e$.}\index{e@$e$, the number} A bank pays 100\% a year, and \$1 becomes \$2. If it pays 50\% twice, you get $1.5^2=2.25$. With $n$ payments of $\frac1n$ the factor is $\left(1+\frac1n\right)^n$: 2.6130 for $n=12$, 2.7146 for $n=365$. As $n$ grows it approaches the number $e=2.718281828\ldots$ (Problem~24). With the rate $r$ in place of 1, put $n=mr$: then $\left(1+\frac rn\right)^n=\left[\left(1+\frac1m\right)^m\right]^r$ approaches $e^r$. So a quantity that grows continuously at the rate $r$ follows $Ce^{rt}$, and with a negative $r$ it decays. Calculus prefers the base $e$ because $e^x$ has the slope 1 at $x=0$ (Volume~M3, Chapter~2).
+A bank that pays 100\% a year in $n$ equal parts turns \$1 into $\left(1+\frac1n\right)^n$: 2.6130 for $n=12$, 2.7146 for $n=365$. As $n$ grows this approaches $e=2.718281828\ldots$\index{e@$e$, the number} (Problem~21). A quantity that grows continuously at the rate $r$ follows $Ce^{rt}$.
 
 \begin{theorem}{Logarithms}\label{thm:m11laws}
-Let $b>0$, $b\ne1$ and $x>0$. The \term{logarithm} $\log_bx$ is the exponent $u$ with $b^u=x$, so $\log_b$ is the inverse of $b^x$. For the base $e$ it is the \term{natural logarithm} $\ln x$. For $x,y>0$ and real $p$,
+Let $b>0$, $b\ne1$ and $x>0$. The \term{logarithm} $\log_bx$ is the exponent $y$ with $b^y=x$, and $\ln x=\log_ex$ is the \term{natural logarithm}. For $x,y>0$ and real $p$,
 \[\log_b(xy)=\log_bx+\log_by,\quad\log_b\frac xy=\log_bx-\log_by,\quad\log_b(x^p)=p\log_bx,\quad\log_bx=\frac{\ln x}{\ln b}.\]
 \end{theorem}
-\begin{proof}
-Write $x=b^u$ and $y=b^v$. Then $xy=b^{u+v}$, $\frac xy=b^{u-v}$ and $x^p=b^{pu}$. Read off the exponents. For the last law take $\ln$ of $x=b^u$.
-\end{proof}
 
-So $\log_{10}0.01=-2$, and every exponential function has a form with the base $e$, since $a^x=e^{x\ln a}$. If the unknown is an exponent, take $\ln$ of both sides. Carbon-14 has a half-life of about 5{,}730 years. A bone with 30\% of the carbon-14 of a living one has $2^{-t/5730}=0.3$, so it is $t=5730\cdot\frac{\ln(1/0.3)}{\ln2}\approx9{,}950$ years old.
+They are the power rules read backward. There is no rule for $\ln(x+y)$. Every exponential has a form with the base $e$: $a^x=e^{x\ln a}$. If the unknown is an exponent, take $\ln$ of both sides. Carbon-14 has a half-life of about 5{,}730 years. A bone with 30\% of its carbon-14 left has $2^{-t/5730}=0.3$, so $t=5730\,\frac{\ln(1/0.3)}{\ln2}\approx9{,}950$ years.
 
 \begin{example}{What does a loan cost?}\label{ex:m11loan}
-You borrow $L=300{,}000$ dollars at 0.4\% interest a month. How large are 360 equal monthly payments, the first one after a month? How long does it take with \$2{,}000 a month?
+You borrow $L=300{,}000$ dollars at 0.4\% interest a month. How large are 360 equal monthly payments, the first one after a month?
 
 \solution
-Money grows by the factor $q=1.004$ a month, so a payment $P$ after $k$ months is worth $P/q^k$ today. All $n$ payments together must be worth the loan:
-\[L=\frac Pq\Bigl(1+\frac1q+\cdots+\frac1{q^{n-1}}\Bigr)=\frac Pq\cdot\frac{1-q^{-n}}{1-q^{-1}}=P\,\frac{1-q^{-n}}{q-1}.\]
-For $n=360$, $P=\frac{L(q-1)}{1-q^{-n}}=\frac{1200}{1-1.004^{-360}}\approx1{,}574.00$ dollars, \$566{,}639 in all. With $P=2000$ the same equation says $q^{-n}=1-\frac{1200}{2000}=0.4$, so $n=\frac{\ln2.5}{\ln1.004}\approx229.5$. After 230 months the debt is gone, and you pay less than \$460{,}000. With \$1{,}200 a month or less it never ends.
+Money grows by the factor $q=1.004$ a month, so a payment $P$ after $k$ months is worth $P/q^k$ today. All payments together must be worth the loan:
+\[L=\frac Pq\Bigl(1+\frac1q+\cdots+\frac1{q^{n-1}}\Bigr)=P\,\frac{1-q^{-n}}{q-1},\qquad P=\frac{1200}{1-1.004^{-360}}\approx1{,}574.00\text{ dollars.}\]
+That is \$566{,}639 in all. With $P=2000$ the same equation gives $q^{-n}=0.4$ and $n=\frac{\ln2.5}{\ln1.004}\approx229.5$, so 230 payments.
 \end{example}
-
-\begin{mistake}
-There is no rule for $\ln(x+y)$. And joining logarithms can add solutions: $\ln x+\ln(x-3)=\ln10$ leads to $x^2-3x=10$, so to 5 and $-2$, but $\ln(-2)$ doesn't exist.
-\end{mistake}
-
-\quickq{A patient takes 400~mg of a drug every 8 hours. By then 40\% of the drug in the body is left. How much is in the body in the long run, just after a tablet?}
-
-\section{Finding the law}
-
-\keyidea{Plot $\ln y$ against $x$, and an exponential function becomes a line. Plot $\ln y$ against $\ln x$, and a power becomes a line, with the exponent as its slope.}
 
 \begin{theorem}{Two laws that become straight}\label{thm:m11straight}
-Let $C>0$, and let $x>0$ in (b).\\
-(a) $y=Ce^{kx}\iff\ln y=\ln C+kx$, a line in $x$ with the slope $k$.\\
-(b) $y=Cx^p\,\iff\ln y=\ln C+p\ln x$, a line in $\ln x$ with the slope $p$.
+For $C>0$: $\ y=Ce^{kx}\iff\ln y=\ln C+kx$, a line in $x$ with the slope $k$. For $C,x>0$: $\ y=Cx^p\iff\ln y=\ln C+p\ln x$, a line in $\ln x$ with the slope $p$.
+\end{theorem}
+
+On a \term{logarithmic scale} equal distances mean equal factors. A \term[semilog plot]{semilog} plot has such a scale on the $y$-axis, a \term[log-log plot]{log-log} plot on both. Two readings fix the law, and a third one tests it. For the planets, the Earth has $a=T=1$, so $C=1$. Saturn ($a=9.57$, $T=29.4$) gives $p=\frac{\ln29.4}{\ln9.57}\approx1.497$, and we guess $\frac32$. For Neptune $30.18^{3/2}\approx165.8$ misses the true 163.7 by 1.3\%.
+
+\section{Sine and cosine}
+
+\keyidea{Walk the distance $t$ along the circle of radius 1. Your coordinates are $\cos t$ and $\sin t$. Four numbers turn them into any wave.}
+
+In a right triangle with the legs $a,b$ and the hypotenuse $c$, $a^2+b^2=c^2$\index{Pythagorean theorem}, and a triangle with this property has a right angle. So two points have the distance $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$, and $(x-p)^2+(y-q)^2=r^2$ is a circle. Triangles with equal angles are \term[similar figures]{similar}: all lengths differ by one factor $k$, and areas by $k^2$.
+
+Measure an angle by its arc on a circle of radius $r$, $\theta=\frac sr$ \term[radian]{radians}. A full turn is $2\pi$, so $180\dg=\pi$. The arc has the length $r\theta$ and the sector the area $\frac12r^2\theta$. A wheel that turns with the \term{angular speed} $\omega=\frac\theta t$ has the rim speed $r\omega$.
+
+\begin{definition}{Cosine, sine, tangent}\label{def:m12sincos}
+Start at $(1,0)$ on the circle $x^2+y^2=1$ and go the distance $|t|$ along it, counterclockwise for $t>0$ and clockwise for $t<0$. You reach the point $(\cos t,\sin t)$: this defines the \term{cosine} and the \term{sine} for every real $t$. The \term{tangent} is $\tan t=\frac{\sin t}{\cos t}$ wherever $\cos t\ne0$.
+\end{definition}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=1.42cm,y=1.42cm]
+\draw[-latex](-1.25,0)--(1.4,0);\draw[-latex](0,-1.2)--(0,1.35);\draw[mbmid,thick](0,0)circle(1);
+\draw[mbblue,line width=1.8pt](1,0)arc(0:50:1);\draw(0,0)--(50:1);
+\draw[main,very thick](50:1|-0,0)--(50:1);\draw[black,very thick](0,0)--(50:1|-0,0);\node[dot]at(50:1){};
+\node[anchor=west,inner sep=2pt]at(22:1.05){$t$};\node[anchor=north,font=\scriptsize]at(0.34,-0.02){$\cos t$};\node[anchor=east,inner sep=1.5pt,font=\scriptsize]at(0.64,0.24){$\sin t$};\node[anchor=south,font=\scriptsize]at(1.13,0.79){$(\cos t,\sin t)$};
+\draw[helper](50:1)--(2.4192,0.766);
+\begin{scope}[shift={(1.7647,0)}]
+\draw[-latex](-0.1,0)--(5.35,0)node[anchor=west]{$t$};\draw[-latex](0,-1.2)--(0,1.35);
+\draw[main,domain=0:6.6,samples=120]plot({0.75*\x},{sin(\x r)});\draw[helper,domain=0:6.6,samples=120]plot({0.75*\x},{cos(\x r)});
+\draw[main,very thick](0.6545,0)--(0.6545,0.766);\node[dot]at(0.6545,0.766){};
+\foreach\x/\l in{1.5708/{\frac\pi2},3.1416/{\pi},4.7124/{\frac{3\pi}2},6.2832/{2\pi}}{\draw(0.75*\x,0.04)--(0.75*\x,-0.04);}
+\node[anchor=north east,inner sep=1pt]at(1.14,-0.06){$\frac\pi2$};\node[anchor=south west,inner sep=2pt]at(2.36,0.03){$\pi$};\node[anchor=north west,inner sep=1pt]at(3.58,-0.06){$\frac{3\pi}2$};\node[anchor=north west,inner sep=2pt]at(4.75,-0.02){$2\pi$};
+\node[anchor=south]at(1.72,0.9){$\sin t$};\node[anchor=south]at(4.45,0.98){$\cos t$};
+\end{scope}
+\end{tikzpicture}
+\caption{The height of the point over the arc length $t$: the sine. Dashed: the cosine.}\label{fig:m12unit}
+\end{figure}
+
+So $\cos^2t+\sin^2t=1$, and mirroring or turning the point gives
+\begin{align*}
+\cos(-t)&=\cos t,&\sin(\pi-t)&=\sin t,&\sin(\tfrac\pi2-t)&=\cos t,&\sin(t+\tfrac\pi2)&=\cos t,\\
+\sin(-t)&=-\sin t,&\cos(\pi-t)&=-\cos t,&\cos(\tfrac\pi2-t)&=\sin t,&\cos(t+\tfrac\pi2)&=-\sin t.
+\end{align*}
+
+\begin{minipage}[c]{0.49\linewidth}\setlength{\parskip}{0.5em}
+A right triangle with the hypotenuse $c$ and the angle $t$ has the legs $c\cos t$ next to the angle and $c\sin t$ opposite to it. Their ratio is $\tan t$, the slope. A tower 60~m away whose top you see at $35\dg$ is $60\tan35\dg\approx42.0$~m above your eye.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.49\linewidth}\centering\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l@{\quad}ccccc@{}}
+\toprule$t$ & $0$ & $\frac\pi6$ & $\frac\pi4$ & $\frac\pi3$ & $\frac\pi2$\\\midrule
+$\sin t$ & 0 & $\frac12$ & $\frac{\sqrt2}2$ & $\frac{\sqrt3}2$ & 1\\
+$\cos t$ & 1 & $\frac{\sqrt3}2$ & $\frac{\sqrt2}2$ & $\frac12$ & 0\\\bottomrule
+\end{tabular}
+\end{minipage}
+
+\begin{property}{The general wave}\label{prop:m12wave}
+Let $A>0$ and $T>0$. The function $y=m+A\cos\frac{2\pi(t-t_0)}T$ has the mean $m$, the \term{amplitude} $A$, the \term{period} $T$ and a peak at $t=t_0$. With the \term{frequency} $f=\frac1T$ and $\omega=\frac{2\pi}T$ it is $m+A\cos(\omega t-\omega t_0)$, and $\omega t_0$ is its \term{phase}.
+\end{property}
+
+Say high water in a harbor is 4.70~m, low water 1.50~m, peaks come every 12.4~h and one was at $t=2$. Then $m=\frac{4.70+1.50}2=3.1$, $A=\frac{4.70-1.50}2=1.6$, and the depth is $3.1+1.6\cos\frac{2\pi(t-2)}{12.4}$ meters.
+
+\section{Identities, waves and triangles}
+
+\keyidea{Turning the circle changes no distance. From this follow the addition formulas, and from them every other identity.}
+
+\begin{theorem}{Addition formulas, for all real $a$ and $b$}\label{thm:m12add}\index{addition formulas}
+\vspace{-7mm}\begin{align*}
+\cos(a-b)&=\cos a\cos b+\sin a\sin b,&\cos(a+b)&=\cos a\cos b-\sin a\sin b,\\
+\sin(a+b)&=\sin a\cos b+\cos a\sin b,&\sin(a-b)&=\sin a\cos b-\cos a\sin b.
+\end{align*}
 \end{theorem}
 \begin{proof}
-Take $\ln$ of both sides (Theorem~\ref{thm:m11laws}). Applying $e^x$ leads back.
+The points of the circle at $a$ and $b$ have the squared distance $(\cos a-\cos b)^2+(\sin a-\sin b)^2=2-2(\cos a\cos b+\sin a\sin b)$. Turn the circle by $-b$. The points go to $a-b$ and to $(1,0)$, and their squared distance is $\bigl(\cos(a-b)-1\bigr)^2+\sin^2(a-b)=2-2\cos(a-b)$. Compare: this is the first formula. Put $\frac\pi2-a$ for $a$ to get the third, and $-b$ for $b$ to get the others.
 \end{proof}
 
-On a \term{logarithmic scale} equal distances mean equal factors: from 1 to 10 is as far as from 10 to 100. A plot is \term[semilog plot]{semilog} if the $y$-axis has such a scale and \term[log-log plot]{log-log} if both axes have.
+Divide the third by the second: $\tan(a+b)=\frac{\tan a+\tan b}{1-\tan a\tan b}$ wherever the tangents exist.
 
-Two readings fix the law, and a third one tests it. In (a) $k=\frac{\ln y_2-\ln y_1}{x_2-x_1}$, with the doubling time $\frac{\ln2}k$, or the half-life $\frac{\ln2}{|k|}$ if $k<0$. In (b) $p=\frac{\ln y_2-\ln y_1}{\ln x_2-\ln x_1}$.
+The point $(r\cos b,r\sin b)$, turned about the origin by $a$, lands at the angle $a+b$. So a turn by $a$ is
+\begin{equation}\label{eq:m12turn}
+(x,y)\ \longrightarrow\ (x\cos a-y\sin a,\ x\sin a+y\cos a).
+\end{equation}
 
-\begin{example}{The planets by hand}\label{ex:m11kepler}
-With the Earth as the unit, Saturn has $a=9.57$ and $T=29.4$, and Neptune has $a=30.18$ and $T=163.7$. Find the law and test it.
+\begin{property}{Double angles, squares and products, for all real $a$ and $b$}\label{prop:m12prod}
+\vspace{-7mm}\begin{gather*}
+\sin2a=2\sin a\cos a,\qquad\cos2a=\cos^2a-\sin^2a=2\cos^2a-1=1-2\sin^2a,\\
+\cos^2a=\tfrac12(1+\cos2a),\qquad\sin^2a=\tfrac12(1-\cos2a),\\
+\cos a\cos b=\tfrac12\bigl(\cos(a-b)+\cos(a+b)\bigr),\qquad\sin a\sin b=\tfrac12\bigl(\cos(a-b)-\cos(a+b)\bigr),\\
+\sin a\cos b=\tfrac12\bigl(\sin(a+b)+\sin(a-b)\bigr).
+\end{gather*}
+\end{property}
+
+Put $b=a$ in the addition formulas, or add and subtract two of them.
+
+\begin{theorem}{One wave from two}\label{thm:m12one}
+Let $a$ and $b$ be real, not both 0. Let $R=\sqrt{a^2+b^2}$, and let $\varphi$ be the angle of the direction from the origin to $(a,b)$. Then $a\cos x+b\sin x=R\cos(x-\varphi)$ for all $x$.
+\end{theorem}
+\begin{proof}
+$a=R\cos\varphi$ and $b=R\sin\varphi$, so the left side is $R(\cos x\cos\varphi+\sin x\sin\varphi)=R\cos(x-\varphi)$.
+\end{proof}
+
+So waves of one frequency always add up to one wave, or to 0. Headphones that silence noise play the same hum half a period late. In general $\cos u+\cos v=2\cos\frac{u-v}2\cos\frac{u+v}2$, so a delay of $\tau$ leaves the amplitude $2\left|\cos\frac{\omega\tau}2\right|$ of two equal waves. Two tones of different frequencies $f_1,f_2$ swell and fade together $|f_1-f_2|$ times a second. These are \term{beats}.
+
+\textbf{Equations.} To undo sine, cosine and tangent, choose one piece of each on which it is one-to-one: $\arcsin x$ is in $[-\frac\pi2,\frac\pi2]$, $\arccos x$ in $[0,\pi]$, $\arctan x$ in $(-\frac\pi2,\frac\pi2)$.\index{arcsine}\index{arccosine}\index{arctangent} The circle gives a second solution and full turns the rest ($k$ is any whole number, and $|c|\le1$ for cosine and sine):
+\[\begin{array}{ll}
+\cos x=c:&x=\pm\arccos c+2\pi k\\
+\sin x=c:&x=\arcsin c+2\pi k\quad\text{or}\quad x=\pi-\arcsin c+2\pi k\\
+\tan x=c:&x=\arctan c+\pi k
+\end{array}\]
+Bring other equations to this form with an identity, then factor, and never divide by $\cos x$: $\sin2x=\cos x$ is $\cos x\,(2\sin x-1)=0$. For the angle of a point $(x,y)\ne(0,0)$ programs use \term[atan2]{$\operatorname{atan2}(y,x)$} in $(-\pi,\pi]$, because $\arctan\frac yx$ can't tell opposite directions apart.
+
+\begin{theorem}{Laws of cosines and sines}\label{thm:m12laws}\index{law of cosines}\index{law of sines}
+In every triangle with the sides $a,b,c$ opposite the angles $A,B,C$,
+\[c^2=a^2+b^2-2ab\cos C,\qquad\frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C},\qquad\text{area}=\tfrac12ab\sin C.\]
+\end{theorem}
+\begin{proof}
+Put $C$ at the origin, $B$ at $(a,0)$ and $A$ at $(b\cos C,b\sin C)$. The squared distance from $A$ to $B$ is the first law, and the height $b\sin C$ gives the area. Write the area with each of the three angles and divide by $\frac12abc$.
+\end{proof}
+
+Two stations 500~m apart see a target at $62\dg$ and $71\dg$ to the line between them. The third angle is $47\dg$, so the target is $\frac{500\sin71\dg}{\sin47\dg}\approx646.4$~m from the first station.
+
+\section{Vectors, planes and reflections}\label{sec:m13planes}
+
+\keyidea{Multiply matching components and add. This one number gives lengths, angles, projections, planes and distances.}
+
+A \term{vector} $\vc a=(a_1,a_2,a_3)$ says how far to go in each direction. $Q-P$ leads from the point $P$ to the point $Q$. Vectors are added and multiplied by numbers component by component. The \term[length of a vector]{length} is $|\vc a|=\sqrt{a_1^2+a_2^2+a_3^2}$, and a \term{unit vector} has the length 1. The \term{dot product} is $\vc a\cdot\vc b=a_1b_1+a_2b_2+a_3b_3$. You may multiply it out as with numbers, so
+\begin{equation}\label{eq:m13square}
+|\vc a-\vc b|^2=|\vc a|^2-2\,\vc a\cdot\vc b+|\vc b|^2.
+\end{equation}
+
+\begin{theorem}{Dot product, angle and two inequalities}\label{thm:m13angle}\index{Cauchy-Schwarz inequality}\index{triangle inequality!for vectors}
+(a) If $\vc a,\vc b\ne\vc0$ form the angle $\theta$, then $\vc a\cdot\vc b=|\vc a||\vc b|\cos\theta$. It is 0 exactly if they are perpendicular.\\
+(b) For lists of any length, $|\vc a\cdot\vc b|\le|\vc a||\vc b|$ (Cauchy-Schwarz) and $|\vc a+\vc b|\le|\vc a|+|\vc b|$.
+\end{theorem}
+\begin{proof}
+(a) $\vc a$, $\vc b$ and $\vc a-\vc b$ form a triangle. Compare its law of cosines with (\ref{eq:m13square}). (b) For $\vc b\ne\vc0$, $|\vc a-t\vc b|^2=|\vc b|^2t^2-2(\vc a\cdot\vc b)t+|\vc a|^2$ is never negative, so its discriminant isn't positive: $4(\vc a\cdot\vc b)^2\le4|\vc a|^2|\vc b|^2$. Then $|\vc a+\vc b|^2\le|\vc a|^2+2|\vc a||\vc b|+|\vc b|^2$.
+\end{proof}
+
+\begin{theorem}{Projection and reflection}\label{thm:m13refl}\index{reflection}
+Let $\vc n\ne\vc0$. Then $\vc a=\frac{\vc a\cdot\vc n}{\vc n\cdot\vc n}\,\vc n+\vc m$ with $\vc m\cdot\vc n=0$, and there is no other such split. The first part is the \term{projection} of $\vc a$ on $\vc n$. A mirror perpendicular to $\vc n$ reverses it and keeps $\vc m$, so it sends $\vc a$ to $\vc a-2\,\frac{\vc a\cdot\vc n}{\vc n\cdot\vc n}\,\vc n$.
+\end{theorem}
+\begin{proof}
+Take the dot product of $\vc a=s\vc n+\vc m$ with $\vc n$: $\vc a\cdot\vc n=s\,\vc n\cdot\vc n$.
+\end{proof}
+
+If $|\vc n|=1$, then $\vc n\cdot\vc n=1$. The beam $(1,2,-1)$ on a mirror with the normal $(1,1,1)$ leaves as $(1,2,-1)-\frac43(1,1,1)=\left(-\frac13,\frac23,-\frac73\right)$. In physics a constant force $\vc F$ does the \term{work} $\vc F\cdot\vc s$ over the displacement $\vc s$.
+
+\begin{theorem}{Lines, planes and distance}\label{thm:m13plane}\index{plane}\index{line in space}\index{distance!from a plane}
+The line through $P$ in the direction $\vc v\ne\vc0$ consists of the points $P+t\vc v$. The plane through $P$ with the \term{normal vector} $\vc n=(a,b,c)\ne\vc0$ is $\ \vc n\cdot(X-P)=0$, or $ax+by+cz=d$ with $d=\vc n\cdot P$. A point $Q$ has the distance $\dfrac{|\vc n\cdot(Q-P)|}{|\vc n|}=\dfrac{|aq_1+bq_2+cq_3-d|}{\sqrt{a^2+b^2+c^2}}$ from it.
+\end{theorem}
+
+The distance is the length of the projection of $Q-P$ on $\vc n$. Subtract this projection twice from $Q$ to reflect $Q$ in the plane. The sign of $\vc n\cdot(Q-P)$ tells on which side $Q$ lies: if $\vc n$ points out of a building, an eye at $E$ sees the wall through $P$ only if $\vc n\cdot(E-P)>0$.
+
+\begin{example}{A corner on the screen}\label{ex:m13camera}
+Your eye is at the origin and looks along the $y$-axis. Where on the screen $y=2$ do you see the corner $(3,12,4)$ of a house?
 
 \solution
-The points lie on a line on log-log axes, so $T=Ca^p$. The Earth, $a=T=1$, gives $C=1$. Saturn gives $p=\frac{\ln29.4}{\ln9.57}\approx1.497$, and we guess $p=\frac32$. For Neptune $30.18^{3/2}\approx165.8$, which misses the true year by 1.3\%.
+\begin{minipage}[c]{0.49\linewidth}\setlength{\parskip}{0.5em}
+The line from the eye to the corner is $t(3,12,4)$. It meets the screen when $12t=2$, so at $\left(\frac12,2,\frac23\right)$.
+
+In general $(x,y,z)$ with $y>0$ appears at $\left(\frac{2x}y,\frac{2z}y\right)$. An upright edge twice as far away looks half as long.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.49\linewidth}\centering
+\begin{tikzpicture}[x={(0.44cm,-0.156cm)},y={(0.465cm,0.071cm)},z={(0cm,0.44cm)},fig]
+\coordinate(E)at(0,0,0);
+\draw[-latex,black!60](0,0,0)--(0,13.6,0)node[anchor=west]{$y$};
+\foreach\x/\z in{-1.5/0,3/0,-1.5/4,3/4}{\draw[helper](E)--(\x,8,\z);}
+\draw[shape two](-1.5,8,0)--(3,8,0)--(3,8,4)--(-1.5,8,4)--cycle;
+\draw[main](3,8,0)--(3,12,0)--(3,12,4)--(3,8,4)(-1.5,8,4)--(-1.5,12,4)--(3,12,4);
+\draw[mbblue,thick,fill=white,fill opacity=0.7](-1.2,3.2,-0.7)--(2.0,3.2,-0.7)--(2.0,3.2,2.3)--(-1.2,3.2,2.3)--cycle;
+\draw[mbblue,thick,fill=mbmid!75](-0.6,3.2,0)--(1.2,3.2,0)--(1.2,3.2,1.6)--(-0.6,3.2,1.6)--cycle;
+\draw[mbblue](-0.4,3.2,0)--(0.8,3.2,0)--(0.8,3.2,1.067)--(-0.4,3.2,1.067)--cycle(1.2,3.2,1.6)--(0.8,3.2,1.067)(-0.6,3.2,1.6)--(-0.4,3.2,1.067);
+\node[dot]at(E){};\node[anchor=north]at(0,0,-0.15){eye};\node[anchor=south east,inner sep=1pt]at(-1.2,3.2,2.1){screen};
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{Lines of sight carry the corners to the screen. Far edges come out shorter.}\label{fig:m13camera}
+\end{minipage}
 \end{example}
 
-A law holds only where it was tested. The bacterium \emph{E.~coli} can divide every 20 minutes. After a day of that, one cell of $10^{-12}$~g would weigh $2^{72}\cdot10^{-12}$~g, or 4{,}700 metric tons.
+\section{The cross product and turns in space}
 
-Log scales also serve for quantities that range over many powers of ten. The \term[decibel]{sound level} is $L=10\log_{10}\frac I{I_0}$ decibels, with the intensity $I$ and $I_0=10^{-12}$~W/m$^2$. Intensities add, levels don't: two machines of 80~dB each make $80+10\log_{10}2\approx83$~dB.
+\keyidea{$\vc a\times\vc b$ is perpendicular to both factors, and its length is the area of the parallelogram between them. It also gives a quarter turn about an axis.}
 
-\quickq{Which law is a line through $(1,5)$ and $(100,5000)$ on log-log axes?}
+\begin{theorem}{Cross product}\label{thm:m13cross}\index{cross product}
+Let $\ \vc a\times\vc b=(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)$. It is perpendicular to $\vc a$ and $\vc b$, it is $-(\vc b\times\vc a)$, and $|\vc a\times\vc b|=|\vc a||\vc b|\sin\theta$. It is $\vc0$ exactly if one vector is a multiple of the other.
+\end{theorem}
+\begin{proof}
+Multiply out: $\vc a\cdot(\vc a\times\vc b)=0$, and $|\vc a\times\vc b|^2=|\vc a|^2|\vc b|^2-(\vc a\cdot\vc b)^2=|\vc a|^2|\vc b|^2(1-\cos^2\theta)$.
+\end{proof}
 
-\lab{Which law is it?}{\cmd{for}, \cmd{fprintf}, \cmd{linspace}, \cmd{@(x)}, \cmd{polyfit}, \cmd{polyval}, \cmd{plot}, \cmd{semilogy}, \cmd{loglog}}
+\begin{minipage}[c]{0.60\linewidth}\setlength{\parskip}{0.6em}
+Its direction follows the right-hand rule\index{right-hand rule}, as in $(1,0,0)\times(0,1,0)=(0,0,1)$. The triangle $PQR$ has the area $\frac12|(Q-P)\times(R-P)|$. The point $Q$ has the distance $\frac{|(Q-P)\times\vc v|}{|\vc v|}$ from the line $P+t\vc v$.\index{distance!from a line} The slanted box with the edges $\vc a,\vc b,\vc c$ has the volume $|\vc a\cdot(\vc b\times\vc c)|$. This \term{triple product} is 0 exactly if the vectors lie in one plane. A force $\vc F$ at the end of $\vc r$ has the \term{torque} $\vc r\times\vc F$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}\centering
+\begin{tikzpicture}[x={(-0.42cm,-0.36cm)},y={(0.95cm,-0.06cm)},z={(0cm,0.85cm)},fig]
+\fill[mbtint](0,0,0)--(2.6,0.4,0)--(3.4,3.2,0)--(0.8,2.8,0)--cycle;\draw[helper](2.6,0.4,0)--(3.4,3.2,0)--(0.8,2.8,0);
+\draw[-latex,main,very thick](0,0,0)--(2.6,0.4,0);\draw[-latex,main,very thick](0,0,0)--(0.8,2.8,0);\draw[-latex,other,thick](0,0,0)--(0,0,2.0);
+\node[anchor=east]at(2.6,0.35,0){$\vc a$};\node[anchor=south west]at(0.8,2.7,0){$\vc b$};\node[anchor=west]at(0,0.1,1.9){$\vc a\times\vc b$};\node[font=\scriptsize]at(1.75,1.65,0){area $|\vc a\times\vc b|$};
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{The right-hand rule. The fingers turn from $\vc a$ to $\vc b$, or from $x$ to $y$. The thumb shows $\vc a\times\vc b$, or $z$.}\label{fig:m13hand}
+\end{minipage}
 
-\textbf{First contact.} Start MATLAB or the free program GNU Octave and type \cmd{x = 1}. The computer stores 1 under the name \cmd{x} and shows it, unless a semicolon ends the line. The equals sign is an order: calculate the right side, then store it under the name on the left. So \cmd{x = (x + 2/x)/2} makes sense. It finds $\sqrt2$: if $x$ is larger than $\sqrt2$, then $\frac2x$ is smaller, and their mean is closer. Type \cmd{format long} to see 15 digits. The part from \cmd{for} to \cmd{end} runs four times:
+A sail between $P=(1,0,0)$, $Q=(0,2,0)$ and $R=(0,0,3)$ meters has $(Q-P)\times(R-P)=(6,3,2)$, with the length 7. So its area is 3.5~m$^2$, its plane is $6x+3y+2z=6$, and $(0,0,0)$ is $\frac67$~m away from it.
+
+\begin{theorem}{Turn about an axis}\label{thm:m13turn}\index{turn about an axis}
+Let $|\vc n|=1$. A turn by the angle $\alpha$ about the axis through the origin along $\vc n$, counterclockwise if $\vc n$ points toward you, sends $\vc x$ to
+\begin{equation}\label{eq:m13turn}
+\vc x'=\cos\alpha\ \vc x+\sin\alpha\ (\vc n\times\vc x)+(1-\cos\alpha)(\vc n\cdot\vc x)\,\vc n.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Split $\vc x=(\vc n\cdot\vc x)\,\vc n+\vc m$. The first part stays. $\vc n\times\vc x=\vc n\times\vc m$ is perpendicular to $\vc n$ and $\vc m$ and as long as $\vc m$, so it is $\vc m$ after a quarter turn. So $\vc m$ turned by $\alpha$ is $\cos\alpha\,\vc m+\sin\alpha\,(\vc n\times\vc x)$. Add the first part, and put $\vc m=\vc x-(\vc n\cdot\vc x)\,\vc n$.
+\end{proof}
+
+\projectstep{Formula (\ref{eq:m13turn}) turns every corner of a building, Example~\ref{ex:m13camera} puts the corners on the screen, and the sign of $\vc n\cdot(E-P)$ tells which walls to show.}
+
+\section{Complex numbers}
+
+\keyidea{Calculate as usual with $i^2=-1$. Multiplying turns the plane, and every polynomial that isn't constant has a root.}
+
+A \term{complex number} $z=a+bi$ is the point $(a,b)$ of the plane, with the \term{real part} $\operatorname{Re}z=a$, the \term{imaginary part} $\operatorname{Im}z=b$, the \term{conjugate} $\bar z=a-bi$ and the \term{modulus} $|z|=\sqrt{a^2+b^2}$. You add as with vectors and multiply out with $i^2=-1$. Then
+\[z\bar z=|z|^2,\qquad\overline{z+w}=\bar z+\bar w,\qquad\overline{zw}=\bar z\,\bar w,\qquad|zw|=|z|\,|w|.\]
+To divide, multiply top and bottom by the conjugate of the bottom: $\frac{4+7i}{2+i}=\frac{(4+7i)(2-i)}{5}=3+2i$. The set of complex numbers is $\mathbb C$. It has no order, so only $|z|<|w|$ makes sense. And write $\sqrt{-c}=i\sqrt c$ for $c>0$ \emph{before} you calculate: $\sqrt{-4}\sqrt{-9}=2i\cdot3i=-6$, not 6.
+
+\begin{theorem}{Polar form, product and powers}\label{thm:m14prod}
+Every $z\ne0$ has a \term{polar form} $z=r(\cos t+i\sin t)$ with $r=|z|$. The angle $t$ is an \term{argument} of $z$, and the one with $-\pi<t\le\pi$ is $\arg z$. When you multiply, the lengths multiply and the angles add. So $(\cos t+i\sin t)^n=\cos nt+i\sin nt$ for $n=1,2,3,\ldots$ (\term{de Moivre's formula}).
+\end{theorem}
+\begin{proof}
+$(\cos s+i\sin s)(\cos t+i\sin t)=(\cos s\cos t-\sin s\sin t)+i(\sin s\cos t+\cos s\sin t)$. These are the addition formulas.
+\end{proof}
+
+\begin{minipage}[c]{0.58\linewidth}\setlength{\parskip}{0.6em}
+Multiplying by $u=\cos t+i\sin t$ turns the plane about 0 by $t$. A turn about $c$ is $w=c+u(z-c)$. A wind turbine has its hub at $80i$ and one blade tip at $40+110i$. The next tip is at $80i+\bigl(-\frac12+\frac{\sqrt3}2i\bigr)(40+30i)\approx-45.98+99.64i$.
+
+A wave $A\cos(x+p)$ is the real part of $A(\cos p+i\sin p)\cdot(\cos x+i\sin x)$. So one complex number holds amplitude and phase, and waves of one frequency add like complex numbers.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\draw[-latex](-0.3,0)--(3.2,0);\draw[-latex](0,-0.3)--(0,3.4);
+\coordinate(O)at(0,0);\coordinate(E)at(1,0);\coordinate(W)at(50:1.5);\coordinate(Z)at(20:2.2);\coordinate(P)at(70:3.3);
+\draw[shape two,fill opacity=.6](O)--(E)--(W)--cycle;\draw[shape fill,fill opacity=.6](O)--(Z)--(P)--cycle;
+\foreach\p in{E,W,Z,P}{\node[dot]at(\p){};}
+\node[anchor=north]at(E){$1$};\node[anchor=south west,xshift=1pt]at(Z){$z$};\node[anchor=west,xshift=1pt]at(W){$w$};\node[anchor=west,xshift=2pt]at(P){$zw$};
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{The triangles $0,1,w$ and $0,z,zw$ are similar.}\label{fig:m14prod}
+\end{minipage}
+
+\begin{theorem}{Roots of order $n$}\label{thm:m14roots}
+Let $w\ne0$ have the modulus $\rho$ and the argument $\varphi$. Then $z^n=w$ has exactly $n$ solutions, the corners of a regular $n$-gon around 0 for $n\ge3$:
+\[z_k=\sqrt[n]\rho\left(\cos\frac{\varphi+2\pi k}n+i\sin\frac{\varphi+2\pi k}n\right),\qquad k=0,1,\ldots,n-1.\]
+For $w=1$ they are the $n$-th \term{roots of unity}, the powers of $\zeta=\cos\frac{2\pi}n+i\sin\frac{2\pi}n$. For $n\ge2$ their sum is 0.
+\end{theorem}
+\begin{proof}
+$z^n=w$ says $r^n=\rho$ and $nt=\varphi+2\pi k$, and only $k=0,\ldots,n-1$ give different points. The sum is geometric: $\frac{\zeta^n-1}{\zeta-1}=0$.
+\end{proof}
+
+\begin{theorem}{Roots of polynomials}\label{thm:m14pairs}\index{fundamental theorem of algebra}
+(a) Every polynomial of positive degree has a root in $\mathbb C$. So a polynomial of degree $n\ge1$ is a constant times $n$ linear factors. (The \emph{fundamental theorem of algebra}, proved in Volume~M21, Chapter~3.)\\
+(b) If the coefficients are real and $z=a+bi$ is a root, so is $\bar z$. For $b\ne0$ the pair gives the real factor $x^2-2ax+|z|^2$. So every real polynomial splits into real linear and quadratic factors.
+\end{theorem}
+\begin{proof}
+(b) Conjugate the whole equation $c_nz^n+\cdots+c_0=0$. The real coefficients stay, and $z$ becomes $\bar z$. The factor is $(x-z)(x-\bar z)$, with $z+\bar z=2a$ and $z\bar z=|z|^2$.
+\end{proof}
+
+\lab{The computer in an hour}{all of them, see the table at the end}
+
+\textbf{First contact.} Start MATLAB or the free program GNU Octave and type \cmd{x = 1}. The computer stores 1 under the name \cmd{x} and shows it, unless a semicolon ends the line. The equals sign is an order: calculate the right side, then store it under the name on the left. So \cmd{x = (x + 2/x)/2} makes sense. It finds $\sqrt2$: that number lies between $x$ and $\frac2x$, so their mean is a new guess. Type \cmd{format long} to see 15 digits. The part from \cmd{for} to \cmd{end} runs four times:
 
 \labcode{labs/ch01_root.m}
 \labout{labs/out/ch01_root.txt}
 
-The new error is $\frac12\bigl(x+\frac2x\bigr)-\sqrt2=\frac{(x-\sqrt2)^2}{2x}$, about a third of the square of the old one. So the number of correct digits doubles.
+The new error is $\frac12\bigl(x+\frac2x\bigr)-\sqrt2=\frac{(x-\sqrt2)^2}{2x}$, so the number of correct digits doubles.
 
-\textbf{Lists and functions.} \cmd{[2 5 8]} is a list, \cmd{1:8} the list from 1 to 8, \cmd{linspace(0, 1, 200)} a list of 200 numbers at equal distances. With a point before the sign, lists are multiplied, divided or raised number by number: \cmd{x.*y}, \cmd{x./y}, \cmd{x.\^{}2}. \cmd{f = @(x) x.\^{}2 + 1} stores a function, so \cmd{f(3)} is 10. \cmd{exp(x)} is $e^x$, and \cmd{log(x)} is the \emph{natural} logarithm. \cmd{plot(x, y, 'b')} joins points in blue, \cmd{'o'} draws circles, and \cmd{hold on} keeps the picture for the next curve. \cmd{semilogy} and \cmd{loglog} plot on log scales.
-
-\cmd{p = polyfit(x, y, n)} finds the polynomial of degree $n$ that fits best, as the list of its coefficients, highest power first, so \cmd{p(1)} belongs to $x^n$. It hits $n+1$ points exactly. \cmd{polyval(p, x)} gives its values. (Later you also need \cmd{roots(p)}, the product \cmd{conv(p, q)}, and \cmd{[r, a] = residue(p, d)}, which splits $\frac pd$ into terms $\frac r{x-a}$.)
-
-\textbf{Which law?} The script fits a line to $(x,y)$, $(x,\ln y)$ and $(\ln x,\ln y)$, goes back to $y$, and prints by how many percent each fit misses on average. \cmd{fprintf} prints text with numbers in it: \cmd{\%6.1f} is a place for a number with one decimal, \cmd{\textbackslash n} starts a new line. \cmd{sum} adds up a list, \cmd{numel} counts it, and what follows \% is a note. The planets are data from NASA, the drug is invented. Save the lines as the \emph{script} \cmd{ch01\_laws.m} in the current folder, then type \cmd{ch01\_laws}.
+\textbf{Which law?} The script fits a line to $(x,y)$, $(x,\ln y)$ and $(\ln x,\ln y)$ and prints by how many percent each fit misses on average. \cmd{@(x)} makes a function, \cmd{log} is $\ln$, and what follows \% is a note. The planets are data from NASA, the drug is invented. Save the lines as the \emph{script} \cmd{ch01\_laws.m} in the current folder, then type \cmd{ch01\_laws}.
 
 \labcode{labs/ch01_laws.m}
 \mbneed{6\baselineskip}
@@ -337,44 +450,50 @@ The new error is $\frac12\bigl(x+\frac2x\bigr)-\sqrt2=\frac{(x-\sqrt2)^2}{2x}$, 
 
 The smallest miss wins: the planets follow a power, the drug an exponential.
 
-\textbf{Now you.} (a)~Start the loop from 100 and from $-1$, then make it find $\sqrt{10}$. (b)~What is the half-life of the drug? Then add a table: a taxi asks 6.90, 11.60, 16.00, 22.20, 34.10 and 49.30 dollars for 2, 5, 8, 12, 20 and 30 kilometers. What is its law? (c)~Three guards bring the points $(2,46)$, $(4,90)$ and $(5,127)$ of a parabola. Find $p(0)$ with \cmd{polyfit}. (d)~Calculate \cmd{(1 + 1/n)\^{}n} for \cmd{n = 1e4}, \cmd{1e8}, \cmd{1e15}, \cmd{1e16}. A computer keeps about 16 digits. What goes wrong?
+\textbf{A function of your own.} Suppose the readings are $y=m+a\cos\omega t+b\sin\omega t$ over whole periods. Multiply by $\cos\omega t$ and take the mean. By Property~\ref{prop:m12prod} all terms average out except $a\cos^2\omega t$, which leaves $\frac a2$. This \emph{function file} uses that. Its first line names the results, the function and the inputs. Save it as \cmd{fitwave.m}, and use \cmd{fitwave} like \cmd{sqrt}.
 
-\begin{keepbox}{Which law fits?}
-The five lines from \cmd{fit} to \cmd{loglg} work for every table with positive \cmd{x} and \cmd{y}. The smallest of \cmd{lin}, \cmd{semi} and \cmd{loglg} tells you which of $mx+b$, $Ce^{kx}$ and $Cx^p$ to use. Then plot the data on those axes.
+\labcode{labs/fitwave.m}
+
+\textbf{Now you.} (a)~Start the loop from 100 and from $-1$, then make it find $\sqrt{10}$. (b)~What is the half-life of the drug? Then add a table: a taxi asks 6.90, 11.60, 16.00, 22.20, 34.10 and 49.30 dollars for 2, 5, 8, 12, 20 and 30 kilometers. What is its law? (c)~The mean temperatures of the months in Seoul, 1991 to 2020, are $-2.0$, 0.7, 6.1, 12.6, 18.2, 22.7, 25.3, 26.1, 21.7, 15.0, 7.5 and 0.2~$\dg$C. With \cmd{t = 0.5:11.5} months, fit a wave with the period 12 and plot it with the data. When is the peak? (d)~Calculate \cmd{(1 + 1/n)\^{}n} for \cmd{n = 1e4}, \cmd{1e8}, \cmd{1e15}, \cmd{1e16}. A computer keeps about 16 digits. What goes wrong?
+
+\begin{keepbox}{The commands of this volume}
+\renewcommand{\arraystretch}{1.12}\small
+\begin{tabular}{@{}L{22mm}L{119mm}@{}}
+Lists & \cmd{[2 5 8]}, \cmd{1:8}, \cmd{linspace(0, 1, 200)}, \cmd{numel(x)}, \cmd{x(1)}, \cmd{x(end)}; element by element: \cmd{x.*y}, \cmd{x./y}, \cmd{x.\^{}2}\\
+Matrices & \cmd{[1 2; 3 4]} has two rows; \cmd{A(2,:)} row 2, \cmd{A(:,1)} column 1, \cmd{A'} turned over, \cmd{zeros(3, 4)}, \cmd{ones(3, 1)}, \cmd{size(A, 1)}\\
+Numbers & \cmd{sqrt}, \cmd{abs}, \cmd{exp}, \cmd{log}, \cmd{sin}, \cmd{cos}, \cmd{atan2(y, x)}, \cmd{pi} (angles in radians), \cmd{rand(1, 9)}, \cmd{Inf}\\
+Summaries & \cmd{sum}, \cmd{mean}, \cmd{max}, \cmd{min}; \cmd{[m, k] = min(x)} also gives the place\\
+Polynomials & \cmd{p = polyfit(x, y, n)} (highest power first), \cmd{polyval(p, x)}, \cmd{roots(p)}, \cmd{conv(p, q)}, \cmd{[r, a] = residue(p, d)}\\
+Vectors & \cmd{dot(a, b)}, \cmd{cross(a, b)}, \cmd{norm(a)}\\
+Complex & \cmd{3 + 2i}, \cmd{1i}, \cmd{real}, \cmd{imag}, \cmd{abs}, \cmd{angle}, \cmd{conj}\\
+Pictures & \cmd{plot(x, y, 'b')}, \cmd{'o'} for circles, \cmd{hold on}, \cmd{axis equal}, \cmd{semilogy}, \cmd{loglog}, \cmd{plot3}, \cmd{imagesc(A)}, \cmd{axis xy}, \cmd{title('...')}, \cmd{xlabel('...')}, \cmd{legend('...')}, \cmd{figure}\\
+Programs & \cmd{f = @(x) x.\^{}2 + 1}; \cmd{for k = 1:4}, \cmd{while x < 9} and \cmd{if x > 0}, each closed by \cmd{end}; \cmd{\&\&} and, \cmd{||} or, \cmd{==} equal, \cmd{\~{}=} not equal\\
+Printing & \cmd{fprintf('\%6.2f\textbackslash n', x)}: a number with 2 decimals, then a new line
+\end{tabular}
 \end{keepbox}
-
-\projectstep{Store the functions $X$ and $Y$ of Problem~11 with \cmd{@}, and their inverses. They put a point given in meters on a picture whose rows of pixels count from the top.}
 
 \begin{chaptersummary}
 \begin{center}\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}L{32mm}L{120mm}@{}}
 \toprule
-Quadratic & $a(x-h)^2+k$, $h=-\frac b{2a}$; $\ x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$; $\ x_1+x_2=-\frac ba$, $\ x_1x_2=\frac ca$\\
-Inequalities & $|x-a|<d\iff a-d<x<a+d$; $\ |a+b|\le|a|+|b|$; $\ \sqrt{ab}\le\frac{a+b}2$\\
-Graphs, inverses & $c\,f\bigl(k(x-h)\bigr)+d$ takes $(u,v)$ to $\left(h+\frac uk,\ cv+d\right)$; $\ (f\circ g)^{-1}=g^{-1}\circ f^{-1}$\\
-Polynomials & $x-a$ leaves $p(a)$; at most $n$ roots; exactly one through $n+1$ points\\
-Geometric sum & $\sum_{k=0}^nr^k=\frac{1-r^{n+1}}{1-r}$ for $r\ne1$; $\ \sum_{k=0}^\infty r^k=\frac1{1-r}$ for $|r|<1$\\
-Logarithms & $\ln xy=\ln x+\ln y$; $\ \ln x^p=p\ln x$; $\ \log_bx=\frac{\ln x}{\ln b}$; $\ a^x=e^{x\ln a}$\\
-Finding the law & $Ce^{kx}$ is straight on semilog axes, $Cx^p$ on log-log axes with the slope $p$\\
+Equations & $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$; $\ |x-a|<d\iff a-d<x<a+d$; $\ \sqrt{ab}\le\frac{a+b}2$\\
+Functions & $c\,f\bigl(k(x-h)\bigr)+d$ takes $(u,v)$ to $\left(h+\frac uk,\ cv+d\right)$; $\ (f\circ g)^{-1}=g^{-1}\circ f^{-1}$\\
+Polynomials & division by $x-a$ leaves $p(a)$; at most $n$ roots; fixed by $n+1$ points\\
+Growth & $\sum_{k=0}^nr^k=\frac{1-r^{n+1}}{1-r}$; $\ \ln xy=\ln x+\ln y$; $\ \ln x^p=p\ln x$; $\ a^x=e^{x\ln a}$\\
+Laws & $Ce^{kx}$ is straight on semilog axes, $Cx^p$ on log-log axes with the slope $p$\\
+Waves & $\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b$; $\ a\cos x+b\sin x=R\cos(x-\varphi)$, $R=\sqrt{a^2+b^2}$\\
+Vectors & $\vc a\cdot\vc b=|\vc a||\vc b|\cos\theta$; $\ |\vc a\times\vc b|=|\vc a||\vc b|\sin\theta$; $\ $distance $\frac{|\vc n\cdot(Q-P)|}{|\vc n|}$\\
+Complex & lengths multiply, angles add; $\ z\bar z=|z|^2$; $\ n$ roots of order $n$; real coefficients: pairs $z,\bar z$\\
 \bottomrule
 \end{tabular}
 \end{center}
 \end{chaptersummary}
 
 \renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
-\problemgroup{Check the ideas}
 \endgroup
-\begin{problem}
-Calculate (a)~$27^{2/3}$ and (b)~$16^{-3/4}$ without a computer. (c)~Simplify $\frac{(8x^6)^{1/3}}{x^{-1}}$ for $x>0$. (d)~Write $0.363636\ldots$ as a fraction. (Subtract the number from 100 times the number.) (e)~Write $\frac1{3-\sqrt7}$ without a root in the bottom. (Multiply top and bottom by the \term{conjugate} $3+\sqrt7$ and use $(u-v)(u+v)=u^2-v^2$.)
-\end{problem}
+\problemgroup{Check the ideas}
 \begin{problem}
 Solve, and say which steps you couldn't undo: \begin{mbrow}\item $\sqrt{5x-4}=x$\item $\sqrt{x+2}=-3$\item $3x^3=12x$\item $x-5\sqrt x+6=0$\end{mbrow}
-\end{problem}
-\begin{problem}
-Find the vertex, the range and the zeros of (a) $2x^2-12x+13$ and (b) $-x^2+4x-5$. (c) One root of $5x^2+bx-6=0$ is 2. Find $b$ and the other root without the formula.
-\end{problem}
-\begin{problem}
-Solve: \begin{mbrow}\item $|2x+1|<7$\item $|x|>4$\item $\dfrac{x+1}{x-3}\ge2$\item $\dfrac{x^2(x-5)}{x+1}\ge0$\end{mbrow}
 \end{problem}
 \begin{problem}
 \begin{parts}\item The point $(4,6)$ is on the graph of $f$. Which point does it give on the graphs of $f(x+1)-2$, of $-2f(3x+6)+1$, and of $f^{-1}(x)$, if it exists?\item Let $f(x)=\frac1{x-1}$ and $g(x)=\sqrt x$. Find $f\circ g$ and $g\circ f$ with their domains.\item Find the inverse of $(x-1)^2+2$ on $(-\infty,1]$ with its domain.\end{parts}
@@ -385,28 +504,18 @@ Solve: \begin{mbrow}\item $|2x+1|<7$\item $|x|>4$\item $\dfrac{x+1}{x-3}\ge2$\it
 \begin{problem}
 Calculate (a) $\log_927$, (b) $\ln\frac1{\sqrt e}$ and (c) $\log_49\cdot\log_38$. Solve (d) $2^{x+1}=3^x$, (e) $e^{2x}-5e^x+6=0$ and (f) $\ln(x-1)+\ln(x+2)=\ln(3x+1)$.
 \end{problem}
-\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
+\begin{problem}
+$\sin a=\frac35$ and $\frac\pi2<a<\pi$. Find $\cos a$, $\sin2a$, $\cos2a$ and $\tan\left(a+\frac\pi4\right)$.
+\end{problem}
+\begin{problem}
+Let $\vc a=(2,-3,6)$ and $\vc b=(1,2,2)$. Find $\vc a-2\vc b$, $|\vc a|$, the unit vector in the direction of $\vc a$, $\vc a\cdot\vc b$, the angle between $\vc a$ and $\vc b$, and the projection of $\vc a$ on $\vc b$.
+\end{problem}
+\begin{problem}
+Write in the form $a+bi$: \begin{mbrow}\item $(3-2i)(1+4i)$\item $\dfrac{5+i}{2-3i}$\item $i^{2026}$\item $\left|\dfrac{3+4i}{5-12i}\right|$\end{mbrow}
+\end{problem}
 \problemgroup{Use them}
 \begin{problem}
-You drop a stone into a well and hear the splash after 3.0~s. A stone falls $4.9t^2$ meters in $t$ seconds, and sound travels at 340~m/s. How deep is the water? How wrong are you if you forget the time of the sound?
-\end{problem}
-\begin{problem}
-You measure the sides of a rectangle as 40.0~cm and 25.0~cm, each with an error of at most 0.1~cm. Show that the error of the area is at most $6.51$~cm$^2$. The error of which side counts more, and why?
-\end{problem}
-\begin{problem}
 A 12-volt battery with an inner resistance of 2~ohms gives a device of $R$ ohms the power $P(R)=\dfrac{144R}{(R+2)^2}$ watts, $R\ge0$. Find the range of $P$ by solving for $R$. Which device gets the most? Show that $R$ and $\frac4R$ get the same power. Can you find $R$ by measuring $P$?
-\end{problem}
-\begin{problem}
-A drawing program shows the point $(x,y)$ of a plan, in meters, at the pixel $X=320+40x$, $Y=240-40y$. You click on the pixel $(400,90)$. Which point of the plan is that? Then you zoom in by the factor 2, and the point under the mouse stays where it is. Find the new formulas for $X$ and $Y$.
-\end{problem}
-\begin{problem}
-A magnetic sensor shows $s(B)=2.5+0.08B+0.0004B^2$ volts in a field of $B$ millitesla. Turned around, it sees the field $-B$. Write the odd part of $s$. What has disappeared? You read 2.91~V, turn the sensor, and read 2.11~V. Find $B$.
-\end{problem}
-\begin{problem}
-Any three guards can open a vault with a parabola. Guards 2, 5 and 6 bring the shares 21, 72 and 97. Find the secret $p(0)$. Then guard 8 brings the share 160. What do the four of them know now? How can a fifth guard help?
-\end{problem}
-\begin{problem}
-Making $x$ chairs a week costs $0.02x^2+6x+800$ dollars. Find the average cost $K(x)$ of one chair and its two asymptotes, and explain what they mean. For which $x$ is a chair cheapest? For which $x$ does it cost at most 16 dollars?
 \end{problem}
 \begin{problem}
 You save \$250 at the end of every month and earn 0.3\% a month. Show that you have $250\cdot\frac{1.003^n-1}{0.003}$ dollars after $n$ payments. How much is it after 20 years, and how much of that is interest? After how many months do you have \$100{,}000?
@@ -420,35 +529,50 @@ $x$ & 0 & 2 & 4 & 6\\$y$ & 5.0 & 7.2 & 10.4 & 15.0\\\bottomrule\end{tabular}\end
 Decide by ratios alone which is a power and which is exponential, and find both formulas.
 \end{problem}
 \begin{problem}
-(Computer.) The values $3.1,\,4.9,\,7.1,\,9.1,\,10.9,\,13.1,\,14.9,\,16.9,\,19.1,\,20.9,\,23.1$ were measured at $x=0,1,\ldots,10$. They lie on $y=2x+3$ with errors of $\pm0.1$. Fit a polynomial of degree 10 and a line. Compare both with $2x+3$ at $x=0.5$, $9.5$ and $11$. The polynomial hits every point. Why is it still the wrong law?
+The voltage of a wall socket is $325\sin\omega t$ volts with $\omega=2\pi\cdot50$ per second. A heater of 50~ohms takes the power $\frac{V^2}{50}$ watts at the voltage $V$. \begin{mbrow}[itemjoin=\enspace]\item Write the power as a mean plus a wave. How many times a second does it swing?\item Which steady voltage would give the same mean power?\end{mbrow}
+\end{problem}
+\begin{problem}
+A wind turbine turns 12 times a minute. Its hub is 90~m above the ground and its blades are 60~m long. \begin{mbrow}[itemjoin=\enspace]\item How fast does the tip of a blade move?\item Write the height of the tip as a function of time, starting at the top.\item How long is it above 120~m in each turn?\end{mbrow}
+\end{problem}
+\begin{problem}
+The tide in a harbor follows $1.6\cos x$ and in a bay behind it $0.9\cos(x-1.2)$, both in meters around the mean, where $x$ grows by $2\pi$ in 12.4~hours. The current in the channel between them depends on the \emph{difference}, harbor minus bay. Write the difference as one wave. How long before or after high water in the harbor is it largest?
+\end{problem}
+\begin{problem}
+A solar panel collects power in proportion to $\cos\theta$, where $\theta$ is the angle between its normal and the direction to the Sun. The Sun stands in the south, $40\dg$ above the horizon. With $x$ to the east, $y$ to the north and $z$ up: what fraction of the largest possible power does a panel collect \begin{mbrow}[itemjoin=\enspace]\item flat on the ground,\item on a roof sloping $30\dg$ down to the south,\item or $30\dg$ down to the east?\end{mbrow}
+\end{problem}
+\begin{problem}
+At time $t$ (seconds) one drone is at $(0,0,10)+t(3,4,0)$ and another at $(34,-8,2)+t(-2,4,1)$, in meters. Do their paths cross? Do they collide? When are they closest?
+\end{problem}
+\begin{problem}
+For alternating current, voltage and current are complex numbers that hold amplitude and phase, and $V=ZI$ with a complex resistance $Z$, the \emph{impedance}. A motor has $Z=30+40i$ ohms, and $V=325$ volts. (a)~Find the amplitude of the current and the angle by which it lags behind the voltage. (b)~A capacitor with the impedance $-Xi$, $X>0$, is connected in parallel, so $\frac1{-Xi}$ is added to $\frac1Z$. For which $X$ is the total current in phase with the voltage? (c)~What is its amplitude then? Why does the power company like this?
+\end{problem}
+\begin{problem}
+Let $z=\cos t+i\sin t$. (a)~Show that $z^n+z^{-n}=2\cos nt$. (b)~Multiply out $(z+z^{-1})^4$ and deduce $\cos^4t=\frac18(\cos4t+4\cos2t+3)$. (Volume~M4 needs this for integrals.) (c)~What is the mean of $\cos^4t$ over 12 equally spaced angles around the circle?
 \end{problem}
 \problemgroup{Explore and explain}
 \begin{problem}
-How close can a fraction $\frac pq$ with positive whole numbers $p,q$ come to $\sqrt2$? \begin{parts}\item Show that $\left|\frac pq-\sqrt2\right|=\frac{|p^2-2q^2|}{q^2(p/q+\sqrt2)}$, and deduce that $\left|\frac pq-\sqrt2\right|>\frac1{4q^2}$ if $\frac pq<2$. (Why is $p^2-2q^2$ not 0?)\item From $x=1$ the rule of the lab gives $\frac32$ and $\frac{17}{12}$. Find the next fraction and its value of $p^2-2q^2$. What do you conclude?\end{parts}
+(Computer.) The values $3.1,\,4.9,\,7.1,\,9.1,\,10.9,\,13.1,\,14.9,\,16.9,\,19.1,\,20.9,\,23.1$ were measured at $x=0,1,\ldots,10$. They lie on $y=2x+3$ with errors of $\pm0.1$. Fit a polynomial of degree 10 and a line. Compare both with $2x+3$ at $x=0.5$, $9.5$ and $11$. The polynomial hits every point. Why is it still the wrong law?
 \end{problem}
 \begin{problem}
-A student writes: ``After 2 hours 64\% of the drug is left. So the body removes 18\% an hour, and after 5.6 hours everything is gone.'' Find the mistake, give the correct loss per hour, and say how much is really left after 5.6 hours.
+Two students solve $\sin x+\cos x=1$ on $[0,2\pi)$. Mira squares and gets $1+\sin2x=1$, so $x=0,\frac\pi2,\pi,\frac{3\pi}2$. Jon writes $\sin x=1-\cos x$, turns this into $2\sin\frac x2\cos\frac x2=2\sin^2\frac x2$ and then $\tan\frac x2=1$, so $x=\frac\pi2$. Explain what each of them did wrong, and solve the equation in a third way that has neither danger.
 \end{problem}
 \begin{problem}
-\begin{parts}\item On a logarithmic scale, which number lies exactly halfway between 10 and 1{,}000? Between two positive numbers $a$ and $b$? Can it be larger than $\frac{a+b}2$?\item A newspaper shows the users of two apps on a semilog plot. The curves are parallel lines. A reader says: ``The distance stays the same, so the small one always stays the same number of users behind.'' Explain what stays the same.\end{parts}
+Two lists of $n$ numbers, such as two people's ratings of the same films, can be compared by $\cos\theta=\frac{\vc a\cdot\vc b}{|\vc a||\vc b|}$. \begin{mbrow}[itemjoin=\enspace]\item Why is it between $-1$ and 1, even for $n=500$?\item Calculate it for the ratings $(5,4,1,2)$ and $(4,5,2,1)$, and for $(5,4,1,2)$ and $(1,2,5,4)$.\item Subtract 3, the middle of the scale, from every rating and repeat. Which version is better, and why?\end{mbrow}
 \end{problem}
 \problemgroup{Starred problems}
-\begin{starproblem}
-\begin{parts}\item Prove $\sqrt[4]{abcd}\le\frac{a+b+c+d}4$ for $a,b,c,d\ge0$. (Use the case of two numbers three times.)\item Now let $a,b,c\ge0$ and put $d=\frac{a+b+c}3$. Deduce $\sqrt[3]{abc}\le\frac{a+b+c}3$. When does equality hold?\item A box without a lid has a square base of side $x$ and holds 4 liters, all lengths in decimeters. Show that its surface is $x^2+\frac{16}x=x^2+\frac8x+\frac8x$, and find the smallest one.\end{parts}
-\end{starproblem}
-\begin{starproblem}
-Find all functions $f(x)=\frac{ax+b}{cx+d}$ with $ad\ne bc$ that are their own inverse. Why is the condition $ad\ne bc$ there, and what do the graphs of your functions have in common?
-\end{starproblem}
-\begin{starproblem}
-Let $a,b,c$ be different numbers and $p$ a polynomial of degree at most 2. \begin{parts}\item Use the Lagrange form to show that
-\[\frac{p(x)}{(x-a)(x-b)(x-c)}=\frac{A}{x-a}+\frac B{x-b}+\frac C{x-c}\quad\text{with}\quad A=\frac{p(a)}{(a-b)(a-c)},\]
-and give $B$ and $C$. So for simple roots partial fractions always exist.\item Prove that $\dfrac{a^2}{(a-b)(a-c)}+\dfrac{b^2}{(b-a)(b-c)}+\dfrac{c^2}{(c-a)(c-b)}=1$. What is the sum if you replace the tops by $a,b,c$? And by $1,1,1$?\end{parts}
-\end{starproblem}
 \begin{starproblem}
 \begin{parts}\item Use the geometric sum to show $a^n\ge1+n(a-1)$ for $a>0$ and whole $n\ge1$. Deduce that for $|r|<1$ the numbers $|r|^n$ fall below every positive number when $n$ grows.\item Let $x_n=\left(1+\frac1n\right)^n$ and $y_n=\left(1+\frac1n\right)^{n+1}$. Show that $x_{n-1}\le x_n$ and $y_n\le y_{n-1}$ for $n\ge2$. (Look at the quotients and use (a).)\item Why does this trap exactly one number? Find an $n$ for which $x_n$ misses it by less than 0.01, and an $m$ with $y_m<3$.\end{parts}
 \end{starproblem}
 \begin{starproblem}
-A function $f$ is defined for all real numbers, is not 0 everywhere, and satisfies $f(x+y)=f(x)f(y)$ for all $x$ and $y$. \begin{parts}\item Show that $f(0)=1$ and $f(x)>0$ for every $x$.\item Let $a=f(1)$. Show that $f(r)=a^r$ for every rational $r$.\item Suppose that $f$ is strictly increasing. Show that $f(x)=a^x$ for every real $x$.\end{parts}
+\begin{parts}\item Show that $\cos(n+1)t=2\cos t\cos nt-\cos(n-1)t$.\item Deduce that for $n=1,2,3,\ldots$ there is a polynomial $T_n$ of degree $n$ with $\cos nt=T_n(\cos t)$ for all $t$, and find its leading coefficient. Write down $T_2$, $T_3$ and $T_4$.\item Find all $n$ roots of $T_n$, and explain why there are no others.\end{parts}
 \end{starproblem}
-\endgroup
+\begin{starproblem}
+\begin{mbrow}[itemjoin=\enspace]\item Find the $t$ for which $|\vc a-t\vc b|$ is smallest, for $\vc b\ne\vc0$. When does equality hold in $|\vc a\cdot\vc b|\le|\vc a||\vc b|$?\item A spring stretched by $x_1,\ldots,x_n$ pulls with $y_1,\ldots,y_n$. Which $k$ makes the sum of the $(y_i-kx_i)^2$ smallest? Find it for $x=(1,2,3,4)$~cm, $y=(2.1,3.9,6.2,7.8)$~N.\item Show $(y_1+\cdots+y_n)^2\le n\,(y_1^2+\cdots+y_n^2)$. When are they equal?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Reflect a vector $\vc x$ first in the plane through the origin with the unit normal $\vc m$ and then in the one with the unit normal $\vc n$. The angle between $\vc m$ and $\vc n$ is $\theta$, with $0<\theta<\pi$. \begin{mbrow}[itemjoin=\enspace]\item Which vectors does neither step change?\item Show that the result is a turn by $2\theta$ about the axis $\vc m\times\vc n$. (Follow an angle in the plane of $\vc m$ and $\vc n$.)\item What do two perpendicular mirrors do? Bicycle reflectors are made of corners of three mirrors, each perpendicular to the other two. Why does a beam that hits all three go back the way it came?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $\zeta=\cos\frac{2\pi}n+i\sin\frac{2\pi}n$. (a)~For a whole number $m$, show that $1+\zeta^m+\zeta^{2m}+\cdots+\zeta^{(n-1)m}$ is $n$ if $n$ divides $m$, and 0 otherwise. (b)~Let $f(x)=a_0+a_1x+\cdots+a_{n-1}x^{n-1}$. Show that its values at the roots of unity give back its coefficients: $a_k=\frac1n\sum_{j=0}^{n-1}f(\zeta^j)\,\zeta^{-jk}$. (Volume~M8, Chapter~4 builds the analysis of sound on this formula.) (c)~A polynomial of degree at most 3 has $f(1)=4$, $f(i)=5-3i$, $f(-1)=-6$ and $f(-i)=5+3i$. Find it.
+\end{starproblem}
 \countproblems
