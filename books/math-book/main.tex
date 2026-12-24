@@ -1,0 +1,48 @@
+% One book made from the volumes M1, M2, ... Build with: python3 build.py (it writes build/volumes.tex first)
+\documentclass[11pt,oneside,openany]{book}
+\usepackage{../style/mathbook}\usepackage{../style/corebook}
+\hypersetup{pdftitle={Mathematics: Volumes M1 to M13},bookmarksdepth=1,bookmarksopen=false,bookmarksnumbered=true}
+\pgfplotsset{mbaxis/.append style={clip mode=individual}}
+\makeatletter
+% ---- chapter numbers start again in each volume, so link names carry the volume
+\newcommand{\volid}{M0}
+\renewcommand{\theHchapter}{\volid.\arabic{chapter}}
+\renewcommand{\theHsection}{\theHchapter.\arabic{section}}
+\providecommand{\theHmbbox}{}\renewcommand{\theHmbbox}{\theHchapter.\arabic{mbbox}}
+\providecommand{\theHmbq}{}\renewcommand{\theHmbq}{\theHchapter.\arabic{mbq}}
+\providecommand{\theHmbprob}{}\renewcommand{\theHmbprob}{\theHchapter.\arabic{mbprob}}
+\renewcommand{\theHequation}{\theHchapter.\arabic{equation}}
+\renewcommand{\theHfigure}{\theHchapter.\arabic{figure}}
+\renewcommand{\theHtable}{\theHchapter.\arabic{table}}
+% ---- a section's link leads to its heading, after any page break, and unnumbered sections get one too
+\newcommand{\sectionanchor}{\phantomsection\ifttl@label\Hy@raisedlink{\hypertarget{section.at.\volid.\thesection}{}}\fi}
+\titleformat{\section}{\Needspace{12\baselineskip}\sectionanchor\normalfont\Large\bfseries\color{mbblue}}{\thesection}{0.8em}{}
+% ---- every page gets its anchor for the index
+\hypersetup{pageanchor=false}
+\AddToHook{shipout/background}{\put(0,0){\special{pdf:dest (page.\arabic{page}) [@thispage /XYZ @xpos @ypos null]}}}
+\def\@pnumwidth{2.2em}
+\DeclareRobustCommand{\mblink}[2]{\hyperlink{#1}{#2}}
+% ---- a volume opens with its name and its contents, nothing else
+\titlecontents{part}[0pt]{\addvspace{12pt}\Needspace{4\baselineskip}\bfseries\color{mbblue}}{}{}{\hfill\contentspage}
+\newcommand{\tocchapterstyle}{\bfseries}\newcommand{\tocchapterskip}{3.5pt}\newcommand{\tocchapterfill}{\hfill}
+\titlecontents{chapter}[0pt]{\addvspace{\tocchapterskip}\tocchapterstyle}{\makebox[2em][l]{\thecontentslabel}}{}{\tocchapterfill\contentspage}
+\newcommand{\shortcontents}{\setcounter{tocdepth}{0}\setlength{\parskip}{0pt}\linespread{1}\selectfont
+  \renewcommand{\tocchapterstyle}{\small}\renewcommand{\tocchapterskip}{0pt}\renewcommand{\tocchapterfill}{\titlerule*[0.7pc]{.}}}
+\newcommand{\volumecontents}{\setcounter{tocdepth}{1}\setlength{\parskip}{0pt}\linespread{1}\selectfont\enlargethispage{2\baselineskip}}
+\newcommand{\volume}[2]{\clearpage\gdef\volid{#1}\setcounter{chapter}{0}\thispagestyle{plain}%
+  \markboth{#2}{}\Hy@raisedlink{\hypertarget{volume.#1}{}}\phantomsection\addcontentsline{toc}{part}{Volume #1\enspace #2}\startcontents[vol]%
+  {\color{mbblue}{\sffamily\bfseries\large VOLUME #1\par}\vspace{2.5mm}{\fontsize{25}{29}\selectfont\bfseries\raggedright #2\par}\vspace{2.5mm}%
+  \titlerule[1pt]\par}\vspace{4mm}%
+  \begingroup\volumecontents\printcontents[vol]{}{0}{}\endgroup\clearpage}
+% the parts of the answers go into the bookmarks, not into the printed contents
+\newcommand{\volumeanswers}{\chapter*{Answers}\addcontentsline{toc}{chapter}{Answers}\markboth{Answers}{}%
+  \def\addcontentsline##1##2##3{\def\@tempa{##1}\def\@tempb{toc}\ifx\@tempa\@tempb\Hy@writebookmark{}{##3}{\@currentHref}{\toclevel@section}{toc}\fi}}
+\makeatother
+\fancyhead[L]{\small\sffamily\color{mbgrey}\ifx\volid\frontid\else\volid\enspace\textbullet\enspace\fi\leftmark}
+\newcommand{\frontid}{M0}
+\begin{document}
+\input{front}
+\input{build/volumes}
+\gdef\volid{M0}\gdef\frontid{M0}
+\printindex
+\end{document}

@@ -25,6 +25,8 @@ The folders `mNN-<title>/` hold the new math book, which replaces the mathematic
     SOURCES.md              outside facts and data, and where they were checked
 ```
 
+The folder `math-book/` holds all of these volumes as one book, `math-book.pdf`. `python3 build.py` there makes it from the chapters and answers in the `mNN` folders, so change a text there and not in `math-book/`. The combined book leaves out the covers and prefaces and opens each volume with its contents.
+
 ## The physics and engineering book: volumes P1, P2, ...
 
 The folders `pNN-<title>/` hold the physics and engineering book, in the same form as the math volumes: 4 or 5 chapters, each with a lab and 25 problems, and one project. They load `style/physbook.sty` after `corebook.sty` (arrows for forces, springs, circuits).
