@@ -1,0 +1,351 @@
+\chapter{Symmetric Matrices and the Singular Value Decomposition}
+\chaptermark{Symmetric matrices and the SVD}
+
+\begin{opening}
+How can you throw away 90 percent of a photo and still recognize the face?
+\end{opening}
+
+\bigpicture
+
+A gray photo of $600\times400$ dots is a matrix $A$ with 240,000 numbers. A matrix stretches some directions more than others. It turns the unit circle into an ellipse (here in 400 dimensions), and the half axes $\sigma_1\ge\sigma_2\ge\cdots$ of this ellipse are the \emph{singular values} of $A$. Each axis gives one very simple matrix, a column times a row, and $A$ is the sum of them. In a photo the $\sigma_i$ fall fast. Keep 20 of the 400 terms, and you still know the person.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\foreach\f/\x/\t in{ch05-face/0/{all 400 terms\\240{,}000 numbers},ch05-face-05/3.5/{5 terms, 2.1\%\\error 12.0\%},ch05-face-20/7.0/{20 terms, 8.3\%\\error 3.8\%},ch05-face-80/10.5/{80 terms, 33\%\\error 1.9\%}}{\node[inner sep=0pt,anchor=south west]at(\x,0){\includegraphics[width=20mm]{figures/\f.png}};\node[anchor=north,align=center]at(\x+1.0,-0.02){\t};}
+\end{tikzpicture}
+\caption{A photo and three compressed versions, with the share of the numbers that you store. (\cmd{labs/makeface.m} calculates the picture. The person doesn't exist.)}\label{fig:m55face}
+\end{figure}
+
+Why are the axes of an ellipse \emph{perpendicular}? Because $|A\vc x|^2=\vc x^T(A^TA)\vc x$, where $A^TA$ is symmetric, and every symmetric matrix has a full set of perpendicular eigenvectors. This \emph{spectral theorem} comes first. It also tells you whether a structure stands or falls.\enlargethispage{\baselineskip}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{The spectral theorem}
+
+\keyidea{A symmetric matrix has only real eigenvalues and an orthonormal basis of eigenvectors. So $A=QDQ^T$ with an orthogonal $Q$ and a diagonal $D$.}
+
+The reason is that a symmetric $A$ may change sides in a dot product: $(A\vc x)\cdot\vc y=\vc x\cdot(A\vc y)$.
+
+\begin{theorem}{Spectral theorem}\label{thm:m55spec}\index{spectral theorem}\index{symmetric matrix!spectral theorem}
+Let $A$ be a real $n\times n$ matrix.
+\begin{parts}
+\item If $A$ is symmetric, all its eigenvalues are real, and eigenvectors for different eigenvalues are perpendicular.
+\item $A$ is symmetric exactly if $A=QDQ^T$ with an orthogonal matrix $Q$ and a real diagonal matrix $D$. The columns $\vc q_1,\dots,\vc q_n$ of $Q$ are then eigenvectors, the diagonal of $D$ holds their eigenvalues, and
+\[A=\lambda_1\vc q_1\vc q_1^T+\lambda_2\vc q_2\vc q_2^T+\dots+\lambda_n\vc q_n\vc q_n^T.\]
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) Let $a+bi$ be an eigenvalue, with the eigenvector $\vc u+i\vc v\ne\vc0$, where $\vc u$ and $\vc v$ are real. The real and imaginary parts of $A(\vc u+i\vc v)=(a+bi)(\vc u+i\vc v)$ are $A\vc u=a\vc u-b\vc v$ and $A\vc v=b\vc u+a\vc v$. Now $(A\vc u)\cdot\vc v=\vc u\cdot(A\vc v)$ says $a\,\vc u\cdot\vc v-b|\vc v|^2=b|\vc u|^2+a\,\vc u\cdot\vc v$. So $b\,(|\vc u|^2+|\vc v|^2)=0$, and $b=0$. If $A\vc x=\lambda\vc x$ and $A\vc y=\mu\vc y$, then $\lambda\,\vc x\cdot\vc y=(A\vc x)\cdot\vc y=\vc x\cdot(A\vc y)=\mu\,\vc x\cdot\vc y$. For $\lambda\ne\mu$ this forces $\vc x\cdot\vc y=0$.
+
+(b) $QDQ^T$ is symmetric, since $(QDQ^T)^T=QDQ^T$. For the other direction use induction on $n$. For $n=1$ take $Q=[1]$. Let $n>1$, and suppose that it holds for the size $n-1$. The polynomial $\det(A-\lambda I)$ has a root in $\mathbb C$ (Volume~M1, proved in Volume~M21, Chapter~3), and by (a) it is a real number $\lambda_1$. Take a unit eigenvector $\vc q_1$ for it. With Gram-Schmidt find an orthogonal matrix $Q_1$ with the first column $\vc q_1$. The first column of $Q_1^TAQ_1$ is $Q_1^T(\lambda_1\vc q_1)=\lambda_1\vc e_1$. This matrix is symmetric like $A$, so its first row is $(\lambda_1,0,\dots,0)$ as well:
+\[Q_1^TAQ_1=\begin{bmatrix}\lambda_1&\vc0^T\\\vc0&B\end{bmatrix}\ \text{ with a symmetric }B=Q_2D_2Q_2^T\text{ of size }n-1.\qquad\text{Put}\quad R=\begin{bmatrix}1&\vc0^T\\\vc0&Q_2\end{bmatrix}.\]
+Then $Q_1^TAQ_1=RDR^T$, where $D$ has $\lambda_1$ and the entries of $D_2$ on its diagonal. So $A=QDQ^T$ with $Q=Q_1R$, a product of orthogonal matrices. $AQ=QD$ says that the columns of $Q$ are eigenvectors, and $(QD)Q^T$, multiplied out columns times rows, is the sum.
+\end{proof}
+
+Each $\vc q_i\vc q_i^T$ is the projection onto the line of $\vc q_i$ (Chapter~4). So $A$ splits $\vc x$ into $n$ perpendicular parts, stretches each by its $\lambda_i$, and adds them up. To find $Q$ by hand, make a basis of each eigenspace orthonormal. (More in Volume~M16, Chapter~7, and Volume~M32, Chapter~8.)
+
+\quickq{A symmetric $2\times2$ matrix has the eigenvalue 8 with the eigenvector $(1,2)$, and the eigenvalue 3. Find the matrix.}
+
+\section{Quadratic forms and their axes}
+
+\keyidea{A tilted ellipse belongs to a symmetric matrix. The eigenvectors are its axes, and the half axis for $\lambda$ is $1/\sqrt\lambda$.}
+
+For a symmetric $A$ the function $\vc x^TA\vc x$, the sum of all $a_{ij}x_ix_j$, is its \term{quadratic form}. For the rows $(a,b)$ and $(b,c)$ it is $ax^2+2bxy+cy^2$. So the coefficients of the squares go on the diagonal, and \emph{half} of each mixed one goes to each of its two places. No other symmetric matrix gives the same form, because its values at $\vc e_i$ and $\vc e_i+\vc e_j$ determine all entries.
+
+\begin{theorem}{A form in its own axes}\label{thm:m55axes}\index{principal axes}\index{ellipse!principal axes}
+Let $A=QDQ^T$ as in the spectral theorem, and let $\vc y=Q^T\vc x$ be the coordinates of $\vc x$ along $\vc q_1,\dots,\vc q_n$.
+\begin{parts}
+\item $\vc x^TA\vc x=\lambda_1y_1^2+\dots+\lambda_ny_n^2$, and $|\vc y|=|\vc x|$.
+\item $\lambda_{\min}|\vc x|^2\le\vc x^TA\vc x\le\lambda_{\max}|\vc x|^2$. For $\vc x\ne\vc0$ equality holds exactly at the eigenvectors of the smallest or largest eigenvalue.
+\item For $n=2$ the curve $\vc x^TA\vc x=1$ is an ellipse with the half axes $1/\sqrt{\lambda_i}$ along $\vc q_i$ if both $\lambda_i>0$, a hyperbola with the vertices $\pm\vc q_1/\sqrt{\lambda_1}$ if $\lambda_1>0>\lambda_2$, and two lines parallel to $\vc q_2$ at the distance $1/\sqrt{\lambda_1}$ from the origin if $\lambda_1>0=\lambda_2$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) $\vc x^TQDQ^T\vc x=(Q^T\vc x)^TD(Q^T\vc x)=\vc y^TD\vc y$, and an orthogonal matrix keeps lengths. (b) Replace every $\lambda_i$ in (a) by $\lambda_{\max}$. The sum becomes $\lambda_{\max}|\vc x|^2$. It can only grow, and it stays the same exactly if $y_i=0$ wherever $\lambda_i<\lambda_{\max}$. The other side is similar. (c) In the coordinates $y_1,y_2$ the equation is $\lambda_1y_1^2+\lambda_2y_2^2=1$.
+\end{proof}
+
+\begin{minipage}[c]{113mm}\setlength{\parskip}{0.6em}
+\textbf{A boat lost at sea.} From wind and current the coast guard finds that a boat must be in the area $13x^2-24xy+13y^2\le25$, with $x$ and $y$ in kilometers to the east and north of its last known position. Which rectangle should the ships search? The rows $(13,-12)$, $(-12,13)$ have the eigenvalue 1 for $(1,1)$ and 25 for $(1,-1)$. So the area is an ellipse with the half axes $\sqrt{25/1}=5$~km toward the northeast and $\sqrt{25/25}=1$~km across. The \emph{large} eigenvalue gives the short axis, because there the form grows fast. A rectangle along the axes has 20~km$^2$, one along east and north 52~km$^2$.
+\end{minipage}\hfill\begin{minipage}[c]{40mm}\centering
+\begin{tikzpicture}[fig,scale=0.4]
+\draw[helper](-3.606,-3.606)rectangle(3.606,3.606);
+\draw[-latex](-4.3,0)--(4.6,0)node[anchor=north]{$x$};\draw[-latex](0,-4.1)--(0,4.5)node[anchor=west]{$y$};
+\begin{scope}[rotate=45]\draw[mbblue,densely dashed](-5,-1)rectangle(5,1);\draw[main,fill=mbtint,fill opacity=0.6](0,0)ellipse(5 and 1);
+\draw[-{Latex[length=2mm]},mbblue,line width=1.2pt](0,0)--(5,0);\draw[-{Latex[length=2mm]},mbblue,line width=1.2pt](0,0)--(0,1);\end{scope}
+\node[inner sep=1.5pt]at(2.35,-0.95){5 km};\node[anchor=south east,inner sep=2pt]at(-0.75,0.75){1 km};
+\end{tikzpicture}
+\end{minipage}
+
+\quickq{Which curve is $x^2+4xy-2y^2=6$? Give its vertices.}
+
+\section{Positive definite matrices and energy}
+
+\keyidea{If all eigenvalues are positive, the form is a bowl, and a system with this energy has one stable place of rest. One negative eigenvalue, and it falls over.}
+
+A symmetric matrix $A$ is \term[positive definite matrix]{positive definite} if $\vc x^TA\vc x>0$ for all $\vc x\ne\vc0$, and \term[positive semidefinite matrix]{positive semidefinite} if $\vc x^TA\vc x\ge0$ for all $\vc x$. It is \term[negative definite matrix]{negative definite} if $-A$ is positive definite, and \term[indefinite matrix]{indefinite} if the form takes positive and negative values. Its graph is then a saddle. Products $B^TB$ are always positive semidefinite, since $\vc x^TB^TB\vc x=|B\vc x|^2$, and positive definite exactly if the columns of $B$ are independent.
+
+\begin{theorem}{Tests for positive definite}\label{thm:m55tests}\index{positive definite matrix!tests}\index{Cholesky factorization}
+For a symmetric $n\times n$ matrix $A$ these statements are all true or all false:
+\begin{enumerate}[label=(\arabic*),itemsep=0pt,topsep=0pt]
+\item $\vc x^TA\vc x>0$ for all $\vc x\ne\vc0$.\qquad(2) All eigenvalues are positive.\stepcounter{enumi}
+\item All \term[leading determinant]{leading determinants} $\Delta_1,\dots,\Delta_n$ are positive ($\Delta_k$ is the determinant of the upper left $k\times k$ corner of $A$).
+\item Elimination without row exchanges gives $n$ pivots, all positive.
+\item $A=LL^T$ with a lower triangular matrix $L$ whose diagonal is positive. This is the \term{Cholesky factorization}, and there is only one.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof]
+(1) and (2) say the same, because by Theorem~\ref{thm:m55axes}(b) the smallest value on unit vectors is $\lambda_{\min}$. From (1) to (3): for $\vc x=(x_1,\dots,x_k,0,\dots,0)$ only the upper left $k\times k$ corner matters. So this corner has positive eigenvalues too, and $\Delta_k$ is their product. From (3) to (4): adding multiples of upper rows to lower ones doesn't change a leading determinant. So $\Delta_k$ is the product of the first $k$ pivots, and the $k$th pivot is $\Delta_k/\Delta_{k-1}>0$ (with $\Delta_0=1$).
+
+From (4) to (5): now $A=L_1U$ with 1 on the diagonal of $L_1$ (Chapter~1). The matrix $D=L_1^{-1}A(L_1^{-1})^T=U(L_1^{-1})^T$ is symmetric by the first form and upper triangular by the second. So it is diagonal and holds the pivots $d_i$. Put $L=L_1\sqrt D$, where $\sqrt D$ holds the $\sqrt{d_i}$. Then $LL^T=L_1DL_1^T=A$. From (5) to (1): $\vc x^TA\vc x=|L^T\vc x|^2>0$ for $\vc x\ne\vc0$, since $L^T$ is invertible. For the uniqueness compare the entries of $LL^T$ and $A$ column by column, as in this example. There is never a choice.
+\end{proof}
+
+For the rows $(4,2,-2)$, $(2,10,2)$, $(-2,2,6)$ the first column of $L$ is $\ell_{11}=\sqrt4=2$, $\ell_{21}=\frac22=1$, $\ell_{31}=\frac{-2}2=-1$. The second is $\ell_{22}=\sqrt{10-1^2}=3$, $\ell_{32}=\frac{2-(-1)\cdot1}3=1$, and last $\ell_{33}=\sqrt{6-(-1)^2-1^2}=2$. If $A$ isn't positive definite, some root is 0 or doesn't exist, and the method stops. This is the fastest test. (And $L\vc y=\vc b$, $L^T\vc x=\vc y$ solve $A\vc x=\vc b$ with half the work of $LU$.) Positive \emph{entries} are no test: the rows $(1,2)$, $(2,1)$ give $-2$ at $(1,-1)$. For semidefinite you need all $\lambda_i\ge0$, not just all $\Delta_k\ge0$. (Try the rows $(0,0)$, $(0,-1)$.)
+
+\textbf{Energy.}\index{energy of a system}\index{stable rest} Let $A$ be symmetric and $E(\vc x)=\frac12\vc x^TA\vc x-\vc b\cdot\vc x$. If $A\vc c=\vc b$, then for all $\vc h$
+\[E(\vc c+\vc h)=E(\vc c)+\tfrac12\vc h^TA\vc h,\]
+because the terms with a single $\vc h$ are $\vc h\cdot(A\vc c)-\vc b\cdot\vc h=0$. So if $A$ is positive definite, the solution of $A\vc x=\vc b$ is the only minimum of $E$. If $A$ has a negative eigenvalue, then $E$ falls below every bound along its eigenvector.
+
+\begin{minipage}[c]{122mm}\setlength{\parskip}{0.6em}
+\textbf{Two weights, three springs.} Weights of 3~N and 6~N hang between ceiling and floor on springs with the stiffness $k=200$~N/m. A spring stretched by $s$ holds the energy $\frac12ks^2$, and a weight $W$ that sinks by $x$ loses $Wx$. The springs are stretched by $x_1$, $x_2-x_1$, $-x_2$, so
+\[E=\tfrac12k\bigl(x_1^2+(x_2-x_1)^2+x_2^2\bigr)-3x_1-6x_2,\quad A=k\begin{bmatrix}2&-1\\-1&2\end{bmatrix},\quad\vc b=\begin{bmatrix}3\\6\end{bmatrix}.\]
+The eigenvalues $k$ for $(1,1)$ and $3k$ for $(1,-1)$ are positive. So the chain rests where $A\vc x=\vc b$, at $\vc x=\frac1{3k}(12,15)=(0.020,0.025)$, in meters.
+\end{minipage}\hfill\begin{minipage}[c]{28mm}\centering
+\begin{tikzpicture}[fig,scale=0.84]
+\begin{scope}[rotate=-90]
+\draw[line width=0.8pt](0,-0.7)--(0,0.7)(3.6,-0.7)--(3.6,0.7);
+\foreach\a/\b in{0/0.85,1.35/2.25,2.75/3.6}\draw[decorate,decoration={zigzag,segment length=1.6mm,amplitude=1mm,pre length=1.2mm,post length=1.2mm},main](\a,0)--(\b,0);
+\draw[shape fill](0.85,-0.4)rectangle(1.35,0.4)(2.25,-0.4)rectangle(2.75,0.4);
+\end{scope}
+\node at(0,-1.1){3 N};\node at(0,-2.5){6 N};
+\draw[-latex](0.62,-0.85)--node[anchor=west]{$x_1$}(0.62,-1.4);\draw[-latex](0.62,-2.25)--node[anchor=west]{$x_2$}(0.62,-2.8);
+\end{tikzpicture}
+\end{minipage}
+
+To move the chain by $\vc h$ costs the energy $\frac12\vc h^TA\vc h\ge\frac12\lambda_{\min}|\vc h|^2$, so a small push can't carry it far. This rest is \emph{stable}. With a $\lambda<0$, a push along its eigenvector lowers the energy, and the forces drive the system further. (Volume~M7, Chapter~4 follows the motion.)
+
+\quickq{(a) For which $c$ is the matrix with the rows $(9,3)$ and $(3,c)$ positive definite, and what is $L$? (b) Take away the lowest spring. What is $A$ now? Is it stable?}
+
+\section{The singular value decomposition}
+
+\keyidea{Every matrix turns, stretches along the axes, and turns again. The stretches are the roots of the eigenvalues of $A^TA$.}
+
+Few matrices have an orthonormal basis of eigenvectors. So use \emph{two} orthonormal bases.
+
+\begin{theorem}{Singular value decomposition}\label{thm:m55svd}\index{SVD|see{singular value decomposition}}
+Every $m\times n$ matrix $A$ has a \term{singular value decomposition} (SVD) $A=U\Sigma V^T$, with an orthogonal $m\times m$ matrix $U$, an orthogonal $n\times n$ matrix $V$, and an $m\times n$ matrix $\Sigma$ that is 0 except for the \term[singular value]{singular values} $\sigma_1\ge\sigma_2\ge\dots\ge0$ on its diagonal.
+
+You find it like this. Let $\vc v_1,\dots,\vc v_n$ be orthonormal eigenvectors of $A^TA$ with the eigenvalues $\lambda_1\ge\dots\ge\lambda_n$. Put $\sigma_i=\sqrt{\lambda_i}$ and, where $\sigma_i>0$, $\vc u_i=\frac1{\sigma_i}A\vc v_i$. Complete the $\vc u_i$ to an orthonormal basis of $\mathbb R^m$. The singular values are determined by $A$, and the number of positive ones is the rank $r$.
+\end{theorem}
+\begin{proof}[Proof]
+The $\vc v_i$ exist by the spectral theorem. The roots exist because $\lambda_i=\vc v_i^TA^TA\vc v_i=|A\vc v_i|^2\ge0$, and for $\lambda_i=0$ this also shows $A\vc v_i=\vc0$. The other images are perpendicular, since $(A\vc v_i)\cdot(A\vc v_j)=\vc v_i^TA^TA\vc v_j=\lambda_j\,\vc v_i\cdot\vc v_j=0$ for $i\ne j$. So the $\vc u_i$ are orthonormal, and Gram-Schmidt completes them. By construction $A\vc v_i=\sigma_i\vc u_i$ for all $i$, which is $AV=U\Sigma$, and with $V^{-1}=V^T$ this is $A=U\Sigma V^T$. The $\vc u_i$ with $\sigma_i>0$ are a basis of the column space, so their number is the rank. In \emph{every} SVD $A^TA=V\Sigma^TU^TU\Sigma V^T=V(\Sigma^T\Sigma)V^T$, so the $\sigma_i^2$ (and zeros if $n>m$) are the eigenvalues of $A^TA$.
+\end{proof}
+
+The $\vc v_i$ and $\vc u_i$ are the right and left \term[singular vector]{singular vectors} of $A$. They give orthonormal bases of all four subspaces of Chapter~2: $\vc v_1,\dots,\vc v_r$ span the row space and the other $\vc v_i$ the null space $N(A)$, $\vc u_1,\dots,\vc u_r$ span the column space and the other $\vc u_i$ the null space of $A^T$.
+
+\begin{example}{One matrix, three moves}\label{ex:m55two}
+Let $A$ have the rows $(3,0)$ and $(4,5)$. Then $A^TA$ has the rows $(25,20)$, $(20,25)$ and the eigenvalues 45 for $(1,1)$ and 5 for $(-1,1)$. So $\sigma_1=3\sqrt5\approx6.71$, $\sigma_2=\sqrt5\approx2.24$ and
+\[\vc v_1=\tfrac1{\sqrt2}(1,1),\quad\vc u_1=\tfrac1{\sigma_1}A\vc v_1=\tfrac1{\sqrt{10}}(1,3),\qquad\vc v_2=\tfrac1{\sqrt2}(-1,1),\quad\vc u_2=\tfrac1{\sigma_2}A\vc v_2=\tfrac1{\sqrt{10}}(-3,1).\]
+$V^T$ turns by $45\dg$ to the right, $\Sigma$ stretches along the axes, and $U$ turns by $71.6\dg$ to the left (see the picture). The eigenvalues of $A$ are 3 and 5, so singular values are something else. (For a symmetric matrix they are the numbers $|\lambda_i|$.)
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.19,va/.style={-{Latex[length=2mm]},line width=1.3pt,mbblue},vb/.style={-{Latex[length=2mm]},line width=1.3pt,black!60}]
+\newcommand{\axz}[2]{\draw[black!40,-latex](-#1,0)--(#1,0);\draw[black!40,-latex](0,-#2)--(0,#2);}
+\begin{scope}[xshift=-1cm]\axz{2.6}{2.6}\draw[main,fill=mbtint](0,0)circle(1);\draw[va](0,0)--(45:1);\draw[vb](0,0)--(135:1);
+\node[mbblue,anchor=south west,inner sep=0.5pt]at(0.75,0.75){$\vc v_1$};\node[anchor=south east,inner sep=0.5pt]at(-0.75,0.75){$\vc v_2$};\end{scope}
+\draw[maparrow](2.6,0)--(5.4,0)node[midway,above,black]{$V^T$};
+\begin{scope}[xshift=9cm]\axz{2.6}{2.6}\draw[main,fill=mbtint](0,0)circle(1);\draw[va](0,0)--(1,0);\draw[vb](0,0)--(0,1);\end{scope}
+\draw[maparrow](12.6,0)--(15.4,0)node[midway,above,black]{$\Sigma$};
+\begin{scope}[xshift=24.2cm]\axz{7.8}{3.4}\draw[main,fill=mbtint](0,0)ellipse(6.708 and 2.236);\draw[va](0,0)--(6.708,0);\draw[vb](0,0)--(0,2.236);\node[anchor=north,inner sep=1.5pt,font=\scriptsize]at(2.1,0){6.71};\node[anchor=east,inner sep=2.5pt,font=\scriptsize]at(0,1.05){2.24};\end{scope}
+\draw[maparrow](33,0)--(35.8,0)node[midway,above,black]{$U$};
+\begin{scope}[xshift=43cm]\axz{4}{7.2}\draw[main,fill=mbtint,rotate=71.565](0,0)ellipse(6.708 and 2.236);\draw[va](0,0)--(71.565:6.708);\draw[vb](0,0)--(161.565:2.236);
+\node[mbblue,anchor=west,inner sep=4pt]at(2.2,6.1){$\sigma_1\vc u_1$};\node[anchor=south east,inner sep=1pt]at(-2.4,1.0){$\sigma_2\vc u_2$};\end{scope}
+\end{tikzpicture}
+\end{center}\vspace{-2mm}
+
+For $\vc x=y_1\vc v_1+\dots+y_n\vc v_n$ we get $A\vc x=\sigma_1y_1\vc u_1+\sigma_2y_2\vc u_2+\cdots$, and since the $\vc u_i$ are orthonormal, $|A\vc x|^2=\sigma_1^2y_1^2+\sigma_2^2y_2^2+\cdots$. So $|A\vc x|\le\sigma_1|\vc x|$, with equality for $\vc v_1$, and for $n\le m$ also $|A\vc x|\ge\sigma_n|\vc x|$. If $A$ is square and invertible, the unit circle or sphere becomes an ellipse or ellipsoid with the half axes $\sigma_i\vc u_i$. And $|\det A|=\sigma_1\cdots\sigma_n$ for every square $A$.
+
+\quickq{$A$ is a $4\times3$ matrix, and $A^TA$ has the eigenvalues 25, 9 and 0. What are the singular values, the rank and the sizes of $U$, $\Sigma$ and $V$?}
+
+\section{The best approximation, and a photo}
+
+\keyidea{Write $A$ as a sum of rank-one terms and keep the first $k$. No matrix of rank $k$ is closer to $A$, and the dropped $\sigma_i$ are the error.}
+
+Multiply out $U\Sigma V^T$, columns times rows: $\ A=\sigma_1\vc u_1\vc v_1^T+\sigma_2\vc u_2\vc v_2^T+\dots+\sigma_r\vc u_r\vc v_r^T$. Each term has rank 1, since all its rows are multiples of $\vc v_i^T$. Let $A_k$ be the sum of the first $k$ terms, a matrix of rank $k$. How close is it? The \term{operator norm} $\|A\|$ is the largest $|A\vc x|$ among all unit vectors $\vc x$, so it is $\sigma_1$. The \term{Frobenius norm} $\|A\|_F$ is the root of the sum of the squares of all entries. Neither $U$ on the left (it keeps the lengths of columns) nor $V^T$ on the right (it keeps those of rows) changes it. So $\|A\|_F^2=\|\Sigma\|_F^2=\sigma_1^2+\dots+\sigma_r^2$.
+
+\begin{theorem}{Best approximation of rank $k$}\label{thm:m55ey}\index{low-rank approximation}\index{Eckart-Young theorem}
+Let $A$ have rank $r$, and let $k<r$. For every matrix $B$ of this size with rank at most $k$,
+\[\|A-B\|\ge\|A-A_k\|=\sigma_{k+1}\qquad\text{and}\qquad\|A-B\|_F\ge\|A-A_k\|_F=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}.\]
+\end{theorem}
+\begin{proof}[Proof of the first part]
+$A-A_k$ has the positive singular values $\sigma_{k+1},\dots,\sigma_r$. This gives both errors. The null space of $B$ has at least the dimension $n-k$, and $\vc v_1,\dots,\vc v_{k+1}$ span a space of the dimension $k+1$. These dimensions add up to more than $n$, so the two spaces share a unit vector $\vc x=y_1\vc v_1+\dots+y_{k+1}\vc v_{k+1}$. So $|(A-B)\vc x|^2=|A\vc x|^2=\sigma_1^2y_1^2+\dots+\sigma_{k+1}^2y_{k+1}^2\ge\sigma_{k+1}^2$.
+\end{proof}
+
+Problem~22 proves the second part. (More norms: Volume~M26, Chapter~1.) For $k=n-1$ this says: an invertible $n\times n$ matrix has the distance $\sigma_n$ from the nearest singular one.
+
+\textbf{A photo.}\index{image compression} Let $A$ hold a gray picture of $m\times n$ dots, with values from 0 (black) to 255 (white). One term costs $m$ numbers for $\vc u_i$, $n$ for $\vc v_i$ and one for $\sigma_i$. So $k$ terms cost $k(m+n+1)$ numbers in place of $mn$, and you know the relative error $\|A-A_k\|_F/\|A\|_F$ before you look at the new picture. In Figure~\ref{fig:m55face}, $k=20$ needs $20\cdot1001=20{,}020$ numbers in place of 240,000, or 8.3\%. Each term is a pattern of horizontal and vertical stripes, so a window needs few terms, a diagonal edge many.
+
+\quickq{A matrix has the singular values 6, 3, 2. How far is it from the nearest matrix of rank 1, in both norms?}
+
+\section{Principal components}
+
+\keyidea{Subtract from each column of a data table its mean. Then the right singular vectors point in the directions in which the data spread most.}
+
+Let $X$ have a row for each of $N$ individuals and a column for each quantity, with the mean of every column already subtracted. For a unit vector $\vc v$ the numbers $X\vc v$ are the positions of the individuals along $\vc v$, seen from the center of the data. The mean of their squares, $\frac1N|X\vc v|^2$, is their \term{variance} along $\vc v$.\index{principal component analysis}
+Let $X=U\Sigma V^T$. Since $|X\vc v|\le\sigma_1$ for unit vectors, with equality for $\vc v_1$, the variance is largest along $\vc v_1$, where it is $\sigma_1^2/N$. Among the directions perpendicular to $\vc v_1$ it is largest along $\vc v_2$, with $\sigma_2^2/N$, because there $y_1=0$ in the formula for $|X\vc v|^2$. And so on. The variances of all columns add up to $\frac1N\|X\|_F^2=\frac1N\sum\sigma_i^2$. The $\vc v_i$ are the \term{principal directions} and the columns $X\vc v_i=\sigma_i\vc u_i$ the \term{principal components}. Component $i$ explains the share $\sigma_i^2/\sum\sigma_j^2$ of the variance.
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+\textbf{Size and shape of leaves.} Five leaves are 47, 55, 60, 67 and 71~mm long and 46, 45, 50, 51 and 58~mm wide. The means are 60 and 50. So $X$ has the rows $(-13,-4)$, $(-5,-5)$, $(0,0)$, $(7,1)$, $(11,8)$, and $X^TX$ has the rows $(364,172)$, $(172,106)$. Its eigenvalues are 450 for $(2,1)$ and 20 for $(-1,2)$. So $\frac{450}{470}\approx95.7\%$ of the variance lies along $\vc v_1=\frac1{\sqrt5}(2,1)$: this is the \emph{size} of a leaf. The second component says whether it is wide for its size. (The line of $\vc v_1$ makes the \emph{perpendicular} distances small. The least-squares line of Chapter~4, with the slope 0.47, does it for the vertical ones.)
+\end{minipage}\hfill\begin{minipage}[c]{58mm}\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[axis lines=left,axis equal image,width=6.4cm,xmin=42,xmax=76,ymin=38,ymax=64,xtick={50,60,70},ytick={40,50,60},ticklabel style={font=\scriptsize},grid=both,grid style={mbgrid},xlabel={length},ylabel={width},every axis x label/.style={at={(1,0)},anchor=south east,yshift=1pt,font=\small},every axis y label/.style={at={(0,1)},anchor=north west,xshift=1pt,font=\small}]
+\draw[other](axis cs:44,42)--(axis cs:75,57.5);
+\foreach\x/\y/\a/\b in{47/46/48/44,55/45/54/47,67/51/66/53,71/58/72/56}{\edef\z{\noexpand\draw[helper](axis cs:\x,\y)--(axis cs:\a,\b);}\z}
+\draw[-{Latex[length=2.2mm]},line width=1.4pt,mbblue](axis cs:60,50)--(axis cs:68.49,54.24);\node[mbblue,anchor=south east,inner sep=2pt]at(axis cs:64.5,52.6){$\vc v_1$};
+\addplot[only marks,mark=*,mark size=1.8pt,mbblue]coordinates{(47,46)(55,45)(60,50)(67,51)(71,58)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+Principal components depend on the units. Widths in tenths of a millimeter would have 100 times the variance and decide $\vc v_1$. If units differ, divide each column by the root of its variance.
+
+\quickq{A centered table for 50 people and 3 quantities has the singular values 20, 10 and 5. How large is the variance along $\vc v_1$, and its share of the whole?}
+
+\section{The pseudoinverse and bad equations}
+
+\keyidea{Undo every stretch that can be undone, and send the rest to $\vc0$. This gives the shortest least-squares solution. A very small $\sigma_i$ makes an answer worthless.}
+
+An invertible matrix is undone by $A^{-1}=V\Sigma^{-1}U^T$. If some $\sigma_i$ are 0, use only the others.
+
+\begin{theorem}{The shortest least-squares solution}\label{thm:m55pinv}\index{least squares!shortest solution}
+Let $A$ be an $m\times n$ matrix of rank $r\ge1$. Its \term{pseudoinverse} is the $n\times m$ matrix $\ A^+=\frac1{\sigma_1}\vc v_1\vc u_1^T+\dots+\frac1{\sigma_r}\vc v_r\vc u_r^T$. Among all $\vc x$ for which $|A\vc x-\vc b|$ is as small as possible, $A^+\vc b$ is the shortest.
+\end{theorem}
+\begin{proof}[Proof]
+Write $\vc x=\sum y_i\vc v_i$ and $\vc b=\sum c_i\vc u_i$. Then
+\[|A\vc x-\vc b|^2=(\sigma_1y_1-c_1)^2+\dots+(\sigma_ry_r-c_r)^2+c_{r+1}^2+\dots+c_m^2.\]
+This is smallest exactly if $y_i=\frac{c_i}{\sigma_i}$ for $i\le r$. The other $y_i$ make no difference to it, and $|\vc x|^2=\sum y_i^2$ is smallest if they are 0. What remains is $\sum_{i\le r}\frac{c_i}{\sigma_i}\vc v_i=A^+\vc b$.
+\end{proof}
+
+If the columns of $A$ are independent, $A^+=(A^TA)^{-1}A^T$, and for an invertible $A$ this is $A^{-1}$. The single equation $x+2y+2z=18$ has the matrix $3\vc v^T$ with $\vc v=\frac13(1,2,2)$. So $A^+=\frac13\vc v$, and the shortest solution is $18A^+=(2,4,4)$.
+
+\textbf{Small singular values.} A small $\sigma_i$ is worse than a zero, because $\frac1{\sigma_i}$ magnifies every error in $\vc b$. Let $A$ be invertible, $A\vc x=\vc b\ne\vc0$, and let an error $\vc e$ in $\vc b$ change the solution by $\vc d$. Then $|\vc e|=|A\vc d|\ge\sigma_n|\vc d|$ and $|\vc b|\le\sigma_1|\vc x|$, so
+\[\frac{|\vc d|}{|\vc x|}\le\frac{\sigma_1}{\sigma_n}\cdot\frac{|\vc e|}{|\vc b|}.\]
+The quotient $\sigma_1/\sigma_n$ is the \term{condition number} of $A$, the right measure of ``nearly singular''. For the rows $(1,1)$ and $(1,1.01)$ it is 402. The right side $(2,2.01)$ has the solution $(1,1)$, and $(2,2.02)$ has $(0,2)$: a change of 0.35\% in $\vc b$ changes $\vc x$ by 100\%. So with real data treat very small $\sigma_i$ as 0, or damp them (Problem~25).
+
+\quickq{A small box ($x$ kg) and two equal large ones ($y$ kg each) weigh 5~kg on one scale, 7~kg on another. Find the shortest least-squares solution. Is it right?}
+
+\lab{A photo from its first terms}{\cmd{svd}, \cmd{imagesc}, \cmd{colormap}, \cmd{chol}, \cmd{meshgrid}, \cmd{contour}}
+
+The script tests the function in the box below on our \cmd{face.png} or a photo of yours. In the function, \cmd{svd(A, 'econ')} leaves out the columns of $U$ and $V$ that $\Sigma$ doesn't use (Volume~M37, Chapter~4 shows how to find them), and \cmd{flipud} turns a column upside down. In the script, the mean over the third index turns color into gray, \cmd{norm(A, 'fro')} is the Frobenius norm, and \cmd{imagesc} with \cmd{[0 255]} and \cmd{colormap(gray)} draws 0 as black and 255 as white.
+
+\labcode{labs/ch05_photo.m}
+\labout{labs/out/ch05_photo.txt}
+
+\begin{keepbox}{Lowest rank within a tolerance}
+\labcode{labs/lowrank.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Which $k$ does your photo need until a friend recognizes it? Compress a brick wall and a tree with \cmd{tol = 0.1}. Which needs more terms, and why? (b)~Center the table of the leaves with \cmd{X = T - mean(T)}, and compare \cmd{svd(X, 'econ')} with \cmd{eig(C)} for \cmd{C = X'*X/5}. What is the first direction if you forget to center? (c)~\cmd{[R, p] = chol(C)} returns $R=L^T$, and $p=0$ if $C$ is positive definite. \cmd{[x, y] = meshgrid(-22:22)} makes tables with the $x$ and $y$ of all grid points, and \cmd{contour(x, y, q, [1 4])} draws the curves $q=1$ and $q=4$. Draw them for $q=\vc x^TC^{-1}\vc x$, with the leaves. What are the half axes? (\cmd{[Q, half, verdict] = formaxes(A)} in \cmd{labs/} finds them for any symmetric $A$ and says whether this energy is stable.)
+
+\projectstep{\cmd{lowrank} is the first half of the project. Try it on your photo.}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}L{34mm}L{117mm}@{}}
+\toprule
+Spectral theorem & $A^T=A$ exactly if $A=QDQ^T=\lambda_1\vc q_1\vc q_1^T+\dots+\lambda_n\vc q_n\vc q_n^T$\\
+Quadratic form & $\vc x^TA\vc x=\sum\lambda_iy_i^2$; $\ \vc x^TA\vc x=1$ has the half axes $1/\sqrt{\lambda_i}$ along $\vc q_i$\\
+Positive definite & all $\lambda_i>0$, or all $\Delta_k>0$, or all pivots positive, or $A=LL^T$; then $\frac12\vc x^TA\vc x-\vc b\cdot\vc x$ is lowest at $A\vc x=\vc b$ (one $\lambda<0$: unstable)\\
+SVD & $A=U\Sigma V^T$, $A\vc v_i=\sigma_i\vc u_i$; $\sigma_i^2$ and $\vc v_i$ from $A^TA$\\
+Low rank & the first $k$ terms $\sigma_i\vc u_i\vc v_i^T$ are best; errors $\sigma_{k+1}$ and $\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}$\\
+Components & center the columns; variance $\sigma_i^2/N$ along $\vc v_i$; mind the units\\
+Pseudoinverse & $A^+=\sum\frac1{\sigma_i}\vc v_i\vc u_i^T$; relative errors grow at most by $\sigma_1/\sigma_n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\partopsep=0pt
+\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Write the symmetric matrix of the form. Is it positive definite, negative definite, indefinite or only semidefinite? \begin{mbrow}[itemjoin=\hspace{3mm}]\item $5x^2+4xy+y^2$\item $8xy$\item $9x^2-6xy+y^2$\item $-2x^2+2xy-3y^2$\item $x^2+2y^2+3z^2+2xy+2yz$\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $A$ have the rows $(6,2)$ and $(2,9)$. Find $Q$ and $D$ with $A=QDQ^T$, and write $A$ as $\lambda_1\vc q_1\vc q_1^T+\lambda_2\vc q_2\vc q_2^T$ with the two matrices written out.
+\end{problem}
+\begin{problem}
+A symmetric $3\times3$ matrix has the eigenvalue 10 with the eigenvector $(2,1,2)$ and the eigenvalue 1 twice. Find it without looking for other eigenvectors. (Subtract $I$.)
+\end{problem}
+\begin{problem}
+Which curves are these? Give the directions of the axes, and half axes, vertices or distances. \begin{mbrow}[itemjoin=\enspace]\item $17x^2-12xy+8y^2=80$\item $3x^2+8xy-3y^2=20$\item $x^2-6xy+9y^2=10$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the singular values by looking at what the matrix does. \begin{mbrow}[itemjoin=\enspace]\item rows $(-4,0)$, $(0,3)$;\item rows $(0,2)$, $(5,0)$;\item a reflection in a line through the origin;\item the single row $(2,3,6)$;\item the projection of space onto a plane through the origin.\end{mbrow}
+\end{problem}
+\begin{problem}
+Three people give two films $(4,4)$, $(4,3)$ and $(3,4)$ stars. Find $\sigma_1$, $\sigma_2$, $\vc v_1$ and $\vc u_1$ for the $3\times2$ matrix with these rows, and its best approximation of rank 1. What does it say about the films and the viewers, and what does it leave out?
+\end{problem}
+\begin{problem}
+True or false? Give a reason. All matrices are real. \begin{mbrow}[itemjoin=\ ]\item If $A$ is symmetric, $A^2$ is positive semidefinite.\item A symmetric matrix with a positive diagonal is positive definite.\item If $A$ and $B$ are positive definite, so is $A+B$.\item $A$ and $A^T$ have the same positive singular values.\item If all eigenvalues of a square matrix are 1, so are its singular values.\item $\|A\|\le\|A\|_F$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+Let $A$ have the rows $(6,5,2)$ and $(3,2,2)$. Find the singular values from $AA^T$, which is smaller than $A^TA$, then $\vc u_1$ and $\vc v_1$. Which vector spans $N(A)$? Find the shortest solution of $A\vc x=(54,27)$.
+\end{problem}
+\begin{problem}
+At a point of a loaded steel plate, the stress across a cut with the unit normal $\vc n$ is $\vc n^TS\vc n$, where $S$ has the rows $(80,30)$ and $(30,0)$ in MPa. Positive numbers mean tension. Find the largest tension and its direction. Is the plate pressed together in some direction? A crack opens across the largest tension. In which direction does it run?
+\end{problem}
+\begin{problem}
+Two signposts stand on elastic feet. With the tops $x_1$ and $x_2$ meters aside, the energy is $\frac12(-60x_1^2+180x_2^2)$ joules, since the first post is too heavy for its foot. A springy bar between the tops adds $\frac12k(x_1-x_2)^2$. For which $k$ do both posts stand? Why doesn't a strong bar help if the energy of the second post is $\frac12\cdot40x_2^2$?
+\end{problem}
+\begin{problem}
+Let $q=x^2+3y^2+10z^2+2xy+4xz$. Find the Cholesky factor of its matrix, and use it to write $q$ as a sum of three squares. Multiply out to check. For which numbers in place of 10 is there no such factor?
+\end{problem}
+\begin{problem}
+A pump station with two dials, set to $x$ and $y$, needs $5x^2+4xy+2y^2-18x-12y+25$ kilowatts. Find the best setting and its power. Sketch all settings that need at most 6 kilowatts more. Along which direction may you miss the best setting most?
+\end{problem}
+\begin{problem}
+A sheet of rubber is deformed by the matrix with the rows $(1.2,0.5)$ and $(0,1)$. By which factors is it stretched most and least? Which direction is stretched most, and where does it point afterwards? What becomes of a circle with the radius 3~cm?
+\end{problem}
+\begin{problem}
+A program blurs a photo: each dot becomes a weighted mean of the $3\times3$ dots around it. If the table of weights has rank 1, it can blur the rows and then the columns, with 6 multiplications a dot in place of 9. \begin{mbrow}[itemjoin=\ ]\item Do this for $\frac1{16}$ of the matrix with the rows $(1,2,1)$, $(2,4,2)$, $(1,2,1)$.\item The table $\frac18$ of $(0,1,0)$, $(1,4,1)$, $(0,1,0)$ is symmetric and has a higher rank. Find its singular values. How large is the relative error of the best rank 1?\end{mbrow}
+\end{problem}
+\begin{problem}
+On five days the temperatures in a room with a large window and in one without were $(17,20)$, $(20,17)$, $(22,18)$, $(30,23)$ and $(31,22)$ degrees. Find the principal directions and the share of each in the variance. Compare the slope of $\vc v_1$ with that of the least-squares line for the second room.
+\end{problem}
+\begin{problem}
+A ship finds its position from two bearings. Each gives a line, and the position $\vc x$ solves $\vc n_1\cdot\vc x=b_1$, $\vc n_2\cdot\vc x=b_2$ with unit vectors at the angle $\theta\le90\dg$. Show that the singular values are $\sqrt2\cos\frac\theta2$ and $\sqrt2\sin\frac\theta2$. Each line may be off by 20~m. How far off can the position be for $\theta=90\dg$ and for $10\dg$? For which $\theta$ is the condition number above 100?
+\end{problem}
+\begin{problem}
+(Computer.) Make a table of rank 3, \cmd{T = randn(200,3)*randn(3,100)}, and measure it with errors, \cmd{A = T + 0.5*randn(200,100)}. (\cmd{randn} gives random numbers around 0, most of them between $-2$ and 2.) What is the rank of \cmd{A}, and where do you see the 3? Which is closer to \cmd{T}, the measured \cmd{A} or its best approximation of rank 3? Try other $k$ and explain.
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) To find the lowest point of $\frac12\vc x^TA\vc x$, go downhill: replace $\vc x$ by $\vc x-sA\vc x$ again and again, with a fixed step size $s>0$. Take $A$ with the rows $(5,2)$ and $(2,2)$ and start at $(3,0)$. \begin{mbrow}[itemjoin=\ ]\item Try $s=0.05$, 0.2, 0.3 and 0.35. What happens?\item By which factors do the coordinates along the two eigenvectors change in each step? For which $s$ does the method converge?\item Which $s$ is best? Why is a long narrow valley hard for this method?\end{mbrow}
+\end{problem}
+\begin{problem}
+From the noon temperatures of two villages, $(19,21)$, $(20,20)$, $(21,19)$, a student gets with \cmd{svd} a first component along $(1,1)$ that explains 99.8\%. ``So both villages are warm on the same days.'' Find the mistake and the true first direction. Explain the 99.8\%.
+\end{problem}
+\begin{problem}
+What happens to the singular values of a photo if you \begin{mbrow}[itemjoin=\ ]\item look at it in a mirror, \item turn it by $90\dg$, \item shuffle its rows, \item replace every $a$ by $255-a$?\end{mbrow} (In (d): how much can the rank change?) A shuffled photo looks like noise. What does the SVD not see?
+\end{problem}
+\mbneed{9\baselineskip}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Let $A$ be symmetric and $B$ positive definite, both $n\times n$. \begin{mbrow}[itemjoin=\ ]\item Find an invertible $S$ with $S^TBS=I$ and $S^TAS$ diagonal. (Start with $B=LL^T$ and look at $L^{-1}A(L^{-1})^T$.)\item Show that the columns $\vc s_i$ of $S$ satisfy $A\vc s_i=\mu_iB\vc s_i$, where the $\mu_i$ are the diagonal entries of $S^TAS$.\item Two carts of 1~kg and 4~kg between two walls are held by three springs, and $K$ has the rows $(5,-4)$, $(-4,8)$ in N/m. They can swing together with $\vc x(t)=\cos(\omega t)\,\vc s$ if $K\vc s=\omega^2M\vc s$, where $M$ has the masses on its diagonal. Find both $\omega$ and $\vc s$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Prove the second part of Theorem~\ref{thm:m55ey}. Let $\sigma_i(C)=0$ if $C$ has fewer than $i$ singular values. \begin{mbrow}[itemjoin=\ ]\item Let $B$ have rank at most $k$ and $C=A-B$. Show that $\sigma_{i+k}(A)\le\sigma_i(C)$ for all $i\ge1$. (How large can the rank of $B+C_{i-1}$ be, and how far is it from $A$?)\item Conclude that $\|A-B\|_F\ge\|A-A_k\|_F$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Two sets of $n$ points are the columns of the $2\times n$ matrices $A$ and $B$. Which orthogonal $Q$ makes $\|A-QB\|_F$ smallest? \begin{mbrow}[itemjoin=\ ]\item Show that $\|A-QB\|_F^2=\|A\|_F^2+\|B\|_F^2-2t$, where $t$ is the trace of $Q^TM$ and $M=AB^T$. ($C^TD$ has the trace $\sum c_{ij}d_{ij}$.)\item Let $M=U\Sigma V^T$. Show that $Q=UV^T$ gives the largest $t$.\item A robot sees marks at $(2,1)$, $(-1,1)$, $(-1,-2)$, on its map at $(1,-2)$, $(1,1)$, $(-2,1)$. Find $Q$ (the view is $A$). How is it turned?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\begin{mbrow}[itemjoin=\ ]\item Let $A$ be positive definite. Find a positive definite $P$ with $P^2=A$, and show that there is only one. (If $A\vc x=\lambda\vc x$, write $\vc x$ in eigenvectors of $P$.)\item Let $C$ be invertible. Use an SVD to show that $C=RP$ with an orthogonal $R$ and a positive definite $P$, and that there is only one such pair.\item Find $R$ and $P$ for the matrix of Example~\ref{ex:m55two}. What does it do to the plane, in two moves?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+For $\varepsilon>0$ let $\vc x_\varepsilon$ make $|A\vc x-\vc b|^2+\varepsilon|\vc x|^2$ smallest. \begin{mbrow}[itemjoin=\ ]\item Find $\vc x_\varepsilon$ in terms of the $\sigma_i$, $\vc u_i$ and $\vc v_i$, and show that $\vc x_\varepsilon\to A^+\vc b$ for $\varepsilon\to0$.\item By which factor at most can an error in $\vc b$ grow in $\vc x_\varepsilon$? Compare with $A^+$, and explain why $\vc x_\varepsilon$ is useful for noisy data.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

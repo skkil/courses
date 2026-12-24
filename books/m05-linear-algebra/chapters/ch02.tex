@@ -1,0 +1,357 @@
+\chapter{Vector Spaces and Determinants}
+
+\begin{opening}
+A machine reports 40 sensor readings a second. How many of them carry new information? And can a single number tell you that a matrix loses none?
+\end{opening}
+
+\bigpicture
+
+Write the readings into a table $T$ with one row per second and one column per sensor. If sensor 5 always shows the sum of sensors 3 and 4, you can unplug it. So cross out each column that is a combination of the columns before it. Elimination does this for you: the pivot columns stay. In another order other sensors may stay, but their \emph{number} is always the same. It is the \emph{dimension} of the space that the columns span, and the rank of $T$. If it is 6, then six columns and a recipe hold all the data (Figure~\ref{fig:m52cr}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=1cm,y=0.86cm]
+\draw[shape fill](0,0)rectangle(3.6,2.3);\node at(1.8,1.15){$T$};
+\foreach\x in{0.09,0.27,0.36,0.54,0.63,0.72}\draw[mbblue,line width=1.4pt](\x,0)--(\x,2.3);
+\node[anchor=south]at(1.8,2.35){40 sensors};\node[rotate=90,anchor=south]at(-0.05,1.15){200 seconds};
+\node at(4.25,1.15){$=$};
+\draw[shape fill](4.9,0)rectangle(5.6,2.3);\foreach\x in{4.96,5.08,5.2,5.32,5.44,5.55}\draw[mbblue,line width=1.4pt](\x,0)--(\x,2.3);
+\node[anchor=south]at(5.25,2.35){6};\node[anchor=west]at(5.65,0.25){$C$};
+\draw[shape fill](6.1,1.6)rectangle(9.7,2.3);\node at(7.9,1.95){$R$};\node[anchor=south]at(7.9,2.35){40};\node[anchor=west]at(9.75,1.95){6};
+\node[anchor=west,align=left]at(6.3,0.75){$8000$ numbers on the left,\\$1200+240=1440$ on the right};
+\end{tikzpicture}
+\caption{$C$ holds six pivot columns of $T$, and column $j$ of $R$ says how to mix them to get column $j$ of $T$.}\label{fig:m52cr}
+\end{figure}
+
+For a square matrix one number tells whether anything is lost. The \emph{determinant} is the factor by which the map $\vc x\mapsto A\vc x$ changes every area or volume. If it is 0, space is flattened, and $A$ has no inverse. Chapter~3 finds eigenvalues in this way.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}
+\section{Vector spaces and independence}
+
+\keyidea{Whatever you can add and multiply by numbers is a vector. Vectors are independent if none of them can be built from the others.}
+
+Lists of numbers aren't the only things that you can add and multiply by numbers. Others are the $m\times n$ matrices, the functions on an interval, and $\mathcal P_n$, the polynomials of degree at most $n$ with the zero polynomial. A few rules are enough to treat all of them at once.
+
+\begin{definition}{Vector space and subspace}\label{def:m52vs}
+A \term{vector space} is a set $V$ in which any two elements have a sum $\vc u+\vc v$, and every element has a multiple $c\vc v$ for each real $c$, again in $V$. There is a vector $\vc0$ with $\vc v+\vc0=\vc v$, each $\vc v$ has a $-\vc v$ with $\vc v+(-\vc v)=\vc0$, and always
+\[\begin{gathered}\vc u+\vc v=\vc v+\vc u,\quad(\vc u+\vc v)+\vc w=\vc u+(\vc v+\vc w),\quad1\vc v=\vc v,\quad c(d\vc v)=(cd)\vc v,\\[-1mm]c(\vc u+\vc v)=c\vc u+c\vc v,\quad(c+d)\vc v=c\vc v+d\vc v.\end{gathered}\]
+A subset $U$ of $V$ is a \term{subspace} if $\vc0$ is in $U$, and if with $\vc u$ and $\vc v$ also $\vc u+\vc v$ and every multiple $c\vc u$ are in $U$. Then it is a vector space itself.
+\end{definition}
+
+Every span is a subspace. In $\mathbb R^3$ the subspaces are $\{\vc0\}$, the lines and planes through the origin, and $\mathbb R^3$. In $\mathcal P_3$ the polynomials with $p(1)=0$ form one, because sums and multiples keep this property. Those with $p(0)=1$ don't: the zero polynomial is missing.
+
+Vectors $\vc v_1,\dots,\vc v_k$ are \term[linear independence]{linearly independent} if $c_1\vc v_1+\dots+c_k\vc v_k=\vc0$ holds \emph{only} for $c_1=\dots=c_k=0$. Otherwise they are \term[linear dependence]{linearly dependent}. Then take the last $c_j\ne0$ and divide by it: $\vc v_j$ is a combination of the vectors \emph{before} it (for $j=1$ this means $\vc v_1=\vc0$).
+
+Vectors in $\mathbb R^m$ are independent exactly if the matrix $A$ with these columns has a pivot in every column, since then $A\vc x=\vc0$ has only the solution $\vc0$. So more than $m$ vectors in $\mathbb R^m$ are always dependent. In other spaces go back to the definition. The polynomials $1-x$, $x-x^2$, $x^2-1$ add up to 0 and are dependent, although no two of them are multiples of each other.
+
+\quickq{For which $c$ are $(1,2,0)$, $(0,1,1)$ and $(1,4,c)$ dependent?}
+
+\section{Basis and dimension}
+
+\keyidea{A basis has enough vectors to reach everything and none too many. All bases of a space have the same number of vectors, the dimension.}
+
+A \term{basis} of $V$ is a list of independent vectors $\vc b_1,\dots,\vc b_n$ that span $V$. Then every $\vc v$ in $V$ is $c_1\vc b_1+\dots+c_n\vc b_n$ in exactly one way: the difference of two ways gives $\vc0$, so its coefficients are all 0. The $c_i$ are the \term{coordinates} of $\vc v$.
+
+\begin{theorem}{Dimension}\label{thm:m52dim}
+\begin{parts}
+\item If $\vc w_1,\dots,\vc w_m$ span $V$ and $\vc v_1,\dots,\vc v_n$ in $V$ are independent, then $n\le m$. So all bases of $V$ have the same number of vectors, the \term{dimension} $\dim V$.
+\item If $V$ has a finite spanning list, it contains a basis, and every independent list is part of a basis.
+\item If $\dim V=n$, then $n$ vectors that are independent, or that span $V$, are a basis.
+\item If $\dim V=n$, a subspace $U$ of $V$ has $\dim U\le n$, and $\dim U=n$ only for $U=V$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) Write each $\vc v_j=a_{1j}\vc w_1+\dots+a_{mj}\vc w_m$, with the coefficients in an $m\times n$ matrix $A$. Then $x_1\vc v_1+\dots+x_n\vc v_n=y_1\vc w_1+\dots+y_m\vc w_m$ with $\vc y=A\vc x$. For $n>m$ there is an $\vc x\ne\vc0$ with $A\vc x=\vc0$ (Chapter~1). For it the right side is $\vc0$, so the $\vc v_j$ are dependent, which they are not. For two bases use $n\le m$ both ways.
+
+(b) Cross out every vector that is a combination of those before it. The span stays the same, and the rest is independent. To extend an independent list, add a vector outside its span. The list stays independent, and by (a) this must stop.
+
+(c) If one of the two properties failed, (b) would give a basis with more or fewer than $n$ vectors.
+
+(d) Extend the empty list inside $U$. You get a basis of $U$ with at most $n$ vectors. If it has $n$, it is a basis of $V$ by~(c).
+\end{proof}
+
+So $\dim\mathbb R^n=n$, $\dim\{\vc0\}=0$ (its basis is the empty list), $\dim\mathcal P_n=n+1$, and the $m\times n$ matrices have the dimension $mn$. In the basis $1,x,\dots,x^n$ of $\mathcal P_n$ the coordinates of $p$ are its coefficients. In the basis of the \term{Lagrange polynomials} $L_i$ (Volume~M1), each 1 at its own point $x_i$ and 0 at the others, they are the values $p(x_i)$. The space of all polynomials has no finite basis, since a finite list never gets beyond its highest degree. (It has an infinite one. More in Volume~M16, Chapter~1.)
+
+Counting replaces half of the work. Take the $p$ in $\mathcal P_3$ with $p(1)=0$. Among them are $x-1$, $x^2-1$, $x^3-1$, which are independent, since each has a power of $x$ that the others lack. The constant 1 is missing, so the dimension is less than 4, hence 3, and they are a basis.
+
+\quickq{Can four vectors span $\mathcal P_4$? Can six vectors in $\mathcal P_4$ be independent?}
+
+\section{One elimination, four spaces}
+
+\keyidea{Of the $n$ dimensions of the input, $r$ come through a matrix of rank $r$, and $n-r$ are lost. The rank is the same for rows and columns.}
+
+Let $A$ be an $m\times n$ matrix. Its \term{column space} $C(A)$ in $\mathbb R^m$ is the span of the columns, so the set of all outputs $A\vc x$. The \term{null space} $N(A)$ in $\mathbb R^n$ is the set of all $\vc x$ with $A\vc x=\vc0$. The \term{row space} $C(A^T)$ is the span of the rows.
+
+\begin{theorem}{Bases, rank and nullity}\label{thm:m52rn}\index{rank}\index{rank-nullity theorem}
+Let $R$ be the reduced echelon form of $A$, with $r$ pivots.
+\begin{parts}
+\item The pivot columns of $A$ are a basis of $C(A)$. Column $j$ of $R$ says how to mix them to get column $j$ of $A$.
+\item The nonzero rows of $R$ are a basis of the row space.
+\item The special solutions, one for each free variable, are a basis of $N(A)$.
+\end{parts}
+So $\dim C(A)=\dim C(A^T)=r$, and $\dim N(A)=n-r$. The latter is the \term{nullity} of $A$.
+\end{theorem}
+\begin{proof}[Proof]
+(a) $A\vc x=\vc0$ and $R\vc x=\vc0$ have the same solutions, so the columns of $A$ and of $R$ satisfy the same relations. In $R$ the pivot columns are $\vc e_1,\dots,\vc e_r$, and there you can see both claims. (b) New rows are combinations of old rows, and every operation can be undone, so both span the same space. Each nonzero row of $R$ has a 1 at its pivot, where the others have 0. So they are independent. (c) They span $N(A)$ (Chapter~1), and each has a 1 at its own free variable, where the others have 0.
+\end{proof}
+
+\begin{example}{One elimination}\label{ex:m52elim}
+\[A=\begin{bmatrix}1&2&1&4\\2&4&3&9\\3&6&1&10\end{bmatrix}\ \longrightarrow\ R=\begin{bmatrix}1&2&0&3\\0&0&1&1\\0&0&0&0\end{bmatrix}.\]
+The pivots are in columns 1 and 3, so $(1,2,3)$ and $(1,3,1)$ are a basis of $C(A)$. Columns 2 and 4 of $R$ say that $\vc a_2=2\vc a_1$ and $\vc a_4=3\vc a_1+\vc a_3$. These two facts are the special solutions $(-2,1,0,0)$ and $(-3,0,-1,1)$, the basis of $N(A)$. (Take pivot columns from $A$, not from $R$. Row operations change the column space.)
+\end{example}
+
+By (a), $A=CR$, if $C$ holds the pivot columns of $A$ and $R$ only the nonzero rows (Figure~\ref{fig:m52cr}). And a table of rank 6 has only 6 independent rows, however many seconds you record.
+
+For products, $\operatorname{rank}(AB)\le\operatorname{rank}A$ and $\operatorname{rank}(AB)\le\operatorname{rank}B$.\index{rank!of a product} The reason: the columns of $AB$ lie in $C(A)$, and its rows in the row space of $B$. If $A$ is invertible, then $\operatorname{rank}(AB)=\operatorname{rank}B$, because $B=A^{-1}(AB)$ has at most the rank of $AB$.
+
+A linear map $f$ from $V$ to $W$ has a \term{kernel}, all $\vc v$ with $f(\vc v)=\vc0$, and an \term[image of a linear map]{image}, all $f(\vc v)$. If the dimensions are finite, $f$ is a matrix in coordinates, so $\dim(\text{kernel})+\dim(\text{image})=\dim V$. The derivative on $\mathcal P_3$ loses the constants and reaches $\mathcal P_2$: $1+3=4$.
+
+\quickq{A $5\times7$ matrix $A$ has nullity 3. Find its rank and the nullity of~$A^T$.}
+
+\section{Which right sides are possible}
+
+\keyidea{The column space decides whether $A\vc x=\vc b$ has a solution, and the left null space tests it. The null space holds the freedom that is left: $n-r$ dimensions.}
+
+The fourth space of $A$ is $N(A^T)$, the \term{left null space}. (Its name comes from $\vc y^TA=\vc0^T$, which says the same as $A^T\vc y=\vc0$.)
+
+\begin{theorem}{The test}\label{thm:m52test}\index{linear system!solvable}
+Let $A$ be an $m\times n$ matrix of rank $r$. The system $A\vc x=\vc b$ has a solution exactly if $\vc y\cdot\vc b=0$ for all $\vc y$ in $N(A^T)$, that is, for the $m-r$ vectors of a basis.
+\end{theorem}
+\begin{proof}[Proof]
+If $\vc b=A\vc x$ and $A^T\vc y=\vc0$, then $\vc y\cdot A\vc x=(A^T\vc y)\cdot\vc x=0$. So $C(A)$ lies in the space $S$ of all $\vc b$ that pass the test. Write a basis of $N(A^T)$ as the $m-r$ rows of a matrix $Y$. Then $S=N(Y)$ has the dimension $m-(m-r)=r$, so $S=C(A)$ by Theorem~\ref{thm:m52dim}(d).
+\end{proof}
+
+\begin{example}{Counting cars in a roundabout}\label{ex:m52round}
+Four streets meet at a roundabout. Sensors give the cars per hour that enter minus those that leave at each street: $\vc b=(300,-500,400,-200)$. What is the traffic on the ring?
+
+\solution
+Let $x_1,\dots,x_4$ be the traffic after street 1 to 4. Each street adds the difference of two pieces:
+\[A\vc x=\begin{bmatrix}1&0&0&-1\\-1&1&0&0\\0&-1&1&0\\0&0&-1&1\end{bmatrix}\vc x=\begin{bmatrix}300\\-500\\400\\-200\end{bmatrix},\qquad\vc x=\begin{bmatrix}500\\0\\400\\200\end{bmatrix}+s\begin{bmatrix}1\\1\\1\\1\end{bmatrix}.\]
+The null space is traffic that goes round and round, which no street notices. One counter on the ring fixes~$s$. The left null space is the line of $(1,1,1,1)$ too, so the test is $b_1+b_2+b_3+b_4=0$: as many cars leave as enter. If this fails, a sensor is wrong.
+\end{example}
+
+\quickq{A $6\times4$ matrix has nullity 1. How many tests must $\vc b$ pass?}
+
+\section{The determinant as a volume}
+
+\keyidea{Three rules fix the volume of a box, with a sign. To calculate it, eliminate, multiply the pivots, and change the sign once for each exchange.}
+
+\begin{definition}{Determinant}\label{def:m52det}
+The \term{determinant} gives each $n\times n$ matrix $A$ (its rows are the edges of a box) a number:
+\begin{enumerate}[itemsep=1pt,topsep=1pt,leftmargin=6mm]
+\item it is linear in each row while the others stay fixed: with $s\vc u+t\vc v$ as this row, $\det A$ is $s$ times the determinant with $\vc u$ in its place plus $t$ times the one with $\vc v$;
+\item $\det A=0$ if two rows are equal;
+\item $\det I=1$.
+\end{enumerate}
+\end{definition}
+
+So a doubled edge doubles the volume, a flat box has none, and the unit cube has 1. The signs must come in, because $-\vc u$ in place of $\vc u$ gives $-\det A$.
+
+For two rows $(a,b)$, $(c,d)$ the function $ad-bc$ obeys the rules, and for three rows in space $\vc a\cdot(\vc b\times\vc c)$ does. Since only one function obeys them (Theorem~\ref{thm:m52row}), these are the determinants. Their absolute values are the area of the parallelogram and the volume of the box (Volume~M1).\index{volume!as a determinant} The sign is the \term{orientation}. In the plane it is $+$ if you turn counterclockwise from the first row to the second, by less than $180\dg$. In space it is $+$ if the rows lie like the thumb, first and second finger of a right hand.
+
+\begin{theorem}{Row operations}\label{thm:m52row}\index{determinant!row operations}
+Let $D$ be any function of $n\times n$ matrices that obeys rules 1 and 2.
+\begin{parts}
+\item Adding a multiple of one row to \emph{another} row doesn't change $D$. An exchange of two rows changes its sign. A factor $c$ in one row multiplies $D$ by $c$.
+\item $D(A)=D(I)\cdot\det A$. So no second function obeys all three rules. (Section~2.7 finds one.)
+\item $\det A\ne0$ exactly if $A$ is invertible.
+\item The determinant of a triangular matrix is the product of its diagonal entries.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) Write only the two rows that matter. $D(\vc a,\vc b+t\vc a)=D(\vc a,\vc b)+t\,D(\vc a,\vc a)=D(\vc a,\vc b)$. For the exchange, $0=D(\vc a+\vc b,\vc a+\vc b)=0+D(\vc a,\vc b)+D(\vc b,\vc a)+0$. The rest is rule 1.
+
+(b), (c) Reduce $A$ to $R$. Each step multiplies $D$ by a number that isn't 0 and depends only on the step. So $D(A)=k\,D(R)$, with the same $k\ne0$ for all such functions. If $A$ is invertible, then $R=I$ and $D(A)=k\,D(I)$. For the determinant itself this says $\det A=k\ne0$. If $A$ is singular, $R$ has a zero row. Take the factor 0 out of it: $D(A)=0$, also for the determinant.
+
+(d) If no diagonal entry is 0, clear all others, take the diagonal entries out as factors, and $\det I=1$ remains. If one is 0, there are fewer than $n$ pivots, and $\det A=0$ by~(c).
+\end{proof}
+
+\begin{example}{Pivots and a sign}\label{ex:m52piv}
+\[\det\begin{bmatrix}0&1&2\\1&2&0\\2&5&4\end{bmatrix}=-\det\begin{bmatrix}1&2&0\\0&1&2\\2&5&4\end{bmatrix}=-\det\begin{bmatrix}1&2&0\\0&1&2\\0&1&4\end{bmatrix}=-\det\begin{bmatrix}1&2&0\\0&1&2\\0&0&2\end{bmatrix}=-2.\]
+(Don't divide a row by its pivot, or use $3\cdot\text{row 2}-2\cdot\text{row 1}$. Both change the determinant.)
+\end{example}
+
+\quickq{$A$ has the pivots $2,-1,5$ after one exchange. What is $\det(2A)$?}
+
+\section{Products, areas and the meaning of zero}
+
+\keyidea{$\det(AB)=\det A\,\det B$, because factors of volume multiply. A determinant of 0 means that space is flattened, but a small one means nothing.}
+
+\begin{theorem}{Product, inverse and transpose}\label{thm:m52prod}\index{determinant!of a product}
+$\det(AB)=\det A\,\det B$, $\ \det A^T=\det A$, and $\det A^{-1}=\frac1{\det A}$ if $A$ is invertible.
+\end{theorem}
+\begin{proof}[Proof]
+Keep $B$ fixed and let $D(A)=\det(AB)$. The rows of $AB$ are the rows of $A$ times $B$. So $D$ is linear in each row of $A$, and 0 if two rows of $A$ are equal. By Theorem~\ref{thm:m52row}(b), $D(A)=D(I)\det A=\det B\,\det A$. For the inverse, $\det A\,\det A^{-1}=\det I=1$.
+
+If $A$ is singular, so is $A^T$, which has the same rank, and both determinants are 0. If $A$ is invertible, row operations lead from $I$ to $A$, so $A=E_k\cdots E_1$ with elementary matrices, and $A^T=E_1^T\cdots E_k^T$. So we only need $\det E^T=\det E$. For an exchange or a factor in one row $E^T=E$. For the addition of a multiple, $E$ and $E^T$ are triangular with 1's on the diagonal.
+\end{proof}
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+So all rules hold for columns too. The columns of $A$ span the image of the unit cube, and its volume is $|\det A|$. Every other shape can be filled with small cubes as well as you like. (This limit is proved in Volume~M15, Chapter~8.) So $\vc x\mapsto A\vc x$ multiplies \emph{every} area in $\mathbb R^2$ and every volume in $\mathbb R^3$ by $|\det A|$ (Figure~\ref{fig:m52photo}), and for $\det A<0$ it turns left hands into right hands. For curved maps see Volume~M6, Chapter~3.
+
+For example, the points $(3x+y,\ x+2y)$ with $x^2+y^2\le1$ fill a tilted ellipse, the image of the unit disk under the matrix with the rows $(3,1)$, $(1,2)$. Its area is $5\pi$, and you need neither its axes nor an equation.
+\end{minipage}\hfill\begin{minipage}[c]{58mm}\centering\captionsetup{width=56mm}
+\begin{tikzpicture}[fig,scale=0.72]
+\newcommand{\photo}{\draw[shape fill,line width=0.5pt](0,0)rectangle(2.4,1.6);\draw[main,fill=mbmid!75](0,0)rectangle(0.8,0.8);
+\draw[mbmid](0.8,0)--(0.8,1.6)(1.6,0)--(1.6,1.6)(0,0.8)--(2.4,0.8);\draw[line width=1.6pt,line cap=round](1.05,0.35)--(1.05,1.3)--(1.6,1.3)(1.05,0.85)--(1.45,0.85);}
+\begin{scope}\photo\end{scope}
+\draw[maparrow](2.6,1.0)--(3.7,1.0);
+\begin{scope}[cm={1.299,0.75,0.2495,1.0678,(3.6,-0.6)}]\photo\end{scope}
+\end{tikzpicture}
+\captionof{figure}{A photo is sheared, made 1.5 times as wide and 0.8 times as high, and turned by $30\dg$. All areas grow by $1\cdot1.2\cdot1$, and $\det\left[\begin{smallmatrix}1.299&0.250\\0.750&1.068\end{smallmatrix}\right]\approx1.2$.}\label{fig:m52photo}
+\end{minipage}
+
+There is no such rule for sums: $\det I+\det(-I)=2$ in the plane, but $\det(I-I)=0$. And $\det(cA)=c^n\det A$, with a factor $c$ from each row.
+
+By Theorem~\ref{thm:m52row}(c), $\det A=0$ says that $\operatorname{rank}A<n$, that rows and columns are dependent, and that $A\vc x=\vc0$ for some $\vc x\ne\vc0$. But the \emph{size} depends on the units and is no warning. For $n=20$, $0.1\,I$ has the determinant $10^{-20}$ and the harmless inverse $10\,I$. The rows $(1000,999)$, $(1001,1000)$ have the determinant 1, but nearly parallel columns: for $\vc b=(1999,2001)$ the solution is $(1,1)$, for $\vc b=(2000,2001)$ it is $(1001,-1000)$. (The right measure: Chapter~5.)
+
+\quickq{Express $\det(P^{-1}AP)$ and $\det(A^TA)$ by $\det A$. For which $k$ do the rows $(k,2)$, $(8,k)$ flatten the plane, and onto which lines?}
+
+\section{Cofactors and Cramer's rule}
+
+\keyidea{A determinant of size $n$ is a sum of $n$ determinants of size $n-1$. This proves that determinants exist, and it gives formulas for solutions and inverses.}
+
+Delete row $i$ and column $j$ of $A$, and call the rest $A_{ij}$. The \term{cofactor} of the entry $a_{ij}$ is $C_{ij}=(-1)^{i+j}\det A_{ij}$. The signs form a chessboard with $+$ in the upper left corner.
+
+\begin{theorem}{Expansion}\label{thm:m52cof}\index{cofactor expansion}
+There is a determinant for every $n$. For $n\ge2$ and every column $j$ and every row $i$,
+\[\det A=a_{1j}C_{1j}+\dots+a_{nj}C_{nj},\qquad\det A=a_{i1}C_{i1}+\dots+a_{in}C_{in}.\]
+\end{theorem}
+\begin{proof}[Proof]
+For $n=1$ let $\det[a]=a$. Suppose that the determinant exists for the size $n-1$. Fix a column $j$, and let $D(A)$ be the first sum. \emph{Rule 1} for row $k$: this row appears in the term $a_{kj}C_{kj}$ only in $a_{kj}$, and in every other term only in the cofactor. Both ways are linear. \emph{Rule 3}: for $A=I$ only $a_{jj}C_{jj}=1$ is left. \emph{Rule 2}: let the rows $p<q$ be equal. All cofactors except $C_{pj}$ and $C_{qj}$ have two equal rows and are 0. $A_{pj}$ and $A_{qj}$ contain the same rows, and $q-p-1$ exchanges of neighbors turn one into the other. So $C_{qj}=(-1)^{q+j}(-1)^{q-p-1}\det A_{pj}=-C_{pj}$, and with $a_{pj}=a_{qj}$ the two terms cancel. So $D$ is a determinant of size $n$, and there is only one, whichever $j$ we fix. For rows use $\det A^T=\det A$.
+\end{proof}
+
+Choose the row or column with the most zeros. If you expand down to single entries, you get a product for each \term{permutation} $\sigma$ of $1,\dots,n$, with one entry from each row and column:
+\[\det A=\sum_\sigma\operatorname{sgn}(\sigma)\,a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}.\]
+The \term[sign of a permutation]{sign} is $+1$ if an even number of exchanges sorts $\sigma$, and $-1$ for an odd number. (It can't be both, because it is the determinant of a permutation matrix.) For $n=20$ the $20!$ terms take over seven years at $10^{10}$ per second. Elimination needs fewer than 3000 multiplications.
+
+\begin{theorem}{Cramer's rule}\label{thm:m52cramer}\index{Cramer's rule}
+Let $A$ be invertible, and let $A_j(\vc b)$ be $A$ with $\vc b$ in place of column $j$. The solution of $A\vc x=\vc b$ and the entries of the inverse are
+\[x_j=\frac{\det A_j(\vc b)}{\det A}\qquad\text{and}\qquad(A^{-1})_{ij}=\frac{C_{ji}}{\det A}.\]
+\end{theorem}
+\begin{proof}[Proof]
+$\vc b=x_1\vc a_1+\dots+x_n\vc a_n$, and the determinant is linear in column $j$. So $\det A_j(\vc b)$ is the sum of all $x_k\det A_j(\vc a_k)$. For $k\ne j$ two columns are equal, so only $x_j\det A$ is left. Column $j$ of $A^{-1}$ solves $A\vc x=\vc e_j$, so its entry $i$ is $\det A_i(\vc e_j)/\det A$. Along column $i$ this is $C_{ji}/\det A$.
+\end{proof}
+
+Mind the order: $C_{ji}$, not $C_{ij}$. With numbers all this is slow, with letters it is useful.
+
+\quickq{Find $x$ from $2x+3y=k$, $\ x+2y=1$ with Cramer's rule.}
+
+\lab{The sensor that failed}{\cmd{rank}, \cmd{null}, \cmd{orth}, \cmd{det}, \cmd{tic}, \cmd{toc}}
+
+\cmd{bases} is Theorem~\ref{thm:m52rn}, with \cmd{reduce} from Chapter~1. The script builds a machine that we know from inside: a $6\times40$ matrix \cmd{M} mixes six hidden signals, the columns of \cmd{S}, into 40 sensors.
+
+\labcode{labs/bases.m}
+
+\labcode{labs/ch02_sensors.m}
+\labout{labs/out/ch02_sensors.txt}
+
+The pivots skip sensors 2 and 5. From 100 readings the script learns the weights of sensor 17 in the basis, and with them it rebuilds the other 100. (\cmd{T(a,p)} has more rows than columns. The backslash finds the solution if there is one, and Chapter~4 says what it does otherwise.) 
+
+\textbf{Now you.} (a)~\cmd{null(T)} and \cmd{orth(T)} are bases of $N(T)$ and $C(T)$, with perpendicular vectors of length 1. What does it prove that \cmd{rank([orth(T), C])} is 6? (b)~Add the noise \mbox{\cmd{1e-6*sin((1:200)'*(1:40).\textasciicircum2)}} to \cmd{T}. What is the rank now? Try \cmd{rank(T, 1e-3)}. (c)~Rebuild sensor 17 from the first six sensors. Why does it fail? (d)~Write \cmd{d = detcof(A)}, which expands along the first column and calls itself for the smaller matrices, and \cmd{[s, g] = logdet(A)}, which eliminates and returns the sign and $\ln|\det A|$. Test both with \cmd{ones(n) + eye(n)}, whose determinant is $n+1$, and measure the times for $n=6$ to 9. (\cmd{tic} starts a clock, \cmd{toc} reads it.) (e)~Compare \cmd{det} and \cmd{rank} for \cmd{magic(4)} and \cmd{0.1*eye(400)}. What goes wrong?
+
+\begin{keepbox}{Two tools}
+\cmd{bases(A)} gives bases of three spaces and \cmd{A = C*R}. \cmd{logdet(A)}, printed in the answers, gives a determinant $s\,e^g$ of any size. To find out if $A$ is singular, use \cmd{rank} and not \cmd{det}.
+\end{keepbox}
+
+\projectstep{A table of rank $r$ fits into $r$ columns and $r$ rows. A photo has a large rank, but a table of small rank comes close to it. So you will shrink the photo in this way.}
+
+\begingroup\titlespacing*{\section}{0pt}{5mm}{2mm}
+\begin{chaptersummary}
+\vspace{-4mm}\begin{center}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}L{30mm}L{122mm}@{}}
+\toprule
+Basis, dimension & independent and spanning; every basis has $\dim V$ vectors\\
+Rank and nullity & $\dim C(A)=\dim C(A^T)=r$, $\ \dim N(A)=n-r$\\
+$A\vc x=\vc b$ & solvable if $\vc y\cdot\vc b=0$ for all $\vc y$ in $N(A^T)$; solutions $\vc x_p+N(A)$\\
+Determinant & $\pm$ product of the pivots; factor of volume; 0 exactly if $A$ is singular\\
+Rules & $\det(AB)=\det A\det B$, $\ \det A^T=\det A$, $\ \det(cA)=c^n\det A$\\
+Cofactors & $C_{ij}=(-1)^{i+j}\det A_{ij}$, $\ \det A=\sum_ia_{ij}C_{ij}$, $\ (A^{-1})_{ij}=C_{ji}/\det A$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}\endgroup
+
+\clearpage\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Which sets are subspaces? Give their dimensions. (a)~$x+2y-z=0$ in $\mathbb R^3$ (b)~$x+2y-z=1$ in $\mathbb R^3$ (c)~$xyz=0$ in $\mathbb R^3$ (d)~$p(0)=p(1)$ in $\mathcal P_2$ (e)~the symmetric $2\times2$ matrices (f)~the invertible $2\times2$ matrices (g)~the functions $f$ on $\mathbb R$ with $f''=-4f$ (no dimension needed)
+\end{problem}
+\begin{problem}
+$A$ has the rows $(1,3,0,2)$, $(1,3,1,5)$, $(2,6,1,7)$. (a)~Find bases of its four spaces. (b)~For which $\vc b$ does $A\vc x=\vc b$ have a solution? Give all solutions for $\vc b=(4,9,13)$.
+\end{problem}
+\begin{problem}
+Independent or not? (a)~$(1,0,2)$, $(0,1,1)$, $(1,1,1)$ (b)~$1$, $\sin^2x$, $\cos^2x$ (c)~$e^x$, $e^{2x}$. Find the coordinates of (d)~$(7,6)$ in the basis $(2,1)$, $(1,3)$, (e)~$x^2-x$ in the basis $1$, $x-1$, $(x-1)^2$.
+\end{problem}
+\begin{problem}
+$A$ is a $5\times8$ matrix of rank 3. (a)~Give the dimensions of its four spaces. (b)~Does $A\vc x=\vc b$ have a solution for every $\vc b$? If it has one, how many are there? (c)~$B$ is $8\times5$ with rank 4. What can you say about the ranks of $AB$ and $BA$, and about $\det(AB)$?
+\end{problem}
+\begin{problem}
+Calculate the determinants (a) to (c). (d)~Find all cofactors and the inverse of the matrix with the rows $(1,2,0)$, $(0,1,3)$, $(1,0,1)$.
+\begin{rowparts}\item $\begin{bmatrix}2&7&1\\0&3&5\\0&0&-4\end{bmatrix}$\item $\begin{bmatrix}1&2&3\\2&5&8\\1&4&9\end{bmatrix}$\item $\begin{bmatrix}2&0&0&1\\3&1&0&5\\1&4&3&2\\4&0&0&5\end{bmatrix}$\end{rowparts}
+\end{problem}
+\begin{problem}
+The rows $\vc a,\vc b,\vc c$ have the determinant 5. Find that of the rows (a)~$\vc b,\ \vc a,\ \vc c$ (b)~$\vc a+3\vc b,\ 2\vc b,\ \vc c$ (c)~$\vc a-\vc b,\ \vc b-\vc c,\ \vc c-\vc a$ (d)~$\vc a+\vc b,\ \vc b+\vc c,\ \vc c+\vc a$. Now let $A$ and $B$ be $3\times3$ with $\det A=3$ and $\det B=-2$. Which of these do you know? (e)~$\det(A^{-1}B^T)$ (f)~$\det(B^{-1}(2A)B)$ (g)~$\det(A+B)$
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. (a)~If five vectors span $V$, then $\dim V=5$. (b)~$A$ and $A^T$ have the same nullity. (c)~$\operatorname{rank}(A+B)\le\operatorname{rank}A+\operatorname{rank}B$. (d)~Every subspace of $\mathbb R^5$ is the null space of a matrix. (e)~$\det(-A)=-\det A$. (f)~If all entries of $A$ are whole numbers and $\det A=1$, all entries of $A^{-1}$ are whole numbers. (g)~If $\det A=0$, then $A\vc x=\vc b$ has no solution.
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A burner holds the gases $\mathrm{CH_4}$, $\mathrm{O_2}$, $\mathrm{CO}$, $\mathrm{CO_2}$, $\mathrm{H_2O}$ and $\mathrm{H_2}$. A reaction is a vector in $\mathbb R^6$, negative for what is used up and positive for what is made, that keeps the numbers of C, H and O atoms. Find the dimension of the space of reactions, and a basis in which each reaction burns one fuel. Write $\mathrm{CH_4+H_2O\to CO+3\,H_2}$, by which hydrogen is made from natural gas, in this basis.
+\end{problem}
+\begin{problem}
+A $3\times3$ square of real numbers is called magic if its rows, columns and both diagonals have the same sum. (a)~Why do the magic squares form a vector space? (b)~Show that the sum is three times the number in the center. (Add the four lines through the center.) (c)~Deduce that the dimension is at most 3, and find three independent magic squares.
+\end{problem}
+\begin{problem}
+A spline on $[0,2]$ is made of one polynomial in $\mathcal P_3$ on $[0,1]$ and another on $[1,2]$. At $x=1$ the values, the first and the second derivatives of the two agree. Find the dimension of the space of these functions and a basis. What is the dimension for $N$ pieces on $[0,N]$?
+\end{problem}
+\begin{problem}
+The eye sees color with three kinds of cells. Describe light by its strength at 31 wavelengths, a vector $\vc x$ in $\mathbb R^{31}$. Each kind of cell adds up these strengths with its own weights, so the eye reports $A\vc x$ with a $3\times31$ matrix $A$ of rank 3. (a)~What is $\dim N(A)$? What does it mean for two lamps if $\vc x-\vc x'$ is in $N(A)$? (b)~A screen mixes three kinds of light $\vc s_1,\vc s_2,\vc s_3$. When do their combinations reach every output of $A$? Which of these can't a real screen make?
+\end{problem}
+\begin{problem}
+Let $x_0,\dots,x_n$ be different points and $a<b$. (a)~Show with the Lagrange basis of $\mathcal P_n$ that there are weights with $\int_a^bp(x)\,dx=w_0p(x_0)+\dots+w_np(x_n)$ for \emph{every} $p$ in $\mathcal P_n$, and that they are unique. (b)~Find them for the points $0,\frac12,1$ on $[0,1]$. Which rule is it?
+\end{problem}
+\begin{problem}
+To color a triangle $ABC$ smoothly, a graphics chip writes each point as $P=\alpha A+\beta B+\gamma C$ with $\alpha+\beta+\gamma=1$. (a)~Show with Cramer's rule that $\alpha$ is the signed area of $PBC$ divided by that of $ABC$. What are $\beta$ and $\gamma$? (b)~Find all three for $A(0,0)$, $B(8,0)$, $C(2,6)$ and $P(4,2)$. (c)~How does the chip see that a point lies outside?
+\end{problem}
+\begin{problem}
+The corners $(x_1,y_1),\dots,(x_n,y_n)$ of a field are listed counterclockwise. Explain why its area is $\frac12\sum(x_ky_{k+1}-x_{k+1}y_k)$, where the first corner follows the last, even if some terms are negative. Calculate it for $(0,0)$, $(80,10)$, $(95,70)$, $(40,90)$, $(-10,50)$, in meters.
+\end{problem}
+\begin{problem}
+A crystal of quartz repeats a small box. Two edges have the length $a=4.913$ and one has the length $c=5.405$ (in \AA, $10^{-10}$~m). The angle between the two equal ones is $120\dg$, the others are $90\dg$. (a)~Let the edges be the columns of $A$. Show that the volume is $\sqrt{\det(A^TA)}$. (b)~Calculate it without choosing coordinates. (c)~The box contains three units $\mathrm{SiO_2}$ of $9.977\cdot10^{-23}$~g each. Find the density of quartz.
+\end{problem}
+\begin{problem}
+Four different atoms sit around a carbon atom at the origin, three of them at $\vc a=(1,1,1)$, $\vc b=(-1,-1,1)$, $\vc c=(-1,1,-1)$. (a)~Find the determinant with these columns. (b)~The atoms at $\vc b$ and $\vc c$ change places. What happens to it? (c)~Why can no rotation turn the second molecule into the first? (They are called left- and right-handed.)
+\end{problem}
+\begin{problem}
+(Computer.) \cmd{magic(n)} makes a magic square of order $n$ from the numbers $1$ to $n^2$. (a)~Print \cmd{rank} and \cmd{det} for $n=3,\dots,16$. For which $n$ is the matrix singular? Describe the rank with a formula for each type of $n$. (b)~Find with \cmd{reduce} how columns 4 and 5 of \cmd{magic(8)} come from the first three.
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Jonas looks for a basis of the plane $W$: $x+y+z=0$. He writes: ``$\vc e_1,\vc e_2,\vc e_3$ span $\mathbb R^3$, and $W$ lies in $\mathbb R^3$. Every spanning list contains a basis, so two of the $\vc e_i$ are a basis of $W$.'' Find the error and a basis of $W$. Which part of Theorem~\ref{thm:m52dim} does link bases of $W$ and~$\mathbb R^3$?
+\end{problem}
+\begin{problem}
+A table with 200 rows and 40 sensors has rank 6. Which statements are right? Explain each answer to someone who knows no linear algebra. (a)~You can unplug 34 sensors. (b)~You may keep any six. (c)~Six well-chosen rows contain everything about how the sensors are connected.
+\end{problem}
+\begin{problem}
+(a)~Explain without any formula, only with areas, why $\det(AB)=\det A\det B$ and $\det A^{-1}=\frac1{\det A}$ for $2\times2$ matrices. What is the determinant of a rotation, and of a projection onto a line? (b)~In $A\vc x=\vc b$ with $n=3$ the unknowns are lengths in meters. An engineer rewrites the system for lengths in millimeters. What happens to $\det A$? Is the system harder to solve now?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Let $A$ have $n$ columns and $B$ have $n$ rows. (a)~Show that $\dim N(AB)\le\dim N(A)+\dim N(B)$. (Extend a basis of $N(B)$ to one of $N(AB)$, and apply $B$ to the new vectors.) (b)~Deduce that $\operatorname{rank}(AB)\ge\operatorname{rank}A+\operatorname{rank}B-n$. (c)~$A$ is $n\times n$ with $A^2=0$. How large can its rank be? Give an example with this rank for $n=4$ and for $n=5$.
+\end{starproblem}
+\begin{starproblem}
+Let $V_n$ be the matrix with the rows $(1,x_i,x_i^2,\dots,x_i^{n-1})$ for $i=1,\dots,n$. (a)~Prove that $\det V_n$ is the product of all differences $x_j-x_i$ with $i<j$. (Subtract $x_1$ times each column from the next one, starting at the right, and expand along the first row.) (b)~Deduce that exactly one polynomial of degree at most $n-1$ goes through $n$ points with different $x_i$. (c)~Show that the determinant is $1!\,2!\cdots(n-1)!$ for the points $1,2,\dots,n$.
+\end{starproblem}
+\begin{starproblem}
+Let $U$ and $W$ be subspaces of a space of finite dimension, and let $U+W$ be the set of all $\vc u+\vc w$ with $\vc u$ in $U$ and $\vc w$ in $W$. (a)~Prove $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$. (b)~What do two planes through the origin share at least, in $\mathbb R^3$ and in $\mathbb R^4$? And two subspaces of dimension 4 in $\mathbb R^6$? (c)~Let $P$ be $n\times n$. Show that $\operatorname{rank}P+\operatorname{rank}(I-P)=n$ exactly if $P^2=P$. (First show that $C(P)+C(I-P)=\mathbb R^n$, and look at $P(I-P)\vc x$.)
+\end{starproblem}
+\begin{starproblem}
+A network has $n$ nodes and $m$ wires. Along wires you can get from any node to any other. Its \emph{incidence matrix} $A$ has a row for each wire, with $-1$ at its first node, $1$ at its last and 0 elsewhere. (a)~Find $N(A)$ and the rank. (If $\vc v$ holds a voltage for each node, what is $A\vc v$?) (b)~A current $\vc y$ in the wires satisfies $A^T\vc y=\vc0$ exactly if in every node as much arrives as leaves. How many of these currents are independent? (c)~Choose $k$ rows and $k$ columns of $A$. Show that the determinant of this square piece is 0, 1 or $-1$. (d)~The wires are now roads. Node $i$ needs $b_i$ trucks (it gives some away if $b_i<0$), all $b_i$ are whole numbers, and their sum is 0. Show with (c) and Cramer's rule that a plan $\vc y$ of whole numbers with $A^T\vc y=\vc b$ exists.
+\end{starproblem}
+\begin{starproblem}
+Let $M=\bigl[\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\bigr]$ with square blocks $A$ and $D$. (a)~Show that $\det M=\det A\,\det D$ if $C=0$. (Look at $\det M$ as a function of the rows of $D$, then of $A$.) (b)~Show that $\det M=\det A\,\det(D-CA^{-1}B)$ if $A$ is invertible. (c)~Deduce $\det(I_m-BC)=\det(I_n-CB)$ for all $m\times n$ matrices $B$ and $n\times m$ matrices $C$. (d)~Find $\det(I+\vc u\vc v^T)$ for $\vc u,\vc v$ in $\mathbb R^n$. When is this matrix singular?
+\end{starproblem}
+\endgroup
+\countproblems

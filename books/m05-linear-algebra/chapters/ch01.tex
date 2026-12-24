@@ -1,0 +1,378 @@
+\chapter{Linear Systems and Matrices}
+
+\begin{opening}
+Every atom must survive a chemical reaction. How do you find the numbers that balance it, and is the answer unique?
+\end{opening}
+
+\bigpicture
+
+Propane burns: $x_1\,\mathrm{C_3H_8}+x_2\,\mathrm{O_2}\to x_3\,\mathrm{CO_2}+x_4\,\mathrm{H_2O}$. Count each kind of atom on both sides:
+\[\mathrm C:\ 3x_1=x_3,\qquad\mathrm H:\ 8x_1=2x_4,\qquad\mathrm O:\ 2x_2=2x_3+x_4.\]
+With $x_1=1$ you get $x_3=3$, $x_4=4$ and $x_2=5$, without a choice on the way. So $(1,5,3,4)$ and its multiples are the only solutions. For 40 equations you need a method: subtract multiples of equations from others until each gives one unknown in terms of a few that you may choose (Figure~\ref{fig:m51prop}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=9.5mm,y=6.6mm]
+\foreach\r/\row in{0/{3,0,-1,0},1/{8,0,0,-2},2/{0,2,-2,-1}}\foreach[count=\c from 0]\e in\row\node at(\c,-\r){$\e$};
+\foreach\t[count=\c from 0]in{\mathrm{C_3H_8},\mathrm{O_2},\mathrm{CO_2},\mathrm{H_2O}}\node[font=\scriptsize]at(\c,0.95){$\t$};
+\foreach\t[count=\r from 0]in{C,H,O}\node[font=\scriptsize]at(-1.0,-\r){\t};
+\draw[line width=0.7pt](-0.45,0.45)--(-0.6,0.45)--(-0.6,-2.45)--(-0.45,-2.45)(3.45,0.45)--(3.6,0.45)--(3.6,-2.45)--(3.45,-2.45);
+\draw[maparrow](4.3,-1)--node[anchor=south,black]{elimination}(7.0,-1);
+\begin{scope}[xshift=79mm]
+\fill[mbtint](2.45,0.42)rectangle(3.55,-2.42);
+\foreach\r/\row in{0/{p,0,0,-\frac14},1/{0,p,0,-\frac54},2/{0,0,p,-\frac34}}\foreach[count=\c from 0]\e in\row{\if p\e\node[circle,draw=mbblue,inner sep=1pt,minimum size=5mm]at(\c,-\r){$1$};\else\node at(\c,-\r){$\e$};\fi}
+\draw[line width=0.7pt](-0.45,0.45)--(-0.6,0.45)--(-0.6,-2.45)--(-0.45,-2.45)(3.45,0.45)--(3.6,0.45)--(3.6,-2.45)--(3.45,-2.45);
+\foreach\t[count=\r from 0]in{x_1=\frac14x_4,x_2=\frac54x_4,x_3=\frac34x_4}\node[anchor=west]at(4.0,-\r){$\t$};
+\node[font=\scriptsize]at(3,0.95){free};
+\end{scope}
+\end{tikzpicture}
+\caption{A row for each kind of atom, a column for each substance, and minus signs for the products. After elimination you may choose $x_4$, and $x_4=4$ gives $(1,5,3,4)$.}\label{fig:m51prop}
+\end{figure}
+
+The table $A$ is also a \emph{map}: it takes a vector $\vc x$ to a vector $A\vc x$, as a turn moves the points of a drawing. To solve $A\vc x=\vc b$ is to ask which input gave the output $\vc b$. In the lab one short program balances a reaction and finds out how somebody has distorted a drawing.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}
+\section{Two pictures of a system}
+
+\keyidea{By rows, a system asks where lines or planes meet. By columns, it asks how to combine some arrows to reach a given one.}
+
+A \term{linear equation} in the unknowns $x_1,\dots,x_n$ has the form $a_1x_1+\dots+a_nx_n=b$, and several of them are a \term{linear system}. $\mathbb R^n$ is the set of all vectors with $n$ components. We think of them as columns, though in a line of text we write $(x_1,\dots,x_n)$. A \term{linear combination} of $\vc v_1,\dots,\vc v_k$ is a vector $c_1\vc v_1+\dots+c_k\vc v_k$ with real coefficients $c_1,\dots,c_k$. The set of all of them is the \term{span} of $\vc v_1,\dots,\vc v_k$.
+
+\begin{definition}{Matrix, and matrix times vector}\label{def:m51matrix}
+An $m\times n$ \term{matrix} $A$ has $m$ rows and $n$ columns, with the entry $a_{ij}$ in row $i$ and column $j$. Let $\vc a_1,\dots,\vc a_n$ in $\mathbb R^m$ be its columns. For $\vc x$ in $\mathbb R^n$,
+\[A\vc x=x_1\vc a_1+x_2\vc a_2+\dots+x_n\vc a_n.\]
+\end{definition}
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+Row $i$ of this is $a_{i1}x_1+\dots+a_{in}x_n$, the dot product of row $i$ with $\vc x$. So $A\vc x=\vc b$ is a whole system: $m$ equations, $n$ unknowns. By rows, $x+2y=5$ and $3x-y=1$ are two lines, which cross at $(1,2)$. By columns they say $x\,(1,3)+y\,(2,-1)=(5,1)$: one $\vc a_1$ and two $\vc a_2$ lead to $\vc b$ (Figure~\ref{fig:m51two}). For $n=3$ an equation is a plane, if its coefficients aren't all 0 (Volume~M1).
+
+So a system has a solution exactly if $\vc b$ is in the span of the columns. One vector $\vc v\ne\vc0$ spans a line through the origin. Two that aren't multiples of each other span a plane.
+\end{minipage}\hfill\begin{minipage}[c]{58mm}\centering\captionsetup{width=56mm}
+\begin{tikzpicture}[fig]
+\begin{axis}[mbsquare,width=57mm,xmin=-0.5,xmax=5.7,ymin=-1.3,ymax=3.6,xtick={2,3,4,5},ytick={-1,1,2},xlabel={},ylabel={}]
+\draw[helper,-latex](axis cs:1,3)--(axis cs:3,2);\draw[helper,-latex](axis cs:3,2)--(axis cs:4.95,1.025);
+\draw[-latex,line width=1.4pt,mbblue](axis cs:0,0)--(axis cs:1,3);\draw[-latex,line width=1.4pt,mbblue](axis cs:0,0)--(axis cs:2,-1);
+\draw[-latex,line width=1.3pt,black](axis cs:0,0)--(axis cs:5,1);
+\node[anchor=west,fill=white,inner sep=1pt]at(axis cs:0.95,2.2){$\vc a_1$};\node[anchor=north east,fill=white,inner sep=1pt]at(axis cs:1.55,-0.95){$\vc a_2$};
+\node[anchor=north,fill=white,inner sep=1pt]at(axis cs:4.3,0.68){$\vc b$};\node[anchor=south west,fill=white,inner sep=1pt]at(axis cs:3.1,2.1){twice $\vc a_2$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The columns, combined to reach $\vc b$.}\label{fig:m51two}
+\end{minipage}
+
+From the definition you can also read two rules that everything else rests on:
+\begin{equation}\label{eq:m51linear}
+A(\vc x+\vc y)=A\vc x+A\vc y,\qquad A(c\,\vc x)=c\,A\vc x.
+\end{equation}
+
+\quickq{Describe both pictures for $x-2y=3$, $\ 2x-4y=5$.}
+
+\section{Elimination}
+
+\keyidea{Subtract multiples of one equation from the others until every equation gives one unknown. The solutions stay the same.}
+
+Write only the numbers, in the \term{augmented matrix} $[A\,|\,\vc b]$ with $\vc b$ as its last column.
+
+\begin{theorem}{Row operations}\label{thm:m51row}
+There are three \term[row operation]{row operations}: exchange two rows, multiply a row by a number $c\ne0$, and add a multiple of one row to \emph{another} row. If they turn $[A\,|\,\vc b]$ into $[C\,|\,\vc d]$, then $A\vc x=\vc b$ and $C\vc x=\vc d$ have the same solutions.
+\end{theorem}
+\begin{proof}[Proof]
+The new equations are built from the old ones, so whatever satisfies the old ones satisfies the new ones. And each operation is undone by another row operation: exchange again, multiply by $\frac1c$, subtract the same multiple. So the converse holds too.
+\end{proof}
+
+A matrix is in \term{echelon form} if its zero rows are at the bottom and the first nonzero entry of every other row, its \term{pivot}, stands further right than the pivot of the row above. It is in \term{reduced echelon form} if also every pivot is 1 and alone in its column, apart from zeros.
+
+\begin{method}{Gaussian elimination}\label{met:m51gauss}\index{Gaussian elimination}
+Go through the columns from left to right. At first no row is finished.
+\begin{enumerate}[itemsep=1pt,topsep=1pt,leftmargin=6mm]
+\item If the unfinished rows have only zeros in this column, go on to the next column.
+\item Otherwise bring a nonzero entry directly under the finished rows by an exchange. Divide its row by it, and subtract multiples of this row from \emph{all} others to clear the column. This row is finished.
+\end{enumerate}
+\end{method}
+
+This brings \emph{every} matrix to reduced echelon form: the row that you subtract has only zeros in the columns that you have passed. Whatever exchanges you choose, you arrive at the same matrix $R$ (Problem~21), so the pivots belong to $A$ and not to your calculation. Their number is the \term{rank} $r$ of $A$. No row and no column holds two pivots, so $r\le m$ and $r\le n$. The unknowns of the pivot columns are \term[pivot variable]{pivot variables}, the other $n-r$ \term[free variable]{free variables}.
+
+For propane, row 2 minus $\frac83$ of row 1 is $(0,0,\frac83,-2)$. Its second entry is 0, so exchange rows 2 and 3. Make the pivots 1, clear above them, and you have the right side of Figure~\ref{fig:m51prop}.
+
+By hand it is less work to clear only \emph{below} the pivots and then to solve from the last equation up, by \term{back substitution}. A computer rounds, and tiny pivots can spoil its result. So it takes the entry of largest size in the column (Problem~19; Volume~M13, Chapter~3).
+
+\quickq{$A$ has the rows $(1,3,0,2)$, $(0,0,1,5)$, $(0,0,0,0)$. Solve $A\vc x=\vc0$.}
+
+\section{How many solutions}
+
+\keyidea{The only thing that can go wrong is a row that says $0=1$. Otherwise you have one solution, and you get all others by adding the solutions of $A\vc x=\vc0$.}
+
+$A\vc x=\vc0$ is called a \term{homogeneous system}. It always has the solution $\vc0$.
+
+\begin{theorem}{Existence and uniqueness}\label{thm:m51all}
+Let $A$ be $m\times n$ with rank $r$. ($r=m$: every row has a pivot. $r=n$: every column has one.)
+\begin{parts}
+\item $A\vc x=\vc b$ has a solution exactly if $[A\,|\,\vc b]$ has no pivot in its last column.
+\item It has one for every $\vc b$ (the columns \term[spanning set]{span} $\mathbb R^m$) exactly if $r=m$.
+\item If $\vc x_p$ is one solution, then all solutions are the vectors $\vc x_p+\vc h$ with $A\vc h=\vc0$.
+\item If there is a solution, it is the only one exactly if $r=n$. For $n>m$ this is impossible, so then $A\vc x=\vc0$ has a solution $\vc x\ne\vc0$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) Reduce $[A\,|\,\vc b]$ to $[R\,|\,\vc d]$. A pivot in the last column is a row $0=1$, which nothing satisfies. Without one, set all free variables to 0, and each pivot variable equals the entry of $\vc d$ in its row.
+
+(b) If $r=m$, every row already has a pivot of $A$, so none is left for the last column. If $r<m$, the last row of $R$ is zero. Put $\vc d=(0,\dots,0,1)$ next to $R$ and undo all row operations. You arrive at $[A\,|\,\vc b]$ for some $\vc b$, and this system has no solution.
+
+(c) By (\ref{eq:m51linear}), $A(\vc x_p+\vc h)=\vc b+\vc0=\vc b$. And if $A\vc x=\vc b$, then $\vc h=\vc x-\vc x_p$ has $A\vc h=\vc b-\vc b=\vc0$.
+
+(d) By (c), count the solutions of $A\vc h=\vc0$. If $r=n$, the reduced system says $h_1=0,\dots,h_n=0$. If $r<n$, there is a free variable. Set it to 1 and solve for the pivot variables, and you have an $\vc h\ne\vc0$. For $n>m$, $r\le m<n$.
+\end{proof}
+
+Every multiple of $\vc h$ solves $A\vc h=\vc0$ too, so a system with two solutions has infinitely many. For $\vc x_p$, set all free variables to 0. For $\vc h$, set one free variable to 1 and the others to 0. The pivot variables are then the entries of its column in $R$ \emph{with the opposite sign}. These $n-r$ vectors, one for each free variable, are the \term[special solution]{special solutions}. All solutions of $A\vc h=\vc0$ are their linear combinations, because the free variables decide the rest.
+
+\begin{example}{Heights that don't fit}\label{ex:m51level}
+A surveyor measures that $B$ is 12.31~m higher than $A$, $C$ is 4.87~m higher than $B$, and $C$ is 17.21~m higher than $A$. Which heights $a,b,c$ agree with this?
+
+\solution
+The equations are $-a+b=12.31$, $\;-b+c=4.87$ and $-a+c=17.21$. Row 3 minus row 1 minus row 2 says $0=0.03$, so no heights fit. Each equation is a plane in space. Any two of these planes meet in a line, but the three lines are parallel, like the edges of a tent. (Chapter~4 finds the heights that fit best.)
+
+With 17.18~m in place of 17.21 the last row is zero. The rank is 2 and $c$ is free, so $(a,b,c)=(-17.18,\,-4.87,\,0)+t\,(1,1,1)$. The special solution $(1,1,1)$ says that you may raise all three points together.
+\end{example}
+
+\quickq{A $4\times6$ matrix has rank 4. How many solutions has $A\vc x=\vc b$?}
+
+\section{Matrices as maps}
+
+\keyidea{A map that keeps sums and multiples is fixed by the images of the standard basis vectors. These images are the columns of its matrix.}
+
+The \term[standard basis]{standard basis vectors} $\vc e_1,\dots,\vc e_n$ of $\mathbb R^n$ are the columns of the \term{identity matrix} $I$, which has 1 on the diagonal and 0 elsewhere. So $I\vc x=\vc x$.
+
+\begin{theorem}{Linear maps are matrices}\label{thm:m51map}
+A map $f$ from $\mathbb R^n$ to $\mathbb R^m$ is called \term[linear map]{linear} if for all vectors $\vc x,\vc y$ and all numbers $c$
+\[f(\vc x+\vc y)=f(\vc x)+f(\vc y)\qquad\text{and}\qquad f(c\,\vc x)=c\,f(\vc x).\]
+Every linear map has the form $f(\vc x)=A\vc x$ for exactly one $m\times n$ matrix $A$. Column $j$ of $A$ is $f(\vc e_j)$. And every map $\vc x\mapsto A\vc x$ is linear.
+\end{theorem}
+\begin{proof}[Proof]
+$\vc x=x_1\vc e_1+\dots+x_n\vc e_n$, so $f(\vc x)=x_1f(\vc e_1)+\dots+x_nf(\vc e_n)$. This is $A\vc x$ for the matrix with these columns. No other will do, because $A\vc e_j$ is column $j$. The rest is (\ref{eq:m51linear}).
+\end{proof}
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+A linear map sends the line $\vc p+t\vc v$ to $f(\vc p)+t\,f(\vc v)$, a line again (or a point, if $f(\vc v)=\vc0$). Lines with the same $\vc v$ stay parallel, so a grid stays a grid (Figure~\ref{fig:m51grid}).
+
+A turn about the origin by the angle $\theta$, counterclockwise, keeps sums and multiples.\index{rotation matrix} It sends $(1,0)$ to $(\cos\theta,\sin\theta)$, and $(0,1)$, which is a quarter turn ahead, to $(-\sin\theta,\cos\theta)$. A \term{shear} moves each point sideways in proportion to its height, $(x,y)\mapsto(x+ky,y)$. So the matrices of the two are
+\[R_\theta=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}\qquad\text{and}\qquad\begin{bmatrix}1&k\\0&1\end{bmatrix}.\]
+\end{minipage}\hfill\begin{minipage}[c]{58mm}\centering\captionsetup{width=56mm}
+\begin{tikzpicture}[fig,scale=0.68]
+\begin{scope}\clip(-2.6,-0.9)rectangle(5.0,3.6);\foreach\k in{-7,...,7}{\draw[mbmid]({-\k-14},{\k-7})--({-\k+14},{\k+7});\draw[mbmid]({2*\k+7},{\k-7})--({2*\k-7},{\k+7});}\end{scope}
+\fill[mbmid!60](0,0)--(2,1)--(1,2)--(-1,1)--cycle;
+\draw[-latex,line width=1.4pt,mbblue](0,0)--(2,1);\draw[-latex,line width=1.4pt,mbblue](0,0)--(-1,1);\draw[-latex,line width=1.2pt](0,0)--(3,3);
+\node[anchor=north west,fill=white,inner sep=1pt]at(1.35,0.5){$A\vc e_1$};\node[anchor=north east,fill=white,inner sep=1pt]at(-0.65,0.6){$A\vc e_2$};\node[anchor=west,fill=white,inner sep=1pt]at(3.15,3.0){$A\vc x$};
+\end{tikzpicture}
+\captionof{figure}{What $A=\left[\begin{smallmatrix}2&-1\\1&1\end{smallmatrix}\right]$ does to a grid of squares, and to $\vc x=2\vc e_1+\vc e_2$.}\label{fig:m51grid}
+\end{minipage}
+
+\quickq{Find the linear map with $(1,0)\mapsto(2,1)$ and $(1,1)\mapsto(0,3)$.}
+
+\section{Products and transposes}
+
+\keyidea{The matrix of ``first $B$, then $A$'' is the product $AB$. The order matters.}
+
+\begin{definition}{Product and transpose}\label{def:m51product}
+Let $A$ be $m\times n$, and let $B$ be $n\times p$ with the columns $\vc b_1,\dots,\vc b_p$. The \term[matrix product]{product} $AB$ is the $m\times p$ matrix with the columns $A\vc b_1,\dots,A\vc b_p$. Its entry $(i,j)$ is the dot product of row $i$ of $A$ with column $j$ of $B$.
+
+The \term{transpose} $A^T$ is the $n\times m$ matrix whose rows are the columns of $A$. If $A^T=A$, then $A$ is \term[symmetric matrix]{symmetric}.
+\end{definition}
+
+\begin{theorem}{Rules}\label{thm:m51rules}
+If the sizes fit, $A(B\vc x)=(AB)\vc x$, $\;A(BC)=(AB)C$, $\;A(B+C)=AB+AC$, $\;(A+B)C=AC+BC$, $\;(AB)^T=B^TA^T\;$ and $\;\vc x\cdot(A\vc y)=(A^T\vc x)\cdot\vc y$.
+\end{theorem}
+\begin{proof}[Proof]
+$A(B\vc x)=A(x_1\vc b_1+\dots+x_p\vc b_p)=x_1A\vc b_1+\dots+x_pA\vc b_p=(AB)\vc x$. So $AB$ means ``first $B$, then $A$''. Both $A(BC)$ and $(AB)C$ do first $C$, then $B$, then $A$. They are the same map, so by Theorem~\ref{thm:m51map} the same matrix. The next two rules just add columns.
+
+The entry $(i,j)$ of $(AB)^T$ is row $j$ of $A$ times column $i$ of $B$. In $B^TA^T$ it is column $i$ of $B$ times row $j$ of $A$, the same number. A dot product is a matrix product, $\vc x\cdot\vc y=\vc x^T\vc y$, so $\vc x\cdot(A\vc y)=\vc x^TA\vc y=(A^T\vc x)^T\vc y$.
+\end{proof}
+
+Follow $(1,0)$ through a quarter turn to the left and the reflection $M$ in the $x$-axis. ``Turn, then reflect'' takes it to $(0,1)$ and then to $(0,-1)$. In the other order it ends at $(0,1)$. For every angle $MR_\theta=R_{-\theta}M$: behind a mirror, a turn to the left becomes a turn to the right.
+
+So read products from right to left. In general $(AB)^2=ABAB$ isn't $A^2B^2$, and you can't cancel: $AB=AC$ with $A\ne0$ doesn't give $B=C$.
+
+For a square matrix, $A^k$ is $A$ applied $k$ times, and $A^0=I$. Row $i$ of $AB$ combines the rows of $B$, with the coefficients in row $i$ of $A$. You may cut matrices into \term[block matrix]{blocks} and multiply these like entries, in the right order, if the cuts fit.
+
+\textbf{$A^TA$} has the entries $\vc a_i\cdot\vc a_j$. It is a symmetric table of the dot products between the columns of $A$. For $R_\theta$ the columns are perpendicular unit vectors, so $R_\theta^TR_\theta=I$.
+
+\textbf{$\vc u\vc u^T$}, a column times a row, has the entries $u_iu_j$. If $|\vc u|=1$, the projection of $\vc x$ on $\vc u$ is $(\vc u\cdot\vc x)\,\vc u=\vc u(\vc u^T\vc x)=(\vc u\vc u^T)\vc x$. So $\vc u\vc u^T$ projects onto the line along~$\vc u$.\index{projection!matrix of}\index{reflection!matrix of} The reflection $\vc x-2(\vc n\cdot\vc x)\,\vc n$ in the plane $\vc n\cdot\vc x=0$ (Volume~M1) has the matrix $H=I-2\vc n\vc n^T$, if $|\vc n|=1$. In $\mathbb R^2$ this ``plane'' is a line.
+
+A shift $\vc x\mapsto\vc x+\vc p$ with $\vc p\ne\vc0$ moves $\vc0$ and isn't linear. But give each point one more coordinate that is always 1 (\term{homogeneous coordinates}). Then a linear map followed by a shift is one matrix, in blocks
+\begin{equation}\label{eq:m51hom}
+\begin{bmatrix}A&\vc p\\\vc0^T&1\end{bmatrix}\begin{bmatrix}\vc x\\1\end{bmatrix}=\begin{bmatrix}A\vc x+\vc p\\1\end{bmatrix}.
+\end{equation}
+In space the matrix is $4\times4$, and graphics programs multiply all moves into one.
+
+\quickq{(a)~Multiply out $H^2$. (b)~Which $3\times3$ matrix turns a photo by $90\dg$ to the left about $(3,2)$? (Shift this center to the origin, turn, shift back.)}
+
+\section{Inverses and the \texorpdfstring{$LU$}{LU} factorization}
+
+\keyidea{A square matrix can be undone exactly if every column has a pivot. Elimination finds the inverse, and it splits $A$ into two triangular matrices, which computers use to solve systems.}
+
+An $n\times n$ matrix $A$ is \term[invertible matrix]{invertible} if there is an $n\times n$ matrix $B$ with $AB=I$ and $BA=I$. Then $B$ is the \term[inverse matrix]{inverse} $A^{-1}$. (There is only one: if $C$ also qualifies, then $B=B(AC)=(BA)C=C$.) A square matrix without an inverse is \term[singular matrix]{singular}.
+
+\begin{theorem}{When a square matrix is invertible}\label{thm:m51inv}
+For an $n\times n$ matrix $A$ these statements are equivalent: (a)~$A$ is invertible. (b)~$A\vc x=\vc0$ has only the solution $\vc x=\vc0$. (c)~$A$ has $n$ pivots. (d)~There is an $n\times n$ matrix $B$ with $AB=I$. (And then also $BA=I$, so for square matrices one side is enough.)
+\end{theorem}
+\begin{proof}[Proof]
+(a)$\Rightarrow$(b): multiply $A\vc x=\vc0$ by $A^{-1}$. (b)$\Rightarrow$(c): Theorem~\ref{thm:m51all}(d). (c)$\Rightarrow$(d): there is a pivot in every row, so $A\vc x=\vc e_j$ has a solution for each $j$. These solutions are the columns of $B$. (d)$\Rightarrow$(a): let $AB=I$. If $B\vc x=\vc0$, then $\vc x=AB\vc x=\vc0$. So (b) holds for $B$, and by the steps above there is a matrix $C$ with $BC=I$. Now $C=(AB)C=A(BC)=A$, and therefore $BA=I$.
+\end{proof}
+
+To find $A^{-1}$, solve all the systems $A\vc x=\vc e_j$ at once: reduce $[A\,|\,I\,]$. If the left half becomes $I$, the right half is $A^{-1}$. If a column on the left gets no pivot, there is no inverse. Two microphones each hear one speaker fully and the other in part, $m_1=s_1+0.5s_2$ and $m_2=0.4s_1+s_2$:
+\[\left[\begin{array}{@{\,}cc|cc@{\,}}1&0.5&1&0\\0.4&1&0&1\end{array}\right]\to\left[\begin{array}{@{\,}cc|cc@{\,}}1&0.5&1&0\\0&0.8&-0.4&1\end{array}\right]\to\left[\begin{array}{@{\,}cc|cc@{\,}}1&0&1.25&-0.625\\0&1&-0.5&1.25\end{array}\right]\]
+So you get the voices back, $s_1=1.25m_1-0.625m_2$ and $s_2=-0.5m_1+1.25m_2$. In general $\bigl[\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr]$ has the inverse $\frac1{ad-bc}\bigl[\begin{smallmatrix}d&-b\\-c&a\end{smallmatrix}\bigr]$ if $ad-bc\ne0$. If $ad-bc=0$ it has none, because it sends $(d,-c)$ and $(-b,a)$ to $\vc0$, and these are both $\vc0$ only for the zero matrix.
+
+If $A$ and $B$ are invertible, then $(AB)^{-1}=B^{-1}A^{-1}$, since $ABB^{-1}A^{-1}=I$: what was done last is undone first. And $AA^{-1}=I$, transposed, says $(A^T)^{-1}=(A^{-1})^T$.
+
+\textbf{Elimination is a product.} Do a row operation to $I$, and you get an \term{elementary matrix} $E$. Then $EA$ is $A$ after the same operation, because the rows of $E$ say how to combine the rows of $A$. Row exchanges give a \term{permutation matrix} $P$, which is $I$ with its rows in another order. A matrix is \term[triangular matrix]{upper triangular} if all entries below the diagonal are 0, and lower triangular if all above it are 0.
+
+\begin{theorem}{$LU$ factorization}\label{thm:m51lu}\index{LU factorization}
+For every square matrix $A$ there are a permutation matrix $P$, a lower triangular $L$ with 1's on its diagonal and an upper triangular $U$ with $PA=LU$. If elimination below the pivots finds $n$ pivots without exchanges, then $P=I$, $U$ is the echelon form, and the entry $\ell_{ij}$ below the diagonal of $L$ is the multiplier with which row $j$ was subtracted from row $i$.
+\end{theorem}
+\begin{proof}[Proof]
+By induction on $n$. For $n=1$, $L=[1]$ and $U=A$. For $n>1$ exchange rows, if necessary, to get a nonzero entry $a$ into the top left corner, and cut into blocks after the first row and column:
+\[P_1A=\begin{bmatrix}a&\vc w^T\\\vc v&B\end{bmatrix}=\begin{bmatrix}1&\vc0^T\\\vc m&I\end{bmatrix}\begin{bmatrix}a&\vc w^T\\\vc0&S\end{bmatrix},\qquad\vc m=\tfrac1a\vc v,\quad S=B-\vc m\vc w^T.\]
+Here $\vc m$ holds the multipliers, and $S$ is what the first round of elimination leaves. (If the first column is $\vc0$, take $\vc m=\vc0$.) By induction $P'S=L'U'$. Multiply out to see that
+\[\begin{bmatrix}1&\vc0^T\\\vc0&P'\end{bmatrix}P_1A=\begin{bmatrix}1&\vc0^T\\P'\vc m&L'\end{bmatrix}\begin{bmatrix}a&\vc w^T\\\vc0&U'\end{bmatrix}.\qedhere\]
+\end{proof}
+
+\begin{example}{Factor once, solve often}\label{ex:m51lu}
+Factor the matrix with the rows $(2,1,1)$, $(4,5,4)$, $(-2,5,7)$, and solve $A\vc x=(3,6,9)$.
+
+\solution
+In column 1 the multipliers are $\frac42=2$ and $\frac{-2}2=-1$, and rows 2 and 3 become $(0,3,2)$ and $(0,6,8)$. In column 2 the multiplier is $\frac63=2$, and row 3 becomes $(0,0,4)$:
+\[\begin{bmatrix}2&1&1\\4&5&4\\-2&5&7\end{bmatrix}=\begin{bmatrix}1&0&0\\2&1&0\\-1&2&1\end{bmatrix}\begin{bmatrix}2&1&1\\0&3&2\\0&0&4\end{bmatrix}.\]
+$A\vc x=\vc b$ now splits into $L\vc c=\vc b$ (in general $L\vc c=P\vc b$) and $U\vc x=\vc c$. Solve the first from the top: $c_1=3$, $c_2=6-2\cdot3=0$, $c_3=9+3-2\cdot0=12$. Solve the second from the bottom: $4x_3=12$ gives $x_3=3$, $\;3x_2+6=0$ gives $x_2=-2$, and $2x_1-2+3=3$ gives $x_1=1$.
+\end{example}
+
+The first round takes about $n^2$ multiplications, the next $(n-1)^2$, and so on, about $\frac13n^3$ in all. Each right side takes only $n^2$, the inverse $n^3$, so programs avoid it (more in Volume~M37).
+
+\quickq{``Row 2 minus 3 times row 1'' gives $(2,1)$ and $(0,4)$. Find $A$.}
+
+\lab{One elimination for everything}{\cmd{rref}, \cmd{A\textbackslash b}, \cmd{inv}, \cmd{lu}, \cmd{A'}, \cmd{continue}}
+
+\begin{minipage}[c]{92mm}
+\labcode{labs/reduce.m}
+\end{minipage}\hfill\begin{minipage}[c]{58mm}\setlength{\parskip}{0.5em}
+This is Method~\ref{met:m51gauss}, with the largest entry of each column as the pivot. \cmd{p} lists the pivot columns.
+
+An entry that should be 0 may come out as $10^{-17}$, and as a pivot it would ruin everything. So \cmd{tol} says what counts as 0. (\cmd{A(:)} is \cmd{A} as one long list.) \cmd{continue} jumps to the next \cmd{j}.
+
+\cmd{R([i k], :) = R([k i], :)} exchanges two rows.
+\end{minipage}
+
+The script burns octane, $\mathrm{C_8H_{18}}$, a common model for gasoline. Then it finds out from three points how a drawing was sheared, turned and shifted. Let their columns $(x,y,1)$ form $F_3$, and those of their images $G_3$. Then $NF_3=G_3$ for the unknown matrix $N$, or $F_3^TN^T=G_3^T$, a system with three right sides. \cmd{A*B} is the matrix product, \cmd{A'} the transpose.
+
+\labcode{labs/ch01_mystery.m}
+\labout{labs/out/ch01_mystery.txt}
+
+The built-in \cmd{rref} does the same as \cmd{reduce}. For an invertible $A$, \cmd{inv(A)} is the inverse, \cmd{A\textbackslash b} solves $A\vc x=\vc b$ (for others see Chapter~4), and \cmd{[L, U, P] = lu(A)} gives $PA=LU$.
+
+\textbf{Now you.} (a)~With \cmd{reduce}, write \cmd{[x, N, r] = solve\_all(A, b)}: one solution (or \cmd{[]}), the special solutions as columns of \cmd{N}, and the rank. Balance $\mathrm{FeS_2+O_2\to Fe_2O_3+SO_2}$, the roasting of pyrite, with it, and try both versions of Example~\ref{ex:m51level}. (b)~Reduce the matrix with the rows $(0.1,0.2,0.3)$, $(0.4,0.5,0.6)$, $(0.7,0.8,0.9)$. Repeat it with \cmd{tol = 0}. Which rank is right? (c)~The corners $(0,0)$, $(6,0)$, $(0,4)$ of a photo lie at $(1,2)$, $(5,5)$, $(-1,4.5)$ in a scan. Find the matrix. Where is the center? Why wouldn't three points on one line do?
+
+\begin{keepbox}{The tools}
+\cmd{solve\_all(A, b)} (in the answers) gives every solution of a system. \cmd{turn}, \cmd{shear}, \cmd{shift}, and with columns of length 1 \cmd{u*u'} and \cmd{eye(2) - 2*n*n'}, move, project and reflect.
+\end{keepbox}
+
+\begingroup\titlespacing*{\section}{0pt}{5mm}{2mm}
+\begin{chaptersummary}
+\vspace{-4mm}\begin{center}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}L{32mm}L{120mm}@{}}
+\toprule
+$A\vc x=\vc b$ & by rows, where do planes meet? $\ $ By columns, $x_1\vc a_1+\dots+x_n\vc a_n=\vc b$\\
+Solutions & none if a row says $0=1$, otherwise $\vc x_p$ plus all solutions of $A\vc h=\vc0$\\ Rank $r$ & number of pivots; $r=m$: at least one solution, $r=n$: at most one\\
+Linear map & $f(\vc x)=A\vc x$, column $j$ of $A$ is $f(\vc e_j)$; $\ AB$ is first $B$, then $A$\\
+Inverse & for $n$ pivots; $[A\,|\,I\,]\to[I\,|\,A^{-1}]$; $\ (AB)^{-1}=B^{-1}A^{-1}$, $\ (AB)^T=B^TA^T$\\
+Factorization & $PA=LU$: about $\frac13n^3$ multiplications once, then $n^2$ for each $\vc b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}\endgroup
+
+\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\endgroup
+\begin{problem}
+Which of these augmented matrices $[A\,|\,\vc b]$ are in echelon form, and which are reduced? Give all solutions of $A\vc x=\vc b$.
+\begin{rowparts}\item $\left[\begin{array}{@{\,}ccc|c@{\,}}1&0&4&0\\0&1&-2&3\end{array}\right]$\item $\left[\begin{array}{@{\,}ccc|c@{\,}}1&5&0&2\\0&0&1&-1\\0&0&0&0\end{array}\right]$\item $\left[\begin{array}{@{\,}ccc|c@{\,}}2&0&4&6\\0&1&3&5\end{array}\right]$\item $\left[\begin{array}{@{\,}cc|c@{\,}}1&0&0\\0&1&0\\0&0&1\end{array}\right]$\end{rowparts}
+\end{problem}
+\begin{problem}
+(a)~Solve by elimination: $x+y+2z=3$, $\;2x+2y+z=0$, $\;3x-y+z=11$. (b)~For which $h$ is $(5,h,7)$ in the span of $(1,2,-1)$ and $(2,1,4)$? With this $h$, do the three vectors together span $\mathbb R^3$?
+\end{problem}
+\begin{problem}
+Give an example, or say why there is none. (a)~Two equations in three unknowns with no solution. (b)~Three equations in two unknowns with exactly one. (c)~Two equations in three unknowns with exactly one. (d)~A square $A$ for which $A\vc x=\vc b$ can be solved for some $\vc b\ne\vc0$ but not for all.
+\end{problem}
+\begin{problem}
+Is the map linear? Give its matrix or a reason why not. (a)~$(x,y)\mapsto(x+4y,\,-x)$ (b)~$(x,y)\mapsto(x,\,y+1)$ (c)~$(x,y)\mapsto(x^2,\,y)$ (d)~$(x,y,z)\mapsto x-2z$. Then describe in words what these matrices do:
+\par\vspace{0.5mm}\begin{mbrow}[start=5]\item $\begin{bmatrix}0.8&-0.6\\0.6&0.8\end{bmatrix}$\item $\begin{bmatrix}1&0\\-2&1\end{bmatrix}$\item $\begin{bmatrix}1&0\\0&0\end{bmatrix}$\item $\begin{bmatrix}0&1\\1&0\end{bmatrix}$\end{mbrow}
+\end{problem}
+\begin{problem}
+(a)~Let $A=\begin{bmatrix}1&2&0\\-1&1&3\end{bmatrix}$ and $B=\begin{bmatrix}2&1\\0&-1\\1&4\end{bmatrix}$. Find $AB$, $BA$ and $B^TA^T$. Find the inverse or show that there is none:
+\begin{mbrow}[label=(\alph*),start=2]\item $\begin{bmatrix}2&5\\1&3\end{bmatrix}$\item $\begin{bmatrix}3&-6\\-2&4\end{bmatrix}$\item $\begin{bmatrix}1&0&1\\1&1&1\\0&2&1\end{bmatrix}$\end{mbrow}
+\end{problem}
+\begin{problem}
+(a)~Find $L$ and $U$ for the matrix with the rows $(1,3,2)$, $(2,8,5)$, $(-1,1,3)$, and use them to solve $A\vc x=(1,1,0)$. (b)~On some computer the factorization takes 8~s for $n=10{,}000$. Assume that the time is proportional to the number of multiplications. How long does it take for $n=30{,}000$, and how long for each right side? Compare one factorization for 1000 right sides with 1000 factorizations.
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. (a)~If $\vc u$ and $\vc v$ solve $A\vc x=\vc b$, so does $\frac12(\vc u+\vc v)$. (b)~A system with more equations than unknowns has no solution. (c)~If elimination on $[A\,|\,\vc b]$ gives a zero row, there are infinitely many solutions. (d)~If $AB=0$ for square matrices, then $A=0$ or $B=0$. (e)~If $A^2=0$, then $A$ is singular. (f)~If $A$ and $B$ are square and $AB$ is invertible, so are $A$ and $B$.
+\end{problem}
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
+\problemgroup{Use them}
+\begin{problem}
+Balance with one unknown for each substance: (a)~$\mathrm{NH_3+O_2\to NO+H_2O}$, a step in making nitric acid. (b)~Methane with too little air: $\mathrm{CH_4+O_2\to CO+CO_2+H_2O}$. How many free variables are there now? What does this mean for a gas heater?
+\end{problem}
+\begin{problem}
+A 12-volt source with an inner resistance of 1~$\Omega$ sends out the current $I_1$. It splits into $I_2$ through a lamp of 3~$\Omega$ and $I_3$ through 1~$\Omega$ into a battery of $E$ volts, which is being charged. So $I_1=I_2+I_3$, and the voltages around the two loops give $12=I_1+3I_2$ and $3I_2=I_3+E$. Find the three currents for $E=2$ and for general $E$. For which $E$ is the battery charged, and what happens for larger $E$?
+\end{problem}
+\begin{problem}
+A foundry has brass (70\% copper, 30\% zinc) and bronze (90\% copper, 10\% tin). (a)~Describe the set of all $(u,v,w)$, for copper, zinc and tin, in the span of the two. Can an alloy with 88\% copper, 4\% zinc and 8\% tin be made? (b)~Now there is pure copper too. How much of each do you need for 15~kg of this alloy? (c)~With copper the span is all of $\mathbb R^3$. Why can nobody make 88\% copper, 2\% zinc and 10\% tin from the three?
+\end{problem}
+\begin{problem}
+How are the planes $x+2y-z=1$, $\;2x+3y+z=4$ and $x+y+kz=c$ placed? The answer depends on $k$ and $c$. Give the common line where there is one.
+\end{problem}
+\begin{problem}
+The drag $F$ on a ball (kg\,m/s$^2$) depends on its speed $v$ (m/s), its diameter $D$ (m), and the density $\rho$ (kg/m$^3$) and viscosity $\mu$ (kg/(m\,s)) of the fluid. (a)~Which products $\rho^{x_1}v^{x_2}D^{x_3}F^{x_4}\mu^{x_5}$ have no unit? Count the exponents of kg, m and s, one row for each, and find the two special solutions. (b)~A law of nature can't depend on our units, so it can be written with these two products alone. (We don't prove this.) How can a small model in a fast flow stand in for a large ball?
+\end{problem}
+\begin{problem}
+A robot's camera shows the point $(2,1)$ of the floor at $(5,1)$ and $(1,1)$ at $(3,2)$. The map is linear. Write this as one matrix equation $AC=B$, and find $A$. Which point of the floor is seen at $(4,5)$?
+\end{problem}
+\begin{problem}
+Four people rate three films. With the middle of the scale subtracted, the columns are $\vc a_1=(2,1,-1,-2)$, $\vc a_2=(1,2,-2,-1)$ and $\vc a_3=(-2,1,1,0)$. Calculate $A^TA$, and from it the cosines of the three angles between the columns. Which two films are most alike?
+\end{problem}
+\begin{problem}
+Four airports have the direct flights $1\to2$, $1\to3$, $2\to3$, $2\to4$, $3\to1$, $3\to4$, $4\to2$. Let $a_{ij}=1$ for a flight $i\to j$, and 0 otherwise. (a)~Show that the entry $(i,j)$ of $A^2$ counts the trips from $i$ to $j$ with two flights. (b)~Calculate $A^2$. Which trip needs three flights?
+\end{problem}
+\begin{problem}
+In a game the light has the direction $(2,-1,-4)$, and the ground is $z=0$. Find the matrix $S$ that sends each point to its shadow, and the shadow of $(1,3,8)$. Show that $S^2=S$. Which points have their shadow at the origin? Why isn't $S$ symmetric, although a projection $\vc u\vc u^T$ is?
+\end{problem}
+\begin{problem}
+(Computer.) A blur replaces each entry of a list of 40 numbers by $\frac14(\text{left})+\frac12(\text{itself})+\frac14(\text{right})$, with 0 beyond the ends. (a)~Build its matrix $K$. Blur the list with ones in places 15 to 25 and zeros elsewhere, and restore it with the backslash. (b)~Add the error $0.001\,(-1)^k$ to entry $k$ of the blurred list before you restore it. How large is the error now? (c)~Blur the list $(-1)^k$ itself, and explain (b).
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+For $x+2y=5$, $3x+4y=11$ a student writes ``row 1 minus row 2, and at the same time row 2 minus row 1'', gets $-2x-2y=-6$ and $2x+2y=6$, and says that there are infinitely many solutions. What is the true solution? Where does the proof of Theorem~\ref{thm:m51row} fail? Write the student's step as a matrix on the left. What is wrong with this matrix?
+\end{problem}
+\begin{problem}
+Solve $0.0002x+y=3$, $\ x+y=5$ like a computer that keeps only three digits: round \emph{every} result to three significant digits. (a)~First use 0.0002 as the pivot. (b)~Then exchange the equations first. (c)~Compare with the exact solution, and explain where (a) lost $x$.
+\end{problem}
+\begin{problem}
+Find a $2\times3$ matrix $A$ and a $3\times2$ matrix $B$ with $AB=I$. Show that $BA=I$ is impossible for all such pairs. Where does the proof of Theorem~\ref{thm:m51inv} use that the matrices are square? If $B$ stores two numbers as three, what do $AB$ and $BA$ mean?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Show that every matrix has exactly one reduced echelon form. (a)~Let row operations turn $A$ into $R$. Show that a relation $c_1\vc a_1+\dots+c_n\vc a_n=\vc0$ between the columns of $A$ holds exactly if the same relation holds between the columns of $R$. (b)~Let $R$ be reduced. Show that a column of $R$ has a pivot exactly if it is not a combination of the columns to its left. (The first one has a pivot exactly if it isn't $\vc0$.) (c)~Conclude that $A$ alone decides where the pivots stand and what the other columns of $R$ are.
+\end{starproblem}
+\begin{starproblem}
+$n$ lamps stand in a row. Pressing a lamp switches it and its direct neighbors. Let $x_i=1$ if you press lamp $i$, and 0 if not. Elimination works in the same way if you calculate modulo~2, with $1+1=0$. (a)~Why does it make no sense to press a lamp twice, and why doesn't the order matter? Find all ways to switch off $n=5$ lamps that are all on. (b)~Show that for $n=5$ it can't be done if only the first lamp is on. (c)~For which $n$ can every pattern be switched off?
+\end{starproblem}
+\begin{starproblem}
+Let $A$ and $B$ be $n\times n$ matrices, and let $I-AB$ be invertible with the inverse $C$. (a)~Show that $I-BA$ is invertible and that its inverse is $I+BCA$. (b)~How can you find this formula? Write $(I-AB)^{-1}$ like a geometric series, without asking whether it converges. (c)~The formula holds for all sizes that fit. Use it for the inverse of $I-\vc u\vc v^T$ with $\vc v\cdot\vc u\ne1$.
+\end{starproblem}
+\begin{starproblem}
+Let $0<\theta<\pi$, $t=\tan\frac\theta2$ and $s=\sin\theta$. (a)~Show that $R_\theta=FGF$, where $F$ is the shear with the rows $(1,-t)$, $(0,1)$ and $G$ the one with the rows $(1,0)$, $(s,1)$. (b)~The dots of a photo sit at points with whole coordinates. In each shear, round the shift of every row or column to a whole number. Show that no two dots land on the same place. (c)~Show with $(0,1)$ and $(0,2)$ and $\theta=45\dg$ what goes wrong if you turn every dot at once and round then.
+\end{starproblem}
+\begin{starproblem}
+(a)~Show that products and inverses of lower triangular matrices with 1's on the diagonal are again of this kind. (b)~Let $A$ be invertible with $A=LU$ as in Theorem~\ref{thm:m51lu}. Show that $L$ and $U$ are the only such matrices. (c)~Let $A$ also be symmetric. Show that $A=LDL^T$, where $D$ holds the pivots on its diagonal and 0 elsewhere. Find $L$ and $D$ for the rows $(4,2,-2)$, $(2,5,3)$, $(-2,3,11)$.
+\end{starproblem}
+\endgroup
+\countproblems

@@ -1,0 +1,288 @@
+\chapter{Eigenvalues}
+
+\begin{opening}
+Can you find the thousandth Fibonacci number without the ones before it?
+\end{opening}
+
+\bigpicture
+
+Each Fibonacci number is the sum of the two before it: $0,1,1,2,3,5,8,\ldots$ Keep two neighbors in one vector, and a step of the rule becomes a matrix: $(F_{n+2},F_{n+1})=A\,(F_{n+1},F_n)$ with $A=\bigl[\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\bigr]$. A thousand steps are the matrix $A^{1000}$. To find it, look for directions that $A$ doesn't turn. A vector $\vc v$ in such a direction is only multiplied by a number, $A\vc v=\lambda\vc v$, and after 1000 steps by $\lambda^{1000}$. If there are enough such vectors for a basis, split the start into parts along them, multiply each part by its own power, and add. With a logarithm, this gives $F_{1000}\approx4.35\cdot10^{208}$ on a pocket calculator. The part with the largest $|\lambda|$ soon outgrows the others. This predicts the ages in a population, and it ranks the pages of a web.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.88,ev/.style={-{Latex[length=2.2mm]},line width=1.5pt,mbblue},ov/.style={-{Latex[length=2mm]},line width=1pt,black!55}]
+\draw[helper](-1.5,-0.75)--(1.7,0.85)(1.1,-1.1)--(-1.2,1.2);
+\draw[mbmid,line width=0.8pt](0,0)circle(1);
+\draw[ov](0,0)--(0,1);\draw[ov](0,0)--(0.6,-0.8);
+\draw[ev](0,0)--(0.894,0.447);\draw[ev](0,0)--(-0.707,0.707);
+\node[anchor=north west,inner sep=2pt]at(0.95,0.46){$\vc v_1$};\node[anchor=east,inner sep=4pt]at(-0.76,0.58){$\vc v_2$};
+\node[anchor=south,inner sep=3pt]at(0,1){$\vc u$};\node[anchor=north,inner sep=3pt]at(0.6,-0.85){$\vc w$};
+\draw[maparrow](2.3,0)--(3.5,0)node[midway,anchor=south,black]{$A$};
+\begin{scope}[xshift=57mm]
+\draw[helper](-1.5,-0.75)--(2.2,1.1)(1.1,-1.1)--(-1.2,1.2);
+\draw[mbmid,line width=0.8pt,cm={1.5,0.5,1,1,(0,0)}](0,0)circle(1);
+\draw[ov](0,0)--(1,1);\draw[ov](0,0)--(0.1,-0.5);
+\draw[ev](0,0)--(1.789,0.894);\draw[ev](0,0)--(-0.354,0.354);
+\node[anchor=north west,inner sep=2pt]at(1.86,0.9){$2\vc v_1$};\node[anchor=east,inner sep=3pt]at(-0.62,0.40){$\frac12\vc v_2$};
+\node[anchor=south,inner sep=3pt]at(1.0,1.1){$A\vc u$};\node[anchor=north,inner sep=2pt]at(0.13,-0.72){$A\vc w$};
+\end{scope}
+\end{tikzpicture}
+\caption{$A=\bigl[\begin{smallmatrix}1.5&1\\0.5&1\end{smallmatrix}\bigr]$ turns all vectors except those on the dashed lines.}\label{fig:m53circle}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{8\baselineskip}}
+\section{Eigenvectors}
+
+\keyidea{An eigenvector is a nonzero vector that $A$ only multiplies by a number, the eigenvalue.}
+
+For many maps you see them without a calculation. A reflection of the plane in a line keeps the vectors on the line ($\lambda=1$) and reverses the perpendicular ones ($\lambda=-1$). A projection onto a line has $\lambda=1$ on it and $\lambda=0$ perpendicular to it. A rotation of space keeps its axis. A quarter turn of the plane keeps no direction at all.
+
+\begin{definition}{Eigenvalue and eigenvector}\label{def:m53eig}
+If $A$ is a square matrix, $A\vc v=\lambda\vc v$ and $\vc v\ne\vc0$, then the number $\lambda$ is an \term{eigenvalue} of $A$ and $\vc v$ an \term{eigenvector} for $\lambda$. All solutions of $A\vc v=\lambda\vc v$, with $\vc0$, form the \term{eigenspace} $N(A-\lambda I)$.
+\end{definition}
+
+The zero vector is excluded because $A\vc0=\lambda\vc0$ holds for every $\lambda$. The \emph{number} 0 is allowed, and it is an eigenvalue exactly if $A\vc v=\vc0$ has a solution $\vc v\ne\vc0$, so if $A$ isn't invertible.
+
+From $A\vc v=\lambda\vc v$ follow $A^n\vc v=\lambda^n\vc v$, $(A+cI)\vc v=(\lambda+c)\vc v$ and, if $A^{-1}$ exists, $A^{-1}\vc v=\frac1\lambda\vc v$.
+
+\quickq{$P$ projects space onto the plane $z=0$. Find the eigenvalues and eigenspaces of $P$, $2P-I$ and $P^{10}$.}
+
+\section{The characteristic polynomial}
+
+\keyidea{$\lambda$ is an eigenvalue exactly if $\det(A-\lambda I)=0$. The eigenvalues add up to the sum of the diagonal, and their product is the determinant.}
+
+Write $A\vc v=\lambda\vc v$ as $(A-\lambda I)\vc v=\vc0$. A solution $\vc v\ne\vc0$ exists exactly if $A-\lambda I$ is singular, so if its determinant is 0 (Chapter~2).
+
+\begin{theorem}{Characteristic polynomial}\label{thm:m53char}
+The eigenvalues of an $n\times n$ matrix $A$ are the roots of its \term{characteristic polynomial} $p(\lambda)=\det(A-\lambda I)$, which has the degree $n$. Counted with multiplicity there are $n$ complex roots. With the sum $\operatorname{tr}A=a_{11}+\dots+a_{nn}$ of the diagonal, the \term{trace} of $A$,
+\[\lambda_1+\dots+\lambda_n=\operatorname{tr}A,\qquad\lambda_1\lambda_2\cdots\lambda_n=\det A.\]
+\end{theorem}
+\begin{proof}[Proof]
+The determinant is a sum of products with one factor from each row and column. The product along the diagonal, $(a_{11}-\lambda)\cdots(a_{nn}-\lambda)$, begins with $(-\lambda)^n+(-\lambda)^{n-1}\operatorname{tr}A$. Every other product misses at least two diagonal entries, so it has at most the power $\lambda^{n-2}$. With the $n$ complex roots (Volume~M21, Chapter~3 proves that they exist) $p(\lambda)=(\lambda_1-\lambda)\cdots(\lambda_n-\lambda)$. This begins in the same way, with $\lambda_1+\dots+\lambda_n$ in place of $\operatorname{tr}A$. For the product put $\lambda=0$.
+\end{proof}
+
+For a $2\times2$ matrix this means $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$. For a triangular matrix the eigenvalues stand on the diagonal.
+
+\begin{mistake}
+Row operations on $A$ keep the solutions of $A\vc x=\vc0$, but they change the eigenvalues. First subtract $\lambda I$, then eliminate.
+\end{mistake}
+
+\begin{example}{A population that keeps its shape}\label{ex:m53owls}
+Count the females of a bird, $x$ young ones and $y$ adults. In a model each adult has on average 2.2 daughters that live to the next count, a year later. By then 30\% of the young ones are adults, and half of the adults survive. Which mixture of ages stays the same, and how fast does it grow?
+
+\solution
+The next year has $2.2y$ young ones and $0.3x+0.5y$ adults, so $A=\bigl[\begin{smallmatrix}0&2.2\\0.3&0.5\end{smallmatrix}\bigr]$. With $\operatorname{tr}A=0.5$ and $\det A=-0.66$ we get $\lambda^2-0.5\lambda-0.66=(\lambda-1.1)(\lambda+0.6)=0$.
+
+For $\lambda=1.1$ the first row of $(A-1.1I)\vc v=\vc0$ says $-1.1x+2.2y=0$, so $\vc v=(2,1)$. Two young ones for each adult is the stable mixture, and it grows by 10\% a year. The eigenvalue $-0.6$ belongs to $(11,-3)$. Any other mixture has a part of this kind, and it dies out.
+\end{example}
+
+\textbf{Complex eigenvalues.} The quarter turn $\bigl[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr]$ has $\lambda^2+1=0$, so $\lambda=\pm i$. And $\bigl[\begin{smallmatrix}a&-b\\b&a\end{smallmatrix}\bigr]$ has the eigenvalues $a\pm bi$, and it does to the point $(x,y)$ what multiplying by $a+bi$ does to $x+iy$: it turns by the angle of $a+bi$ and stretches by $|a+bi|$ (Volume~M1). So we allow complex numbers for $\lambda$ and in $\vc v$. (Elimination and determinants work as before.) For a real $A$ they come in pairs $a\pm bi$, so a real matrix of odd size has a real eigenvalue.
+
+\quickq{Find the eigenvalues and eigenvectors of $\bigl[\begin{smallmatrix}5&-3\\2&0\end{smallmatrix}\bigr]$. Check trace and determinant.}
+
+\section{A basis of eigenvectors}
+
+\keyidea{In a basis of eigenvectors, if there is one, the matrix is diagonal: $P^{-1}AP=D$.}
+
+Let the columns of $P$ be a basis. Then $\vc x=P\vc c$ has the coordinates $\vc c$ in it. To apply $A$ in these coordinates, build the vector, multiply, and read off the new coordinates: $\vc c$ goes to $P^{-1}AP\,\vc c$. So $A$ and $B=P^{-1}AP$ are the same map in two descriptions. Such matrices are called \term[similar matrices]{similar}. $B-\lambda I=P^{-1}(A-\lambda I)P$ has the same determinant as $A-\lambda I$, so $A$ and $B$ have the same eigenvalues, trace and determinant. (An eigenvector $\vc v$ of $A$ becomes $P^{-1}\vc v$.)
+
+$A$ is \term[diagonalizable matrix]{diagonalizable} if $A=PDP^{-1}$ with a diagonal $D$. An eigenvalue's \textbf{geometric multiplicity}\index{multiplicity!geometric} $g$ is the dimension of its eigenspace, the \textbf{algebraic} one, $a$, its multiplicity as a root of $p$.\index{multiplicity!algebraic}
+
+\begin{theorem}{Diagonalization}\label{thm:m53diag}\index{diagonalization}
+\begin{parts}
+\item For an $n\times n$ matrix, $A=PDP^{-1}$ exactly if the columns of $P$ are $n$ independent eigenvectors of $A$ and $D$ holds their eigenvalues, in the same order.
+\item Eigenvectors for different eigenvalues are independent. So a matrix with $n$ different eigenvalues is diagonalizable.
+\item Always $1\le g\le a$. And $A$ is diagonalizable exactly if $g=a$ for every eigenvalue.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) Column $j$ of $AP$ is $A\vc v_j$, and column $j$ of $PD$ is $\lambda_j\vc v_j$. So $AP=PD$ says that $A\vc v_j=\lambda_j\vc v_j$ for all $j$. And $P^{-1}$ exists exactly if the columns are independent.
+
+(b) Suppose there are relations $c_1\vc v_1+\dots+c_k\vc v_k=\vc0$ in which not all $c_i$ are 0. Take one with the fewest nonzero coefficients. It has at least two, because no $\vc v_i$ is $\vc0$. Let $c_j$ be one of them and multiply by $A-\lambda_jI$. Each $\vc v_i$ is multiplied by $\lambda_i-\lambda_j$, so the term with $\vc v_j$ disappears and the others stay nonzero. This is a shorter relation, a contradiction.
+
+(c) Let $\mu$ be an eigenvalue. Extend a basis of its eigenspace to a basis of the whole space and put it into $P$. The first $g$ columns of $P^{-1}AP$ are $\mu\vc e_1,\dots,\mu\vc e_g$. Expand $\det(P^{-1}AP-\lambda I)=p(\lambda)$ along them: it contains the factor $(\mu-\lambda)^g$. So $g\le a$. Now put bases of all eigenspaces into one list. It is independent, since in a relation the parts from different eigenspaces must each be $\vc0$ by (b). So the largest number of independent eigenvectors is the sum of all $g$. The sum of all $a$ is $n$, and the two are equal only if $g=a$ everywhere.
+\end{proof}
+
+The matrix of Figure~\ref{fig:m53circle} has 2 with $(2,1)$ and $\frac12$ with $(-1,1)$. So $P=\bigl[\begin{smallmatrix}2&-1\\1&1\end{smallmatrix}\bigr]$ and $D=\bigl[\begin{smallmatrix}2&0\\0&1/2\end{smallmatrix}\bigr]$.
+
+The shear $\bigl[\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr]$ has only the eigenvalue 1, with $a=2$. But $(A-I)\vc v=\vc0$ says $v_2=0$, so all eigenvectors lie on the $x$-axis, $g=1$, and it isn't diagonalizable. Symmetric matrices never fail (Chapter~5). Volume~M16, Chapter~3 finds the best form for the others.
+
+\quickq{Which of $\bigl[\begin{smallmatrix}2&1\\0&3\end{smallmatrix}\bigr]$, $\bigl[\begin{smallmatrix}2&1\\0&2\end{smallmatrix}\bigr]$ and $\bigl[\begin{smallmatrix}2&0\\0&2\end{smallmatrix}\bigr]$ are diagonalizable?}
+
+\section{Powers and the long run}
+
+\keyidea{$A^n=PD^nP^{-1}$. In the long run the eigenvalue of the largest absolute value decides.}
+
+If you know the parts of $\vc x$ along eigenvectors, you know what 1000 steps do to it: each part is multiplied by its own $\lambda^{1000}$. In matrices, the inner factors of $PDP^{-1}PDP^{-1}\cdots$ cancel.
+
+\begin{theorem}{Powers}\label{thm:m53pow}\index{power of a matrix}
+Let $A=PDP^{-1}$ be a $k\times k$ matrix, with the eigenvectors $\vc v_1,\dots,\vc v_k$ in $P$. If $\vc x=c_1\vc v_1+\dots+c_k\vc v_k$, then
+\[A^n\vc x=c_1\lambda_1^n\vc v_1+\dots+c_k\lambda_k^n\vc v_k,\qquad\text{that is, }A^n=PD^nP^{-1}.\]
+If $|\lambda_1|>|\lambda_2|\ge|\lambda_i|$ for all $i\ge3$, then $\lambda_1^{-n}A^n\vc x\to c_1\vc v_1$, with an error of at most a constant times $|\lambda_2/\lambda_1|^n$. And $A^n\vc x\to\vc0$ for all $\vc x$ exactly if all $|\lambda_i|<1$.
+\end{theorem}
+
+(For the second part divide the sum by $\lambda_1^n$: every other coefficient becomes $c_i(\lambda_i/\lambda_1)^n$.) This $\lambda_1$ is the \term{dominant eigenvalue}. If $c_1\ne0$, you find the direction of $\vc v_1$ by multiplying by $A$ again and again and dividing by the length each time. This is \term{power iteration}.
+
+\begin{example}{The thousandth Fibonacci number}\label{ex:m53fib}\index{Fibonacci numbers}
+How many digits does $F_{1000}$ have, and how does it begin? The matrix $A=\bigl[\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\bigr]$ has $\lambda^2-\lambda-1=0$, so $\lambda_{1,2}=\frac{1\pm\sqrt5}2$, which is $1.618\ldots$ and $-0.618\ldots$ Since $\lambda^2=\lambda+1$, $(\lambda,1)$ is an eigenvector: $A(\lambda,1)=(\lambda+1,\lambda)=\lambda(\lambda,1)$. And $\lambda_1-\lambda_2=\sqrt5$, so the start is $(F_1,F_0)=(1,0)=\frac1{\sqrt5}(\lambda_1,1)-\frac1{\sqrt5}(\lambda_2,1)$. The second component after $n$ steps is $F_n=\frac1{\sqrt5}(\lambda_1^n-\lambda_2^n)$.
+
+For $n=1000$ the part with $\lambda_2$ is far below 1. So $\log_{10}F_{1000}\approx1000\log_{10}\lambda_1-\log_{10}\sqrt5\approx208.6382$, and $F_{1000}\approx10^{0.6382}\cdot10^{208}\approx4.35\cdot10^{208}$, with 209 digits.
+\end{example}
+
+Volume~M2, Chapter~3 found this formula by trying $a_n=r^n$. That works because a recurrence $a_{n+2}=s\,a_{n+1}+t\,a_n$ is the matrix $\bigl[\begin{smallmatrix}s&t\\1&0\end{smallmatrix}\bigr]$, with the eigenvectors $(r,1)$ for $r^2=sr+t$. If a double root leaves too few eigenvectors, a factor $n$ appears, as in $\bigl[\begin{smallmatrix}\lambda&1\\0&\lambda\end{smallmatrix}\bigr]^n=\bigl[\begin{smallmatrix}\lambda^n&n\lambda^{n-1}\\0&\lambda^n\end{smallmatrix}\bigr]$. For continuous time put $e^{\lambda t}$ in place of $\lambda^n$ (Problem~9 and Volume~M7, Chapter~4).
+
+\quickq{Let $\lambda_1=1$, $\lambda_2=0.2$ and $\vc x=3\vc v_1-5\vc v_2$. Where does $A^n\vc x$ go? From which $n$ on is the coefficient of $\vc v_2$ smaller than $0.001$ in size?}
+
+\section{Markov matrices and the ranking of a web}
+
+\keyidea{If every column holds probabilities that add to 1, then 1 is an eigenvalue. If all entries are positive, every start leads to the same steady state.}
+
+A machine that works today is broken tomorrow with the probability 10\%. A broken one works again the next day with the probability 50\%. If $\vc p=(p_1,p_2)$ holds the probabilities of ``works'' and ``broken'' today, then tomorrow they are $M\vc p$ with $M=\bigl[\begin{smallmatrix}0.9&0.5\\0.1&0.5\end{smallmatrix}\bigr]$. Column $j$ says what happens to state $j$.
+
+A \term{Markov matrix} is a square matrix without negative entries in which every column adds to 1. A \term{probability vector} has no negative entry, and its entries add to 1. A \term{steady state} of $M$ is a probability vector $\vc s$ with $M\vc s=\vc s$. We measure distances by $\|\vc z\|_1=|z_1|+\dots+|z_n|$.
+
+\begin{theorem}{The long run of a Markov matrix}\label{thm:m53markov}
+\begin{parts}
+\item An $n\times n$ Markov matrix $M$ has the eigenvalue 1, and all its eigenvalues have $|\lambda|\le1$.
+\item If all entries are at least $m>0$, there is exactly one steady state $\vc s$, and for every probability vector $\vc p$ we have $\|M^k\vc p-\vc s\|_1\le(1-nm)^k\,\|\vc p-\vc s\|_1\to0$. Every eigenvalue except 1 has $|\lambda|\le1-nm$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) The columns of $M$ add to 1, so $M^T(1,\dots,1)=(1,\dots,1)$, and $M$ has the same characteristic polynomial as $M^T$. In $M\vc z$ each $z_j$ is shared out by column $j$, so $\|M\vc z\|_1\le\|\vc z\|_1$ by the triangle inequality. For an eigenvector this says $|\lambda|\le1$.
+
+(b) First let the entries of $\vc z$ add to 0, and let $J$ be the matrix of ones. Then $J\vc z=\vc0$, so $M\vc z=(M-mJ)\vc z$. No entry of $M-mJ$ is negative, and its columns add to $1-nm$. As in (a),
+\begin{equation}\label{eq:m53shrink}
+\|M\vc z\|_1\le(1-nm)\,\|\vc z\|_1\qquad\text{if }z_1+\dots+z_n=0.
+\end{equation}
+By (a) there is a real $\vc s\ne\vc0$ with $M\vc s=\vc s$. Its entries don't add to 0, or \eqref{eq:m53shrink} would fail, so we can scale it to the sum 1. Now $\vc p-\vc s$ has the sum 0, and so has $M^k(\vc p-\vc s)=M^k\vc p-\vc s$, because $M$ doesn't change the sum. Use \eqref{eq:m53shrink} $k$ times. So $M^k\vc p\to\vc s$. As a limit of probability vectors $\vc s$ is one itself, and a second steady state $\vc p$ would have $\vc p=M^k\vc p\to\vc s$. Last, if $M\vc v=\lambda\vc v$ with $\lambda\ne1$, the entries of $\vc v$ have a sum that equals $\lambda$ times itself, so 0, and \eqref{eq:m53shrink} gives $|\lambda|\le1-nm$.
+\end{proof}
+
+For the machine, $(M-I)\vc s=\vc0$ says $0.1s_1=0.5s_2$, so $\vc s=\left(\frac56,\frac16\right)$: it works on 5 of 6 days. The trace gives $\lambda_2=1.4-1=0.4$, and $0.4^7<0.002$, so after a week its state on the first day hardly matters. (More on positive matrices in Volume~M26, Chapter~5.)
+
+\textbf{Ranking.} A reader clicks forever, each time on a random link of the page. A page is important if the reader is often there. If page $j$ has $\ell_j$ links, let column $j$ of $S$ have the entry $\frac1{\ell_j}$ in each row to which a link leads, and 0 elsewhere. (For a page without links, fill the column with $\frac1n$.) But a reader can get caught in a corner of the web. So with the small probability $1-d$ the reader jumps to a random page: $G=d\,S+\frac{1-d}n\,J$.
+
+\begin{minipage}[c]{90mm}
+This is \term{PageRank}, which Sergey Brin and Lawrence Page described in 1998, usually with $d=0.85$. All entries of $G$ are at least $m=\frac{1-d}n$, and $1-nm=d$. So there is one ranking $\vc r$ with $G\vc r=\vc r$, and each step shrinks the error to at most $d$ times its size, however large the web is. Since $0.85^{100}<10^{-7}$, a hundred steps are enough.
+\end{minipage}\hfill\begin{minipage}[c]{61mm}\centering\captionsetup{width=60mm}
+\begin{tikzpicture}[fig,x=0.92cm,y=0.92cm,pg/.style={circle,draw=mbblue,line width=0.9pt,fill=mbtint,inner sep=0pt},lk/.style={maparrow}]
+\node[pg,minimum size=12.2mm](p1)at(0,0){\textbf{1}};\node[pg,minimum size=8.9mm](p2)at(1.8,1.35){\textbf{2}};
+\node[pg,minimum size=12.6mm](p3)at(3.6,0){\textbf{3}};\node[pg,minimum size=3.9mm](p4)at(5.2,1.35){\scriptsize\textbf{4}};
+\draw[lk](p1)--(p2);\draw[lk](p2)--(p3);\draw[lk](p1)to[bend left=11](p3);\draw[lk](p3)to[bend left=11](p1);\draw[lk](p4)--(p3);
+\end{tikzpicture}
+\captionof{figure}{Four pages and their links. The areas show the ranks for $d=0.85$: $\vc r\approx(0.373,0.196,0.394,0.038)$. Page 1 gets only one link, but it is the only link of page~3.}\label{fig:m53web}
+\end{minipage}
+
+\projectstep{You can now rank a web and say in advance how fast the ranking settles.}
+
+\quickq{Find the steady state of $\bigl[\begin{smallmatrix}0.8&0.6\\0.2&0.4\end{smallmatrix}\bigr]$ and its second eigenvalue.}
+
+\lab{Find the axis, rank the pages}{\cmd{eig}, \cmd{trace}}
+
+\cmd{[P, D] = eig(A)} returns eigenvectors of length 1 as the columns of \cmd{P} and the eigenvalues on the diagonal of \cmd{D}. The script does this for Figure~\ref{fig:m53circle} and scales the vectors. Then it turns a cube by $90\dg$ about the $x$-axis and after that by $90\dg$ about the $z$-axis. The result is one turn about some axis, an eigenvector for $\lambda=1$ (Problem~25). In a basis of unit vectors, one along the axis and two across it at a right angle, a turn by $\theta$ has the diagonal $1,\cos\theta,\cos\theta$. The trace is the same in every basis, so $\operatorname{tr}R=1+2\cos\theta$.
+
+\labcode{labs/ch03_axis.m}
+\labout{labs/out/ch03_axis.txt}
+
+Take a cube in your hand and test the axis $(1,1,1)$. If a matrix is too large for \cmd{eig} and you need only $\lambda_1$, use power iteration, the function \cmd{domeig} below. (\cmd{ceil} rounds up.)
+
+\textbf{Now you.} (a)~Do the two turns in the other order. Which axis and angle do you get? (b)~What does \cmd{eig} say about a turn of the plane by $30\dg$, and about the shear \cmd{[1 1; 0 1]}? (c)~Run \cmd{domeig} for the Fibonacci matrix from \cmd{[1; 0]}. Which number should \cmd{rate} be? (d)~Run it for the shear from \cmd{[0; 1]} and for the web of Figure~\ref{fig:m53web}. Explain.
+
+\begin{keepbox}{Power iteration, if one $|\lambda|$ is larger than all others}
+\labcode{labs/domeig.m}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{34mm}L{114mm}@{}}\toprule
+Eigenvalues & solve $\det(A-\lambda I)=0$, then $(A-\lambda I)\vc v=\vc0$; sum $\operatorname{tr}A$, product $\det A$\\
+Complex pair & $a\pm bi$: turn by the angle of $a+bi$, stretch by $|a+bi|$\\
+Diagonalizable & $A=PDP^{-1}$ with $n$ independent eigenvectors; $n$ different $\lambda$ suffice\\
+Powers & $A^n=PD^nP^{-1}$; the largest $|\lambda|$ wins, the error shrinks like $|\lambda_2/\lambda_1|^n$\\
+Markov matrix & columns add to 1; if all entries are positive, one steady state\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Let $A(x,y,z)=(3x+y,\,x+3y,\,2z)$. Which vectors are eigenvectors, and for which eigenvalue? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $(1,1,0)$\item $(1,-1,0)$\item $(1,-1,5)$\item $(1,1,1)$\item $(0,0,0)$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the real eigenvalues and their eigenspaces without a calculation: \begin{mbrow}[itemjoin=\hspace{0.6em}]\item the reflection of the plane in the line $y=2x$\item the projection of space onto the plane $x+y+z=0$\item the turn of space by $90\dg$ about the $z$-axis\item the map $\vc x\mapsto-3\vc x$ of space\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the eigenvalues and eigenvectors: \begin{mbrow}[itemjoin=\hspace{0.9em}]\item $\bigl[\begin{smallmatrix}4&-1\\2&1\end{smallmatrix}\bigr]$\item $\bigl[\begin{smallmatrix}1&3\\3&1\end{smallmatrix}\bigr]$\item $\biggl[\begin{smallmatrix}2&0&0\\5&-1&0\\0&0&-1\end{smallmatrix}\biggr]$\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find a formula for $A^n$ if $A$ is the matrix of Problem~3(a), and use it for $A^5$.\item Let $a_0=a_1=1$ and $a_{n+2}=a_{n+1}+6a_n$. Write this with a matrix and find $a_n$ and $a_{10}$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A $3\times3$ matrix has the trace 1, the determinant $-12$ and the eigenvalue 2. Find the other two. Must it be diagonalizable?
+\end{problem}
+\begin{problem}
+Which are Markov matrices? For those find all steady states. Does every start lead to one? \begin{mbrow}[itemjoin=\hspace{0.9em}]\item $\bigl[\begin{smallmatrix}0.7&0.2\\0.3&0.8\end{smallmatrix}\bigr]$\item $\bigl[\begin{smallmatrix}0.7&0.3\\0.2&0.8\end{smallmatrix}\bigr]$\item $\bigl[\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr]$\item $\bigl[\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\bigr]$\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The sum of two eigenvectors of $A$ is $\vc0$ or an eigenvector.\item $A$ and $A^T$ have the same eigenvalues.\item If all eigenvalues of $A$ are 0, then $A=0$.\item If $A$ is invertible and diagonalizable, so is $A^{-1}$.\item Similar matrices have the same eigenvectors.\item The $P$ in $A=PDP^{-1}$ is determined by $A$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+In a model of a medicine, each hour 20\% of the amount in the blood goes into the tissue and 20\% leaves the body. Of the amount in the tissue, 10\% goes back into the blood and 20\% is broken down. A patient gets 90~mg into the blood. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the matrix, its eigenvalues and eigenvectors.\item Find both amounts after $k$ hours.\item At which full hour does the tissue hold the most?\item Which ratio do the amounts approach?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Continuous time.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $A\vc v_i=\lambda_i\vc v_i$. Show that $\vc x(t)=c_1e^{\lambda_1t}\vc v_1+c_2e^{\lambda_2t}\vc v_2$ solves $\vc x'=A\vc x$.\item At $t=0$ the heating of a house fails. In a model the rooms are $x$ and the attic is $y$ degrees Celsius warmer than the outside, with $x'=-0.3x+0.2y$, $y'=0.2x-0.6y$, $x(0)=20$, $y(0)=0$ and $t$ in hours. Find $x(t)$ and $y(t)$.\item When has $x$ fallen to 5? Which part of the formula do you need for that?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two bike stations: each day the fraction $a$ of the bikes at station 1 ends up at station 2, and the fraction $b$ of those at station 2 ends up at station 1, with $0<a,b<1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the eigenvalues are 1 and $1-a-b$, and find the steady state.\item When do the numbers swing above and below it?\item All 120 bikes are at station 1, and $a=0.3$, $b=0.2$. Where are they after $k$ days?\end{mbrow}
+\end{problem}
+\begin{problem}
+A bank sorts its loans into ``paid on time'' and ``late'' and knows the Markov matrix for \emph{two} months, $M=\bigl[\begin{smallmatrix}0.84&0.48\\0.16&0.52\end{smallmatrix}\bigr]$. Find a Markov matrix $N$ for one month with $N^2=M$. Then find another matrix whose square is $M$. Why can't the bank use it?
+\end{problem}
+\begin{problem}
+Let $R$ have the columns $\frac13(2,2,-1)$, $\frac13(-1,2,2)$, $\frac13(2,-1,2)$. Check that $R^TR=I$. The determinant is 1, so $R$ is a rotation of space. Find its axis and its angle. What is $R^6$?
+\end{problem}
+\begin{problem}
+In the web of Figure~\ref{fig:m53web}: \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the rank of page 4 without solving a system.\item Page 3 adds a link to page 4. Who gains and who loses? Guess, then use \cmd{domeig}.\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $A=\bigl[\begin{smallmatrix}4&1\\2&3\end{smallmatrix}\bigr]$ and $\vc x=(1,0)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Calculate $A^k\vc x$ for $k=1,2,3,4$. Which direction do they approach? Estimate $\lambda_1$.\item By which factor does the error shrink per step?\item How many steps make it 1000 times smaller if $\lambda_2/\lambda_1=0.99$?\end{mbrow}
+\end{problem}
+\begin{problem}
+After a shock, the horizontal displacements $\vc x=(x_1,x_2)$ of the two floors of a house satisfy, in a model, $\vc x''=-A\vc x$ with $A=\bigl[\begin{smallmatrix}500&-200\\-200&200\end{smallmatrix}\bigr]$, in 1/s$^2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Put $\vc x(t)=\cos(\omega t)\,\vc v$ and show that $A\vc v=\omega^2\vc v$.\item Find the two patterns $\vc v$ and their frequencies $\frac\omega{2\pi}$ in Hz. In which one do the floors move against each other?\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $x$ be the number of rabbits above normal, in hundreds, and $y$ that of foxes, in tens. In a model they are $x-0.5y$ and $0.1x+0.8y$ one month later. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the eigenvalues are $0.9\pm0.2i$. How long is one full swing, and by which factor does it shrink?\item Let $\vc u+i\vc w$ (both real) be an eigenvector of a real $A$ for $a-bi$, $b\ne0$. Show that $P$ with the columns $\vc u,\vc w$ gives $P^{-1}AP=\bigl[\begin{smallmatrix}a&-b\\b&a\end{smallmatrix}\bigr]$. Find $\vc u$, $\vc w$ here.\end{mbrow}
+\end{problem}
+\begin{problem}
+The patient of Problem~8 gets no single dose. Instead 12~mg are added to the blood every hour: $\vc x_{k+1}=A\vc x_k+(12,0)$ with $\vc x_0=\vc0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the amounts $\vc x^*$ that stay the same. Show that $\vc x_k-\vc x^*=A^k(\vc x_0-\vc x^*)$, and conclude that $\vc x_k\to\vc x^*$.\item After how many hours does the blood hold at least 95\% of its final amount?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Let $N$ be the $10\times10$ matrix with 2 on the diagonal, 1 directly above it and 0 elsewhere. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What are its eigenvalues and eigenvectors?\item Put $10^{-10}$ into the lower left corner. How far do the eigenvalues from \cmd{eig} move? Explain it with the characteristic polynomial.\item What does rounding to 16 digits do to a multiple eigenvalue?\end{mbrow}
+\end{problem}
+\begin{problem}
+Mina writes: ``Let $\lambda$ be an eigenvalue of $A$ and $\mu$ one of $B$. Then $A\vc x=\lambda\vc x$ and $B\vc x=\mu\vc x$, so $(A+B)\vc x=(\lambda+\mu)\vc x$, and $\lambda+\mu$ is an eigenvalue of $A+B$.'' Find the error, a counterexample and a case where it is true. What always holds for the sum of \emph{all} eigenvalues?
+\end{problem}
+\begin{problem}
+A \emph{link farm}. To lift the rank of a page $T$, somebody makes $m$ new pages. All $n$ pages have links, and nobody else links to $T$ or to the farm. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What is the rank $r_0$ of a page to which no page links?\item Each farm page links only to $T$, and $T$ links to pages elsewhere. Show that $T$ has the rank $(1+dm)\,r_0$.\item Now $T$ links to all farm pages and to nothing else. Find its rank, and compare for $d=0.85$, $m=100$. What could a search engine do?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Two diagonalizable $n\times n$ matrices $A,B$ have a \emph{common} basis of eigenvectors exactly if $AB=BA$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show ``only if''.\item Let $AB=BA$ and $A\vc v=\lambda\vc v$. Write $\vc v=\vc w_1+\dots+\vc w_k$ with eigenvectors $\vc w_i$ of $B$ for different eigenvalues $\mu_i$. Show that $A\vc w_i=\lambda\vc w_i$ for each $i$, and finish the proof.\item Find all matrices that commute with $\bigl[\begin{smallmatrix}1&3\\3&1\end{smallmatrix}\bigr]$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Coloring a ring.) $n\ge3$ beads in a ring get $q\ge2$ possible colors, and neighbors must differ. Let $K$ be the $q\times q$ matrix with 0 on the diagonal and 1 elsewhere. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the entry of $K^n$ in row $i$ and column $j$ counts the lists of colors $c_0,c_1,\dots,c_n$ with $c_0=j$, $c_n=i$ in which neighbors differ. So there are $\operatorname{tr}K^n$ colorings.\item Find the eigenvalues of $K$, and show that this number is $(q-1)^n+(-1)^n(q-1)$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A random walk.) At each step a piece on a graph moves along one of the edges at its vertex, all equally likely. Vertex $i$ has the degree $g_i\ge1$, and $g$ is the sum of all $g_i$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $s_i=\frac{g_i}g$ is a steady state.\item A knight walks at random on an empty chessboard. Find $s_i$ for a corner and for a square in the middle.\item Show that $-1$ is an eigenvalue here, and that the probabilities don't settle if it starts in a corner.\item Now it rests with the probability $\frac12$ in each step. Show that all eigenvalues except 1 have $|\lambda|<1$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How \cmd{roots} works.) For $q(x)=x^n+c_{n-1}x^{n-1}+\dots+c_1x+c_0$ let $C$ be the $n\times n$ matrix with 1 directly above the diagonal, the last row $(-c_0,-c_1,\dots,-c_{n-1})$ and 0 elsewhere. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $C(1,r,\dots,r^{n-1})=r\,(1,r,\dots,r^{n-1})-q(r)\,\vc e_n$ for every number $r$.\item Show that the eigenvalues of $C$ are exactly the roots of $q$, each with only one line of eigenvectors. When is $C$ diagonalizable?\item Find the roots of $x^3-6x-2$ with \cmd{eig}.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Every rotation has an axis.) Let $R$ be a real $3\times3$ matrix with $R^TR=I$ and $\det R=1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\det(R-I)=\det(I-R)$, and conclude that $R\vc x=\vc x$ for some $\vc x\ne\vc0$.\item Show that the product of two such matrices is one too. What do a hundred turns of a ball amount to?\item A ball turns by $90\dg$ about the $x$-axis, then by $\alpha$ about the $z$-axis. Show that this is one turn by $\theta$ with $\cos\theta=\frac{\cos\alpha-1}2$. How small and how large can $\theta$ be?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

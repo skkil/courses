@@ -1,0 +1,96 @@
+\chapter*{Project: Shrink a Photo,\\Rank a Web}
+\addcontentsline{toc}{chapter}{Project: Shrink a Photo, Rank a Web}
+\markboth{Project: shrink a photo, rank a web}{}
+
+\begingroup\renewcommand{\Needspace}[1]{\par\penalty-50}\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}
+
+\textbf{What you will make.} Two tools, each explained by the matrix behind it. The first compresses a photo. It has a dial for the quality, and it predicts the storage and the error of each setting. The second puts the pages of a small web in order of importance, using nothing but their links, and it reports how fast the ranking settles.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,pg/.style={circle,draw=mbblue,line width=0.9pt,fill=mbtint,inner sep=0pt},lk/.style={-{Latex[length=1.8mm]},mbblue!75,line width=0.6pt}]
+\node[pg,minimum size=14mm](h)at(0,0){Home};
+\node[pg,minimum size=7.4mm](n)at(2.0,1.5){};\node[anchor=south]at(2.0,1.88){News};
+\node[pg,minimum size=11.2mm](c)at(-2.2,1.5){};\node[anchor=south]at(-2.2,2.06){Courses};
+\node[pg,minimum size=10.4mm](t)at(-2.9,-0.6){};\node[anchor=north]at(-2.9,-1.12){Teachers};
+\node[pg,minimum size=7.4mm](l)at(0,2.3){};\node[anchor=south]at(0,2.68){Library};
+\node[pg,minimum size=10.5mm](s)at(3.0,0){};\node[anchor=south west,inner sep=1pt]at(3.45,0.4){Sports};
+\node[pg,minimum size=6.7mm](b)at(2.0,-1.8){};\node[anchor=north]at(2.0,-2.14){Club};
+\node[pg,minimum size=8mm](y)at(4.1,-1.7){};\node[anchor=north]at(4.1,-2.1){Trophies};
+\node[pg,minimum size=3.7mm](o)at(-0.4,-1.9){};\node[anchor=north]at(-0.4,-2.08){Old site};
+\node[pg,minimum size=4.4mm](m)at(-1.9,-2.1){};\node[anchor=north]at(-1.9,-2.32){Map};
+\foreach\x/\y in{h/n,n/h,h/c,c/h,h/t,t/h,h/l,l/h,c/t,t/c,s/b,b/s,s/y,y/s}{\draw[lk](\x)to[bend left=9](\y);}
+\foreach\x/\y in{n/s,l/c,s/h,b/y,o/h,o/m}{\draw[lk](\x)--(\y);}
+\begin{semilogyaxis}[at={(6.6cm,-2.1cm)},anchor=south west,width=6.9cm,height=5.4cm,axis lines=left,xmin=0,xmax=60,ymin=1e-10,ymax=3,yminorticks=false,grid=major,grid style={mbgrid},xtick={0,10,...,50},ytick={1e-9,1e-6,1e-3,1},ticklabel style={font=\scriptsize},xlabel={$k$},every axis x label/.style={at={(1,0)},anchor=south east,yshift=1pt,font=\small}]
+\addplot[only marks,mark=*,mark size=1.1pt,mbblue]coordinates{(1,0.575)(2,0.277)(3,0.142)(4,0.0632)(5,0.0281)(6,0.0162)(7,0.00644)(8,0.00478)(9,0.00325)(10,0.00211)(12,0.00098)(14,0.000459)(16,0.000214)(18,9.93e-05)(20,4.59e-05)(22,2.12e-05)(24,9.79e-06)(26,4.53e-06)(28,2.09e-06)(30,9.67e-07)(32,4.47e-07)(34,2.07e-07)(36,9.55e-08)(38,4.41e-08)(40,2.04e-08)(42,9.43e-09)(44,4.36e-09)(46,2.01e-09)(48,9.31e-10)(50,4.3e-10)(52,1.99e-10)};
+\addplot[helper,domain=0:55,samples=2]{0.85^x};
+\node[font=\small,anchor=south west]at(axis cs:28,0.012){$0.85^k$};\node[font=\small,anchor=west]at(axis cs:2,2e-8){change in step $k$};
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption*{Our web of ten pages, with areas in proportion to the ranks, and how fast the ranking settles. Home has six links to it, and nobody links to the old site.}
+\end{figure}
+
+\textbf{Tools.} MATLAB or Octave, and a photo of your own. \textbf{Chapters used.} 3 (Markov matrices) and 5 (SVD). \textbf{Time.} About six hours: one and a half for Steps 1 and 2, two and a half for Steps 3 to 5, and two for Step 6.
+
+\section*{Step 1: a dial for the quality}
+
+\cmd{lowrank} from the lab of Chapter~5 finds the smallest $k$ within a tolerance. Turn it into a dial: with the quality $q$ the relative error may be at most $(100-q)\%$. The function returns the compressed photo, $k$, the share of the numbers that you store, and the error. This error comes from the dropped singular values alone, before anybody looks at the new picture.
+\labcode{project/shrink.m}
+Read your photo as in that lab, with \cmd{photo = mean(double(imread('photo.jpg')), 3)}. If it has more than a million dots, take every fourth one, \cmd{photo(1:4:end, 1:4:end)}, or \cmd{svd} will need minutes. Look at the result for $q=80$, 90, 95 and 98 with \cmd{imagesc(B, [0 255])}, \cmd{colormap(gray)} and \cmd{axis image}. Which quality is good enough for a small picture in a message?
+
+\section*{Step 2: test it on three sizes}
+
+Write \cmd{check\_shrink.m}. Take every dot, every second dot and every fourth dot of your photo, in both directions. For each of the three sizes and four qualities, print $k$, the storage, the error that was predicted, and how far it is from the measured one,
+\begin{code}
+measured = norm(A - B, 'fro')/norm(A, 'fro');
+\end{code}
+The two numbers come by different routes: one from the singular values, the other from every single dot. If they agree to ten decimals, both are probably right.
+
+\section*{Step 3: a web as a matrix}
+
+Invent a web of ten pages, or write down ten real pages and the links between them. Include a page to which nobody links and a page without links of its own. Store the web as two lists: link $j$ goes from page \cmd{from(j)} to page \cmd{to(j)}. As in Section~3.5, column $p$ of the matrix $S$ belongs to the links on page $p$, and each column adds to 1. A page without links gets a column of equal numbers.
+\labcode{project/linkmatrix.m}
+
+\section*{Step 4: rank by repeated multiplication}
+
+With the probability $d=0.85$ the reader follows a link, and otherwise jumps to any page. So one step takes the ranks $\vc r$ to
+\[G\vc r=d\,S\vc r+\frac{1-d}n(1,1,\dots,1),\]
+because the entries of $\vc r$ add to 1. You needn't build $G$. That matters for a real web, where $S$ has a few links in each column and $G$ has no zeros at all.
+
+When can you stop? Let $\vc r^*$ be the true ranking, and measure distances by $\|\vc z\|_1=|z_1|+\dots+|z_n|$. By Section~3.5 every step shrinks the distance from it to at most $d$ times its size. So the ranks $\vc r$ before a step and $\vc r'=G\vc r$ after it satisfy
+\[\|\vc r'-\vc r^*\|_1\le d\,\|\vc r-\vc r^*\|_1\le d\,\|\vc r-\vc r'\|_1+d\,\|\vc r'-\vc r^*\|_1,\qquad\text{so}\quad\|\vc r'-\vc r^*\|_1\le\frac d{1-d}\,\|\vc r'-\vc r\|_1.\]
+The change in the last step bounds the error that is left, and you don't need to know $\vc r^*$. The function stops when this bound is at most \cmd{tol}.
+\labcode{project/rankpages.m}
+
+\section*{Step 5: test the ranking, then break it}
+
+Write \cmd{check\_rank.m} with \cmd{tol = 1e-9}. It should print four things:
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item the ranks of the four pages in Section~3.5, with the links \cmd{from = [1 1 2 3 4]} and \cmd{to = [2 3 3 1 3]}, which must be 0.373, 0.196, 0.394 and 0.038;
+\item for your ten pages, the sum of the ranks;
+\item the largest difference from the eigenvector of $G$ for the eigenvalue 1, which you get from \cmd{eig} and scale to the sum 1;
+\item the number of steps, the last quotient of two neighboring changes, and the second largest $|\lambda|$ of $G$. These last two should nearly agree if only one eigenvalue has this size.
+\end{enumerate}
+Now make these mistakes on purpose, one at a time. In \cmd{linkmatrix} write \cmd{S(from(j), to(j)) = 1}. Then leave out the case of a page without links, so that its column stays 0. In \cmd{lowrank} return \cmd{rest(k)} in place of \cmd{rest(k+1)}. Which tests notice which mistake?
+
+\textbf{Done when} all twelve errors in Step~2 are predicted within $10^{-10}$, and your ranking matches \cmd{eig} within $10^{-8}$.
+
+\section*{Step 6: explain it}
+
+Write two pages with your pictures and tables, and with your answers to these questions.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Draw the error against the storage for $k=1,2,4,8,\dots$ Where does the curve become flat, and what do you see in the picture there?
+\item A dot of a gray photo needs one byte, and a singular value or an entry of a singular vector needs four in single precision. Below which share of the numbers does your compression save \emph{bytes}?
+\item Which page has a high rank with few links to it, or a low rank with many? Follow the links back and explain it.
+\item Try $d=0.5$, 0.95 and 0.99. How do the ranking and the number of steps change?
+\item Try to cheat. Add five new pages that link only to one weak page of yours. How far does it climb? What limits it?
+\end{enumerate}
+
+\section*{Going further}
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Color.} A color photo has three layers $R,G,B$. Compress $\frac{R+G+B}3$, $R-G$ and $B-G$ in their place, each with its own quality, and calculate $R,G,B$ back. Compare with three equal qualities at the same storage. Which of the three new layers can you compress hardest, and why does the eye forgive it?
+\item \textbf{Blocks.} Cut a gray photo into blocks of $8\times8$ dots, write each block as a row of 64 numbers, and use \cmd{svd} on this long table. The first columns of its $V$ are the best patterns for your photo. Draw them.
+\end{itemize}
+
+Our files are in the folder \cmd{project}. Look at them when your own two tables are done.
+\endgroup
