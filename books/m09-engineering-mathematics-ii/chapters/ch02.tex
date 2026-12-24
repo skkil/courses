@@ -1,0 +1,368 @@
+\chapter{Curved Coordinates and Special Functions}
+\chaptermark{Curved coordinates and special functions}
+
+\begin{opening}
+Why has a round drum no clear pitch? And why does a piece of chalk break along a slanted line when you twist it?
+\end{opening}
+
+\bigpicture
+
+A drum skin, 30~cm wide, on which waves run with 100~m/s, has the lowest frequency 255~Hz. The next ones are 1.593, 2.136, 2.295, 2.653 times as high. On a string they would be 2, 3, 4 and 5 times as high, and the ear would join them to one note. The round rim asks for round coordinates. In them the modes are Bessel functions, and in a ball Legendre polynomials.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.87]
+\tikzset{up/.style={fill=mbmid!75}}
+\foreach\X/\l in{0/{$(0,1)$\\1},2.45/{$(1,1)$\\1.593},4.9/{$(2,1)$\\2.136},7.35/{$(0,2)$\\2.295},9.8/{$(3,1)$\\2.653},12.25/{$(1,2)$\\2.917}}
+ \node[anchor=north,align=center,font=\small]at(\X,-1.08){\l};
+\fill[up](0,0)circle(1);
+\begin{scope}[xshift=2.45cm]\fill[up](90:1)arc(90:-90:1)--cycle;\draw[main,thin](0,-1)--(0,1);\end{scope}
+\begin{scope}[xshift=4.9cm]\foreach\a in{0,180}\fill[up](0,0)--(\a-45:1)arc(\a-45:\a+45:1)--cycle;\draw[main,thin](45:1)--(225:1)(135:1)--(-45:1);\end{scope}
+\begin{scope}[xshift=7.35cm]\fill[up](0,0)circle(0.4357);\draw[main,thin](0,0)circle(0.4357);\end{scope}
+\begin{scope}[xshift=9.8cm]\foreach\a in{0,120,240}{\fill[up](0,0)--(\a-30:1)arc(\a-30:\a+30:1)--cycle;\draw[main,thin](\a+30:1)--(\a+210:1);}\end{scope}
+\begin{scope}[xshift=12.25cm]\fill[up](90:0.546)arc(90:-90:0.546)--cycle;\fill[up](90:1)arc(90:270:1)--(270:0.546)arc(270:90:0.546)--cycle;\draw[main,thin](0,-1)--(0,1)(0,0)circle(0.546);\end{scope}
+\foreach\X in{0,2.45,4.9,7.35,9.8,12.25}\draw[main](\X,0)circle(1);
+\end{tikzpicture}
+\caption{Six modes, with their frequencies divided by the lowest. Blue is up while white is down. $(m,n)$ counts the diameters and the circles at rest, the rim included.}\label{fig:m92modes}\vspace{-2mm}
+\end{figure}
+
+Along the twisted chalk and across it there are only sliding forces. Turn your axes by $45\dg$, and the same state is a pull in one direction and a push in the other. The chalk breaks across the pull. Such a stress, whose numbers follow a turn of the axes in a fixed way, is a \emph{tensor}. All through the chapter you choose axes that fit, and ask how the formulas change.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{5.5mm plus 2mm}{2mm}\tcbset{mbframe/.append style={before skip=3.2mm,after skip=3.2mm,top=2.2mm,bottom=2.2mm}}
+\section{Scale factors}
+
+\keyidea{A step $dq$ of a coordinate moves the point by the length $h\,dq$. These factors $h$ are all you need for grad, div, curl and the Laplacian.}
+
+Let $\vc r(q_1,q_2,q_3)$ be the point with the coordinates $q_1,q_2,q_3$. Its \term[scale factor]{scale factors} are $h_j=\bigl|\frac{\partial\vc r}{\partial q_j}\bigr|$, and its unit vectors $\vc e_j=\frac1{h_j}\frac{\partial\vc r}{\partial q_j}$. The coordinates are \term[orthogonal coordinates]{orthogonal} if the three $\vc e_j$ are perpendicular to each other at every point. (Number them so that $\vc e_1\times\vc e_2=\vc e_3$.) A small cell is then nearly a box with the edges $h_j\,dq_j$, so $dV=h_1h_2h_3\,dq_1dq_2dq_3$. From Volume~M6, Chapter~3 you know $(r,\theta,z)$ with the factors $1,r,1$, and $(\rho,\varphi,\theta)$ with $1,\rho,\rho\sin\varphi$, where $\varphi$ is measured from the $z$-axis and $\theta$ around it.
+
+\begin{theorem}{Grad, div, curl and Laplacian}\label{thm:m92ops}\index{gradient!in orthogonal coordinates}\index{divergence!in orthogonal coordinates}\index{curl!in orthogonal coordinates}\index{Laplacian!in orthogonal coordinates}
+Let the $h_j>0$ be continuously differentiable, $\partial_j=\frac\partial{\partial q_j}$ and $\vc F=F_1\vc e_1+F_2\vc e_2+F_3\vc e_3$. For $f$ and $\vc F$ with continuous derivatives (of order 2 for $\Delta f$)
+\begin{align*}
+\nabla f&=\sum_j\frac{\partial_jf}{h_j}\,\vc e_j,&\operatorname{div}\vc F&=\frac{\partial_1(h_2h_3F_1)+\partial_2(h_3h_1F_2)+\partial_3(h_1h_2F_3)}{h_1h_2h_3},\\
+(\operatorname{curl}\vc F)_3&=\frac{\partial_1(h_2F_2)-\partial_2(h_1F_1)}{h_1h_2},&\Delta f&=\frac1{h_1h_2h_3}\sum_j\partial_j\Bigl(\frac{h_1h_2h_3}{h_j^2}\,\partial_jf\Bigr).
+\end{align*}
+For the other two components of the curl go around $1\to2\to3\to1$.
+\end{theorem}
+\begin{proof}
+\emph{Gradient}: a component is the change per \emph{length}. \emph{Divergence}: it is the flux out of a small cell per volume (Volume~M6, Chapter~4). Through the faces $q_1=\text{const}$ flows $F_1\cdot h_2h_3\,dq_2dq_3$. To the opposite face this grows by $\partial_1(h_2h_3F_1)\,dq_1dq_2dq_3$. Add the other two pairs and divide by the volume. \emph{Curl}: the circulation around a small face with the edges $h_1dq_1$, $h_2dq_2$ is $\bigl(\partial_1(h_2F_2)-\partial_2(h_1F_1)\bigr)dq_1dq_2$. Divide by its area. \emph{Laplacian}: $\operatorname{div}$ of $F_j=\frac{\partial_jf}{h_j}$.
+\end{proof}
+
+\begin{keepbox}{The operations in round coordinates}
+{\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{3pt}\small
+\begin{tabular}{@{}lll@{}}
+& cylindrical $(r,\theta,z)$ & spherical $(\rho,\varphi,\theta)$\\
+$\nabla f$ & $f_r,\ \frac1rf_\theta,\ f_z$ & $f_\rho,\ \frac1\rho f_\varphi,\ \frac1{\rho\sin\varphi}f_\theta$\\
+$\operatorname{div}\vc F$ & $\frac1r\partial_r(rF_r)+\frac1r\partial_\theta F_\theta+\partial_zF_z$ & $\frac1{\rho^2}\partial_\rho(\rho^2F_\rho)+\frac{\partial_\varphi(\sin\varphi\,F_\varphi)+\partial_\theta F_\theta}{\rho\sin\varphi}$\\
+$\Delta f$ & $f_{rr}+\frac1rf_r+\frac1{r^2}f_{\theta\theta}+f_{zz}$ & $\frac1\rho(\rho f)_{\rho\rho}+\frac1{\rho^2\sin\varphi}\partial_\varphi(\sin\varphi\,f_\varphi)+\frac1{\rho^2\sin^2\varphi}f_{\theta\theta}$\\
+$\operatorname{curl}\vc F$ & \multicolumn{2}{@{\hspace{3pt}}l@{}}{cyl.\ $\frac1r\partial_\theta F_z-\partial_zF_\theta,\ \ \partial_zF_r-\partial_rF_z,\ \ \frac1r(\partial_r(rF_\theta)-\partial_\theta F_r)$}\\
+& \multicolumn{2}{@{\hspace{3pt}}l@{}}{sph.\ $\frac{\partial_\varphi(\sin\varphi\,F_\theta)-\partial_\theta F_\varphi}{\rho\sin\varphi},\ \ \frac1\rho\bigl(\frac{\partial_\theta F_\rho}{\sin\varphi}-\partial_\rho(\rho F_\theta)\bigr),\ \ \frac1\rho(\partial_\rho(\rho F_\varphi)-\partial_\varphi F_\rho)$}
+\end{tabular}}
+\end{keepbox}
+
+The factor $r$ under $\partial_r$ is there because the outer face of a cell is larger than the inner one. So the field $\vc e_r$, with the constant components $(1,0,0)$, has the divergence $\frac1r$ and not 0: its arrows spread out. On the $z$-axis an $h$ is 0, and you must go back to $x,y,z$. (\cmd{coordcheck} in the folder \cmd{labs} tests $\Delta f$ for any $f$.)
+
+\quickq{(a) A disc turns with the angular velocity $\omega$, so $\vc F=\omega r\,\vc e_\theta$. Find div and curl. (b)~Show that $\frac1\rho$ is harmonic for $\rho>0$. Is $\frac1r$?}
+
+\mbneed{10\baselineskip}
+\section{The drum}
+
+\keyidea{On a disc, a mode is $\cos m\theta$ around the circle and $J_m$ along the radius. The rim picks out the zeros of $J_m$, and they are not evenly spaced.}
+
+A skin that is stretched over a hoop of the radius $R$ satisfies $u_{tt}=c^2\Delta u$ and $u=0$ at $r=R$. As in Chapter~1, $u=V(r,\theta)\,G(t)$ gives $-\Delta V=\lambda V$ and $G''=-c^2\lambda G$. Now separate once more, $V=F(r)\cos m\theta$ (or $\sin m\theta$), with a whole number $m\ge0$, because $V$ must repeat after a turn:
+\[F''+\frac1r\,F'+\Bigl(\lambda-\frac{m^2}{r^2}\Bigr)F=0.\]
+Here $\lambda>0$, because $\iint|\nabla V|^2dA=\lambda\iint V^2dA$ by parts. In $x=\sqrt\lambda\,r$ this is Bessel's equation $x^2F''+xF'+(x^2-m^2)F=0$. One solution is the \term[Bessel function]{Bessel function} $J_m$ of Volume~M8, Chapter~5. A second one, $Y_m$, tends to $-\infty$ for $x\to0$ and is used only for rings. So $F=J_m(\sqrt\lambda\,r)$, and the rim needs $J_m(\sqrt\lambda\,R)=0$. Let $j_{m,n}$ be the $n$-th positive zero of $J_m$.
+
+\begin{minipage}[c]{88mm}
+\begin{theorem}{Modes of a disc}\label{thm:m92disc}\index{drum}\index{mode!of a disc}
+The products $F(r)\,\Theta(\theta)\ne0$ with $-\Delta V=\lambda V$ in the disc and $V=0$ on the rim are, up to turning and a factor,
+\[V=J_m\Bigl(j_{m,n}\frac rR\Bigr)\cos m\theta,\qquad\lambda=\Bigl(\frac{j_{m,n}}R\Bigr)^2.\]
+The drum has the frequencies $f_{m,n}=\frac{c\,j_{m,n}}{2\pi R}$.
+\end{theorem}
+\end{minipage}\hfill\begin{minipage}[c]{62mm}\centering\small\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3.5pt}\index{Bessel function!zeros}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$j_{m,n}$ & $m=0$ & 1 & 2 & 3\\\midrule
+$n=1$ & 2.4048 & 3.8317 & 5.1356 & 6.3802\\
+$n=2$ & 5.5201 & 7.0156 & 8.4172 & 9.7610\\
+$n=3$ & 8.6537 & 10.1735 & 11.6198 & 13.0152\\\bottomrule
+\end{tabular}
+\end{minipage}
+
+Divided by 2.4048 these are the numbers in Figure~\ref{fig:m92modes}. A few rules help you to calculate:
+
+\begin{theorem}{Working with $J_m$}\label{thm:m92bes}\index{Bessel function!recurrences}\index{Bessel function!integral}
+\begin{parts}
+\item $(x^mJ_m)'=x^mJ_{m-1}$ for $m\ge1$ and $(x^{-m}J_m)'=-x^{-m}J_{m+1}$ for $m\ge0$. So $J_0'=-J_1$.
+\item $J_{m-1}+J_{m+1}=\frac{2m}xJ_m$ and $J_{m-1}-J_{m+1}=2J_m'$ for $m\ge1$.
+\item $J_m(x)$ is the Fourier coefficient $c_m$ of $e^{ix\sin t}$, so $J_m(x)=\frac1\pi\int_0^\pi\cos(mt-x\sin t)\,dt$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) Differentiate $J_m=\sum_{k\ge0}\frac{(-1)^k}{k!\,(k+m)!}\left(\frac x2\right)^{2k+m}$, times $x^{\pm m}$, term by term. (b) Work out the products in (a), then add and subtract. (c) With $z=e^{it}$, $e^{ix\sin t}=e^{xz/2}\,e^{-x/(2z)}$. In the product of the two series $z^m$ has the coefficient $\sum_k\frac{(x/2)^{k+m}}{(k+m)!}\cdot\frac{(-x/2)^k}{k!}=J_m(x)$. The integral over $[-\pi,\pi]$ gives the formula, since the sine part is odd.
+\end{proof}
+
+For large $x$, $J_m(x)\approx\sqrt{\frac2{\pi x}}\cos\left(x-\frac{m\pi}2-\frac\pi4\right)$ (not proved here, see Volume~M30, Chapters 3 and~4). So the zeros are nearly $\pi$ apart far out, but they aren't multiples of the first one. That is why a drum has no clear pitch.
+
+\quickq{(a) Find $\int xJ_0(x)\,dx$ and $J_0''(0)$. (b) How must you change the tension to raise all notes of a drum by a fifth, a factor $1.5$?}
+
+\section{Any start on a disc}
+
+\keyidea{Modes with the same $m$ are orthogonal with the weight $r$, because a ring has the area $2\pi r\,dr$. So each coefficient is one integral.}
+
+\begin{theorem}{Fourier-Bessel series}\label{thm:m92fb}\index{Fourier-Bessel series}
+Let $\alpha,\beta$ be two different positive zeros of $J_m$. Then
+\[\int_0^1xJ_m(\alpha x)J_m(\beta x)\,dx=0,\qquad\int_0^1xJ_m(\alpha x)^2dx=\tfrac12J_{m+1}(\alpha)^2.\]
+If $f$ is piecewise smooth on $[0,R]$, then for $0<r<R$, wherever $f$ is continuous, with $j_n=j_{0,n}$,
+\[f(r)=\sum_{n=1}^\infty b_nJ_0\Bigl(j_n\frac rR\Bigr),\qquad b_n=\frac2{R^2J_1(j_n)^2}\int_0^Rf(r)\,J_0\Bigl(j_n\frac rR\Bigr)r\,dr.\]
+\end{theorem}
+\begin{proof}
+$F=J_m(\alpha x)$ satisfies $x(xF')'=(m^2-\alpha^2x^2)F$. The proof of orthogonality in Volume~M8, Chapter~5 works with $p=w=x$ and $\lambda=\alpha^2$, because the terms with $m^2$ cancel. For the norm multiply by $2F'$: $\bigl((xF')^2\bigr)'=(m^2-\alpha^2x^2)(F^2)'$. Integrate from 0 to 1, the right side by parts. Since $F(1)=0$ and $mF(0)=0$, only $F'(1)^2=2\alpha^2\int_0^1xF^2dx$ is left, and $F'(1)=\alpha J_m'(\alpha)=-\alpha J_{m+1}(\alpha)$ by Theorem~\ref{thm:m92bes}(a). The formula for $b_n$ follows. That the series gives $f$ isn't proved here (Volume~M22, Chapter~6).
+\end{proof}
+
+A start that depends on $\theta$ too is first a Fourier series in $\theta$, and then each coefficient a series in $J_m$.
+
+\begin{example}{A round bar}\label{ex:m92bar}\index{cooling!of a cylinder}
+A long steel bar, 100~mm thick and round, is quenched like the slab of Chapter~1 (excess 870 at the start, surface at 0). Now $u=\sum b_nJ_0(j_n\frac rR)\,e^{-aj_n^2t/R^2}$. With $\int_0^1xJ_0(\alpha x)dx=\frac{J_1(\alpha)}\alpha$ the constant start has $b_n=870\cdot\frac2{j_nJ_1(j_n)}=870\cdot(1.602,\,-1.065,\,0.851,\dots)$. In the center $J_0=1$, and the first term alone gives $70=1{,}394\,e^{-5.783\,at/R^2}$, so $\frac{at}{R^2}=0.517$ and $t=108$~s. The slab took 233~s.
+\end{example}
+
+\quickq{A skin is pressed into the shape $u=J_0(j_1r)+\frac15J_0(j_3r)$ with $R=1$ and let go. Find $u(r,t)$. What does the center do, compared with a string?}
+
+\section{Balls and Legendre polynomials}
+
+\keyidea{Around an axis, steady temperatures and voltages are sums of $\rho^nP_n(\cos\varphi)$ inside a ball and of $\rho^{-n-1}P_n(\cos\varphi)$ outside.}
+
+Let $u=F(\rho)\,G(\varphi)$ be harmonic and put $s=\cos\varphi$, so $\partial_\varphi=-\sin\varphi\,\partial_s$. The Laplacian separates into
+\[(\rho^2F')'=\lambda F,\qquad\bigl((1-s^2)\,G_s\bigr)_s+\lambda G=0.\]
+The second one is Legendre's equation. By Volume~M8, Chapter~5 it has a solution that is finite at both poles $s=\pm1$ only for $\lambda=n(n+1)$, the \term{Legendre polynomial} $P_n(s)$: $1$, $s$, $\frac12(3s^2-1)$, $\frac12(5s^3-3s)$, $\dots$ Then $F=\rho^n$ or $\rho^{-n-1}$.
+
+\begin{theorem}{Legendre polynomials}\label{thm:m92leg}\index{Rodrigues' formula}\index{generating function!of the Legendre polynomials}
+\begin{parts}
+\item (Rodrigues) $\ \displaystyle P_n(s)=\frac1{2^nn!}\,\frac{d^n}{ds^n}(s^2-1)^n$ for $n=0,1,2,\dots$
+\item $\ \displaystyle\int_{-1}^1P_mP_n\,ds=0$ for $m\ne n$, $\quad\displaystyle\int_{-1}^1P_n^2\,ds=\frac2{2n+1}$.
+\item $\ \displaystyle\frac1{\sqrt{1-2st+t^2}}=\sum_{n=0}^\infty P_n(s)\,t^n$ for $|s|\le1$, $|t|<1$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) $v=(s^2-1)^n$ satisfies $(s^2-1)v'=2nsv$. Differentiate this $n+1$ times. For $w=v^{(n)}$ it becomes $(1-s^2)w''-2sw'+n(n+1)w=0$, Legendre's equation. At $s=1$ only the term survives in which all $n$ derivatives hit $(s-1)^n$: $w(1)=n!\,2^n$. So $\frac w{2^nn!}$ is the polynomial solution with the value 1 at 1.
+
+(b) Orthogonality is in Volume~M8, Chapter~5. For the norm put in (a) and integrate by parts $n$ times: $\int P_n^2ds=\frac{(2n)!}{(2^nn!)^2}\int_{-1}^1(1-s^2)^nds=\frac2{2n+1}$.
+
+(c) The left side is 1 over the distance between the point $(0,0,1)$ and the point with $\rho=t$ and $\cos\varphi=s$. It is harmonic for $\rho<1$, so it is a sum $\sum A_nt^nP_n(s)$. On the axis, $s=1$, it is $\frac1{1-t}=\sum t^n$. So all $A_n=1$.
+\end{proof}
+
+(That every axial harmonic function in a ball is such a sum isn't proved here, see Volume~M22, Chapter~7, also for functions without symmetry around the axis.) So if the surface $\rho=R$ has the temperature $f(\cos\varphi)$, the inside has
+\begin{equation}\label{eq:m92ball}
+u=\sum_{n=0}^\infty A_n\left(\frac\rho R\right)^nP_n(\cos\varphi),\qquad A_n=\frac{2n+1}2\int_{-1}^1f(s)\,P_n(s)\,ds,
+\end{equation}
+and outside, with $u\to0$ far away, $\left(\frac R\rho\right)^{n+1}$ takes the place of $\left(\frac\rho R\right)^n$.
+
+\begin{example}{A metal ball in an electric field}\label{ex:m92field}\index{electric field!around a sphere}
+Far away the voltage is $-Ez=-E\rho\cos\varphi$, the field $E$ along $z$. A grounded metal ball of radius $R$ holds $u=0$ on its surface. Only $P_1$ occurs: $u=\left(-E\rho+\frac B{\rho^2}\right)\cos\varphi$, and $u=0$ at $R$ gives $B=ER^3$. The field at the surface is $-u_\rho=E\left(1+\frac{2R^3}{\rho^3}\right)\cos\varphi=3E\cos\varphi$. At the poles it is three times as strong as without the ball, whatever its size. Sparks start there.
+\end{example}
+
+A \emph{ball that cools} evenly around its center is even easier. $\Delta u=\frac1\rho(\rho u)_{\rho\rho}$, so $v=\rho u$ satisfies $v_t=a\,v_{\rho\rho}$ with $v=0$ at 0 and $R$: the rod of Chapter~1. For a constant start $u_0$ the center has $2u_0\bigl(e^{-\pi^2\tau}-e^{-4\pi^2\tau}+\cdots\bigr)$ with $\tau=\frac{at}{R^2}$. A steel ball 100~mm thick needs 68~s for our quench, after 233 for the slab and 108 for the bar.
+
+\quickq{The surface of a ball with $R=1$ has the temperature $6\cos^2\varphi$. Find $u$ inside. How warm is the center?}
+
+\section{Indices}
+
+\keyidea{Write vectors by their components, and sum over every index that appears twice. Two symbols, $\delta_{ij}$ and $\epsilon_{ijk}$, turn vector identities into short calculations.}
+
+From here on the axes are straight, perpendicular and numbered 1, 2, 3. In a product, an index that appears twice is summed from 1 to 3 without a sign $\sum$ (the \term{summation convention}). So $a_ib_i=\vc a\cdot\vc b$, and $c_i=T_{ij}b_j$ is $\vc c=T\vc b$, for each $i$. No index may appear three times. Let
+\[\delta_{ij}=\begin{cases}1&i=j\\0&i\ne j\end{cases}\qquad\epsilon_{ijk}=\begin{cases}\phantom{-}1&ijk=123,231,312\\-1&ijk=132,213,321\\\phantom{-}0&\text{if two indices are equal.}\end{cases}\]
+$\delta_{ij}$ replaces an index: $\delta_{ij}b_j=b_i$. With the \term{permutation symbol} $\epsilon_{ijk}$, and $\partial_i=\frac\partial{\partial x_i}$,
+\[(\vc a\times\vc b)_i=\epsilon_{ijk}a_jb_k,\qquad\operatorname{div}\vc F=\partial_iF_i,\qquad(\operatorname{curl}\vc F)_i=\epsilon_{ijk}\partial_jF_k,\qquad\Delta f=\partial_i\partial_if.\]
+
+\begin{theorem}{The product of two epsilons}\label{thm:m92eps}\index{epsilon-delta identity}
+$\epsilon_{ijk}\,\epsilon_{ilm}=\delta_{jl}\delta_{km}-\delta_{jm}\delta_{kl}$.
+\end{theorem}
+\begin{proof}
+For $j=k$ or $l=m$ both sides are 0. Let $j\ne k$ and $l\ne m$. In the sum only the $i$ counts that is neither $j$ nor $k$, and $\epsilon_{ilm}\ne0$ needs $\{l,m\}=\{j,k\}$. For $l=j$, $m=k$ the product is $(\pm1)^2=1$. For $l=k$, $m=j$ two indices are exchanged, and it is $-1$. The right side has the same values.
+\end{proof}
+
+\begin{example}{Why there are electromagnetic waves}\label{ex:m92curl}\index{electromagnetic wave}
+$(\operatorname{curl}\operatorname{curl}\vc F)_i=\epsilon_{ijk}\partial_j(\epsilon_{klm}\partial_lF_m)$, and $\epsilon_{ijk}=\epsilon_{kij}$. By the theorem it is $(\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl})\,\partial_j\partial_lF_m=\partial_i\partial_jF_j-\partial_j\partial_jF_i$. So $\operatorname{curl}\operatorname{curl}\vc F=\nabla(\operatorname{div}\vc F)-\Delta\vc F$.
+
+Electric and magnetic fields in empty space satisfy $\operatorname{div}\vc E=0$, $\operatorname{curl}\vc E=-\vc B_t$ and $\operatorname{curl}\vc B=\frac1{c^2}\vc E_t$. The curl of the second one says $\Delta\vc E=\frac1{c^2}\vc E_{tt}$: waves with the speed $c$.
+\end{example}
+
+\quickq{Simplify (a)~$\delta_{ii}$, (b)~$\epsilon_{ijk}\epsilon_{ijk}$, (c)~$S_{ij}A_{ij}$ if $S_{ij}=S_{ji}$, $A_{ij}=-A_{ji}$.}
+
+\section{Tensors}
+
+\keyidea{A tensor is a table of numbers that follows a turn of the axes in a fixed way, with one rotation matrix for each index. Then an equation between tensors holds in all axes.}
+
+Let $\vc e'_1,\vc e'_2,\vc e'_3$ be turned axes, right-handed again, and $R_{ip}=\vc e'_i\cdot\vc e_p$. The rows of $R$ are the new axes, so $RR^T=I$ and $\det R=1$. The same arrow has the new components $a'_i=\vc a\cdot\vc e'_i=R_{ip}a_p$.
+
+\begin{definition}{Cartesian tensor}\label{def:m92tensor}
+A \term[tensor]{Cartesian tensor of order 2} has nine numbers $T_{ij}$ in each right-handed system of axes, and for every turn $\;T'_{ij}=R_{ip}R_{jq}T_{pq}\;$, as matrices $T'=R\,T\,R^T$. With one $R$ for each index this defines tensors of any order (on any vector space: Volume~M16, Chapter~8). Vectors have order 1, and scalars, the same in all axes, order 0.
+\end{definition}
+
+Tensors link vectors. If $b_i=T_{ij}a_j$ is a vector for every vector $\vc a$, then $T$ is a tensor (\term{quotient rule}). Indeed $\vc b'=R\vc b=RT\vc a=RTR^T\vc a'$. Setting two indices equal and summing, a \term[contraction of a tensor]{contraction}, leaves a tensor with two indices less: $T'_{ii}=R_{ip}R_{iq}T_{pq}=T_{pp}$. So the trace is a scalar, and so are the determinant and the eigenvalues, because $T'$ and $T$ are similar. If $T$ is symmetric in one system, it is so in all.
+
+A tensor with the same numbers in all axes is \term[isotropic tensor]{isotropic}. $\delta_{ij}$ is, because $RIR^T=I$, and $\epsilon_{ijk}$ too, because $\det R=1$. The isotropic tensors of order 2 are \emph{exactly} the multiples $c\,\delta_{ij}$. For take the turn by $180\dg$ about axis 3, $R=\operatorname{diag}(-1,-1,1)$. It gives $T'_{13}=-T_{13}$, but $T'=T$, so $T_{13}=0$. In the same way every $T_{ij}$ with $i\ne j$ is 0, and the turn that takes the axes $1\to2\to3\to1$ shows $T_{11}=T_{22}=T_{33}$.
+
+For order 4 they are $\alpha\,\delta_{ij}\delta_{kl}+\beta\,\delta_{ik}\delta_{jl}+\gamma\,\delta_{il}\delta_{jk}$ (not proved here), the source of the two constants of an elastic material (Problem~24).
+
+\textbf{Inertia.} A body of points with the masses $m$ at $\vc x$ turns with the angular velocity $\vc\omega$. Its angular momentum is $\sum m\,\vc x\times(\vc\omega\times\vc x)$, by Theorem~\ref{thm:m92eps}
+\begin{equation}\label{eq:m92inertia}
+L_i=I_{ij}\,\omega_j,\qquad I_{ij}=\sum m\,(x_kx_k\,\delta_{ij}-x_ix_j).
+\end{equation}
+This \term{inertia tensor} is symmetric. So by the spectral theorem it has three perpendicular \term[principal axes!of inertia]{principal axes}. Only about these is $\vc L$ parallel to $\vc\omega$, so that the body doesn't shake its bearings. To balance a wheel you add small weights until its axle is one of them (and goes through the center of mass).
+
+\quickq{Two weights of 1~kg sit at $(1,1,0)$ and $(-1,-1,0)$~m. Find $I_{ij}$ and $\vc L$ for $\vc\omega=(1,0,0)$~s$^{-1}$. What are the principal axes?}
+
+\section{Stress}
+
+\keyidea{The force on any cut through a point is $\vc t=\sigma\vc n$ with one symmetric tensor $\sigma$. Its eigenvectors give the cuts without shear, and the largest pull.}
+
+Cut a loaded body in your mind, with the unit normal $\vc n$ pointing out of the part that you keep. The other part acts on it with the force $\vc t$ per area, the \term{traction}. The \term{stress tensor} has the numbers $\sigma_{ij}$: component $i$ of the traction on the cut with the normal $\vc e_j$. The $\sigma_{ii}$ (no sum) are \term[normal stress]{normal stresses}, positive for a pull, the others \term[shear stress]{shear stresses}.
+
+\begin{theorem}{Stress on any cut}\label{thm:m92cauchy}\index{Cauchy's stress formula}
+$t_i=\sigma_{ij}n_j$. If no couples act inside the body, $\sigma_{ij}=\sigma_{ji}$.
+\end{theorem}
+\begin{proof}
+Cut off a tiny corner. Its slanted face has the area $A$ and the normal $\vc n$. The face across axis $j$ has the area $An_j$ and the outward normal $-\vc e_j$, so it feels $-\sigma_{ij}An_j$. (For $n_j<0$ take the corner on the other side.) By Newton's law $t_iA-\sigma_{ij}n_jA$ is a mass times an acceleration, less the weight. Both go with the volume, like $A^{3/2}$. Divide by $A$ and let $A\to0$. For the symmetry take a cube of edge $d$. The shear forces turn it about axis 3 with the moment $(\sigma_{21}-\sigma_{12})\,d^3$, but its moment of inertia goes with $d^5$, so a difference would spin small cubes without limit.
+\end{proof}
+
+By the quotient rule $\sigma$ is a tensor. In its principal axes it is diagonal, with the \term[principal stress]{principal stresses} $\sigma_1\ge\sigma_2\ge\sigma_3$, its eigenvalues. The normal stress on every cut lies between $\sigma_3$ and $\sigma_1$ (Volume~M5, Chapter~5). Often only $\sigma_{11},\sigma_{22},\sigma_{12}$ are not 0, as in a thin plate. Turn the axes by $\theta$ in the plane. With $m=\frac{\sigma_{11}+\sigma_{22}}2$ and $d=\frac{\sigma_{11}-\sigma_{22}}2$, $R\sigma R^T$ gives
+\begin{equation}\label{eq:m92mohr}
+\sigma'_{11}=m+d\cos2\theta+\sigma_{12}\sin2\theta,\qquad\sigma'_{12}=-d\sin2\theta+\sigma_{12}\cos2\theta.
+\end{equation}
+The point $(\sigma'_{11},\sigma'_{12})$ runs along a circle around $(m,0)$ with the radius $\sqrt{d^2+\sigma_{12}^2}$, \term{Mohr's circle}. So the principal stresses are $m\pm\sqrt{d^2+\sigma_{12}^2}$, at the angle $\theta$ with $\tan2\theta=\frac{\sigma_{12}}d$ (for $d=0$ at $45\dg$). The largest shear in the plane is the radius, $45\dg$ away from them.
+
+\mbneed{12\baselineskip}
+\begin{example}{A plate and a piece of chalk}\label{ex:m92plate}\index{chalk, twisted}
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.5em}
+A plate has $\sigma_{11}=50$, $\sigma_{22}=-30$, $\sigma_{12}=30$~MPa. Then $m=10$, $d=40$, and the radius is 50. The principal stresses are 60 and $-40$~MPa, at $\theta=\frac12\arctan\frac{30}{40}=18.4\dg$.
+
+In twisted chalk, near the surface, only $\sigma_{12}=\tau$ isn't 0 ($x_1$ along the piece, $x_2$ around it). So $m=d=0$, and the principal stresses are $\pm\tau$ at $45\dg$. Chalk is brittle and breaks across the largest pull: along a spiral at $45\dg$.
+\end{minipage}\hfill\begin{minipage}[c]{61mm}\centering
+\begin{tikzpicture}[fig,scale=0.74]
+\tikzset{f/.style={-{Latex[length=1.8mm]},line width=1pt,mbblue}}
+\draw[main,fill=mbtint](-0.8,-0.8)rectangle(0.8,0.8);
+\draw[f](0.8,0)--(1.75,0)node[anchor=north,black]{50};\draw[f](-0.8,0)--(-1.75,0);\draw[f](0,1.4)--(0,0.84)node[pos=0,anchor=south,black]{30};\draw[f](0,-1.4)--(0,-0.84);
+\draw[f](0.95,-0.45)--(0.95,0.6)node[anchor=south west,black,inner sep=1pt]{30};\draw[f](-0.95,0.45)--(-0.95,-0.6);\draw[f](-0.45,0.95)--(0.6,0.95);\draw[f](0.45,-0.95)--(-0.6,-0.95);
+\begin{scope}[xshift=4.15cm,rotate=18.43]
+\draw[main,fill=mbtint](-0.8,-0.8)rectangle(0.8,0.8);
+\draw[f](0.8,0)--(1.75,0)node[anchor=south,black]{60};\draw[f](-0.8,0)--(-1.6,0);\draw[f](0,1.5)--(0,0.84)node[pos=0,anchor=south,black]{40};\draw[f](0,-1.5)--(0,-0.84);
+\end{scope}
+\node[align=center]at(2.05,-2.2){one state in two systems\\of axes (MPa)};
+\end{tikzpicture}
+\end{minipage}
+\end{example}
+
+\quickq{A steel rod is pulled along $x_1$ with 200~MPa, all other $\sigma_{ij}=0$. Find the largest shear stress and the cut where it acts.}
+
+\lab{Hear a drum}{\cmd{besselj(m, x)} for any $m$, \cmd{trapz}}
+
+The script lists the first notes of our drum with the tool in the box, and plays forty of them together.
+
+\labcode{labs/ch02_drum.m}
+\labout{labs/out/ch02_drum.txt}
+
+The tool looks for changes of sign and hands each one to \cmd{fzero}. The first zero of $J_m$ is larger than $m$, so finitely many $m$ are enough.
+
+\begin{keepbox}{The notes of any round drum}
+\labcode{labs/drumtones.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Give all 40 modes the frequencies $f_1,2f_1,3f_1,\dots$ and listen again. What do you hear? What if you keep only the modes that a stroke in the center excites? (b)~A finger pulls the skin up to the shape $1-\frac rR$. Calculate the $b_n$ for the six $j_n$ below 20 with \cmd{trapz}, and plot the sum. (c)~Plot a mode $(m,n)$ of your choice. Let \cmd{r = linspace(0, 1, 30)}, \cmd{q = linspace(0, 2*pi, 60)} and \cmd{j} be the zero $j_{m,n}$. With \cmd{Z = besselj(m, j*r)'*cos(m*q)} the skin is \cmd{surf(r'*cos(q), r'*sin(q), Z)}. Let it swing with \cmd{drawnow} in a loop. (d)~Turn the stress of Example~\ref{ex:m92plate} through $180\dg$ with \cmd{Q*s*Q'}. Plot normal and shear stress against $\theta$, and compare the extremes with \cmd{eig(s)}.
+
+\projectstep{A real plate also loses heat through its faces. Then $\Delta u=m^2u$, and on a disc Bessel functions replace the powers $r^n$ (Problem~17).}
+
+\begin{chaptersummary}
+\vspace{-2mm}\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{25mm}L{128mm}@{}}\toprule
+Coordinates & $h_j=|\partial\vc r/\partial q_j|$; cylinder $1,r,1$; ball $1,\rho,\rho\sin\varphi$; see the box of Section~2.1\\
+Disc, cylinder & $J_m\bigl(j_{m,n}\frac rR\bigr)\cos m\theta$, $\lambda=\frac{j_{m,n}^2}{R^2}$; weight $r$, norm $\frac{R^2}2J_{m+1}(j_{m,n})^2$\\
+Ball & $\rho^nP_n(\cos\varphi)$, $\rho^{-n-1}P_n(\cos\varphi)$; norm $\frac2{2n+1}$; for cooling $v=\rho u$\\
+Indices & sum over repeated ones; $\epsilon_{ijk}\epsilon_{ilm}=\delta_{jl}\delta_{km}-\delta_{jm}\delta_{kl}$\\
+Tensors & $T'=RTR^T$; isotropic $c\,\delta_{ij}$; $L_i=I_{ij}\omega_j$, $t_i=\sigma_{ij}n_j$, eigenvectors as best axes\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\let\pgroup\problemgroup\renewcommand{\problemgroup}[1]{\mbneed{8\baselineskip}\pgroup{#1}}
+\problems\setlength{\parskip}{0.2em plus 0.2em}
+\problemgroup{Check the ideas}
+\begin{problem}
+Use the box of Section~2.1. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\Delta(r^3)$, $\Delta(\rho^3)$ and $\Delta(r^2\sin2\theta)$.\item Find $\operatorname{div}(\rho\,\vc e_\rho)$ and $\operatorname{curl}\bigl(\frac1r\,\vc e_\theta\bigr)$.\item For which $n$ is $\rho^n$ harmonic? And $\rho^n\cos\varphi$?\item Find the steady temperature between two balls of the radii 1 and 2 that are kept at 10 and 0.\end{mbrow}
+\end{problem}
+\begin{problem}
+\emph{Parabolic coordinates}\index{parabolic coordinates} are $x=\frac12(u^2-v^2)$, $y=uv$ with $v>0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that they are orthogonal, and find $h_u$ and $h_v$.\item Find the Laplacian of $f(u,v)$ and the area element.\item Why are $u$ and $v$ harmonic functions of $x$ and $y$? Sketch the lines $u=\text{const}$ and $v=\text{const}$.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $J_1(0)$ and $J_1'(0)$.\item Write $J_2$ and $J_1'$ with $J_0$ and $J_1$.\item Find $\int_0^{j_1}xJ_0(x)\,dx$ with $J_1(j_1)=0.5191$.\item Use the integral formula to show that $|J_m(x)|\le1$.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use the generating function to show that $P_n(-s)=(-1)^nP_n(s)$, and find $P_2(0)$ and $P_4(0)$.\item Write $5s^2-1$ as a sum of Legendre polynomials.\item Find $\int_{-1}^1(2P_1-3P_4)^2ds$.\item The surface of a ball with $R=2$ has the voltage $5\cos^2\varphi-1$. Find the voltage inside and outside.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write with indices: $(\vc a\times\vc b)\cdot\vc c$, the trace of $AB$, and $\vc x^TA\vc x$.\item Write without indices: $a_ib_ja_i$, $\;\partial_j(fF_j)$, $\;A_{ji}A_{jk}$.\item Show with $\epsilon_{ijk}$ that $\operatorname{div}\operatorname{curl}\vc F=0$.\item What is wrong with $c=a_ib_ic_i$?\end{mbrow}
+\end{problem}
+\begin{problem}
+In the plane, $T$ has the rows $(1,2)$ and $(2,4)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $T'$ in axes that are turned by $45\dg$. Check trace and determinant.\item Find the principal values and axes.\item Someone defines $M_{ij}$ as 1 for $i=j=1$ and 0 otherwise, in \emph{every} system of axes. Is $M$ a tensor?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The frequencies of a drum of twice the radius are half as high, and their ratios stay the same.\item $J_0(j_1r)$ and $J_1(j_{1,1}r)$ are orthogonal on $[0,1]$ with the weight $r$.\item The temperature in the center of a ball in a steady state is the mean over its surface.\item Every table of nine numbers is a tensor.\item If $\sigma_{12}=0$ in one system of axes, there is no shear in the plate.\item If two principal stresses in the plane are equal, all cuts look alike.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+(Tuning.) A drum skin with $R=0.33$~m has $\mu=0.26$~kg/m$^2$, and $c=\sqrt{T/\mu}$ with the tension $T$ per meter of the rim. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which $T$ gives a lowest frequency of 100~Hz?\item You strike the center. Which of the first six modes of Figure~\ref{fig:m92modes} sound?\item Where must you strike so that $(0,2)$ stays silent?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Pieces of a drum.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A skin in the shape of half a disc is held along the arc and the diameter. Find its modes and the ratio of its lowest frequency to that of the full drum.\item The same for a quarter and for a sixth of the disc.\item Which pictures of Figure~\ref{fig:m92modes} show these modes?\item Why doesn't this work for a sector of $100\dg$ with the functions of this chapter?\end{mbrow}
+\end{problem}
+\begin{problem}
+(A can in the canning kettle.)\index{product rule!for cooling} A can of thick soup has the radius 3.3~cm and the height 11~cm. It starts with $20\dg$C, and its whole surface is suddenly at $120\dg$C. Take $a=1.4\cdot10^{-7}$~m$^2$/s and no flow inside. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the product of a solution in $r$ and one in $z$ solves the heat equation.\item When has the center $115\dg$C? Use first terms.\item How much longer would it take if the lids were insulated?\end{mbrow}
+\end{problem}
+\begin{problem}
+(A potato.) A round potato with $R=2.5$~cm and $20\dg$C goes into boiling water, which keeps its surface at $100\dg$C ($a=1.4\cdot10^{-7}$~m$^2$/s). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item When has the center $90\dg$C?\item How long does a potato of the double weight take?\item You cut the first one into slices of 1~cm. Estimate the time now.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Half hot, half cold.) The upper half of the surface of a ball has $100\dg$C, the lower half $0\dg$C. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $A_0,\dots,A_3$ in (\ref{eq:m92ball}).\item Find $u$ halfway from the center to the north pole, with $A_5=34.4$ as the next term.\item Compare the center and the slope there with the half-heated disc of Chapter~1.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Water around a ball.)\index{flow!around a sphere} Slow, smooth water with $\vc v=\nabla u$ and $\Delta u=0$ flows with the speed $U$ along $z$ around a ball of radius $R$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which condition holds on the ball? Find $u$ from $\cos\varphi$ times powers of $\rho$.\item Find the speed at the poles and at the equator.\item Compare with Example~\ref{ex:m92field}: what is exchanged?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Radio.)\index{frequency modulation} An FM station sends $\cos(\omega_ct+\beta\sin\omega_mt)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use Theorem~\ref{thm:m92bes}(c) to show that this is $\sum_{n=-\infty}^\infty J_n(\beta)\cos(\omega_c+n\omega_m)t$, with $J_{-n}=(-1)^nJ_n$.\item At which $\beta$ does the line at $\omega_c$ itself disappear for the first time?\item Show with Parseval's identity that $J_0^2+2\sum_{n\ge1}J_n^2=1$.\item (Computer.) How many lines carry 98\% of the energy for $\beta=5$?\end{mbrow}
+\end{problem}
+\begin{problem}
+(A wobbling plate.) A thin rectangular plate of 2.0~kg measures $40\times30$~cm. About its own center it has $I_{11}=\frac{Mb^2}{12}$ about the long axis and $I_{22}=\frac{Ma^2}{12}$ about the short one ($a=40$, $b=30$~cm). It turns at $\omega=20$~s$^{-1}$ about its \emph{diagonal}. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\vc L$ in the axes of the plate, and its angle with $\vc\omega$.\item $\vc L$ turns with the plate, so the bearings must supply the torque $\vc\omega\times\vc L$. How large is it?\item For which plate is it 0?\end{mbrow}
+\end{problem}
+\begin{problem}
+(A drive shaft.) At the surface of a shaft, pull gives $\sigma_{11}=80$~MPa and twist $\sigma_{12}=30$~MPa. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the principal stresses, their direction and the largest shear stress.\item The shaft has a glued joint whose normal lies at $60\dg$ to $x_1$. Find the pull across the joint and the shear in it.\item The steel starts to give way at a shear of 125~MPa. By which factor may both loads grow?\end{mbrow}
+\end{problem}
+\begin{problem}
+(A plate that loses heat.)\index{Bessel function!modified} A thin disc of the thickness $d$ loses heat to the air through both faces. Let $u$ be its excess over the air. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show from a balance that in the steady state $\Delta u=m^2u$ with $m^2=\frac{2h}{kd}$.\item For $u=F(r)\cos n\theta$, show that $F=I_n(mr)$ with $I_n(x)=\sum_{k\ge0}\frac{(x/2)^{2k+n}}{k!\,(k+n)!}$ (\cmd{besseli(n, x)}).\item A steel disc with $R=10$~cm and $d=2.0$~mm stands in air of $20\dg$C, with $k=45$ and $h=10$. Its rim has $55\dg$ on the upper half and $5\dg$ on the lower one. How warm is the center, and how warm would it be without the loss?\item (Computer.) Compare both temperatures at $r=\frac R2$, $\theta=\frac\pi2$.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Three students expand $f(r)=1$ on the disc $r<1$ in $J_0(j_nr)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Ana takes $b_1=\int_0^1J_0(j_1r)\,dr\big/\int_0^1J_0(j_1r)^2dr=1.29$. What did she forget, and how do you see it on a picture of the disc?\item Ben gets $b_1=1.60$ and says: ``That can't be right, $f$ is never larger than 1.'' What do you tell him?\item Cem adds 100 terms and finds 0 on the rim. Is his sum wrong?\end{mbrow}
+\end{problem}
+\begin{problem}
+Six frequencies measured on a kettledrum had the ratios 1.00, 1.50, 1.74, 2.00, 2.25, 2.49. The source doesn't say which modes they are. We read them as $(1,1)$ to $(6,1)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $j_{m,1}/j_{1,1}$ for $m=2,3,4$ ($j_{4,1}=7.588$). Do they support our reading?\item Four of the measured frequencies are nearly whole multiples of \emph{half} the lowest one. Which? Is there a mode at this half?\item Which parts of a real drum are missing in $u_{tt}=c^2\Delta u$?\end{mbrow}
+\end{problem}
+\begin{problem}
+The middle of a slab, a round bar and a ball of the same steel and the same thickness needs 233, 108 and 68~s to cool to $100\dg$C. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Compare surface per volume. Why aren't the times in the ratio $1:\frac12:\frac13$?\item Guess first, then calculate: does a cube with this edge cool faster or slower than the ball?\item Why must a smaller body inside a larger one always win, if both start alike and have surfaces at 0? (Watch the larger body on the surface of the smaller one. You may use that of two bodies of the same shape and start, the one with the warmer surface is nowhere colder.)\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Zeros take turns.)\index{Bessel function!zeros} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that between two neighboring positive zeros of $J_0$ there is at least one zero of $J_1$.\item Show that between two neighboring positive zeros of $J_1$ there is at least one zero of $J_0$. (Use $xJ_1$.)\item Conclude that between neighboring zeros of $J_0$ lies \emph{exactly} one zero of $J_1$.\item Do the same for $J_m$ and $J_{m+1}$. Why is the mode $(0,1)$ always the lowest of a drum?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(What a flow does to a drop.)\index{strain rate} In a flow $\vc v(\vc x)$ let $G_{ij}=\partial_jv_i$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $G$ is a tensor.\item Split it as $G_{ij}=\frac13G_{kk}\delta_{ij}+S_{ij}+W_{ij}$ with a symmetric $S$ of trace 0 and $W_{ij}=-W_{ji}$. Show that this is possible in one way only.\item Two particles are a small $\vc d$ apart, so $\frac{d}{dt}d_i=G_{ij}d_j$. Show that $W$ doesn't change $|\vc d|$, and that $W_{ij}d_j=\frac12(\operatorname{curl}\vc v\times\vc d)_i$. What does each of the three parts do to a small ball?\item Split $\vc v=(\gamma x_2,0,0)$, the flow between two sliding plates. In which direction is a drop stretched?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(What you know on the axis.)\index{ring, charged} A charged ring of radius $R$ around the $z$-axis, in the plane $z=0$, has on the axis the voltage $V=\frac1{\sqrt{R^2+z^2}}$ (in suitable units). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Suppose that $u$ is harmonic and symmetric about the axis for $\rho<R$, so $u=\sum A_n\rho^nP_n(\cos\varphi)$, and $u=\sum c_nz^n$ on the axis for $0<z<R$. Show that $A_n=c_n$.\item Find $V$ everywhere in $\rho<R$ up to $\rho^4$.\item Find $V$ at $\rho=\frac R2$ in the plane of the ring.\item Is the center a place where a charge could rest, held by $V$ alone? Answer it for \emph{every} harmonic $V$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Two constants for steel.)\index{Hooke's law} In an elastic body the strain is the symmetric tensor $e_{ij}=\frac12(\partial_iw_j+\partial_jw_i)$ of the displacement $\vc w$. In a linear material $\sigma_{ij}=C_{ijkl}e_{kl}$, and without preferred directions $C$ is isotropic. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\sigma_{ij}=\Lambda\,e_{kk}\,\delta_{ij}+2G\,e_{ij}$ with two constants. Why does the third one disappear?\item Solve for $e_{ij}$.\item A rod is pulled with $\sigma_{11}=\sigma$, all others 0. Find $E=\frac\sigma{e_{11}}$ and $\nu=-\frac{e_{22}}{e_{11}}$.\item Find $\Lambda$ and $G$ for steel, $E=200$~GPa and $\nu=0.30$. Which of the four constants does a twisted rod show directly?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Sums over a drum.)\index{Rayleigh sums} Let $j_1<j_2<\cdots$ be the positive zeros of $J_0$. If $f$ and $g$ on $[0,1]$ have the coefficients $b_n$ and $c_n$, then $\int_0^1fg\,r\,dr=\frac12\sum b_nc_nJ_1(j_n)^2$ (Parseval's identity, for continuous $f$ and $g$ not proved here). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use $f=g=1$ to show that $\sum\frac1{j_n^2}=\frac14$.\item Show that $1-r^2$ has the coefficients $\frac8{j_n^3J_1(j_n)}$. (Use $-\Delta(1-r^2)=4$ and integrate by parts twice.)\item Find $\sum\frac1{j_n^4}$ and $\sum\frac1{j_n^6}$.\item Deduce that $2.401<j_1<2.450$.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

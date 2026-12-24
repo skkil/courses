@@ -1,0 +1,339 @@
+\chapter{Residues at Work}
+\chaptermark{Residues at work}
+
+\begin{opening}
+A motor holds an antenna in place, but its sensor reports a second late. The equation for its motion has infinitely many roots. Which ones make it run away, and can you count them without solving anything?
+\end{opening}
+
+\bigpicture
+
+If you go around bad points, each one leaves $2\pi i$ times its residue. So an integral becomes a small calculation at a few points. A real integral isn't a closed path, but you can often close it: go along the real axis and come back on a big half circle, where the function is so small that this part disappears. A vertical line, closed to the left, turns a Laplace transform back into a motion. And some functions have the residue 1 at every root of an equation. Their integral counts roots, and this is how you test the antenna.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,cr/.pic={\draw[line width=1.1pt](-0.08,-0.08)--(0.08,0.08)(-0.08,0.08)--(0.08,-0.08);}]
+\begin{scope}[scale=0.62]
+\fill[mbtint](-2.2,0)arc(180:0:2.2)--cycle;
+\draw[-latex,black!75](-2.7,0)--(2.9,0);\draw[-latex,black!75](0,-1.1)--(0,2.8);
+\draw[main,line width=1.3pt](-2.2,0)--(2.2,0)arc(0:180:2.2);\draw[-latex,main,line width=1.3pt](1.1,0)--(1.4,0);\draw[-latex,main,line width=1.3pt](45:2.2)arc(45:50:2.2);
+\pic at(0.75,0.75){cr};\pic at(-0.75,0.75){cr};\pic at(0.75,-0.75){cr};\pic at(-0.75,-0.75){cr};
+\node[anchor=north]at(2.2,0){$R$};\node[anchor=north]at(-2.2,0){$-R$};
+\node[anchor=north,align=center]at(0,-1.2){a real integral\\(Sections 4.2, 4.3)};
+\end{scope}
+\begin{scope}[xshift=5.3cm,yshift=5mm,scale=0.62]
+\fill[mbtint](0.7,1.9)arc(90:270:1.9)--cycle;
+\draw[-latex,black!75](-2.0,0)--(2.2,0);\draw[-latex,black!75](0,-2.0)--(0,2.1);
+\draw[main,line width=1.3pt](0.7,-1.9)--(0.7,1.9)arc(90:270:1.9);\draw[-latex,main,line width=1.3pt](0.7,0.6)--(0.7,0.95);
+\pic at(-0.65,0){cr};\pic at(-0.3,0.9){cr};\pic at(-0.3,-0.9){cr};
+\node[anchor=north west,inner sep=2pt]at(0.72,0){$\sigma$};
+\node[anchor=north,align=center]at(0,-2.0){from $Y(s)$ to $y(t)$\\(Section 4.5)};
+\end{scope}
+\begin{scope}[xshift=10.4cm,yshift=5mm,scale=0.62]
+\fill[mbtint](0,1.9)arc(90:-90:1.9)--cycle;
+\draw[-latex,black!75](-1.2,0)--(2.6,0);\draw[-latex,black!75](0,-2.0)--(0,2.1);
+\draw[main,line width=1.3pt](0,-1.9)--(0,1.9)arc(90:-90:1.9);\draw[-latex,main,line width=1.3pt](0,0.6)--(0,0.95);
+\pic at(0.5,0.8){cr};\pic at(0.5,-0.8){cr};\pic at(-0.6,0){cr};
+\node[anchor=north,align=center]at(0.6,-2.0){counting unstable roots\\(Section 4.6)};
+\end{scope}
+\end{tikzpicture}
+\caption{Three lines, closed into paths. Only the points inside count.}\label{fig:m94open}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{6mm plus 2mm}{2.2mm}\tcbset{mbframe/.append style={before skip=3.5mm,after skip=3.5mm,top=2.2mm,bottom=2.2mm}}
+\section{The residue theorem}
+
+\keyidea{The integral around a closed path is $2\pi i$ times the sum of the residues inside. At a pole you find the residue by covering up a factor or by differentiating.}
+
+\begin{theorem}{Residue theorem}\label{thm:m94res}\index{residue theorem}
+Let $f$ be holomorphic on an open set that contains a simple closed path $C$ and its inside, except for finitely many points $a_1,\dots,a_k$ inside $C$. Then $\oint_Cf\,dz=2\pi i\,\sum_j\operatorname{Res}_{z=a_j}f$.
+\end{theorem}
+
+Cut out small circles around the $a_j$. In between $f$ is holomorphic. So by Cauchy's theorem the integral around $C$ is the sum of those around the circles, and each of them gives $2\pi i\operatorname{Res}_{z=a_j}f$.
+
+\begin{property}{Residues at poles}\label{prop:m94rules}\index{residue!at a pole}
+Simple pole: $\operatorname{Res}_{z=a}f=\lim\limits_{z\to a}(z-a)f(z)$. If $f=\frac pq$ with $p,q$ holomorphic at $a$, $q(a)=0$ and $q'(a)\ne0$, this is $\frac{p(a)}{q'(a)}$.\\
+Pole of order $m$: $\displaystyle\operatorname{Res}_{z=a}f=\frac1{(m-1)!}\lim_{z\to a}\frac{d^{m-1}}{dz^{m-1}}\bigl((z-a)^mf(z)\bigr)$.
+\end{property}
+
+The function $(z-a)^mf(z)=c_{-m}+\dots+c_{-1}(z-a)^{m-1}+\cdots$ is a Taylor series, and the last line is the formula for its coefficient of $(z-a)^{m-1}$. For the first line take $m=1$ and use $\frac{q(z)}{z-a}\to q'(a)$.
+
+\textbf{One function, three paths.} $f=\frac{z+3}{z^2(z^2+1)}$ has a double pole at 0 with the residue $\bigl(\frac{z+3}{z^2+1}\bigr)'=1$ at $z=0$. At $i$ use $q'=4z^3+2z=-2i$: the residue is $\frac{3+i}{-2i}=\frac{-1+3i}2$. The coefficients are real, so $-i$ has the conjugate $\frac{-1-3i}2$. Around $|z|=\frac12$ you get $2\pi i$, and around $|z|=2$ you get 0. If the degree of the bottom is at least 2 larger than that of the top, \emph{all} residues add up to 0, because $|f|\le\frac B{R^2}$ on a circle of radius $R$, and its length is only $2\pi R$. Use this as a check.
+
+\quickq{Find the residues of $\frac z{z^2-z-2}$ and its integral around $|z|=\frac32$. Why isn't their sum 0?}
+
+\section{Real integrals}
+
+\keyidea{Close the real axis with a half circle above it. If the function falls like $\frac1{R^2}$, the half circle gives nothing, and the integral is $2\pi i$ times the residues above the axis.}
+
+\begin{theorem}{Along the whole line}\label{thm:m94line}\index{improper integral!by residues}
+Let $f=\frac pq$ be a fraction of polynomials without a real zero of $q$, and let $\deg q\ge\deg p+2$. Then $\displaystyle\int_{-\infty}^\infty f(x)\,dx=2\pi i\sum_{\operatorname{Im}a>0}\operatorname{Res}_{z=a}f$.
+\end{theorem}
+\begin{proof}
+For large $R$ the right side is the integral from $-R$ to $R$ plus the one along the half circle. This one is at most $\frac B{R^2}\cdot\pi R$, which goes to 0.
+\end{proof}
+
+For $\int_{-\infty}^\infty\frac{dx}{1+x^4}$ the poles above the axis are $e^{i\pi/4}$ and $e^{3i\pi/4}$ (Figure~\ref{fig:m94open}). The residue is $\frac1{4z^3}=\frac z{4z^4}=-\frac z4$. The sum is $-\frac14\cdot i\sqrt2$, and the integral $2\pi i\cdot\bigl(-\frac{i\sqrt2}4\bigr)=\frac\pi{\sqrt2}$.
+
+\begin{method}{Over a full turn}\label{met:m94turn}\index{trigonometric integral!by residues}
+For a fraction in $\cos\theta$ and $\sin\theta$ whose bottom is never 0, $\int_0^{2\pi}$ is a closed path from the start. Put $z=e^{i\theta}$, $\ \cos\theta=\frac12\left(z+\frac1z\right)$, $\ \sin\theta=\frac1{2i}\left(z-\frac1z\right)$, $\ d\theta=\frac{dz}{iz}$, and add up the residues inside the unit circle.
+\end{method}
+
+For $a>b>0$ this gives $\int_0^{2\pi}\frac{d\theta}{a+b\cos\theta}=\frac2i\oint\frac{dz}{bz^2+2az+b}$. The poles $\frac{-a\pm\sqrt{a^2-b^2}}b$ have the product 1, so only the one with the plus sign lies inside. Its residue is $\frac1{2bz+2a}=\frac1{2\sqrt{a^2-b^2}}$, and the integral is $\frac{2\pi}{\sqrt{a^2-b^2}}$.
+
+\quickq{Find $\int_{-\infty}^\infty\frac{dx}{x^2+4x+13}$ and $\int_0^{2\pi}\frac{d\theta}{5+3\cos\theta}$.}
+
+\section{Integrals with waves}
+
+\keyidea{Above the axis $|e^{i\omega z}|=e^{-\omega y}$ is tiny for $\omega>0$. So with a wave in it, a function only has to go to 0, however slowly.}
+
+\begin{theorem}{Jordan's lemma}\label{thm:m94jordan}\index{Jordan's lemma}
+Let $\omega>0$, and let $M(R)$ be the largest value of $|g|$ on the half circle $H_R$, $|z|=R$, $\operatorname{Im}z\ge0$. Then $\displaystyle\Bigl|\int_{H_R}g(z)\,e^{i\omega z}\,dz\Bigr|\le\frac\pi\omega M(R)$.
+\end{theorem}
+\begin{proof}
+On $z=Re^{i\theta}$ the factor has the size $e^{-\omega R\sin\theta}$. The sine curve lies above its chord, $\sin\theta\ge\frac2\pi\theta$ for $0\le\theta\le\frac\pi2$. So the integral is at most $2MR\int_0^{\pi/2}e^{-2\omega R\theta/\pi}\,d\theta\le2MR\cdot\frac\pi{2\omega R}$.
+\end{proof}
+
+So for a fraction $f=\frac pq$ without real poles and with $\deg q\ge\deg p+1$,
+\begin{equation}\label{eq:m94wave}
+\int_{-\infty}^\infty f(x)\,e^{i\omega x}\,dx=2\pi i\sum_{\operatorname{Im}a>0}\operatorname{Res}_{z=a}f(z)e^{i\omega z}\qquad(\omega>0),
+\end{equation}
+where a difference of 1 means the limit of $\int_{-R}^R$. For $\omega<0$ close the path \emph{below}, clockwise: $-2\pi i$ times the residues below. (A Fourier transform has $e^{-i\omega t}$, so there it is the other way around.)
+
+For example, $\frac{ze^{i\omega z}}{z^2+b^2}$ with $b>0$ has the residue $\frac12e^{-\omega b}$ at $ib$. So $\int_{-\infty}^\infty\frac{x\,e^{i\omega x}}{x^2+b^2}dx=\pi i\,e^{-\omega b}$, and the imaginary part is $\int_{-\infty}^\infty\frac{x\sin\omega x}{x^2+b^2}dx=\pi e^{-\omega b}$.
+
+\begin{mistake}
+Closing the path with $\cos\omega z$ or $\sin\omega z$. They are \emph{not} small above the axis, $\cos iR=\cosh R$. Take $e^{i\omega z}$ first, and the real or imaginary part at the end.
+\end{mistake}
+
+\textbf{A pole on the path.}\index{principal value!of an integral} Go around it on a small half circle above. For a simple pole at the real point $a$ this half circle, clockwise, gives $-\pi i\operatorname{Res}_{z=a}$ when it shrinks: half a turn on $\frac{c_{-1}}{z-a}$, and nothing from the bounded rest. So in (\ref{eq:m94wave}) a simple real pole counts \emph{half}, if you leave out equal small pieces to its left and right (the \emph{principal value}). For $\frac{e^{iz}}z$ this gives $\pi i\cdot1$, and the imaginary part is $\int_{-\infty}^\infty\frac{\sin x}x\,dx=\pi$. So $\int_0^\infty\frac{\sin x}x\,dx=\frac\pi2$.
+
+\quickq{Find $\int_{-\infty}^\infty\frac{\cos2x}{x^2+9}\,dx$. What is $\int_{-\infty}^\infty\frac{e^{i\omega x}}{x^2+9}\,dx$ for $\omega<0$?}
+
+\section{Sums}
+
+\keyidea{$\pi\cot\pi z$ has the residue 1 at every whole number. So a sum over all whole numbers is a sum of residues, and you may trade it for the few residues of $f$.}
+
+\begin{theorem}{A sum by residues}\label{thm:m94sum}\index{series!summed by residues}
+Let $f$ be a fraction with $\deg q\ge\deg p+2$ and no pole at a whole number. Then
+$\displaystyle\sum_{n=-\infty}^\infty f(n)=-\sum_{a\text{ pole of }f}\operatorname{Res}_{z=a}\,\pi\cot(\pi z)f(z)$.
+\end{theorem}
+\begin{proof}
+At $n$, $\frac{\pi\cos\pi z}{\sin\pi z}$ has the residue $\frac{\pi\cos\pi n}{\pi\cos\pi n}=1$. Take the square with the corners $(N+\frac12)(\pm1\pm i)$. On its vertical sides $|\cot\pi z|=|\tanh\pi y|\le1$, and on the horizontal ones $|\cot\pi z|\le\coth\frac\pi2<1.1$. So the integral around it is at most a constant times $\frac1{N^2}\cdot N$. For $N\to\infty$ the sum of all residues is 0.
+\end{proof}
+
+For $f=\frac1{z^2+b^2}$, $b>0$, the poles $\pm ib$ give $\sum\frac1{n^2+b^2}=\frac\pi b\coth\pi b$. For $\frac1{z^2}$ the pole sits on a whole number, but all residues still add up to 0. From $\pi\cot\pi z=\frac1z-\frac{\pi^2z}3-\cdots$ the residue at 0 is $-\frac{\pi^2}3$. So $2\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}3$, and $\sum\frac1{n^2}=\frac{\pi^2}6$.
+
+\quickq{Compare $\sum_{n=-\infty}^\infty\frac1{n^2+1}$ with $\int_{-\infty}^\infty\frac{dx}{x^2+1}$. Why are they so close?}
+
+\section{Back from the Laplace transform}
+
+\keyidea{Multiply $Y(s)$ by $e^{st}$ and add up the residues. The sum is $y(t)$. If $Y$ has a branch cut, an integral along the cut takes the place of the sum.}
+
+Let $y(t)$, $t\ge0$, have the transform $Y(s)$, and let $\sigma$ be so large that $e^{-\sigma t}y(t)$ is absolutely integrable. With 0 for $t<0$ its Fourier transform is $\int_0^\infty e^{-\sigma t}y(t)\,e^{-i\omega t}dt=Y(\sigma+i\omega)$. So the inversion formula of Volume~M8, Chapter~3 (proved in Volume~M33, Chapter~3) gives $e^{-\sigma t}y(t)=\frac1{2\pi}\int_{-\infty}^\infty Y(\sigma+i\omega)\,e^{i\omega t}\,d\omega$. Multiply by $e^{\sigma t}$ and put $s=\sigma+i\omega$:
+
+\begin{theorem}{Inversion}\label{thm:m94inv}\index{Laplace transform!inversion integral}\index{Bromwich integral}
+Wherever $y$ is differentiable, $t>0$, $\displaystyle\ y(t)=\frac1{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\infty}e^{st}\,Y(s)\,ds$. If $Y=\frac pq$ is a fraction with $\deg p<\deg q$, this is the sum of the residues of $e^{st}Y(s)$ at all its poles.
+\end{theorem}
+
+For a fraction, close the line to the left (Figure~\ref{fig:m94open}). All poles are inside, and by Jordan's lemma, turned by $90\dg$, the big arc gives nothing.
+
+A pole $p$ of order $m$ gives $e^{pt}$ times a polynomial of degree $m-1$ in $t$, as in Volume~M8. For $Y=\frac1{s(s+2)^2}$ the residue at 0 is $\frac14$, and at $-2$ it is $\bigl(\frac{e^{st}}s\bigr)'=\frac{te^{st}}s-\frac{e^{st}}{s^2}$, so $y=\frac14-\bigl(\frac t2+\frac14\bigr)e^{-2t}$.
+
+\begin{example}{A pulse of heat}\label{ex:m94pulse}\index{branch cut!integral along}\index{heat equation!with the Laplace transform}
+\begin{minipage}[c]{101mm}\setlength{\parskip}{0.55em}
+Diffusion into a long rod leads to $Y=e^{-b\sqrt s}$, $b>0$ (Problem~17). Find $y$.
+
+\solution
+$\sqrt s$ needs a cut along $s\le0$, so pull the path tight around it. (Far out $e^{st}Y$ is tiny: near the cut because of $e^{st}$, elsewhere because of $\sqrt s$.) With $s=-r$, $\sqrt s$ is $i\sqrt r$ above the cut and $-i\sqrt r$ below. The path comes in below and goes out above:
+\[y=\frac1{2\pi i}\int_0^\infty e^{-rt}\bigl(e^{ib\sqrt r}-e^{-ib\sqrt r}\bigr)dr=\frac1\pi\int_0^\infty e^{-rt}\sin(b\sqrt r)\,dr.\]
+\end{minipage}\hfill\begin{minipage}[c]{44mm}\centering
+\begin{tikzpicture}[fig,scale=0.62]
+\draw[-latex,black!75](-2.6,0)--(2.2,0);\draw[-latex,black!75](0,-2.2)--(0,2.4);
+\draw[line width=1.8pt](-2.5,0)--(0,0);
+\draw[helper](1.0,-2.1)--(1.0,2.1);\draw[helper,-latex](1.0,0.5)--(1.0,0.9);\node[anchor=north west,inner sep=2pt]at(1.0,0){$\sigma$};
+\draw[main,line width=1.2pt](-2.5,-0.22)--(0,-0.22)arc(-90:90:0.22)--(-2.5,0.22);
+\draw[-latex,main,line width=1.2pt](-1.6,-0.22)--(-1.2,-0.22);\draw[-latex,main,line width=1.2pt](-1.2,0.22)--(-1.6,0.22);
+\node[anchor=south]at(-1.5,0.25){$\sqrt s=i\sqrt r$};\node[anchor=north]at(-1.5,-0.25){$\sqrt s=-i\sqrt r$};
+\end{tikzpicture}
+\end{minipage}
+
+Put $r=x^2$: $y=\frac2\pi\int_0^\infty xe^{-tx^2}\sin bx\,dx=-\frac2\pi\frac d{db}\int_0^\infty e^{-tx^2}\cos bx\,dx$. The last integral is $\frac12\sqrt{\frac\pi t}\,e^{-b^2/(4t)}$ (Volume~M8, Chapter~3), so
+$\displaystyle y=\frac b{2\sqrt\pi\,t^{3/2}}\,e^{-b^2/(4t)}$: nothing at first, then a peak at $t=\frac{b^2}6$, then a long tail.
+\end{example}
+
+A computer bends the line, too. On a parabola around the negative axis $e^{st}$ is tiny at both ends, and 32 points give 14 digits (\cmd{invlap} in the lab).
+
+\quickq{Find $y$ for $Y=\frac s{(s+1)(s+3)}$ with residues.}
+
+\section{Counting roots}
+
+\keyidea{Follow $f(z)$ while $z$ goes once around $C$. It turns around 0 as often as $f$ has zeros inside, minus its poles.}
+
+\begin{theorem}{Argument principle and Rouché's theorem}\label{thm:m94arg}\index{argument principle}\index{Rouche's theorem@Rouché's theorem}
+Let $C$ be a simple closed path.
+\begin{parts}
+\item Let $f$ be holomorphic on and inside $C$ except for finitely many poles inside, without a zero on $C$. Then $\frac1{2\pi i}\oint_C\frac{f'}f\,dz=Z-P$, the number of zeros minus the number of poles inside, each counted with its order. This is the number of turns of $f(z)$ around 0.
+\item Let $f$ and $g$ be holomorphic on and inside $C$ and $|g|<|f|$ on $C$. Then $f$ and $f+g$ have the same number of zeros inside.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) Near a zero of order $m$, $f=(z-a)^mh$ with $h(a)\ne0$. So $\frac{f'}f=\frac m{z-a}+\frac{h'}h$ has the residue $m$, and at a pole of order $m$ it is $-m$. On small pieces of $C$, $\frac{f'}f$ is the derivative of a branch of $\ln f=\ln|f|+i\cdot$angle. After one round $\ln|f|$ is back, and $2\pi i$ times the turns is left. (b) $f+g=f\cdot\bigl(1+\frac gf\bigr)$. The second factor stays within a distance less than 1 of 1, so it never turns around 0.
+\end{proof}
+
+$z^5+4z^2+1$ has 2 zeros with $|z|<1$, because there $|4z^2|>|z^5+1|$ on the circle, and all 5 have $|z|<2$, because $32>17$.
+
+\textbf{The loop.} A loop with feedback has the bottom $1+L(s)$, where $L$ is the product of all boxes on the way around ($GK$ in Volume~M8, Chapter~2). Its poles are the zeros of $1+L$. Those on the right are the bad ones.
+
+\begin{theorem}{Nyquist's criterion}\label{thm:m94nyq}\index{Nyquist criterion}
+Let $L$ be a proper fraction without poles on the imaginary axis and with $1+L\ne0$ there and at $\infty$. Let $P$ be the number of poles of $L$ with $\operatorname{Re}s>0$, and let $N$ count how often $L(i\omega)$ turns \emph{clockwise} around $-1$ while $\omega$ runs from $-\infty$ to $\infty$. Then the closed loop has $Z=N+P$ poles on the right. It is stable exactly if $Z=0$.
+\end{theorem}
+\begin{proof}
+Go up the imaginary axis from $-iR$ to $iR$ and back on the half circle to the right. This path is clockwise and for large $R$ contains all zeros and poles of $1+L$ on the right. So $1+L$ turns clockwise $Z-P$ times around 0, and $L$ around $-1$. On the half circle $L$ is nearly constant, $L(\infty)$, and adds no turn.
+\end{proof}
+
+\begin{example}{How much gain?}\label{ex:m94three}
+\begin{minipage}[t]{84mm}\vspace{0pt}\setlength{\parskip}{0.55em}
+Three tanks in a row give $L=\frac K{(s+1)^3}$. For which $K>0$ is the loop stable?
+
+\solution
+$P=0$, so the curve must not turn around $-1$. $(1+i\omega)^3=1-3\omega^2+i(3\omega-\omega^3)$ is real for $\omega=\pm\sqrt3$, and there it is $-8$. So the curve crosses the negative axis at $-\frac K8$. For $K<8$ the point $-1$ lies outside, and the loop is stable. For $K>8$ the curve goes around it twice, once for each sign of $\omega$, so $Z=2$. At $K=8$ the loop swings forever with $\omega=\sqrt3$.
+\end{minipage}\hfill\begin{minipage}[t]{62mm}\vspace{0pt}\centering
+\begin{tikzpicture}[fig,x=4.85mm,y=4.85mm]
+\draw[-latex,black!75](-2.6,0)--(9.6,0);\draw[-latex,black!75](0,-6.2)--(0,6.5);
+\draw[black,semithick]plot[smooth]coordinates{(-0.000,-0.000) (-0.000,-0.000) (-0.000,-0.000) (-0.000,-0.000) (-0.000,-0.001) (-0.000,-0.001) (-0.000,-0.002) (-0.001,-0.004) (-0.003,-0.008) (-0.006,-0.016) (-0.014,-0.029) (-0.034,-0.052) (-0.077,-0.089) (-0.170,-0.139) (-0.234,-0.162) (-0.276,-0.173) (-0.327,-0.183) (-0.389,-0.190) (-0.465,-0.193) (-0.559,-0.189) (-0.675,-0.172) (-0.816,-0.137) (-0.989,-0.070) (-1.196,0.043) (-1.439,0.230) (-1.708,0.524) (-1.979,0.975) (-2.193,1.642) (-2.250,2.250) (-2.205,2.809) (-2.045,3.442) (-1.730,4.134) (-1.217,4.852) (-0.467,5.540) (0.546,6.119) (1.820,6.486) (3.309,6.527) (4.912,6.133) (6.472,5.238) (7.794,3.842) (8.685,2.036) (9.000,-0.000) (8.685,-2.036) (7.794,-3.842) (6.472,-5.238) (4.912,-6.133) (3.309,-6.527) (1.820,-6.486) (0.546,-6.119) (-0.467,-5.540) (-1.217,-4.852) (-1.730,-4.134) (-2.045,-3.442) (-2.205,-2.809) (-2.250,-2.250) (-2.193,-1.642) (-1.979,-0.975) (-1.708,-0.524) (-1.439,-0.230) (-1.196,-0.043) (-0.989,0.070) (-0.816,0.137) (-0.675,0.172) (-0.559,0.189) (-0.465,0.193) (-0.389,0.190) (-0.327,0.183) (-0.276,0.173) (-0.234,0.162) (-0.170,0.139) (-0.077,0.089) (-0.034,0.052) (-0.014,0.029) (-0.006,0.016) (-0.003,0.008) (-0.001,0.004) (-0.000,0.002) (-0.000,0.001) (-0.000,0.001) (-0.000,0.000) (-0.000,0.000) (-0.000,0.000) (-0.000,0.000)};
+\draw[main,line width=1pt]plot[smooth]coordinates{(-0.000,-0.000) (-0.000,-0.000) (-0.000,-0.000) (-0.000,-0.000) (-0.000,-0.000) (-0.000,-0.001) (-0.000,-0.002) (-0.001,-0.003) (-0.002,-0.006) (-0.005,-0.012) (-0.011,-0.023) (-0.026,-0.041) (-0.060,-0.069) (-0.132,-0.108) (-0.182,-0.126) (-0.215,-0.134) (-0.254,-0.142) (-0.303,-0.148) (-0.362,-0.150) (-0.435,-0.147) (-0.525,-0.134) (-0.635,-0.106) (-0.769,-0.055) (-0.930,0.034) (-1.119,0.179) (-1.328,0.408) (-1.539,0.759) (-1.706,1.277) (-1.750,1.750) (-1.715,2.185) (-1.590,2.677) (-1.346,3.216) (-0.947,3.774) (-0.364,4.309) (0.425,4.759) (1.416,5.045) (2.574,5.076) (3.821,4.770) (5.034,4.074) (6.062,2.988) (6.755,1.584) (7.000,-0.000) (6.755,-1.584) (6.062,-2.988) (5.034,-4.074) (3.821,-4.770) (2.574,-5.076) (1.416,-5.045) (0.425,-4.759) (-0.364,-4.309) (-0.947,-3.774) (-1.346,-3.216) (-1.590,-2.677) (-1.715,-2.185) (-1.750,-1.750) (-1.706,-1.277) (-1.539,-0.759) (-1.328,-0.408) (-1.119,-0.179) (-0.930,-0.034) (-0.769,0.055) (-0.635,0.106) (-0.525,0.134) (-0.435,0.147) (-0.362,0.150) (-0.303,0.148) (-0.254,0.142) (-0.215,0.134) (-0.182,0.126) (-0.132,0.108) (-0.060,0.069) (-0.026,0.041) (-0.011,0.023) (-0.005,0.012) (-0.002,0.006) (-0.001,0.003) (-0.000,0.002) (-0.000,0.001) (-0.000,0.000) (-0.000,0.000) (-0.000,0.000) (-0.000,0.000) (-0.000,0.000)};
+\draw[black!55](-1.45,-0.55)rectangle(0.3,0.55);\draw[black!30](0.3,0.55)--(1.7,1.43)(0.3,-0.55)--(1.7,-1.43);
+\fill[white](1.7,-1.43)rectangle(6.25,1.43);
+\begin{scope}[shift={(5.47,0)},scale=2.6]\clip(-1.45,-0.55)rectangle(0.3,0.55);\draw[black!75](-1.45,0)--(0.3,0)(0,-0.55)--(0,0.55);
+\draw[black,semithick]plot[smooth]coordinates{(-2.234,-1.929) (-2.206,-1.716) (-2.164,-1.507) (-2.107,-1.303) (-2.036,-1.106) (-1.951,-0.918) (-1.854,-0.740) (-1.745,-0.575) (-1.626,-0.423) (-1.499,-0.287) (-1.365,-0.166) (-1.227,-0.064) (-1.087,0.021) (-0.947,0.089) (-0.811,0.138) (-0.681,0.171) (-0.559,0.189) (-0.448,0.193) (-0.348,0.186) (-0.262,0.169) (-0.189,0.147) (-0.130,0.121) (-0.085,0.094) (-0.051,0.069) (-0.028,0.046) (-0.014,0.028) (-0.006,0.015) (-0.002,0.006) (-0.000,0.002) (-0.000,0.000) (0.000,0.000)};
+\draw[black,semithick]plot[smooth]coordinates{(-2.234,1.929) (-2.206,1.716) (-2.164,1.507) (-2.107,1.303) (-2.036,1.106) (-1.951,0.918) (-1.854,0.740) (-1.745,0.575) (-1.626,0.423) (-1.499,0.287) (-1.365,0.166) (-1.227,0.064) (-1.087,-0.021) (-0.947,-0.089) (-0.811,-0.138) (-0.681,-0.171) (-0.559,-0.189) (-0.448,-0.193) (-0.348,-0.186) (-0.262,-0.169) (-0.189,-0.147) (-0.130,-0.121) (-0.085,-0.094) (-0.051,-0.069) (-0.028,-0.046) (-0.014,-0.028) (-0.006,-0.015) (-0.002,-0.006) (-0.000,-0.002) (-0.000,-0.000) (0.000,0.000)};
+\draw[main,line width=1pt]plot[smooth]coordinates{(-1.738,-1.501) (-1.716,-1.335) (-1.683,-1.172) (-1.639,-1.013) (-1.583,-0.860) (-1.518,-0.714) (-1.442,-0.576) (-1.357,-0.447) (-1.265,-0.329) (-1.166,-0.223) (-1.062,-0.129) (-0.954,-0.049) (-0.845,0.017) (-0.737,0.069) (-0.631,0.107) (-0.530,0.133) (-0.435,0.147) (-0.348,0.150) (-0.271,0.144) (-0.203,0.132) (-0.147,0.114) (-0.101,0.094) (-0.066,0.073) (-0.040,0.053) (-0.022,0.036) (-0.011,0.022) (-0.004,0.011) (-0.001,0.005) (-0.000,0.001) (-0.000,0.000) (0.000,0.000)};
+\draw[main,line width=1pt]plot[smooth]coordinates{(-1.738,1.501) (-1.716,1.335) (-1.683,1.172) (-1.639,1.013) (-1.583,0.860) (-1.518,0.714) (-1.442,0.576) (-1.357,0.447) (-1.265,0.329) (-1.166,0.223) (-1.062,0.129) (-0.954,0.049) (-0.845,-0.017) (-0.737,-0.069) (-0.631,-0.107) (-0.530,-0.133) (-0.435,-0.147) (-0.348,-0.150) (-0.271,-0.144) (-0.203,-0.132) (-0.147,-0.114) (-0.101,-0.094) (-0.066,-0.073) (-0.040,-0.053) (-0.022,-0.036) (-0.011,-0.022) (-0.004,-0.011) (-0.001,-0.005) (-0.000,-0.001) (-0.000,-0.000) (0.000,0.000)};
+\end{scope}
+\draw[black!55](1.7,-1.43)rectangle(6.25,1.43);
+\fill(2.87,0)circle(1.8pt);\node[anchor=north,inner sep=1pt,font=\scriptsize]at(2.75,-0.5){$-1$};
+\node[mbblue,anchor=south]at(4.2,2.3){$K=7$};\node[anchor=west,inner sep=1pt]at(7.7,5.0){$K=9$};
+\draw[-latex,main,line width=1pt](3.96,-4.3)--(3.6,-4.42);
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{$L(i\omega)$ for all $\omega$, and the part near $-1$ enlarged.}\label{fig:m94nyq}
+\end{minipage}
+\end{example}
+
+You only need the \emph{curve}, and you can measure $L(i\omega)$ on a real machine without any equation. The proof also works for $L=Ke^{-sT}/(s+1)$, a sensor that is late by $T$, because $|e^{-sT}|\le1$ on the right. There $1+L$ has infinitely many zeros, and the lab counts the bad ones for $T=1$.
+
+\quickq{$L=\frac k{s-2}$ with $k>0$. What is $P$, how often must the curve turn around $-1$, and for which $k$ does it?}
+
+\lab{Count, then invert}{\cmd{unwrap}}
+
+\cmd{angle} jumps by $2\pi$ at the cut of $\operatorname{Log}$, and \cmd{unwrap} removes the jumps. \cmd{nyqcount} takes the frequencies $\omega=\tan x$, so they reach far out. \cmd{invlap} walks along a parabola with the numbers of Trefethen, Weideman and Schmelzer (2006). \cmd{plot} of a complex list draws points in the plane.
+
+\labcode{labs/ch04_loop.m}
+\labout{labs/out/ch04_loop.txt}
+
+\begin{keepbox}{Count the turns}
+\labcode{labs/nyqcount.m}
+\end{keepbox}
+\begin{keepbox}{Invert any transform with its bad points near $s\le0$}
+\labcode{labs/invlap.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Find the critical gain of the late sensor to three digits, then by formula: where is $L(i\omega)$ real and negative? (b)~$L=\frac{k+6s}{s^2-9}$ holds up a rod that tips over. Which $N$ do you need? Test $k=5$ and $k=18$. (c)~Why does \cmd{invlap} fail for $\sin t$? Print the error for $t=1,2,5,10$, and look where the poles are when $s=\frac zt$.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{30mm}L{49mm}L{69mm}@{}}\toprule
+You want & close the path & and use\\\midrule
+$\int_{-\infty}^\infty\frac pq\,dx$ & above, $\deg q\ge\deg p+2$ & residues above the axis\\
+$\int_{-\infty}^\infty\frac pq\,e^{i\omega x}dx$ & above for $\omega>0$, else below & Jordan's lemma; a real pole counts half\\
+$\int_0^{2\pi}$ of cos and sin & it is closed: $z=e^{i\theta}$ & residues with $|z|<1$\\
+$\sum f(n)$ & large squares & minus the residues of $\pi\cot(\pi z)f(z)$ at the poles of $f$\\
+$y(t)$ from $Y(s)$ & to the left & all residues of $e^{st}Y$, or the cut\\
+number of roots & around the region & turns of $f$ are $Z-P$; in a loop $Z=N+P$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Find all poles with their orders and residues: \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $\frac{3z+1}{z(z-1)}$\item $\frac1{z^2+4}$\item $\frac z{(z-2)^3}$\item $\frac{e^{2z}}{(z+1)^2}$\item $\tan z$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the integrals around $|z|=2$: \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $\oint\frac{5z-2}{z(z-1)}\,dz$\item $\oint\frac{dz}{(z^2+1)^2}$\item $\oint\frac{e^z}{z(z-1)^2}\,dz$\item $\oint\tan z\,dz$\item $\oint z^2e^{1/z}\,dz$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $\int_{-\infty}^\infty\frac{dx}{(x^2+1)(x^2+4)}$\item $\int_{-\infty}^\infty\frac{x^2}{(x^2+1)^2}\,dx$\item $\int_0^\infty\frac{dx}{1+x^6}$\item $\int_{-\infty}^\infty\frac{x\,dx}{(x^2+2x+2)^2}$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $\int_0^{2\pi}\frac{d\theta}{5-4\cos\theta}$\item $\int_0^{2\pi}\frac{\cos\theta}{5-4\cos\theta}\,d\theta$\item $\int_0^{2\pi}\cos^4\theta\,d\theta$, from the constant term of a Laurent series.\end{mbrow}
+\end{problem}
+\begin{problem}
+Find \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $\int_{-\infty}^\infty\frac{\cos x}{x^2+2x+2}\,dx$\item $\int_{-\infty}^\infty\frac{\sin x}{x(x^2+1)}\,dx$ (a pole on the path)\end{mbrow}
+\end{problem}
+\begin{problem}
+Find $y(t)$ for $t>0$ by residues: \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $\frac1{s^2(s+3)}$\item $\frac{s+1}{s^2+4s+13}$\item $\frac1{(s^2+1)^2}$\item $\frac{e^{-2s}}{s(s+1)}$\end{mbrow}
+\end{problem}
+\begin{problem}
+How many solutions \begin{mbrow}[itemjoin=\hspace{0.6em}]\item has $z^7-5z^3+1=0$ in $|z|<1$, and how many in $|z|<2$?\item has $e^z=4z$ in $|z|<1$?\item A curve $L(i\omega)$ turns twice clockwise around $-1$, and $L$ has one pole on the right. How many bad poles has the loop?\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Use them}
+\begin{problem}
+(A table for a microscope.) A table on soft springs has the gain $|H(i\omega)|^2=\frac1{(1-\omega^2)^2+4\zeta^2\omega^2}$, $0<\zeta<1$, in suitable units. Floor vibrations of all frequencies reach it with equal strength. The mean square of its swing is then proportional to $I=\int_{-\infty}^\infty|H(i\omega)|^2d\omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the poles above the axis are $\pm\sqrt{1-\zeta^2}+i\zeta$.\item Show that $I=\frac\pi{2\zeta}$.\item By which factor must $\zeta$ grow if the typical swing is to become half as large?\end{mbrow}
+\end{problem}
+\begin{problem}
+A satellite moves on the ellipse $r=\frac p{1+e\cos\theta}$, $0\le e<1$, and $r^2\frac{d\theta}{dt}=h$ is constant (Volume~M4, Chapter~3). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write its period as an integral over $\theta$.\item Differentiate $\int_0^{2\pi}\frac{d\theta}{a+b\cos\theta}=\frac{2\pi}{\sqrt{a^2-b^2}}$ by $a$ and find the period.\item How many times longer is it for $e=0.6$ than on the circle with the same $p$ and $h$?\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the transform $\int_{-\infty}^\infty f(t)\,e^{-i\omega t}dt$ for all real $\omega$: \begin{mbrow}[itemjoin=\hspace{0.5em}]\item $f=\frac1{t^2+2t+2}$\item $f=\frac1{(1+t^2)^2}$\end{mbrow}
+\end{problem}
+\begin{problem}
+(Floor heating.)\index{floor heating} Thin pipes lie parallel at the distance $d=15$~cm in a deep floor. Each gives the heat $q$ per meter. The heat that flows straight up at the height $b$ above a pipe is $\frac q{2\pi}\sum_n\frac b{b^2+n^2d^2}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the sum.\item Halfway between two pipes, $n$ is replaced by $n+\frac12$. Find this sum with residues, too.\item Compare both with their mean for $b=5$~cm. From which height on do they differ from the mean by less than 2\%?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Infinitely many poles.) A wall of thickness $\ell$ is insulated at $x=0$ and has the temperature 0. From $t=0$ on, its surface $x=\ell$ is kept at 1. With $u_t=au_{xx}$ \begin{mbrow}[itemjoin=\hspace{0.6em}]\item show that $U(x,s)=\frac{\cosh qx}{s\cosh q\ell}$ with $q=\sqrt{s/a}$, and why it has no branch cut.\item Find the poles, add up the residues (this is allowed here), and compare with Chapter~1.\item Concrete has $a=7\cdot10^{-7}$~m$^2$/s. When has the insulated side of a 20~cm wall gone half of the way?\end{mbrow}
+\end{problem}
+\begin{problem}
+Water runs through four equal tanks, each with $\frac1{s+1}$, $t$ in minutes. A heater in front adds $K$ times the difference between the wanted and the measured temperature of the last tank. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Where does $L(i\omega)$ cross the negative axis?\item For which $K>0$ is the loop stable, and what do you see at the limit?\item How many bad poles are there above it?\end{mbrow}
+\end{problem}
+\begin{problem}
+A reactor runs away by itself, and its thermometer is slow: $L=\frac K{(s-1)(0.1s+1)^2}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which $N$ do you need?\item Find $L(0)$ and the other point where the curve crosses the negative axis. For which $K$ is the loop stable?\item Find $N$ and $Z$ for $K=0.5$, 5 and 20.\end{mbrow}
+\end{problem}
+\begin{problem}
+(A late sensor.) $L=\frac{K\,e^{-sT}}{s+1}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Why is the loop stable for $0<K<1$, whatever $T$ is?\item $K=5$. For which $\omega>0$ is $|L(i\omega)|=1$? How late may the sensor be?\item Explain with the turning curve why a delay is worse for a large $K$.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) $c_{-1}$ is the mean of $(z-a)f(z)$ on a circle around $a$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\operatorname{Res}_{z=0}\frac1{z^2\sin z}$ from the sine series.\item Compare with the mean over $N=4$, 8, 16 points for $r=1$.\item What do you get for $r=4$ and $N=400$? Explain the number.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Frost.) Deep soil has the temperature 0. From $t=0$ on its surface is kept at 1, and $u_t=au_{xx}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $U(x,s)=\frac1s\,e^{-x\sqrt{s/a}}$.\item So $u_t$ has the transform $e^{-b\sqrt s}$. Use Example~\ref{ex:m94pulse} to show that $u=1-\frac2{\sqrt\pi}\int_0^\eta e^{-v^2}dv$ with $\eta=\frac x{2\sqrt{at}}$.\item This is $\frac12$ for $\eta=0.477$. How deep is half of the change felt after a day and after 30 days, if $a=5\cdot10^{-7}$~m$^2$/s?\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Explore and explain}
+\begin{problem}
+Say each time which condition fails, and what is true. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $\int_{-\infty}^\infty\frac{dx}{x^2-1}=0$, because no pole lies above the axis.\item $\int_{-R}^R\frac{x\,dx}{x^2+1}\to2\pi i\cdot\frac12=\pi i$.\item $\int_{-\infty}^\infty\frac{\cos x}{x^2+1}\,dx=2\pi i\frac{\cos i}{2i}=\pi\cosh1$.\item $\int_{-\infty}^\infty e^{-x^2}dx=0$, because $e^{-z^2}$ is holomorphic everywhere.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) $e^x=x$ has no real solution. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Count the turns of $e^z-z$ on $|z|=r$ for $r=1,2,5,8$. How many complex solutions are there?\item Show that $\frac1{2\pi i}\oint z\frac{f'}f\,dz$ is the sum of the zeros inside. Find it for $r=2$. What does it tell you about the two solutions there?\item Find them to four digits with Newton's method.\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $Y=\frac1{(s+1)(s-2)}$ and $g(t)=\frac1{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\infty}e^{st}Y\,ds$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $g$ for $t>0$ and for $t<0$ if $\sigma=3$, $\sigma=0$ and $\sigma=-2$.\item Which of the three belongs to a machine that is hit at $t=0$? Which one is bounded?\item What do you have to know besides $Y$?\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Starred problems}
+\begin{starproblem}
+(A logarithm.) Find $\int_0^\infty\frac{\ln x}{(1+x^2)^2}\,dx$. Use $\frac{\operatorname{Log}z}{(1+z^2)^2}$, and go from $-R$ to $R$ along the axis, around 0 on a small half circle above, and back on a big one. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that both half circles give nothing in the limit.\item What does the way along the negative axis give?\item Find the residue at $i$, and both integrals that the real and the imaginary part contain.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A slice of a pie.) Let $n\ge2$ be a whole number and $I_n=\int_0^\infty\frac{dx}{1+x^n}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Go from 0 to $R$, on the circle to $Re^{2\pi i/n}$, and straight back. How does the last piece depend on the first?\item Show that $I_n=\frac{\pi/n}{\sin(\pi/n)}$.\item What is the limit for $n\to\infty$? Could you have guessed it from the graph?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Quarter turns.) Let $D$ be a polynomial of degree $n$ with real coefficients, a positive leading one, and no zero on the imaginary axis. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $D(i\omega)$ turns around 0 by $n-2Z$ quarter turns counterclockwise while $\omega$ runs from 0 to $\infty$, where $Z$ is the number of zeros on the right.\item So all zeros lie on the left exactly if there are $n$ quarter turns. Use this for $s^3+as^2+bs+c$ with $a,b,c>0$, and find again that you need $ab>c$ (Volume~M8, Chapter~2).\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A rectangle, and changing signs.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Integrate $\frac{e^{i\omega z}}{\cosh z}$ around the rectangle with the corners $\pm R$ and $\pm R+\pi i$. Show that $\int_{-\infty}^\infty\frac{e^{i\omega x}}{\cosh x}\,dx=\frac\pi{\cosh(\pi\omega/2)}$ for real $\omega$.\item For which $c>0$ is $\frac1{\cosh cx}$ its own Fourier transform, up to a factor?\item $\frac\pi{\sin\pi z}$ has simple poles at the whole numbers. Find the residues, and with them $\sum_{n=-\infty}^\infty\frac{(-1)^n}{n^2+b^2}$ and $1-\frac14+\frac19-\frac1{16}+\cdots$ (On the squares of Theorem~\ref{thm:m94sum} $\frac1{|\sin\pi z|}\le1$.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A blur that can be undone.) A camera adds up what it saw, with fading weights: $y_n=b_0x_n+b_1x_{n-1}+\dots+b_Mx_{n-M}$, $b_0>b_1>\dots>b_M>0$. Undoing it is the recurrence $\frac1{H(z)}$ (Volume~M8, Chapter~2). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $p(z)=b_0z^M+\dots+b_M$. Show that $(z-1)p(z)=b_0z^{M+1}-g(z)$, where $g$ has only positive coefficients with the sum $b_0$.\item Use Rouché's theorem on $|z|=r$ for each $r>1$. Conclude that all zeros of $p$ have $|z|\le1$.\item Show that no zero has $|z|=1$. So the undoing is stable.\item What goes wrong with equal weights?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

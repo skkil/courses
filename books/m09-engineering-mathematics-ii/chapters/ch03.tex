@@ -1,0 +1,388 @@
+\chapter{Complex Functions and Contour Integrals}
+\chaptermark{Complex functions and contour integrals}
+
+\begin{opening}
+You know how air flows around a round pipe. Which formula turns this into the flow around a wing? And why does a circle of its values tell you everything inside?
+\end{opening}
+
+\bigpicture
+
+A function $f(z)$ of a complex variable has a derivative only if it treats all directions alike: near each point it only turns and stretches the plane. So its real and imaginary part both solve Laplace's equation, and a solution on one shape becomes a solution on another if you put $f$ into it. That gives the wing below, and in the project the temperature of a plate. Then walk around a closed path and add up $f(z)\,dz$. If $f$ has a derivative everywhere inside, you get 0. With a bad point inside you get a number that doesn't depend on the path. It follows that the values on a circle fix everything inside.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.88,st/.style={mbblue!80,line width=0.6pt}]
+\begin{scope}
+\clip(-2.6,-1.5)rectangle(2.6,1.5);
+\draw[st](1.36,-1.75)--(1.99,-1.63)--(2.60,-1.54);
+\draw[st](-2.60,-1.52)--(-2.13,-1.49)--(-1.72,-1.49)--(-1.36,-1.51)--(-0.48,-1.61)--(-0.20,-1.62)--(0.07,-1.60)--(0.33,-1.57)--(0.61,-1.51)--(1.45,-1.27)--(1.79,-1.18)--(2.17,-1.12)--(2.59,-1.07);
+\draw[st](-2.60,-1.02)--(-2.02,-0.97)--(-1.79,-0.97)--(-1.59,-0.98)--(-1.43,-1.00)--(-1.27,-1.03)--(-0.73,-1.19)--(-0.49,-1.25)--(-0.22,-1.28)--(0.04,-1.28)--(0.30,-1.23)--(0.56,-1.16)--(0.78,-1.06)--(1.29,-0.81)--(1.44,-0.75)--(1.59,-0.70)--(1.79,-0.66)--(2.01,-0.62)--(2.60,-0.57);
+\draw[st](-2.60,-0.51)--(-1.82,-0.35)--(-1.13,-0.19);
+\draw[st](1.00,-0.00)--(1.75,-0.04)--(2.60,-0.06);
+\draw[st](-2.59,0.02)--(-2.39,0.08);
+\draw[st](-2.39,0.08)--(-2.04,0.22)--(-1.89,0.29)--(-1.76,0.37)--(-1.56,0.53)--(-1.12,0.95)--(-0.97,1.06)--(-0.83,1.15)--(-0.67,1.23)--(-0.51,1.29)--(-0.34,1.33)--(-0.17,1.36)--(0.01,1.36)--(0.19,1.34)--(0.36,1.30)--(0.54,1.24)--(0.68,1.17)--(0.83,1.09)--(1.39,0.73)--(1.54,0.65)--(1.70,0.59)--(1.88,0.54)--(2.09,0.50)--(2.60,0.44);
+\draw[st](-2.60,0.52)--(-2.29,0.64)--(-2.01,0.77)--(-1.77,0.90)--(-1.23,1.24)--(-0.92,1.39)--(-0.73,1.47)--(-0.55,1.52)--(-0.37,1.56)--(-0.18,1.58)--(-0.01,1.59)--(0.16,1.58)--(0.33,1.56)--(0.51,1.52)--(0.83,1.42)--(1.47,1.18)--(1.78,1.07)--(2.16,0.98)--(2.60,0.92);
+\draw[st](-2.60,0.99)--(-2.12,1.18)--(-1.21,1.58)--(-0.96,1.68)--(-0.71,1.75);
+\draw[st](0.81,1.75)--(1.89,1.48)--(2.24,1.42)--(2.60,1.37);
+\draw[st](-2.60,1.43)--(-1.71,1.75);
+\draw[fill=mbtint,draw=mbblue,line width=1pt](-0.08,0.08)circle(1.083);
+\end{scope}
+\fill(1,0)circle(1.7pt)node[anchor=east,inner sep=3pt]{1};
+\draw[maparrow](2.95,0)--(4.35,0)node[midway,above]{$w=z+\frac1z$};
+\begin{scope}[xshift=7.95cm]
+\begin{scope}\clip(-3.3,-1.5)rectangle(3.3,1.5);
+\draw[st](-2.48,-1.75)--(-1.83,-1.65)--(-1.22,-1.58)--(-0.55,-1.51)--(0.15,-1.46)--(1.39,-1.40)--(3.30,-1.37);
+\draw[st](-3.29,-1.43)--(-2.27,-1.24)--(-1.72,-1.15)--(-1.09,-1.08)--(-0.27,-1.01)--(0.47,-0.96)--(1.17,-0.93)--(3.30,-0.93);
+\draw[st](-3.30,-0.97)--(-2.17,-0.72)--(-1.82,-0.66)--(-1.31,-0.60)--(-0.20,-0.51)--(0.54,-0.47)--(1.19,-0.45)--(3.30,-0.49);
+\draw[st](-3.30,-0.52)--(-2.79,-0.39)--(-2.40,-0.27)--(-2.13,-0.15)--(-2.04,-0.09)--(-1.99,-0.04);
+\draw[st](2.00,-0.00)--(2.53,-0.04)--(3.30,-0.06);
+\draw[st](-3.30,-0.07)--(-2.81,0.07);
+\draw[st](-2.81,0.07)--(-2.48,0.18)--(-1.98,0.40)--(-1.72,0.48)--(-1.51,0.53)--(-1.28,0.57)--(-0.76,0.62)--(-0.28,0.63)--(0.25,0.61)--(0.82,0.56)--(2.18,0.41)--(2.69,0.38)--(3.30,0.37);
+\draw[st](-3.30,0.36)--(-2.87,0.47)--(-2.10,0.71)--(-1.76,0.80)--(-1.29,0.89)--(-0.77,0.94)--(-0.26,0.96)--(0.31,0.95)--(0.85,0.92)--(2.26,0.82)--(3.30,0.79);
+\draw[st](-3.30,0.78)--(-2.21,1.05)--(-1.76,1.14)--(-1.24,1.22)--(-0.68,1.28)--(-0.15,1.30)--(0.43,1.30)--(2.36,1.22)--(3.29,1.20);
+\draw[st](-3.29,1.18)--(-2.33,1.39)--(-1.78,1.49)--(-1.21,1.57)--(-0.62,1.62)--(-0.07,1.65)--(0.56,1.66)--(2.48,1.62)--(3.30,1.61);
+\draw[st](-3.30,1.58)--(-2.42,1.75);
+\draw[fill=mbtint,draw=mbblue,line width=1pt](2.0,0.0)--(1.10,0.16)--(0.55,0.24)--(-0.01,0.30)--(-0.50,0.32)--(-0.75,0.32)--(-1.02,0.31)--(-1.23,0.28)--(-1.45,0.25)--(-1.64,0.21)--(-1.80,0.16)--(-1.93,0.11)--(-1.97,0.08)--(-2.0,0.05)--(-2.02,0.01)--(-2.02,-0.02)--(-1.99,-0.04)--(-1.95,-0.06)--(-1.89,-0.08)--(-1.81,-0.09)--(-1.60,-0.11)--(-1.17,-0.09)--(0.11,0.01)--(0.78,0.04)--(1.12,0.05)--(1.44,0.04)--(1.75,0.03)--(2.0,0.0)--cycle;\end{scope}
+\fill(2,0)circle(1.7pt)node[anchor=north,inner sep=3pt]{2};
+\end{scope}
+\end{tikzpicture}
+\caption{The same air, before and after one formula.}\label{fig:m93open}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{6mm plus 2mm}{2.2mm}\tcbset{mbframe/.append style={before skip=3.5mm,after skip=3.5mm,top=2.2mm,bottom=2.2mm}}
+\section{One derivative for all directions}
+
+\keyidea{If $f=u+iv$ has a complex derivative, then $u_x=v_y$ and $u_y=-v_x$. So $u$ and $v$ both solve Laplace's equation, and their level curves cross at right angles.}
+
+The \term[derivative!complex]{complex derivative} is $f'(z)=\lim\limits_{h\to0}\frac{f(z+h)-f(z)}h$, where $h$ is complex and the limit must be the same however $h$ goes to 0. If $f'(z)$ exists for every $z$ in an open set $D$, then $f$ is \term[holomorphic function]{holomorphic} on $D$. (Many engineers say \emph{analytic}.\index{analytic function}) All rules for derivatives stay, with the same proofs. So $(z^n)'=nz^{n-1}$, and a fraction of polynomials is holomorphic wherever its bottom isn't 0. But $\bar z$ has no derivative: $\bar h/h$ is 1 for real $h$ and $-1$ for imaginary $h$.
+
+For small $h$, $f(z+h)\approx f(z)+f'(z)\,h$. So with $f'(z)=re^{i\alpha}\ne0$ every small step $h$ is stretched by $r$ and turned by $\alpha$. A \term{region} is an open set in one piece, and it is \term{simply connected} if it has no holes: every closed path in it can be shrunk to a point without leaving it.
+
+\begin{theorem}{Cauchy-Riemann equations and harmonic pairs}\label{thm:m93CR}\index{Cauchy-Riemann equations}\index{harmonic function}\index{Laplace's equation!and holomorphic functions}
+Let $f=u+iv$ with real $u(x,y)$ and $v(x,y)$.
+\begin{parts}
+\item Where $f'$ exists, $u_x=v_y$, $\ u_y=-v_x$ and $f'=u_x+iv_x$. Conversely, if $u$ and $v$ have continuous partial derivatives near $z$ and satisfy the two equations at $z$, then $f'(z)$ exists.
+\item If $f$ is holomorphic, $u$ and $v$ are harmonic: $u_{xx}+u_{yy}=0$ and $v_{xx}+v_{yy}=0$. Where $f'\ne0$, the curves $u=$ constant and $v=$ constant cross at right angles.
+\item On a simply connected region every harmonic $u$ is the real part of a holomorphic function. Its partner $v$, the \term{harmonic conjugate}, is unique up to a constant.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) For real $h$ the limit is $u_x+iv_x$. For $h=i\ell$ it is $\frac1i(u_y+iv_y)=v_y-iu_y$. Compare. \emph{Conversely}, let $h=k+i\ell$. By the linear approximation (Volume~M6, Chapter~1), $f(z+h)-f(z)=(u_x+iv_x)k+(u_y+iv_y)\ell$ up to an error that is small compared with $|h|$. The equations give $u_y+iv_y=i(u_x+iv_x)$, so this is $(u_x+iv_x)h$. (b) $u_{xx}=v_{yx}=v_{xy}=-u_{yy}$, and the same for $v$. (Section~3.6 shows that these derivatives exist and are continuous.) The curves are perpendicular to $\nabla u$ and $\nabla v$, and $\nabla u\cdot\nabla v=u_xv_x+u_yv_y=0$. (c) We need $\nabla v=(-u_y,u_x)$. This field has the curl $u_{xx}+u_{yy}=0$, so it has a potential, on a disc or rectangle by Volume~M6, Chapter~4, and in general by Volume~M20, Chapter~5.
+\end{proof}
+
+\textbf{Finding the partner.} $u=x^3-3xy^2-2y$ is harmonic, since $6x-6x=0$. From $v_y=u_x=3x^2-3y^2$ you get $v=3x^2y-y^3+g(x)$. Then $v_x=6xy+g'(x)$ must be $-u_y=6xy+2$, so $g=2x+C$. Together $f=z^3+2iz+iC$.
+
+\quickq{Is $e^x(\cos y-i\sin y)$ holomorphic? Find $f$ with the real part $2xy+3x$.}
+
+\section{Exponential, logarithm and powers}
+
+\keyidea{$e^z$ repeats after $2\pi i$. So a logarithm is known only up to multiples of $2\pi i$. You choose one value, and pay with a cut along which it jumps.}
+
+From $e^{x+iy}=e^x(\cos y+i\sin y)$ the Cauchy-Riemann equations give $(e^z)'=e^z$ everywhere. The size of $e^z$ is $e^x$ and its angle is $y$. Sine and cosine come from it as before, $\cos z=\frac12(e^{iz}+e^{-iz})$, but they aren't bounded any more: $\cos iy=\cosh y$.
+
+\begin{definition}{Logarithm and powers}\label{def:m93log}\index{logarithm!complex}\index{principal value!of the logarithm}
+For $z\ne0$ the solutions of $e^w=z$ are $w=\ln|z|+i(\operatorname{Arg}z+2\pi k)$, $k=0,\pm1,\dots$, where $\operatorname{Arg}z$ is the angle of $z$ with $-\pi<\operatorname{Arg}z\le\pi$. The \term{principal logarithm} is $\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z$, and $z^a=e^{a\operatorname{Log}z}$ is the principal value of a power.
+\end{definition}
+
+So $e^z=-2$ for $z=\ln2+i\pi(2k+1)$. In MATLAB \cmd{(-8)\^{}(1/3)} is the principal value $1+i\sqrt3$.
+
+\smallskip \begin{minipage}[c]{80mm}\setlength{\parskip}{0.6em}
+$\operatorname{Log}$ is holomorphic on the plane without the numbers $z\le0$, with $(\operatorname{Log}z)'=\frac1z$: the partial derivatives of $\frac12\ln(x^2+y^2)$ are $\frac{(x,\,y)}{x^2+y^2}$ and those of the angle $\frac{(-y,\,x)}{x^2+y^2}$, so $u_x+iv_x=\frac{x-iy}{x^2+y^2}$.
+
+On the negative axis its imaginary part jumps from $\pi$ to $-\pi$. Such a line is a \term{branch cut}. Some cut from 0 outward is needed, because the angle grows by $2\pi$ on a walk around 0. But you may choose where it runs. Each holomorphic choice of values is a \term{branch} of the logarithm.
+\end{minipage}\hfill\begin{minipage}[c]{74mm}\centering
+\begin{tikzpicture}[fig,font=\scriptsize]
+\begin{scope}[scale=0.33]
+\fill[mbmid](-0.693,0.785)rectangle(0,1.571);
+\foreach\k in{-0.75,-0.5,-0.25,0.25,0.5,0.75}\draw[other,line width=0.7pt](-2.4,{\k*3.1416})--(1.5,{\k*3.1416});
+\foreach\x in{-1.386,-0.693,0,0.693,1.1}\draw[main,line width=0.8pt](\x,-3.1416)--(\x,3.1416);
+\draw[line width=1.5pt](-2.4,3.1416)--(1.5,3.1416);\draw[line width=1.5pt,densely dashed](-2.4,-3.1416)--(1.5,-3.1416);
+\draw[-latex,black!75](-2.6,0)--(2.4,0)node[anchor=west]{};\draw[-latex,black!75](0,-3.5)--(0,3.9)node[anchor=west]{};
+\node[anchor=west]at(1.55,3.14){$\pi$};\node[anchor=west]at(1.55,-3.14){$-\pi$};
+\end{scope}
+\draw[maparrow](1.35,0.35)--(2.35,0.35)node[midway,above]{$e^z$};\draw[maparrow](2.35,-0.35)--(1.35,-0.35)node[midway,below]{$\operatorname{Log}$};
+\begin{scope}[xshift=4.55cm,scale=0.33]
+\fill[mbmid](45:0.5)--(45:1)arc(45:90:1)--(90:0.5)arc(90:45:0.5);
+\foreach\r in{0.25,0.5,1,2,3}\draw[main,line width=0.8pt](0,0)circle(\r);
+\foreach\a in{45,90,135,225,270,315}\draw[other,line width=0.7pt](0,0)--(\a:3.0);
+\draw[-latex,black!75](-3.4,0)--(3.8,0)node[anchor=west]{};\draw[-latex,black!75](0,-3.2)--(0,3.4)node[anchor=west]{};
+\draw[line width=1.8pt](0,0)--(-3.2,0);\fill[white,draw=black](0,0)circle(3pt);
+\node[anchor=east]at(-3.3,0.4){$+i\pi$};\node[anchor=east]at(-3.3,-0.4){$-i\pi$};
+\end{scope}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{$e^z$ bends a strip around 0. Small squares stay nearly square. At the cut (thick) $\operatorname{Log}$ jumps by $2\pi i$.}\label{fig:m93exp}
+\end{minipage}
+
+And $\operatorname{Log}(z_1z_2)=\operatorname{Log}z_1+\operatorname{Log}z_2$ can fail by $2\pi i$: try $z_1=z_2=-1$.
+
+\quickq{Find all $z$ with $e^z=1+i\sqrt3$. Compare $\operatorname{Log}\bigl((-i)^2\bigr)$ with $2\operatorname{Log}(-i)$.}
+
+\section{Plane flow}
+
+\keyidea{A flow without sources and without curl is one holomorphic function $F=\Phi+i\Psi$. The curves $\Psi=$ constant are the paths of the fluid, and $F'(z)=v_x-iv_y$ is the velocity.}
+
+Take a flow in the plane whose velocity $\vc v=(v_x,v_y)$ has continuous partial derivatives, divergence 0 and curl 0 on a simply connected region. Then $(v_x,v_y)$ and $(-v_y,v_x)$ both have the curl 0, so they are gradients, $\nabla\Phi$ and $\nabla\Psi$. And $\Phi_x=v_x=\Psi_y$, $\Phi_y=v_y=-\Psi_x$ are the Cauchy-Riemann equations.
+
+\begin{theorem}{Complex potential}\label{thm:m93F}
+Such a flow has a holomorphic $F=\Phi+i\Psi$, the \term{complex potential}, with $\nabla\Phi=\vc v$ and $F'(z)=v_x-iv_y$. Its \term{stream function} $\Psi$ is constant along the flow. Across a curve from $A$ to $B$ the amount $\Psi(B)-\Psi(A)$ flows to the right, per second and meter of depth.
+\end{theorem}
+
+The last two sentences follow from $\vc v\cdot\nabla\Psi=0$ and from the flow across the curve, $\int v_x\,dy-v_y\,dx=\int\nabla\Psi\cdot d\vc r$. Without friction, fluid slides along a wall, so any line $\Psi=$ constant can be a wall. The same $F$ has other readings: $\Phi$ is a steady temperature and heat flows along the lines $\Psi=$ constant, or $\Phi$ is a voltage and these are the field lines.
+
+Potentials can be added. The building blocks are $Ue^{-i\alpha}z$, a wind of speed $U$ in the direction $\alpha$; $\frac q{2\pi}\operatorname{Log}z$, a \emph{source}\index{source!in a plane flow} that gives $q$ per second and meter; and $\frac{i\Gamma}{2\pi}\operatorname{Log}z$, a \emph{vortex}\index{vortex}, a flow in circles around 0. For the vortex and $z=r>0$, $F'=\frac{i\Gamma}{2\pi r}$ and so $v_y=-\frac\Gamma{2\pi r}$: with $\Gamma>0$ it turns clockwise. \emph{Throughout this chapter $\Gamma$ counts the circulation clockwise},\index{circulation!clockwise} because this makes the lift below positive. So $\Gamma=-\oint\vc v\cdot d\vc r$ if you go around counterclockwise, as in Volume~M6, Chapter~4. Around a source $\Psi$ jumps by $q$ at the cut, and around a vortex $\Phi$ jumps by $\Gamma$, but the velocity doesn't jump.
+
+\begin{example}{A pipe in the wind}\label{ex:m93cyl}\index{cylinder!flow around}\index{flow!around a cylinder}\index{lift}
+Let $F=U\bigl(z+\frac{a^2}z\bigr)+\frac{i\Gamma}{2\pi}\operatorname{Log}z$. Show that it flows around $|z|=a$. How fast is it there?
+
+\solution
+On $z=ae^{i\theta}$, $z+\frac{a^2}z=2a\cos\theta$ is real and $\operatorname{Im}(i\operatorname{Log}z)=\ln a$. So $\Psi=\frac\Gamma{2\pi}\ln a$ is constant, and the circle can be a wall. Far away $F'\to U$. On the circle
+\[F'=U\bigl(1-e^{-2i\theta}\bigr)+\frac{i\Gamma}{2\pi a}e^{-i\theta}=ie^{-i\theta}\Bigl(2U\sin\theta+\frac\Gamma{2\pi a}\Bigr).\]
+The bracket is the clockwise speed. With $\Gamma=0$ it is $2U$ at the top and 0 in front and behind. With $\Gamma>0$, for a cylinder that turns clockwise and drags air along, the air is faster above than below. Fast air has a low pressure. So the cylinder is lifted: the force points up and is $\rho U\Gamma$ per meter, where $\rho$ is the density of the air (Problem~24).
+\end{example}
+
+\quickq{Which flow is $F=-5iz$? How much passes between the points 0 and 2?}
+
+\section{Solving on another shape}
+
+\keyidea{A holomorphic map keeps angles, and it carries solutions of Laplace's equation along. So map your region to a half plane, solve there, and put $w=f(z)$ into the solution.}
+
+A curve $z(t)$ has the image $f(z(t))$ with the velocity $f'(z)\,z'(t)$. So where $f'\ne0$ all directions are turned by the same angle, and two curves that cross at $50\dg$ still do. Such a map is \term[conformal map]{conformal}. Where $f'=0$ this fails: $z^2$ doubles the angles at 0, and so it opens a corner.
+
+\begin{theorem}{Laplace's equation moves along}\label{thm:m93move}\index{conformal map!and Laplace's equation}
+Let the holomorphic $f$ map the region $D$ into the region $E$. If $T(w)$ is harmonic on $E$, then $T(f(z))$ is harmonic on $D$. The same holds for complex potentials.
+\end{theorem}
+
+The reason is the chain rule: on a small disc in $E$, $T$ is the real part of a holomorphic $G$, and $T(f(z))$ is the real part of $G(f(z))$. Values on the edge are carried along, too. An edge without heat flow stays one, because it is a line $\Psi=$ constant. To find a map, combine those of Table~\ref{tab:m93maps}. The fractions among them have a rule of their own:
+
+\begin{theorem}{Möbius maps}\label{thm:m93mob}\index{Moebius map@Möbius map}
+For $ad-bc\ne0$ the map $w=\frac{az+b}{cz+d}$ is conformal, and $z=\frac{dw-b}{-cw+a}$ undoes it. It sends every circle and every line to a circle or a line.
+\end{theorem}
+\begin{proof}
+$w'=\frac{ad-bc}{(cz+d)^2}\ne0$. For $c\ne0$, $w=\frac ac-\frac{ad-bc}{c}\cdot\frac1{cz+d}$. So the map consists of turns, stretches and shifts, which keep circles and lines, and of $\frac1z$. Every circle and line has an equation $A|z|^2+Bx+Cy+D=0$. Divide it by $|z|^2$ and put in $w=\frac1z=\frac{x-iy}{|z|^2}$: $A+B\operatorname{Re}w-C\operatorname{Im}w+D|w|^2=0$, an equation of the same kind.
+\end{proof}
+
+
+
+Three points decide where a circle goes. For example, $w=i\,\frac{1+z}{1-z}$ sends $-1,-i,1$ to $0,1,\infty$. So the unit circle becomes the real axis, and because of $0\to i$ the disc becomes the upper half plane. (Every simply connected region except the whole plane can be mapped to a disc, one to one and conformally: Volume~M34, Chapter~1.\index{Riemann mapping theorem})
+
+\begin{table}[H]\centering\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{@{}lL{47mm}L{34mm}l@{}}\toprule
+map $w=$ & from & to & back\\\midrule
+$z^{\pi/\alpha}$ & wedge $0<\operatorname{Arg}z<\alpha$ & half plane & $w^{\alpha/\pi}$, principal\\
+$e^z$ & strip $0<y<\pi$ & half plane & $\operatorname{Log}w$\\
+$\sin z$ & half strip $|x|<\frac\pi2$, $y>0$ & half plane & $\arcsin w$, in the half strip\\
+$i\,\frac{1+z}{1-z}$ & disc $|z|<1$ & half plane & $\frac{w-i}{w+i}$\\
+$\frac{z-a}{1-\bar az}$, $|a|<1$ & disc $|z|<1$, $a\to0$ & disc $|w|<1$ & $\frac{w+a}{1+\bar aw}$\\
+$\frac1z$ & outside $|z|>1$ & disc without 0 & $\frac1w$\\
+$\operatorname{Log}z$ & $1<|z|<R$, $0<\operatorname{Arg}z<\alpha$ & rectangle $\ln R$ by $\alpha$ & $e^w$\\
+$z+\frac1z$ & outside $|z|>1$ & plane without $[-2,2]$ & root of $z^2-wz+1$, $|z|>1$\\\bottomrule
+\end{tabular}
+\caption{Eight maps, one to one. ``Half plane'' means the upper one.}\label{tab:m93maps}
+\end{table}
+
+\textbf{From a pipe to a wing.}\index{Joukowski map}\index{wing} The map $w=z+\frac1z$ presses the circle $|z|=1$ flat. A slightly larger circle through $z=1$, here with the center $m=-0.08+0.08i$, becomes the wing of Figure~\ref{fig:m93open}. At $z=1$, $w'=1-\frac1{z^2}=0$. So the angle there is doubled, from $180\dg$ to $360\dg$, and the wing gets a sharp tail. The flow around it is $F(z)$ of the circle, read at $w$, and its velocity comes from $\frac{dF}{dw}=\frac{F'(z)}{w'(z)}$. At the tail the bottom is 0, but air doesn't run around a sharp edge with an infinite speed. So the circulation adjusts itself until $F'(1)=0$. If the wind rises at the angle $\alpha$ and $1-m=ae^{-i\beta}$, this gives $\Gamma=4\pi aU\sin(\alpha+\beta)$ (Problem~23), and the lift $\rho U\Gamma$ grows with $\alpha$ until in real air the flow breaks away.
+
+\textbf{Temperature.} In the half plane one solution is often enough. If the edge has the temperature $T_0$ for $a<x<b$ and 0 elsewhere, then
+\begin{equation}\label{eq:m93half}
+T(w)=\frac{T_0}\pi\bigl(\operatorname{Arg}(w-b)-\operatorname{Arg}(w-a)\bigr)=\frac{T_0}\pi\,\psi,
+\end{equation}
+where $\psi$ is the angle under which you see the warm piece from $w$. It is the imaginary part of a holomorphic function, and on the edge it is $\pi$ or 0. For a warm half line $x<0$ this is $\frac{T_0}\pi\operatorname{Arg}w$. (There is no other bounded solution: Volume~M21, Chapter~7.)
+
+\begin{example}{The half-heated disc, without a series}\label{ex:m93disc}
+On the rim of the unit disc the temperature is 1 above and 0 below. Chapter~1 found $T$ by adding up a series. Now find it with a map.
+
+\solution
+$w=i\,\frac{1+z}{1-z}$ takes the disc to the half plane, and the rim point $e^{i\theta}$ to $-\cot\frac\theta2$. So the upper half of the rim becomes $w<0$, and $T=\frac1\pi\operatorname{Arg}w$. Multiply top and bottom by $1-\bar z$:
+\[w=\frac{-2y+i\,(1-|z|^2)}{|1-z|^2},\qquad T=\frac12+\frac1\pi\arctan\frac{2y}{1-x^2-y^2}.\]
+In the $w$-plane the curves of equal temperature are rays from 0 to $\infty$. So in the disc they are arcs of circles from $-1$ to 1.
+\end{example}
+
+\projectstep{This formula is one of the three ways in which you will calculate the plate.}
+
+\quickq{The wedge $0<\operatorname{Arg}z<60\dg$ has the temperature 0 on its lower face and 90 on its upper one. Find $T$. Do you need a map?}
+
+\section{Integrals along a path}
+
+\keyidea{$\int f(z)\,dz$ adds up steps, each multiplied by the value of $f$. Around a closed path it is 0 if $f$ is holomorphic everywhere inside. So you may move a path as long as it crosses no bad point.}
+
+A \term{path} $C$ is given by $z(t)$, $a\le t\le b$, made of finitely many smooth pieces. For a continuous $f$ the \term{contour integral} is $\int_Cf(z)\,dz=\int_a^bf(z(t))\,z'(t)\,dt$, and $\oint$ for a closed path. Simple closed paths run counterclockwise, unless we say otherwise. With $dz=dx+i\,dy$ this is
+\begin{equation}\label{eq:m93uv}\int_Cf\,dz=\int_C(u\,dx-v\,dy)+i\int_C(v\,dx+u\,dy),\end{equation}
+two line integrals of Volume~M6, Chapter~4. So the speed doesn't matter, and going backward changes the sign. If $|f|\le M$ on $C$ and $C$ has the length $L$, then $\left|\int_Cf\,dz\right|\le ML$.\index{length bound} If $f=G'$ on a region that contains $C$, the integral is $G(\text{end})-G(\text{start})$, and 0 around every closed path. 
+
+\textbf{The one power that counts.} So around a circle with the center $a$ all powers $(z-a)^n$ with $n\ne-1$ give 0. The one that is left gives $\oint\frac{dz}{z-a}=\int_0^{2\pi}\frac{ire^{it}}{re^{it}}\,dt=2\pi i$, with $z=a+re^{it}$.
+
+\begin{theorem}{Cauchy's theorem}\label{thm:m93cauchy}\index{Cauchy's theorem}\index{contour integral!moving the path}
+\begin{parts}
+\item If $f$ is holomorphic on an open set that contains a simple closed path $C$ and its inside, then $\oint_Cf\,dz=0$. On a simply connected region this holds for every closed path, and $f$ has an antiderivative.
+\item If the simple closed path $C_1$ lies inside $C$, and $f$ is holomorphic on both and between them, then $\oint_Cf\,dz=\oint_{C_1}f\,dz$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+Let $f'$ be continuous. (It always is, but the proof of that has to wait until Volume~M21, Chapter~2: Goursat's theorem.\index{Goursat's theorem}) The fields in (\ref{eq:m93uv}) are $(u,-v)$ and $(v,u)$. Their curls $-v_x-u_y$ and $u_x-v_y$ are 0 by the Cauchy-Riemann equations. So Green's theorem gives (a), and with a hole (b). On a simply connected region both fields have potentials, and together these are the antiderivative.
+\end{proof}
+
+So you may pull a path tight until it hangs on the bad points inside, where $f$ isn't holomorphic. $\oint\frac{dz}{z-a}$ is $2\pi i$ for \emph{every} simple closed path around $a$, and 0 if $a$ lies outside. For $\bar z$, which isn't holomorphic, the size matters: a circle of radius $r$ gives $2\pi ir^2$.
+
+\quickq{Find $\int_Cz\,dz$ and $\int_C\frac{dz}z$ along the upper and along the lower half of the unit circle, both from 1 to $-1$. Why do only the first two agree?}
+
+\section{A circle knows everything inside}
+
+\keyidea{$f(w)$ is an average of the values around $w$ on a closed path. Expand this average in powers: every holomorphic function is a power series.}
+
+\begin{theorem}{Cauchy's formula and Taylor series}\label{thm:m93formula}\index{Cauchy's formula}\index{Taylor series!complex}
+Let $f$ be holomorphic on an open set that contains a simple closed path $C$ and its inside.
+\begin{parts}
+\item For $a$ inside, $f$ has all derivatives at $a$, and $\displaystyle f^{(n)}(a)=\frac{n!}{2\pi i}\oint_C\frac{f(z)}{(z-a)^{n+1}}\,dz$.
+\item If $f$ is holomorphic for $|z-a|<R$, then $\displaystyle f(w)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(w-a)^n$ for $|w-a|<R$.
+\item If $f$ is holomorphic on and inside the circle $|z-a|=r$ and $|f|\le M$ on it, then $|f^{(n)}(a)|\le\frac{n!\,M}{r^n}$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+\emph{(a) for $n=0$.} Shrink $C$ to a circle of radius $r$ around $a$ and write $f(z)=f(a)+(f(z)-f(a))$. The first part gives $2\pi if(a)$. The second is at most $\frac{\max|f(z)-f(a)|}r\cdot2\pi r$, which goes to 0 with $r$.
+
+\emph{The series.} Let $|w-a|<r<R$. On the circle $|z-a|=r$ use the formula for $f(w)$ and a geometric series:
+\[\frac1{z-w}=\frac1{(z-a)-(w-a)}=\sum_{n=0}^\infty\frac{(w-a)^n}{(z-a)^{n+1}},\qquad f(w)=\sum_{n=0}^\infty\underbrace{\frac1{2\pi i}\oint\frac{f(z)}{(z-a)^{n+1}}\,dz}_{c_n}\,(w-a)^n.\]
+You may integrate term by term, because on the whole circle the rest after $N$ terms is at most a constant times $\left(|w-a|/r\right)^N$. A power series can be differentiated term by term (Volume~M4, Chapter~4), so $c_n=\frac{f^{(n)}(a)}{n!}$. This is (b), and also (a), since the circle may be moved to $C$. For (c) use the length bound.
+\end{proof}
+
+On a circle $f(a)$ is the mean of $f$, as in Chapter~1. And (b) gives you a radius of convergence without a ratio test: the series reaches as far as the nearest bad point. So the series of $\frac1{1+x^2}$ at 0 ends at $|x|=1$, although nothing happens there on the real line. The reason is $\pm i$.
+
+\textbf{Integrals without integrating.} Around $|z|=2$, $\oint\frac{\cos\pi z}{z-1}\,dz=2\pi i\cos\pi=-2\pi i$, and $\oint\frac{e^{3z}}{z^3}\,dz=\frac{2\pi i}{2!}\cdot9=9\pi i$, because the second derivative of $e^{3z}$ at 0 is 9. Two bad points: from $\frac1{z^2+1}=\frac1{2i}\left(\frac1{z-i}-\frac1{z+i}\right)$ you get $\oint\frac{e^{tz}}{z^2+1}\,dz=2\pi i\,\frac{e^{it}-e^{-it}}{2i}=2\pi i\sin t$. The transform $\frac1{s^2+1}$ has turned back into $\sin t$, and Chapter~4 makes a method of it.
+
+A computer can differentiate this way: take $n!$ times the average of $\frac{f(z)}{(z-a)^n}$ over $N$ points of a circle. The error falls like a power $q^N$ with $q<1$ (Problem~25).
+
+\quickq{How far does the Taylor series of $\frac1{1+e^z}$ at 0 converge? Find $\oint\frac{z^2+1}{z-1}\,dz$ around $|z|=2$ and $|z|=\frac12$.}
+
+\section{Series around a bad point}
+
+\keyidea{In a ring around $a$, $f$ is a series with negative powers too. If you go around $a$, only the coefficient of $\frac1{z-a}$ is left.}
+
+\begin{theorem}{Laurent series}\label{thm:m93laurent}
+Let $f$ be holomorphic for $r<|z-a|<R$, where $0\le r<R\le\infty$. Then on this ring $\displaystyle f(w)=\sum_{n=-\infty}^\infty c_n(w-a)^n$ with $\displaystyle c_n=\frac1{2\pi i}\oint_C\frac{f(z)}{(z-a)^{n+1}}\,dz$ for every simple closed path $C$ in the ring that goes around $a$. This is the \term{Laurent series} of $f$ on the ring, and there is no other one.
+\end{theorem}
+\begin{proof}
+Take two circles around $a$ in the ring, $C_1$ inside of $w$ and $C_2$ outside. Cut out a small circle around $w$: by Cauchy's theorem and formula $f(w)=\frac1{2\pi i}\oint_{C_2}\frac{f(z)}{z-w}\,dz-\frac1{2\pi i}\oint_{C_1}\frac{f(z)}{z-w}\,dz$. The outer integral gives the powers $n\ge0$ as before. On $C_1$, $|z-a|<|w-a|$, so expand $-\frac1{z-w}=\sum_{k=0}^\infty\frac{(z-a)^k}{(w-a)^{k+1}}$. This gives the negative powers. \emph{Only one:} divide a second series by $(z-a)^{n+1}$ and integrate term by term. Only its $c_n$ is left.
+\end{proof}
+
+Use known series rather than the integral, and note your ring. For $f=\frac1{(z-1)(z-2)}=\frac1{z-2}-\frac1{z-1}$ around 0,
+\[\underbrace{\sum_{n\ge0}\left(1-2^{-n-1}\right)z^n}_{|z|<1},\qquad\underbrace{-\sum_{n\ge0}2^{-n-1}z^n-\sum_{n\ge1}z^{-n}}_{1<|z|<2},\qquad\underbrace{\sum_{n\ge1}\left(2^{n-1}-1\right)z^{-n}}_{|z|>2}.\]
+The $z$-transform of Volume~M8, Chapter~2, $X(z)=\sum x_nz^{-n}$, is a Laurent series outside a disc. So the way back is an integral around a large circle, $x_n=\frac1{2\pi i}\oint X(z)z^{n-1}dz$.\index{z-transform!inverse}
+
+\begin{definition}{Singular points and residues}\label{def:m93res}
+Let $f$ be holomorphic for $0<|z-a|<R$ but not at $a$. Then $a$ is an \term[singular point]{isolated singular point}. Take the Laurent series in \emph{this} ring, right next to $a$. The coefficient $c_{-1}$ is the \term{residue} $\operatorname{Res}_{z=a}f$. The point is \term[removable singular point]{removable} if there are no negative powers, a \term[pole!of order m@of order $m$]{pole of order $m$} if $\frac1{(z-a)^m}$ is the last one (\emph{simple} for $m=1$), and \term[essential singular point]{essential} if there are infinitely many.
+\end{definition}
+
+So $\oint f\,dz=2\pi i\operatorname{Res}_{z=a}f$ on a small circle around $a$. For instance $\frac{\sin z}{z^4}=\frac1{z^3}-\frac1{6z}+\frac z{120}-\cdots$ has a pole of order 3 with the residue $-\frac16$. For $\frac{\sin z}z$ the point 0 is removable: give the function the value 1 there, and it is holomorphic. So such a point doesn't stop a Taylor series. $e^{1/z}=1+\frac1z+\frac1{2z^2}+\cdots$ has an essential point with the residue 1. At a pole $|f|\to\infty$, but near an essential point $f$ comes close to every number (Volume~M21, Chapter~4).
+
+\quickq{Which kind of point is 0 for $\frac{1-\cos z}{z^3}$ and for $z^3e^{1/z}$? Find the residues.}
+
+\lab{A wing from a circle}{\cmd{pcolor}, \cmd{shading flat}}
+
+A grid in the plane is one complex matrix, and a map is one line. The script draws the flow around the circle in stripes with equal amounts of air and moves it to the wing. The wind has the speed 1 and rises by $\alpha$, so \cmd{F} is Example~\ref{ex:m93cyl} with $s\,e^{-i\alpha}$ in place of $z$, where $s=z-m$. \cmd{pcolor(X, Y, C)} colors the cells of any bent grid, \cmd{shading flat} leaves out the grid lines. The \emph{lift number} is the lift divided by $\frac12\rho U^2$ and by the length of the wing (its \emph{chord}), so $\frac{2\Gamma}{U\cdot\text{chord}}$. At the end the script adds up $F'(z)\,dz$ on two circles.
+
+\labcode{labs/ch03_wing.m}
+\labout{labs/out/ch03_wing.txt}
+
+\begin{keepbox}{Derivatives from a circle}
+\labcode{labs/contourderiv.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Why do both circles give $-\Gamma$? Predict the result for $|z|=0.5$. (b)~Set \cmd{G = 0} and look at the tail. Where does the air leave the wing now? (c)~Print the lift number for $\alpha=0,2,\dots,10$ degrees. By how much does it grow per degree? (d)~Find $f^{(5)}(0)$ for $f=\frac{e^z}{\cos z}$ (it is 36) with the radii 0.001, 1 and 1.6. Explain what happens.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{34mm}L{114mm}@{}}\toprule
+Holomorphic & $u_x=v_y$, $u_y=-v_x$; $\ u$ and $v$ are harmonic\\
+Logarithm & $\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z$, a jump of $2\pi i$ at the cut; $\ z^a=e^{a\operatorname{Log}z}$\\
+Plane flow & $F=\Phi+i\Psi$, $\ F'=v_x-iv_y$, $\ \Psi$ constant along it; $\ $lift $\rho U\Gamma$\\
+Maps & keep angles where $f'\ne0$; $\ T(f(z))$ is harmonic if $T$ is; Table~\ref{tab:m93maps}\\
+Cauchy & $\oint f\,dz=0$, $\quad f^{(n)}(a)=\frac{n!}{2\pi i}\oint\frac{f(z)}{(z-a)^{n+1}}\,dz$\\
+Series & Taylor up to the nearest bad point; Laurent in a ring; $\ \operatorname{Res}=c_{-1}$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Where does $f'$ exist, and what is it? On which open sets is $f$ holomorphic? \begin{mbrow}[itemjoin=\hspace{0.7em}]\item $z^3-2iz$\item $\frac z{z^2+1}$\item $|z|^2$\item $e^{-z}$\item $x^2-y^2-2ixy$\end{mbrow}
+\end{problem}
+\begin{problem}
+Which functions are harmonic? If $u$ is, find all holomorphic $f$ with the real part $u$, in terms of $z$. \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $u=x^2+y^2$\item $u=x^2-y^2+4xy$\item $u=e^{-x}\cos y$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $\operatorname{Log}(-5i)$,\item all $z$ with $e^{2z}=i$,\item the principal value of $(-1)^i$,\item all $z$ with $\cos z=2$,\item $\operatorname{Log}(w^2)-2\operatorname{Log}w$ for $w=-1+i$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Water flows with $F=(3-4i)z$, in m$^2$/s. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the velocity, the speed and $\Psi$.\item How much flows across the segment from 0 to $2i$, and how much across the one from 0 to $3+4i$?\item Now $F=z^2$ in the corner $x,y>0$. Where is the water at rest, and which curves does it follow?\end{mbrow}
+\end{problem}
+\begin{problem}
+Go from 0 to $1+i$, first on a straight line, then along the real axis to 1 and straight up. Find both ways \begin{mbrow}\item $\int z^2\,dz$\item $\int\operatorname{Re}z\,dz$.\end{mbrow} Why do the ways agree only once?
+\end{problem}
+\begin{problem}
+Find the integrals around $|z|=3$: \begin{mbrow}[itemjoin=\hspace{0.7em}]\item $\oint z^2e^z\,dz$\item $\oint\frac{dz}{z-2}$\item $\oint\frac{dz}{z-4}$\item $\oint\frac{e^z}{(z-1)^2}\,dz$\item $\oint\bar z\,dz$\item $\oint\frac{dz}{z^2-4}$\end{mbrow}
+\end{problem}
+\begin{problem}
+What kind of singular point is 0, and what is the residue there? \begin{mbrow}[itemjoin=\hspace{0.7em}]\item $\frac{e^z-1}z$\item $\frac{e^{2z}}{z^3}$\item $z^2\sin\frac1z$\item $\frac1{z(z-2)}$. Find both Laurent series of (d) around 0.\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Use them}
+\begin{problem}
+(A bend in a copper track.) A flat track on a circuit board fills $r_1<|z|<r_2$, $0<\operatorname{Arg}z<\frac\pi2$, with $r_1=1$~mm and $r_2=3$~mm. The voltage is $V_0$ at one end ($\operatorname{Arg}z=\frac\pi2$) and 0 at the other. No current crosses the curved edges. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $V=\frac{2V_0}\pi\operatorname{Arg}z$. Onto which rectangle does $\operatorname{Log}$ map the track?\item A rectangle of length $\ell$ and width $s$ has the resistance $R_0\frac\ell s$, with $R_0=0.50$~m$\Omega$ for this copper. Conformal maps keep the resistance. Why? What is it here?\item Where is the current density largest, and how many times that at the outer edge is it?\end{mbrow}
+\end{problem}
+\begin{problem}
+(What a well catches.)\index{groundwater} Groundwater drifts in the $x$-direction, 0.050~m$^3$ a day through each square meter. A well at 0 pumps 40~m$^3$ a day evenly out of a layer 10~m thick. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write down $F$. Where is the water at rest?\item How wide is the strip of water, far upstream, that ends in the well? How wide is it at $x=0$?\item A tank leaks far upstream, 30~m beside the $x$-axis. Does the well pump its water? And if it pumps only 20~m$^3$ a day?\end{mbrow}
+\end{problem}
+\begin{problem}
+A long metal wedge fills $0<\operatorname{Arg}z<60\dg$. Up to 10~cm from its edge both faces are kept at $0\dg$C, and beyond at $90\dg$C. Find the temperature in the middle plane at 5, 10 and 20~cm from the edge.
+\end{problem}
+\begin{problem}
+A tall cylinder of radius $a=1.5$~m turns clockwise in a wind of $U=10$~m/s. Take the ideal flow of Example~\ref{ex:m93cyl}. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $\Gamma=2\pi aU$. Where on the surface is the air at rest, and where is it fastest?\item For which $\Gamma$ do the two rest points meet? Find the lift per meter for it, with $\rho=1.2$~kg/m$^3$.\item If the turning surface alone made this circulation, its speed would be $\frac\Gamma{2\pi a}$. How many turns a minute is that? (Real cylinders reach less, because air slips and the flow breaks away.)\end{mbrow}
+\end{problem}
+\begin{problem}
+A large concrete slab, 20~cm thick, fills $0<y<d$. Its top is at $0\dg$C. Its bottom is at $100\dg$C for $x<0$ and at $0\dg$C for $x>0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $w=e^{\pi z/d}$ gives $T=\frac{100}\pi\operatorname{Arg}(w-1)-\frac{100\,y}d$.\item Find $T$ in the middle plane above the jump, and far to the left.\item Where in the middle plane is it $40\dg$C?\end{mbrow}
+\end{problem}
+\begin{problem}
+Use Cauchy's formula or a series, not a parametrization. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $\oint\frac{e^z}{z(z-2)}\,dz$ around $|z|=1$\item $\oint\frac{\sin z}{z^4}\,dz$ around $|z|=1$\item $\oint\frac{dz}{z^2+1}$ around $|z-i|=1$\item $\frac1{2\pi}\int_0^{2\pi}e^{\cos\theta}\cos(\sin\theta)\,d\theta$, a mean on the unit circle\end{mbrow}
+\end{problem}
+\begin{problem}
+Which lists $x_0,x_1,x_2,\dots$ have the $z$-transforms \begin{mbrow}[itemjoin=\hspace{0.7em}]\item $e^{1/z}$,\item $\frac1{(z-0.5)^2}$ (use the integral),\item $\operatorname{Log}\left(1+\frac1z\right)$?\end{mbrow} Where does each series converge, and why there?
+\end{problem}
+\begin{problem}
+Find the radius of convergence of the Taylor series without calculating one coefficient. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item $\tan z$ at 0\item $\frac z{e^z-1}$ at 0\item $\frac1{z^2+2z+5}$ at 1\item $\frac{\sin z}z$ at 0\item $\frac1{1+x^2}$ at $x=2$\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) $g(x)=\frac1{1+e^{-x}}$ has $g'''(0)=-\frac18$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find it with \cmd{contourderiv}, $N=32$ and $r=1,2,3,3.2$. Explain the errors.\item Now take the difference quotient $\frac{g(2h)-2g(h)+2g(-h)-g(-2h)}{2h^3}$ with $h=10^{-1},\dots,10^{-6}$. What is the smallest error, and what goes wrong below that $h$?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that in a plane flow $\oint_CF'(z)\,dz=-\Gamma+iq$, where $\Gamma$ is the clockwise circulation around $C$ and $q$ the flow outward through $C$.\item Which flow has a simple pole of $F'$ with a real residue, and which one with an imaginary residue?\item $F'(z)=\frac{6z}{z^2+4}$, in m/s with $z$ in m. Describe the flow and find $q$ for $|z|=5$.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Find the mistakes. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Ada: ``$\operatorname{Log}z$ is an antiderivative of $\frac1z$, so $\oint\frac{dz}z=0$ around the unit circle.''\item Bo: ``$\oint\frac{dz}{z^2}=0$ around the unit circle, so $\frac1{z^2}$ is holomorphic inside.''\item Cem: ``$\frac1{z(z-1)}=\frac1{z^2}+\frac1{z^3}+\cdots$ has no term $\frac1z$. So its residue at 0 is 0.''\item Dia: ``On the ring $1<|z|<2$, $\ln|z|$ is harmonic. So it is the real part of a holomorphic function there.''\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Continue the lab. The speed on the wing is $\left|\frac{F'(z)}{1-1/z^2}\right|$ for $z=m+ae^{it}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Plot it over $\operatorname{Re}w$, and mark the upper and the lower side. Where is the air fastest?\item Do the same with $\Gamma=0$. What happens near the tail?\item In real air a pressure that rises quickly along the wing tears the flow off. Where would you expect this?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Mercator's map.)\index{Mercator's map} A map of the northern half of the Earth with the pole at 0 keeps all angles. The point with the latitude $\varphi$ and the longitude $\lambda$ lies at $z=r(\varphi)e^{i\lambda}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What does $\operatorname{Log}$ do to the circles of latitude and to the meridians? Why are all angles still right?\item On a globe of radius 1 the circle of latitude $\varphi$ has the radius $\cos\varphi$. By which factor does the first map stretch lengths there, and by which one the map $\operatorname{Log}z$?\item Why does a ship with a constant compass course follow a straight line on the second map? And why does Greenland look too large?\end{mbrow}
+\end{problem}
+\enlargethispage{\baselineskip}\problemgroup{Starred problems}
+\begin{starproblem}
+(A pipe off its center.)\index{insulation!of a pipe} Insulation fills the space between $|z|=1$, at the temperature 0, and the hot pipe $\left|z-\frac25\right|=\frac25$, at the temperature $T_1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $w=\frac{z-a}{1-az}$ with a suitable real $a$, $0<a<1$, makes the two circles concentric. Use where the pipe meets the real axis.\item Find $T$, and its value at $z=-\frac12$.\item The heat that leaves the pipe per meter is $k$ times the change of the harmonic conjugate of $T$ on one walk around it. Compare it with a pipe of the same size in the center.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(What growth allows.)\index{Liouville's theorem}\index{fundamental theorem of algebra} Let $f$ be holomorphic on the whole plane. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Suppose $|f(z)|\le A(1+|z|^k)$ for all $z$, with a constant $A$ and a whole number $k\ge0$. Show that $f$ is a polynomial of degree at most $k$.\item So which bounded functions are holomorphic on the whole plane? Why is $\sin z$ no counterexample?\item Let $p$ be a polynomial of degree $n\ge1$ without a zero. Apply (b) to $\frac1p$ and conclude that every such polynomial has a complex zero.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The tail of the wing.) Let $w=z+\frac1z$. A circle with the center $m$ and the radius $a$ passes through 1 and has $-1$ inside. Let $1-m=ae^{-i\beta}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\frac{w-2}{w+2}=\left(\frac{z-1}{z+1}\right)^2$. By how much does the angle of $w-2$ jump when $z$ walks through 1 on the circle? What does this say about the two sides of the wing at the tail?\item The wind $U$ rises at the angle $\alpha$. Write down $F$ and show that $F'(1)=0$ gives $\Gamma=4\pi aU\sin(\alpha+\beta)$.\item Show that the speed at the tail is then $\frac Ua\cos(\alpha+\beta)$.\item Let $m=-\varepsilon$ with a small $\varepsilon>0$. Show that the wing is symmetric with the length 4 up to terms of order $\varepsilon^2$, and that its lift number $\frac{2\Gamma}{U\cdot\text{length}}$ is about $2\pi(1+\varepsilon)\sin\alpha$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The same lift for every shape.)\index{lift}\index{Blasius theorem} A steady flow goes around a body with the edge $C$. Outside of it $F'$ is holomorphic, and $F'(z)\to U>0$ far away. Without friction and gravity the pressure is $p=p_0-\frac\rho2|F'|^2$ (Bernoulli's equation). The force on the body per meter is $(X,Y)=-\oint_Cp\,\vc n\,ds$, with $\vc n\,ds=(dy,-dx)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $X-iY=-i\oint_Cp\,d\bar z$ with $d\bar z=dx-i\,dy$.\item On $C$ the air flows along $C$. Show that there $|F'|^2\,d\bar z=(F')^2\,dz$, so $X-iY=\frac{i\rho}2\oint_C(F')^2\,dz$.\item Far away $F'=U+\frac{c_{-1}}z+\frac{c_{-2}}{z^2}+\cdots$. Use Problem~17 to find $c_{-1}$.\item Show that $X=0$ and $Y=\rho U\Gamma$. What does the shape have to do with it?\item A glider needs 600~N for each meter of wing at 25~m/s in air of 1.2~kg/m$^3$. Which circulation is that?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Why averages on circles are so good.) Let $f(z)=\sum_{n\ge0}c_nz^n$ be holomorphic for $|z|\le R$ with $|f|\le M$ there, let $0<r<R$ and $q=\frac rR$. The points $z_k=re^{2\pi ik/N}$, $0\le k<N$, lie on the circle. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the mean of $z_k^n$ over all $k$ is $r^n$ if $N$ divides $n$, and 0 otherwise.\item Show that the mean of the $f(z_k)$ misses $f(0)$ by at most $M\frac{q^N}{1-q^N}$.\item For $n<N$ let $d$ be $n!$ times the mean of $f(z_k)z_k^{-n}$. Show that $\left|d-f^{(n)}(0)\right|\le\frac{n!\,M}{R^n}\cdot\frac{q^N}{1-q^N}$.\item So a small $r$ looks best. A computer makes an error of about $10^{-16}M$ in each $f(z_k)$. What does this do to $d$, and which $r$ would you take?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

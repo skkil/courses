@@ -1,0 +1,443 @@
+\chapter{Heat, Waves and Steady States}
+\chaptermark{Heat, waves and steady states}
+
+\begin{opening}
+You can reach a steel slab, a guitar string or a metal plate only at its edge. What does the inside do?
+\end{opening}
+
+\bigpicture
+
+A steel slab, 100~mm thick, leaves the furnace at $900\dg$C, and water keeps its two faces at $30\dg$C. After 233~s its middle has cooled to $100\dg$C. A guitar string, held at both ends and plucked near one of them, throws its corner to the other end and back, 110 times a second. And a square plate with one edge at $100\dg$C and three at $0\dg$C has exactly $25\dg$C in its center.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=6.2cm,height=4.9cm,xmin=0,xmax=1.08,ymin=0,ymax=1000,xtick={0,1},xticklabels={0,100 mm},ytick={300,600,900},xlabel={},ylabel={}]
+\addplot[main]coordinates{(0.000,30)(0.015,127)(0.031,222)(0.046,314)(0.062,400)(0.077,480)(0.092,553)(0.108,617)(0.123,673)(0.138,721)(0.154,761)(0.169,794)(0.185,820)(0.200,841)(0.240,875)(0.283,892)(0.327,898)(0.370,899)(0.5,900)(0.630,899)(0.673,898)(0.717,892)(0.760,875)(0.800,841)(0.815,820)(0.831,794)(0.846,761)(0.862,721)(0.877,673)(0.892,617)(0.908,553)(0.923,480)(0.938,400)(0.954,314)(0.969,222)(0.985,127)(1.000,30)};
+\addplot[main]coordinates{(0.000,30)(0.031,109)(0.062,187)(0.092,264)(0.123,337)(0.154,406)(0.185,470)(0.200,501)(0.240,573)(0.283,640)(0.327,695)(0.370,737)(0.413,768)(0.457,785)(0.500,791)(0.543,785)(0.587,768)(0.630,737)(0.673,695)(0.717,640)(0.760,573)(0.800,501)(0.831,439)(0.862,372)(0.892,301)(0.923,226)(0.954,149)(0.985,70)(1.000,30)};
+\addplot[main]coordinates{(0.000,30)(0.031,67)(0.062,103)(0.092,139)(0.123,174)(0.154,207)(0.185,239)(0.240,291)(0.283,327)(0.327,356)(0.370,380)(0.413,397)(0.457,408)(0.500,411)(0.543,408)(0.587,397)(0.630,380)(0.673,356)(0.717,327)(0.760,291)(0.815,239)(0.846,207)(0.877,174)(0.908,139)(0.938,103)(0.969,67)(1.000,30)};
+\addplot[main]coordinates{(0.000,30)(0.062,43)(0.123,56)(0.185,68)(0.240,78)(0.283,85)(0.327,90)(0.370,94)(0.413,98)(0.457,99)(0.500,100)(0.543,99)(0.587,98)(0.630,94)(0.673,90)(0.717,85)(0.760,78)(0.815,68)(0.877,56)(0.938,43)(1.000,30)};
+\foreach\y/\l in{900/5 s,791/30 s,411/90 s,100/233 s}{\edef\t{\noexpand\node[font=\noexpand\scriptsize,anchor=south,inner sep=1.5pt]at(axis cs:0.5,\y){\l};}\t}
+\end{axis}
+\begin{axis}[xshift=5.3cm,mbaxis,grid=none,axis x line=middle,axis y line=none,width=6.2cm,height=4.9cm,xmin=0,xmax=1.02,ymin=-1.15,ymax=1.15,xtick=\empty,xlabel={},axis line style={-,black!50}]
+\addplot[main,line width=1.3pt]coordinates{(0,0)(0.2,1)(1,0)};
+\addplot[mbblue!75,semithick]coordinates{(0.00,0)(0.20,-0.250)(0.60,0.500)(1.00,0)};
+\addplot[mbblue!75,semithick]coordinates{(0.00,0)(0.50,-0.625)(0.90,0.125)(1.00,0)};
+\addplot[main,densely dashed]coordinates{(0,0)(0.8,-1)(1,0)};
+\node[dot]at(axis cs:0,0){};\node[dot]at(axis cs:1,0){};
+\node[font=\scriptsize,anchor=west]at(axis cs:0.26,1.03){start};\node[font=\scriptsize,anchor=east]at(axis cs:0.72,-1.03){half a period later};
+\end{axis}
+\begin{scope}[fig,xshift=11.0cm,yshift=0.05cm,scale=0.92]
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.00,3.60)(0.03,3.21)(0.06,2.82)(0.10,2.43)(0.16,2.05)(0.24,1.67)(0.37,1.30)(0.56,0.96)(0.86,0.71)(1.22,0.57)(1.60,0.51)(1.99,0.51)(2.37,0.57)(2.74,0.71)(3.03,0.96)(3.22,1.30)(3.35,1.67)(3.43,2.05)(3.49,2.43)(3.53,2.82)(3.56,3.21)(3.59,3.60)};
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.00,3.60)(0.05,3.26)(0.11,2.93)(0.18,2.59)(0.26,2.26)(0.38,1.94)(0.53,1.64)(0.73,1.37)(0.99,1.15)(1.29,1.01)(1.63,0.94)(1.97,0.94)(2.30,1.01)(2.60,1.15)(2.86,1.37)(3.07,1.64)(3.22,1.94)(3.33,2.26)(3.41,2.59)(3.48,2.93)(3.54,3.26)(3.59,3.60)};
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.00,3.60)(0.08,3.33)(0.17,3.07)(0.28,2.81)(0.39,2.55)(0.53,2.31)(0.70,2.09)(0.90,1.89)(1.13,1.73)(1.38,1.62)(1.66,1.57)(1.93,1.57)(2.21,1.62)(2.46,1.73)(2.69,1.89)(2.89,2.09)(3.06,2.31)(3.20,2.55)(3.31,2.81)(3.42,3.07)(3.51,3.33)(3.59,3.60)};
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.00,3.60)(0.13,3.42)(0.26,3.24)(0.40,3.07)(0.54,2.91)(0.70,2.76)(0.88,2.63)(1.06,2.52)(1.26,2.42)(1.47,2.36)(1.69,2.33)(1.90,2.33)(2.12,2.36)(2.33,2.42)(2.53,2.52)(2.72,2.63)(2.89,2.76)(3.05,2.91)(3.19,3.07)(3.33,3.24)(3.47,3.42)(3.59,3.60)};
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.00,3.60)(0.15,3.48)(0.31,3.37)(0.47,3.27)(0.63,3.17)(0.79,3.08)(0.97,3.00)(1.14,2.94)(1.33,2.89)(1.51,2.85)(1.70,2.83)(1.89,2.83)(2.08,2.85)(2.26,2.89)(2.45,2.94)(2.62,3.00)(2.80,3.08)(2.96,3.17)(3.13,3.27)(3.28,3.37)(3.44,3.48)(3.59,3.60)};
+\draw[mbblue,line width=0.8pt]plot[smooth,tension=0.6]coordinates{(0.01,3.60)(0.18,3.54)(0.34,3.48)(0.51,3.43)(0.68,3.39)(0.85,3.35)(1.02,3.31)(1.19,3.28)(1.36,3.26)(1.53,3.24)(1.71,3.23)(1.88,3.23)(2.06,3.24)(2.23,3.26)(2.40,3.28)(2.57,3.31)(2.75,3.35)(2.91,3.39)(3.08,3.43)(3.25,3.48)(3.42,3.54)(3.58,3.60)};
+\draw[main](0,3.6)--(0,0)--(3.6,0)--(3.6,3.6);\draw[mbblue,line width=2.2pt](0,3.6)--(3.6,3.6);
+\foreach\y/\l in{3.235/80,2.83/60,2.33/40,1.57/20,0.94/10}\node[fill=white,inner sep=1pt,font=\scriptsize]at(1.8,\y){\l};
+\node[dot]at(1.8,1.8){};\node[font=\small,anchor=south]at(1.8,3.65){$100\dg$};
+\end{scope}
+\end{tikzpicture}
+\caption{Temperature in the slab, shape of the string (not to scale), and lines of equal temperature in the plate.}\label{fig:m91three}
+\end{figure}
+
+One method gives all three. Look for solutions that are a product: a shape along $x$ times something else. The ends allow only a list of shapes, the eigenfunctions of Volume~M8, Chapter~5. Each shape goes its own way. In the slab it fades, on the string it swings, and in the plate it dies out with the distance from the warm edge. Then add shapes until the sum fits what you know, the start or the edge. This is a Fourier series.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{5.5mm plus 2mm}{2mm}\tcbset{mbframe/.append style={before skip=3.2mm,after skip=3.2mm,top=2.2mm,bottom=2.2mm}}
+\section{Three equations}
+
+\keyidea{Heat flows and strings accelerate where the graph of $u$ is curved. Both laws come from the balance of a thin slice.}
+
+\textbf{Heat.} Let $u(x,t)$ be the temperature in a rod or slab that loses no heat sideways. By \term{Fourier's law} the heat flow per area is $q=-k\,u_x$, from warm to cold, with the conductivity $k$ of the material. A slice of area $A$ between $x$ and $x+dx$ gains $A\,\bigl(q(x)-q(x+dx)\bigr)$ watts, plus $A\,s\,dx$ if a source makes $s$ watts per volume. One degree more needs the energy $C$ per volume (density times specific heat). So $C\,A\,dx\;u_t=-A\,q_x\,dx+A\,s\,dx$, and
+\begin{equation}\label{eq:m91heat}
+u_t=a\,u_{xx}+\frac sC,\qquad a=\frac kC.
+\end{equation}
+This is the \term{heat equation}. The \term{diffusivity} $a$ (called $\kappa$ in Volume~M6) is $1.2\cdot10^{-5}$~m$^2$/s for steel and $1.4\cdot10^{-7}$~m$^2$/s for water at rest.
+
+\textbf{A string.} Let $u(x,t)$ be the small sideways displacement of a string with the tension $T$ and the mass $\mu$ per meter. At its right end a slice is pulled sideways by $T\sin\alpha\approx T\tan\alpha=T\,u_x(x+dx)$, at its left end by $-T\,u_x(x)$. The sum is $T\,u_{xx}\,dx$, and Newton's law $\mu\,dx\,u_{tt}=T\,u_{xx}\,dx$ gives the \term{wave equation}
+\begin{equation}\label{eq:m91wave}
+u_{tt}=c^2\,u_{xx},\qquad c=\sqrt{\frac T\mu}.
+\end{equation}
+
+\textbf{A plate.} Its slices are small squares, and $u_{xx}$ becomes $\Delta u=u_{xx}+u_{yy}$ (Volume~M6, Chapter~4). When nothing changes any more, $u_t=0$, and without sources
+\begin{equation}\label{eq:m91lap}
+\Delta u=u_{xx}+u_{yy}=0,
+\end{equation}
+\term{Laplace's equation}. A function with continuous second derivatives that satisfies it is \term[harmonic function]{harmonic}. Voltages where no charges are, and soap films with small slopes, are harmonic too.
+
+All three have many solutions. You must also say what happens at the edge, and how it starts: $u$ at $t=0$ for heat, $u$ \emph{and} $u_t$ for a string. Let $u_n$ be the slope in the direction out of the body.
+\begin{definition}{Conditions at an edge}\label{def:m91bc}\index{boundary condition}
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}lll@{}}
+value given (\term[Dirichlet condition]{Dirichlet}) & $u=g$: a face in stirred water & string: a held end\\
+slope given (\term[Neumann condition]{Neumann}) & $-k\,u_n=q$: a heater; $u_n=0$: insulated & a sliding end\\
+exchange (\term[Robin condition]{Robin}) & $-k\,u_n=h\,(u-u_{\text{air}})$: a face in air & an end on a spring
+\end{tabular}
+\end{definition}
+The \term{heat transfer coefficient} $h$ is some tens of W/(m$^2$\,K) in moving air and thousands in a strong water spray.
+
+A condition is \emph{homogeneous} if $u=0$ satisfies it. The equations without a source are linear, so with homogeneous conditions every sum of solutions is again a solution. This is what we use now.
+
+\quickq{(a) Copper has $k=400$~W/(m\,K) and $C=3.4$~MJ/(m$^3$\,K). Find $a$. (b)~A slab cools equally from both sides. Which condition holds in its middle plane?}
+
+\section{One list of shapes}
+
+\keyidea{A product $X(x)\,G(t)$ solves the equation only if $X$ is an eigenfunction for the given ends. The same list of shapes serves heat, waves and plates.}
+
+Put $u=X(x)\,G(t)$ into $u_t=a\,u_{xx}$ and divide by $aXG$:
+\[\frac{G'(t)}{a\,G(t)}=\frac{X''(x)}{X(x)}.\]
+The left side doesn't depend on $x$, the right side not on $t$. So both are the same constant, and we call it $-\lambda$. This is \term{separation of variables}. What remains is the eigenvalue problem $-X''=\lambda X$ with the conditions at the ends, and one easy equation for the other factor. For two ends at 0, $\lambda_n=\left(\frac{n\pi}L\right)^2$ and $X_n=\sin\frac{n\pi x}L$. Such a product is a \term[mode]{mode}.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}\toprule
+$u_t=a\,u_{xx}$ & $G'=-a\lambda G$ & $\sin\frac{n\pi x}L\;e^{-a\lambda_nt}$ fades, fine shapes $n^2$ times as fast\\
+$u_{tt}=c^2u_{xx}$ & $G''=-c^2\lambda G$ & $\sin\frac{n\pi x}L\,(A\cos\omega_nt+B\sin\omega_nt)$ swings, $\omega_n=\frac{n\pi c}L$\\
+$u_{xx}+u_{yy}=0$ & $Y''=\lambda Y$ & $\sin\frac{n\pi x}L\,\bigl(A\,e^{-n\pi y/L}+B\,e^{n\pi y/L}\bigr)$ dies out away from an edge\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}{The cooling rod}\label{thm:m91rod}\index{heat equation!series solution}
+Let $f$ be piecewise smooth on $[0,L]$ with the sine coefficients $b_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}L\,dx$. Then
+\[u(x,t)=\sum_{n=1}^\infty b_n\,\sin\frac{n\pi x}L\;e^{-a(n\pi/L)^2t}\qquad(t>0)\]
+solves $u_t=a\,u_{xx}$ and is 0 at both ends, and $u(x,t)\to f(x)$ for $t\to0$ wherever $f$ is continuous, $0<x<L$. For two insulated ends take the cosine series $\frac{a_0}2+\sum a_n\cos\frac{n\pi x}L\,e^{-a(n\pi/L)^2t}$ of $f$. It tends to the mean value $\frac{a_0}2$.
+\end{theorem}
+\begin{proof}
+Each term satisfies the equation and the ends. For $t\ge t_0>0$ the factors $e^{-an^2\pi^2t_0/L^2}$ are so small that the series and all its derivatives converge, and you may differentiate term by term (Volume~M14, Chapter~7). At $t=0$ it is the Fourier series of $f$, with the sum $f(x)$ by Volume~M8, Chapter~3. (That $u$ gets there continuously isn't proved here, see Volume~M22, Chapter~3.)
+\end{proof}
+
+\begin{example}{The slab}\label{ex:m91slab}
+Let $v=u-30$ be the excess. Then $v=0$ at both faces and $v=870$ at the start. $b_n=870\cdot\frac4{n\pi}$ for odd $n$ and 0 for even $n$ (the square wave). In the middle $\sin\frac{n\pi}2=\pm1$, so with $\tau=\frac{at}{L^2}$
+\[v=870\cdot\frac4\pi\Bigl(e^{-\pi^2\tau}-\tfrac13\,e^{-9\pi^2\tau}+\tfrac15\,e^{-25\pi^2\tau}-\cdots\Bigr).\]
+Take only the first term: $70=1{,}108\,e^{-\pi^2\tau}$ gives $\tau=0.280$ and $t=\tau\,\frac{L^2}a=233$~s. By then the second term is smaller than the first by a factor $10^{-10}$, so nothing was lost.
+\end{example}
+
+Two rules of thumb follow. For $\tau>0.05$ the first term alone gives the middle to 1\%. And every time is a multiple of $\frac{L^2}a$, so half the thickness needs a quarter of the time.
+
+\quickq{A rod with $L=\pi$, $a=1$ and both ends at 0 starts with $u=3\sin x+2\sin5x$. Write down $u(x,t)$. When is the second part 1\% of the first in its amplitude?}
+
+\section{Sources, uneven ends, and air}
+
+\keyidea{Take off the steady state first. The rest has homogeneous ends, and its modes are orthogonal, also when an end loses heat to the air.}
+
+\begin{method}{Steady state plus transient}\label{met:m91steady}\index{transient}
+Suppose that the source and the end conditions don't depend on time.
+\begin{enumerate}[itemsep=0pt,topsep=0pt]
+\item Find the \term{steady state} $U(x)$: $\;kU''=-s$ with the given ends.
+\item $v=u-U$ solves $v_t=a\,v_{xx}$ with homogeneous ends and the start $f-U$. Use modes.
+\end{enumerate}
+\end{method}
+
+Between ends at $u_1$ and $u_2$ without a source, $U$ is a straight line, and with a constant source a parabola. If heat is made in an insulated rod, there is no steady state, and the mean temperature rises for ever. If the source changes with time, write $\frac sC=\sum s_n(t)X_n(x)$ and $u=\sum G_n(t)X_n(x)$. Then each mode has its own first-order equation, $G_n'=-a\lambda_nG_n+s_n(t)$ (Volume~M7, Chapter~1).
+
+\textbf{A face in air.} Let the slab have the thickness $2L$ and the same air on both sides, and count $x$ from the middle and $u$ from the temperature of the air. By symmetry half of it is enough: $u_x=0$ at 0 and $-k\,u_x=h\,u$ at $L$. The first condition gives $X=\cos\frac{zx}L$, and the second
+\begin{equation}\label{eq:m91bi}
+z\tan z=\mathrm{Bi},\qquad\mathrm{Bi}=\frac{hL}k,\qquad\lambda=\frac{z^2}{L^2}.
+\end{equation}
+The \term{Biot number} $\mathrm{Bi}$ compares the resistance of the metal, $\frac Lk$, with that of the surface, $\frac1h$. There is one solution $z_n$ in each interval $\bigl((n-1)\pi,(n-\frac12)\pi\bigr)$, and a computer finds it. The first one is 0.311, 0.860, 1.429 for $\mathrm{Bi}=0.1$, 1, 10.
+
+These shapes don't fit into a Fourier series, but they are orthogonal. By Volume~M8, Chapter~5, $\int_0^LX_mX_n\,dx=0$ if $X_m'X_n-X_mX_n'$ is 0 at both ends. For value 0 or slope 0 this is clear, and at an exchange end $X'=-\frac hkX$ for both, so the two terms cancel. So all three kinds of end have
+\[u=\sum_nb_n\,X_n(x)\,e^{-a\lambda_nt},\qquad b_n=\int_0^LfX_n\,dx\Big/\int_0^LX_n^2\,dx.\]
+That these modes are enough for every piecewise smooth $f$ isn't proved here (Volume~M22, Chapter~6).
+
+\begin{example}{The slab with a real surface}\label{ex:m91robin}
+No water can hold a face at $30\dg$C. Let our slab ($L=0.05$~m, $k=45$~W/(m\,K)) be sprayed with $h=3{,}000$. Then $\mathrm{Bi}=3.33$, $z_1=1.220$, and for the constant start $b_1=\frac{4\sin z_1}{2z_1+\sin2z_1}=1.217$ times 870. The middle has $100\dg$C when $1.217\,e^{-z_1^2at/L^2}=\frac{70}{870}$, after 380~s in place of 233~s.
+
+In moving air with $h=40$ we get $\mathrm{Bi}=0.044$ and $z_1=0.209$, and the slab needs 12{,}000~s, 3.3 hours. Now $z\tan z\approx z^2$, so $z_1^2\approx\mathrm{Bi}$, and $e^{-a\lambda_1t}\approx e^{-ht/(CL)}$. The conductivity has canceled: the inside is almost even, and only the surface makes you wait.
+\end{example}
+
+\quickq{A wall $0\le x\le L$ has $20\dg$C all through. At $t=0$ its outer face $x=L$ falls to $0\dg$C, and the inner one stays at $20\dg$C. Find the steady state, and the start and the ends of $v$.}
+
+\section{A plucked string}
+
+\keyidea{A string that is held at both ends sounds only the frequencies $\frac{nc}{2L}$. Where and how you set it in motion decides how much of each.}
+
+With the start $u=f(x)$, $u_t=g(x)$ the modes add up to
+\begin{equation}\label{eq:m91string}
+u=\sum_{n=1}^\infty\sin\frac{n\pi x}L\,(A_n\cos\omega_nt+B_n\sin\omega_nt),\qquad f_n=\frac{\omega_n}{2\pi}=\frac{nc}{2L},
+\end{equation}
+where $A_n$ are the sine coefficients of $f$, and $\omega_nB_n$ those of $g$. The A string of a guitar has $L=0.65$~m and $f_1=110$~Hz, so $c=2Lf_1=143$~m/s. All $f_n$ are multiples of $f_1$, and that is why you hear one clear pitch.
+
+\textbf{Plucked}\index{plucked string} at $x=p$ to the height $h$, the string starts as two straight pieces with $g=0$. From Volume~M8, Chapter~3 (the jumps of the slope)
+\begin{equation}\label{eq:m91pluck}
+A_n=\frac{2hL^2}{\pi^2n^2p(L-p)}\,\sin\frac{n\pi p}L.
+\end{equation}
+All shapes that are 0 at $p$ are missing. For $p=\frac L5$ these are $n=5,10,15,\dots$ The rest falls like $\frac1{n^2}$. For $p=\frac L2$ the string has only odd harmonics and sounds hollow. Close to the end the first few $A_n$ are nearly in the ratio $1:\frac12:\frac13$, and the tone is bright. The pitch is the same everywhere, because $f_n$ doesn't contain $p$.
+
+\textbf{Struck} at $p$ by a narrow hammer, the string starts with $f=0$ and a velocity $g$ on a short piece. Then the coefficients of $g$ are nearly a constant times $\sin\frac{n\pi p}L$, and dividing by $\omega_n$ gives $B_n$ like $\frac1n$. More high harmonics are left than after a pluck.
+
+\quickq{You touch the vibrating A string lightly at $\frac L3$, so that it can't move there. Which frequencies can go on?}
+
+\section{Waves that travel}
+
+\keyidea{Every solution on a line is one shape that runs to the right plus one that runs to the left. A held end sends a wave back upside down.}
+
+\begin{theorem}{d'Alembert's formula}\label{thm:m91dal}\index{dAlembert@d'Alembert's formula}\index{wave equation!on the whole line}
+Let $f$ have two continuous derivatives and $g$ one. The only solution of $u_{tt}=c^2u_{xx}$ on the whole line with $u=f$ and $u_t=g$ at $t=0$ is
+\[u(x,t)=\frac{f(x-ct)+f(x+ct)}2+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds.\]
+\end{theorem}
+\begin{proof}
+With $\xi=x-ct$ and $\eta=x+ct$ the chain rule gives $u_{tt}-c^2u_{xx}=-4c^2u_{\xi\eta}$. So $u_{\xi\eta}=0$. Then $u_\xi$ depends only on $\xi$, and $u=F(\xi)+G(\eta)$. At $t=0$ we need $F+G=f$ and $c\,(G'-F')=g$, so $G-F=\frac1c\int_0^xg\,ds+K$. Solve for $F$ and $G$, and add. The constant $K$ cancels.
+\end{proof}
+
+So $u(x,t)$ depends only on the start between $x-ct$ and $x+ct$, its \term{domain of dependence}. Nobody at the distance $d$ notices anything before $\frac dc$.
+
+\textbf{At an end.}\index{reflection!of a wave} The wave $F(x-ct)$ arrives at $x=L$, and $G(x+ct)$ comes back. Let the end be tied to a damper with the constant $b$, so $-T\,u_x=b\,u_t$ there. With $s=ct$ this says $-T\,\bigl(F'(L-s)+G'(L+s)\bigr)=bc\,\bigl(G'(L+s)-F'(L-s)\bigr)$. Solve for $G'$ and integrate (both are 0 before the wave arrives):
+\begin{equation}\label{eq:m91refl}
+G(L+s)=r\,F(L-s),\qquad r=\frac{T-bc}{T+bc}.
+\end{equation}
+A free end ($b=0$) has $r=1$: the wave returns upright, a mirror image. A held end ($b\to\infty$) has $r=-1$: it returns upside down. And with $b=\frac Tc=\sqrt{T\mu}$ nothing returns. Such a damper swallows the wave as if the string went on for ever. A cable is closed in the same way with a matching resistor.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,xscale=0.82,yscale=0.7]
+\tikzset{pl/.style={smooth,samples=60}}
+\foreach\X/\s/\t in{0/-1.9/{before},9.3/1.6/{after}}{\begin{scope}[xshift=\X cm]
+\fill[mbtint](0,-1.25)rectangle(5,1.35);
+\draw[black!60](0,0)--(5,0);\draw[helper](5,0)--(8.3,0);\draw[black,line width=1pt](5,-1.25)--(5,1.35);
+\end{scope}}
+\node[anchor=north west,font=\scriptsize,inner sep=1pt]at(5.1,1.35){behind the wall};\node[anchor=south west,font=\scriptsize,inner sep=1pt]at(14.4,-1.25){behind the wall};
+\draw[main,line width=1.3pt]plot[pl,domain=1.7:4.5]({\x},{exp(-6*(\x-3.1)^2)*(1+0.0*\x)});\draw[-{Latex[length=2mm]},mbblue](3.6,0.8)--(4.4,0.8);
+\draw[helper,line width=1pt]plot[pl,domain=5.5:8.3]({\x},{-exp(-6*(\x-6.9)^2)});\draw[-{Latex[length=2mm]},mbgrey](6.4,-0.8)--(5.6,-0.8);
+\begin{scope}[xshift=9.3cm]
+\draw[main,line width=1.3pt]plot[pl,domain=1.7:4.5]({\x},{-exp(-6*(\x-3.1)^2)});\draw[-{Latex[length=2mm]},mbblue](2.6,-0.8)--(1.8,-0.8);
+\draw[helper,line width=1pt]plot[pl,domain=5.5:8.3]({\x},{exp(-6*(\x-6.9)^2)});\draw[-{Latex[length=2mm]},mbgrey](7.4,0.8)--(8.2,0.8);
+\end{scope}
+\end{tikzpicture}
+\caption{A held end works like a second wave behind it, upside down, that comes out while the first one goes in.}\label{fig:m91mirror}
+\end{figure}
+
+For a string on $[0,L]$ with two held ends, continue $f$ and $g$ as odd functions with the period $2L$. Then d'Alembert's formula holds for it too, and everything repeats after $\frac{2L}c$. This is (\ref{eq:m91string}) once more, since $\sin\frac{n\pi x}L\cos\omega_nt=\frac12\sin\frac{n\pi(x-ct)}L+\frac12\sin\frac{n\pi(x+ct)}L$. A plucked string has a corner, where $u_{xx}$ doesn't exist. Both formulas still describe it, but as a solution in a weaker sense (Volume~M22, Chapter~2 and Volume~M33, Chapter~6).
+
+\quickq{At $t=0$ a short pulse passes the point $x=0.13$~m of our A string, going right, upright. Where is it after 8.0~ms, which way does it go, and is it upright?}
+
+\section{Energy, and why there is only one solution}
+
+\keyidea{Multiply the equation by $u$ or $u_t$ and integrate by parts. An energy appears, and a difference of two solutions has none.}
+
+\begin{theorem}{Uniqueness}\label{thm:m91uni}\index{uniqueness!of solutions}\index{energy!of a string}
+Let $u$ and its derivatives in the equation be continuous up to the edge and to $t=0$.
+\begin{parts}
+\item Heat: if each end is held at 0, insulated, or in air of temperature 0, then $\int_0^Lu^2dx$ never grows.
+\item String: if each end is held or free, the energy $E=\frac12\int_0^L(\mu u_t^2+T u_x^2)\,dx$ is constant.
+\item Plate: if $\Delta u=0$ in a region $D$, then $\iint_D|\nabla u|^2dA=\oint_{\partial D}u\,u_n\,ds$ and $\oint_{\partial D}u_n\,ds=0$.
+\end{parts}
+So the start and the conditions at the ends determine $u$ for heat and strings. On a connected plate the values on the edge determine $u$. Given slopes $u_n=q$ determine it up to a constant, and only slopes with $\oint q\,ds=0$ are possible.
+\end{theorem}
+\begin{proof}
+(a) $\frac d{dt}\int_0^L\frac12u^2dx=\int_0^Lu\,a\,u_{xx}\,dx=a\bigl[u\,u_x\bigr]_0^L-a\int_0^Lu_x^2\,dx\le0$, because $u\,u_n$ is 0 or $-\frac hku^2$ at an end.
+
+(b) $E'=\int_0^L(\mu u_tu_{tt}+Tu_xu_{xt})\,dx=T\int_0^L(u_tu_x)_x\,dx=T\,\bigl[u_tu_x\bigr]_0^L$, and at each end $u_t$ or $u_x$ is 0.
+
+(c) $\operatorname{div}(u\nabla u)=|\nabla u|^2+u\,\Delta u$ and $\operatorname{div}\nabla u=0$. Use the divergence theorem.
+
+\emph{Uniqueness.} The difference $w$ of two solutions has zero data. By (a) $\int w^2$ stays 0. By (b) $E$ stays 0, so $w_t=0$ and $w$ keeps its start value 0. By (c) $\nabla w=\vc0$, so $w$ is constant, and 0 if it is 0 on the edge.
+\end{proof}
+
+With (\ref{eq:m91string}) in (b), orthogonality leaves $E=\frac{\mu L}4\sum\omega_n^2(A_n^2+B_n^2)$. Each mode keeps its own energy for ever. In a real string it goes slowly into the body and the air, and an end with a damper takes $b\,u_t^2$ watts.
+
+\quickq{A plate gets heat through its left edge, 200~W in all, and loses 150~W through the right one. The rest is insulated. Can its temperature be steady?}
+
+\section{A rectangle, one side at a time}
+
+\keyidea{Heat one side and keep the others at 0. The answer is a sum of sines along this side times $\sinh$ across it. Four such solutions add up to any rectangle.}
+
+Let the plate be $0<x<L$, $0<y<H$, with $u=f(x)$ on the upper side and 0 on the others. The modes with $u=0$ at $x=0$, $x=L$ and $y=0$ are $\sin\frac{n\pi x}L\sinh\frac{n\pi y}L$. With the sine coefficients $b_n$ of $f$
+\begin{equation}\label{eq:m91rect}
+u(x,y)=\sum_{n=1}^\infty b_n\,\sin\frac{n\pi x}L\;\frac{\sinh(n\pi y/L)}{\sinh(n\pi H/L)}.
+\end{equation}
+
+For the square plate of Figure~\ref{fig:m91three} with $100\dg$ on top you can find the center without a series. Turn the plate by $90\dg$, $180\dg$ and $270\dg$, and add all four. Every side then has $100\dg$, and so has the inside. Each plate gives the same share to the center, so it has $25\dg$C. The series agrees: $\frac{400}\pi\left(\frac1{2\cosh(\pi/2)}-\frac1{6\cosh(3\pi/2)}+\cdots\right)=25.37-0.38+0.01-\cdots$
+
+Far from the lower side the fraction in (\ref{eq:m91rect}) is nearly $e^{-n\pi d/L}$ at the distance $d$ from the warm side. So a pattern with the wavelength $\ell=\frac{2L}n$ keeps the share $e^{-2\pi d/\ell}$, at $d=\ell$ only 0.2\%. In a program use $\frac{\sinh\alpha y}{\sinh\alpha H}=e^{-\alpha(H-y)}\,\frac{1-e^{-2\alpha y}}{1-e^{-2\alpha H}}$ for $\alpha=\frac{n\pi}L$, because $\sinh n\pi$ is too large for the computer from $n=227$ on.
+
+\quickq{A square plate has 80, 20, 40 and $0\dg$C on its four sides. How warm is the center?}
+
+\section{A disc, and Poisson's formula}
+
+\keyidea{On a disc the modes are $r^n\cos n\theta$ and $r^n\sin n\theta$. Their sum can be done once and for all: the inside is a weighted mean of the rim.}
+
+In polar coordinates (Volume~M6, Chapter~1, and for all coordinates Chapter~2)
+\begin{equation}\label{eq:m91polar}
+\Delta u=u_{rr}+\frac1r\,u_r+\frac1{r^2}\,u_{\theta\theta}.
+\end{equation}
+For $u=F(r)\,G(\theta)$ we get $-G''=\lambda G$ and $r^2F''+rF'=\lambda F$. Once around, $G$ must repeat, so $\lambda=n^2$ with $n=0,1,2,\dots$ and $G=\cos n\theta$ or $\sin n\theta$. The other equation is of Euler-Cauchy type, with $F=r^n$ and $r^{-n}$, and for $n=0$ with 1 and $\ln r$. In a full disc only 1 and $r^n$ stay finite, in a ring all of them count. Around a hot pipe, for example, the steady temperature is $A+B\ln r$.
+
+Let the disc have the radius 1 (otherwise read $\frac rR$ for $r$) and the rim temperature $g(\theta)$ with the Fourier coefficients $a_n,b_n$. Then $u=\frac{a_0}2+\sum r^n(a_n\cos n\theta+b_n\sin n\theta)$. Put in the integrals for $a_n$ and $b_n$:
+
+\begin{theorem}{Poisson's formula}\label{thm:m91poi}\index{Poisson's formula}\index{Laplace's equation!on a disc}
+Let $g$ have the period $2\pi$ and be piecewise continuous. For $0\le r<1$
+\[u(r,\theta)=\frac1{2\pi}\int_0^{2\pi}P_r(\theta-\varphi)\,g(\varphi)\,d\varphi,\qquad P_r(t)=1+2\sum_{n=1}^\infty r^n\cos nt=\frac{1-r^2}{1-2r\cos t+r^2}\]
+is harmonic in the disc and tends to $g(\theta_0)$ at each point $\theta_0$ of the rim where $g$ is continuous.
+\end{theorem}
+\begin{proof}
+With $z=re^{it}$ we have $P_r=\operatorname{Re}(1+2z+2z^2+\cdots)=\operatorname{Re}\frac{1+z}{1-z}=\frac{1-|z|^2}{|1-z|^2}$, and this is the fraction. So $P_r>0$, and its mean over a period is 1. The sum of harmonic terms may be differentiated term by term for $r<1$.
+
+Near the rim, $1-2r\cos t+r^2\ge1-\cos\delta>0$ for $|t|\ge\delta$ (up to $\pi$) and $r$ near 1, while $1-r^2\to0$. So for $r\to1$ all the weight moves to the angles $\varphi$ within $\delta$ of $\theta$. There $g(\varphi)$ is as close to $g(\theta_0)$ as you like, if $\theta$ is near $\theta_0$ and $\delta$ is small.
+\end{proof}
+
+\begin{example}{Half of the rim is warm}\label{ex:m91half}\index{disc, half heated}
+\begin{minipage}[c]{99mm}\setlength{\parskip}{0.55em}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+Let $g=1$ on the upper half of the rim and 0 on the lower one. This is $\frac12$ plus half a square wave, so
+\[u=\frac12+\frac2\pi\Bigl(r\sin\theta+\frac{r^3}3\sin3\theta+\frac{r^5}5\sin5\theta+\cdots\Bigr).\]
+The series can be summed (Problem~16):
+\begin{equation}\label{eq:m91half}
+u=\frac12+\frac1\pi\arctan\frac{2r\sin\theta}{1-r^2}.
+\end{equation}
+The lines of equal temperature are arcs of circles through the two points where the rim jumps. The center has $\frac12$, the mean of the rim. This plate is the project of the volume.
+\end{minipage}\hfill\begin{minipage}[c]{48mm}\centering
+\begin{tikzpicture}[fig,scale=1.75]
+\begin{scope}\clip(0,0)circle(1);
+\foreach\q in{0.1,0.2,0.3,0.4}{\pgfmathsetmacro\T{tan(180*\q)}\pgfmathsetmacro\R{sqrt(1+1/(\T*\T))}
+\draw[mbblue,line width=0.8pt](0,-1/\T)circle(\R);\draw[mbblue,line width=0.8pt](0,1/\T)circle(\R);}
+\draw[mbblue,line width=0.8pt](-1,0)--(1,0);\end{scope}
+\draw[main,line width=2pt](1,0)arc(0:180:1);\draw[main](-1,0)arc(180:360:1);
+\foreach\q/\l in{0.4/0.9,0.2/0.7,0/0.5,-0.2/0.3,-0.4/0.1}\node[fill=white,inner sep=1pt,font=\scriptsize]at(0,{tan(90*\q)}){\l};
+\node[anchor=south]at(0,1.03){$g=1$};\node[anchor=north]at(0,-1.03){$g=0$};
+\end{tikzpicture}
+\end{minipage}
+\end{example}
+
+\quickq{Find $u$ in the unit disc for the rim $g=2+3\cos\theta-\sin4\theta$. Which temperature has the point $r=\frac12$, $\theta=0$?}
+
+\section{Averages and extremes}
+
+\keyidea{A steady temperature is at each point the mean over every circle around it. So nothing inside is hotter than the hottest point of the edge.}
+
+\begin{theorem}{Mean values and the maximum principle}\label{thm:m91max}\index{mean value property}\index{harmonic function!maximum principle}
+\begin{parts}
+\item Let $u$ be harmonic in a region that contains a closed disc. Then $u$ at its center is the mean of $u$ on its circle.
+\item (\term[maximum principle]{Maximum principle}) Let $D$ be bounded, open and connected, and $u$ harmonic in $D$ and continuous up to the edge. Then $u$ takes its largest and its smallest value on the edge. If it takes one of them inside too, it is constant.
+\item If the edge values of two such functions differ by at most $\varepsilon$, so do the functions everywhere in $D$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) Let $M(r)$ be the mean of $u$ on the circle of radius $r$ around the center. Its slope $M'(r)$ is the mean of $u_r=u_n$ on this circle, and that is 0 by Theorem~\ref{thm:m91uni}(c). So $M$ is constant, and for $r\to0$ it tends to the value of $u$ at the center.
+
+(b) The largest value $M$ exists (Volume~M6, Chapter~2). Suppose that $u=M$ at a point inside. On every small circle around it the mean is $M$ and no value is larger, so $u=M$ on the circle. So $u=M$ in a whole disc. From there go on in small steps, disc by disc, along a path to any other point of $D$. For the smallest value take $-u$. (c) Use (b) for $u_1-u_2$.
+\end{proof}
+
+So the edge tells you everything about the inside, and small errors at the edge stay small. That a solution \emph{exists} for every plate with a reasonable edge isn't proved here (Volume~M34, Chapter~4 and Volume~M39, Chapter~5).
+
+The mean value also gives the simplest program. On a grid with the step $d$, Taylor's formula says that $u(x\pm d,y)$ and $u(x,y\pm d)$ have the sum $4u+d^2\Delta u+\cdots$. So for harmonic $u$ each value is nearly the mean of its four neighbors. Replace every inner value by this mean, again and again, and the numbers settle.
+
+\quickq{The rim of a disc is between $10\dg$ and $30\dg$C. What can you say about the center? What if two thirds of the rim have $30\dg$ and the rest $10\dg$C?}
+
+\lab{Ask the edge}{\cmd{fzero} and \cmd{contour} once more, \cmd{U(i,i)} for a whole block}
+
+The first tool uses the matrix of a rod from Volume~M8, Chapter~5. There a fixed end gave the first entry 3 and an insulated one 1. For $u_x=g\,u$ with $g=\frac hk$ the same reasoning gives $3-\frac2{1+gd/2}$ with the step $d$, from 1 for $g=0$ to 3 for $g=\infty$ (\cmd{Inf}). The eigenvectors of the symmetric matrix are the modes, and they are orthogonal by themselves.
+
+\begin{keepbox}{A rod with any ends, and a disc with any rim}
+\labcode{labs/heatrod.m}
+\labcode{labs/poissondisc.m}
+\end{keepbox}
+
+The script cools the slab with three kinds of faces, settles a plate by means of four neighbors, and tests the disc. \cmd{U(i-1, i)} is the block \cmd{U(i, i)}, moved up by one row.
+
+\labcode{labs/ch01_edge.m}
+\labout{labs/out/ch01_edge.txt}
+
+\textbf{Now you.} (a)~Plot six profiles of the slab in air. What is different from Figure~\ref{fig:m91three}? (b)~Insulate one face and spray the other ($h=3{,}000$). When does the insulated face reach $100\dg$C, and how can you find this from Example~\ref{ex:m91robin}? (c)~Cut a square hole out of the plate, held at $0\dg$C, by setting \cmd{U(17:25, 17:25) = 0} after each step. Draw the lines. (d)~Heat a quarter of the rim of the disc in place of a half. Which temperature do you expect in the center? Check.
+
+\projectstep{You can now calculate a disc for any rim temperature, by series and by Poisson's formula, and for a plate of any shape you can take means on a grid.}
+
+\begin{chaptersummary}
+\vspace{-2mm}\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{29mm}L{124mm}@{}}\toprule
+Heat & $u_t=a\,u_{xx}$, modes $X_n(x)\,e^{-a\lambda_nt}$, times grow with $\frac{L^2}a$; in air $z\tan z=\frac{hL}k$\\
+Uneven ends & steady state first, then modes for the rest (also with sources)\\
+String & $u_{tt}=c^2u_{xx}$, $f_n=\frac{nc}{2L}$; $u=F(x-ct)+G(x+ct)$, reflected with $r=\frac{T-bc}{T+bc}$\\
+Rectangle & $\sin\frac{n\pi x}L\,\sinh\frac{n\pi y}L$, one side at a time\\
+Disc, ring & $r^{\pm n}\cos n\theta$, $r^{\pm n}\sin n\theta$, 1, $\ln r$; Poisson's formula\\
+Harmonic & center $=$ mean over a circle; extremes on the edge; the edge decides\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems\setlength{\parskip}{0pt plus 0.2em}
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\let\pgroup\problemgroup\renewcommand{\problemgroup}[1]{\mbneed{6\baselineskip}\pgroup{#1}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Write the condition for $u$ at the end $x=0$ of a body on $0<x<L$. Mind the sign of $u_x$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The end of a rod is in melting ice.\item It is wrapped in thick foam.\item It loses heat to air of $20\dg$C, with $h$ and $k$.\item A heater presses 500~W/m$^2$ into steel with $k=45$~W/(m\,K).\item A string is tied to a light ring that slides on a rod without friction.\end{mbrow}
+\end{problem}
+\begin{problem}
+(One shape, three equations.) Let $f(x)=\sin x+\frac12\sin3x$ on $[0,\pi]$ and $a=c=1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Solve $u_t=u_{xx}$ with ends at 0 and the start $f$.\item Solve $u_{tt}=u_{xx}$ with ends at 0, the start $f$ and $u_t=0$. When does the string first have the shape $-f$?\item Solve $\Delta u=0$ in the strip $0<x<\pi$, $y>0$ with $u=f$ at $y=0$, sides at 0, and $u\to0$ for $y\to\infty$.\item At which $t$ in (a), and at which $y$ in (c), is the second part only 1\% of the first?\end{mbrow}
+\end{problem}
+\begin{problem}
+A rod with $L=1$ and $a=1$ is wrapped at both ends and starts with $u=x$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $u(x,t)$.\item What is the final temperature, and how do you know it without a series?\item When do the two ends differ by less than 1\% of the first difference?\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the steady state of a slab on $[0,L]$ in which a constant source makes $s$ watts per volume, if \begin{mbrow}[itemjoin=\hspace{0.6em}]\item both faces are at 0,\item the left face is insulated and the right one is at 0,\item both are insulated.\item Young concrete makes $s=200$~W/m$^3$. How hot does the middle of a wall 1.0~m thick get above its faces, with $k=2.0$~W/(m\,K)?\end{mbrow}
+\end{problem}
+\begin{problem}
+An endless string has $c=2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $u(0,t)$ for $f=e^{-x^2}$, $g=0$.\item Find $u(0,t)$ for $f=0$ and $g=1$ on $-1<x<1$, 0 elsewhere.\item In (b), when does the point $x=5$ begin to move? Where does it end up?\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the harmonic function by looking at the modes. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $r<1$, rim $\cos^2\theta$ (also in $x$ and $y$)\item $r>1$, bounded, rim $4\sin2\theta$\item $1<r<e$, 0 on the inner and 5 on the outer circle\item $r<2$, rim $3+8\sin3\theta$\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If you double the thickness of a slab, its middle needs twice the time.\item If you double the tension, a string sounds an octave higher.\item A string plucked in the middle has no second harmonic.\item A steady temperature without sources can have its maximum in the middle of the plate if the plate has a hole.\item If two solutions have the same $u_n$ on the edge of a connected plate, they are equal.\item With exchange at the ends, the modes of a slab are $\sin\frac{n\pi x}L$ with other coefficients.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+(A cold night.) The wall of Quick question~1.3 is of concrete, $L=0.20$~m and $a=7.0\cdot10^{-7}$~m$^2$/s. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $u(x,t)$ for $t>0$.\item Show that the heat that flows into the inner face is $\frac{20k}L\bigl(1+2\sum_{n\ge1}(-1)^ne^{-n^2t/t_1}\bigr)$ with $t_1=\frac{L^2}{a\pi^2}$.\item When has it half of its final value, and when in a wall of the double thickness? (Two terms of the sum are enough.)\end{mbrow}
+\end{problem}
+\begin{problem}
+(Three directions at once.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $p(x,t)$, $q(y,t)$ and $w(z,t)$ solve the heat equation in one variable each, with the same $a$. Show that $pqw$ solves $u_t=a\,\Delta u$.\item The slab of Example~\ref{ex:m91slab} is now a block of $100\times100\times200$~mm, with all faces at $30\dg$C. When does its center have $100\dg$C? Use first terms.\item How long would a very long bar of $100\times100$~mm take? Why does the third direction matter so little?\end{mbrow}
+\end{problem}
+\begin{problem}
+(How deep does the winter go?)\index{ground temperature} The surface of the ground has the temperature $u=U\cos\omega t$ around its yearly mean, and $a=5.0\cdot10^{-7}$~m$^2$/s. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Put $u=\operatorname{Re}\bigl(U\,X(x)\,e^{i\omega t}\bigr)$ into the heat equation, with the depth $x$. Show that the bounded solution is $u=U\,e^{-\beta x}\cos(\omega t-\beta x)$ with $\beta=\sqrt{\frac\omega{2a}}$.\item At which depth is only 10\% of the yearly swing left?\item At which depth is it warmest when the surface is coldest?\item Answer (b) for the swing between day and night.\end{mbrow}
+\end{problem}
+\begin{problem}
+(When the inside doesn't matter.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write the balance of a plate of the thickness $2L$ whose temperature $u(t)$ is even inside, in air of temperature 0. Which law from Volume~M7 comes out?\item Show from (\ref{eq:m91bi}) that $z_1^2\approx\mathrm{Bi}$ for small $\mathrm{Bi}$, and that this gives the same rate.\item A steel plate 10~mm thick ($C=3.75$~MJ/(m$^3$K), $k=45$~W/(m\,K)) has $900\dg$C in air of $30\dg$C, $h=40$~W/(m$^2$\,K). When does it have $100\dg$C?\item Does this shortcut work for a potato of 6~cm ($k\approx0.5$) in air with $h=10$?\end{mbrow}
+\end{problem}
+\begin{problem}
+(One pluck.) Our A string ($L=0.65$~m, $c=143$~m/s) has the tension $T=60$~N. It is pulled aside by 3.0~mm at $p=0.13$~m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its mass per meter.\item Which energy does the string get? (Two straight pieces are enough.)\item Which share of it goes to the $n$-th mode? Show that for $p=\frac L2$ the first mode gets $\frac8{\pi^2}$, and find its share for $p=\frac L5$.\item By how much must the tension grow for a semitone, a factor $2^{1/12}$ in frequency?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Echo in a rope.) A crane rope has $T=5{,}000$~N and $\mu=0.80$~kg/m. You hit it, and after 0.62~s the pulse comes back upside down. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What do you know about the place where it was reflected?\item You tie the rope to a damper there. Which constant $b$ swallows the pulse?\item The shop has only a damper with twice this $b$. How large is the echo, and which share of the energy comes back?\end{mbrow}
+\end{problem}
+\begin{problem}
+A plate has the sides $L$ and $\frac L2$. One long side has $100\dg$C, the others 0. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the temperature of the center from three terms of (\ref{eq:m91rect}).\item Find it without a new series if one \emph{short} side is hot in place of the long one.\item Now the long sides have 100 and $40\dg$C and the short ones 20 and $0\dg$C. Find the center.\end{mbrow}
+\end{problem}
+\begin{problem}
+(A steam pipe.)\index{insulation!of a pipe} A pipe with the outer radius $r_1$ and the temperature $u_1$ has insulation up to $r_2$, where the temperature is $u_2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the steady temperature between them.\item Show that 1~m of pipe loses $\frac{2\pi k(u_1-u_2)}{\ln(r_2/r_1)}$ watts, on whatever circle you measure it.\item Calculate it for $r_1=3.0$~cm, $r_2=8.0$~cm, $150\dg$C, $30\dg$C and $k=0.040$~W/(m\,K).\item How much do you save if you double the thickness of the insulation?\end{mbrow}
+\end{problem}
+\begin{problem}
+(The half-heated disc.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\sum_{n\text{ odd}}\frac{z^n}n=\frac12\ln\frac{1+z}{1-z}$ for real $|z|<1$, and use the same formula for $z=re^{i\theta}$. The imaginary part of $\ln w$ is the angle of $w$. Deduce (\ref{eq:m91half}).\item Where on the axis $\theta=\frac\pi2$ is $u=0.9$?\item The rim has $55\dg$C on the upper half and $5\dg$C on the lower one. Find the temperature at $r=\frac12$, $\theta=\frac\pi4$.\item Only the arc $0<\theta<\alpha$ is hot, $g=1$, and the rest has 0. Find $u$ in the center.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) \cmd{[A, y, fs] = pluck(p, h, L, f1)} in the folder \cmd{labs} gives the $A_n$ of (\ref{eq:m91pluck}) and two seconds of sound. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Compute the shape for $p=\frac L5$ at a few times in two ways, with 200 modes and with d'Alembert's formula for the odd extension. Where is the largest gap at $t=0$, and how large is it?\item Listen to $p=\frac L2$, $\frac L5$ and $\frac L{20}$. Describe the difference with the spectrum.\item Read the file. Why does it use $nA_n$ for the sound?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Running the film backward.) A detective measures the temperature in our slab at $t=60$~s, everywhere with an error below $0.01\dg$, and wants the temperatures at $t=0$. ``I put $t=-60$ into the series.'' \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Suppose the error contains a part $0.01\sin\frac{10\pi x}L$. What does it become?\item Which question about the past can still be answered?\item Why can you run a string backward without trouble?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{minipage}[t]{0.66\linewidth}
+A student measured the steady temperatures of a square plate at 25 points of a grid and mistyped one of the nine inner numbers. (a)~Which one, and what should it be? (b)~Suppose that a number on the edge is wrong instead. Which inner points show it? (c)~Why can't there be a second table with the same edge and other inner numbers, if each inner number is the mean of its four neighbors?
+\end{minipage}\hfill\begin{minipage}[t]{0.29\linewidth}\vspace{-2mm}\centering\small
+\begin{tabular}{|c|ccc|c|}\hline
+8&22&40&62&88\\\hline 22&33&58&67&90\\32&40&52&68&88\\38&43&52&65&82\\\hline 40&42&48&58&72\\\hline
+\end{tabular}
+\end{minipage}
+\end{problem}
+\begin{problem}
+Heat and waves have almost the same equation. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Compare how fast news travels, what becomes of a corner, what is left after a long time, and how times depend on the length.\item The series of the slab gives a change in the middle for \emph{every} $t>0$, so heat would be infinitely fast. After 1~s the middle has lost $3\cdot10^{-21}$ degrees. What does this say about the equation as a model?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(The longest stable rod.)\index{critical length} A rod loses heat along its side, and a reaction inside makes heat in proportion to $u$: $u_t=a\,u_{xx}-\beta u+\gamma u$, with $u=0$ at 0 and $L$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Remove both new terms with $u=e^{\kappa t}v$, and solve the problem.\item For which lengths does $u\to0$ for every start? What happens at the critical length?\item Plankton in a patch of water of the width $L$ grows by a share of 0.30 a day (births less deaths), and currents mix it like heat with $a=1.0$~m$^2$/s. Outside it dies, so $u=0$ at the edge. How wide must the patch be?\item What changes for a square patch $L\times L$, and for a rod with insulated ends?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Two strings joined.)\index{transmission of a wave} At $x=0$ a string with $\mu_1$ is tied to one with $\mu_2$. Both have the tension $T$ and are endless. A wave $F(t-\frac x{c_1})$ comes from the left. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Why must $u$ and $u_x$ be continuous at 0?\item Let $Z_j=\sqrt{T\mu_j}$. Show that the reflected wave is $RF(t+\frac x{c_1})$ and the transmitted one $SF(t-\frac x{c_2})$ with $R=\frac{Z_1-Z_2}{Z_1+Z_2}$ and $S=\frac{2Z_1}{Z_1+Z_2}$.\item Show that a wave $F(t\mp\frac xc)$ carries the power $Z\,F'^2$ past each point, and that the powers add up.\item Take $\mu_2=4\mu_1$. Where does the energy go? What do you get for $\mu_2\to0$ and $\mu_2\to\infty$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Harnack's inequality.)\index{Harnack's inequality} Let $u\ge0$ be harmonic in the disc $r<R$ and continuous up to the rim. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show with Poisson's formula that $\frac{R-r}{R+r}\,u(0)\le u(r,\theta)\le\frac{R+r}{R-r}\,u(0)$.\item No point of the rim of a disc is colder than $20\dg$C, and its center has $30\dg$C. What do you know about the temperature halfway to the rim?\item Show that a harmonic function on the whole plane that is $\ge0$ is constant.\item Show the same if it is only bounded above.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The laziest function.)\index{Dirichlet's principle} Let $u$ be harmonic in a region $D$, and let $w$ be any other function with the same edge values. Both have continuous second derivatives up to the edge. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\iint|\nabla w|^2=\iint|\nabla u|^2+\iint|\nabla(w-u)|^2$. So $u$ has the least energy.\item A thin film of the conductance $\sigma$ (current per width and slope) fills the ring $1<r<2$. Its inner edge has the voltage 0, the outer one $V$. It turns $\sigma\iint|\nabla u|^2dA$ into heat. Find this heat and the resistance.\item You don't know $\ln r$ and guess $w=V(r-1)$. Which resistance do you get? Is it a bound from above or from below?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(An endless rod.)\index{heat kernel} Let $u_t=a\,u_{xx}$ on the whole line, with a bounded, absolutely integrable, piecewise smooth start $f$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Take the Fourier transform in $x$ (assume that this is allowed) and show that $\hat u=\hat f(\omega)\,e^{-a\omega^2t}$. Conclude that $u(x,t)=\int_{-\infty}^\infty K(x-y,t)\,f(y)\,dy$ with $K(x,t)=\frac1{\sqrt{4\pi at}}\,e^{-x^2/(4at)}$.\item The formula also holds for bounded $f$. A half-line $x>0$ starts at the temperature 1, and its end is kept at 0. Use the odd extension to show that $u=\frac2{\sqrt\pi}\int_0^{x/\sqrt{4at}}e^{-s^2}ds$.\item Use this for one face of the slab in Example~\ref{ex:m91slab} at $t=5$~s, at the depth $\sqrt{4at}$. (The integral up to 1 is 0.747.) Compare with Figure~\ref{fig:m91three}.\item Show that the heat flow into the face falls like $\frac1{\sqrt t}$.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems
