@@ -1,0 +1,372 @@
+\chapter{Alternating Current and Resonance}
+
+\begin{opening}
+How does a radio pull one station out of the air when hundreds arrive together?
+\end{opening}
+
+\bigpicture
+
+The antenna of a radio picks up every station at once. Suppose five of them, equally strong, lie 10~kHz apart, as AM stations do in the Americas. A coil of 100~\textmu H and a capacitor of 253~pF are enough to make one stand out. The voltage of the station at 1{,}000~kHz becomes a hundred times as large, that of its neighbors only 45 times, and the next ones get 24 (Figure~\ref{fig:p54big}). Turn a knob that changes the capacitor, and the peak moves to another station.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=9mm}
+\begin{scope}[yshift=3mm]
+\draw(0,0)to[sV,l=antenna](0,2.3)to[L,l=100~\textmu H](2.1,2.3)to[vC,l_=253~pF](2.1,0)--(0,0);
+\draw(2.1,2.3)--(3.0,2.3)node[ocirc]{}(2.1,0)--(3.0,0)node[ocirc]{};\node at(3.15,1.15){out};
+\fill(2.1,2.3)circle(1.5pt)(2.1,0)circle(1.5pt);
+\end{scope}
+\begin{scope}[xshift=5.3cm]
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=8.7cm,height=4.6cm,xmin=966,xmax=1035,ymin=0,ymax=118,xtick={970,980,990,1000,1010,1020,1030},xticklabels={970,980,990,{1,000},{1,010},{1,020},{1,030}},ytick={20,40,60,80,100},xlabel={$f$ (kHz)},ylabel={gain},samples=241]
+\addplot[main,line width=0.9pt,domain=967:1033]{100/sqrt(1+(100*(x/1000-1000/x))^2)};
+\foreach\x/\y in{980/24.0,990/44.5,1000/100,1010/44.9,1020/24.5}{\edef\tmp{\noexpand\addplot[black,line width=2.2pt]coordinates{(\x,0)(\x,\y)};}\tmp}
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{A coil and a capacitor pick one of five equally strong stations. (The coil has a resistance of $6.3~\Omega$, which isn't drawn.)}\label{fig:p54big}
+\end{figure}
+
+One idea makes such circuits easy. In the long run a sine of a given frequency stays a sine of this frequency everywhere in the circuit. Only its size and its phase change from place to place, and together they are \emph{one complex number}. A derivative is then a multiplication. So coils and capacitors act like resistors with imaginary values, and all of Chapters 1 and 2 can be used again.
+
+The result depends on the frequency. Its curve shows what the circuit does to music, to noise and to a radio signal. On logarithmic scales it is made of almost straight lines, which you can draw by hand.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Sines as complex numbers}
+
+\keyidea{When a sine drives a linear circuit, every voltage and current becomes a sine of the same frequency. One complex number, its phasor, holds the size and the phase.}
+
+An alternating voltage $v(t)=V_m\cos(\omega t+\varphi)$ has the amplitude $V_m$, the phase $\varphi$ and the frequency $f=\frac\omega{2\pi}$. Meters show its \term{effective value}\index{rms value|see{effective value}} $V_{rms}$, the root of the mean of $v^2$. A constant voltage of this size would heat a resistor equally. The mean of $\cos^2$ is $\frac12$, so $V_{rms}=\frac{V_m}{\sqrt2}$.
+
+\begin{definition}{Phasor}\label{def:p54phasor}
+The \term{phasor} of $v(t)=V_m\cos(\omega t+\varphi)$ is the complex number $\vc V=V_me^{j\varphi}$, so that
+\[v(t)=\operatorname{Re}\bigl(\vc V\,e^{j\omega t}\bigr).\]
+\end{definition}
+
+From here on $j$ is the imaginary unit, because $i$ is a current. (The math volumes write $i$.) Phasors are bold, but they are complex numbers and not arrows in space. Think of $\vc Ve^{j\omega t}$ as a pointer that turns around 0, and of the phasor as its picture at $t=0$.
+
+\begin{theorem}{The phasor method}\label{thm:p54method}\index{phasor!method}\index{steady state!sinusoidal}
+Let all sources of a linear circuit have the frequency $\omega$, and let its free motions, those without any source, die out. After some time every voltage and current is a sine with the frequency $\omega$. The phasors obey Kirchhoff's laws and the laws of the parts, with the factor $j\omega$ in place of $\frac d{dt}$.
+\end{theorem}
+\begin{proof}[Proof]
+The equations of the circuit are linear with real coefficients. Give the sources the complex values $\vc V_se^{j\omega t}$, and try $\vc Xe^{j\omega t}$ for every unknown. Each derivative brings a factor $j\omega$, then $e^{j\omega t}$ cancels, and linear equations for the numbers $\vc X$ are left. (They have one solution. A second one would differ by a free motion $\vc Xe^{j\omega t}$ that never dies.) The real parts solve the equations with the real parts of the sources, and those are the true ones. Every other solution differs by a free motion, so it comes to the same in the end.
+\end{proof}
+
+\textbf{Adding waves} is now adding numbers. A cable picks up a hum of $4.0\cos\omega t$~mV from one motor and $3.0\cos(\omega t+120\dg)$~mV from another. The sum is $4.0+3.0\,e^{j120\dg}=2.5+2.6j=3.6\,e^{j46\dg}$, so $3.6\cos(\omega t+46\dg)$~mV, less than the first hum alone.
+
+\quickq{Find the phasors of $6\sin\omega t$ and of the derivative of $5\cos(\omega t+30\dg)$ for $\omega=100$~s$^{-1}$.}
+
+\section{Impedance}
+
+\keyidea{The ratio $\vc V/\vc I$ is the impedance of a part: $R$, $j\omega L$ or $\frac1{j\omega C}$. Impedances combine like resistors, and node equations, superposition and equivalent circuits work as before.}
+
+\begin{definition}{Impedance}\label{def:p54Z}\index{admittance}\index{reactance}
+The \term{impedance} of a part, or of a network with two terminals and no sources of its own, is $Z=\vc V/\vc I=R+jX$ in ohms. Its imaginary part $X$ is the \emph{reactance}, and $Y=\frac1Z=G+jB$ is the \emph{admittance}. $|Z|$ is the ratio of the amplitudes, and the angle of $Z$ tells by how much the voltage is ahead of the current.
+\end{definition}
+
+\begin{minipage}[c]{76mm}\setlength{\parskip}{0.6em}
+From $v=L\frac{di}{dt}$ follows $\vc V=j\omega L\,\vc I$, and from $i=C\frac{dv}{dt}$ follows $\vc I=j\omega C\,\vc V$. The factor $j$ is a turn by $90\dg$: the voltage is ahead of the current in the coil and behind it in the capacitor. A coil lets slow currents pass and blocks fast ones, a capacitor the other way round.
+\end{minipage}\hfill\begin{minipage}[c]{76mm}\centering\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & $Z$ & $\vc V$ against $\vc I$ & $\omega\to0$ & $\omega\to\infty$\\\midrule
+$R$ & $R$ & in step & $R$ & $R$\\
+$L$ & $j\omega L$ & $90\dg$ ahead & wire & open\\
+$C$ & $\frac1{j\omega C}=-\frac j{\omega C}$ & $90\dg$ behind & open & wire\\\bottomrule
+\end{tabular}
+\end{minipage}
+
+\medskip Kirchhoff's laws hold for the phasors, and each part obeys $\vc V=Z\vc I$. The proofs of Chapters 1 and 2 used nothing else. So impedances in series add, in parallel the admittances add, and dividers, node matrices, superposition and Thevenin's theorem hold with complex numbers. The solver \cmd{nodesolve(parts, w)} does it for any network. Each run is for one frequency. If sources with different frequencies work together, solve for each and add the \emph{functions of time}, never the phasors.
+
+\medskip\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+\textbf{A resistor and a capacitor in series.} A source of 10~V amplitude and 1~kHz drives $1~\text{k}\Omega$ and 100~nF. The capacitor has $\frac1{\omega C}=1{,}592~\Omega$, so
+\[Z=1{,}000-1{,}592j=1{,}880\,e^{-j57.9\dg}~\Omega\]
+and $\vc I=\frac{10}Z=5.32\,e^{j57.9\dg}$~mA. The current is ahead of the source. The voltages are $\vc V_R=5.32\,e^{j57.9\dg}$~V and $\vc V_C=-1{,}592j\,\vc I=8.47\,e^{-j32.1\dg}$~V. In the \term{phasor diagram} on the right they stand at a right angle and add up to the source.
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[fig,scale=0.46]
+\draw[black!35](-0.6,0)--(11.2,0)(0,-5)--(0,5);
+\draw[-{Latex[length=2.4mm]},line width=1.5pt,black](0,0)--(10,0);\node[anchor=north]at(8.6,-0.1){10 V};
+\draw[-{Latex[length=2.4mm]},line width=1.5pt,mbblue](0,0)--(2.830,4.505);\node[mbblue,anchor=south east,inner sep=1pt]at(1.75,3.0){$\vc V_R$};
+\draw[-{Latex[length=2.4mm]},line width=1.5pt,mbblue](0,0)--(7.170,-4.505);\node[mbblue,anchor=north east,inner sep=2pt]at(4.6,-3.0){$\vc V_C$};
+\draw[-{Latex[length=1.8mm]},line width=0.8pt,mbblue,densely dashed](2.830,4.505)--(9.88,0.08);
+\draw[-{Latex[length=2mm]},line width=0.9pt,black!60](0,0)--(1.33,2.12);\node[black!70,anchor=west,inner sep=2pt]at(1.35,1.6){$\vc I$};
+\draw[black!60,line width=0.5pt](0.55,0)arc(0:57.9:0.55);
+\end{tikzpicture}
+
+{\small Black: the source. $\vc I$ points along $\vc V_R$.}
+\end{minipage}
+
+\begin{mistake}
+Adding amplitudes. The resistor has 5.32~V and the capacitor 8.47~V, but the source has 10~V and not 13.79~V. The two peaks come at different moments. Add the phasors, and take the absolute value last.
+\end{mistake}
+
+\quickq{$R=300~\Omega$ and a coil with $\omega L=400~\Omega$. Find $Z$ and its angle in series, and $|Z|$ in parallel.}
+
+\section{Power}
+
+\keyidea{On average a part takes the power $V_{rms}I_{rms}\cos\varphi$. Coils and capacitors only borrow energy and give it back twice in each period.}
+
+\begin{theorem}{Average power}\label{thm:p54pow}\index{power!average}\index{power factor}\index{reactive power}
+Let $\varphi$ be the angle between $\vc V$ and $\vc I$. The mean of $p=vi$ over a period is
+\[P=\tfrac12V_mI_m\cos\varphi=V_{rms}I_{rms}\cos\varphi=\operatorname{Re}\bigl(\tfrac12\vc V\,\vc I^*\bigr)=\tfrac12R\,|\vc I|^2\ \text{ for }Z=R+jX,\]
+where $\vc I^*$ is the complex conjugate. The number $\cos\varphi$ is the \emph{power factor}.
+\end{theorem}
+\begin{proof}[Proof]
+$\cos\omega t\,\cos(\omega t-\varphi)=\frac12\cos\varphi+\frac12\cos(2\omega t-\varphi)$, and the last term has the mean 0. Then $\vc V\vc I^*$ has the length $V_mI_m$ and the angle $\varphi$, and $\vc V\vc I^*=Z\,|\vc I|^2$.
+\end{proof}
+
+In the example above $\cos\varphi=0.53$ and $P=\frac12\cdot10\cdot5.32\cdot10^{-3}\cdot0.532=14.2$~mW. This is the heat in the resistor. The capacitor takes energy during half of the time and returns it in the other half. The imaginary part of $\frac12\vc V\vc I^*$, the \emph{reactive power}, measures this traffic. It does no work, but its current heats the wires. That is why power companies care about the power factor (Volume~P29, Chapter~1).
+
+\begin{theorem}{Matching}\label{thm:p54match}\index{maximum power!alternating current}\index{matching!conjugate}
+A source $\vc V_s$ with the inner impedance $Z_s=R_s+jX_s$, $R_s>0$, delivers most to the load $Z=Z_s^*=R_s-jX_s$. The power is then $\frac{|\vc V_s|^2}{8R_s}$.
+\end{theorem}
+\begin{proof}[Proof]
+The load $R+jX$ takes $P=\frac12|\vc V_s|^2R\big/\bigl[(R_s+R)^2+(X_s+X)^2\bigr]$. For every $R$ it is largest if $X=-X_s$. What is left is the case of Chapter~2, with its maximum at $R=R_s$.
+\end{proof}
+
+A short antenna looks like a small capacitor with a few ohms in series. A coil whose reactance cancels that of the capacitor lets the power out, at one frequency.
+
+\quickq{A coil without resistance and a heater each take 5.0~A (effective) from a 12~V transformer. What does each take on average? How much current flows in the common wire if both run?}
+
+\section{The transfer function and decibels}
+
+\keyidea{The ratio $\vc V_{out}/\vc V_{in}$ as a function of the frequency tells everything about a filter. In decibels, stages that follow each other add up.}
+
+The \term{transfer function} of a circuit with an input and an output is $H(j\omega)=\vc V_{out}/\vc V_{in}$. You measure it with a slow sweep through the frequencies: $|H|$ is the ratio of the amplitudes, the \emph{gain}, and the angle of $H$ is the phase shift.
+
+\medskip\begin{minipage}[c]{94mm}\setlength{\parskip}{0.6em}
+\textbf{The two simplest filters} are dividers of $R$ and $C$. If the output is the capacitor,
+\begin{equation}\label{eq:p54lp}
+H=\frac{\frac1{j\omega C}}{R+\frac1{j\omega C}}=\frac1{1+j\frac f{f_c}},\qquad f_c=\frac1{2\pi RC},
+\end{equation}
+a \term[low-pass filter]{low-pass}. Far below the \term{corner frequency} $f_c$ everything passes, far above it the gain is $\frac{f_c}f$. If the output is the resistor, $H=\dfrac{jf/f_c}{1+jf/f_c}$, a \term[high-pass filter]{high-pass}. At the corner both have the gain $\frac1{\sqrt2}$, and half of the power gets through.
+\end{minipage}\hfill\begin{minipage}[c]{58mm}\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=8.5mm}
+\draw(0,1.4)node[ocirc]{}to[R,l=$R$](1.7,1.4)to[C,l=$C$](1.7,0)--(0,0)node[ocirc]{};\draw(1.7,1.4)--(2.3,1.4)node[ocirc]{}(1.7,0)--(2.3,0)node[ocirc]{};
+\fill(1.7,1.4)circle(1.5pt)(1.7,0)circle(1.5pt);\node at(1.15,-0.4){low-pass};
+\begin{scope}[xshift=3.1cm]
+\draw(0,1.4)node[ocirc]{}to[C,l=$C$](1.7,1.4)to[R,l=$R$](1.7,0)--(0,0)node[ocirc]{};\draw(1.7,1.4)--(2.3,1.4)node[ocirc]{}(1.7,0)--(2.3,0)node[ocirc]{};
+\fill(1.7,1.4)circle(1.5pt)(1.7,0)circle(1.5pt);\node at(1.15,-0.4){high-pass};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+With $1~\text{k}\Omega$ and 100~nF the corner is 1{,}592~Hz. Written as $2\pi f_c$ it is the $\frac1\tau$ of Chapter~3: a circuit that answers a step slowly also blocks fast sines.
+
+Gains range over many powers of ten, so one uses their logarithm. The gain in \term[decibel]{decibels} is $20\log_{10}|H|$~dB. For a ratio of powers it is $10\log_{10}\frac{P_2}{P_1}$, which is the same number, since power goes with the square. Ten times the voltage is 20~dB, twice is 6.0~dB, and the factor $\frac1{\sqrt2}$ is $-3.0$~dB. If one stage follows another, their $H$ multiply, so the decibels and the phases add.
+
+This needs one condition. The second stage must not load the first, or the $H$ of the first changes. Two sections of $R$ and $C$ in a row are \emph{not} the product of two low-passes (Problem~22). A follower between them (Chapter~2) repairs it.
+
+\quickq{A stage with $+26$~dB follows a low-pass with $f_c=100$~Hz. What does 1~mV at 10~kHz become, if the stage doesn't load the filter?}
+
+\section{Bode plots by hand}
+
+\keyidea{Plot decibels against the logarithm of the frequency. Each factor of $H$ becomes two straight lines with a corner, at most 3~dB off, and the lines add.}
+
+Almost every $H$ is a product of a few standard factors. Plotted in this way, a \term{Bode plot}, each has a simple shape:
+
+\begin{property}{Straight lines}\label{prop:p54bode}\index{Bode plot!straight lines}
+$|1+j\frac f{f_c}|$ in dB is close to the line 0 below $f_c$, and above it to $20\log_{10}\frac f{f_c}$, a line that climbs by 20~dB per factor of 10 (a \emph{decade}). The largest error is $10\log_{10}2=3.01$~dB, at $f_c$. The angle goes from $0\dg$ to $90\dg$ and is $45\dg$ at $f_c$. The line from $0\dg$ at $0.1f_c$ to $90\dg$ at $10f_c$ is off by at most $5.7\dg$.
+\end{property}
+\begin{proof}[Proof]
+Let $x=\frac f{f_c}$. The exact value is $10\log_{10}(1+x^2)$. For $x\le1$ this is the error itself and grows with $x$ to $10\log_{10}2$. For $x\ge1$ the error is $10\log_{10}(1+x^2)-20\log_{10}x=10\log_{10}(1+x^{-2})$, the mirror image. At half and at twice $f_c$ it is 0.97~dB. The angle is $\arctan x$. Its largest distance from the line is at $x=0.1$ and 10, where it is $\arctan0.1$ (the computer checks the rest).
+\end{proof}
+
+\begin{keepbox}{A sheet of standard factors}\label{keep:p54bode}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{16mm}L{45mm}L{46mm}L{24mm}@{}}\toprule
+factor & lines in dB & phase & found in\\\midrule
+$K$ & level at $20\log_{10}|K|$ & $0\dg$, or $180\dg$ for $K<0$ & amplifier\\
+$jf$ or $\frac1{jf}$ & slope $+20$ or $-20$ everywhere & $+90\dg$ or $-90\dg$ & integrator\\
+$1+jf/f_c$ & 0, from $f_c$ on slope $+20$ & $0\to90\dg$ from $0.1f_c$ to $10f_c$ & bass stage\\
+$\frac1{1+jf/f_c}$ & 0, from $f_c$ on slope $-20$ & $0\to-90\dg$ from $0.1f_c$ to $10f_c$ & low-pass\\\bottomrule
+\end{tabular}
+\end{center}
+Write $H$ as such a product. Start at the left with the factors that already count there. At each corner change the slope. Then lower or lift the corners by 3~dB.
+\end{keepbox}
+
+\begin{minipage}[c]{82mm}\setlength{\parskip}{0.6em}
+\textbf{More bass.} In an inverting stage (Chapter~2) the feedback is $R_3=10~\text{k}\Omega$ in series with a pair, $R_2=100~\text{k}\Omega$ and $C=16$~nF side by side. With $R_1=10~\text{k}\Omega$ at the input the gain is
+\[H=-\frac{R_3+\frac{R_2}{1+j\omega R_2C}}{R_1}=-11\cdot\frac{1+jf/f_2}{1+jf/f_1},\]
+$f_1=\frac1{2\pi R_2C}=99$~Hz, $f_2=11f_1=1{,}094$~Hz, since $f_2$ belongs to $R_2\parallel R_3$. Low tones get 20.8~dB. From 99~Hz on the line falls with 20~dB per decade, and at 1.1~kHz it is at 0~dB, where it stays.
+\end{minipage}\hfill\begin{minipage}[c]{70mm}\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=7.5mm}
+\draw(0,0)node[op amp,anchor=out,scale=0.8](A){};
+\draw(A.out)--(0.3,0)coordinate(o)--(0.65,0)node[ocirc]{};\draw(A.+)--++(-0.1,0)node[ground,scale=0.8]{};
+\draw(A.-)--(A.- -|-2.25,0)coordinate(m)to[R,l_=$R_1$](-3.6,0|-A.-)node[ocirc]{};
+\draw(m)--(-2.25,1.45)to[R,l=$R_3$](-1.05,1.45)coordinate(a);\draw(a)--(-1.05,1.15)to[C,l_=$C$](0.3,1.15)--(0.3,1.45)coordinate(b);\draw(a)--(-1.05,1.75)to[R,l=$R_2$](0.3,1.75)--(b);\draw(b)--(0.3,1.15)--(o);
+\foreach\p in{o,m,a}\fill(\p)circle(1.5pt);\fill(0.3,1.15)circle(1.5pt);
+\end{tikzpicture}
+
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,xmode=log,grid=major,width=6.9cm,height=4.0cm,xmin=8,xmax=16000,ymin=-2,ymax=25,xtick={10,100,1000,10000},xticklabels={10,100,{1,000},{10,000}},ytick={0,10,20},xlabel={Hz},ylabel={dB},samples=100,domain=9:13000]
+\addplot[black!60,line width=0.9pt]coordinates{(9,20.83)(99.47,20.83)(1094,0)(13000,0)};
+\addplot[main]{20.828+10*log10(1+(x/1094.2)^2)-10*log10(1+(x/99.47)^2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\quickq{Sketch the lines for $H=\dfrac{jf/10}{(1+jf/10)(1+jf/1000)}$ ($f$ in Hz). Which signals pass?}
+
+\projectstep{The tone control has a curve of this kind when its bass knob is at the end, with 12~dB in place of 20.8.}
+
+\section{Resonance}
+
+\keyidea{Where the reactances of coil and capacitor cancel, a series circuit takes its largest current, and each of the two has $Q$ times the voltage of the source. The peak has the width $\frac{f_0}Q$.}
+
+With $\omega_0=\frac1{\sqrt{LC}}$ and $Q=\frac{\omega_0L}R=\frac1R\sqrt{\frac LC}$ from Chapter~3, the impedance of $R$, $L$, $C$ in series is
+\begin{equation}\label{eq:p54res}
+Z=R+j\Bigl(\omega L-\frac1{\omega C}\Bigr)=R\Bigl[1+jQ\Bigl(\frac\omega{\omega_0}-\frac{\omega_0}\omega\Bigr)\Bigr].
+\end{equation}
+
+\begin{theorem}{The resonance peak}\label{thm:p54peak}\index{resonance!series circuit}\index{bandwidth}\index{half-power frequencies}
+A source $\vc V$ drives $R$, $L$ and $C$ in series.
+\begin{parts}
+\item The current is largest at $\omega_0$, where it is $\frac{\vc V}R$, in step with the source. There the voltages of $L$ and $C$ are $jQ\vc V$ and $-jQ\vc V$. They cancel.
+\item The current falls to $\frac1{\sqrt2}$ of the peak at two frequencies with $\omega_1\omega_2=\omega_0^2$, exactly $\omega_2-\omega_1=\frac{\omega_0}Q=\frac RL$ apart. This is the bandwidth, $\frac{f_0}Q=\frac R{2\pi L}$ in Hz.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) $|Z|$ is smallest where the round bracket is 0. There $j\omega_0L\cdot\frac{\vc V}R=jQ\vc V$, and the capacitor has the opposite reactance. (b) $|Z|=\sqrt2R$ means $Q\bigl(\frac\omega{\omega_0}-\frac{\omega_0}\omega\bigr)=\pm1$, or $\omega^2\mp\frac{\omega_0}Q\omega-\omega_0^2=0$. The positive root for the upper sign is $\omega_2=\frac{\omega_0}{2Q}+s$, for the lower one $\omega_1=-\frac{\omega_0}{2Q}+s$, both with $s=\omega_0\sqrt{1+\frac1{4Q^2}}$. The difference is $\frac{\omega_0}Q$ and the product $s^2-\frac{\omega_0^2}{4Q^2}=\omega_0^2$.
+\end{proof}
+
+A source of 1.0~V, with $R=10~\Omega$ and a coil of $100~\Omega$ at resonance, puts 10~V across the coil and 10~V across the capacitor. No energy comes from nowhere: the source delivers 50~mW, just what the resistor burns. The 10~V are energy that was collected over about $Q$ swings and now goes back and forth. So a high $Q$ picks sharply but reacts slowly.
+
+\textbf{In parallel}\index{resonance!parallel circuit} the roles change, as in Chapter~3. A current source sees $Y=\frac1R\bigl[1+jQ(\frac\omega{\omega_0}-\frac{\omega_0}\omega)\bigr]$ with $Q=\frac R{\omega_0L}$. At $\omega_0$ the voltage is largest, and the currents in $L$ and $C$ are $Q$ times that of the source. The width is again $\frac{f_0}Q=\frac1{2\pi RC}$.
+
+\quickq{A series circuit has its half-power points at 9.0 and 10.0~kHz. Find $f_0$ and $Q$.}
+
+\section{Tuning a radio}
+
+\keyidea{Two things take energy from a tuned circuit: the resistance of its coil and whatever listens to it. Their shares $\frac1Q$ add up, and the width follows.}
+
+Real capacitors lose little, but the wire of a coil has a resistance $r$. The coil alone has the \emph{unloaded} $Q_u=\frac{\omega_0L}r$. If a load $R$ lies in parallel with the capacitor, its share comes on top.
+
+\begin{property}{Loaded $Q$}\label{prop:p54load}\index{Q@$Q$ (quality factor)!loaded}
+Let $Q_u$ and $Q_R=\frac R{\omega_0L}$ both be much larger than 1. Then coil and load together give $\frac1Q=\frac1{Q_u}+\frac1{Q_R}$.
+\end{property}
+\begin{proof}[Proof]
+By Chapter~3, $\frac{2\pi}Q$ is the share of the energy that is lost in a swing. The two losses add up, and small losses don't change the swing itself. (For the exact equation see Problem~24 of Chapter~3.)
+\end{proof}
+
+\textbf{A station at 1{,}000~kHz.} A coil of 100~\textmu H needs $C=\frac1{\omega_0^2L}=253$~pF, and $\omega_0L=628~\Omega$. For $Q_u=100$ its wire may have $6.3~\Omega$. The width is then 10~kHz. Now the next stage hangs on, with an input of $100~\text{k}\Omega$. $Q_R=159$, and $Q$ falls to 61. The width grows to 16~kHz, and the neighbor station, 10~kHz away, is only 4.0~dB weaker, not 7.0~dB as before.
+
+Would a higher $Q$ be better? The sound of a station takes up some 5~kHz to each side of its frequency, and a peak narrower than that cuts off the high tones. So one circuit can't do it. Radios use several, tuned side by side so that their product is flat on top and steep at the edges (Problem~20 shows two of them; Volume~P19, Chapter~4 designs such filters).
+
+\quickq{The knob moves $C$ from 253~pF to 126.5~pF. Where is the peak now? With the coil's $r$ unchanged and no load, how wide is it?}
+
+\lab{Phasors against time steps}{\cmd{angle}, \cmd{logspace}}
+
+The first network has two loops: 5~V at 1~kHz feeds $1~\text{k}\Omega$, then 100~nF to ground, and beside it 100~mH in series with another $1~\text{k}\Omega$. \cmd{phasors} (in the box) solves it with complex numbers and draws all voltages as arrows. \cmd{ngspice} knows nothing of phasors here. It takes 20 periods in steps of at most 1~\textmu s and writes down the last five, when the start has died out. The script fits a sine to them. Then a tuned circuit is swept from 950 to 1{,}050~kHz, once with our solver and once with the \cmd{.ac} analysis of \cmd{ngspice}, which works with phasors too.
+
+\labcode{labs/ch04_sweep.m}
+\labout{labs/out/ch04_sweep.txt}
+
+\textbf{Now you.} (a)~In the picture of the first network, find the two triangles that Kirchhoff's voltage law asks for. Which part of the current law can you see in the table? (b)~Find the peak and the width of the second circuit without \cmd{RL} and with $10~\text{k}\Omega$, and compare with Section~4.7. (c)~Plot \cmd{bodelines(-11, 0, 1094, 99.5, f)} for \cmd{f = logspace(0.5, 4.5, 200)} over the values that \cmd{nodesolve} finds for the bass stage. The op amp is a row of the type \cmd{'O'}. Where is the gap largest? (d)~\emph{Measure a filter.} Feed the headphone output of a computer, at low volume, through $1~\text{k}\Omega$ into 100~nF, and record the voltage of the capacitor at a line input. (A microphone input would load the filter.) Play tones from 100~Hz to 10~kHz, and record the same tones without the filter. The differences in dB should follow the curve within about 1~dB. Why do you need the second recording?
+
+\begin{keepbox}{Every part in one table, and lines in one call}
+\labcode{labs/phasors.m}
+\labcode{labs/bodelines.m}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}L{25mm}L{88mm}L{36mm}@{}}\toprule
+Phasor & $v=\operatorname{Re}(\vc Ve^{j\omega t})$, $\ \frac d{dt}\to j\omega$, $\ V_{rms}=V_m/\sqrt2$ & steady state, one $\omega$\\
+Impedance & $R$, $\ j\omega L$, $\ \frac1{j\omega C}$; all rules of Chapters 1 and 2 & linear parts\\
+Mean power & $V_{rms}I_{rms}\cos\varphi=\operatorname{Re}\frac12\vc V\vc I^*$; most for $Z=Z_s^*$ & amplitudes in $\vc V,\vc I$\\
+$RC$ filter & $\frac1{1+jf/f_c}$ or $\frac{jf/f_c}{1+jf/f_c}$, $\ f_c=\frac1{2\pi RC}$ & no load behind it\\
+Bode lines & 20~dB per decade and corner; largest error 3.01~dB & simple corners\\
+Resonance & $f_0=\frac1{2\pi\sqrt{LC}}$, width $\frac{f_0}Q=\frac R{2\pi L}$, $\ f_1f_2=f_0^2$ & series circuit\\
+Loaded & $\frac1Q=\frac1{Q_u}+\frac1{Q_R}$, $\ Q_u=\frac{\omega_0L}r$, $\ Q_R=\frac R{\omega_0L}$ & both large\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\pagebreak
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+Voltages and currents are amplitudes unless the problem says ``effective''.
+
+\problemgroup{Check the ideas}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write the phasors of $8\cos(\omega t-90\dg)$ and $-3\cos\omega t$.\item Which sines belong to $\vc V=3+4j$ and $\vc I=-2j$?\item Write $3.0\cos\omega t+4.0\sin\omega t$ as one cosine.\item What is the effective value of a sine of 17~V amplitude?\end{mbrow}
+\end{problem}
+\begin{problem}
+At 1.0~kHz, find the impedance of \begin{mbrow}[itemjoin=\hspace{0.6em}]\item a coil of 50~mH and a capacitor of 1.0~\textmu F,\item both and $330~\Omega$ in series, with $|Z|$ and angle,\item coil and capacitor side by side,\item $330~\Omega$ and the capacitor side by side.\end{mbrow} Which of (b), (c), (d) act more like a capacitor?
+\end{problem}
+\begin{problem}
+A box with two terminals takes 30~mA from 12~V at 400~Hz, and the current is $40\dg$ behind the voltage. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $Z$.\item Which two parts in series could be inside?\item What is the mean power?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which factors are voltage gains of 40, 6 and $-3$~dB?\item Which ratios of power are 40, 6 and $-3$~dB?\item Three stages have $+12$, $-3$ and $+20$~dB. What becomes of 10~mV?\item A phone sends 200~mW, and $2\cdot10^{-13}$~W arrive. How many dB is this?\end{mbrow}
+\end{problem}
+\begin{problem}
+Design a low-pass with the corner 2.0~kHz and a capacitor of 10~nF. Find the gain, in dB too, and the phase at 200~Hz, 2.0 and 20~kHz. How far off, in dB, are the straight lines?
+\end{problem}
+\begin{problem}
+Sketch the lines, in dB, for $H=10\,\dfrac{1+jf/1000}{(1+jf/100)(1+jf/10{,}000)}$ with $f$ in Hz. Then give the exact values at the three corners.
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item In a series circuit no part can have more voltage than the source.\item At resonance a series $RLC$ circuit takes a current in step with the source.\item A larger $R$ makes the peak of a \emph{parallel} circuit narrower.\item The effective value of the sum of two hums is the sum of their effective values.\item If you double all resistors and halve all capacitors of an $RC$ filter, $H$ stays the same.\item A gain of $-20$~dB means that the output has the opposite sign.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A loudspeaker acts like $6.0~\Omega$ in series with 0.40~mH. An amplifier gives it 10~V at every frequency. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $|Z|$, the angle and the mean power at 100~Hz and at 5.0~kHz.\item From which frequency on is $\omega L$ larger than $R$?\item Why does a loudspeaker for high tones have a coil with few turns?\end{mbrow}
+\end{problem}
+\begin{problem}
+A temperature sensor changes slowly, at most like a sine of 0.2~Hz. Its cable also carries hum of 50~Hz, which should be 40~dB weaker. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item One $RC$ low-pass: find the corner, $\tau$ and the gain at 0.2~Hz.\item Two equal low-passes with a follower between them: find the corner and $\tau$.\item Which follows a sudden change faster, and about how many times?\end{mbrow}
+\end{problem}
+\begin{problem}
+A heart monitor lets 0.05 to 150~Hz pass, with a high-pass and a low-pass that don't load each other. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Choose the capacitors for $1.0~\text{M}\Omega$ in the high-pass and $10~\text{k}\Omega$ in the low-pass.\item By how many degrees is a sine of 1.0~Hz shifted?\item When the patient moves, the voltage at the skin jumps. How long does it take until 1\% of that is left? Why do monitors also offer a corner at 0.5~Hz?\end{mbrow}
+\end{problem}
+\begin{problem}
+The dynamo in the hub of a bicycle makes a voltage of angular frequency $\omega$ and amplitude $k\omega$, $k=0.042$~V\,s, and has 60~mH and $3.0~\Omega$ inside. The voltage makes 13 periods in one turn of the wheel, which is 2.1~m of road. The lamp is a resistor of $12~\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the effective current and the power of the lamp at 5, 15 and 30~km/h.\item Toward which value does the current go at high speed? Why does it stop growing, though the voltage doesn't?\item What would happen to the lamp without the 60~mH?\end{mbrow}
+\end{problem}
+\begin{problem}
+An ultrasound sensor acts like a source of 10~V and 40~kHz with $200~\Omega$ and 1.0~nF in series. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What is the most power that a load can get, and which load gets it?\item What does a load of $200~\Omega$ get without a coil?\item How wide is the peak with $200~\Omega$ and the right coil, and why does this matter if the sensor should send short pulses?\end{mbrow}
+\end{problem}
+\begin{problem}
+An inverting stage has $R_1=10~\text{k}\Omega$ and $C_1$ in series at the input, and $R_2=100~\text{k}\Omega$ beside $C_2$ in the feedback. It should pass speech, 300~Hz to 3.4~kHz. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $H=-\dfrac{R_2}{R_1}\cdot\dfrac{jf/f_1}{(1+jf/f_1)(1+jf/f_2)}$ and choose $C_1$ and $C_2$.\item Sketch the lines.\item Find the exact gain in dB at 50~Hz, 1.0~kHz and 20~kHz.\end{mbrow}
+\end{problem}
+\begin{problem}
+To measure a small capacitor, you feed a tone of 1.0~kHz through $10.0~\text{k}\Omega$ into it. It has 0.62 of the voltage of the tone. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $C$.\item The input of your sound card, across the capacitor, has $100~\text{k}\Omega$. Find a better value of $C$. (Use an equivalent source.)\end{mbrow}
+\end{problem}
+\begin{problem}
+The coil of a radio has 100~\textmu H and, over the whole band, $6.3~\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which range must the capacitor cover for 530 to 1{,}700~kHz? What is the ratio of its two ends?\item Find $Q$ and the width of the peak at both ends.\item In a real coil $r$ grows with the frequency. What does that do at the upper end?\end{mbrow}
+\end{problem}
+\begin{problem}
+The receiving coil of a hospital scanner has 0.30~\textmu H and is tuned to 63.9~MHz. Alone it has $Q=250$, and with a patient near it $Q=50$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the capacitor and the series resistance of the empty coil.\item Which series resistance does the patient add, and which share of the losses is that?\item How wide is the peak in both cases?\item Whatever makes losses also makes noise. Is it worth building a coil with $Q=500$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A recording has a whistle at 19~kHz. The signal passes $1.0~\text{k}\Omega$. Then a coil of 100~mH ($100~\Omega$) and a capacitor in series lead to ground, and the output is the voltage across both. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the capacitor.\item How many dB does the whistle lose, and how many a tone of 15~kHz?\item The whistle isn't gone. Which part limits this trap?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+In a series circuit on a source of 1.0~V a student measures 0.71~V effective at the source but 7.1~V at the coil and 7.1~V at the capacitor. ``Either the meter is broken or energy isn't conserved.'' \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Explain the readings. What is $Q$?\item What does the meter show across coil and capacitor together, if the coil has no resistance?\item Is the 7.1~V there right after switching on? Where does its energy come from?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Estimate.) Touch the input of an amplifier with your finger, and it hums, though you touch no wire. Your body and the wires in the walls form a capacitor of a few picofarads. Estimate to a power of ten the current through you from 230~V at 50~Hz, and the voltage that it makes at an input of $1~\text{M}\Omega$ and at one of $1~\text{k}\Omega$. What does this say about cables for weak signals?
+\end{problem}
+\begin{problem}
+(Computer.) A radio has two equal tuned circuits, each with 100~\textmu H, 253.3~pF and $62.8~\text{k}\Omega$ side by side. A current source drives the first, and a small capacitor $C_k$ joins the upper ends of both. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use \cmd{nodesolve} to plot the voltage of the second for $C_k=1.0$, 2.5 and 5.0~pF from 940 to 1{,}060~kHz.\item Which value would you choose for a radio, and why?\item For 5.0~pF compare a station in the middle with those 10 and 20~kHz away, and with what one tuned circuit does.\item Where does the second peak come from? Think of two swings that are joined by a weak spring.\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(One current for every load.)\index{current source!from L and C@from $L$ and $C$} A source $\vc V$ feeds a load $Z$ through a coil $L$, and a capacitor $C$ lies across the load. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that at $\omega=\frac1{\sqrt{LC}}$ the current in the load is $\frac{\vc V}{j\omega L}$, whatever $Z$ is.\item Find the equivalent source that the load sees, at this frequency and at others. What does it mean that $Z_{th}$ is infinite?\item A string of lamps needs 0.35~A from a source of 48~V at 100~kHz. Find $L$ and $C$.\item What happens if a lamp fails as a short circuit, and what if the string breaks?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Two sections in a row.)\index{low-pass filter!two sections} Two equal sections of $R$ and $C$ follow each other without a follower. Let $x=2\pi fRC$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $H=\dfrac1{1+3jx-x^2}$.\item Show that the gain is $1/\sqrt2$ at $f=0.374/(2\pi RC)$. What would it be with a follower between the sections?\item Compare the gains at $x=1$ and far above the corner. Where does the difference come from?\item Now the second section has $10R$ and $\frac C{10}$. Find the corner, and explain why this is almost as good as a follower.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Two loudspeakers on one amplifier.)\index{crossover} A coil $L$ in series with the loudspeaker for low tones and a capacitor $C$ in series with the one for high tones lie side by side on an amplifier. Take each loudspeaker as a resistor $R$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the amplifier sees exactly $R$ at every frequency if and only if $\frac LC=R^2$.\item Show that then the two loudspeakers together always get the same power, and that their voltages add up to that of the amplifier.\item Design it for $8.0~\Omega$ and a corner at 2.5~kHz.\item A real loudspeaker is $R$ in series with a coil $L_s$ of its own. Use (a) to find a cure: two parts across the loudspeaker.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The probe of an oscilloscope.)\index{oscilloscope probe} An oscilloscope with its cable acts like $R_2=1.0~\text{M}\Omega$ beside $C_2=120$~pF. A probe puts $R_1=9.0~\text{M}\Omega$ beside a small capacitor $C_1$ in series with the tip. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $H=\frac1{10}$ at every frequency exactly if $R_1C_1=R_2C_2$, and find $C_1$.\item Someone turned the screw of the probe to $C_1=10$~pF. Find $|H|$ for slow and for fast sines.\item With this $C_1$ a step of 1.0~V arrives at the tip. Draw what the screen shows, with the time constant. (Chapter~3; right after the step the charge has divided between $C_1$ and $C_2$.)\item Which capacitance does the circuit under test feel with the right probe, and which with a bare cable?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Impedance and energy.)\index{impedance!and energy} A network of resistors, coils and capacitors has two terminals and takes the current $\vc I\ne0$. $P$ is the mean power that its resistors burn, and $W_L$ and $W_C$ are the mean energies in all its coils and all its capacitors. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\frac12\vc V_k\vc I_k^*$ is $2j\omega$ times the mean energy for a coil and $-2j\omega$ times it for a capacitor.\item Tellegen's theorem of Chapter~1 also holds for phasors, $\sum\vc V_k\vc I_k^*=0$ over all branches with the source. Conclude that $Z=\dfrac{2P+4j\omega(W_L-W_C)}{|\vc I|^2}$.\item What follows for the real part of $Z$, for resonance, and for a network without coils?\item Use the energies to show that $2\pi$ times the stored energy over the loss per period is $\frac{\omega_0L}R$ for the series circuit at resonance.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

@@ -1,0 +1,402 @@
+\chapter{Kirchhoff's Laws and Network Analysis}
+
+\begin{opening}
+Why do the headlights dim for a moment when the car starts? And how would a program answer that question for a network with ten thousand voltages?
+\end{opening}
+
+\bigpicture
+
+A car battery isn't a perfect source of 12.6~V. It acts like one with 0.02~$\Omega$ inside. The headlamps take 5~A, which costs only 0.1~V. The starter, hardly more than a resistor until it turns, takes 150~A, and 3~V are lost inside the battery. The lamps get 9.5~V (Figure~\ref{fig:p51car}). The light of a filament lamp falls roughly like $v^{3.4}$, so 60\% of it is gone.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=9mm,label/align=straight}
+\draw(0,2.2)to[V,l_=12.6~V](0,1.1)to[R,l_=0.020~$\Omega$](0,0);
+\draw(0,2.2)to[short,i=$i$](2.1,2.2)to[normal open switch,l_=start](2.1,1.1)to[R,l_=0.064~$\Omega$](2.1,0);
+\draw(2.1,2.2)--(4.0,2.2)to[lamp,l_=2.6~$\Omega$](4.0,0)--(0,0);
+\foreach\p in{(2.1,2.2),(2.1,0)}\fill\p circle(1.6pt);
+\draw[helper](-1.75,-0.2)rectangle(0.35,2.45);\node[anchor=south,font=\footnotesize]at(-0.7,2.45){battery};
+\node[font=\footnotesize]at(4.75,2.0){$+$};\node[font=\footnotesize]at(4.75,1.1){$v$};\node[font=\footnotesize]at(4.75,0.2){$-$};
+\begin{scope}[xshift=6.8cm,yshift=-0.3cm]
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=7.4cm,height=3.8cm,xmin=0,xmax=215,ymin=8,ymax=13.4,xtick={50,100,150,200},ytick={8,9,...,13},xlabel={$i$ (A)},ylabel={$v$ (V)}]
+\addplot[main,domain=0:205,samples=2]{12.6-0.02*x};
+\addplot[only marks,mark=*,mark size=1.8pt,black]coordinates{(4.81,12.504)(152.8,9.544)};
+\node[font=\scriptsize,anchor=south west,fill=white,inner sep=1pt]at(axis cs:14,12.4){lamps alone};\node[font=\scriptsize,anchor=south east,fill=white,inner sep=1pt]at(axis cs:146,8.6){with the starter};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{Lamps and starter on one battery, and the voltage at its poles.}\label{fig:p51car}
+\end{figure}
+\vspace{-2.5mm}
+
+Three facts give the answer. The currents at a junction cancel, the voltages around a loop cancel, and every part has a curve that ties its voltage to its current. In a large network you give each junction one number, its voltage, and then one equation per junction is enough.
+
+\enlargethispage{1\baselineskip}
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Voltage, current and power}
+
+\keyidea{Draw a reference arrow for the current and a plus and a minus for the voltage before you calculate. If the arrow enters at the plus, $vi$ is the power that the part takes in.}
+
+The current $i$ is the charge that passes through a part per second, and the voltage $v$ is the energy that each coulomb gives up there. Their signs need a \term{reference direction}. You choose it freely, and if the result is negative, the true direction is the other one.
+
+\begin{definition}{Passive sign convention}\label{def:p51sign}\index{power!sign of}
+In the \term{passive sign convention} the arrow of $i$ enters the part at the plus of $v$. Then the part takes in the power $p=vi$ and the energy $W=\int p\,dt$. If $p<0$, it delivers power.
+\end{definition}
+
+We use it for all parts, sources too. Small letters may change with time, capitals are constants. Every part has a \emph{curve} of $i$ against $v$ (Figure~\ref{fig:p51curves}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=9mm,label/align=straight}
+\begin{scope}[yshift=0.3cm]
+\draw(0,2.0)to[generic,i>_=$i$](0,0);\node at(0.5,1.35){$+$};\node at(0.5,1.0){$v$};\node at(0.5,0.62){$-$};
+\foreach\y in{0,2.0}\draw[fill=white](0,\y)circle(1.5pt);
+\node[font=\scriptsize,anchor=north]at(0.1,-0.25){any part};
+\end{scope}
+\begin{scope}[xshift=1.7cm,yshift=-0.1cm]
+\begin{axis}[mbaxis,width=5.6cm,height=3.8cm,xmin=-3,xmax=8,ymin=-0.21,ymax=0.42,xtick={2,4,6},ytick={0.2},xlabel={$v$ (V)},ylabel={$i$ (A)}]
+\addplot[main,domain=-2.2:7.4,samples=2]{x/20};
+\addplot[black,line width=1pt,domain=0:7.6,samples=60]{0.3*(x/6)^0.55};\addplot[black,line width=1pt,domain=-2.2:0,samples=60]{-0.3*(abs(x)/6)^0.55};
+\node[font=\scriptsize,anchor=south east,inner sep=1pt]at(axis cs:4.0,0.25){lamp};\node[font=\scriptsize,mbblue,anchor=north west,fill=white,inner sep=1pt]at(axis cs:4.3,0.16){20~$\Omega$};
+\end{axis}
+\end{scope}
+\begin{scope}[xshift=7.1cm,yshift=-0.1cm]
+\begin{axis}[mbaxis,width=4.6cm,height=3.8cm,xmin=-1.1,xmax=2.3,ymin=-0.21,ymax=0.42,xtick={-1,1,2},ytick={0.2},xlabel={$v$},ylabel={$i$}]
+\addplot[main,domain=-0.9:0.93,samples=100]{1e-9*(exp(x/0.0475)-1)};
+\node[font=\scriptsize,mbblue,anchor=west,fill=white,inner sep=1pt]at(axis cs:1.0,0.3){diode};
+\end{axis}
+\end{scope}
+\begin{scope}[xshift=11.2cm,yshift=-0.1cm]
+\begin{axis}[mbaxis,width=5.0cm,height=3.8cm,xmin=-3,xmax=8,ymin=-0.21,ymax=0.42,xtick={-2,2,4,6},ytick={0.2},xlabel={$v$},ylabel={$i$}]
+\addplot[main]coordinates{(5,-0.19)(5,0.38)};\addplot[black,line width=1pt]coordinates{(-2.8,0.1)(7.6,0.1)};
+\node[font=\scriptsize,mbblue,anchor=west,fill=white,inner sep=1pt]at(axis cs:5.3,0.33){5 V};\node[font=\scriptsize,anchor=south east,fill=white,inner sep=0.5pt]at(axis cs:4.7,0.115){0.1 A};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{Reference directions, and the curves of a resistor, a small lamp, a diode and two ideal sources.}\label{fig:p51curves}
+\end{figure}
+
+A \term{resistor} has $v=Ri$, or $i=Gv$ with the \term{conductance} $G=\frac1R$ in \term[siemens (unit)]{siemens}, 1~S~$=1/\Omega$. An ideal \term{voltage source} keeps its voltage at every current, and an ideal \term{current source} its current at every voltage. A \term{short circuit} has $v=0$ and an \term{open circuit} $i=0$. At half the voltage, 3~V, the lamp still takes 68\% of its current, because its cooler wire resists less. (Diodes are for Volume~P9.) Almost all parts of this volume are \emph{linear}: their curves are straight lines.
+
+\begin{mistake}
+Writing $v=Ri$ although the arrow leaves at the plus. There $v=-Ri$. Give every resistor its plus where your arrow enters, and most sign errors are gone.
+\end{mistake}
+
+\quickq{A phone battery has 3.9~V while the charger drives 3.0~A into its plus pole. What is the sign of $p$, and how much energy goes in during 30 minutes?}
+
+\section{The two laws}
+
+\keyidea{No charge is left behind at a junction, and a charge that comes back to its start has gained nothing. So currents at a node add to zero, and so do voltages around a loop.}
+
+A \term[node (circuit)]{node} is a point where parts are joined, with all wire that belongs to it. A \term[loop (circuit)]{loop} is a closed way through parts.
+
+\begin{law}{Kirchhoff's laws}\label{law:p51kirch}\index{Kirchhoff's laws}\index{lumped circuit}
+In circuits much smaller than the wavelength of their fastest signals, at every moment:
+\begin{parts}
+\item (current law) The currents that leave a node add to 0, with arriving ones negative.
+\item (voltage law) The voltages around a loop add to 0, with $-v$ if you enter at a minus.
+\end{parts}
+\end{law}
+
+Both follow from Volume~P4. Charge is conserved and a node has no room to store it, so as much flows in as out. Outside of coils $\nabla\times\vc E=\vc0$, so $\oint\vc E\cdot d\vc r=0$, and the voltages of the parts are the pieces of this integral. If a changing flux $\Phi$ passes through the loop, the sum isn't 0 but as large as $\frac{d\Phi}{dt}$. We keep such flux inside of coils, which are parts with a voltage of their own (Chapter~3). The size matters because no change travels faster than light. The wavelength $\frac cf$ is 6{,}000~km at 50~Hz but 30~cm at 1~GHz. So the wiring of a house is \emph{lumped}, and a phone antenna isn't (Volume~P27, Chapter~3).
+
+\textbf{Are there enough equations?} With $b$ parts and $n+1$ nodes there are $2b$ unknowns, a $v$ and an $i$ for each part. The current law gives $n$ equations. (All $n+1$ add up to $0=0$, since each current leaves one node and enters another.) By the voltage law each $v$ is the difference of two \term[node voltage]{node voltages}. Then $n$ numbers fix $b$ voltages, which is worth $b-n$ equations. The $b$ curves make it $2b$.\vspace{1mm}
+
+\begin{minipage}[c]{98mm}\setlength{\parskip}{0.6em}
+\textbf{An old cell beside a new one.} Someone joins a fresh cell (1.55~V, 0.20~$\Omega$ inside) and a used one (1.25~V, 0.60~$\Omega$) side by side. Go around the loop with the arrow of $i$: $0.60\,i+1.25-1.55+0.20\,i=0$, so $i=0.375$~A. The poles have $1.55-0.20\cdot0.375=1.475$~V, and the old cell takes in $1.475\cdot0.375=0.55$~W. Cells that aren't made for charging get hot and may leak, so don't mix old and new ones.
+\end{minipage}\hfill\begin{minipage}[c]{54mm}\centering\captionsetup{width=52mm}
+\begin{tikzpicture}[fig,font=\footnotesize]
+\ctikzset{bipoles/length=8mm,label/align=straight}
+\draw(0,0)to[R,l=0.20~$\Omega$](0,1.2)(0,2.4)to[V,l_=1.55~V](0,1.2);
+\draw(0,2.4)to[short,i=$i$](2.0,2.4)to[V,l=1.25~V](2.0,1.2)to[R,l=0.60~$\Omega$](2.0,0)--(0,0);
+\end{tikzpicture}
+\captionof{figure}{Two cells in parallel.}\label{fig:p51cells}
+\end{minipage}\vspace{1mm}
+
+\quickq{Into a node flow 2.0~A and $-0.5$~A through two wires. What does the third do? Around a loop, with the plus lead always first, three parts show $5.0$, $-3.2$ and $-1.1$~V. And the fourth?}
+
+\section{Series, parallel and dividers}
+
+\keyidea{Parts in a row share the voltage in proportion to $R$. Parts side by side share the current in proportion to $G=1/R$.}
+
+\begin{property}{Dividers}\label{prop:p51div}\index{voltage divider}\index{current divider}\index{series and parallel}
+\begin{parts}
+\item In series: $R=R_1+R_2+\dots$, and part $k$ has the voltage $\frac{R_k}R\,v$ (\term{voltage divider}).
+\item In parallel: $G=G_1+G_2+\dots$, and part $k$ takes the current $\frac{G_k}G\,i$ (\term{current divider}). For two resistors $R=\frac{R_1R_2}{R_1+R_2}$, and $R_1$ takes the share $\frac{R_2}{R_1+R_2}$ of the current.
+\end{parts}
+\end{property}
+\begin{proof}[Proof]
+In series all parts have the same $i$ (current law), and the voltages $R_ki$ add up to $v$, so $i=\frac vR$. In parallel all have the same $v$, and the currents $G_kv$ add up to $i$.
+\end{proof}
+
+``In series'' means that the \emph{same} current must pass, so nothing else may be connected in between. The two rules also solve a \term{ladder} of resistors, if you begin at the far end.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=9mm,label/align=straight}
+\draw(0,2)to[V,l_=5.00~V](0,0)--(9.6,0);
+\draw(0,2)--(2.0,2)to[R,l=$R$](4.6,2)to[R,l=$R$](7.2,2)--(9.6,2)to[R,l=$2R$](9.6,0);
+\foreach\x/\n/\i in{2.0/A/0.250,4.6/B/0.125,7.2/C/0.0625}{\draw(\x,2)to[R,l=$2R$,i>_=\i~mA](\x,0);\fill(\x,2)circle(1.6pt)(\x,0)circle(1.6pt);\node[anchor=south]at(\x,2.05){$\n$};}
+\end{tikzpicture}
+\caption{A ladder that halves the voltage from node to node, with $R=10$~k$\Omega$.}\label{fig:p51ladder}
+\end{figure}
+
+\textbf{A ladder that counts in twos.} At $C$ in Figure~\ref{fig:p51ladder} two resistors of $2R$ are in parallel and make $R$. With the $R$ before it, everything to the right of $B$ is $2R$, in parallel with the $2R$ at $B$. The same happens at every node. The source sees $R$, and the divider $\frac R{R+R}$ halves the voltage from node to node: 5.00, 2.50, 1.25~V. The currents down the three legs are as 4 to 2 to 1, like the digits of a binary number. Put a switch into each leg and add up the chosen currents, and you have turned a number into a current. Many digital-to-analog converters work like this. (Chapter~2 has the part that adds.)\index{digital-to-analog converter}
+
+\quickq{A sensor on 3.3~V is a fixed 10~k$\Omega$ in series with a resistor of 33~k$\Omega$ at $0\,\dg$C and 3.6~k$\Omega$ at $50\,\dg$C. Find the voltage across the second one at both temperatures.}
+
+\section{Real sources and meters}
+
+\keyidea{Every real source has a resistance inside, so its voltage falls when you load it. A voltmeter is a load too, and it changes what it measures.}
+
+Over a useful range, the curve of a battery, a power supply or a sensor is a straight line,
+\begin{equation}\label{eq:p51real}
+v=V_s-R_s\,i,
+\end{equation}
+an ideal source in series with an \term{internal resistance}. ($i$ leaves at the plus here.) In the car, starter and lamps in parallel make $0.0625~\Omega$, and the divider leaves $12.6\cdot\frac{0.0625}{0.0825}=9.54$~V. Two readings find both numbers of the line: 1.58~V without load and 1.46~V at 0.50~A mean $V_s=1.58$~V and $R_s=\frac{0.12}{0.50}=0.24~\Omega$.\vspace{1mm}
+
+\begin{minipage}[c]{98mm}\setlength{\parskip}{0.6em}
+\textbf{A meter that loads.}\index{voltmeter}\index{ammeter} Two resistors of 1.0~M$\Omega$ divide 9.0~V. In the middle there are 4.50~V until you touch it with a meter. A usual digital voltmeter has $R_m=10$~M$\Omega$, which in parallel with 1.0~M$\Omega$ makes 0.909~M$\Omega$. Now the middle has $9.0\cdot\frac{0.909}{1.909}=4.29$~V. The meter isn't wrong: this voltage is there while it is connected. An ammeter is in series with the part, and its small resistance $R_A$ lowers the current.
+\end{minipage}\hfill\begin{minipage}[c]{54mm}\centering\captionsetup{width=52mm}
+\begin{tikzpicture}[fig,font=\footnotesize]
+\ctikzset{bipoles/length=8mm,label/align=straight}
+\draw(0,2.4)to[V,l_=9.0~V](0,0);\draw(0,2.4)--(1.4,2.4)to[R,l=1.0~M$\Omega$](1.4,1.2)to[R,l_=1.0~M$\Omega$](1.4,0)--(0,0);
+\draw[mbblue](1.4,1.2)--(2.9,1.2)to[rmeter,t=V,color=mbblue](2.9,0)--(1.4,0);\fill(1.4,1.2)circle(1.6pt)(1.4,0)circle(1.6pt);
+\node[mbblue,anchor=south]at(2.9,1.25){10~M$\Omega$};
+\end{tikzpicture}
+\captionof{figure}{The meter is a load.}\label{fig:p51meter}
+\end{minipage}\vspace{1mm}
+
+To find a resistance from $v$ and $i$, connect the voltmeter right at the part and correct the current, $R=\frac{v}{i-v/R_m}$. This is best for small $R$. For large $R$ measure $v$ across part and ammeter together, and $R=\frac vi-R_A$.
+
+\quickq{The two resistors in Figure~\ref{fig:p51meter} are exchanged for two of 1.0~k$\Omega$. By how much does the reading change now?}
+
+\section{One equation per node}
+
+\keyidea{Take the node voltages as unknowns and write the current law at each node. The matrix can be read off the drawing, and a network of resistors has exactly one solution.}
+
+Choose one node as the \term{reference node} with the voltage 0 (\term[ground (circuit)]{ground}, the small arrow in the figures), and let $v_1,\dots,v_n$ be the voltages of the others against it.
+
+\begin{theorem}{Node equations}\label{thm:p51node}\index{node analysis}\index{conductance matrix}
+In a network of resistors and current sources, $G\,v=s$. Here $G_{kk}$ is the sum of all conductances that end at node $k$, those to the reference included. $G_{kj}$ with $k\ne j$ is minus the sum of the conductances between $k$ and $j$. And $s_k$ is the sum of the source currents that flow \emph{into} node $k$.
+
+The \emph{conductance matrix} $G$ is symmetric. If every node is joined to the reference by a path of resistors, $G$ is positive definite, and the network has exactly one solution.
+\end{theorem}
+\begin{proof}[Proof]
+Row $k$ says that as much leaves node $k$ through resistors as the sources send in. A resistor $R$ from $a$ to $b$ puts $\frac1R$ into $G_{aa}$ and $G_{bb}$ and $-\frac1R$ into $G_{ab}$ and $G_{ba}$. So for any $v$
+\[v^TGv=\sum\frac{v_a^2-2v_av_b+v_b^2}R=\sum\frac{(v_a-v_b)^2}{R}\ge0,\]
+the heat of all resistors. It is 0 only if both ends of every resistor have the same voltage, and then, along the paths, every node has the voltage 0 of the reference. So $G$ is positive definite (Volume~M5, Chapter~5) and invertible.
+\end{proof}
+
+A voltage source in series with $R_s$ fits in too: it sends $\frac{V_s-v_k}{R_s}$ into node $k$, so it adds $\frac1{R_s}$ to $G_{kk}$ and $\frac{V_s}{R_s}$ to $s_k$.
+
+\textbf{A bridge.}\index{bridge circuit} In Figure~\ref{fig:p51bridge} no two resistors are in series or parallel, so dividers don't help. Count in k$\Omega$, mS and mA. At node~1 the conductances $1+1+\frac14$ end, and $s_1=\frac91=9$~mA. Multiply all rows by 4:
+\[\begin{pmatrix}9&-4&-1\\-4&7&-2\\-1&-2&7\end{pmatrix}\begin{pmatrix}v_1\\v_2\\v_3\end{pmatrix}=\begin{pmatrix}36\\0\\0\end{pmatrix}.\]
+\begin{minipage}[c]{82mm}\setlength{\parskip}{0.6em}
+Elimination gives $v=(6,4,2)$~V. The battery sends $\frac{9-6}1=3$~mA, which split into 2 and 1~mA, and 1~mA crosses from node~2 to node~3. At the ground $1+2=3$~mA arrive. Seen from node~1, the five resistors act like $\frac{6\text{ V}}{3\text{ mA}}=2$~k$\Omega$.
+\end{minipage}\hfill\begin{minipage}[c]{70mm}\centering\captionsetup{width=66mm}
+\begin{tikzpicture}[fig,font=\footnotesize]
+\ctikzset{bipoles/length=8mm,label/align=straight}
+\coordinate(a)at(3.6,3.6);\coordinate(b)at(1.9,1.8);\coordinate(c)at(5.3,1.8);\coordinate(d)at(3.6,0);
+\draw(a)to[R,l_=1](b)to[R,l_=4](d)(a)to[R,l=4](c)to[R,l=1](d)(b)to[R,l=2](c);
+\draw(0,3.6)to[V,l_=9~V](0,0)--(d);\draw(0,3.6)to[R,l=1](a);\draw(d)node[ground]{};
+\foreach\p in{a,b,c,d}\fill(\p)circle(1.8pt);
+\node[mbblue,anchor=south]at(3.6,3.65){1};\node[mbblue,anchor=east,inner sep=4pt]at(b){2};\node[mbblue,anchor=west,inner sep=4pt]at(c){3};
+\end{tikzpicture}
+\captionof{figure}{A bridge. Resistances in k$\Omega$, node numbers in blue.}\label{fig:p51bridge}
+\end{minipage}\vspace{1mm}
+
+\quickq{Read the network from its matrix (in mS): rows $(3,-1)$ and $(-1,1.5)$, right side $(6,0)$~mA. Which resistors does it have, and what are $v_1$ and $v_2$?}
+
+\section{Voltage sources and controlled sources}
+
+\keyidea{A voltage source brings a new unknown, its current, and a new equation, its voltage. A controlled source puts its gain into the matrix, which then may be singular.}
+
+An ideal voltage source doesn't tell you its current, so the node equations at its ends $a$ and $b$ lack a number.
+
+\begin{method}{Voltage sources in node equations}\label{met:p51vs}\index{supernode}
+\begin{parts}
+\item If $b$ is the reference, $v_a=V_s$ is known. Leave out the equation of node $a$.
+\item Otherwise put one line around the source and both ends, a \term{supernode}. The current law holds for all that crosses it, and the second equation is $v_a-v_b=V_s$.
+\item For a program, make the source current an unknown too, and add $v_a-v_b=V_s$.
+\end{parts}
+\end{method}
+
+\begin{minipage}[c]{82mm}\setlength{\parskip}{0.6em}
+In Figure~\ref{fig:p51super} a 12~V supply also feeds a source of 5~V that stands between two nodes. For the supernode (in k$\Omega$ and mA)
+\[\frac{v_1-12}2+\frac{v_1}3+\frac{v_2}1=0,\qquad v_1-v_2=5.\]
+So $\frac{11}6v_1=11$, which gives $v_1=6$~V and $v_2=1$~V. Then 3~mA come in at node~1, 2~mA leave through 3~k$\Omega$, and 1~mA enters the 5~V source at its plus. It takes in 5~mW: a cell that is being charged.
+\end{minipage}\hfill\begin{minipage}[c]{70mm}\centering\captionsetup{width=66mm}
+\begin{tikzpicture}[fig,font=\footnotesize]
+\ctikzset{bipoles/length=8mm,label/align=straight}
+\draw(0,2)to[V,l_=12~V](0,0)--(4.6,0);\draw(0,2)to[R,l=2~k$\Omega$](2.2,2)to[V,l=5~V](4.6,2)to[R,l=1~k$\Omega$](4.6,0);\draw(2.2,2)to[R,l=3~k$\Omega$](2.2,0);\draw(2.2,0)node[ground]{};
+\fill(2.2,2)circle(1.6pt)(2.2,0)circle(1.6pt)(4.6,2)circle(1.6pt);\draw[helper](1.95,1.62)rectangle(4.85,2.75);\node[mbblue,anchor=south]at(2.2,2.03){1};\node[mbblue,anchor=south]at(4.6,2.03){2};\node[anchor=north,inner sep=2pt]at(2.95,2){$+$};\node[anchor=north,inner sep=2pt]at(3.85,2){$-$};
+\end{tikzpicture}
+\captionof{figure}{A supernode (dashed).}\label{fig:p51super}
+\end{minipage}\vspace{1mm}
+
+A \term{controlled source} (drawn as a diamond) has a voltage or a current that is a fixed multiple of a voltage or a current somewhere else. All amplifiers are modeled in this way.
+
+\begin{minipage}[c]{82mm}\setlength{\parskip}{0.6em}
+Figure~\ref{fig:p51follow} shows a transistor as small signals see it (Volume~P9, Chapter~2). The current $g(v_1-v_2)$ with $g=40$~mS flows into node~2. The current law at both nodes gives
+\[\begin{pmatrix}1.4&-0.4\\-40.4&41.4\end{pmatrix}\begin{pmatrix}v_1\\v_2\end{pmatrix}=\begin{pmatrix}v_s\\0\end{pmatrix}\]
+with the solution $v_1=0.990\,v_s$, $v_2=0.967\,v_s$. For $v_s=1$~V the right resistor gets 0.967~mA, and the source $v_s$ gives only 0.010~mA. The controlled source delivers the rest.
+\end{minipage}\hfill\begin{minipage}[c]{70mm}\centering\captionsetup{width=66mm}
+\begin{tikzpicture}[fig,font=\footnotesize]
+\ctikzset{bipoles/length=8mm,label/align=straight}
+\draw(0,2)to[V,l_=$v_s$](0,0)--(5.0,0);\draw(0,2)to[R,l=1~k$\Omega$](1.7,2)to[R,l=2.5~k$\Omega$](3.4,2);\draw(3.4,0)to[cI,l=$g(v_1-v_2)$](3.4,2)--(5.0,2)to[R,l=1~k$\Omega$](5.0,0);\draw(3.4,0)node[ground]{};
+\fill(3.4,2)circle(1.6pt)(3.4,0)circle(1.6pt)(1.7,2)circle(1.6pt);\node[mbblue,anchor=south]at(1.7,2.03){1};\node[mbblue,anchor=south]at(3.4,2.03){2};
+\end{tikzpicture}
+\captionof{figure}{A controlled source.}\label{fig:p51follow}
+\end{minipage}\vspace{1mm}
+
+With controlled sources a solution isn't certain. A resistor $R$ and a source that pushes $gv$ into the same node give $(\frac1R-g)v=s$, which has no solution for $g=\frac1R$ and $s\ne0$. Two different voltage sources in parallel have none either. In both cases the model has left out a resistance.
+
+\quickq{Write the equations of Figure~\ref{fig:p51super} as in (c), with the current $i$ from node 1 through the 5~V source to node 2 as the third unknown.}
+
+\section{From drawing to program}
+
+\keyidea{A table of $1$, $-1$ and $0$ replaces the drawing. It gives the node matrix as $G=AYA^T$, and it proves that the powers of all parts add to zero.}
+
+\textbf{Loops instead of nodes.} A network drawn without crossing wires divides the paper into $b-n$ windows, its \term[mesh]{meshes}. Let a \term{mesh current} run around each one, all clockwise. A resistor between two meshes carries the difference of their currents, so the current law holds by itself, and the voltage law gives one equation per mesh. For the car of Figure~\ref{fig:p51car} (in $\Omega$, V and A)
+\[(0.020+0.064)\,i_1-0.064\,i_2=12.6,\qquad-0.064\,i_1+(0.064+2.6)\,i_2=0,\]
+so $i_1=152.8$~A from the battery and $i_2=3.67$~A for the lamps. By hand, use what has fewer unknowns. Nodes give $n$ minus the number of voltage sources, meshes $b-n$ minus the number of current sources. Programs use nodes, because these need no drawing, only a list.
+
+\textbf{The drawing as a table.} Number the parts and give each an arrow. The \term{incidence matrix} $A$ has a row for every node except the reference and a column for every part, with $1$ where the part's arrow begins and $-1$ where it ends. The bridge's resistors $1\to2$, $2\to0$, $1\to3$, $3\to0$, $2\to3$ have
+\[A=\begin{pmatrix}1&0&1&0&0\\-1&1&0&0&1\\0&0&-1&1&-1\end{pmatrix}.\]
+Let $i$ be the column of all currents, $u$ that of the voltages across the parts, and $v$ the node voltages. Then Kirchhoff's laws are
+\begin{equation}\label{eq:p51inc}
+A\,i=0,\qquad u=A^Tv.
+\end{equation}
+Resistors with the conductances on the diagonal of $Y$ carry the currents $Yu=Y\!A^Tv$, and $A$ adds them up at the nodes. So $G=A\,Y\!A^T$.
+
+\begin{theorem}{Tellegen's theorem}\label{thm:p51tell}\index{Tellegen's theorem}\index{power!balance}
+Let $u$ satisfy the voltage law and $i$ the current law on the same drawing, both with the passive convention. Then $\sum_ku_ki_k=0$. In particular the powers of all parts add to 0.
+\end{theorem}
+\begin{proof}[Proof]
+$\sum u_ki_k=u^Ti=(A^Tv)^Ti=v^T(A\,i)=0$.
+\end{proof}
+
+The proof uses no curve of any part. So it holds for lamps and diodes too, and even if $u$ and $i$ belong to two \emph{different} networks with the same drawing (Problem~16). In Figure~\ref{fig:p51super} the resistors take in $18+12+1$~mW and the 5~V source 5~mW, together the 36~mW of the supply.
+
+\textbf{Ten thousand nodes.}\index{sparse matrix} Most nodes have a handful of neighbors, so nearly all entries of $G$ are 0. A program stores only the others and eliminates in an order that creates few new ones (Volume~M37, Chapter~3). Circuit simulators add steps in time and Newton's method for diodes (Volume~P19, Chapter~8).
+
+\projectstep{The solver of this lab will compute the tone control at every frequency.}
+
+\quickq{(a) How many unknowns does the bridge in Figure~\ref{fig:p51bridge} have by nodes and by meshes, if the 9~V and its 1~k$\Omega$ are one part? (b) You calculate the powers $-24$, 9, 6, 4, 3 and 1~mW for a network. What do you conclude? Would the powers show that you exchanged two resistors?}
+
+\lab{A program for ten thousand voltages}{\cmd{switch}, \cmd{num2cell}, \cmd{lu} for sparse matrices}
+
+The function \cmd{nodesolve} in the box below takes a list of parts and returns all voltages, currents and powers. In it the current of \emph{every} part is an unknown, with the part's curve as its equation, so voltage sources and controlled sources need no special care. The script solves the bridge. Then it joins $N^2$ nodes to a net of 1~$\Omega$ resistors, sends 1~A in at the middle and takes it out at the next node.
+
+\labcode{labs/ch01_network.m}
+\labout{labs/out/ch01_network.txt}
+
+\begin{minipage}[c]{52mm}\labcode[language={}]{labs/ch01_bridge.cir}\end{minipage}\hfill\begin{minipage}[c]{98mm}\setlength{\parskip}{0.6em}
+\textbf{A second opinion.}\index{ngspice}\index{netlist} \term{ngspice} is a free circuit simulator (\cmd{ngspice.sourceforge.io}, or from the package lists of Linux and Homebrew). It reads nearly the same list, a \term{netlist}, with a title in the first line. \cmd{.op} asks for steady voltages. Save this as \cmd{ch01\_bridge.cir} and run \cmd{ngspice -b ch01\_bridge.cir}. Among much else version~42 prints \cmd{V(3) 2.000000e+00}, \cmd{V(2) 4.000000e+00}, \cmd{V(1) 6.000000e+00} and \cmd{v1\#branch -3.00000e-03}, the current through the source.
+\end{minipage}\vspace{1mm}
+
+\textbf{Now you.} (a)~Solve Figures~\ref{fig:p51super} and~\ref{fig:p51follow} (with $v_s=1$~V). The current source needs \cmd{\{'G','G1',0,2,[1 2 0.04]\}}. (b)~What does the net show between the middle and the next node on a diagonal? Compare with $\frac2\pi$. (c)~Form \cmd{G = A*Y*A'} for the five resistors of the bridge. Why does it differ from the matrix in Section~1.5? (d)~Measure: put a resistor of 100~$\Omega$ (made for 0.5~W or more, since four cells heat it with 0.36~W) on a holder with one, two, three and four AA cells, and then a 6~V filament lamp (0.3~A or less). Note $v$ and $i$. The resistor's points lie on a line, the lamp's don't. Find the internal resistance of the four cells from two loads (expect a few tenths of an ohm per cell). Don't short the cells.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{27mm}L{88mm}L{31mm}@{}}\toprule
+Power & $p=vi$ taken in, arrow of $i$ enters at $+$ & always\\
+Kirchhoff & $\sum i=0$ at a node, $\sum v=0$ around a loop & size $\ll$ wavelength\\
+Dividers & $\frac{R_k}{\sum R}\,v$ in series, $\frac{G_k}{\sum G}\,i$ in parallel & no other load\\
+Real source & $v=V_s-R_si$; meters: $R=\frac v{i-v/R_m}$ or $\frac vi-R_A$ & useful range\\
+Node equations & $Gv=s$, $\ G=A\,Y\!A^T$, positive definite & resistors\\
+Voltage source & supernode, or its current as an extra unknown & no loop of sources\\
+Tellegen & $\sum u_ki_k=0$ & any parts\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\begin{keepbox}{The node solver}
+\labcode[basicstyle=\linespread{0.97}\mbcode\footnotesize]{labs/nodesolve.m}
+\end{keepbox}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}\renewcommand{\problemgroup}[1]{\mbneed{8\baselineskip}\subsection*{#1}}
+\problemgroup{Check the ideas}
+\begin{problem}
+A small network consists of four parts. With the passive convention you find: $A$ has 12~V and $-2.5$~A, $B$ 12~V and 0.70~A, $C$ 7.0~V and 1.8~A, and $D$ 5.0~V. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which part is the source?\item What current does $D$ have?\item How much energy does $A$ give in an hour?\end{mbrow}
+\end{problem}
+\begin{problem}
+Four nodes $P,Q,R,S$ are joined in a ring, and $P$ also to $R$. You know $v_P-v_Q=3.0$~V, $v_Q-v_R=-5.0$~V and $v_R-v_S=4.0$~V. From outside, 6.0~mA flow into $P$. From $P$ to $Q$ flow 2.5~mA and from $S$ to $P$ 1.0~mA. Find $v_S-v_P$, $v_P-v_R$ and the current from $P$ to $R$.
+\end{problem}
+\begin{problem}
+Find the resistance: \begin{mbrow}[itemjoin=\hspace{0.6em}]\item 30~$\Omega$ and 60~$\Omega$ in parallel, then 10~$\Omega$ in series\item two chains of two 100~$\Omega$ resistors, side by side, with and without a wire between their midpoints\item 1.0~k$\Omega$ parallel to 1.0~M$\Omega$\item three resistors of 5~$\Omega$ in parallel with a piece of copper wire\end{mbrow}
+\end{problem}
+\begin{problem}
+A volume knob is a resistor of 10~k$\Omega$ with a slider. The signal is across the whole resistor, and the output is taken between the slider and the lower end. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What share of the signal do you get in the middle position without a load, and with a load of 10~k$\Omega$?\item Where must the slider stand so that the loaded output is half the signal?\end{mbrow}
+\end{problem}
+\begin{problem}
+Resistors: 2~k$\Omega$ from node 1 to ground, 5~k$\Omega$ from 1 to 2, 10~k$\Omega$ from 2 to ground, 1~k$\Omega$ from 2 to 3, 4~k$\Omega$ from 3 to ground, 2~k$\Omega$ from 1 to 3. A source sends 3~mA into node 1, another draws 1~mA out of node 3. Write $Gv=s$. What does the sum of a row of $G$ tell you?
+\end{problem}
+\begin{problem}
+A 9~V battery stands between node 1 (plus) and node 2 (minus). Node 1 is joined to ground by 3~k$\Omega$, node 2 by 6~k$\Omega$. Find $v_1$ and $v_2$. What changes if you also join node 2 to ground with a wire?
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item An ideal voltage source always delivers power.\item Two resistors in parallel have less resistance than the smaller one alone.\item If you choose another reference node, all currents stay the same.\item The conductance matrix of every network is symmetric.\item You may short-circuit an ideal current source but not an ideal voltage source.\item Tellegen's theorem fails for lamps, because their curves aren't straight.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+Five groups of lights sit 1, 2, 3, 4 and 5~m from a 12.0~V supply along a strip. Each takes 0.40~A, and a meter of strip has 0.060~$\Omega$, both conductors together. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which voltage does the last group get?\item How much power is lost in the strip?\item Now a second 12.0~V supply feeds the strip at the fifth group. What is the lowest voltage?\end{mbrow}
+\end{problem}
+\begin{problem}
+A phone always takes 10~W, whatever its voltage. A charger with 5.0~V feeds it through a cable of 0.25~$\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the current and the voltage at the phone. There are two solutions. Which one do you want?\item What share of the power is lost in the cable?\item Below which supply voltage can't the phone get its 10~W?\item What does a charger with 20~V change?\end{mbrow}
+\end{problem}
+\begin{problem}
+Your voltmeter has 10~M$\Omega$ and your ammeter 1.5~$\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item With the voltmeter right at a resistor you read 4.80~V and 1.44~\textmu A. Find $R$.\item With the voltmeter across resistor and ammeter you read 0.600~V and 75.0~mA. Find $R$.\item You use $\frac vi$ without correction. For which $R$ do both ways have the same relative error, and how large is it?\end{mbrow}
+\end{problem}
+\begin{problem}
+A platinum wire has $1{,}000~\Omega$ at $0\,\dg$C and 0.385\% more per degree. It is the lower half of a divider on 2.50~V. The upper half and a second divider beside it are made of resistors of $1{,}000~\Omega$. A meter reads the difference $v$ between the two middles. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $v=\frac{\delta}{4+2\delta}\cdot2.50$~V if the wire has $1{,}000\,(1+\delta)~\Omega$.\item Find $v$ at $25\,\dg$C.\item Someone uses $\frac\delta4$. How many degrees too low or too high do they read?\item How much power heats the wire at $0\,\dg$C, and why does that matter?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Several real sources $V_k$ with the internal conductances $G_k$ and a load $G_L$ are all joined at the same two nodes. Show that $v=\dfrac{\sum G_kV_k}{G_L+\sum G_k}$.\item On a boat the alternator (14.4~V, 0.050~$\Omega$) and the battery (12.6~V, 0.020~$\Omega$) feed loads of 0.60~$\Omega$. Find $v$ and all currents. Is the battery charged?\item And with the loads switched off?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two 9~V batteries in series give $\pm9$~V against their middle, which is ground. A load of 1~k$\Omega$ lies between $+9$~V and node $m$, one of 2~k$\Omega$ between $m$ and $-9$~V, and a wire of 0.5~$\Omega$ joins $m$ to ground. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $v_m$ and the current in the wire.\item The wire breaks. Which voltages do the loads have now?\item What does this say about the middle wire of a supply with two groups of devices?\end{mbrow}
+\end{problem}
+\begin{problem}
+A transistor takes the current $i_B$ in at its base. Its collector then takes $150\,i_B$, both leave at the emitter, and the emitter is 0.70~V below the base. The base sits on a divider of 47~k$\Omega$ (to $+9.0$~V) and 10~k$\Omega$ (to ground). The emitter goes to ground through 470~$\Omega$, and the collector to $+9.0$~V through 2.2~k$\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $i_B$ and the three voltages.\item Find the collector voltage for $300\,i_B$ too. What does the resistor at the emitter achieve?\end{mbrow}
+\end{problem}
+\begin{problem}
+A touch screen has a layer of 400~$\Omega$ from left to right, with 3.3~V at the right edge and 0 at the left one. A finger presses a second layer onto it, and a meter reads the voltage of that layer. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item You read 2.10~V. Where is the finger?\item The contact under the finger has 2~k$\Omega$. Why doesn't this matter?\item Two fingers press at 30\% and 60\% of the width, each contact has 1~k$\Omega$, and the second layer is like a wire. What does the meter read, and where does the screen see a finger?\end{mbrow}
+\end{problem}
+\begin{problem}
+A closed box with two pairs of terminals contains only resistors. Test 1: 10.0~V on the left pair drive 100~mA into the box, and 30~mA flow through a wire across the right pair, from its upper to its lower terminal. Test 2: 6.0~V are on the right pair, and 50~$\Omega$ on the left. The plus is always at the upper terminal. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Multiply the voltages of test 1 by the currents of test 2, and the other way around. Show that the parts inside add the same to both sums.\item Find the voltage on the 50~$\Omega$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A lamp for 6~V takes $i=0.30\,(v/6)^{0.55}$ (in A and V). Four cells give 6.0~V with 1.0~$\Omega$ inside. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Start with $R=20~\Omega$ for the lamp, use \cmd{nodesolve}, replace $R$ by $\frac vi$ of the lamp's curve, and repeat until nothing changes. Find $v$ and $i$.\item Repeat for two such lamps side by side.\item This lamp and one for 6~V and 0.10~A (same exponent) are put in series on a good 12~V supply. What happens?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Estimate to a power of ten what happens when a steel wrench falls across the poles of a car battery: the current, the power, and how fast the wrench gets hot. (Steel has about $2\cdot10^{-7}~\Omega$\,m and 0.5~kJ/(kg\,K).) Where is the heat really made?
+\end{problem}
+\begin{problem}
+A ring consists of 100~$\Omega$ on the left and 900~$\Omega$ on the right, joined at the nodes $a$ (top) and $b$ (bottom). A changing magnetic flux through the ring drives 1.0~mA around it. Two voltmeters have their plus lead at $a$ and the other at $b$. The one to the left of the ring shows 0.10~V, the one to the right 0.90~V with the opposite sign. Is one of them broken? Which of Kirchhoff's laws fails, and why does it make no sense here to ask for ``the'' voltage between $a$ and $b$?
+\end{problem}
+\begin{problem}
+Leo and Mina solve Figure~\ref{fig:p51super}. Leo writes $\frac{v_1-12}2+\frac{v_1}3=0$ at node 1, ``because a voltage source has no resistance, so there is no term for it''. Mina uses the supernode with $v_2-v_1=5$. Find both results and say what is wrong with each. Which of the two mistakes would the power balance reveal?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+An endless ladder has a series resistor $R$ and then a resistor $R$ to ground in every section. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its input resistance $R_\infty$. (Cut off the first section. What is left?)\item Which share of the voltage passes from one section to the next? After how many sections is less than 1\% left?\item A ladder with $n$ sections ends in some resistor. Find the input resistance $f(x)$ of a section with the resistance $x$ behind it, and use $f'(R_\infty)$ to show that the far end hardly matters.\item One meter of a buried pipe has the series resistance $R_s$ and leaks to the soil through $R_p\gg R_s$. Over what length does a voltage fall by the factor $e$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\textbf{Foster's theorem.}\index{Foster's theorem} A connected network has $n$ nodes, the reference included, and resistors $R_1,\dots,R_b$. Let $\rho_k$ be the resistance that you measure between the two ends of $R_k$, with all parts in place. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $a_k$ be column $k$ of the incidence matrix. Show that $\rho_k=a_k^TG^{-1}a_k$ and $G=\sum\frac1{R_k}a_ka_k^T$.\item Prove that $\sum_k\frac{\rho_k}{R_k}=n-1$. (The trace helps: $\operatorname{tr}(BC)=\operatorname{tr}(CB)$.)\item What is the resistance between neighbors in a cube of twelve equal resistors, and in a very large square net of 1~$\Omega$ resistors? Compare with the lab.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\textbf{Currents waste as little as they can.}\index{Thomson's principle} A current $I$ enters a network of resistors at $a$ and leaves at $b$. Let $i$ be the true currents, and let $j$ be any other currents that satisfy the current law at all nodes for the same $I$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\sum R_kj_k^2=\sum R_ki_k^2+\sum R_k(j_k-i_k)^2$, so the true currents make the least heat.\item Conclude that cutting a wire never lowers the resistance between $a$ and $b$, and that joining two nodes never raises it.\item The bridge of Figure~\ref{fig:p51bridge} has 2~k$\Omega$ from node 1 to ground. Cut the middle resistor, and then replace it by a wire. Between which bounds must the resistance lie?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\textbf{From star to net.}\index{star and triangle} Node 0 is joined to the nodes $1,\dots,m$ by the conductances $g_1,\dots,g_m$ and to nothing else. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Eliminate $v_0$. Show that for the rest of the network the star acts like a net with the conductance $\frac{g_jg_k}{g_1+\dots+g_m}$ between every pair $j,k$.\item For $m=3$, find the star $R_1,R_2,R_3$ that replaces a given triangle $R_{12},R_{23},R_{31}$.\item Solve the bridge of Figure~\ref{fig:p51bridge} without a matrix by changing the triangle of nodes 1, 2 and 3 into a star.\item What does (a) say about the order in which a program should eliminate nodes?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\textbf{Resistors can't amplify.} A single source feeds a connected network of resistors at $a$. It leaves again at the reference $b$. The voltage at $a$ is $V>0$ and the source current $I$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that every node voltage lies between 0 and $V$. (Look at the node with the largest voltage.)\item Show that no resistor carries more than $I$. (Take all nodes with a voltage of at least $c$, and add up their current laws.)\item Where does the proof of (b) break down for Figure~\ref{fig:p51follow}, and how large is the current gain there?\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup

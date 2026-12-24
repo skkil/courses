@@ -1,0 +1,16 @@
+function [parts, names] = tone(x, k)
+% TONE  parts list of the tone control for nodesolve, for a source of 1 V
+% x: knobs [bass middle treble], 0 to 1.  k: 14 factors for real parts (default 1)
+if nargin < 2, k = ones(1, 14); end
+P = 10e3;                                       % each knob, a linear potentiometer
+a = max((1 - x)*P.*k(3:5), 0.1);                % ohms from the input side to the wiper
+b = max(x*P.*k(3:5), 0.1);                      % ohms from the wiper to the output side
+parts = {'V','V1',1,0,1;  'O','A1',3,0,2; ...   % 1 input, 2 minus input, 3 output
+  'R','Ra',1,2,33e3*k(1);  'R','Rb',2,3,33e3*k(2); ...
+  'R','P1a',1,4,a(1);  'R','P1b',4,3,b(1);  'R','P2a',1,6,a(2);  'R','P2b',6,3,b(2); ...
+  'R','P3a',1,9,a(3);  'R','P3b',9,3,b(3); ...
+  'R','R1',4,5,5.6e3*k(6);  'C','C1',5,0,470e-9*k(7);  'R','R2',5,2,5.6e3*k(8); ...
+  'R','R3',6,7,3.9e3*k(9);  'C','C2',7,0,39e-9*k(10);  'R','R4',7,8,3.9e3*k(11); ...
+  'C','C3',8,2,39e-9*k(12);  'R','R5',9,10,12e3*k(13);  'C','C4',10,2,1.5e-9*k(14)};
+names = {'Ra','Rb','P1','P2','P3','R1','C1','R2','R3','C2','R4','C3','R5','C4'};
+end

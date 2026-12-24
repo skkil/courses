@@ -1,0 +1,418 @@
+\chapter{Transients}
+
+\begin{opening}
+How does a camera flash take the slow trickle of a battery and release it in a thousandth of a second?
+\end{opening}
+
+\bigpicture
+
+The flash of a small camera runs on one 1.5~V cell. A tiny converter makes 300~V out of it, but it delivers only a watt or two. That is enough to fill a capacitor of 100~\textmu F in five seconds, which then holds $\frac12CV^2=4.5$~J. The flash lamp conducts like a resistor of about $3~\Omega$ while it glows. Through it the charge leaves within a millisecond (Figure~\ref{fig:p53big}). The mean power is then 4.5~kW, and the first moment has 30~kW.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[yshift=2mm]
+\ctikzset{bipoles/length=9mm}
+\draw(0,0)to[V,l=300~V,invert](0,2.4)to[R,l=10~k$\Omega$](2.1,2.4)to[C,l_=$C$,v^=$v$](2.1,0)--(0,0);
+\draw(2.1,2.4)to[nos](3.6,2.4)to[lamp,l=$3~\Omega$](3.6,0)--(2.1,0);
+\fill(2.1,2.4)circle(1.5pt)(2.1,0)circle(1.5pt);
+\end{scope}
+\begin{scope}[xshift=5.5cm]
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=5.8cm,height=4.4cm,xmin=0,xmax=5.6,ymin=0,ymax=345,xtick={1,2,...,5},ytick={100,200,300},xlabel={s},ylabel={$v$ (V)},samples=80]
+\addplot[main,domain=0:5.3]{300*(1-exp(-x))};
+\node[font=\small,anchor=north]at(axis cs:3.1,215){switch open};
+\end{axis}
+\begin{axis}[xshift=5.2cm,mbaxis,axis x line=bottom,axis y line=left,width=4.7cm,height=4.4cm,xmin=0,xmax=1.7,ymin=0,ymax=345,xtick={0.5,1,1.5},ytick={100,200,300},yticklabels={},ylabel={},xlabel={ms},samples=80]
+\addplot[main,domain=0:1.5]{300*exp(-x/0.3)};
+\node[font=\small,anchor=north]at(axis cs:0.95,215){closed};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{A flash circuit in outline. The capacitor fills in seconds and empties in a millisecond.}\label{fig:p53big}
+\end{figure}
+
+A circuit with one capacitor or one coil always moves in the same way. The gap to its goal shrinks by the same factor in equal times. So three numbers describe it: where it starts, where it is heading, and the time constant. Every switch sets a new goal, and timers, dimmers and filters for shaky buttons are built on this.
+
+If a circuit has both a coil and a capacitor, energy can go back and forth between them, as in a mass on a spring. The circuit may then shoot past its goal and ring. How much it does so is decided by one resistor.
+
+\textbf{Never open a camera flash.} Its capacitor can give a dangerous shock long after the battery is out. All experiments here run on 9~V.\index{safety!flash capacitor}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{What cannot jump}
+
+\keyidea{The voltage of a capacitor and the current of a coil can't jump, because their energy can't. All other voltages and currents can.}
+
+\begin{minipage}[c]{108mm}\setlength{\parskip}{0.6em}
+Volume~P4 found $q=Cv$ for a capacitor and the voltage $L\frac{di}{dt}$ for a coil. With the passive sign convention, so with $i$ entering at the plus sign,
+\begin{equation}\label{eq:p53elem}
+i=C\,\frac{dv}{dt},\qquad v=L\,\frac{di}{dt}.
+\end{equation}
+The power $vi$ is $\frac d{dt}\bigl(\frac12Cv^2\bigr)$ for the capacitor and $\frac d{dt}\bigl(\frac12Li^2\bigr)$ for the coil. It isn't lost as in a resistor. The part stores it and can give it back.
+\end{minipage}\hfill\begin{minipage}[c]{44mm}\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=9mm}
+\draw(0,2)to[C,v^=$v$,i>_=$i$,o-o](0,0);
+\draw(2.1,2)to[L,v^=$v$,i>_=$i$,o-o](2.1,0);
+\end{tikzpicture}
+\end{minipage}
+
+\begin{property}{Memory}\label{prop:p53mem}\index{continuity!of capacitor voltage}\index{continuity!of coil current}\index{capacitor!in circuits}\index{inductor}
+\begin{parts}
+\item If the current through a capacitor stays bounded, its voltage is continuous. If the voltage across a coil stays bounded, its current is continuous.
+\item In a steady state with constant sources, a capacitor carries no current (open circuit) and a coil has no voltage (short circuit).
+\end{parts}
+\end{property}
+\begin{proof}[Proof]
+Integrate (\ref{eq:p53elem}): $v(t+h)-v(t)=\frac1C\int_t^{t+h}i\,ds$. If $|i|\le I_{\max}$, this is at most $\frac{I_{\max}h}C$ and goes to 0 with $h$. The proof for the coil is the same. For (b) set the derivatives to 0.
+\end{proof}
+
+To find the values just \emph{after} a switch moves, solve a circuit without memory. Draw each capacitor as a voltage source with the value it had before, and each coil as a current source. For the values at the end, draw the capacitors open and the coils as wires. Both circuits have only sources and resistors, and Chapter~1 solves them.
+
+\medskip\begin{minipage}[c]{98mm}\setlength{\parskip}{0.6em}
+\textbf{A coil that is cut off.}\index{coil!interrupted} The switch was closed for a long time. The coil acts as a wire, so $v=0$, no current flows in the $1~\text{k}\Omega$, and $i=\frac{5\text{ V}}{50~\Omega}=100$~mA. Now the switch opens. The 100~mA must go on, and the only way is up through the $1~\text{k}\Omega$. So $v$ jumps from 0 to $-100$~V, and the open switch has to stand 105~V, in a circuit with a battery of 5~V.
+\end{minipage}\hfill\begin{minipage}[c]{54mm}\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=8.5mm}
+\draw(0,0)to[V,l=5~V,invert](0,2.2)to[ncs](1.25,2.2)to[R,l=$50~\Omega$](2.5,2.2)to[L,l_=10~mH,i>^=$i$](2.5,0)--(0,0);
+\draw(2.5,2.2)--(4.0,2.2)to[R,l_=1~k$\Omega$,v^=$v$](4.0,0)--(2.5,0);
+\fill(2.5,2.2)circle(1.5pt)(2.5,0)circle(1.5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\medskip If nothing were connected across the coil, the voltage would rise until a spark jumps in the switch. The word \emph{bounded} matters too. An empty capacitor connected straight to a 5~V source would need an infinite current. Real wires have some resistance, and the current is only very large.
+
+\quickq{A constant current of 2.0~mA flows into an empty capacitor of 10~\textmu F. When does it have 5.0~V? Which current flows if the voltage then stays the same?}
+
+\section{One time constant}
+
+\keyidea{With one capacitor or coil and constant sources, every voltage and current moves exponentially from its start to its end value, all with the same time constant.}
+
+\begin{theorem}{One storage element}\label{thm:p53one}\index{first-order circuit}
+A circuit has constant sources, resistors and one capacitor $C$ or one coil $L$. With the sources off, the storage element sees the resistance $R_{th}>0$. Then every voltage and current $x$ in the circuit follows
+\[x(t)=x_{\text{end}}+(x_{\text{start}}-x_{\text{end}})\,e^{-t/\tau},\qquad\tau=R_{th}C\ \text{ or }\ \tau=\frac L{R_{th}},\]
+where $x_{\text{start}}$ is the value just after $t=0$. It passes a value $x$ on its way at $t=\tau\ln\frac{x_{\text{start}}-x_{\text{end}}}{x-x_{\text{end}}}$.
+\end{theorem}
+\begin{proof}[Proof]
+Everything outside the capacitor acts like $V_{th}$ in series with $R_{th}$ (Chapter~2). So its voltage satisfies $C\frac{dv}{dt}=\frac{V_{th}-v}{R_{th}}$, and $\frac d{dt}\bigl[(v-V_{th})\,e^{t/\tau}\bigr]=0$. Hence $v-V_{th}$ falls like $e^{-t/\tau}$. For the coil, $L\frac{di}{dt}=V_{th}-R_{th}i$ gives the same with $\tau=\frac L{R_{th}}$. For any other $x$, put a source with the voltage $v(t)$ in place of the capacitor (or a current source $i(t)$ in place of the coil). By superposition $x=av+b$ with constants $a,b$. So $x$ has the same exponential, and its start and end values fix the rest.
+\end{proof}
+
+$\tau$ is the \term{time constant}. After one $\tau$, 37\% of the gap is left, after $2.3\,\tau$ 10\% and after $4.6\,\tau$ 1\%. With a coil, a \emph{large} resistance makes things fast. If an amplifier makes $R_{th}$ negative (Chapter~2), the exponent is positive, and the circuit runs away from the value $x_{\text{end}}$.
+
+\medskip\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+\textbf{A chip that must wait.}\index{reset delay} When the power comes on, a processor should start only after the supply has settled. Its reset pin lets it start above 3.0~V, and the pin takes current like $40~\text{k}\Omega$. How long does this circuit hold it back?
+
+\emph{Start.} $v=0$, so $i=\frac{5\text{ V}}{10~\text{k}\Omega}=0.50$~mA. \emph{End.} Capacitor open: $v=5\cdot\frac{40}{50}=4.0$~V, and $i=\frac5{50}=0.10$~mA. \emph{Time constant.} The capacitor sees $10\parallel40=8.0~\text{k}\Omega$, so $\tau=80$~ms. Hence
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=8.5mm}
+\draw(0,0)to[V,l=5~V,invert](0,2.1)to[nos](1.2,2.1)to[R,l=10~k$\Omega$,i>_=$i$](2.9,2.1)to[C,l_=10~\textmu F,v^=$v$](2.9,0)--(0,0);
+\draw(2.9,2.1)--(4.0,2.1)to[R,l=40~k$\Omega$](4.0,0)--(2.9,0);
+\fill(2.9,2.1)circle(1.5pt)(2.9,0)circle(1.5pt);
+\end{tikzpicture}
+\end{minipage}
+\[v=4.0\,(1-e^{-t/\tau})\text{ V},\qquad i=0.10+0.40\,e^{-t/\tau}\text{ mA},\qquad t=\tau\ln\frac{0-4}{3-4}=80\ln4=111\text{ ms}.\]
+Check with the first node: at 111~ms $i=0.20$~mA, and $5-10\cdot0.20=3.0$~V.
+
+\begin{mistake}
+Taking the resistor that stands in line with the capacitor, here $10~\text{k}\Omega$ and $\tau=100$~ms. What counts is the resistance that the capacitor sees with all sources off. And start values belong to the moment \emph{after} the switch: $i$ was 0 before.
+\end{mistake}
+
+\quickq{In this circuit the capacitor is charged to 4.0~V, and the switch opens again. What are $\tau$ and $v_{\text{end}}$ now, and when is $v$ below 3.0~V?}
+
+\section{Switch, wait, switch again}
+
+\keyidea{Between two switchings the circuit follows one exponential. Where it ends, the next one starts. If the switch is much faster than $\tau$, the circuit takes the mean.}
+
+\begin{minipage}[c]{76mm}\setlength{\parskip}{0.6em}
+Let a source jump between $V$ and 0, on for the share $D$ of each period $T$, and feed $R$ and $C$ in series. If $\tau\ll T$, the capacitor follows each jump. If $\tau\gg T$, it can't. After some time it only wobbles a little, and over a period it gains no charge. So the mean current is 0, and the mean of $v$ is that of the source, $DV$. During the time $DT$ about $V-DV$ lies across $R$, so
+\end{minipage}\hfill\begin{minipage}[c]{76mm}\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=7.7cm,height=4.3cm,xmin=0,xmax=6.4,ymin=0,ymax=1.3,xtick={1,2,...,6},ytick={0.5,1},yticklabels={$\frac V2$,$V$},xlabel={$t/T$},ylabel={$v$}]
+\addplot[black!40,line width=0.6pt]coordinates{(0,1)(0.5,1)(0.5,0)(1,0)(1,1)(1.5,1)(1.5,0)(2,0)(2,1)(2.5,1)(2.5,0)(3,0)(3,1)(3.5,1)(3.5,0)(4,0)(4,1)(4.5,1)(4.5,0)(5,0)(5,1)(5.5,1)(5.5,0)(6,0)};
+\addplot[black,line width=0.9pt]coordinates{(0.0000,0.0000)(0.0026,0.0497)(0.0102,0.1846)(0.0230,0.3682)(0.0408,0.5579)(0.0638,0.7207)(0.0918,0.8407)(0.1250,0.9179)(0.1633,0.9618)(0.2066,0.9840)(0.2551,0.9939)(0.3087,0.9979)(0.3673,0.9994)(0.4311,0.9998)(0.5000,1.0000)(0.5026,0.9502)(0.5102,0.8154)(0.5230,0.6318)(0.5408,0.4420)(0.5638,0.2793)(0.5918,0.1593)(0.6250,0.0821)(0.6633,0.0382)(0.7066,0.0160)(0.7551,0.0061)(0.8087,0.0021)(0.8673,0.0006)(0.9311,0.0002)(1.0000,0.0000)(1.0026,0.0498)(1.0102,0.1846)(1.0230,0.3682)(1.0408,0.5580)(1.0638,0.7207)(1.0918,0.8407)(1.1250,0.9179)(1.1633,0.9618)(1.2066,0.9840)(1.2551,0.9939)(1.3087,0.9979)(1.3673,0.9994)(1.4311,0.9998)(1.5000,1.0000)(1.5026,0.9502)(1.5102,0.8154)(1.5230,0.6318)(1.5408,0.4420)(1.5638,0.2793)(1.5918,0.1593)(1.6250,0.0821)(1.6633,0.0382)(1.7066,0.0160)(1.7551,0.0061)(1.8087,0.0021)(1.8673,0.0006)(1.9311,0.0002)(2.0000,0.0000)(2.0026,0.0498)(2.0102,0.1846)(2.0230,0.3682)(2.0408,0.5580)(2.0638,0.7207)(2.0918,0.8407)(2.1250,0.9179)(2.1633,0.9618)(2.2066,0.9840)(2.2551,0.9939)(2.3087,0.9979)(2.3673,0.9994)(2.4311,0.9998)(2.5000,1.0000)(2.5026,0.9502)(2.5102,0.8154)(2.5230,0.6318)(2.5408,0.4420)(2.5638,0.2793)(2.5918,0.1593)(2.6250,0.0821)(2.6633,0.0382)(2.7066,0.0160)(2.7551,0.0061)(2.8087,0.0021)(2.8673,0.0006)(2.9311,0.0002)(3.0000,0.0000)(3.0026,0.0498)(3.0102,0.1846)(3.0230,0.3682)(3.0408,0.5580)(3.0638,0.7207)(3.0918,0.8407)(3.1250,0.9179)(3.1633,0.9618)(3.2066,0.9840)(3.2551,0.9939)(3.3087,0.9979)(3.3673,0.9994)(3.4311,0.9998)(3.5000,1.0000)(3.5026,0.9502)(3.5102,0.8154)(3.5230,0.6318)(3.5408,0.4420)(3.5638,0.2793)(3.5918,0.1593)(3.6250,0.0821)(3.6633,0.0382)(3.7066,0.0160)(3.7551,0.0061)(3.8087,0.0021)(3.8673,0.0006)(3.9311,0.0002)(4.0000,0.0000)(4.0026,0.0498)(4.0102,0.1846)(4.0230,0.3682)(4.0408,0.5580)(4.0638,0.7207)(4.0918,0.8407)(4.1250,0.9179)(4.1633,0.9618)(4.2066,0.9840)(4.2551,0.9939)(4.3087,0.9979)(4.3673,0.9994)(4.4311,0.9998)(4.5000,1.0000)(4.5026,0.9502)(4.5102,0.8154)(4.5230,0.6318)(4.5408,0.4420)(4.5638,0.2793)(4.5918,0.1593)(4.6250,0.0821)(4.6633,0.0382)(4.7066,0.0160)(4.7551,0.0061)(4.8087,0.0021)(4.8673,0.0006)(4.9311,0.0002)(5.0000,0.0000)(5.0026,0.0498)(5.0102,0.1846)(5.0230,0.3682)(5.0408,0.5580)(5.0638,0.7207)(5.0918,0.8407)(5.1250,0.9179)(5.1633,0.9618)(5.2066,0.9840)(5.2551,0.9939)(5.3087,0.9979)(5.3673,0.9994)(5.4311,0.9998)(5.5000,1.0000)(5.5026,0.9502)(5.5102,0.8154)(5.5230,0.6318)(5.5408,0.4420)(5.5638,0.2793)(5.5918,0.1593)(5.6250,0.0821)(5.6633,0.0382)(5.7066,0.0160)(5.7551,0.0061)(5.8087,0.0021)(5.8673,0.0006)(5.9311,0.0002)(6.0000,0.0000)};
+\addplot[main,line width=1.3pt]coordinates{(0.0000,0.0000)(0.0200,0.0100)(0.0800,0.0392)(0.1800,0.0861)(0.3200,0.1479)(0.5000,0.2212)(0.5200,0.2190)(0.5800,0.2125)(0.6800,0.2022)(0.8200,0.1885)(1.0000,0.1723)(1.0200,0.1805)(1.0800,0.2047)(1.1800,0.2435)(1.3200,0.2947)(1.5000,0.3554)(1.5200,0.3518)(1.5800,0.3414)(1.6800,0.3248)(1.8200,0.3028)(2.0000,0.2768)(2.0200,0.2840)(2.0800,0.3051)(2.1800,0.3390)(2.3200,0.3837)(2.5000,0.4367)(2.5200,0.4324)(2.5800,0.4196)(2.6800,0.3991)(2.8200,0.3722)(3.0000,0.3401)(3.0200,0.3467)(3.0800,0.3660)(3.1800,0.3969)(3.3200,0.4377)(3.5000,0.4861)(3.5200,0.4813)(3.5800,0.4670)(3.6800,0.4443)(3.8200,0.4142)(4.0000,0.3786)(4.0200,0.3848)(4.0800,0.4029)(4.1800,0.4321)(4.3200,0.4705)(4.5000,0.5160)(4.5200,0.5109)(4.5800,0.4958)(4.6800,0.4716)(4.8200,0.4397)(5.0000,0.4019)(5.0200,0.4078)(5.0800,0.4253)(5.1800,0.4534)(5.3200,0.4903)(5.5000,0.5342)(5.5200,0.5289)(5.5800,0.5132)(5.6800,0.4882)(5.8200,0.4552)(6.0000,0.4160)};
+\end{axis}
+\end{tikzpicture}
+
+{\small Gray: source. Black: $\tau=0.05\,T$. Blue: $\tau=2\,T$.}
+\end{minipage}
+\begin{equation}\label{eq:p53rip}
+\Delta v\approx\frac{V-DV}R\cdot\frac{DT}C=D(1-D)\,\frac T\tau\,V.
+\end{equation}
+
+\textbf{Steady from pulses.}\index{pulse width modulation}\index{ripple} A small processor can only switch a pin between 0 and 5~V. It sends pulses with $T=1$~ms and $D=0.6$ through $10~\text{k}\Omega$ into 10~\textmu F, so $\tau=100$~ms. The result is 3.0~V with a wobble of $0.24\cdot0.01\cdot5\text{ V}=12$~mV. The price is that a new value of $D$ needs about half a second.
+
+\medskip\begin{minipage}[c]{106mm}\setlength{\parskip}{0.6em}
+\textbf{Switching a relay off.}\index{relay}\index{diode!across a coil} A relay coil has 100~mH and $70~\Omega$, and at 5~V it carries 71~mA. When the switch opens, a resistor of $1~\text{k}\Omega$ across the coil would get 71~V. A diode does better. It lets current pass only from bottom to top, and it then holds about 0.7~V against the current, so $L\frac{di}{dt}+70\,\Omega\cdot i=-0.7$~V. The current heads for $-\frac{0.7}{70}=-10$~mA with $\tau=\frac{0.1}{70}=1.43$~ms, and the diode stops it at 0 after $1.43\ln\frac{71.4+10}{10}=3.0$~ms. With $1~\text{k}\Omega$ it is down to 1~mA after 0.4~ms. A high voltage takes the energy out faster.
+\end{minipage}\hfill\begin{minipage}[c]{46mm}\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=8.5mm}
+\draw(0,0)to[V,l=5~V,invert](0,2.2)to[ncs](1.7,2.2)to[L,l_=coil,i>^=$i$](1.7,0)--(0,0);
+\draw(1.7,2.2)--(3.0,2.2);\draw(3.0,0)to[D](3.0,2.2);\draw(3.0,0)--(1.7,0);
+\fill(1.7,2.2)circle(1.5pt)(1.7,0)circle(1.5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\medskip\textbf{A button that bounces.}\index{debouncing} The contacts of a button spring apart several times before they rest. In one test of 18 types of switches, 16 bounced for 1.6~ms on average and for 6.2~ms at most. A processor sees many presses. So let the button discharge a capacitor of 1~\textmu F that charges from 5~V through $10~\text{k}\Omega$. Each contact empties it at once, and in a gap of 6.2~ms it climbs back only to $5\,(1-e^{-0.62})=2.3$~V. A comparator that switches above 3.3~V sees one clean press.
+
+\quickq{You raise the frequency of the pulses tenfold. What happens to the wobble, and what to the half second?}
+
+\section{Timers}
+
+\keyidea{The time to a threshold depends on $RC$ and on the \emph{ratio} of voltages. A comparator that recharges its own capacitor makes a clock.}
+
+\begin{minipage}[c]{74mm}\setlength{\parskip}{0.6em}
+Take the comparator with hysteresis from Chapter~2. Its output is at $+V$ or $-V$, and a divider brings the share $\beta$ of it back to the plus input. Let the output also charge a capacitor through $R$, and compare the capacitor with $\pm\beta V$.
+
+While the output is at $+V$, $v$ heads for $+V$. At $+\beta V$ the output flips to $-V$, and $v$ turns around. It never gets to its goal.
+\end{minipage}\hfill\begin{minipage}[c]{78mm}\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=8mm}
+\draw(0,0)node[op amp,anchor=out](A){};
+\draw(A.out)--(0.55,0)coordinate(o);\draw(o)--(1.0,0)node[ocirc]{}node[anchor=west]{$v_{out}$};
+\draw(A.-)--(A.- -|-2.6,0)coordinate(m);\draw(m)--(-2.6,1.45)to[R,l=$R$](0.55,1.45)--(o);
+\draw(m)to[C,l_=$C$,v^=$v$](-2.6,-1.45)node[ground]{};
+\draw(A.+)--++(-0.15,0)coordinate(p)--(p|-0,-1.05)coordinate(q);
+\draw(q)to[R,l=$R_2$](0.55,-1.05)--(o);\draw(q)to[R,l=$R_1$](q|-0,-2.35)node[ground]{};
+\fill(o)circle(1.5pt)(m)circle(1.5pt)(q)circle(1.5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\begin{property}{A clock from one comparator}\label{prop:p53osc}\index{relaxation oscillator}\index{timer}
+With $\beta=\frac{R_1}{R_1+R_2}$ the output swings between $V$ and $-V$ with the period
+\[T=2RC\ln\frac{1+\beta}{1-\beta},\qquad\text{for }\beta=\tfrac12\quad T=2RC\ln3=2.20\,RC.\]
+\end{property}
+\begin{proof}[Proof]
+One half period starts at $-\beta V$, heads for $V$ and ends at $\beta V$. Theorem~\ref{thm:p53one} gives $RC\ln\frac{-\beta V-V}{\beta V-V}$. The other half is its mirror image.
+\end{proof}
+
+\begin{minipage}[c]{76mm}\setlength{\parskip}{0.6em}
+With $10~\text{k}\Omega$ and 100~nF the clock runs at 455~Hz, a tone near the A of an orchestra. $V$ has dropped out, so the tone hardly changes while the battery gets weaker. This circuit is a \term{relaxation oscillator}. It holds as long as the amplifier flips much faster than $T$.
+\end{minipage}\hfill\begin{minipage}[c]{76mm}\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=8.0cm,height=4.1cm,xmin=0,xmax=2.75,ymin=-1.25,ymax=1.45,xtick={1,2},xticklabels={$T$,$2T$},ytick={-1,-0.5,0.5,1},yticklabels={$-V$,$-\frac V2$,$\frac V2$,$V$},xlabel={$t$},ylabel={}]
+\addplot[black!50,line width=0.8pt]coordinates{(0,1)(0.5,1)(0.5,-1)(1,-1)(1,1)(1.5,1)(1.5,-1)(2,-1)(2,1)(2.5,1)};
+\addplot[main,line width=1.3pt]coordinates{(0.0000,-0.5000)(0.0417,-0.3688)(0.0833,-0.2490)(0.1250,-0.1398)(0.1667,-0.0400)(0.2083,0.0509)(0.2500,0.1340)(0.2917,0.2097)(0.3333,0.2789)(0.3750,0.3420)(0.4167,0.3995)(0.4583,0.4521)(0.5000,0.5000)(0.5417,0.3688)(0.5833,0.2490)(0.6250,0.1398)(0.6667,0.0400)(0.7083,-0.0509)(0.7500,-0.1340)(0.7917,-0.2097)(0.8333,-0.2789)(0.8750,-0.3420)(0.9167,-0.3995)(0.9583,-0.4521)(1.0000,-0.5000)(1.0417,-0.3688)(1.0833,-0.2490)(1.1250,-0.1398)(1.1667,-0.0400)(1.2083,0.0509)(1.2500,0.1340)(1.2917,0.2097)(1.3333,0.2789)(1.3750,0.3420)(1.4167,0.3995)(1.4583,0.4521)(1.5000,0.5000)(1.5417,0.3688)(1.5833,0.2490)(1.6250,0.1398)(1.6667,0.0400)(1.7083,-0.0509)(1.7500,-0.1340)(1.7917,-0.2097)(1.8333,-0.2789)(1.8750,-0.3420)(1.9167,-0.3995)(1.9583,-0.4521)(2.0000,-0.5000)(2.0417,-0.3688)(2.0833,-0.2490)(2.1250,-0.1398)(2.1667,-0.0400)(2.2083,0.0509)(2.2500,0.1340)(2.2917,0.2097)(2.3333,0.2789)(2.3750,0.3420)(2.4167,0.3995)(2.4583,0.4521)(2.5000,0.5000)};
+\end{axis}
+\end{tikzpicture}
+
+{\small Gray: output. Blue: capacitor, $\beta=\frac12$.}
+\end{minipage}
+
+\quickq{Which $\beta$ gives $T=2RC$? What happens to $T$ for $\beta$ near 1?}
+
+\section{A coil and a capacitor together}
+
+\keyidea{$R$, $L$ and $C$ in series obey the equation of a mass on a spring. One number, $\zeta$, decides whether the circuit creeps to its goal or swings around it.}
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+The voltages around the loop give $L\frac{di}{dt}+Ri+v=V$, and the capacitor gives $i=C\frac{dv}{dt}$. Put the second into the first and divide by $LC$:
+\begin{equation}\label{eq:p53rlc}
+\frac{d^2v}{dt^2}+2\alpha\frac{dv}{dt}+\omega_0^2v=\omega_0^2V,\qquad\alpha=\frac R{2L},\quad\omega_0=\frac1{\sqrt{LC}}.
+\end{equation}
+\end{minipage}\hfill\begin{minipage}[c]{52mm}\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=8.5mm}
+\draw(0,0)to[V,l=$V$,invert](0,2.0)to[nos](1.0,2.0)to[R,l=$R$,i>_=$i$](2.4,2.0)to[L,l=$L$](3.6,2.0)to[C,l_=$C$,v^=$v$](3.6,0)--(0,0);
+\end{tikzpicture}
+\end{minipage}
+
+The \term{damping ratio} is $\zeta=\frac\alpha{\omega_0}=\frac R2\sqrt{\frac CL}$. The equation needs two starting values. Neither $v$ nor $i$ jumps, so $v(0)$ is known, and $\frac{dv}{dt}(0)=\frac{i(0)}C$ too.
+
+\begin{theorem}{Three ways to the goal}\label{thm:p53three}\index{RLC circuit@$RLC$ circuit}\index{damping!in circuits}
+Let $y=v-V$ be the distance to the goal, with $y(0)=y_0$ and $y'(0)=\frac{i(0)}C=u_0$. Then
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}ll@{}}
+$\zeta<1$, underdamped & $y=e^{-\alpha t}\bigl(y_0\cos\omega_dt+\frac{u_0+\alpha y_0}{\omega_d}\sin\omega_dt\bigr)$, $\ \omega_d=\sqrt{\omega_0^2-\alpha^2}$\\
+$\zeta=1$, critical & $y=e^{-\alpha t}\bigl(y_0+(u_0+\alpha y_0)\,t\bigr)$\\
+$\zeta>1$, overdamped & $y=\frac{(u_0-s_2y_0)\,e^{s_1t}-(u_0-s_1y_0)\,e^{s_2t}}{s_1-s_2}$, $\ s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}[Proof]
+$V$ drops out for $y$, and $e^{st}$ solves the rest exactly if $s^2+2\alpha s+\omega_0^2=0$, so for $s=s_{1,2}$. For $\zeta<1$ these are $-\alpha\pm\omega_d\sqrt{-1}$, which gives cosine and sine, and for a double root $te^{-\alpha t}$ joins in (Volume~M7, Chapter~3). Two such solutions give all, and the three lines have the right values $y_0$ and $u_0$ at $t=0$.
+\end{proof}
+
+With 10~mH and 100~nF the circuit swings if $R<2\sqrt{L/C}=632~\Omega$. At $100~\Omega$, $\zeta=0.158$.
+
+\begin{minipage}[c]{74mm}\setlength{\parskip}{0.6em}
+\textbf{In parallel.}\index{duality} Let a current source $I$ feed all three side by side. Then $C\frac{dv}{dt}+\frac vR+i=I$ with $v=L\frac{di}{dt}$. This is the same equation with $v$ and $i$, $L$ and $C$, $R$ and $\frac1R$ exchanged. So a \emph{large} resistor makes this circuit ring.
+\end{minipage}\hfill\begin{minipage}[c]{78mm}\centering\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & series & parallel\\\midrule
+goes to its goal & $v\to V$ & $i_L\to I$\\
+$\alpha$ & $\frac R{2L}$ & $\frac1{2RC}$\\
+$\zeta=\frac\alpha{\omega_0}$ & $\frac R2\sqrt{C/L}$ & $\frac1{2R}\sqrt{L/C}$\\
+swings if & $R<2\sqrt{L/C}$ & $R>\frac12\sqrt{L/C}$\\\bottomrule
+\end{tabular}
+\end{minipage}
+
+\quickq{A coil of 1.0~mH and a capacitor of 1.0~\textmu F: for which $R$ is the series circuit critical, and for which the parallel one?}
+
+\section{The step response}
+
+\keyidea{After a step, an underdamped circuit overshoots by a share that depends on $\zeta$ alone. How long it swings depends on $\alpha$.}
+
+\begin{theorem}{Overshoot}\label{thm:p53over}\index{overshoot}\index{step response}\index{settling time}
+Let the circuit be at rest with $v=0$ when $V$ is switched on, and let $\zeta<1$. Then $v$ is largest at $t=\frac\pi{\omega_d}$, where it exceeds $V$ by
+\[\text{the share }\ e^{-\pi\zeta/\sqrt{1-\zeta^2}}\ \text{ of }V.\]
+The swings lie inside $\pm\frac{V}{\sqrt{1-\zeta^2}}e^{-\alpha t}$, so for small $\zeta$ they are below 2\% after $\frac{\ln50}\alpha\approx\frac4\alpha$.
+\end{theorem}
+\begin{proof}[Proof]
+Here $y_0=-V$ and $u_0=0$, so $y=-Ve^{-\alpha t}\bigl(\cos\omega_dt+\frac\alpha{\omega_d}\sin\omega_dt\bigr)$. With $\alpha^2+\omega_d^2=\omega_0^2$ the derivative is $\frac{V\omega_0^2}{\omega_d}e^{-\alpha t}\sin\omega_dt$. It is 0 for the first time at $\frac\pi{\omega_d}$, where $y=Ve^{-\alpha\pi/\omega_d}$, and $\frac\alpha{\omega_d}=\frac\zeta{\sqrt{1-\zeta^2}}$. Later peaks are lower. The bracket swings with the amplitude $\sqrt{1+\alpha^2/\omega_d^2}=\frac1{\sqrt{1-\zeta^2}}$.
+\end{proof}
+
+\begin{minipage}[c]{72mm}\setlength{\parskip}{0.6em}
+The circuit with 10~mH, 100~nF and $100~\Omega$ peaks after 0.10~ms, 60\% too high. After $\frac4\alpha=0.8$~ms it is quiet. Suppose at most 5\% is allowed. Solve the formula for $\zeta$ to get 0.69, so $R=0.69\cdot632=436~\Omega$. With this $L$ and $C$ the circuit can hardly settle faster. Critical damping never overshoots, but it arrives later, and with $\zeta=2$ the voltage creeps.
+\end{minipage}\hfill\begin{minipage}[c]{80mm}\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=8.0cm,height=4.7cm,xmin=0,xmax=15.8,ymin=0,ymax=1.75,xtick={5,10,15},ytick={0.5,1,1.5},xlabel={$\omega_0t$},ylabel={$v/V$},samples=140,domain=0:15.2]
+\addplot[main]{1-exp(-0.158*x)*(cos(56.576*x)+0.1600*sin(56.576*x))};
+\addplot[black,line width=1pt]{1-exp(-0.69*x)*(cos(41.471*x)+0.95329*sin(41.471*x))};
+\addplot[black!55,line width=1pt]{1-(1+x)*exp(-x)};
+\addplot[black!55,line width=1pt,densely dashed]{1-1.077350*exp(-0.267949*x)+0.077350*exp(-3.732051*x)};
+\end{axis}
+\end{tikzpicture}
+
+{\small $\zeta=0.16$ (blue), 0.69 (black), 1 (gray), 2 (dashed)}
+\end{minipage}
+
+\quickq{A circuit overshoots by 25\%. Someone doubles both $L$ and $C$ and leaves $R$. What happens to the overshoot and to the time of the peak?}
+
+\section{Energy, and ringing where nobody wants it}
+
+\keyidea{Coil and capacitor pass the energy back and forth, and the resistor takes the share $\frac{2\pi}Q$ per swing. Every wire is a small coil, so every fast switch can ring.}
+
+Turn the source off, so that $L\frac{di}{dt}+Ri+v=0$. The stored energy $W=\frac12Li^2+\frac12Cv^2$ changes at the rate
+\begin{equation}\label{eq:p53energy}
+\frac{dW}{dt}=i\left(L\frac{di}{dt}+v\right)=-Ri^2.
+\end{equation}
+Only the resistor takes energy out. If $\zeta$ is small, about half of $W$ is in the coil on average, so the mean of $i^2$ is $\frac WL$. Then $\frac{dW}{dt}=-\frac RLW=-2\alpha W$ on average, in line with the envelope $e^{-\alpha t}$ of the voltage. In one swing of the length $\frac{2\pi}{\omega_0}$ the share $4\pi\zeta=\frac{2\pi}Q$ is lost, with the \term{quality factor}\index{Q@$Q$ (quality factor)} $Q=\frac1{2\zeta}$. For the series circuit $Q=\frac1R\sqrt{\frac LC}$.
+
+\textbf{A wire that rings.}\index{ringing}\index{stray inductance} A meter of wire has an inductance of about 1~\textmu H, and the input of a chip a capacitance of, say, 100~pF. Together they swing at $\frac1{2\pi\sqrt{LC}}=16$~MHz, and $\sqrt{L/C}=100~\Omega$. An output that jumps from 0 to 3.3~V with $10~\Omega$ inside has $\zeta=0.05$. So the chip sees up to $3.3\cdot1.85=6.1$~V. A resistor of $90~\Omega$ at the output raises $\zeta$ to 0.5 and leaves 16\%. A shorter wire helps more: it lowers $L$, and the swing gets faster and weaker. (The model holds as long as the wire is much shorter than the wavelength, here 19~m.)
+
+Where a switch cuts the current of a coil, the stray capacitance across it takes the coil's energy, and the voltage can go very high. A resistor and a capacitor in series across the switch, a \term{snubber}, limit it (Problem~22).
+
+\quickq{A ringing circuit has $Q=50$. How many swings does it take until half of its energy is gone?}
+
+\lab{One equation, two bodies}{\cmd{system}}
+
+The script solves the mass on a spring and the circuit with the same four lines of \cmd{ode45}. If you measure time in units of $\frac1{\omega_0}$ and $x$ in units of its final value, both curves must be the same, because both have $\zeta=0.158$. Then \cmd{system} starts \cmd{ngspice} and compares. In the netlist \cmd{PULSE} jumps from 0 to 1~V at $t=0$, and \cmd{.tran} asks for 1~ms in steps of at most 0.5~\textmu s and for a value every 4~\textmu s. (The file has a few more lines, which write \cmd{ch03\_ring.txt}.)
+
+\labcode[language={},lastline=6]{labs/ch03_ring.cir}
+\labcode{labs/ch03_twins.m}
+\labout{labs/out/ch03_twins.txt}
+
+\textbf{Now you.} (a)~Set \cmd{R} and \cmd{c} for 5\% of overshoot. Then try to get below 2\% for good in the shortest time. Which $\zeta$ is best? (b)~\emph{Measure a time constant.} Connect a 9~V battery through $10~\text{k}\Omega$ to an empty capacitor of 1{,}000~\textmu F for at least 16~V. Its minus side goes to the minus pole, because the wrong way round it can burst. Film a voltmeter for 40~s, note $v$ every 5~s, and fit a line to $\ln(V-v)$ with \cmd{polyfit}, where $V$ is the voltage that you measure at the battery. Then take the battery off and discharge through the same resistor. The two values of $\tau$ should agree within 2\%, and both can be up to 20\% away from $RC$. Why?
+
+\begin{keepbox}{Two functions for switched circuits}
+\labcode{labs/onetau.m}
+\labcode{labs/rlcdesign.m}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{24mm}L{86mm}L{38mm}@{}}\toprule
+No jump & $v$ of a capacitor, $i$ of a coil & bounded $i$ and $v$\\
+One element & $x=x_{\text{end}}+(x_{\text{start}}-x_{\text{end}})e^{-t/\tau}$, $\ \tau=R_{th}C$ or $\frac L{R_{th}}$ & constant sources\\
+Fast pulses & mean $DV$, $\ \Delta v\approx D(1-D)\frac T\tau V$ & $T\ll\tau$\\
+Clock & $T=2RC\ln\frac{1+\beta}{1-\beta}$ & amplifier much faster\\
+$R$, $L$, $C$ & $\omega_0=\frac1{\sqrt{LC}}$, $\ \alpha=\frac R{2L}$ (or $\frac1{2RC}$), $\ \zeta=\frac\alpha{\omega_0}=\frac1{2Q}$ & swings for $\zeta<1$\\
+Overshoot & $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ at $t=\frac\pi{\omega_d}$; quiet after $\frac4\alpha$ & from rest, $\zeta<1$\\
+Energy & $\frac{dW}{dt}=-Ri^2$; $\ \frac{2\pi}Q$ lost per swing & second: small $\zeta$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+The voltage of a 4.7~\textmu F capacitor rises evenly from 0 to 6.0~V in 2.0~ms, stays there for 3.0~ms and falls evenly to 0 in 1.0~ms. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the current in each part.\item What is the largest energy?\item Why can't the graph of $v$ have a vertical edge?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{minipage}[t]{88mm}
+The switch closes at $t=0$. Before that, coil and capacitor are empty. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $i_1$, $i_2$, the voltage $v_A$ and the voltage across the coil just after $t=0$.\item Find the same four values a long time later.\end{mbrow}
+\end{minipage}\hfill\begin{minipage}[t]{54mm}\vspace{-3mm}\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=8mm}
+\draw(0,0)to[V,l=12~V,invert](0,2.6)to[nos](1.0,2.6)to[R,l=$100~\Omega$](2.2,2.6)to[R,l_=$300~\Omega$,i>^=$i_1$](2.2,1.15)to[L,l=$L$](2.2,0)--(0,0);
+\draw(2.2,2.6)--(3.8,2.6)to[R,l_=$200~\Omega$,i>^=$i_2$](3.8,1.15)to[C,l_=$C$](3.8,0)--(2.2,0);
+\fill(2.2,2.6)circle(1.5pt)node[anchor=south west,inner sep=2pt]{$A$}(2.2,0)circle(1.5pt);
+\end{tikzpicture}
+\end{minipage}
+\end{problem}
+\begin{problem}
+Find $\tau$ and the end value of what can't jump. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item 9.0~V feeds a divider of $6.0~\text{k}\Omega$ and $3.0~\text{k}\Omega$, with 10~\textmu F across the $3.0~\text{k}\Omega$.\item The same with $1.0~\text{k}\Omega$ between the divider and the capacitor.\item 5.0~V feeds a coil of 50~mH and $8.0~\Omega$ through $42~\Omega$.\end{mbrow}
+\end{problem}
+\begin{problem}
+With one storage element, a voltage starts at 2.0~V, heads for 10~V and is at 6.0~V after 3.0~ms. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\tau$.\item When is it at 9.0~V? (No logarithm!)\item Find $v(t)$.\end{mbrow}
+\end{problem}
+\begin{problem}
+$L=1.0$~mH and $C=10$~nF. Which circuits swing? Find $\zeta$, and if it swings the frequency $\frac{\omega_d}{2\pi}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item series, $200~\Omega$\item series, $2.0~\text{k}\Omega$\item parallel, $2.0~\text{k}\Omega$\item parallel, $100~\Omega$\end{mbrow}
+\end{problem}
+\begin{problem}
+A sensor should jump from 0 to 1.00~V. It peaks at 1.30~V after 25~\textmu s. Find $\zeta$, $\omega_d$, $\alpha$ and $\omega_0$. When is it within about 2\% for good?
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The voltage of a resistor can jump.\item With twice the source voltage an empty capacitor gets to 90\% of its end value sooner.\item With one capacitor, all currents and voltages have the same $\tau$.\item More resistance always damps an $RLC$ circuit more.\item While an $RLC$ circuit rings without a source, its energy may grow for a moment.\item A step twice as high overshoots by twice as many volts.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A defibrillator charges 150~\textmu F to 2.0~kV and sends the charge through a patient's chest, which acts like $50~\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the stored energy and the largest current.\item A switch ends the pulse after 6.0~ms. How much energy has the patient received?\item How much does a patient with $100~\Omega$ get? When should the switch open to give as much as before?\end{mbrow}
+\end{problem}
+\begin{problem}
+The coil of a fuel valve in an engine has 2.0~mH and $1.0~\Omega$. The valve opens at 4.0~A. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How long does this take on 12~V?\item To close the valve, the current is led through a path that holds 60~V against it. When is it 0?\item And with a diode of 0.7~V? One turn of the engine takes 10~ms at 6{,}000 turns a minute. Is the diode good enough?\end{mbrow}
+\end{problem}
+\begin{problem}
+The skin of a nerve cell acts like 50~pF in parallel with $200~\text{M}\Omega$. From $t=0$ on, a fine needle sends 40~pA into the cell for 15~ms. Let $v$ be the change of the cell's voltage. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\tau$ and the value for which $v$ is heading.\item How large is $v$ at 15 and at 30~ms?\item Which current would give 5.0~mV after 2.0~ms?\end{mbrow}
+\end{problem}
+\begin{problem}
+An $RC$ circuit turns pulses between 0 and 3.3~V at 20~kHz into a steady voltage that wobbles by at most 10~mV for every $D$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which $\tau$ do you need at least?\item Take 1.0~\textmu F and $4.7~\text{k}\Omega$. How long does the output need to get within 1\% of a new value?\item Why are 10~nF and $470~\text{k}\Omega$, with the same $\tau$, a worse choice?\end{mbrow}
+\end{problem}
+\begin{problem}
+A timer chip lets a capacitor charge from the supply $V$ through $R_1+R_2$ up to $\frac23V$, then discharge to ground through $R_2$ alone down to $\frac13V$, and so on. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the period is $T=(R_1+2R_2)\,C\ln2$.\item A lamp should blink once a second. Choose $R_1$ for 10~\textmu F and $R_2=68~\text{k}\Omega$.\item For what fraction of the time does it charge? Can it be below half?\end{mbrow}
+\end{problem}
+\begin{problem}
+While a device is off, a capacitor of 1.0~F keeps its clock running, from 5.0~V down to 2.0~V. The clock takes 2.0~\textmu A at any voltage, and the capacitor leaks like $2.0~\text{M}\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item For which value is $v$ heading? (Find the equivalent source that the capacitor sees.)\item How many days does the clock run?\item And without the leak?\end{mbrow}
+\end{problem}
+\begin{problem}
+You plug a 12~V adapter into a device. The cable has 1.5~\textmu H and $0.10~\Omega$, and the device has 10~\textmu F at its input, still empty. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\zeta$, the highest voltage at the input and the time of the peak.\item The chip behind it stands 16~V. Which extra resistor in series keeps the peak at 16~V?\item What power does this resistor take when the device draws 3.0~A?\end{mbrow}
+\end{problem}
+\begin{problem}
+The converter in a camera sends 1.5~A through a coil of 10~\textmu H and then empties the coil into the capacitor, 80{,}000 times a second. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How long does the coil need to get to 1.5~A on 1.5~V without any resistance?\item How many times must it be emptied to bring 100~\textmu F to 300~V, and how long does this take?\item Show that the voltage grows like $\sqrt t$. How high is it after half of the time?\end{mbrow}
+\end{problem}
+\begin{problem}
+A wheel of a car carries 300~kg on a spring of 20{,}000~N/m with a damper of 1{,}470~N\,s/m. A circuit of $R$, $L=10$~mH and $C$ in series should do the same a thousand times faster. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $C$ and $R$.\item A source of 1.0~V stands for a load of 1{,}000~N. What does 1.0~V at the capacitor mean for the car?\item 1{,}000~N are put on suddenly. By how many percent does the motion overshoot, how far does the car sink at most, and when?\end{mbrow}
+\end{problem}
+\begin{problem}
+The label on a shirt is a flat coil of 4.0~\textmu H with a capacitor, and it rings at 8.2~MHz with $Q=60$. The gate at the shop door sends a short pulse at this frequency and then listens. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $C$ and the resistance of the coil.\item Which share of its energy does the label lose per swing?\item How long, and for how many swings, does its voltage stay above 1\% of the start?\item Why does the gate listen \emph{after} its pulse?\end{mbrow}
+\end{problem}
+\mbneed{9\baselineskip}\problemgroup{Explore and explain}
+\begin{problem}
+A student charges a capacitor from a battery $V$. ``With a resistor ten times as small, $Ri^2$ gets smaller, so less heat is lost.'' \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Calculate the heat in $R$ for a full charge, and the energy that the battery delivers.\item What is wrong in the sentence?\item For $R\to0$ the current would be infinite. What really happens, and how much heat is made in all?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Estimate.) After a walk over a carpet a spark jumps over the last 3~mm to a door handle. Engineers describe a person as 100~pF that discharges through $1.5~\text{k}\Omega$, and air breaks down at about $3\cdot10^6$~V/m. Estimate to a power of ten the voltage, the charge, the energy, the largest current and the duration. Why does the spark hurt but do no harm to you, and why does it kill a chip?
+\end{problem}
+\begin{problem}
+(Computer.) A capacitor was charged to 8.94~V and left on a voltmeter with $10.0~\text{M}\Omega$:\begin{center}\small\begin{tabular}{@{}lcccccc@{}}\toprule $t$ (s)&0&10&20&30&45&60\\$v$ (V)&8.94&3.46&1.36&0.53&0.13&0.03\\\bottomrule\end{tabular}\end{center}\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Fit a line to $\ln v$. Which points do you use, and why not all? Find $\tau$ and $C$.\item Charged again to 8.94~V, it lay for 60~s with nothing connected and then showed 8.71~V at the first moment. Find the resistance through which it leaks. Does this change (a)?\item These numbers are made up. Measure a capacitor of your own of about 1~\textmu F with a 9~V battery.\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(The exact ripple.)\index{ripple} A source is at $V$ for the time $DT$ and at 0 for the rest of each period $T$, and feeds $R$ and $C$ in series, $\tau=RC$. After a long time $v$ goes up and down between $v_-$ and $v_+$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $v_+=V\,\dfrac{1-e^{-DT/\tau}}{1-e^{-T/\tau}}$, and find $v_-$.\item Show that the mean of $v$ is exactly $DV$, for every $T$.\item Derive the ripple $v_+-v_-\approx D(1-D)\frac T\tau V$ for $T\ll\tau$. Test it for $D=\frac12$ with $T=0.1\,\tau$ and $T=2\,\tau$.\item What are $v_+$ and $v_-$ for $T\gg\tau$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Design a snubber.)\index{snubber} A switch cuts the current $I=0.80$~A of a coil $L=5.0$~mH. The coil and the switch together have a stray capacitance $C_0=200$~pF. Leave out the battery, which is small. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that without protection the peak is about $I\sqrt{L/C_0}$. How high is it?\item Now $R$ and $C$ in series lie across the switch, so without the battery across the coil. Leave out $C_0$. Show that right after the cut the voltage is $RI$, and that it doesn't rise at first exactly if $R\ge\sqrt{L/C}$.\item The switch stands 200~V. Find the largest $R$ and its smallest $C$. Show that $\frac12C\cdot(200\text{ V})^2$ is the energy of the coil, and explain why this isn't an accident.\item (Computer.) Put $C_0$ back in. How high is the peak now?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Charge in steps.) An empty capacitor $C$ is charged through $R$ from a source that goes up to $V$ in $n$ equal steps and waits on each one much longer than $\tau$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that one step wastes $\frac12C\left(\frac Vn\right)^2$, so all steps together waste $\frac{CV^2}{2n}$.\item Now let the source rise evenly, in a time $T\gg\tau$. Show that the current is almost constant and that about $\frac\tau T\,CV^2$ is wasted.\item A chip charges and empties 1.0~nF at 1.0~V a billion times a second, in one step each time. What power is that? How much with ramps of $10\,\tau$, and at what price?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The filter of a power supply.) A converter feeds its load $R$ through a coil $L$ with the resistance $r$. The capacitor $C$ lies across the load. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the output satisfies $\dfrac{d^2v}{dt^2}+\left(\dfrac rL+\dfrac1{RC}\right)\dfrac{dv}{dt}+\dfrac1{LC}\left(1+\dfrac rR\right)v=\dfrac V{LC}$. Check the end value with Chapter~1.\item With 47~\textmu H, 100~\textmu F and $80~\text{m}\Omega$, find $\zeta$ and the overshoot for loads of $5.0~\Omega$, of $0.50~\Omega$ and for no load.\item Let $r=0$. Which load makes the filter critical? Why does the supply overshoot most when the device behind it sleeps?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(No ringing without a coil.) Resistors join $n$ nodes and a reference node, and a capacitor $C_k>0$ goes from each node to the reference. The conductance matrix $G$ is symmetric and positive definite (Chapter~1). All sources are off. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $D\vc v'=-G\vc v$, where $D$ is the diagonal matrix of the $C_k$.\item Put $\vc w=D^{1/2}\vc v$ and show that $\vc v$ is a sum of terms $e^{-\lambda t}\vc u$ with real $\lambda>0$. So nothing swings.\item Two nodes have 1~F each, $1~\Omega$ between them and $1~\Omega$ from the second to the reference. They start with $v_1=1$~V, $v_2=0$. Find $v_2(t)$. Does it only fall?\item Now two amplifiers without input current replace these resistors. One feeds $-Kv_2$ through $R$ into $C$ at node 1, the other $v_1$ through $R$ into $C$ at node 2. Show that it swings for every $K>0$. Which property of the matrix is lost?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

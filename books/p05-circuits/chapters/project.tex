@@ -1,0 +1,125 @@
+\chapter*{Project: A Tone Control for Music}
+\addcontentsline{toc}{chapter}{Project: A Tone Control for Music}
+\markboth{Project: a tone control for music}{}
+
+\begingroup\renewcommand{\Needspace}[1]{\par\penalty-50}\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}
+
+\textbf{What you will make.} A small box between a phone and a loudspeaker, with three knobs: bass, middle and treble. Each makes its part of the music up to four times as strong or as weak, and in the middle position it does nothing. You find the parts by hand, calculate the curves with your node solver, check them in \cmd{ngspice}, and find out whether parts that are 5\% off spoil them. If you like, you then build it on a breadboard with a 9~V battery and measure it with a sound card.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=8mm}
+\foreach\y/\n/\t in{0/1/bass,-2.3/2/middle,-4.6/3/treble}{
+\draw(0,\y+0.8)node[anchor=west,inner sep=3pt]{in}to[pR,n=P\n](0,\y-0.8)node[anchor=west,inner sep=3pt]{out};\fill(0,\y+0.8)circle(1.3pt)(0,\y-0.8)circle(1.3pt);
+\node[anchor=east,align=right]at(-0.35,\y){\t\\10~k$\Omega$};}
+\draw(P1.wiper)--(0.5,0)to[R,l=5.6~k$\Omega$](2.1,0)to[R,l=5.6~k$\Omega$](3.9,0)--(4.7,0);\draw(2.1,0)to[C,l=470~nF](2.1,-1.1)node[ground,scale=0.8]{};
+\draw(P2.wiper)--(0.5,-2.3)to[R,l=3.9~k$\Omega$](2.1,-2.3)to[R,l=3.9~k$\Omega$](3.4,-2.3)to[C,l=39~nF](4.7,-2.3);\draw(2.1,-2.3)to[C,l=39~nF](2.1,-3.4)node[ground,scale=0.8]{};
+\draw(P3.wiper)--(0.5,-4.6)to[R,l=12~k$\Omega$](2.4,-4.6)to[C,l=1.5~nF](4.7,-4.6);
+\draw(4.7,0)--(4.7,-4.6);\fill(4.7,-2.3)circle(1.5pt);\fill(2.1,0)circle(1.5pt)(2.1,-2.3)circle(1.5pt);
+\draw(4.7,0)--(4.7,0.9)coordinate(m);\fill(4.7,0)circle(1.5pt);
+\draw(3.2,0.9)node[anchor=east]{in}to[R,l=33~k$\Omega$](m)to[R,l=33~k$\Omega$](7.0,0.9);\fill(m)circle(1.5pt)(3.2,0.9)circle(1.3pt);
+\draw(7.0,-0.8)node[op amp,anchor=out,scale=0.85](A){};
+\draw(A.-)--(A.- -|4.7,0);\fill(A.- -|4.7,0)circle(1.5pt);\draw(A.+)--++(-0.1,0)node[ground,scale=0.8]{};
+\draw(A.out)--(7.0,0.9);\draw(A.out)--(7.35,-0.8)node[anchor=west]{out};\fill(A.out)circle(1.5pt);
+\begin{scope}[xshift=6.2cm,yshift=-5.6cm]
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,xmode=log,grid=major,width=8.6cm,height=5.0cm,xmin=9,xmax=26000,ymin=-13.5,ymax=14.5,xtick={10,100,1000,10000},xticklabels={10,100,{1,000},{10,000}},ytick={-12,-6,0,6,12},xlabel={Hz},ylabel={dB}]
+\addplot[main]coordinates{(10,11.87)(12.59,11.84)(15.85,11.80)(19.96,11.72)(25.13,11.61)(31.63,11.43)(39.83,11.16)(50.14,10.75)(63.13,10.15)(79.48,9.31)(100.1,8.20)(126,6.83)(158.6,5.30)(199.7,3.80)(251.4,2.53)(316.6,1.60)(398.6,1.01)(501.8,0.66)(631.8,0.47)(795.4,0.35)(1001,0.29)(1261,0.24)(1587,0.20)(1999,0.16)(2516,0.12)(3168,0.07)(3989,0.02)(5022,-0.01)(6322,-0.02)(7960,-0.03)(1.002e+04,-0.02)(1.262e+04,-0.02)(1.589e+04,-0.01)(2e+04,-0.01)};\addplot[main]coordinates{(10,-11.87)(12.59,-11.84)(15.85,-11.80)(19.96,-11.72)(25.13,-11.61)(31.63,-11.43)(39.83,-11.16)(50.14,-10.75)(63.13,-10.15)(79.48,-9.31)(100.1,-8.20)(126,-6.83)(158.6,-5.30)(199.7,-3.80)(251.4,-2.53)(316.6,-1.60)(398.6,-1.01)(501.8,-0.66)(631.8,-0.47)(795.4,-0.35)(1001,-0.29)(1261,-0.24)(1587,-0.20)(1999,-0.16)(2516,-0.12)(3168,-0.07)(3989,-0.02)(5022,0.01)(6322,0.02)(7960,0.03)(1.002e+04,0.02)(1.262e+04,0.02)(1.589e+04,0.01)(2e+04,0.01)};
+\addplot[black,line width=1pt]coordinates{(10,-0.00)(12.59,-0.00)(15.85,-0.00)(19.96,-0.01)(25.13,-0.01)(31.63,-0.01)(39.83,-0.00)(50.14,0.02)(63.13,0.08)(79.48,0.23)(100.1,0.60)(126,1.32)(158.6,2.51)(199.7,4.10)(251.4,5.86)(316.6,7.55)(398.6,8.98)(501.8,10.08)(631.8,10.85)(795.4,11.29)(1001,11.43)(1261,11.27)(1587,10.82)(1999,10.03)(2516,8.90)(3168,7.46)(3989,5.81)(5022,4.14)(6322,2.68)(7960,1.59)(1.002e+04,0.90)(1.262e+04,0.50)(1.589e+04,0.28)(2e+04,0.16)};\addplot[black,line width=1pt]coordinates{(10,0.00)(12.59,0.00)(15.85,0.00)(19.96,0.01)(25.13,0.01)(31.63,0.01)(39.83,0.00)(50.14,-0.02)(63.13,-0.08)(79.48,-0.23)(100.1,-0.60)(126,-1.32)(158.6,-2.51)(199.7,-4.10)(251.4,-5.86)(316.6,-7.55)(398.6,-8.98)(501.8,-10.08)(631.8,-10.85)(795.4,-11.29)(1001,-11.43)(1261,-11.27)(1587,-10.82)(1999,-10.03)(2516,-8.90)(3168,-7.46)(3989,-5.81)(5022,-4.14)(6322,-2.68)(7960,-1.59)(1.002e+04,-0.90)(1.262e+04,-0.50)(1.589e+04,-0.28)(2e+04,-0.16)};
+\addplot[black!55,line width=1pt]coordinates{(10,-0.00)(12.59,-0.00)(15.85,-0.00)(19.96,-0.00)(25.13,-0.00)(31.63,-0.00)(39.83,-0.01)(50.14,-0.01)(63.13,-0.01)(79.48,-0.02)(100.1,-0.02)(126,-0.02)(158.6,-0.01)(199.7,0.01)(251.4,0.04)(316.6,0.06)(398.6,0.07)(501.8,0.08)(631.8,0.08)(795.4,0.09)(1001,0.09)(1261,0.11)(1587,0.16)(1999,0.31)(2516,0.64)(3168,1.31)(3989,2.39)(5022,3.84)(6322,5.43)(7960,6.94)(1.002e+04,8.22)(1.262e+04,9.22)(1.589e+04,9.96)(2e+04,10.48)};\addplot[black!55,line width=1pt]coordinates{(10,0.00)(12.59,0.00)(15.85,0.00)(19.96,0.00)(25.13,0.00)(31.63,0.00)(39.83,0.01)(50.14,0.01)(63.13,0.01)(79.48,0.02)(100.1,0.02)(126,0.02)(158.6,0.01)(199.7,-0.01)(251.4,-0.04)(316.6,-0.06)(398.6,-0.07)(501.8,-0.08)(631.8,-0.08)(795.4,-0.09)(1001,-0.09)(1261,-0.11)(1587,-0.16)(1999,-0.31)(2516,-0.64)(3168,-1.31)(3989,-2.39)(5022,-3.84)(6322,-5.43)(7960,-6.94)(1.002e+04,-8.22)(1.262e+04,-9.22)(1.589e+04,-9.96)(2e+04,-10.48)};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption*{The tone control. All points marked ``in'' are joined, and so are all points marked ``out''. Curves: one knob at a time at each end, bass (blue), middle (black), treble (gray), with the others in the middle.}
+\end{figure}
+
+\textbf{Tools.} MATLAB or Octave, \cmd{nodesolve} from Chapter~1, \cmd{ngspice}. For the box: a TLC2274 (four times the op amp of Chapter~2 in one case), the parts of the figure, a breadboard, a 9~V battery, two audio cables. \textbf{Chapters used.} 1 (solver), 2 (op amp, equivalent sources), 4 (impedance, decibels, straight lines). \textbf{Time.} About seven hours, and three more if you build it. \textbf{An honest word.} We have calculated and simulated this circuit, but we haven't built it.
+
+\section*{Step 1: why it works, and a plan by hand}
+
+The minus input stays at 0~V (Chapter~2). So each of the three branches sends its own current to that point, and none of them notices the others. A branch with the voltage $\vc V$ at its left end sends the current $y\vc V$, and
+\begin{center}\small\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}lll@{}}\toprule
+bass, $r$, $C$, $r$ & middle, $r$, $C$, $r$, $C$ & treble, $R$, $C$\\\midrule
+$y=\dfrac1{2r\,(1+j\omega rC/2)}$ & $y=\dfrac{j\omega C}{1+3j\omega rC+(j\omega rC)^2}$ & $y=\dfrac{j\omega C}{1+j\omega RC}$\\[2mm]\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt,series=tone]
+\item All knobs are in the middle. Exchange ``in'' and ``out'' in the drawing. What changes? Conclude that $H=-1$ at every frequency, whatever is in the branches.
+\item Derive $y$ for the bass and the treble. (For the bass, use the equivalent source of the left $r$ and $C$.) Show that the middle branch is strongest at $\omega=\frac1{rC}$, with $y=\frac1{3r}$.
+\item The wiper of one knob is at the end ``in'', and the other two branches are left out. With $R_a=33~\text{k}\Omega$ show that $H=-(1+R_ay)$. What is $H$ with the wiper at ``out''?
+\item Each knob should reach 12~dB, a factor of 4. Which $r$, $r$ and $R$ do you need? Choose the nearest usual values.
+\item For the bass and the treble write $1+R_ay$ as a product of standard factors. The bass should be back near 0~dB at about 500~Hz, the middle should peak at 1~kHz, and the treble should start at about 2.4~kHz. Find the three capacitors and sketch the lines.
+\end{enumerate}
+The values in the figure are ours. Take them or your own.
+
+\section*{Step 2: the curves from your solver}
+
+Number the nodes. The input is a source of 1~V at node 1, and a knob in the position $x$ (from 0 to 1, with 1 at ``in'') is two resistors, $(1-x)P$ from ``in'' to the wiper and $xP$ from there to ``out''. The solver can't divide by 0, so use at least $0.1~\Omega$. Write \cmd{parts = tone(x, k)}, where \cmd{x} holds the three positions. \cmd{k} holds one factor for each of the 14 parts, normally all 1. Write \cmd{H = gain(parts, out, f)}, which calls \cmd{nodesolve} once for each frequency. Test both:
+\begin{enumerate}[resume*=tone]
+\item With all knobs in the middle the gain must be 0~dB everywhere, up to rounding.
+\item Exchange \cmd{x} and \cmd{1 - x}. The curve in dB must turn upside down. Why?
+\item Print the gain in dB at 100~Hz, 300~Hz, 1, 3 and 10~kHz for three settings (bass, middle, treble): \mbox{1: $(1,\frac12,\frac12)$}, \mbox{2: $(1,0,1)$}, \mbox{3: $(\frac14,\frac34,\frac12)$}. The bass knob alone gives 11.9~dB, as planned, but the middle knob only 11.4 and not 11.6. Who takes the rest?
+\end{enumerate}
+
+\section*{Step 3: a second opinion}
+
+Now let \cmd{ngspice} calculate the same circuit. Typing netlists by hand invites mistakes, so write a function that turns your parts list into one. In \cmd{ngspice} the first letter of a name decides what the part is, so give a potentiometer \cmd{P1a} the name \cmd{R\_P1a}. For the op amp, first use a source with the gain $10^9$, \cmd{E\_A1 3 0 0 2 1e9}. Then use this model of a real one. Its gain falls to 1 at 2.2~MHz, and we let its output stop 4~V above or below the ground, since the battery has $\pm4.5$~V when it is new:
+
+\begin{minipage}{\textwidth}\labcode[language={}]{project/opamp.lib}\end{minipage}
+\begin{enumerate}[resume*=tone]
+\item How far are the solver and \cmd{ngspice} apart with the ideal op amp, and how far with the real one, between 100~Hz and 10~kHz? In which setting is the gap largest, and why there?
+\item All knobs are turned up. Which amplitude may the phone send before the output hits 4~V?
+\end{enumerate}
+
+\section*{Step 4: parts that aren't exact}
+
+A resistor marked 5\% may be anywhere within 5\% of its value. Our file \cmd{parts5.txt} has ten rows with 14 factors between 0.95 and 1.05, ten sets of parts from a drawer, so to say. (A computer drew them, and they are the same for everyone.) The columns are $R_a$ and the 33~k$\Omega$ of the feedback, the three knobs, then $r$, $C$, $r$ of the bass, $r$, $C$, $r$, $C$ of the middle and $R$, $C$ of the treble.
+\begin{enumerate}[resume*=tone]
+\item For each of the three settings and each row find the largest gap to the exact curve from 100~Hz to 10~kHz.
+\item Raise one part at a time by 1\%. Which part matters most? Then build the worst set: at the frequency where the sum of all these effects is largest, let each part be 5\% off in the direction that hurts. Try it once upward and once downward. How large is the gap now?
+\item Cheap potentiometers are often 20\% off. How much does that matter?
+\end{enumerate}
+
+\textbf{Done when} at all three settings every one of the ten sets, or your box, stays within 1.5~dB of the calculated curve from 100~Hz to 10~kHz.
+
+\section*{Step 5: on the breadboard (if you like)}
+
+The battery has only two poles, but the signal needs a middle to swing around. Two equal resistors give half the voltage, a follower makes it strong, and this point is the \emph{ground} of the first figure. Music goes in through a capacitor and a second follower. A third op amp of the TLC2274 is the tone stage. One pair of wires from the battery feeds all four.
+
+\begin{center}
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=7.5mm}
+\draw(0,0)to[battery1,l=9~V,invert](0,2.7)--(1.5,2.7)to[R,l=10~k$\Omega$](1.5,1.35)to[R,l_=10~k$\Omega$](1.5,0)--(0,0);
+\draw(1.5,1.35)--(2.6,1.35)to[C,l=100~\textmu F](2.6,0)--(1.5,0);
+\draw(5.1,1.62)node[op amp,anchor=out,scale=0.75,yscale=-1](B){};\draw(2.6,1.35)|-(B.+);
+\draw(B.-)--++(0,-0.4)-|(B.out);\draw(B.out)--(5.5,1.62)node[ground,scale=0.8]{};
+\foreach\p in{(1.5,1.35),(2.6,1.35),(1.5,0)}\fill\p circle(1.5pt);\fill(B.out)circle(1.5pt);
+\begin{scope}[xshift=7.8cm,yshift=1.35cm]
+\draw(0,0.54)node[ocirc]{}node[anchor=east,inner sep=3pt]{phone}to[C,l=1~\textmu F](1.7,0.54)to[R,l=100~k$\Omega$](1.7,-0.9)node[ground,scale=0.8]{};
+\draw(4.0,0.54)node[op amp,anchor=+,scale=0.75,yscale=-1](D){};\draw(1.7,0.54)--(D.+);
+\draw(D.-)--++(0,-0.4)-|(D.out);\draw(D.out)--++(0.4,0)node[anchor=west]{in};\fill(D.out)circle(1.5pt)(1.7,0.54)circle(1.5pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Build in this order, with nothing connected to it: (1)~battery and ground, with the plus side of the 100~\textmu F toward the two resistors. Measure $\pm4.5$~V against ground. (2)~The input follower. (3)~The tone stage. Its output must be within about 30~mV of ground. (4)~From there 10~\textmu F, plus side toward the op amp, to the output, and $10~\text{k}\Omega$ from the output to the minus pole.
+
+The shields of both audio cables go to the minus pole of the battery. Never use a mains adapter here. Join the output to a loudspeaker with its own amplifier. The chip gives only about 2~mA, too little for headphones. \textbf{Take care of your ears.} Turn phone and loudspeaker to their lowest volume before you switch on, and if you listen with headphones at the loudspeaker's own amplifier, keep them off your ears until you have heard the first tone. A wrong wire can make a very loud noise.
+
+\section*{Step 6: measure and report}
+
+\cmd{tones('tones.wav')} writes a start tone and 24 tones from 60~Hz to 12~kHz. Play the file through the box into the line input of a sound card and record it as \cmd{knobs.wav}. Record it again without the box as \cmd{direct.wav}. \cmd{levels} finds the strength of each tone, and \cmd{compare} subtracts the two and lays the result over your curve. If you have no box, run \cmd{makerec} first. It calculates two such recordings, with the sixth set of parts, noise, hum and a sound card that isn't perfect.
+
+Write one or two pages with your figures, the numbers of Steps 2 to 4, and answers to these questions.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Why are two recordings needed, and why may \cmd{compare} shift all measured points up or down together?
+\item The solver, the formulas of Step~1 and \cmd{ngspice} agree. What does that prove, and which mistake could all three share?
+\item You want parts with 1\% for only two places. Which two, and what do you gain?
+\end{enumerate}
+
+\section*{Going further: a lamp that warns}
+
+The fourth op amp is still free. Make it a comparator that lights an LED when the output is about 3.3~V above ground, shortly before the music clips at 4~V. A divider of $10~\text{k}\Omega$ (from the plus pole) and $68~\text{k}\Omega$ (to the minus pole) gives the threshold. Which input gets it? Choose the resistor for 2~mA in the LED, which holds about 2~V. A loud peak may last only a tenth of a millisecond, and nobody would see it. Use a diode, a capacitor and a resistor to keep the lamp on for about 0.1~s (Chapter~3). Why does the threshold still fit when the battery is down to 7.5~V?
+
+Our files are in the folder \cmd{project}. Look at them when yours work.
+\endgroup

@@ -1,0 +1,414 @@
+\chapter{Equivalent Circuits and Operational Amplifiers}
+
+\begin{opening}
+How can you listen to a sensor so weak that any wire you attach would silence it?
+\end{opening}
+
+\bigpicture
+
+The glass electrode of a pH meter gives 59~mV for each pH unit away from pH~7, but through 10 to 1{,}000~M$\Omega$ of glass. Take one with 250~M$\Omega$ in a lemon drink (pH~4), where it makes 177~mV. A usual voltmeter has 10~M$\Omega$. It leaves only 7~mV of this (Figure~\ref{fig:p52ph}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\ctikzset{bipoles/length=8mm,label/align=straight}
+\draw(0,1.8)to[V,l_=177~mV](0,0);\draw(0,1.8)to[R,l=250~M$\Omega$](2.6,1.8)to[rmeter,t=V](2.6,0)--(0,0);
+\node[anchor=west]at(2.95,1.1){7~mV};\node[anchor=west,font=\footnotesize]at(2.95,0.65){(10~M$\Omega$)};
+\draw[helper](-1.75,-0.25)rectangle(2.15,2.45);\node[anchor=south,font=\footnotesize]at(0.1,2.45){electrode};
+\begin{scope}[xshift=7.0cm]
+\draw(0,1.8)to[V,l_=177~mV](0,0);\draw(0,1.8)to[R,l=250~M$\Omega$](2.3,1.8);
+\draw(2.3,1.8)node[op amp,yscale=-1,scale=1.1,anchor=+](A){};\draw(A.-)--++(0,-0.5)-|(A.out);
+\draw(A.out)-|(5.0,1.35)to[rmeter,t=V](5.0,0)--(0,0);\fill(A.out)circle(1.6pt);\node[anchor=west]at(5.3,0.68){177~mV};
+\end{scope}
+\end{tikzpicture}
+\caption{The same sensor read directly, and through an amplifier that takes no current.}\label{fig:p52ph}
+\end{figure}
+
+Two ideas solve this. First, any box with two terminals that holds only linear parts, however many, acts like \emph{one} source with \emph{one} resistance. So you know at once what a load does to it. Second, an operational amplifier with its output led back to its input takes practically no current, and it holds its output where you want it. So a source that can give hardly any current gets an output that drives a cable.
+
+\enlargethispage{\baselineskip}
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{One source at a time}
+
+\keyidea{In a linear network every voltage and current is a sum with one term for each source. So you may switch on one source at a time and add the answers.}
+
+The equations of Chapter~1 form one linear system $Kx=s$, and the independent sources stand only on its right side, each to the first power.
+
+\begin{theorem}{Superposition}\label{thm:p52super}\index{superposition!in circuits}
+Let a linear network with the independent sources $s_1,\dots,s_m$ have exactly one solution. Then every voltage and every current in it is $x=c_1s_1+c_2s_2+\dots+c_ms_m$, with constants $c_k$ that depend on the other parts only. $c_ks_k$ is the answer with all other sources set to 0: a voltage source becomes a short circuit, a current source an open one. Controlled sources stay.
+\end{theorem}
+\begin{proof}[Proof]
+One solution means that $K^{-1}$ exists, so $x=K^{-1}s$. Each entry of $x$ is a sum with one term per source.
+\end{proof}
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+\textbf{From $\pm5$~V to 0 to 3~V.}\index{level shifter} A sensor gives $v_s$ between $-5$ and $5$~V, but a processor may only see 0 to 3~V. Three resistors do it, with help from the 5~V supply. With $v_s$ alone, the lower two are in parallel, $10\parallel7.5=4.29$~k$\Omega$, and the divider gives $\frac{4.29}{14.29}v_s=0.30\,v_s$. The supply alone gives by symmetry $0.30\cdot5=1.5$~V. Together $v=1.5\text{ V}+0.30\,v_s$, which runs from 0 to 3.0~V.
+\end{minipage}\hfill\begin{minipage}[c]{52mm}\centering\captionsetup{width=50mm}
+\begin{tikzpicture}[fig,font=\footnotesize]
+\ctikzset{bipoles/length=7mm,label/align=straight}
+\draw(0,1.0)to[R,l=10~k$\Omega$,o-](1.8,1.0)to[short,-o](3.0,1.0);\node[anchor=east]at(-0.05,1.0){$v_s$};\node[anchor=west]at(3.05,1.0){$v$};
+\draw(1.8,2.1)to[R,l=10~k$\Omega$,o-](1.8,1.0)to[R,l=7.5~k$\Omega$](1.8,-0.1)node[ground]{};\node[anchor=south]at(1.8,2.13){5~V};\fill(1.8,1.0)circle(1.6pt);
+\end{tikzpicture}
+\captionof{figure}{Shift and shrink.}\label{fig:p52shift}
+\end{minipage}\vspace{1mm}
+
+\begin{mistake}
+Adding powers in the same way. $R(i_1+i_2)^2$ isn't $Ri_1^2+Ri_2^2$. Add the currents first, then calculate the power.
+\end{mistake}
+
+\quickq{A bus wire is fed by two transmitters. With the first alone you measure 0.8~V at the far end, with the second alone $-0.3$~V, and 1.0~V with both. Is the network linear?}
+
+\section{The black box theorem}
+
+\keyidea{Seen from two terminals, every linear network is one voltage source in series with one resistor. Or one current source with the same resistor beside it.}
+
+\begin{theorem}{Thévenin and Norton}\label{thm:p52thev}\index{Thevenin's theorem@Thévenin's theorem}\index{Norton's theorem}\index{source conversion}
+Let a linear network with two terminals have exactly one solution for every current $i$ drawn from it. Then the voltage between the terminals is
+\[v=V_{th}-R_{th}\,i.\]
+$V_{th}$ is the open-circuit voltage. $R_{th}$ is the resistance between the terminals with all independent sources set to 0. If $R_{th}\ne0$, the current source $I_n=V_{th}/R_{th}$ in parallel with $R_{th}$ acts the same way. $I_n$ is the current that flows through a short circuit.
+\end{theorem}
+\begin{proof}[Proof]
+Let a current source draw $i$. By superposition $v$ is a constant from the sources inside plus a constant times $i$. For $i=0$ only the first is left, and it is $V_{th}$. With the inner sources at 0 the network obeys $v=-ci$, so it is a resistor $c=R_{th}$. For the second form write $i=I_n-\frac v{R_{th}}$ and read it as a current law. Whatever hangs on the terminals, it only sees how $v$ depends on $i$.
+\end{proof}
+
+The load may be a lamp or a diode. Only the box has to be linear. The equivalent is right only for the outside: an unused voltage divider gets warm, its equivalent doesn't.
+
+\textbf{A number becomes a voltage.}\index{digital-to-analog converter} A divider of two equal resistors $2R$ between $V$ and $V'$ is the source $\frac{V+V'}2$ with $R_{th}=R$. The ladder in Figure~\ref{fig:p52dac} repeats this. A switch puts each lower end to 5~V (digit 1) or to 0. Replace it by its equivalent step by step from the left, a voltage and a resistance each time:
+\begin{center}\footnotesize
+$\underbrace{0,\ 2R}_{\text{end}}\ \&\ \underbrace{b_0,\ 2R}_{\text{leg}}\ \to\ \tfrac{b_0}2,\ R\ \ \xrightarrow{+R}\ \ \tfrac{b_0}2,\ 2R\ \ \xrightarrow{\text{leg }b_1}\ \ \tfrac{b_0}4+\tfrac{b_1}2,\ R\ \ \xrightarrow{+R,\ \text{leg }b_2}\ \ \tfrac{b_0}8+\tfrac{b_1}4+\tfrac{b_2}2,\ R$
+\end{center}
+(voltages in units of 5~V). The number $b_2b_1b_0=101$ gives $5\cdot\frac58=3.125$~V, and the output resistance is $R$ for \emph{every} number.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,font=\footnotesize]
+\ctikzset{bipoles/length=8mm,label/align=straight}
+\draw(0,0)node[ground]{}to[R,l=$2R$](0,1.4)--(1.6,1.4)to[R,l=$R$](4.1,1.4)to[R,l=$R$](6.6,1.4)to[short,-o](8.0,1.4);\node[anchor=west]at(8.05,1.4){$v$};
+\foreach\x/\n in{1.6/0,4.1/1,6.6/2}{\draw(\x,1.4)to[R,l=$2R$,-o](\x,0.0);\fill(\x,1.4)circle(1.6pt);\node[anchor=north]at(\x,-0.05){$b_\n$};}
+\end{tikzpicture}
+\caption{A ladder that turns three binary digits into a voltage. Each $b_k$ is switched to 0 or 5~V.}\label{fig:p52dac}
+\end{figure}
+
+\quickq{Find the equivalent of 9~V with a divider of 1.0 and 1.5~k$\Omega$, seen across the 1.5~k$\Omega$. Which voltage does a load of 600~$\Omega$ get?}
+
+\section{Finding the two numbers}
+
+\keyidea{Two of the three values $V_{th}$, $R_{th}$, $I_n$ are enough. If there are controlled sources, push a test current through the terminals.}
+
+\begin{method}{Ways to $R_{th}$}\label{met:p52rth}
+\begin{parts}
+\item Only independent sources: set them to 0 and combine the resistors.
+\item If $I_n$ exists and isn't 0: $R_{th}=V_{th}/I_n$, open-circuit voltage over short-circuit current.
+\item Always: set the independent sources to 0, let a test current $i_t$ enter and find the voltage $v_t$, or apply $v_t$ and find $i_t$. $R_{th}=v_t/i_t$.
+\end{parts}
+\end{method}
+
+\textbf{A transistor lowers a resistance.} In Figure~\ref{fig:p51follow} of Chapter~1, what does a load see at node~2? Set $v_s=0$ and apply 1~V there. Node~1 gets $\frac{1}{3.5}=0.286$~V. So 0.286~mA flow to the left, 1~mA through the 1~k$\Omega$, and the controlled source takes in $40\,(1-0.286)=28.6$~mA. Together 29.9~mA, and $R_{th}=33~\Omega$. The source $v_s$ had 1~k$\Omega$. Behind this circuit it can feed a load that is 30 times smaller.
+
+A controlled source can even make $R_{th}$ \emph{negative}.\index{negative resistance} A resistor $R$ with a source that pushes $gv$ into its upper end takes in $i_t=(\frac1R-g)\,v_t$. For $g>\frac1R$ the voltage rises when you draw current. With a capacitor at the terminals such a circuit runs away (Chapter~3).
+
+\textbf{By measurement.} Two loads are enough. Say a box shows 6.0~V open and 4.0~V with 1.0~k$\Omega$. Then 4.0~mA cost 2.0~V, so $R_{th}=500~\Omega$. (Don't measure $I_n$ with a wire. Many sources don't survive it.) With more loads, plot $v$ against $i$. The points must lie on a line, and the line gives $V_{th}$ and $R_{th}$ with their errors. The lab does this.
+
+\quickq{What is $R_{th}$ of the level shifter in Figure~\ref{fig:p52shift}, seen from the processor, if the sensor itself has no resistance?}
+
+\section{The most power}
+
+\keyidea{A source gives the most power to a load that equals its own resistance. Half of the power is then lost inside.}
+
+A load $R$ on the source $V_{th},R_{th}$ takes in
+\begin{equation}\label{eq:p52pow}
+P=\frac{V_{th}^2R}{(R_{th}+R)^2},\qquad\frac{dP}{dR}=V_{th}^2\,\frac{R_{th}-R}{(R_{th}+R)^3}.
+\end{equation}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+So the maximum is at $R=R_{th}$, and there\index{maximum power}
+\[P_{\max}=\frac{V_{th}^2}{4R_{th}}\]
+at an efficiency of $\frac{R}{R+R_{th}}=50\%$. The box above can give at most $\frac{36}{4\cdot500}=18$~mW. The peak is flat: a load that is wrong by the factor 2 still gets 89\%.
+
+Match when the signal is weak and its power counts, as at an antenna. Don't match a battery. A car battery would give $\frac{12.6^2}{4\cdot0.02}\approx2$~kW to a load of 0.02~$\Omega$, and the other 2~kW would heat the battery itself. The pH electrode can give at most $3\cdot10^{-11}$~W. So don't take power from it at all.
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering\captionsetup{width=60mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=6.3cm,height=4.3cm,xmin=0,xmax=5.6,ymin=0,ymax=1.14,xtick={1,2,3,4,5},ytick={0.5,1},xlabel={},ylabel={},samples=120]
+\addplot[main,domain=0:5.2]{4*x/(1+x)^2};\addplot[black,line width=0.9pt,domain=0:5.2]{x/(1+x)};
+\node[font=\scriptsize,mbblue,anchor=south west,fill=white,inner sep=1pt]at(axis cs:1.5,0.97){$P/P_{\max}$};\node[font=\scriptsize,anchor=north,fill=white,inner sep=1pt]at(axis cs:2.5,0.47){efficiency};\draw[black!50,line width=0.4pt](axis cs:2.4,0.48)--(axis cs:2.1,0.66);
+\node[font=\small,anchor=north west]at(axis cs:3.2,0.24){$R/R_{th}$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Power and efficiency.}\label{fig:p52pow}
+\end{minipage}\vspace{1mm}
+
+\quickq{Two loudspeakers of 8~$\Omega$ are at hand, and the amplifier behaves like 10~V behind 4~$\Omega$. Do you connect them in series, in parallel, or only one?}
+
+\section{A huge gain, tamed}
+
+\keyidea{Lead a share $\beta$ of the output back to the minus input. Then the gain is $1/\beta$, set by two resistors, and the huge gain $A$ of the amplifier hardly matters.}
+
+An \term{operational amplifier} (op amp) is a chip with two inputs and one output,
+\begin{equation}\label{eq:p52op}
+v_{out}=A\,(v_+-v_-),\qquad A\approx100{,}000,
+\end{equation}
+a controlled source. Its inputs take next to no current, 1~pA in types with field-effect transistors, and its energy comes from a supply that drawings leave out. The output can't leave the range of this supply. With $\pm4.5$~V, a difference of 45~\textmu V is already too much, so the bare amplifier is only good for saying which input is higher. It becomes useful with \term{negative feedback} (Figure~\ref{fig:p52fb}).\vspace{1mm}
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+\begin{theorem}{Negative feedback}\label{thm:p52fb}\index{feedback!negative}\index{loop gain}
+Let $v_-=\beta v_{out}$ with $0<\beta\le1$. Then
+\[\frac{v_{out}}{v_+}=\frac A{1+A\beta}=\frac1\beta\cdot\frac1{1+\frac1{A\beta}}.\]
+If $A\beta\gg1$, the gain misses $\frac1\beta$ only by the share $\frac1{A\beta}$, and the inputs differ only by $v_{out}/A$. A resistance $R_o$ in series with the output acts like $\frac{R_o}{1+A\beta}$.
+\end{theorem}
+\end{minipage}\hfill\begin{minipage}[c]{52mm}\centering\captionsetup{width=50mm}
+\begin{tikzpicture}[fig,font=\footnotesize]
+\ctikzset{bipoles/length=7mm,label/align=straight}
+\draw(0,0)node[op amp,yscale=-1,scale=1.25](A){};\draw(A.+)to[short,-o]++(-0.5,0)node[anchor=east]{$v_+$};
+\draw(A.out)to[short,-o]++(0.7,0)node[anchor=west,inner sep=2pt]{$v_{out}$};
+\coordinate(m)at(A.-);\draw(A.out)--++(0,-1.05)coordinate(p);\draw(p)to[R,l_=$R_2$](m|-p)coordinate(q);
+\draw(q)--(A.-);\draw(q)to[R,l=$R_1$]++(0,-1.1)node[ground]{};\fill(A.out)circle(1.6pt)(q)circle(1.6pt);
+\end{tikzpicture}
+\captionof{figure}{$\beta=\frac{R_1}{R_1+R_2}$ comes back.}\label{fig:p52fb}
+\end{minipage}
+\begin{proof}[Proof]
+$v_{out}=A(v_+-\beta v_{out})$, so $(1+A\beta)\,v_{out}=Av_+$. With $R_o$ and an output current $i$ it is $v_{out}=A(v_+-\beta v_{out})-R_oi$, so $v_{out}$ falls by $\frac{R_o}{1+A\beta}\,i$.
+\end{proof}
+
+For a gain of 100 with $A=100{,}000$ the \term{loop gain} $A\beta$ is 1{,}000, and the gain misses 100 by 0.1\%. If $A$ falls to one half because the chip gets hot, that becomes 0.2\%. So the resistors set the gain, and you can buy these with errors of 1\%, 0.1\% or less. For calculations two short rules are enough:
+
+\begin{method}{The ideal op amp}\label{met:p52ideal}\index{operational amplifier!short rules}
+With negative feedback, $A\beta\gg1$ and an output inside its range:
+\begin{parts}
+\item no current flows into the inputs, $\qquad$ (b) $\ v_+=v_-$.
+\end{parts}
+Write the current law at $v_-$, never at the output, whose current you don't know.
+\end{method}
+
+\quickq{$A$ is $10^5$, $R_1=1$~k$\Omega$, $R_2=9$~k$\Omega$, $R_o=140~\Omega$. Find the gain, its error and the output resistance.}
+
+\section{Three stages}
+
+\keyidea{A follower copies a voltage and can deliver current. The noninverting stage has the gain $1+R_2/R_1$, the inverting one $-R_2/R_1$.}
+
+Figure~\ref{fig:p52stages} shows them. \textbf{(a)} The whole output comes back, $\beta=1$, so $v_{out}=v_{in}$. This \term{follower} (or \term{buffer}) answers the opening question. A chip that takes 1~pA costs $250\text{ M}\Omega\cdot1\text{ pA}=0.25$~mV at the electrode, or 0.004~pH units, and its output drives any meter. \textbf{(b)} is Figure~\ref{fig:p52fb} once more, $\frac1\beta=1+\frac{R_2}{R_1}$. It also takes no current from its source.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,font=\footnotesize]
+\ctikzset{bipoles/length=7mm,label/align=straight}
+\draw(0,0)node[op amp,yscale=-1,scale=1.25](A){};\draw(A.+)to[short,-o]++(-0.25,0)node[anchor=east,inner sep=2pt]{$v_{in}$};
+\draw(A.-)--++(0,-0.6)-|(A.out);\draw(A.out)to[short,*-o]++(0.4,0)node[anchor=west,inner sep=2pt]{$v_{out}$};
+\node at(0,-2.0){\small(a) follower};
+\begin{scope}[xshift=4.9cm]
+\draw(0,0)node[op amp,yscale=-1,scale=1.25](B){};\coordinate(Bm)at(B.-);\draw(B.+)to[short,-o]++(-0.25,0)node[anchor=east,inner sep=2pt]{$v_{in}$};
+\draw(B.out)to[short,*-o]++(0.4,0)node[anchor=west,inner sep=2pt]{$v_{out}$};
+\draw(B.out)--++(0,-0.95)coordinate(p);\draw(p)to[R,l=$R_2$](Bm|-p)coordinate(q);\draw(q)--(B.-);\draw(q)to[R,l_=$R_1$]++(-1.3,0)node[ground]{};\fill(q)circle(1.6pt);
+\node at(0,-2.0){\small(b) noninverting};
+\end{scope}
+\begin{scope}[xshift=10.4cm]
+\draw(0,0)node[op amp,scale=1.25](C){};\coordinate(Cm)at(C.-);\draw(C.+)--++(0,-0.3)node[ground]{};
+\draw(C.out)to[short,*-o]++(0.4,0)node[anchor=west,inner sep=2pt]{$v_{out}$};
+\draw(C.-)to[R,l_=$R_1$,-o]++(-1.5,0)node[anchor=east,inner sep=2pt]{$v_{in}$};
+\draw(C.out)--++(0,1.2)coordinate(p);\draw(p)to[R,l_=$R_2$](Cm|-p)--(C.-);\fill(C.-)circle(1.6pt);
+\node at(0,-2.0){\small(c) inverting};
+\end{scope}
+\end{tikzpicture}
+\caption{The three basic stages.}\label{fig:p52stages}
+\end{figure}
+
+\textbf{(c)} The plus input is at 0, so the feedback holds the minus input at 0 as well. It is a \term{virtual ground}: at 0~V, though no current can leave there. The current law at this node is
+\[\frac{v_{in}-0}{R_1}+\frac{v_{out}-0}{R_2}=0,\qquad\text{so}\qquad v_{out}=-\frac{R_2}{R_1}\,v_{in}.\]
+Now the source must deliver $\frac{v_{in}}{R_1}$, so this stage has the input resistance $R_1$.
+
+\textbf{One battery.}\index{virtual ground!of a single supply} All this needs plus \emph{and} minus. With one 9~V battery, divide it by two equal resistors and copy the middle with a follower. Call this point 0, and the battery's poles are at $+4.5$ and $-4.5$~V.
+
+\projectstep{The tone control is an inverting stage around such a middle. Without the follower, the current of the stage would shift it.}
+
+\quickq{Design an inverting stage with the gain $-20$ and an input resistance of 10~k$\Omega$. Which output does 0.3~V give on $\pm4.5$~V?}
+
+\section{Sums, differences and integrals}
+
+\keyidea{At a virtual ground currents add, so op amps can calculate. A capacitor instead of $R_2$ makes an integral.}
+
+The inverting stage takes whatever current arrives at its virtual ground and sends it on through $R_2$. That may be the sum of several currents, and the way on may be a capacitor.
+
+\begin{property}{Op amps that calculate}\label{prop:p52calc}\index{summing amplifier}\index{difference amplifier}\index{integrator}
+\begin{parts}
+\item Sum: with inputs $v_a$, $v_b$ through $R_a$, $R_b$ to the minus input, $v_{out}=-R_2\bigl(\frac{v_a}{R_a}+\frac{v_b}{R_b}\bigr)$.
+\item Difference (Figure~\ref{fig:p52diff}): $v_{out}=\frac{R_2}{R_1}(v_b-v_a)$ if $\frac{R_4}{R_3}=\frac{R_2}{R_1}$.
+\item Integral: with $C$ in place of $R_2$ in the inverting stage, $v_{out}=v_{out}(0)-\frac1{R_1C}\int_0^tv_{in}\,dt$.
+\end{parts}
+\end{property}
+\begin{proof}[Proof]
+(a) and (c) are the current law at the virtual ground. In (c) the capacitor's current is $C\frac{d}{dt}(v_{out}-0)$ (Volume~P4), so $\frac{v_{in}}{R_1}+C\frac{dv_{out}}{dt}=0$. (b) Superposition: with $v_b=0$ it is an inverting stage, and with $v_a=0$ a noninverting one behind a divider. So
+\begin{equation}\label{eq:p52diff}
+v_{out}=-\frac{R_2}{R_1}\,v_a+\Bigl(1+\frac{R_2}{R_1}\Bigr)\frac{R_4}{R_3+R_4}\,v_b,
+\end{equation}
+and if the ratios are equal, the second factor is $\frac{R_2}{R_1}$.
+\end{proof}
+
+\begin{minipage}[c]{96mm}\setlength{\parskip}{0.6em}
+\textbf{Why exact resistors cost money.} A small resistor of 10~m$\Omega$ in the 12~V line of a motor shows its current of 5~A as 50~mV, between two points that are both near 12~V. A difference stage with $R_1=\dots=R_4$ takes away the 12~V. But let each resistor be off by 1\%, in the worst directions. Then by (\ref{eq:p52diff}) a voltage that is \emph{common} to both inputs passes with the gain $4\cdot\frac{0.01}2=0.02$ (Problem~14), and $0.02\cdot12\text{ V}=0.24$~V is five times the signal. The ratio of both gains, here 50, is the \term{common-mode rejection}. Chips with trimmed resistors reach $10{,}000$ and more.
+
+An integrator adds up every small error, too. An input that is off by 1~mV moves the output by 10~mV each second if $R_1C=0.1$~s. So real ones get a switch across $C$ that sets the output back to 0.
+\end{minipage}\hfill\begin{minipage}[c]{56mm}\centering\captionsetup{width=54mm}
+\begin{tikzpicture}[fig,font=\footnotesize]
+\ctikzset{bipoles/length=7mm,label/align=straight}
+\draw(0,0)node[op amp,scale=1.25](C){};\coordinate(Cm)at(C.-);
+\draw(C.out)to[short,*-o]++(0.3,0)node[anchor=west,inner sep=2pt]{$v_{out}$};
+\draw(C.-)to[R,l_=$R_1$,-o]++(-1.5,0)node[anchor=east,inner sep=2pt]{$v_a$};\draw(C.+)to[R,l_=$R_3$,-o]++(-1.5,0)node[anchor=east,inner sep=2pt]{$v_b$};
+\draw(C.+)to[R,l=$R_4$]++(0,-1.4)node[ground]{};\fill(C.+)circle(1.6pt);
+\draw(C.out)--++(0,1.2)coordinate(p);\draw(p)to[R,l_=$R_2$](Cm|-p)--(C.-);\fill(C.-)circle(1.6pt);
+\end{tikzpicture}
+\captionof{figure}{A difference stage.}\label{fig:p52diff}
+\end{minipage}\vspace{1mm}
+
+\quickq{The three currents of the ladder in Figure~\ref{fig:p51ladder} go to a virtual ground when their digit is 1. With $R_2=10$~k$\Omega$, what is the output for 101?}
+
+\section{Limits, and feedback to the wrong input}
+
+\keyidea{The output stops at the supply, and the gain falls for fast signals. Lead the output back to the plus input, and it jumps between its two limits, which makes a clean switch.}
+
+A real op amp has numbers for its faults. For the TLC2272, a type that runs on a 9~V battery, the maker gives these typical values at 5~V:\index{offset voltage}\index{saturation}\index{gain-bandwidth product}
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}L{42mm}L{27mm}L{76mm}@{}}\toprule
+gain $A$ (10~k$\Omega$ load) & 35{,}000 & error $\frac1{A\beta}$\\
+offset & 0.3~mV & an extra voltage at the input; the output shows it times $\frac1\beta$\\
+input current & 1~pA & times the resistance of the source\\
+highest output & 4.65~V at 1~mA & it drives milliamperes, not motors\\
+gain $\times$ bandwidth & 2.2~MHz & a gain of 100 works up to about 22~kHz\\\bottomrule
+\end{tabular}
+\end{center}
+The last line says that $A$ falls like one over the frequency. Volume~P9, Chapter~3 explains why, and why feedback can make an amplifier oscillate. For now stay well below the limit.
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+\textbf{Positive feedback.}\index{feedback!positive} In Figure~\ref{fig:p52schmitt} the share $\beta=\frac{R_1}{R_1+R_2}$ comes back to the \emph{plus} input. Now a small rise of the output pushes it up further, until it hits its limit $V$. The short rules don't hold. The output stays at $+V$ as long as $v_{in}<\beta V$. When $v_{in}$ passes $\beta V$ the output jumps to $-V$, and it comes back only when $v_{in}$ falls below $-\beta V$. This is a \term{comparator} with \term{hysteresis} (a Schmitt trigger).
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering\captionsetup{width=62mm}
+\begin{tikzpicture}[fig,font=\footnotesize]
+\ctikzset{bipoles/length=7mm,label/align=straight}
+\draw(0,0)node[op amp,scale=1.1](C){};\coordinate(Cm)at(C.+);\draw(C.-)to[short,-o]++(-0.2,0)node[anchor=east,inner sep=1pt]{$v_{in}$};
+\draw(C.out)to[short,*-]++(0.25,0)node[anchor=west,inner sep=1pt]{$v_{out}$};
+\draw(C.out)--++(0,-0.95)coordinate(p);\draw(p)to[R,l_=$R_2$](Cm|-p)coordinate(q);\draw(q)--(C.+);\draw(q)to[R,l_=$R_1$]++(0,-1.0)node[ground]{};\fill(q)circle(1.6pt);
+\begin{scope}[xshift=3.3cm,yshift=-0.6cm]
+\draw[axisline](-1.15,0)--(1.3,0)node[anchor=south,inner sep=3pt]{$v_{in}$};\draw[axisline](0,-1.15)--(0,1.3)node[anchor=south,inner sep=1pt]{$v_{out}$};
+\draw[main,-{Latex[length=1.6mm]}](-1.05,0.85)--(0.2,0.85);\draw[main](0.2,0.85)--(0.55,0.85)--(0.55,-0.85);\draw[main,-{Latex[length=1.6mm]}](0.55,0.85)--(0.55,-0.62);\draw[main,-{Latex[length=1.6mm]}](1.05,-0.85)--(-0.25,-0.85);\draw[main](-0.2,-0.85)--(-0.55,-0.85)--(-0.55,0.85);\draw[main,-{Latex[length=1.6mm]}](-0.55,-0.85)--(-0.55,0.5);
+\node[anchor=north west,inner sep=2pt]at(0.57,0){$\beta V$};\node[anchor=south east,inner sep=1.5pt]at(-0.55,0){$-\beta V$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Two thresholds.}\label{fig:p52schmitt}
+\end{minipage}\vspace{1mm}
+
+The gap $2\beta V$ makes the switch clean. With $V=4.5$~V, $R_1=10$~k$\Omega$ and $R_2=100$~k$\Omega$ the thresholds are $\pm0.41$~V. A slow signal with noise of 0.3~V from top to bottom then switches it once. Without $R_2$ the output would jump each time the noise crosses 0. The comparator of a thermostat or of a light sensor works in this way.
+
+\quickq{Exchange the two inputs of the follower by mistake. What does the output do?}
+
+\lab{A box, seen from outside}{none}
+
+A box with two terminals gets six different loads, and a meter reads the voltage on each. (The readings in \cmd{ch02\_box.txt} are made up. The box holds a 9~V battery and three resistors.) The script finds the source inside from two loads, tests it with the others, and then uses all six with \cmd{fitsource} from the box below. Its last part solves an amplifier for a gain of ten with a finite $A$ and an assumed $R_o=140~\Omega$, without load and with 1~mA.
+
+\labcode{labs/ch02_box.m}
+\labout{labs/out/ch02_box.txt}
+
+The node solver doesn't know that an output has limits. For these use ngspice. The line \cmd{E1} below is a source with the gain $100{,}000$ that stops at $\pm4.4$~V, and \cmd{.dc} sweeps the input. Beside it stands what \cmd{ngspice -b ch02\_amp.cir} prints, input and output (version~42, without its heading).
+
+\begin{minipage}[c]{88mm}\labcode[language={}]{labs/ch02_amp.cir}\end{minipage}\hfill\begin{minipage}[c]{58mm}\labout{labs/out/ch02_amp.txt}\end{minipage}
+
+\textbf{Now you.} (a)~Use only the two largest loads of the box. Why is the result worse? (b)~Explain the last two values of the sweep. (c)~Let a friend write a box for you between \cmd{.subckt box a} and \cmd{.ends}, with a source and three resistors to node 0. Connect it with \cmd{X1 1 box} and a load \cmd{RL 1 0 1k}, and find its equivalent without reading it. (d)~Build a gain of ten on a breadboard: a 9~V battery, two resistors of 10~k$\Omega$ and a follower for the middle, the second half of the same TLC2272 with 1 and 9.1~k$\Omega$, and for the input a 10~k$\Omega$ knob with 33~k$\Omega$ on each side. Plot output against input with a multimeter. Check the battery's polarity before you switch on. Expect a slope within a few percent of 10.1 and two flat ends.
+
+\begin{keepbox}{A source from its loads}
+\labcode{labs/fitsource.m}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{31mm}L{65mm}L{50mm}@{}}\toprule
+Superposition & $x=\sum c_ks_k$, one source at a time & linear, not for power\\
+Equivalent source & $v=V_{th}-R_{th}i$, $\ I_n=V_{th}/R_{th}$ & box linear, any load\\
+Most power & $R=R_{th}$, $\ P_{\max}=V_{th}^2/(4R_{th})$ & half is lost inside\\
+Feedback & gain $\frac A{1+A\beta}\approx\frac1\beta$, output resistance $\frac{R_o}{1+A\beta}$ & error $\frac1{A\beta}$\\\midrule
+Follower & gain 1 & input resistance very large\\
+Noninverting & $1+R_2/R_1$ & input resistance very large\\
+Inverting, sum & $-R_2/R_1$, $\ -R_2\sum v_k/R_k$ & input resistance $R_1$; $\beta=\frac{R_1}{R_1+R_2}$\\
+Difference & $\frac{R_2}{R_1}(v_b-v_a)$ & $R_4/R_3=R_2/R_1$ exactly\\
+Integrator & $-\frac1{R_1C}\int v_{in}\,dt$ & drifts\\
+Comparator & jumps at $\pm\beta V$ & feedback to the plus input\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}\renewcommand{\problemgroup}[1]{\mbneed{8\baselineskip}\subsection*{#1}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Two batteries feed a load of 6~k$\Omega$ side by side, one with 12~V through 2~k$\Omega$ and one with 6~V through 3~k$\Omega$. Find the voltage on the load by superposition. Compare its power with the sum of the powers that each battery alone would give it.
+\end{problem}
+\begin{problem}
+Find $V_{th}$ and $R_{th}$: \begin{mbrow}[itemjoin=\hspace{0.6em}]\item 10~V with a divider of 4 and 6~k$\Omega$, across the 6~k$\Omega$\item a source of 2~mA beside 3~k$\Omega$, then 1~k$\Omega$ in series\item two equal real sources $V,R$ in parallel, and in series\item an ideal 5~V source with 1~k$\Omega$ across it. Why is there no current source for it?\end{mbrow}
+\end{problem}
+\begin{problem}
+A battery of 9~V with 3~k$\Omega$ in series, a current source of 1~mA and a resistor of 6~k$\Omega$ are all joined at the same two nodes. (Both send current the same way.) Change sources until only one is left. What does it give to a load of 2~k$\Omega$?
+\end{problem}
+\begin{problem}
+A box has 6.0~V and 500~$\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which load gets 5.0~V?\item Which two loads take exactly 10~mW, and which of them would you use with a battery?\item Show that two loads with the same power always satisfy $R\,R'=R_{th}^2$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Ideal op amps on $\pm4.5$~V. Find the output: \begin{mbrow}[itemjoin=\hspace{0.6em}]\item noninverting, $R_1=2$, $R_2=18$~k$\Omega$, input 0.30~V\item the same with 0.60~V\item inverting, $R_1=5$, $R_2=100$~k$\Omega$, input 0.15~V\item 0.20~V through 10~k$\Omega$ and $-0.50$~V through 50~k$\Omega$ into one virtual ground, $R_2=100$~k$\Omega$\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item A stage with the gain 100 uses an op amp with $A=35{,}000$. How large is the error of the gain?\item You need a gain of 1{,}000 that is right to 0.5\%. Which $A$ does this take?\item How could two stages do it with $A=35{,}000$?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A box and its equivalent heat up equally.\item If you double all independent sources in a linear network, all powers become four times as large.\item $R_{th}$ depends on the load.\item At $R=R_{th}$ the efficiency is highest.\item $v_+=v_-$ holds in every circuit with an op amp.\item An inverting stage has the input resistance $R_1$ because no current flows into the op amp.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+Treat the pickup of an electric guitar as 200~mV behind 8~k$\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which share of its voltage reaches a mixer with an input of 10~k$\Omega$, and which an amplifier with 1~M$\Omega$?\item A follower with $R_o=140~\Omega$ and $A=35{,}000$ stands between guitar and mixer. How much gets through now, and what output resistance does the mixer see?\item Which part would give the follower its energy?\end{mbrow}
+\end{problem}
+\begin{problem}
+A ladder as in Figure~\ref{fig:p52dac} has 8 digits, 5.00~V and $R=10$~k$\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How large is one step, and what do you get for 10110011?\item What happens with a load of 10~k$\Omega$, and how do you prevent it?\item The leg of the highest digit is 1\% too large. Compare the outputs for 127 and 128. (Replace the seven lower digits by one source.) What is wrong with this converter?\end{mbrow}
+\end{problem}
+\begin{problem}
+A thermocouple gives 41~\textmu V per degree. You want 10~mV. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Choose a stage and its resistors.\item By how many degrees is the reading wrong because of an offset of 0.3~mV? And because of $A=35{,}000$, for a difference of 200 degrees?\item Up to which temperature difference does it work on $\pm4.5$~V? Which of the three limits would you attack first?\end{mbrow}
+\end{problem}
+\begin{problem}
+A photodiode is a source of a current $i$ in proportion to the light, here 20~\textmu A in daylight and 20~nA at dusk. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item It draws $i$ out of the minus input's node, and $R_2$ leads from there to the output. The plus input is at 0. Find $v_{out}$.\item Choose $R_2$ for 2~V at dusk. What happens in daylight?\item The voltage at the diode should stay near 0. Show that with a finite $A$ it sees the resistance $\frac{R_2}{1+A}$, and find it for (b) with $A=10^5$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Bring a signal of $-10$ to $10$~V to 0 to 2.5~V as in Figure~\ref{fig:p52shift}, with a 5.0~V supply. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which shares of the signal and of the supply do you need, and what are the ratios of the three conductances?\item Choose the resistors, with 100~k$\Omega$ at the signal.\item The input of the processor draws up to 1~\textmu A. By how much can this move the voltage?\end{mbrow}
+\end{problem}
+\begin{problem}
+In the bridge of Figure~\ref{fig:p51bridge} you take out the middle resistor of 2~k$\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the voltage between nodes 2 and 3.\item You know that 1~mA flowed through the 2~k$\Omega$. What is $R_{th}$ between the nodes?\item Which current flows through a light-emitting diode that keeps 1.8~V, and which through a good ammeter?\end{mbrow}
+\end{problem}
+\begin{problem}
+A difference stage has the gain $G=\frac{R_2}{R_1}$, and each of its four resistors may be off by the share $\delta$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show from (\ref{eq:p52diff}) that in the worst case a common voltage passes with the gain $\frac{4\delta G}{1+G}$, about.\item A resistor of 10~m$\Omega$ shows the current in a 12~V line. By how many amperes can the reading be wrong for $G=20$ and $\delta=0.1\%$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A heater should go on below $19.5\,\dg$C and off above $20.5\,\dg$C. A sensor gives 0~V at $20\,\dg$C and 0.10~V more per degree. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Design the comparator of Figure~\ref{fig:p52schmitt} for outputs of $\pm4.5$~V. Is the output high or low when it is cold?\item How large may the noise be, from top to bottom?\end{mbrow}
+\end{problem}
+\begin{problem}
+An integrator has $R_1=10$~k$\Omega$ and $C=10$~nF. Its input is a square wave, $+1.0$~V for 0.50~ms, then $-1.0$~V for 0.50~ms, and so on. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which shape does the output have, and how high is it from top to bottom?\item The square wave is really $+1.01$ and $-0.99$~V. The output swings between $\pm2.5$~V at first. What happens then, and when does it hit $-4.5$~V?\item A resistor of 1~M$\Omega$ across $C$ helps. What does the output do now for a steady input of 10~mV?\end{mbrow}
+\end{problem}
+\begin{problem}
+You load a 9~V battery with 5, 10, 20, 50 and 100~mA and read 9.30, 9.28, 9.26, 9.17 and 9.03~V (made-up values). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $V_{th}$ and $R_{th}$ with \cmd{fitsource}.\item What do you expect at 50 and at 300~mA? Which prediction do you trust?\item What is its largest power by the formula, and why can't a real battery hold it for long?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+A lemon with a zinc and a copper nail gives about 0.9~V behind 2~k$\Omega$. Estimate to a power of ten how many lemons it takes to charge a phone with 5~W. Does it matter how you connect them?
+\end{problem}
+\begin{problem}
+Tom's power supply has 0.1~$\Omega$ inside and feeds a device of 5~$\Omega$. He has read Section~2.4 and puts 4.9~$\Omega$ in series with the supply, ``to match it''. Compare the power in the device before and after. What did he get wrong?
+\end{problem}
+\begin{problem}
+Take Figure~\ref{fig:p52fb} and exchange the two inputs. The rule $v_+=v_-$ still seems to give the gain $\frac1\beta$. Why doesn't the circuit work? Suppose that the output needs some time, $\tau\frac{dv_{out}}{dt}=A(v_+-v_-)-v_{out}$. Solve this for both circuits with $v_{in}=0$ and a small $v_{out}(0)$, with $A\beta=1{,}000$ and $\tau=10$~ms.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Only the resistor $R$ in a linear network is changed. Show that any voltage or current in it is $x=\frac{a+bR}{1+cR}$ with constants $a,b,c$. (Replace the rest by its equivalent, seen from $R$. Then let the current of $R$ be a source.)\item What are $a$, $\frac bc$ and $\frac1c$?\item A voltage is 2.0~V for $R=0$, 5.0~V without $R$, and 3.0~V for $R=1$~k$\Omega$. For which $R$ is it 4.0~V?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\textbf{A current source for a load at ground.}\index{current source!with an op amp} The minus input of an op amp is joined to ground by $R_1$ and to the output by $R_2$. Its plus input is joined to $v_{in}$ by $R_3$, to the output by $R_4$, and to a load whose other end is ground. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the current $i$ in the load as a function of $v_{in}$ and the load voltage $v$.\item For which condition doesn't it depend on $v$? What is $i$ then?\item Choose $R_k$ for 0.10~mA from 1.0~V. How large may the load be on $\pm4.5$~V?\item Find the output resistance if $\frac{R_2R_3}{R_1R_4}=1+\varepsilon$. How large is it if one resistor is 1\% off? What does its sign mean?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\textbf{Feedback straightens a crooked amplifier.} An amplifier has the output $v_{out}=f(v_+-v_-)$ with a rising, curved $f$. Its slope $a=f'$ changes with the output from $a_1$ to $a_2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item With $v_-=\beta v_{out}$, find $\frac{dv_{out}}{dv_{in}}$.\item The slope varies between 200 and 1{,}000. By how many percent does the slope with feedback vary for $\beta=0.1$?\item Without feedback you could use a weaker amplifier with slopes between 2 and 10. Which way is better, and what does the feedback cost?\item An amplifier has a dead zone: $f(u)=0$ for $|u|<0.6$~V and $f(u)=u\mp0.6$~V outside. An op amp with $A=10^5$ drives it, and the final output goes back to the minus input of the op amp. How wide is the dead zone now, seen from $v_{in}$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\textbf{Three op amps for a heartbeat.}\index{instrumentation amplifier} Two electrodes on the chest differ by 1~mV, and both carry the same 0.5~V of hum. Electrode $a$ goes to the plus input of op amp 1, electrode $b$ to that of op amp 2. A resistor $R_g$ joins their minus inputs, and each minus input is joined to its own output by $R$. A difference stage of gain 1 follows. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the outputs satisfy $v_2-v_1=\left(1+\frac{2R}{R_g}\right)(v_b-v_a)$.\item With which gain does a common voltage pass the first two op amps?\item Let $R=50$~k$\Omega$ and $R_g=1$~k$\Omega$. The four resistors of the last stage may be off by 0.1\%. Compare signal and hum at the output, first with the last stage alone, then with all three op amps.\item Why is the first stage also better for the electrodes?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\textbf{What a small change does.}\index{compensation theorem} A resistor $R$ in a linear network carries the current $i$. Then its value changes to $R+\Delta R$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that all \emph{changes} of voltages and currents are the solution of a network with all independent sources at 0, and with $R+\Delta R$ and a voltage source $i\,\Delta R$, directed against $i$, in series in place of $R$.\item In the bridge of Figure~\ref{fig:p51bridge}, let the 4~k$\Omega$ from node~2 to ground grow by 1\%. Use (a) and \cmd{nodesolve} to find the change of the current in the middle resistor. Check it with two full solutions.\item Why is (a) better than two full solutions if the change is very small?\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup
