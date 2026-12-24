@@ -1,267 +1,324 @@
-\chapter{Functions and Their Graphs}
+\chapter{Trigonometry and Waves}
 
 \begin{opening}
-A sensor turns temperature into resistance. What must be true of it if you want to get the temperature back?
+Headphones silence the noise of an engine by adding more sound. How is that possible?
 \end{opening}
 
 \bigpicture
 
-A platinum wire has 100 ohms at 0~$^\circ$C and more when it is hot. So the resistance $R$ is a \emph{function} of the temperature $T$: put in a temperature and you get one resistance, $R=f(T)$. The electronics works the other way round. It measures $R$ and has to report $T$.
+An engine hums at 200~Hz: at your ear the air pressure goes up and down 200 times a second. The height of a point on a turning wheel does the same, and so do the tide in a harbor and the temperature through the year. All of them follow the cosine, stretched and shifted to fit.
 
-That is possible only if no two temperatures have the same resistance. Platinum passes the test, because its curve always goes up. Water fails it. A kilogram of water has its smallest volume near 4~$^\circ$C and grows when you heat it \emph{or} cool it from there, so a thermometer that uses the volume of water can't tell 1 degree from 7 degrees.
+A loudspeaker plays the same hum, half a period late. Then every crest meets a trough: with $\omega=2\pi\cdot200$ per second, $\cos\omega t+\cos(\omega t-\pi)=\cos\omega t-\cos\omega t=0$. With a shift of 3 instead of $\pi$ a hum of the amplitude 0.14 is left. This follows from a formula for the cosine of a difference, and so do a way to find the hum in a recording and a law for every triangle.
 
-So you ask three things about every function in this volume: what may go in, what can come out, and whether you can go back. The graph answers all three.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\foreach\s/\x/\l in{0.7854/0/{delay $\frac18$ period},2.0944/51/{delay $\frac13$ period},3.1416/102/{delay $\frac12$ period}}{\begin{axis}[xshift=\x mm,width=56mm,height=31mm,axis lines=middle,xtick=\empty,ytick=\empty,xmin=0,xmax=13.4,ymin=-2.2,ymax=2.3,axis line style={-latex},trig format plots=rad,samples=100,title={\small\l},title style={yshift=-2mm}]
+\addplot[other,domain=0:12.9]{cos(x)};\addplot[helper,semithick,domain=0:12.9]{cos(x-\s)};\addplot[main,very thick,domain=0:12.9]{cos(x)+cos(x-\s)};\end{axis}}
+\end{tikzpicture}
+\caption{The engine (thin), the loudspeaker (dashed) and their sum (thick).}\label{fig:m12cancel}
+\end{figure}
+
+\section{Similar triangles and the Pythagorean theorem}
+
+\keyidea{Equal angles mean equal ratios of sides, and $a^2+b^2=c^2$ gives every distance.}
+
+Two figures are \term[similar figures]{similar} if one is an enlarged, moved or mirrored copy of the other. If the factor is $k$, lengths grow by $k$, areas by $k^2$ and volumes by $k^3$. (An exact $1:20$ copy of a 1{,}600~kg car weighs 0.2~kg.) For triangles \emph{two equal angles are enough}.
+
+\begin{example}{How large is a house in a picture?}\label{ex:m12camera}
+Two edges of a house, both 12~m high, are 20~m and 30~m away from your eye, and the picture plane is 5~cm away. In Figure~\ref{fig:m12pyth} both triangles have the angle at the eye and a right angle, so they are similar: $\frac{y'}f=\frac yz$, or $y'=f\,\frac yz$. The near edge gets $5\cdot\frac{12}{20}=3$~cm and the far one 2~cm. Perspective is division by the distance.
+\end{example}
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[fig]
-\begin{axis}[mbaxis,width=70mm,height=46mm,xmin=0,xmax=900,ymin=0,ymax=430,xtick={0,200,400,600,800},ytick={100,200,300,400},xlabel={$T$},ylabel={$R$ (ohms)},title style={yshift=1mm}]
-\addplot[main,very thick,domain=0:850]{100*(1+3.9083e-3*x-5.775e-7*x^2)};
-\draw[helper,-latex](axis cs:0,247.1)--(axis cs:392,247.1);\draw[helper,-latex](axis cs:400,247.1)--(axis cs:400,6);
-\addplot[only marks,mark=*,mbblue]coordinates{(400,247.1)};
-\end{axis}
-\begin{axis}[mbaxis,xshift=78mm,width=70mm,height=46mm,xmin=0,xmax=9.2,ymin=999.99,ymax=1000.2,xtick={1,...,8},ytick={1000.05,1000.1,1000.15},yticklabels={1000.05,1000.10,1000.15},xlabel={$T$},ylabel={volume (cm$^3$)},yticklabel style={/pgf/number format/.cd,fixed}]
-\addplot[main,very thick,smooth]coordinates{(0,1000.1605)(1,1000.1015)(2,1000.0601)(3,1000.0358)(4,1000.0280)(5,1000.0362)(6,1000.0598)(7,1000.0985)(8,1000.1518)(8.5,1000.184)};
-\draw[helper](axis cs:0,1000.1)--(axis cs:7.03,1000.1);\draw[helper,-latex](axis cs:1.03,1000.1)--(axis cs:1.03,999.994);\draw[helper,-latex](axis cs:7.03,1000.1)--(axis cs:7.03,999.994);
-\addplot[only marks,mark=*,mbblue]coordinates{(1.03,1000.1)(7.03,1000.1)};
-\end{axis}
+\begin{scope}[x=0.98cm,y=0.68cm,yshift=0.66cm]
+\path(0,0)coordinate(E)(2,0)coordinate(a)(2,0.7)coordinate(b)(7,0)coordinate(c)(7,2.45)coordinate(d);
+\draw(E)--(c);\draw[helper](E)--(d);\draw[other,very thick](a)--(b);\draw[main,very thick](c)--(d);
+\pic[rt]{right angle=b--a--E};\pic[rt]{right angle=d--c--E};
+\node[dot]at(E){};\node[anchor=south]at(0,0.1){eye};\node[anchor=west]at(2.05,0.33){$y'$};\node[anchor=west]at(7.05,1.2){$y$};
+\draw[latex-latex](0,-0.25)--node[anchor=north]{$f$}(2,-0.25);\draw[latex-latex](0,-0.95)--node[anchor=south,pos=0.6]{$z$}(7,-0.95);\node[anchor=south]at(2,0.75){picture};
+\end{scope}
+\begin{scope}[xshift=9.6cm,x=0.58cm,y=0.58cm]
+\path(0,0)coordinate(A)(4,0)coordinate(B)(4,4)coordinate(C)(0,4)coordinate(D)(2.7,0)coordinate(P)(4,2.7)coordinate(Q)(1.3,4)coordinate(R)(0,1.3)coordinate(S);
+\draw[shape fill](A)rectangle(C);\draw[mbblue,thick,fill=white](P)--(Q)--(R)--(S)--cycle;
+\node at(2.1,2.1){$c^2$};\node[anchor=north]at(1.35,0){$b$};\node[anchor=north]at(3.35,0){$a$};\node[anchor=west]at(4,1.35){$b$};\node[anchor=west]at(4,3.35){$a$};\node[anchor=east]at(0,0.65){$a$};\node[anchor=east]at(0,2.65){$b$};\node[anchor=south]at(0.65,4){$a$};\node[anchor=south]at(2.65,4){$b$};
+\node[anchor=south]at(1.45,0.7){$c$};
+\end{scope}
 \end{tikzpicture}
-\caption{Left, a platinum sensor: 247.1 ohms can only mean 400 degrees. Right, one kilogram of water: the volume 1000.10~cm$^3$ belongs to two temperatures.}\label{fig:m12sensor}
+\caption{Left: the picture shows $y'=f\,y/z$. Right: four triangles leave $c^2$ free.}\label{fig:m12pyth}
 \end{figure}
 
-\section{Domain, rule and range}
+\begin{theorem}{Pythagorean theorem and converse}\label{thm:m12pyth}\index{Pythagorean theorem}
+In a triangle with the sides $a,b,c$, the angle opposite to $c$ is right exactly if $a^2+b^2=c^2$.
+\end{theorem}
+\begin{proof}
+Let the angle be right. Put four copies of the triangle into a square of side $a+b$. The part in the middle has four sides $c$, and its angles are right: each makes $180\dg$ with the two acute angles, which add up to $90\dg$. So it is a square, and $(a+b)^2=c^2+4\cdot\frac{ab}2$, which is $a^2+b^2=c^2$. Conversely, let $a^2+b^2=c^2$. A right triangle with the legs $a$ and $b$ has the third side $\sqrt{a^2+b^2}=c$. Three sides fix a triangle, so the given one is the same.
+\end{proof}
 
-\keyidea{A function gives exactly one output for each allowed input. A number $y$ is a possible output exactly when the equation $f(x)=y$ has a solution.}
+The \emph{legs} are the sides at the right angle, and $c$ is the \emph{hypotenuse}. Points have the distance $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$; in space $(z_2-z_1)^2$ joins the sum. So $(x-p)^2+(y-q)^2=r^2$ is a circle with center $(p,q)$ and radius $r$. With $+(z-s)^2$ it is a sphere.
 
-\begin{definition}{Function}\label{def:m12fun}
-A \term{function} $f$ has a set of allowed inputs, its \term{domain}, and a rule that gives for each $x$ in the domain exactly one number $f(x)$. The set of all outputs is the \term{range} of $f$.
+For example, let $A=(-r,0)$, $B=(r,0)$ and $P=(x,y)$, not on the line $AB$. Then $|PA|^2+|PB|^2=2(x^2+y^2)+2r^2$, and this equals $|AB|^2=4r^2$ exactly if $x^2+y^2=r^2$. So \emph{the diameter appears under a right angle from the points of the circle, and from no others}.
+
+\quickq{Is the triangle with the corners $(0,0)$, $(4,2)$, $(1,8)$ right-angled?}
+
+\section{Sine and cosine on the unit circle}
+
+\keyidea{Walk the distance $t$ along the circle of radius 1. Your coordinates are $\cos t$ and $\sin t$.}
+
+Measure an angle at the center of a circle of radius $r$ by the arc $s$ that it cuts out: $\theta=\frac sr$ \term[radian]{radians}. By similarity, the size of the circle doesn't matter. A full turn is $\frac{2\pi r}r=2\pi$, so $180\dg=\pi$. An arc has the length $s=r\theta$, and its sector, the part $\frac\theta{2\pi}$ of the disk, has the area $\frac12r^2\theta$. (Volume~M4, Chapter~3 proves $2\pi r$ and $\pi r^2$.) If a wheel turns through $\theta$ in the time $t$, its \term{angular speed} is $\omega=\frac\theta t$, and its rim has the speed $r\omega$. Angles without $\dg$ are in radians.
+
+\begin{definition}{Cosine, sine, tangent}\label{def:m12sincos}
+Start at $(1,0)$ on the circle $x^2+y^2=1$ and go the distance $|t|$ along it, counterclockwise for $t>0$ and clockwise for $t<0$. You reach the point $(\cos t,\sin t)$: this defines the \term{cosine} and the \term{sine} for every real $t$. The \term{tangent} is $\tan t=\frac{\sin t}{\cos t}$ wherever $\cos t\ne0$.
 \end{definition}
 
-If a formula comes without a domain, take all real numbers for which it has a meaning. For $\frac{\sqrt{x}}{x-4}$ that is $x\ge0$ with $x\ne4$. The situation may allow less: the sensor's formula holds only from 0 to 850~$^\circ$C.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=1.42cm,y=1.42cm]
+\draw[-latex](-1.25,0)--(1.4,0);\draw[-latex](0,-1.2)--(0,1.35);\draw[mbmid,thick](0,0)circle(1);
+\draw[mbblue,line width=1.8pt](1,0)arc(0:50:1);\draw(0,0)--(50:1);
+\draw[main,very thick](50:1|-0,0)--(50:1);\draw[black,very thick](0,0)--(50:1|-0,0);\node[dot]at(50:1){};
+\node[anchor=west,inner sep=2pt]at(22:1.05){$t$};\node[anchor=north,font=\scriptsize]at(0.34,-0.02){$\cos t$};\node[anchor=east,inner sep=1.5pt,font=\scriptsize]at(0.64,0.24){$\sin t$};\node[anchor=south,font=\scriptsize]at(1.13,0.79){$(\cos t,\sin t)$};
+\draw[helper](50:1)--(2.4192,0.766);
+\begin{scope}[shift={(1.7647,0)}]
+\draw[-latex](-0.1,0)--(5.35,0)node[anchor=west]{$t$};\draw[-latex](0,-1.2)--(0,1.35);
+\draw[main,domain=0:6.6,samples=120]plot({0.75*\x},{sin(\x r)});\draw[helper,domain=0:6.6,samples=120]plot({0.75*\x},{cos(\x r)});
+\draw[main,very thick](0.6545,0)--(0.6545,0.766);\node[dot]at(0.6545,0.766){};
+\foreach\x/\l in{1.5708/{\frac\pi2},3.1416/{\pi},4.7124/{\frac{3\pi}2},6.2832/{2\pi}}{\draw(0.75*\x,0.04)--(0.75*\x,-0.04);}
+\node[anchor=north east,inner sep=1pt]at(1.14,-0.06){$\frac\pi2$};\node[anchor=south west,inner sep=2pt]at(2.36,0.03){$\pi$};\node[anchor=north west,inner sep=1pt]at(3.58,-0.06){$\frac{3\pi}2$};\node[anchor=north west,inner sep=2pt]at(4.75,-0.02){$2\pi$};
+\node[anchor=south]at(1.72,0.9){$\sin t$};\node[anchor=south]at(4.45,0.98){$\cos t$};
+\end{scope}
+\end{tikzpicture}
+\caption{The height of the point over the arc length $t$: the sine. Dashed: the cosine.}\label{fig:m12unit}
+\end{figure}
 
-The \term{graph} of $f$ is the set of points $\bigl(x,f(x)\bigr)$. No vertical line meets it twice, so a full circle isn't the graph of a function, but its upper half is.
+The point lies on the circle, so $\cos^2t+\sin^2t=1$, where $\sin^2t$ means $(\sin t)^2$. Mirror the point in an axis or in the line $y=x$, or turn it by a quarter, and you get
+\begin{align*}
+\cos(-t)&=\cos t,&\sin(\pi-t)&=\sin t,&\sin(\tfrac\pi2-t)&=\cos t,&\sin(t+\tfrac\pi2)&=\cos t,\\
+\sin(-t)&=-\sin t,&\cos(\pi-t)&=-\cos t,&\cos(\tfrac\pi2-t)&=\sin t,&\cos(t+\tfrac\pi2)&=-\sin t.
+\end{align*}
+Enlarge the small triangle in the figure by the factor $c$, and you have any right triangle with the hypotenuse $c$ and the angle $t$. \emph{Its legs are $c\cos t$ next to the angle and $c\sin t$ opposite to it}, and $\tan t$ is their ratio, the slope of the hypotenuse. A tower stands 60~m away and you see its top at $35\dg$: it is $60\tan35\dg\approx42.0$~m above your eye. MATLAB expects radians: \cmd{60*tan(35*pi/180)}.
 
-For the range, solve $y=f(x)$ for $x$ and see for which $y$ that succeeds:
-\[y=\frac{2x+1}{x-3}\iff y(x-3)=2x+1\iff x(y-2)=3y+1\qquad(x\ne3).\]
-You find an $x$ for every $y$ except 2, so the range is all real numbers except 2.
+\smallskip
+\begin{minipage}[c]{0.49\linewidth}
+Exact values: at $\frac\pi4$ the point $P$ lies on the line $y=x$, so $2x^2=1$. At $\frac\pi3$ the triangle of $P$, the origin and $(1,0)$ has two sides 1 with $60\dg$ between them. So it has equal sides, and $P$ lies above the middle of the base: $x=\frac12$, $y=\sqrt{1-\frac14}$. Mirroring in $y=x$ gives $\frac\pi6$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.49\linewidth}\centering\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l@{\quad}ccccc@{}}
+\toprule$t$ & $0$ & $\frac\pi6$ & $\frac\pi4$ & $\frac\pi3$ & $\frac\pi2$\\[-1mm]
+ & $0\dg$ & $30\dg$ & $45\dg$ & $60\dg$ & $90\dg$\\\midrule
+$\sin t$ & 0 & $\frac12$ & $\frac{\sqrt2}2$ & $\frac{\sqrt3}2$ & 1\\
+$\cos t$ & 1 & $\frac{\sqrt3}2$ & $\frac{\sqrt2}2$ & $\frac12$ & 0\\\bottomrule
+\end{tabular}
+\end{minipage}
 
-When $x$ appears squared, the discriminant decides which $y$ are possible: $y=\frac{2x}{x^2+1}$ means $yx^2-2x+y=0$, and for $y\ne0$ this has a solution exactly if $4-4y^2\ge0$. Also $y=0$ is reached, at $x=0$. So the range is $[-1,1]$, and the largest value 1 belongs to the double root $x=1$.
+\quickq{Find $\sin\frac{2\pi}3$ and $\tan\left(-\frac\pi6\right)$. How long is an arc of $72\dg$ with radius 5?}
 
-\quickq{Find the domain and the range of $f(x)=3+\sqrt{x-1}$.}
+\section{Four numbers describe a wave}
 
-\section{Lines and parabolas}
+\keyidea{The mean, the height above it, the period and the time of a peak fix the whole wave.}
 
-\keyidea{A line is fixed by one point and its slope, and a parabola by its vertex and one more point. The vertex shows the largest or smallest value.}
+A function is \term[periodic function]{periodic} with the \term{period} $T>0$ if $f(t+T)=f(t)$ for every $t$. \emph{The} period means the smallest one. It is $2\pi$ for the sine and the cosine, and $\pi$ for the tangent. Shifts and stretches (Chapter~1) turn the cosine into a wave of any height, period and position.
 
-The line through $(x_1,y_1)$ and $(x_2,y_2)$, $x_1\ne x_2$, has the \term{slope} $m=\frac{y_2-y_1}{x_2-x_1}$, the change of $y$ for each unit of $x$. The slope is the same between any two points of the line, so its points satisfy $y=y_1+m(x-x_1)$. A table for the sensor lists 100.00 ohms at 0 degrees and 138.51 at 100. The line through these two points is $R=100+0.3851\,T$, good between them (at 50 degrees it is off by 0.14 ohms) and bad far away. For a parabola, complete the square as in Chapter~1.
-
-\begin{property}{Vertex form}\label{prop:m12vertex}
-If $a\ne0$, then $ax^2+bx+c=a(x-h)^2+k$ with $h=-\frac b{2a}$ and $k=c-\frac{b^2}{4a}$. The point $(h,k)$ is the \term{vertex}. For $a>0$ the function has the smallest value $k$, for $a<0$ the largest value $k$, and only at $x=h$.
+\begin{property}{The general wave}\label{prop:m12wave}
+Let $A>0$ and $T>0$. The function $y=m+A\cos\frac{2\pi(t-t_0)}T$ has the mean $m$, the \term{amplitude} $A$ (half the distance from the lowest to the highest value), the period $T$, and a peak at $t=t_0$.
 \end{property}
 
-The square $(x-h)^2$ is 0 at $h$ and positive elsewhere. It is the same at $h+t$ and $h-t$, so the graph is its own mirror image in the line $x=h$.
-
-\begin{example}{A fountain}
-Water leaves a nozzle 1.0~m above the ground. The jet is highest 3.0~m away from the nozzle, at 2.8~m. Its path is a parabola if you neglect the air. Where does it land?
-
-\solution
-The vertex is $(3,\,2.8)$, so $y=2.8+a(x-3)^2$. At $x=0$ the height is 1, so $9a=-1.8$ and $a=-0.2$. On the ground $y=0$:
-\[(x-3)^2=14,\qquad x=3+\sqrt{14}\approx6.74\text{ m}.\]
+\begin{example}{Two days in a harbor}\label{ex:m12fit}
+A (made-up) tide table gives high water at 2.0, 14.5, 26.7 and 39.2~h with 4.72, 4.66, 4.73 and 4.69~m, and the four low waters are 1.47, 1.52, 1.49 and 1.52~m deep. Four peaks enclose three periods: $T=\frac{39.2-2.0}3=12.4$~h. (Two neighboring peaks alone would have given 12.5 or 12.2~h.) The high waters have the average $H=4.70$ and the low ones $L=1.50$, so $m=\frac{H+L}2=3.1$ and $A=\frac{H-L}2=1.6$. With a peak at $t_0=2$ the depth in meters is $d(t)=3.1+1.6\cos\frac{2\pi(t-2)}{12.4}$.
 \end{example}
 
-\quickq{Write $f(x)=2x^2-12x+13$ in vertex form. What is its range?}
+\begin{minipage}[t]{0.52\linewidth}\setlength{\parskip}{0.6em}
+The \term{frequency} $f=\frac1T$ counts the periods per unit of time, in hertz (Hz) if the unit is a second. With $\omega=\frac{2\pi}T$ the wave is $m+A\cos(\omega t-\omega t_0)$, and $\omega t_0$ is its \term{phase}. To find the shift, take out the factor first: $\cos(4t-\pi)=\cos4\left(t-\frac\pi4\right)$ is $\cos4t$ moved by $\frac\pi4$, not by $\pi$.
 
-\section{Shifts, stretches and reflections}
-
-\keyidea{A change outside, $c\,f(x)+d$, acts on the heights as you expect. A change inside, $f\bigl(k(x-h)\bigr)$, acts sideways: $k$ divides the widths and $h$ moves the graph to the right.}
-
-The graph of $f(x)+2$ is that of $f$ moved up by 2, and $3f(x)$ is three times as high. Why does $f(x-2)$ move to the \emph{right}? At $x=5$ it takes the value that $f$ had at 3, so everything happens 2 units later. In the same way $f(2x)$ runs through all values of $f$ twice as fast, so its graph is half as wide.
-
-\begin{theorem}{Moving a graph}\label{thm:m12move}
-Let $c,k\ne0$. The graph of $\ y=c\,f\bigl(k(x-h)\bigr)+d\ $ consists of the points $\ \Bigl(h+\dfrac uk,\ c\,v+d\Bigr)$,\\[1mm] where $(u,v)$ runs through the graph of $f$.
-\end{theorem}
-\begin{proof}
-Every $x$ can be written as $x=h+\frac uk$ with $u=k(x-h)$. Then $y=c\,f(u)+d$, and $f(u)=v$.
-\end{proof}
-
-So the heights are multiplied by $c$ and then shifted by $d$. The positions are divided by $k$ and then shifted by $h$. A negative $c$ also turns the graph upside down, and a negative $k$ exchanges left and right.
-
-\begin{example}{An echo, played too fast}\label{ex:m12echo}
-A clap gives the sound signal $f(t)$, with $t$ in seconds. A wall 510~m away returns it at 0.4 of its height. Write the recorded signal $s(t)$. How does it look when you play the recording at double speed?
-
-\solution
-\step{Echo} The sound needs 3~s for the 1020~m there and back, at 340~m/s. The echo is $f$ moved 3 to the right with 0.4 of the height: $s(t)=f(t)+0.4f(t-3)$.
-
-\step{Double speed} After $t$ seconds the player is at the time $2t$ of the recording: $s(2t)=f(2t)+0.4f(2t-3)$. Take out the factor, $2t-3=2(t-1.5)$. The echo comes after 1.5~s, and both claps last half as long.
-\end{example}
-
-\begin{figure}[H]\centering
-\begin{tikzpicture}[fig]
-\begin{axis}[mbaxis,width=77mm,height=31mm,xmin=0,xmax=4.7,ymin=0,ymax=1.25,xtick={1,2,3,4},ytick={0.4,1},grid=none,xlabel={$t$},ylabel={$s(t)$}]
-\addplot[main,very thick]coordinates{(0,0)(0.2,1)(1,0)(3,0)(3.2,0.4)(4,0)(4.5,0)};
-\draw[helper](axis cs:0,0.4)--(axis cs:3.2,0.4);
-\end{axis}
-\begin{axis}[mbaxis,xshift=80mm,width=77mm,height=31mm,xmin=0,xmax=4.7,ymin=0,ymax=1.25,xtick={1.5,3,4},ytick={0.4,1},grid=none,xlabel={$t$},ylabel={$s(2t)$}]
-\addplot[main,very thick]coordinates{(0,0)(0.1,1)(0.5,0)(1.5,0)(1.6,0.4)(2,0)(4.5,0)};
-\draw[helper](axis cs:0,0.4)--(axis cs:1.6,0.4);
+Test a fitted wave with readings that you didn't use. A \term{residual} is the measured value minus the formula. If the residuals form a wave themselves, a second wave is missing.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}\centering\vspace{-2mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=66mm,height=42mm,xmin=0,xmax=19,ymin=0,ymax=5.7,xtick={2,14.4},ytick={1.5,2.5,3.1,4.7},xlabel={$t$},ylabel={$d$},trig format plots=rad,samples=140,grid=none,axis on top]
+\fill[mbtint](axis cs:0,0)rectangle(axis cs:5.86,5.2);\fill[mbtint](axis cs:10.54,0)rectangle(axis cs:18.26,5.2);
+\draw[helper](axis cs:0,3.1)--(axis cs:18.6,3.1);\draw[black,semithick](axis cs:0,2.5)--(axis cs:18.6,2.5);
+\addplot[main,domain=0:18.6]{3.1+1.6*cos(2*pi*(x-2)/12.4)};
+\draw[latex-latex](axis cs:2,4.95)--(axis cs:14.4,4.95);\node[font=\small,anchor=south,inner sep=1.5pt]at(axis cs:8.2,4.95){$T$};
+\draw[latex-latex](axis cs:14.4,3.1)--node[anchor=east,font=\small,inner sep=2pt]{$A$}(axis cs:14.4,4.7);
 \end{axis}
 \end{tikzpicture}
-\caption{A clap with its echo, and the same recording at double speed. All widths are halved.}\label{fig:m12echo}
-\end{figure}
+\captionsetup{width=\linewidth}\captionof{figure}{The tide. In the shaded times it is deeper than 2.5~m (Section~2.6).}\label{fig:m12tide}
+\end{minipage}
 
-\begin{mistake}
-The graph of $f(2x+6)$ isn't that of $f(2x)$ moved 6 to the left. Take the factor out first: $f\bigl(2(x+3)\bigr)$ is moved 3 to the left. If you aren't sure, test one point.
-\end{mistake}
+\quickq{Find mean, amplitude, period and first peak ($t>0$) of $20+5\sin\frac{\pi t}6$.}
 
-\quickq{The point $(4,1)$ is on the graph of $f$. Which point does that give on the graph of $y=-3f(2x-2)+5$?}
+\section{The addition formulas}\index{addition formulas}
 
-\section{Composition}
+\keyidea{Turning the circle changes no distance, and from this follows the cosine of every sum.}
 
-\keyidea{To compose functions, let the output of one be the input of the next. Most formulas are such chains of easy steps, and the order of the steps matters.}
-
-\begin{definition}{Composition}\label{def:m12comp}
-The \term{composition} $f\circ g$ is the function $(f\circ g)(x)=f\bigl(g(x)\bigr)$. Its domain consists of all $x$ in the domain of $g$ for which $g(x)$ is in the domain of $f$. The function next to $x$ acts first.
-\end{definition}
-
-With $f(x)=0.8x$ (20\% off) and $g(x)=x-10$ (a 10-dollar coupon) you pay $0.8(x-10)=0.8x-8$ if the coupon comes first and $0.8x-10$ if the discount does.
-
-The domain belongs to the chain, not to the simplified formula. With $f(x)=x^2$ and $g(x)=\sqrt x$ we get $f\bigl(g(x)\bigr)=x$, but only for $x\ge0$. In the other order, $g\bigl(f(x)\bigr)=\sqrt{x^2}=|x|$ for every $x$.
-
-The units show you which way a chain can go. In the standard atmosphere the air has $T(h)=15-6.5h$ degrees at the height $h$ kilometers ($0\le h\le11$), and sound moves at about $c(T)=331.3+0.606\,T$ meters per second at $T$ degrees. So $(c\circ T)(h)=331.3+0.606(15-6.5h)\approx340.4-3.94h$, and each kilometer costs almost 4~m/s. $T\circ c$ would put a speed where a height belongs.
-
-You also need the opposite skill, to see the steps in a formula: $\frac3{\sqrt{x^2+1}}$ squares, adds 1, takes the root, and divides 3 by the result. The next section undoes such chains step by step, and Volume~M3, Chapter~4 finds their slopes.
-
-\quickq{Let $f(x)=\frac1x$ and $g(x)=x-2$. Find $f\circ g$ and $g\circ f$ with their domains.}
-
-\section{One-to-one functions and inverses}
-
-\keyidea{You can undo a function exactly when different inputs always give different outputs. The graph of the inverse is the mirror image in the line $y=x$.}
-
-\begin{definition}{Inverse function}\label{def:m12inv}
-A function $f$ is \term[one-to-one function]{one-to-one} if $f(x_1)=f(x_2)$ happens only for $x_1=x_2$. Then its \term{inverse function} $f^{-1}$ gives for each $y$ in the range of $f$ the one $x$ with $f(x)=y$. So $f^{-1}(y)=x\iff f(x)=y$.
-\end{definition}
-
-Domain and range change places. Doing and undoing cancel: $f^{-1}\bigl(f(x)\bigr)=x$ on the domain of $f$, and $f\bigl(f^{-1}(y)\bigr)=y$ on its range. The $-1$ is part of the name and not an exponent: the inverse of $f(x)=x+3$ is $x-3$, and not $\frac1{x+3}$.
-
-On the graph, one-to-one means that no \emph{horizontal} line meets it twice. Often there is a quicker test. A function is \term[increasing function]{strictly increasing} if $x_1<x_2$ always gives $f(x_1)<f(x_2)$, and \term[decreasing function]{strictly decreasing} if it always gives $f(x_1)>f(x_2)$.
-
-\begin{theorem}{When there is an inverse}\label{thm:m12mono}
-\begin{parts}
-\item If $f$ is strictly increasing, or strictly decreasing, then $f$ is one-to-one.
-\item If $f$ and $g$ are one-to-one, so is $f\circ g$, and it is undone in the opposite order: $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$.
-\end{parts}
+\begin{theorem}{Addition formulas, for all real $a$ and $b$}\label{thm:m12add}
+\vspace{-7mm}\begin{align*}
+\cos(a-b)&=\cos a\cos b+\sin a\sin b,&\cos(a+b)&=\cos a\cos b-\sin a\sin b,\\
+\sin(a+b)&=\sin a\cos b+\cos a\sin b,&\sin(a-b)&=\sin a\cos b-\cos a\sin b.
+\end{align*}
 \end{theorem}
-\begin{proof}
-(a) Of two different inputs one is smaller. So their outputs are different too, one being less than the other.
-(b) $y=f\bigl(g(x)\bigr)$ means $f^{-1}(y)=g(x)$, and this means $g^{-1}\bigl(f^{-1}(y)\bigr)=x$. So $y$ comes from exactly one $x$.
-\end{proof}
-
-For a graph without jumps or gaps, defined on an interval, (a) can be turned around: if it is one-to-one, it always goes up or always goes down. Volume~M3, Chapter~2 proves this.
-
-To find an inverse, solve $y=f(x)$ for $x$. In Section~2.1 we did this for $f(x)=\frac{2x+1}{x-3}$ and got $x=\frac{3y+1}{y-2}$. So $f^{-1}(x)=\frac{3x+1}{x-2}$, where the input is called $x$ again.
-
-If a function isn't one-to-one, keep only a part of its domain. $x^2$ gives 9 for 3 and for $-3$, but on $[0,\infty)$ it is strictly increasing, and its inverse there is $\sqrt x$.
-
-\begin{figure}[H]\centering
-\begin{tikzpicture}[fig]
-\begin{axis}[mbsquare,width=64mm,xmin=-2.3,xmax=4.6,ymin=-0.7,ymax=4.6,xtick={-2,-1,1,2,3,4},ytick={1,2,3,4}]
-\addplot[helper,domain=-0.6:4.4]{x};\addplot[helper,domain=-2.1:0]{x^2};\addplot[main,very thick,domain=0:2.1]{x^2};\addplot[other,very thick,domain=0:2.09]({x^2},{x});
-\draw[helper](axis cs:1.7,2.89)--(axis cs:2.89,1.7);
-\addplot[only marks,mark=*,mbblue]coordinates{(1.7,2.89)(2.89,1.7)};
-\node[anchor=south east,inner sep=2pt]at(axis cs:1.68,2.95){$x^2$};\node[anchor=north west,inner sep=3pt]at(axis cs:2.95,1.68){$\sqrt x$};\node[anchor=north west,inner sep=2pt]at(axis cs:3.6,3.2){$y=x$};
-\end{axis}
+\begin{minipage}[t]{0.67\linewidth}\setlength{\parskip}{0.5em}
+\emph{Why it is true.} Let $A=(\cos a,\sin a)$ and $B=(\cos b,\sin b)$. Multiply out and use $\cos^2+\sin^2=1$ twice:
+\begin{align*}|AB|^2&=(\cos a-\cos b)^2+(\sin a-\sin b)^2\\&=2-2(\cos a\cos b+\sin a\sin b).\end{align*}
+Now turn the circle by $-b$. $B$ goes to $B'=(1,0)$, and $A$ goes to the point $A'$ at the angle $a-b$. The distance stays:
+\[|A'B'|^2=\bigl(\cos(a-b)-1\bigr)^2+\sin^2(a-b)=2-2\cos(a-b).\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}\centering\vspace{0pt}
+\begin{tikzpicture}[fig,scale=1.42]
+\draw[helper](0,0)circle(1);\draw[-latex](-1.15,0)--(1.4,0);\draw[-latex](0,-0.35)--(0,1.3);
+\clip(-1.5,-0.42)rectangle(1.75,1.35);
+\coordinate(O)at(0,0);\coordinate(A)at(150:1);\coordinate(B)at(35:1);\coordinate(C)at(115:1);\coordinate(D)at(0:1);
+\draw[other](O)--(A)(O)--(B);\draw[helper](O)--(C);\draw[other,very thick](A)--(B);\draw[main,very thick](C)--(D);
+\foreach\q in{A,B,C,D}\node[dot]at(\q){};
+\node[anchor=south east,inner sep=2pt]at(A){$A$};\node[anchor=south west,inner sep=2pt]at(B){$B$};\node[anchor=south east,inner sep=2pt]at(C){$A'$};\node[anchor=north west,inner sep=2pt]at(D){$B'$};
 \end{tikzpicture}
-\caption{If $(a,b)$ is on the graph of $f$, then $(b,a)$ is on the graph of $f^{-1}$. The dashed left half of the parabola is left out so that $x^2$ can be undone.}\label{fig:m12mirror}
-\end{figure}
+\captionsetup{width=\linewidth}\captionof{figure}{The chord $AB$, turned by $-b$.}\label{fig:m12chord}
+\end{minipage}
 
-\begin{example}{Reading the sensor}\label{ex:m12pt}
-The standard formula for the platinum sensor is
-\[R=f(T)=100\,(1+AT+BT^2),\qquad A=3.9083\cdot10^{-3},\quad B=-5.775\cdot10^{-7},\quad0\le T\le850.\]
-Find the inverse and convert 150.00~ohms.
+Compare. This is the first formula, for any $a$ and $b$. For the third put $\frac\pi2-a$ in place of $a$, because $\sin(a+b)=\cos\bigl((\frac\pi2-a)-b\bigr)$. For the second and the last put $-b$ in place of $b$.\hfill\qedsymbol
 
-\solution
-\step{Inverse exists} The parabola has its vertex at $T=-\frac A{2B}\approx3384$ and opens downward, so $f$ is strictly increasing to the left of 3384. From 0 to 850 degrees the outputs go from 100 to 390.48 ohms.
+Divide the third formula by the second, and then top and bottom by $\cos a\cos b$. Wherever the three tangents exist, $\tan(a+b)=\dfrac{\tan a+\tan b}{1-\tan a\tan b}$.
 
-\step{Solve} $BT^2+AT+\left(1-\frac R{100}\right)=0$ has two roots, one on each side of the vertex. We need the one on the left. Since $B<0$, it is the one with the plus sign:
-\[T=f^{-1}(R)=\frac{-A+\sqrt{A^2-4B\left(1-\frac R{100}\right)}}{2B}.\]
+The formulas also turn the plane. The point $(x,y)=(r\cos b,r\sin b)$, turned about the origin by $a$, lands at $(r\cos(a+b),r\sin(a+b))$, which means
+\begin{equation}\label{eq:m12turn}
+(x,y)\ \longrightarrow\ (x\cos a-y\sin a,\ x\sin a+y\cos a).
+\end{equation}
 
-\step{Use it} $R=150.00$ gives $T\approx130.45$~$^\circ$C.
-\end{example}
+\projectstep{Formula (\ref{eq:m12turn}) turns a building about its vertical axis: use it for $x$ and $y$ of every corner and leave $z$ alone. Example~\ref{ex:m12camera} is your camera.}
 
-\quickq{Find the inverse of $f(x)=\sqrt{2x-6}$ with its domain.}
+\begin{property}{Double angles, squares and products, for all real $a$ and $b$}\label{prop:m12prod}
+\vspace{-7mm}\begin{gather*}
+\sin2a=2\sin a\cos a,\qquad\cos2a=\cos^2a-\sin^2a=2\cos^2a-1=1-2\sin^2a,\\
+\cos^2a=\tfrac12(1+\cos2a),\qquad\sin^2a=\tfrac12(1-\cos2a),\\
+\cos a\cos b=\tfrac12\bigl(\cos(a-b)+\cos(a+b)\bigr),\qquad\sin a\sin b=\tfrac12\bigl(\cos(a-b)-\cos(a+b)\bigr),\\
+\sin a\cos b=\tfrac12\bigl(\sin(a+b)+\sin(a-b)\bigr).
+\end{gather*}
+\end{property}
 
-\section{Pieces and symmetry}
+Put $b=a$ for the first line, and solve it for the squares. With $\frac a2$ in place of $a$ this gives half angles: $\cos\frac a2=\pm\sqrt{\frac{1+\cos a}2}$, with the sign that belongs to the place of $\frac a2$ on the circle. For the products add or subtract two addition formulas, and half of the terms cancel.
 
-\keyidea{A function may use different formulas on different parts of its domain. And every function on a domain that is symmetric about 0 is the sum of an even and an odd one.}
+Such equations are \term[identity]{identities}: they hold wherever both sides have a meaning. A computer finds false ones fast. \cmd{x = 9*rand(1, 1000)} makes 1000 random numbers between 0 and 9, and the largest error of $\sin2x=2\sin x$ there, \cmd{max(abs(sin(2*x) - 2*sin(x)))}, is about 2.6.
 
-You know one function in pieces: $|x|$ is $x$ for $x\ge0$ and $-x$ for $x<0$. Such a function is called \term[piecewise function]{piecewise}. Check whether the pieces meet.
+\quickq{Find $\sin15\dg$ exactly. If $\cos x=\frac14$, what is $\cos2x$?}
 
-\begin{example}{Can a raise cost you money?}\label{ex:m12tax}
-Take an invented income tax: nothing on the first 12{,}000 dollars, 20\% on the part from there to 40{,}000, and 40\% on the part above. A friend with an income of 39{,}900 refuses a raise of 200 dollars, ``because then I pay 40\%''. Is that wise?
+\section{When waves add up}
 
-\solution
-\[\text{tax}(x)=\begin{cases}0&\text{if }0\le x\le12{,}000,\\0.2(x-12{,}000)&\text{if }12{,}000<x\le40{,}000,\\5600+0.4(x-40{,}000)&\text{if }x>40{,}000.\end{cases}\]
-The pieces meet at 40{,}000, where both give 5600, so nothing jumps. The higher rate applies only to the 100 dollars above the limit. The raise costs $100\cdot0.2+100\cdot0.4=60$ dollars of tax, and 140 remain.
-\end{example}
+\keyidea{Waves of the same frequency add up to one wave, and the shift decides how high it is.}
 
-The \term[floor function]{floor} $\lfloor x\rfloor$ is the largest whole number that isn't larger than $x$: $\lfloor2.9\rfloor=2$ and $\lfloor-0.5\rfloor=-1$. It is constant from one whole number to the next, so it can't be undone. The same is true of rounding, $\left\lfloor x+\frac12\right\rfloor$: the digits that a display drops are lost.
-
-\begin{definition}{Even and odd functions}\label{def:m12even}
-Let the domain of $f$ be symmetric about 0, so that it contains $-x$ whenever it contains $x$. Then $f$ is \term[even function]{even} if $f(-x)=f(x)$ for all $x$, and \term[odd function]{odd} if $f(-x)=-f(x)$ for all $x$.
-\end{definition}
-
-So $x^2$ and $x^4$ are even, and $x$ and $x^3$ are odd. An even graph is its own mirror image in the $y$-axis. An odd one looks the same after half a turn about the origin.
-
-\begin{theorem}{Even part and odd part}\label{thm:m12parts}
-Every function $f$ on a domain that is symmetric about 0 is the sum of an even function $e$ and an odd function $o$ in exactly one way:
-\[e(x)=\frac{f(x)+f(-x)}2,\qquad o(x)=\frac{f(x)-f(-x)}2.\]
+\begin{theorem}{One wave from two}\label{thm:m12one}
+Let $a$ and $b$ be real, not both 0. Let $R=\sqrt{a^2+b^2}$, and let $\varphi$ be the angle of the direction from the origin to $(a,b)$. Then $a\cos x+b\sin x=R\cos(x-\varphi)$ for all $x$.
 \end{theorem}
+
 \begin{proof}
-Exchange $x$ and $-x$: $e$ stays and $o$ changes its sign. Their sum is $f(x)$. Now let $f=e+o$ with \emph{any} even $e$ and odd $o$. Then $f(-x)=e(x)-o(x)$. Add this to $f(x)=e(x)+o(x)$, or subtract it, and the two formulas come out, so there is no other choice.
+The point $(a,b)$ has the distance $R$ from the origin, so $a=R\cos\varphi$ and $b=R\sin\varphi$. Therefore the left side is $R(\cos x\cos\varphi+\sin x\sin\varphi)=R\cos(x-\varphi)$.
 \end{proof}
 
-For $f(x)=\frac1{1-x}$ on $(-1,1)$ the parts are $\frac1{1-x^2}$ and $\frac x{1-x^2}$. Problem~17 uses this to remove the zero error of a magnetic sensor.
+For example, $3\cos x+4\sin x=5\cos(x-\varphi)$, where $\varphi\approx0.927$ is the angle of the point $(3,4)$. A wave with any other shift first splits into a cosine and a sine. So the sum of waves of one frequency is always one wave, or 0.
 
-\quickq{Find the even and the odd part of $f(x)=(x+1)^3$.}
+For two equal waves there is a shorter way. The product formula from right to left says $\cos u+\cos v=2\cos\frac{u-v}2\cos\frac{u+v}2$. So a delay of $\tau$ gives
+\begin{equation}\label{eq:m12delay}
+\cos\omega t+\cos\omega(t-\tau)=2\cos\frac{\omega\tau}2\cdot\cos\Bigl(\omega t-\frac{\omega\tau}2\Bigr).
+\end{equation}
+The amplitude is $2\left|\cos\frac{\omega\tau}2\right|$. For $\tau>0$ it is 0 exactly if $\omega\tau=\pi,3\pi,5\pi,\ldots$
 
-\lab{A sensor and its mirror image}{\cmd{linspace}, \cmd{.*} \cmd{./} \cmd{.\^{}}, \cmd{@(x)}, \cmd{plot}, \cmd{hold on}, \cmd{axis}}
+\begin{example}{How exact must the headphones be?}\label{ex:m12error}
+The loudspeaker should play half a period late, but it is 0.1~ms later than that. At 200~Hz the period is 5~ms, so the error is the angle $\delta=2\pi\cdot\frac{0.1}5\approx0.126$. With $\omega\tau=\pi+\delta$ the amplitude is $2\left|\cos\left(\frac\pi2+\frac\delta2\right)\right|=2\sin\frac\delta2\approx0.126$, and 13\% of the hum is left. At 2000~Hz $\delta$ is ten times as large, and $2\sin\frac\delta2\approx1.18$. This tone is \emph{louder} than without headphones. High tones have to be kept out by the cushion around your ear.
+\end{example}
 
-A variable can hold a whole list of numbers. \cmd{linspace(0, 850, 1000)} makes a list of 1000 numbers from 0 to 850 at equal distances, and \cmd{[0 850]} is a list of two. To multiply, divide or raise a list \emph{number by number}, put a point before the sign: \cmd{T.*T}, \cmd{1./T}, \cmd{T.\^{}2}.
+Two tones of \emph{different} frequencies $f_1$ and $f_2$ drift in and out of step. By the same formula their sum is a tone of the frequency $\frac{f_1+f_2}2$ times the slow factor $2\cos\bigl(\pi(f_1-f_2)t\bigr)$, which makes it swell and fade. These are \term{beats}. The slow factor reaches full size twice in its period, so there are $|f_1-f_2|$ beats per second.
 
-\cmd{f = @(T) 100*(1 + A*T + B*T.\^{}2)} stores a function. Read \cmd{@(T)} as ``the function that takes \cmd{T} to''. Then \cmd{f(50)} is one number, and \cmd{f(T)} with the list \cmd{T} is a list. \cmd{plot(x, y, 'b')} draws the points of two lists and joins them, here in blue. \cmd{hold on} keeps the picture so that the next curve goes on top, until \cmd{hold off}. \cmd{axis} sets the ends of the two axes. In \cmd{fprintf}, \cmd{\%d} is the place for a whole number.
+\quickq{How large does $\sin x+\cos x$ get? The Moon's tide has the period 12.42~h, the Sun's 12.00~h. How often do they peak together?}
 
-\labcode{labs/ch02_sensor.m}
-\labout{labs/out/ch02_sensor.txt}
+\section{Inverse functions and equations}
 
-\cmd{abs(g(R) - T) < 1e-9} gives 1 for true and 0 for false at each temperature, and \cmd{all} is 1 only if all of them are true. To draw the inverse you don't need its formula: \cmd{plot(R, T)} exchanges the coordinates, and that is the mirror image in $y=x$.
+\keyidea{An inverse function gives one solution, the circle a second, and full turns the rest.}
 
-\textbf{Now you.} (a)~Plot \cmd{g(R)} against \cmd{R} in a third color. It must cover the red curve. (b)~Change the plus before \cmd{sqrt} to a minus. What does \cmd{g(119.40)} give now, and where on the parabola is that? (c)~Store \cmd{s = @(t) c(t) + 0.4*c(t - 3)} for the clap \cmd{c = @(t) 1./(1 + 50*(t - 0.5).\^{}2)}, and plot \cmd{s(t)} and \cmd{s(2*t)} from 0 to 5.
+Sine, cosine and tangent take each value infinitely often. To undo them we choose one piece of each, on which it only rises or only falls. There it has an inverse (Chapter~1).
 
-\begin{keepbox}{Standard functions and how to undo them}
-\small\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{@{}l@{\quad}l@{\quad}l@{\quad}l@{\quad}l@{\quad}l@{}}
-\textbf{Function} & \textbf{Domain} & \textbf{Range} & \textbf{Symmetry} & \textbf{Undo on} & \textbf{Inverse}\\
-$x^2$ & all $x$ & $[0,\infty)$ & even & $[0,\infty)$ & $\sqrt x$\\
-$x^3$ & all $x$ & all $y$ & odd & all $x$ & $\sqrt[3]x$\\
-$\frac1x$ & $x\ne0$ & $y\ne0$ & odd & $x\ne0$ & $\frac1x$\\
-$\frac1{x^2}$ & $x\ne0$ & $(0,\infty)$ & even & $(0,\infty)$ & $\frac1{\sqrt x}$\\
-$\sqrt x$ & $[0,\infty)$ & $[0,\infty)$ & none & $[0,\infty)$ & $x^2$ on $[0,\infty)$\\
-$\lfloor x\rfloor$ & all $x$ & whole numbers & none & nowhere & none\\
-$a(x-h)^2+k$, $a>0$ & all $x$ & $[k,\infty)$ & mirror $x=h$ & $[h,\infty)$ & $h+\sqrt{\frac{x-k}a}$
+\begin{definition}{Arcsine, arccosine, arctangent}\label{def:m12arc}
+\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}lll@{}}
+$y=\arcsin x$ means $\sin y=x$ and $-\frac\pi2\le y\le\frac\pi2$,&for $-1\le x\le1$;\\
+$y=\arccos x$ means $\cos y=x$ and $0\le y\le\pi$,&for $-1\le x\le1$;\\
+$y=\arctan x$ means $\tan y=x$ and $-\frac\pi2<y<\frac\pi2$,&for every real $x$.
 \end{tabular}
+\end{definition}
+
+\index{arcsine}\index{arccosine}\index{arctangent}
+Calculators write $\sin^{-1}$, and that isn't $\frac1{\sin}$. Outside the piece you don't come back: $\arcsin(\sin\frac{5\pi}6)=\arcsin\frac12=\frac\pi6$.
+
+The arctangent can't tell the direction of $(x,y)$ from the opposite one, because $(-x,-y)$ has the same slope. So programs have a function that takes both coordinates, $y$ first: \term[atan2]{$\operatorname{atan2}(y,x)$} is the angle of the point $(x,y)\ne(0,0)$, in $(-\pi,\pi]$. For $x>0$ it is $\arctan\frac yx$. For $x<0$ add $\pi$ if $y\ge0$, and subtract $\pi$ if $y<0$. For $x=0$ it is $\pm\frac\pi2$, with the sign of $y$. The angle in Theorem~\ref{thm:m12one} is $\varphi=\operatorname{atan2}(b,a)$.
+
+\begin{method}{The three basic equations}\label{met:m12eq}
+Here $k$ runs through all whole numbers, and $-1\le c\le1$ in the first two lines.
+\[\begin{array}{ll}
+\cos x=c:&x=\pm\arccos c+2\pi k\\
+\sin x=c:&x=\arcsin c+2\pi k\quad\text{or}\quad x=\pi-\arcsin c+2\pi k\\
+\tan x=c:&x=\arctan c+\pi k
+\end{array}\]
+\end{method}
+
+The second solutions are mirror images on the circle. Bring everything else to this form: write $a\cos x+b\sin x=c$ as one wave, and if $2x$ and $x$ occur together, use an identity and factor. For example, $\sin2x=\cos x$ becomes $\cos x\,(2\sin x-1)=0$, so on $[0,2\pi)$ either $x=\frac\pi2,\frac{3\pi}2$ or $x=\frac\pi6,\frac{5\pi}6$. If you divide by $\cos x$ at the start, you lose the first two.
+
+\begin{example}{When can the ship enter?}\label{ex:m12ship}
+A ship needs 2.5~m of water in the harbor of Example~\ref{ex:m12fit}. With $\theta=\frac{2\pi(t-2)}{12.4}$ the condition $3.1+1.6\cos\theta\ge2.5$ becomes $\cos\theta\ge-0.375$. The limits are $\theta=\pm\arccos(-0.375)\approx\pm1.955$, and between them the cosine is larger. So $|t-2|\le\frac{12.4}{2\pi}\cdot1.955\approx3.86$. The ship can enter from 3.86 hours before each high water until 3.86 hours after it.
+\end{example}
+
+Add the full turns \emph{before} you divide by a factor: $\cos3x=\frac12$ means $3x=\pm\frac\pi3+2\pi k$, so $x=\pm\frac\pi9+\frac{2\pi}3k$. These are six solutions in $[0,2\pi)$, not two.
+
+\quickq{Find all solutions of $\tan2x=1$. Find $\arccos(\cos5)$ exactly.}
+
+\section{The laws of sines and cosines}
+
+\keyidea{Three suitable measurements fix a triangle, and two laws give the rest.}
+
+\begin{theorem}{Laws of cosines and sines}\label{thm:m12laws}
+In every triangle with the sides $a,b,c$ opposite the angles $A,B,C$,
+\[c^2=a^2+b^2-2ab\cos C,\qquad\frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C},\qquad\text{area}=\tfrac12ab\sin C.\]
+\end{theorem}
+\begin{proof}
+Put the corner $C$ at the origin and $B$ at $(a,0)$. Then $A$ is $(b\cos C,b\sin C)$, whether the angle $C$ is acute or obtuse, and the squared distance from $A$ to $B$ is
+\[c^2=(b\cos C-a)^2+b^2\sin^2C=a^2+b^2-2ab\cos C.\]
+The height of $A$ over the side $a$ is $b\sin C$, which gives the area $\frac12ab\sin C$. The other sides give the same area: $\frac12ab\sin C=\frac12bc\sin A=\frac12ca\sin B$. Divide by $\frac12abc$ and invert.
+\end{proof}
+\index{law of cosines}\index{law of sines}
+
+Use the law of cosines if you know three sides, or two sides and the angle between them. If you know two angles, find the third from $A+B+C=\pi$ and use the law of sines. In \term{triangulation} you measure one length, and all the rest are angles.
+
+\begin{example}{A target across the bay}\label{ex:m12target}
+Two stations $A$ and $B$ stand 500~m apart. They see a target $C$ at angles of $62\dg$ and $71\dg$ to the baseline. So $C=180\dg-62\dg-71\dg=47\dg$, and the distance from $A$ is $|AC|=\frac{500\sin71\dg}{\sin47\dg}\approx646.4$~m. From the baseline the target is $646.4\cdot\sin62\dg\approx570.8$~m away.
+\end{example}
+
+Two sides and an angle that is \emph{not} between them can fit two triangles. For $A=35\dg$, $b=10$ and $a=7$ the law of sines gives $\sin B\approx0.819$, so $B\approx55.0\dg$ or $B\approx125.0\dg$. The side 7 swings about $C$ and reaches the base line, which is $b\sin A\approx5.74$ away, in two places. With $a<5.74$ there is no triangle, and with $a=5.74$ or $a\ge b$ there is one.
+
+\quickq{A triangle has the sides 5, 7 and 8. Find the angle opposite 7.}
+
+\lab{Find the hum, then silence it}{function files, \cmd{mean}, \cmd{atan2}, \cmd{if}, \cmd{sound}, \cmd{pause}, \cmd{title}, \cmd{xlabel}, \cmd{legend}}
+
+Headphones must first find the hum among other sounds. Suppose the readings are $y=m+a\cos\omega t+b\sin\omega t$. Multiply by $\cos\omega t$. By Property~\ref{prop:m12prod} every term becomes a sum of waves, which have the mean 0 over whole periods. Only $a\cos^2\omega t=\frac a2+\frac a2\cos2\omega t$ leaves the mean $\frac a2$. So $a$ is twice the mean of $y\cos\omega t$, and $b$ is twice the mean of $y\sin\omega t$. This \emph{function file} does it. Its first line names the results, the function and the inputs. Save it as \cmd{fitwave.m} in your current folder, and use \cmd{fitwave} like \cmd{sqrt}.
+
+\labcode{labs/fitwave.m}
+
+The script takes one second of sound, finds the hum and plays the opposite wave, a little late. What stands between \cmd{if} and \cmd{end} runs only when the condition is true.
+
+\labcode{labs/ch02_silence.m}
+\labout{labs/out/ch02_silence.txt}
+
+The high tone drops out, because its products are waves with the mean 0 as well. To listen, remove the \cmd{\%} before \cmd{sound} and use headphones. \cmd{sound(y, fs)} plays numbers between $-1$ and 1, so we halve \cmd{rest}, and \cmd{pause(1.5)} waits 1.5~s.
+
+\textbf{Now you.} (a)~Predict the output for a hum of 2000~Hz, then run it. (b)~The mean temperatures of the months in Seoul, 1991 to 2020, are $-2.0$, 0.7, 6.1, 12.6, 18.2, 22.7, 25.3, 26.1, 21.7, 15.0, 7.5 and 0.2~$\dg$C. With \cmd{t = 0.5:11.5}, which is $0.5,1.5,\ldots,11.5$ months, fit a wave. When is the peak? Plot data and wave with \mbox{\cmd{title('Seoul')}}, \mbox{\cmd{xlabel('months')}} and \mbox{\cmd{legend('data', 'wave')}}. (c)~Type \cmd{figure} for a new window and plot the residuals \cmd{r}. How large are \cmd{min(r)} and \cmd{max(r)}? Fit the wave that you see there, too. (d)~Fit only the first 9 months. Which condition in the file is broken? (e)~Plot the points $(\cos u,\sin u)$ for $0\le u\le2\pi$. Then type \cmd{axis equal} (same unit on both axes).
+
+\begin{keepbox}{The wave in the data}
+\cmd{[m, A, p] = fitwave(t, y, T)} finds mean, amplitude and peak time of the wave with the period \cmd{T}. If the readings are equally spaced over whole periods, no such wave has a smaller sum of squared residuals (proved in Volume~M5, Chapter~4). Always plot the residuals.
 \end{keepbox}
 
-\projectstep{Store \cmd{px = @(x) 320 + 40*x} and \cmd{py = @(y) 240 - 40*y} with their inverses. They put a point given in meters on a picture of 640 by 480 pixels, whose rows count from the top. In the project the command \cmd{plot} does this step for you.}
-
 \begin{chaptersummary}
-\begin{center}\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{@{}L{38mm}L{108mm}@{}}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{27mm}L{124mm}@{}}
 \toprule
-Range & all $y$ for which $f(x)=y$ has a solution $x$ in the domain\\
-Line, parabola & $y=y_1+m(x-x_1)$; $\ y=a(x-h)^2+k$ with $h=-\frac b{2a}$\\
-Moving a graph & $c\,f\bigl(k(x-h)\bigr)+d$ takes $(u,v)$ to $\left(h+\frac uk,\ cv+d\right)$\\
-Composition & $(f\circ g)(x)=f\bigl(g(x)\bigr)$, where $g$ acts first; $\ (f\circ g)^{-1}=g^{-1}\circ f^{-1}$\\
-Inverse & exists if $f$ is one-to-one, as when strictly increasing; mirror in $y=x$\\
-Even and odd parts & $\frac{f(x)+f(-x)}2$ and $\frac{f(x)-f(-x)}2$\\
+Triangle & $c^2=a^2+b^2-2ab\cos C$; $\ \frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C}$; $\ $ area $\frac12ab\sin C$\\
+Circle & $180\dg=\pi$, $\ s=r\theta$, sector $\frac12r^2\theta$, rim speed $r\omega$; $\ \cos^2t+\sin^2t=1$\\
+Wave & $m+A\cos\frac{2\pi(t-t_0)}T$: mean, amplitude, period, peak time; $\ \omega=\frac{2\pi}T=2\pi f$\\
+Addition & $\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b$, $\ \sin(a\pm b)=\sin a\cos b\pm\cos a\sin b$\\
+One wave & $a\cos x+b\sin x=R\cos(x-\varphi)$, $R=\sqrt{a^2+b^2}$, $\varphi=\operatorname{atan2}(b,a)$\\
+Ranges & arcsin: $[-\frac\pi2,\frac\pi2]$; $\ $ arccos: $[0,\pi]$; $\ $ arctan: $(-\frac\pi2,\frac\pi2)$; $\ $ atan2: $(-\pi,\pi]$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -270,82 +327,81 @@ Even and odd parts & $\frac{f(x)+f(-x)}2$ and $\frac{f(x)-f(-x)}2$\\
 \problems
 \problemgroup{Check the ideas}
 \begin{problem}
-In which of these does the equation make $y$ a function of $x$? Where it does, give the domain. \begin{mbrow}\item $x^2+y=9$\item $x^2+y^2=9$\item $y^3=x$\item $|y|=x$\item $xy=1$\end{mbrow}
+Convert $225\dg$ and $-18\dg$ to radians and $\frac{7\pi}4$ and $2$ to degrees. Then find without a computer: \begin{mbrow}\item $\cos\left(-\frac{3\pi}4\right)$\item $\tan\frac{4\pi}3$\item $\sin\frac{7\pi}2$\end{mbrow}
 \end{problem}
 \begin{problem}
-Find the domain: \begin{mbrow}\item $\sqrt{5-2x}$\item $\dfrac{x+3}{x^2-9}$\item $\dfrac1{\sqrt{x^2-4x}}$\item $\sqrt{x}+\sqrt{1-x}$\end{mbrow}
+Find the center and radius of the circle $x^2+y^2-6x+4y=12$. Is the origin inside? Where does the circle cross the $x$-axis?
 \end{problem}
 \begin{problem}
-Find the range: \begin{mbrow}\item $x^2-6x+11$\item $4-2\sqrt{x+1}$\item $\dfrac{x}{x+2}$\item $x^2$ with the domain $(-3,2]$\end{mbrow}
+$\sin a=\frac35$ and $\frac\pi2<a<\pi$. Find $\cos a$, $\sin2a$, $\cos2a$ and $\tan\left(a+\frac\pi4\right)$.
 \end{problem}
 \begin{problem}
-The point $(4,6)$ is on the graph of $f$. Find a point on the graph of
-\begin{rowparts}\item $f(x+1)-2$\item $\frac12f(-x)$\item $-2f(3x+6)+1$\item $f^{-1}(x)$, if it exists\end{rowparts}
+Find exactly: \begin{mbrow}[itemjoin=\enspace]\item $\cos\frac{7\pi}{12}$\item $\sin\frac\pi8$\item $\arccos(-\frac{\sqrt3}2)$\item $\arctan(\tan\frac{3\pi}4)$\item $\cos(\arctan2)$\end{mbrow}
 \end{problem}
 \begin{problem}
-Let $f(x)=\dfrac1{x-1}$ and $g(x)=\sqrt x$. Find $f\circ g$, $g\circ f$ and $f\circ f$ with their domains.
+Give the mean, amplitude, period and first peak with $t>0$: \begin{rowparts}\item $5+2\cos\frac{\pi t}6$\item $1-3\sin4t$\item $-8\cos t+15\sin t$\end{rowparts}
 \end{problem}
 \begin{problem}
-Find the inverse and its domain: \begin{mbrow}\item $5-2x$\item $\dfrac{x-1}{x+4}$\item $(x-1)^2+2$ on $(-\infty,1]$\item $\sqrt[3]{x+8}-1$\end{mbrow}
+Find all real solutions: \begin{mbrow}\item $2\sin x=\sqrt3$\item $\cos^2x=\cos x$\item $\tan3x=-1$\end{mbrow}
 \end{problem}
 \begin{problem}
-Even, odd or neither? \begin{mbrow}\item $x^3-4x$\item $x^2|x|$\item $x^3+1$\item $\lfloor x\rfloor$\item the product of two odd functions\item the composition of two odd functions\end{mbrow}
+True or false? Give a reason. \begin{mbrow}\item A pizza of 42~cm has about twice the area of one of 30~cm.\item $\arcsin x+\arccos x=\frac\pi2$ for $-1\le x\le1$.\item Two waves of the amplitudes 3 and 4 and the same frequency can add up to a wave of the amplitude 8.\item If $c^2>a^2+b^2$, then the angle $C$ is obtuse.\end{mbrow}
 \end{problem}
 \problemgroup{Use them}
 \begin{problem}
-A spring is 14.2~cm long with a load of 300~g and 17.8~cm with 750~g. Write the length as a linear function of the load, and say what its two constants mean. Turn the spring into a scale by finding the inverse. What does it show at 26~cm, and why may that be wrong?
+The voltage of a wall socket is $325\sin\omega t$ volts with $\omega=2\pi\cdot50$ per second. A heater of 50~ohms takes the power $\frac{V^2}{50}$ watts at the voltage $V$. \begin{mbrow}[itemjoin=\enspace]\item Write the power as a mean plus a wave. How many times a second does it swing?\item Which steady voltage would give the same mean power?\end{mbrow}
 \end{problem}
 \begin{problem}
-A small theater sells 240 tickets a night at 15 dollars. Each dollar more costs it 8 visitors, and each visitor costs it 3 dollars. Which price brings the most profit, and how much more is that than now?
+Your line of sight to the horizon touches the Earth ($R=6{,}371$~km), and there it is perpendicular to the radius. \begin{mbrow}[itemjoin=\enspace]\item Show that from the height $h$ you see $\sqrt{2Rh+h^2}$ far. How far is that from a tower of 100~m?\item The light of a lighthouse is 60~m above the sea. From how far away can a sailor see it whose eyes are 12~m above the water?\end{mbrow}
 \end{problem}
 \begin{problem}
-A 12-volt battery with an inner resistance of 2~ohms gives a device of $R$ ohms the power $P(R)=\dfrac{144R}{(R+2)^2}$ watts, $R\ge0$. Find the range of $P$ by solving for $R$. Which device gets the most? Show that $R$ and $\frac4R$ get the same power, and explain why you can't find $R$ by measuring $P$.
+A belt runs around two wheels of radius 20~cm and 5~cm whose centers are 30~cm apart (without crossing). \begin{mbrow}[itemjoin=\enspace]\item Draw the radii to the points where the belt leaves the wheels. They are perpendicular to the belt. Show that they make the angle $\frac\pi3$ with the line of centers.\item Find the length of the belt.\item The large wheel turns 3 times a second. How often does the small one turn?\end{mbrow}
 \end{problem}
 \begin{problem}
-A drawing program shows the point $(x,y)$ of a plan, in meters, at the pixel $X=320+40x$, $Y=240-40y$. You click on the pixel $(400,90)$. Which point of the plan is that? Then you zoom in by the factor 2, and the point under the mouse stays where it is. Find the new formulas for $X$ and $Y$.
+A wind turbine turns 12 times a minute. Its hub is 90~m above the ground and its blades are 60~m long. \begin{mbrow}[itemjoin=\enspace]\item How fast does the tip of a blade move?\item Write the height of the tip as a function of time, starting at the top.\item How long is it above 120~m in each turn?\end{mbrow}
 \end{problem}
 \begin{problem}
-An exchange office gives you $f(x)=0.90(x-5)$ euros for $x$ dollars, and $g(y)=1.06(y-5)$ dollars for $y$ euros. You change 200 dollars and at once change everything back. What is left? Find $g\circ f$ and $f^{-1}$. Which dollars does $f^{-1}(y)$ calculate, and why isn't $g$ the inverse of $f$?
+The tide in a harbor follows $1.6\cos x$ and in a bay behind it $0.9\cos(x-1.2)$, both in meters around the mean, where $x$ grows by $2\pi$ in 12.4~hours. The current in the channel between them depends on the \emph{difference}, harbor minus bay. Write the difference as one wave. How long before or after high water in the harbor is it largest?
 \end{problem}
 \begin{problem}
-A garage charges 3 dollars for each hour or part of an hour, but at most 20 dollars a day. Explain why $-\lfloor-t\rfloor$ rounds $t$ \emph{up}. Write the price $p(t)$ for $0<t\le24$ as a piecewise function, and sketch it. You paid 12 dollars. What can you say about your time?
+A robot arm has two links of 40~cm and 30~cm. Its shoulder is at the origin, and the hand must reach $(50,20)$. \begin{mbrow}[itemjoin=\enspace]\item Find the angle inside the arm at the elbow.\item Find the two possible directions of the upper link.\item Which points can the hand reach at all?\end{mbrow}
 \end{problem}
 \begin{problem}
-With the tax of Example~\ref{ex:m12tax}, let $n(x)=x-\text{tax}(x)$ be what remains of the income $x$. Write $n$ in pieces. Why does it have an inverse? Which income is needed for 46{,}400 dollars after tax?
+Two points $P$ and $Q$ lie across a river. From $A$ and $B$ on your side, 200~m apart, you measure $\angle BAP=95\dg$, $\angle BAQ=48\dg$, $\angle ABP=41\dg$ and $\angle ABQ=88\dg$. How far apart are $P$ and $Q$?
 \end{problem}
 \begin{problem}
-Gas flows into a round balloon at 100~cm$^3$ per second, beginning with an empty one. \begin{parts}\item Write the radius $r$ after $t$ seconds as a chain of simple steps. (A ball has the volume $\frac43\pi r^3$.)\item Undo the steps in the opposite order. When is the radius 10~cm?\item How long does the balloon take from 10~cm to 20~cm?\end{parts}
+In a three-phase supply the wires carry $\cos x$, $\cos\left(x-\frac{2\pi}3\right)$ and $\cos\left(x+\frac{2\pi}3\right)$, times 325~V. \begin{mbrow}[itemjoin=\enspace]\item Show that the three add up to 0 at every moment.\item Find the amplitude of the voltage \emph{between} the first two wires, which is their difference.\end{mbrow}
 \end{problem}
 \begin{problem}
-The graph of $f$ is the line from $(0,0)$ up to $(1,3)$ and down to $(4,0)$. Another graph goes from $(10,1)$ up to $(8,7)$ and down to $(2,1)$. Write it as $c\,f\bigl(k(x-h)\bigr)+d$. Which point of it comes from $(2,2)$?
+A tuning fork gives 440~Hz. With a guitar string you hear 3 beats per second. \begin{mbrow}[itemjoin=\enspace]\item Which frequencies can the string have?\item You tighten the string a little, which raises its tone, and the beats slow down. What was its frequency?\item How long is one beat in (a)?\end{mbrow}
 \end{problem}
 \begin{problem}
-A magnetic sensor shows $s(B)=2.5+0.08B+0.0004B^2$ volts in a field of $B$ millitesla. Turned around, it sees the field $-B$. Write the odd part of $s$. What has disappeared? You read 2.91~V, turn the sensor, and read 2.11~V. Find $B$. What does the even part tell you about the sensor?
+Solve (a)~$\cos2x=\sin x$ and (b)~$\sin3x+\sin x=0$ on $[0,2\pi)$. (c)~On a ramp with the angle $\theta$, a robot of weight $W$ needs the force $W\sin\theta$ against gravity and $0.1\,W\cos\theta$ against friction. Its motors push with $0.5\,W$. How steep may the ramp be?
 \end{problem}
 \problemgroup{Explore and explain}
 \begin{problem}
-(Computer.) Many cheap instruments leave out the term $BT^2$ of the platinum sensor and calculate $T_1=\frac1A\left(\frac R{100}-1\right)$. \begin{parts}\item Plot the error $T_1-T$ for $T$ from 0 to 850.\item Show that it equals $\frac BA\,T^2$. From which temperature on is it larger than 1 degree?\item The instrument is used only between 0 and 100~$^\circ$C. Suggest a better straight line, and plot its error.\end{parts}
+(Computer.) Somebody reads the tide $\cos\frac{2\pi t}{12.4}$ only once a day, at $t=0,24,48,\ldots$ \begin{mbrow}[itemjoin=\enspace]\item Plot 40 readings as points. Which period do you see?\item In 24 hours the tide makes $\frac{24}{12.4}$ turns, almost 2. Use this to calculate the false period.\item Would 6 hours be better?\end{mbrow}
 \end{problem}
 \begin{problem}
-A student writes: ``$f(x)=\frac1x$ is strictly decreasing on $(-\infty,0)$ and on $(0,\infty)$, so it is strictly decreasing on its domain, and so it is one-to-one.'' \begin{parts}\item Which step is wrong? Give two numbers that show it. Is the end of the sentence true?\item Find a function on the interval $[0,2]$ that is one-to-one but neither strictly increasing nor strictly decreasing. What does its graph have to do?\end{parts}
+Two students solve $\sin x+\cos x=1$ on $[0,2\pi)$. Mira squares and gets $1+\sin2x=1$, so $x=0,\frac\pi2,\pi,\frac{3\pi}2$. Jon writes $\sin x=1-\cos x$, turns this into $2\sin\frac x2\cos\frac x2=2\sin^2\frac x2$ and then $\tan\frac x2=1$, so $x=\frac\pi2$. Explain what each of them did wrong, and solve the equation in a third way that has neither danger.
 \end{problem}
 \begin{problem}
-``The graphs of $f$ and $f^{-1}$ can meet only on the line $y=x$.'' Find a function that disproves this. Then show that it is true if $f$ is strictly increasing. (Suppose $f(a)=b$ and $f(b)=a$ with $a<b$.)
+Noise with the amplitude 1 is met by an opposite wave with the amplitude $B$ and the phase error $\delta$, so $\cos x-B\cos(x-\delta)$ is left. \begin{mbrow}[itemjoin=\enspace]\item Show that the amplitude of the rest is $\sqrt{1+B^2-2B\cos\delta}$, and draw a triangle in which this is a side.\item Which is worse, an amplitude that is 10\% too small or a phase that is $10\dg$ off?\item With $B=1$ and a fixed time error of 0.1~ms, up to which frequency does the second wave help at all?\end{mbrow}
 \end{problem}
 \problemgroup{Starred problems}
 \begin{starproblem}
-Find all functions $f(x)=\frac{ax+b}{cx+d}$ with $ad\ne bc$ that are their own inverse. Why is the condition $ad\ne bc$ there, and what do the graphs of your functions have in common?
+Let $s_n$ be the side of the regular polygon with $n$ corners \emph{in} the unit circle, and $t_n$ the side of the one \emph{around} it. \begin{parts}\item Show $s_n=2\sin\frac\pi n$ and $t_n=2\tan\frac\pi n$. Deduce $s_{2n}^2=2-\sqrt{4-s_n^2}$ and $t_n=2s_n/\sqrt{4-s_n^2}$.\item Compare areas and show $\frac n2s_n<\pi<\frac n2t_n$ for $n\ge3$. (Left: take $2n$ corners inside.)\item Prove $3.1410<\pi<3.1428$. Go from $s_6=1$ to 96 sides, as Archimedes did.\end{parts}
 \end{starproblem}
 \begin{starproblem}
-Write $f^{[n]}$ for $f\circ f\circ\cdots\circ f$ with $n$ copies of $f$, for $n=2,3,\ldots$ \begin{parts}\item For $f(x)=\frac x{1+x}$ and $x>0$ calculate $f^{[2]}$ and $f^{[3]}$, and find $f^{[n]}$.\item Let $\varphi(x)=\frac1x$. Show that $f=\varphi^{-1}\circ s\circ\varphi$ for a very simple function $s$. Explain with this why (a) came out so well.\item Use the same idea with $\varphi(x)=1-2x$ to find $f^{[n]}$ for $f(x)=2x(1-x)$. What happens to $f^{[n]}(0.1)$ for large $n$?\end{parts}
+\begin{parts}\item Show that $\cos(n+1)t=2\cos t\cos nt-\cos(n-1)t$.\item Deduce that for $n=1,2,3,\ldots$ there is a polynomial $T_n$ of degree $n$ with $\cos nt=T_n(\cos t)$ for all $t$, and find its leading coefficient. Write down $T_2$, $T_3$ and $T_4$.\item Find all $n$ roots of $T_n$, and explain why there are no others.\end{parts}
 \end{starproblem}
 \begin{starproblem}
-Let $f$ be defined for all real numbers, and let its graph be its own mirror image in the lines $x=a$ and $x=b$, where $a<b$. \begin{parts}\item Write both symmetries as equations, and show that $f\bigl(x+2(b-a)\bigr)=f(x)$ for all $x$.\item Now let the graph be symmetric in the line $x=a$ and look the same after half a turn about the point $(b,0)$. Show that $f$ repeats after $4(b-a)$. Draw an example with $a=0$ and $b=1$.\end{parts}
+$n$ antennas in a row send the same wave, each one delayed by the phase $\delta$ against its neighbor. Far away you receive $S=\sum_{k=0}^{n-1}\cos(x-k\delta)$. \begin{parts}\item Multiply $S$ by $2\sin\frac\delta2$ and use Property~\ref{prop:m12prod} so that almost all terms cancel. Show that for $\sin\frac\delta2\ne0$ the amplitude of $S$ is $\bigl|\sin\frac{n\delta}2\big/\sin\frac\delta2\bigr|$.\item What is the amplitude for $\delta=0$? For which $\delta$ between 0 and $2\pi$ do 8 antennas send nothing in your direction?\item The program \cmd{fitwave} needs that the readings of $\cos\omega t$ and of $\cos2\omega t$ have the mean 0. Show this for $n$ equally spaced readings that fill $P$ whole periods, if $n>2P$.\end{parts}
 \end{starproblem}
 \begin{starproblem}
-Five houses stand on a straight road at the kilometers $a_1<a_2<a_3<a_4<a_5$. A post box at $x$ makes the five residents walk $w(x)=|x-a_1|+|x-a_2|+\cdots+|x-a_5|$ kilometers in all. \begin{parts}\item Draw $w$ for the houses 0, 1, 3, 7, 14.\item Prove for any five positions that $w$ is smallest exactly at the middle house. (Take the houses in pairs from the outside and use the triangle inequality.)\item What changes with six houses? And what happens in (a) to the best place, and to the mean of the positions, if the last house moves from 14 to 50?\end{parts}
+A triangle has the sides $a,b,c$ and the area $F$. Let $s=\frac{a+b+c}2$. \begin{parts}\item Start from $16F^2=4a^2b^2-(2ab\cos C)^2$ and show that $F=\sqrt{s(s-a)(s-b)(s-c)}$.\item A rope of length $L$ is stretched around three posts. Two posts stand at the distance $c<\frac L2$. Where must the third stand for the largest area, and how large is it? (Use the inequality of the means, Chapter~1.)\end{parts}
 \end{starproblem}
 \begin{starproblem}
-Let $f(x)=\dfrac{x^2+ax+b}{x^2+1}$ with $a\ne0$. \begin{parts}\item Show that the range of $f$ is a closed interval $[m,M]$, and that $m+M=1+b$ and $mM=b-\frac{a^2}4$.\item Find all such $f$ with the range $[-1,3]$.\item For which intervals $[m,M]$ is there such an $f$?\end{parts}
+\begin{parts}\item Let $x,y>0$ and $xy<1$. Prove that $\arctan x+\arctan y=\arctan\frac{x+y}{1-xy}$. What must be changed for $xy>1$?\item Find $\arctan1+\arctan2+\arctan3$ exactly.\item Show that $\arctan\frac1{k^2+k+1}=\arctan(k+1)-\arctan k$ for $k\ge0$. Find a formula for the sum of these numbers from $k=0$ to $n$, and the value it approaches as $n$ grows.\end{parts}
 \end{starproblem}
 \countproblems

@@ -1,4 +1,5 @@
-% ch07_mirrors.m  Follow a beam over three mirrors through (0, 0, 0)
+% ch03_mirrors.m  Follow a beam over three mirrors through (0, 0, 0)
+reflect = @(d, n) d - 2*dot(d, n)/dot(n, n)*n;
 N = [1 0 0; 0 1 0; 0 0 1];       % row k is the normal of mirror k
 x = [3 4 5];                     % the lamp
 d = [-1 -2 -3]/norm([1 2 3]);    % the direction of the beam

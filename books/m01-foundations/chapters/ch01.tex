@@ -1,330 +1,454 @@
-\chapter{Numbers, Algebra and Inequalities}
+\chapter{Algebra and Functions}
 
 \begin{opening}
-Cut a sheet of A4 paper in half. The half has the same shape as the whole sheet. What must the ratio of its sides be?
+Eight planets, eight distances from the Sun, eight lengths of the year. Which formula is behind the numbers?
 \end{opening}
 
 \bigpicture
 
-Call the short side 1 and the long side $x$. Half the sheet has the sides $\frac x2$ and 1. Same shape means same ratio of long to short:
-\[\frac x1=\frac{1}{x/2},\qquad\text{so}\quad x^2=2\quad\text{and}\quad x=\sqrt2\approx1.414.\]
-Three lines, and all of this chapter is in them. The answer is a number that no fraction can write exactly, so we need to say what \emph{numbers} are. We rearranged an \emph{equation}, and each step has to be safe, or we get answers that are false. And we threw away $x=-\sqrt2$, because a length obeys the \emph{inequality} $x>0$.
+Take the Earth as the unit. Neptune is 30 times as far from the Sun, and its year is 164 times as long. So the year $T$ grows faster than the distance $a$. A \emph{function} turns one number into another, here $a$ into $T$, and to find the right one you need a small stock of candidates: lines and parabolas, polynomials, quotients, powers, exponentials. This chapter shows how to draw them, solve their equations and undo them.
 
-Inequalities will do more work than you expect. They say how far an approximation can be from the truth, and in this book that question comes up in every chapter. In the lab you will turn one of them into a program that finds $\sqrt2$ to eleven decimals in four steps.
+The last tool, the logarithm, answers the question. On axes where equal distances mean equal \emph{factors}, the eight points lie on a line of slope $\frac32$. That says $T=a^{3/2}$, Kepler's third law.
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[fig,x=5.6cm,y=5.6cm]
-\draw[shape fill](0,0)rectangle(1.4142,1);
-\draw[mbblue,thick](0.7071,0)--(0.7071,1)(0.7071,0.5)--(1.4142,0.5)(1.0607,0)--(1.0607,0.5)(0.7071,0.25)--(1.0607,0.25);
-\node at(0.3535,0.5){A1};\node at(1.0607,0.75){A2};\node at(1.2374,0.25){A3};\node at(0.8839,0.375){A4};\node[font=\scriptsize]at(0.8839,0.125){A5 and so on};
-\draw[latex-latex](0,-0.06)--node[anchor=north]{$\sqrt2$}(1.4142,-0.06);\draw[latex-latex](-0.06,0)--node[anchor=east]{$1$}(-0.06,1);
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,width=74mm,height=38mm,xmin=0,xmax=34,ymin=0,ymax=185,xtick={10,20,30},ytick={50,100,150},xlabel={$a$},ylabel={$T$}]
+\addplot[helper,domain=0:32]{x^1.5};
+\addplot[only marks,mark=*,mark size=1.6pt,mbblue]coordinates{(0.387,0.241)(0.723,0.615)(1,1)(1.52,1.88)(5.20,11.9)(9.57,29.4)(19.17,83.7)(30.18,163.7)};
+\node[anchor=south east,inner sep=3pt]at(axis cs:30.2,163.7){Neptune};
+\end{axis}
+\begin{axis}[xshift=82mm,width=74mm,height=38mm,xmode=log,ymode=log,xmin=0.25,xmax=50,ymin=0.1,ymax=400,grid=major,grid style={mbgrid},ticklabel style={font=\scriptsize},
+ xtick={1,10},xticklabels={1,10},ytick={0.1,1,10,100},yticklabels={0.1,1,10,100},axis line style={black!60},samples=20]
+\addplot[helper,domain=0.28:45]{x^1.5};
+\addplot[only marks,mark=*,mark size=1.6pt,mbblue]coordinates{(0.387,0.241)(0.723,0.615)(1,1)(1.52,1.88)(5.20,11.9)(9.57,29.4)(19.17,83.7)(30.18,163.7)};
+\node[anchor=north west,inner sep=3pt]at(axis cs:1,1){Earth};\node[anchor=south east,inner sep=3pt]at(axis cs:9.57,29.4){Saturn};
+\end{axis}
 \end{tikzpicture}
-\caption{Every cut makes two sheets of the same shape. The ratio $\sqrt2:1$ is the only one with this property.}\label{fig:m11paper}
+\caption{The same eight planets on ordinary axes and on axes whose steps are factors.}\label{fig:m11planets}
 \end{figure}
 
-\section{The real line}
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{8\baselineskip}}
+\section{Numbers and safe steps}
 
-\keyidea{Real numbers are the points of a line. Fractions lie everywhere on it, but they miss most of the points.}
+\keyidea{Some steps in an equation can be undone. Others add false solutions or lose true ones.}
 
-A \term{rational number} is a fraction $\frac mn$ of whole numbers with $n\ne0$. Its decimals stop or repeat, as in $\frac14=0.25$ and $\frac{3}{11}=0.272727\ldots$ The \term[real number]{real numbers} $\mathbb R$ are all decimals, repeating or not. A real number that isn't rational is called \term[irrational number]{irrational}. $\sqrt2$ is irrational. (Volume~M2, Chapter~2 proves it.)
+A \term{rational number} is a fraction $\frac mn$ of whole numbers, $n\ne0$. Its decimals stop or repeat. The \term[real number]{real numbers} $\mathbb R$ are all decimals, the points of a line. Between any two of them there is a fraction, but some, like $\sqrt2$, aren't fractions themselves (proved in Volume~M2, Chapter~1). They are called \term[irrational number]{irrational}. That the line has no holes is made precise in Volume~M3, Chapter~1. An \term{interval} is an unbroken piece of it: $[a,b]$ means $a\le x\le b$, $(a,b)$ means $a<x<b$, and $[a,\infty)$ means $x\ge a$.
 
-Between any two different real numbers there is a fraction: go far enough along the decimals, and one that stops fits between them. So on a computer, or with a ruler, you never notice that $\sqrt2$ isn't a fraction. In a proof you do. The curve $y=x^2-2$ passes from below zero to above zero at $\sqrt2$, and with fractions alone it would slip through a hole there. That the real line has no holes is taken for granted here. (Volume~M3, Chapter~2 makes it precise.)
+\textbf{Powers.} One rule, $a^{r+s}=a^ra^s$, decides what every exponent means: $a^0=1$ (since $a^0a^n=a^n$), $a^{-n}=\frac1{a^n}$, and $a^{1/n}$ is the $n$th root (its $n$th power is $a$). For $a,b>0$ and rational exponents,
+\[a^{r+s}=a^ra^s,\qquad a^{r-s}=a^r/a^s,\qquad(a^r)^s=a^{rs},\qquad(ab)^r=a^rb^r,\qquad a^{m/n}=\sqrt[n]{a^m}.\]
+The condition matters: $\bigl((-1)^2\bigr)^{1/2}=1$, but $(-1)^{2\cdot1/2}=-1$. A square root is never negative. So $\sqrt9=3$, while $x^2=9$ has the solutions $\pm\sqrt9$, and $\sqrt{x^2}=|x|$. This \term{absolute value} $|x|$ is $x$ for $x\ge0$ and $-x$ for $x<0$.
 
-You know the rules of arithmetic. They all follow from a few: $a+b=b+a$, $ab=ba$, $a(b+c)=ab+ac$, and the existence of $-a$ and, for $a\ne0$, of $\frac1a$. Division by 0 has no meaning, because no number $x$ solves $0\cdot x=1$.
+\textbf{Equations} are \term[equivalent equations]{equivalent}, written $\iff$, if they have the same solutions. A one-way step is written $\Rightarrow$: $u=v$ gives $u^2=v^2$, but $u^2=v^2$ gives only $u=v$ \emph{or} $u=-v$.
 
-An \term{interval} is an unbroken piece of the line. A square bracket includes the endpoint and a round one leaves it out:
-\[[a,b]:\ a\le x\le b,\qquad(a,b):\ a<x<b,\qquad[a,\infty):\ x\ge a.\]
-The symbol $\infty$ isn't a number. It says that the interval doesn't end.
+\begin{method}{Is this step safe?}\label{met:m11safe}
+\begin{tabular}{@{}L{0.53\linewidth}@{\enspace}L{0.42\linewidth}@{}}
+Add a number, multiply by a number $\ne0$ & safe, can be undone\\
+Square, or multiply by an expression with $x$ & may add solutions: test them\\
+Divide by an expression with $x$ & may lose solutions: factor instead\\
+Take the root of both sides & write $\sqrt{u^2}=|u|$, or $\pm$
+\end{tabular}
+\end{method}
 
-\quickq{Write $0.1\overline{6}=0.1666\ldots$ as a fraction. (Subtract a tenth of the number, or multiply by 10 and subtract.)}
-
-\section{Exponents and roots}
-
-\keyidea{Most rules for powers follow from one: $a^{m+n}=a^m a^n$. It also decides what $a^0$, $a^{-n}$ and $a^{1/n}$ have to mean.}
-
-For a whole number $n\ge1$, $a^n$ is a product of $n$ factors. If the rule $a^{m+n}=a^ma^n$ is to hold for \emph{every} exponent, there is no choice left:
-\[a^0\cdot a^n=a^n\ \Rightarrow\ a^0=1,\qquad a^{-n}\cdot a^n=1\ \Rightarrow\ a^{-n}=\frac1{a^n},\qquad\bigl(a^{1/n}\bigr)^n=a\ \Rightarrow\ a^{1/n}=\sqrt[n]a.\]
-
-\begin{property}{Powers}\label{prop:m11powers}
-For $a,b>0$ and rational exponents $r,s$:
-\[a^{r+s}=a^ra^s,\qquad a^{r-s}=\frac{a^r}{a^s},\qquad(a^r)^s=a^{rs},\qquad(ab)^r=a^rb^r,\qquad a^{m/n}=\sqrt[n]{a^m}.\]
-\end{property}
-
-The condition $a>0$ matters: $\bigl((-1)^2\bigr)^{1/2}=1$, but $(-1)^{2\cdot1/2}=-1$. The reason is that $\sqrt a$ stands for the root that is \emph{not negative}, so $\sqrt9=3$ and never $-3$. The equation $x^2=9$ has two solutions, and you write them $\pm\sqrt9$. So
-\[\sqrt{x^2}=|x|,\]
-where $|x|$, the \term{absolute value}, is $x$ for $x\ge0$ and $-x$ for $x<0$. Try $x=-5$.
-
-A root in a denominator is easier to handle on top. Multiply by the \term{conjugate}, the same expression with the other sign, and use $(u-v)(u+v)=u^2-v^2$:
-\[\frac1{\sqrt{x+1}-\sqrt x}=\frac{\sqrt{x+1}+\sqrt x}{(x+1)-x}=\sqrt{x+1}+\sqrt x.\]
-This isn't only for beauty. On a computer, $\sqrt{x+1}-\sqrt x$ for $x=10^{15}$ is the difference of two nearly equal numbers, and most of the stored digits cancel. The form $\frac1{\sqrt{x+1}+\sqrt x}$ keeps them all.
-
-\begin{example}{The size of a sheet of A0}\label{ex:m11a0}
-A sheet of A0 has the area 1~m$^2$ and sides in the ratio $\sqrt2:1$. How long are they?
-
-\solution
-Let the short side be $s$. Then $s\cdot\sqrt2\,s=1$, so $s^2=2^{-1/2}$ and
-\[s=2^{-1/4}\approx0.841\text{ m},\qquad\sqrt2\,s=2^{1/2-1/4}=2^{1/4}\approx1.189\text{ m}.\]
-Four cuts later you have A4. Each cut divides the area by 2 and so every length by $\sqrt2$, which gives $2^{-1/4}\cdot2^{-2}\approx0.210$ m for the short side. Measure one.
-\end{example}
-
-\quickq{Simplify $\dfrac{(8x^6)^{1/3}}{x^{-1}}$ for $x>0$.}
-
-\section{The quadratic equation}\index{quadratic formula}
-
-\keyidea{Complete the square, and every quadratic equation becomes $(\text{something})^2=\text{number}$.}
-
-$x^2+6x$ is a square of side $x$ with two strips of width 3. The corner that is missing has the area $3^2=9$, so $x^2+6x=(x+3)^2-9$. In general
-\[x^2+px=\Bigl(x+\frac p2\Bigr)^2-\frac{p^2}4.\]
-
-\begin{theorem}{Quadratic formula}\label{thm:m11quad}
-Let $a\ne0$. The real solutions of $ax^2+bx+c=0$ are
-\[x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.\]
-There are two if the \term{discriminant} $D=b^2-4ac$ is positive, one if $D=0$, and none if $D<0$.
-\end{theorem}
-\begin{proof}
-Divide by $a$ and complete the square:
-\[x^2+\frac bax+\frac ca=0\iff\Bigl(x+\frac b{2a}\Bigr)^2=\frac{b^2}{4a^2}-\frac ca=\frac{b^2-4ac}{4a^2}.\]
-A square can't be negative, so there is no solution for $D<0$. Otherwise $x+\frac b{2a}=\pm\frac{\sqrt D}{2|a|}$, and since both signs occur, $|a|$ may be replaced by $a$.
-\end{proof}
-
-If the solutions are $x_1$ and $x_2$ (equal when $D=0$), then
-\[ax^2+bx+c=a(x-x_1)(x-x_2),\qquad x_1+x_2=-\frac ba,\qquad x_1x_2=\frac ca.\]
-Multiply out the product to see it. These relations check a solution in seconds. They also give a second root from the first one: if $x_1=2$ solves $3x^2-5x-2=0$, then $x_1x_2=-\frac23$ and so $x_2=-\frac13$.
-
-\begin{example}{How deep is the well?}
-You drop a stone into a well and hear the splash after $T=3.0$~s. Sound travels at 340~m/s, and a stone falls $4.9t^2$ meters in $t$ seconds. How deep is the water?
-
-\solution
-\step{Equation} The stone falls for $t$ seconds, and the sound comes up in the remaining $3-t$. Both cover the depth: $4.9t^2=340(3-t)$, or $4.9t^2+340t-1020=0$.
-
-\step{Solve} $t=\frac{-340+\sqrt{340^2+4\cdot4.9\cdot1020}}{9.8}\approx2.8804$. The other solution is negative and has no meaning here.
-
-\step{Depth} $4.9\cdot2.8804^2\approx40.7$ m. Without the time for the sound you would have said 44.1~m.
-\end{example}
-
-\quickq{For which numbers $k$ does $x^2+kx+9=0$ have exactly one solution?}
-
-\section{Equations without false solutions}
-
-\keyidea{Some steps can be undone and some can't. A step that can't be undone may add false solutions, so test the candidates. A step that divides may lose true ones.}
-
-Two equations are \term[equivalent equations]{equivalent}, written $\iff$, if they have the same solutions. Adding the same number to both sides is a reversible step, and so is multiplying by a number that isn't 0. Squaring runs only one way, written $\Rightarrow$: from $u=v$ follows $u^2=v^2$, but from $u^2=v^2$ follows only $u=v$ \emph{or} $u=-v$.
-
-\begin{example}{A root equation}
-Solve $\sqrt{x+7}=x-5$.
-
-\solution
-\step{Square} $\Rightarrow\ x+7=x^2-10x+25$, so $x^2-11x+18=0$, and $(x-9)(x-2)=0$. The candidates are 9 and 2.
-
-\step{Test} $x=9$: $\sqrt{16}=4=9-5$, true. $x=2$: $\sqrt9=3$, but $2-5=-3$, false. The only solution is 9. The candidate 2 solves $-\sqrt{x+7}=x-5$, which has the same square.
-\end{example}
-
-\begin{mistake}
-To solve $x^2=5x$, don't divide by $x$. You would get $x=5$ and lose $x=0$. Move everything to one side and factor: $x(x-5)=0$. A product is 0 exactly when at least one factor is 0, and so you see both solutions.
-\end{mistake}
+So $x^2=5x$ becomes $x(x-5)=0$ and not $x=5$, which would lose 0. A product is 0 exactly when a factor is 0. And $\sqrt{x+7}=x-5$, squared, gives $x^2-11x+18=(x-9)(x-2)=0$. The test keeps $9$, since $\sqrt{16}=9-5$, and throws out 2, since $\sqrt9\ne2-5$.
 
 \quickq{Solve $\sqrt{2x+3}=x$.}
 
-\section{Absolute value and inequalities}\index{triangle inequality}
+\section{Quadratics and inequalities}\index{quadratic formula}
 
-\keyidea{$|x-a|$ is the distance between $x$ and $a$. So $|x-a|<d$ says that $x$ is closer to $a$ than $d$, and this is how we will write ``the error is less than $d$''.}
+\keyidea{A square is never negative. This one fact solves quadratic equations, finds the highest and lowest values, and compares means.}
 
-For inequalities two rules are enough. You may add any number to both sides. You may multiply both sides by a \emph{positive} number, but if you multiply by a negative one, turn the sign around: $2<3$, but $-2>-3$. So never multiply by an expression like $x-1$ whose sign you don't know.
+$x^2+6x$ is a square of side $x$ with two strips of width 3. The missing corner has the area 9, so $x^2+6x=(x+3)^2-9$. Done with letters, this step solves every quadratic equation:
 
-Read as a distance,
-\[|x-a|<d\iff a-d<x<a+d.\]
-A shaft of $20\pm0.05$~mm has a diameter $x$ with $|x-20|\le0.05$.
-
-\begin{figure}[H]\centering
-\begin{tikzpicture}[fig,x=1.1cm]
-\draw[-latex](-4.6,0)--(4.8,0);
-\draw[mbblue,line width=2.2pt](-2.5,0)--(2.5,0);
-\foreach\x/\l in{-2.5/{$a-d$},0/{$a$},2.5/{$a+d$}}{\draw(\x,0.09)--(\x,-0.09);\node[anchor=north]at(\x,-0.12){\l};}
-\draw[mbblue,fill=white,thick](-2.5,0)circle(2pt)(2.5,0)circle(2pt);\node[dot]at(0,0){};\node[dot]at(1.3,0){};\node[anchor=north]at(1.3,-0.12){$x$};
-\draw[latex-latex](0,0.32)--node[anchor=south]{$|x-a|$}(1.3,0.32);
-\end{tikzpicture}
-\caption{The inequality $|x-a|<d$ describes the open interval around $a$ of radius $d$.}\label{fig:m11abs}
-\end{figure}
-
-\begin{theorem}{Triangle inequality}\label{thm:m11tri}
-For all real $a$ and $b$, $\quad|a+b|\le|a|+|b|$.
+\begin{theorem}{The quadratic}\label{thm:m11quad}
+Let $a\ne0$ and let $D=b^2-4ac$, the \term{discriminant}.
+\begin{parts}
+\item $ax^2+bx+c=a(x-h)^2+k$ with $h=-\frac b{2a}$ and $k=-\frac D{4a}$. For $a>0$ the smallest value is $k$, for $a<0$ the largest, and only at $x=h$. The point $(h,k)$ is the \term{vertex} of the parabola.
+\item $ax^2+bx+c=0$ has the real solutions $x=\frac{-b\pm\sqrt D}{2a}$: two for $D>0$, one for $D=0$, none for $D<0$.
+\item If they are $x_1,x_2$ (equal for $D=0$), then $ax^2+bx+c=a(x-x_1)(x-x_2)$, $\ x_1+x_2=-\frac ba$ and $x_1x_2=\frac ca$.
+\end{parts}
 \end{theorem}
 \begin{proof}
-Always $a\le|a|$ and $b\le|b|$, so $a+b\le|a|+|b|$. In the same way $-(a+b)\le|a|+|b|$. And $|a+b|$ is one of the two numbers $a+b$ and $-(a+b)$.
+(a) Multiply out. The square $(x-h)^2$ is 0 at $h$ and positive elsewhere. (b) By (a) the equation says $(x-h)^2=\frac D{4a^2}$, and a square can't be negative. For $D\ge0$ take the root, with both signs. (c) The sum of the solutions is $2h=-\frac ba$ and the product $h^2-\frac D{4a^2}=\frac ca$. So $a(x-x_1)(x-x_2)$ multiplies out to $ax^2+bx+c$.
 \end{proof}
 
-\begin{example}{Errors add up at most}\label{ex:m11err}
-Two parts are $50$ mm and $30$ mm long, each with an error of at most $0.2$ mm. What can you say about the total length?
+\textbf{How high, how far?} A jet of water has the height $y=1+1.2x-0.2x^2$ meters at the distance $x$ from the nozzle. Complete the square: $y=-0.2(x-3)^2+2.8$, so it is highest 3~m away, at 2.8~m. On the ground $(x-3)^2=14$, and $x=3+\sqrt{14}\approx6.74$~m. The other solution, $3-\sqrt{14}$, lies behind the nozzle. The product of the two is $9-14=-5=\frac ca$, as it must be.
 
-\solution
-Write the true lengths as $50+u$ and $30+v$ with $|u|\le0.2$ and $|v|\le0.2$. Then the total differs from 80 by $|u+v|\le|u|+|v|\le0.4$. The errors may cancel in part, but you can't count on it.
-\end{example}
+\textbf{Inequalities.} You may add any number to both sides of an inequality and multiply both by a \emph{positive} one. A negative factor turns the sign around: $2<3$, but $-2>-3$. So never multiply by an expression whose sign you don't know. You will often meet $|x-a|<d$. It says that $x$ is closer to $a$ than $d$, so $a-d<x<a+d$, or that ``the error is less than $d$''.
 
-\quickq{Write the interval $(2,8)$ as an inequality $|x-a|<d$.}
-
-\section{The inequality of the means}\index{inequality of the means}
-
-\keyidea{A square can't be negative. This one fact shows that the geometric mean $\sqrt{ab}$ is never larger than the arithmetic mean $\frac{a+b}2$.}
-
-\begin{theorem}{Arithmetic and geometric mean}\label{thm:m11amgm}
-For $a,b\ge0$,
-\[\sqrt{ab}\le\frac{a+b}2,\]
-with equality only for $a=b$.
+\begin{theorem}{Two inequalities}\label{thm:m11ineq}\index{triangle inequality}\index{inequality of the means}
+\begin{parts}
+\item Triangle inequality: $|a+b|\le|a|+|b|$ for all real $a,b$.
+\item Geometric and arithmetic mean: $\sqrt{ab}\le\frac{a+b}2$ for $a,b\ge0$, equal only for $a=b$.
+\end{parts}
 \end{theorem}
 \begin{proof}
-$0\le\bigl(\sqrt a-\sqrt b\bigr)^2=a-2\sqrt{ab}+b$. Bring $2\sqrt{ab}$ to the other side and divide by 2. Equality means $\sqrt a=\sqrt b$.
+(a) $a+b\le|a|+|b|$, and also $-(a+b)\le|a|+|b|$. One of the two left sides is $|a+b|$.
+(b) $0\le\bigl(\sqrt a-\sqrt b\bigr)^2=a-2\sqrt{ab}+b$, and this is 0 only for $\sqrt a=\sqrt b$.
 \end{proof}
 
-\begin{figure}[H]\centering
-\begin{tikzpicture}[fig,x=0.95cm,y=0.95cm]
-\draw[mbblue,thick](0,0)arc(180:0:2.5);\draw[thick](0,0)--(5,0);
-\draw[main,very thick](4,0)--node[anchor=east]{$\sqrt{ab}$}(4,2);\draw[other](2.5,0)--node[anchor=east,pos=0.74]{$\frac{a+b}2$}(2.5,2.5);
-\draw[helper](0,0)--(4,2)--(5,0);
-\path(0,0)coordinate(A)(4,2)coordinate(H)(5,0)coordinate(B)(4,0)coordinate(F);\pic[rt]{right angle=H--F--A};\pic[rt]{right angle=A--H--B};
-\draw[latex-latex](0,-0.28)--node[anchor=north]{$a$}(4,-0.28);\draw[latex-latex](4,-0.28)--node[anchor=north]{$b$}(5,-0.28);
-\end{tikzpicture}
-\caption{In a half-circle over $a+b$ the height at the meeting point is $\sqrt{ab}$ (Problem~20). It can't be longer than the radius.}\label{fig:m11amgm}
-\end{figure}
+By (a), errors at most add up. If two parts are 50~mm and 30~mm long, with errors $u$ and $v$ of at most 0.2~mm, then the total differs from 80~mm by $|u+v|\le|u|+|v|\le0.4$~mm.
 
-This solves many problems about the best shape without any calculus. If a sum is fixed, the product is largest when the two parts are equal. If a product is fixed, the sum is smallest when they are equal.
-
-\begin{example}{The best rectangle}
-You have 60 m of fence. Which rectangle encloses the largest area? And which one, if a straight wall serves as one side?
-
-\solution
-\step{No wall} The sides satisfy $a+b=30$, so $ab\le\left(\frac{30}2\right)^2=225$ m$^2$, reached only by the square with $a=b=15$.
-
-\step{With a wall} Now $2a+b=60$, where $b$ runs along the wall. Use the theorem for the numbers $2a$ and $b$: $2a\cdot b\le30^2$, so $ab\le450$ m$^2$. Equality needs $2a=b=30$. The best plot is 15~m deep and 30~m wide, twice the area of the square.
-\end{example}
+By (b), for positive numbers, a product with a fixed sum is largest when its factors are equal, and a sum with a fixed product is smallest when its terms are. Take 60~m of fence for a rectangle of depth $a$ and width $b$ along a wall, so $2a+b=60$. For $2a$ and $b$, (b) says $\sqrt{2ab}\le30$, so $ab\le450$~m$^2$. Equality needs $2a=b=30$, so $a=15$~m and $b=30$~m.
 
 \quickq{How small can $x+\frac{16}x$ be for $x>0$, and where?}
 
-\lab{A square root in four steps}{variables, \cmd{format}, \cmd{fprintf}, \cmd{sqrt}, \cmd{abs}, script files}
+\section{Functions and their graphs}
 
-If $x$ is larger than $\sqrt2$, then $\frac2x$ is smaller, and the other way round. So $\sqrt2$ lies between them, and their mean should be a better guess than $x$. The rule is
-\[x_{\text{new}}=\frac12\Bigl(x+\frac2x\Bigr).\]
-Start MATLAB, or the free program GNU Octave. Type \cmd{x = 1} and press Enter. The computer stores the number under the name \cmd{x} and shows it. A semicolon at the end hides the result. The equals sign isn't an equation here. It is an order: calculate the right side and store it under the name on the left. So \cmd{x = (x + 2/x)/2} is meaningful, and you can repeat it.
+\keyidea{A function gives exactly one output for each allowed input. Shift or stretch its graph, and you know the graph of a new one.}
 
-Commands that you want to keep go into a file, a \emph{script}. Save these lines as \cmd{ch01\_root.m} and run them by typing \cmd{ch01\_root}. Everything after \% is a note for the reader. \cmd{format long} shows about 15 digits in place of 5. \cmd{fprintf} prints a text with numbers in it: \cmd{\%.12f} stands for a number with 12 decimals, \cmd{\%.4e} for one with a power of ten, and \cmd{\textbackslash n} starts a new line.
+A \term{function} $f$ has a set of allowed inputs, its \term{domain}, and a rule that gives for each $x$ in the domain exactly one number $f(x)$. If a formula comes without a domain, take all real numbers for which it has a meaning. The points $\bigl(x,f(x)\bigr)$ form the \term{graph}, and no vertical line meets it twice. The set of all outputs is the \term{range}. A number $y$ is in it if $y=f(x)$ has a solution $x$. For $f(x)=\frac{2x+1}{x-3}$ this means $y(x-3)=2x+1\iff x(y-2)=3y+1$, and you find an $x$ for every $y$ except 2. (If $x$ appears squared, the discriminant tells you for which $y$ there is one.)
+
+The simplest graph is a line. Its \term{slope} $m=\frac{y_2-y_1}{x_2-x_1}$ is the same between any two of its points, so $y=y_1+m(x-x_1)$. Many others are copies of a few basic ones, moved and stretched.
+
+\begin{theorem}{Moving a graph}\label{thm:m11move}
+Let $c,k\ne0$. The graph of $\ y=c\,f\bigl(k(x-h)\bigr)+d\ $ consists of the points $\ \Bigl(h+\dfrac uk,\ c\,v+d\Bigr)$,\\[1mm] where $(u,v)$ runs through the graph of $f$.
+\end{theorem}
+\begin{proof}
+Every $x$ can be written as $x=h+\frac uk$ with $u=k(x-h)$. Then $y=c\,f(u)+d$, and $f(u)=v$.
+\end{proof}
+
+Outside, $c$ and $d$ do to the heights what you expect. Inside, $k$ \emph{divides} the widths and $h$ moves the graph to the \emph{right}. So $a(x-h)^2+d$ is the graph of $x^2$, stretched by $a$ and moved to the vertex $(h,d)$, and a recording $s(t)$ played at double speed is $s(2t)$, half as long. Take the factor out before you read off $h$: $f(2x+6)=f\bigl(2(x+3)\bigr)$ is $f(2x)$ moved 3 to the left, not 6.
+
+A \term{piecewise function} has different formulas on different parts of its domain, as $|x|$ does. Suppose an income tax takes nothing up to 12{,}000 dollars, 20\% of the part from there to 40{,}000 and 40\% of the part above. Then it is $0.2(x-12{,}000)$ between the two limits and $5600+0.4(x-40{,}000)$ beyond. The pieces meet, so a raise never leaves you with less. The \term[floor function]{floor} $\lfloor x\rfloor$, the largest whole number that isn't above $x$, jumps: $\lfloor2.9\rfloor=2$, but $\lfloor3\rfloor=3$.
+
+\textbf{Symmetry.} Let the domain contain $-x$ whenever it contains $x$. Then $f$ is \term[even function]{even} if $f(-x)=f(x)$ for all $x$, like $x^2$: a mirror image in the $y$-axis. It is \term[odd function]{odd} if $f(-x)=-f(x)$, like $x^3$: the same after half a turn about the origin. Every $f$ on such a domain is the sum of an even and an odd function,
+\[f(x)=e(x)+o(x)\quad\text{with}\quad e(x)=\frac{f(x)+f(-x)}2,\quad o(x)=\frac{f(x)-f(-x)}2,\]
+and in only one way: $f=e+o$ gives $f(-x)=e(x)-o(x)$, so add or subtract, and these two formulas come out.
+
+\quickq{The point $(4,1)$ is on the graph of $f$. Which point does it give on the graph of $y=-3f(2x-2)+5$?}
+
+\section{Composition and inverses}
+
+\keyidea{You can undo a function exactly when different inputs always give different outputs.}
+
+The \term{composition} $f\circ g$ is $(f\circ g)(x)=f\bigl(g(x)\bigr)$, for all $x$ in the domain of $g$ for which $g(x)$ is in the domain of $f$. The function next to $x$ acts first, and the order matters: 20\% off and then a 10-dollar coupon is $0.8x-10$, the other way round $0.8(x-10)$.
+
+A function $f$ is \term[one-to-one function]{one-to-one} if $f(x_1)=f(x_2)$ happens only for $x_1=x_2$. Then its \term{inverse function} $f^{-1}$ gives for each $y$ in the range of $f$ the one $x$ with $f(x)=y$. (The $-1$ isn't an exponent: $x+3$ is undone by $x-3$.) No \emph{horizontal} line meets the graph of such a function twice. A quick test: $f$ is \term[increasing function]{strictly increasing} if $x_1<x_2$ always gives $f(x_1)<f(x_2)$, and \term[decreasing function]{strictly decreasing} if it always gives $f(x_1)>f(x_2)$.
+
+\begin{theorem}{When there is an inverse}\label{thm:m11mono}
+(a) A strictly increasing or strictly decreasing function is one-to-one.\\
+(b) If $f$ and $g$ are one-to-one, so is $f\circ g$, and $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$.
+\end{theorem}
+\begin{proof}
+(a) Of two different inputs one is smaller, so their outputs differ too. (b) $y=f\bigl(g(x)\bigr)$ means $g(x)=f^{-1}(y)$, and this means $x=g^{-1}\bigl(f^{-1}(y)\bigr)$. So $y$ comes from exactly one $x$.
+\end{proof}
+
+On an interval, if the graph has no jumps, only the functions in (a) are one-to-one (Volume~M3, Chapter~1).
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+To find an inverse, solve $y=f(x)$ for $x$. For $\frac{2x+1}{x-3}$ we did so in Section~1.3, and $f^{-1}(y)=\frac{3y+1}{y-2}$. On the graph $(a,b)$ becomes $(b,a)$, so the graph of $f^{-1}$ is the mirror image of the graph of $f$ in the line $y=x$ (Figure~\ref{fig:m11mirror}).
+
+If $f$ isn't one-to-one, keep a part of its domain on which it is. $x^2$ gives 9 for 3 and for $-3$, but on $[0,\infty)$ it has the inverse $\sqrt x$.
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering\captionsetup{width=58mm}
+\begin{tikzpicture}[fig]
+\begin{axis}[mbsquare,width=57mm,xmin=-2.3,xmax=4.4,ymin=-0.5,ymax=4.5,xtick={-2,-1,1,2,3,4},ytick={1,2,3,4}]
+\addplot[helper,domain=-0.45:4.3]{x};\addplot[helper,domain=-2.1:0]{x^2};\addplot[main,very thick,domain=0:2.1]{x^2};\addplot[other,very thick,domain=0:2.05]({x^2},{x});
+\addplot[only marks,mark=*,mbblue]coordinates{(1.7,2.89)(2.89,1.7)};
+\node[anchor=south east,inner sep=2pt]at(axis cs:1.68,2.95){$x^2$};\node[anchor=north west,inner sep=3pt]at(axis cs:2.95,1.68){$\sqrt x$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{$x^2$ and its inverse.}\label{fig:m11mirror}
+\end{minipage}
+
+\begin{example}{Reading a sensor}\label{ex:m11pt}
+A platinum wire has $R=100\,(1+AT+BT^2)$ ohms at $T$ degrees Celsius, $0\le T\le850$, with $A=3.9083\cdot10^{-3}$ and $B=-5.775\cdot10^{-7}$. The thermometer measures 150.00 ohms. What does it show?
+
+\solution
+The parabola opens downward from a vertex at $T=-\frac A{2B}\approx3384$, so $R$ is strictly increasing up to 850 and has an inverse. For $R=150$ solve $BT^2+AT-0.5=0$. The root to the left of the vertex is the one with the plus sign, because $B<0$: $\ T=\frac{-A+\sqrt{A^2+2B}}{2B}\approx130.45\ \dg$C.
+\end{example}
+
+\quickq{Find the inverse of $f(x)=\sqrt{2x-6}$ with its domain.}
+
+\section{Polynomials}
+
+\keyidea{A polynomial of degree $n$ has at most $n$ roots. So $n+1$ points leave no choice: exactly one polynomial of degree at most $n$ goes through them.}
+
+A \term{polynomial} of \term[degree of a polynomial]{degree} $n$ is $p(x)=a_nx^n+\cdots+a_1x+a_0$ with $a_n\ne0$. The zero polynomial has no degree. When you multiply polynomials, their degrees add.
+
+\begin{theorem}{Division and roots}\label{thm:m11roots}\index{division with remainder}
+\begin{parts}
+\item For polynomials $p$ and $d\ne0$ there is exactly one pair of polynomials $q,r$ with $p(x)=d(x)\,q(x)+r(x)$ and either $r=0$ or $\deg r<\deg d$.
+\item Dividing by $x-a$ leaves the remainder $p(a)$. So $x-a$ is a factor of $p$ exactly if $p(a)=0$.
+\item A polynomial of degree $n\ge0$ has at most $n$ different roots.
+\item Polynomials of degree at most $n$ that agree at $n+1$ numbers are the same.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) Subtract multiples of $d$ with the same leading term. The degree falls each time, until it is below $\deg d$. What is left is $r$. If also $p=dq'+r'$, then $d(q-q')=r'-r$. For $q\ne q'$ the left side has at least the degree of $d$ and the right side less. So $q=q'$ and $r=r'$. (b) Here $r$ is a constant. Put in $x=a$. (c) If $p(x)=(x-a)q(x)$, every other root of $p$ is a root of $q$. So each root uses up one degree, and in the end a constant $\ne0$ is left. (d) The difference has $n+1$ roots, so by (c) it is zero.
+\end{proof}
+
+\textbf{Finding roots.} Cut squares of side $x$ from the corners of a sheet of 30~cm by 24~cm and fold up the sides. The box holds 1296~cm$^3$ if $x(30-2x)(24-2x)=1296$, or $x^3-27x^2+180x-324=0$. When all coefficients are whole, a root $\frac st$ in lowest terms has an $s$ that divides $a_0$ and a $t$ that divides $a_n$. (Multiply $p(\frac st)=0$ by $t^n$. Every term except $a_0t^n$ then contains $s$, and every term except $a_ns^n$ contains $t$.) So try the divisors of 324. 1 and 2 fail. To divide by $x-3$ there is a short scheme: bring down the first coefficient, 1, then again and again multiply by 3 and add the next one: $3\cdot1-27=-24$, $\ 3\cdot(-24)+180=108$, $\ 3\cdot108-324=0$. The last number is the remainder $p(3)$, the others are the quotient. So $(x-3)(x^2-24x+108)=(x-3)(x-6)(x-18)=0$. Squares of 3~cm and of 6~cm both work, 18~cm is too much.
+
+A root $a$ has the \term[multiplicity of a root]{multiplicity} $k$ if $p(x)=(x-a)^kq(x)$ with $q(a)\ne0$. Near $a$ the graph looks like $q(a)(x-a)^k$, so for odd $k$ it crosses the axis and for even $k$ it touches and turns back. Every real polynomial splits into linear factors and quadratic ones without real roots, like $x^2+1$ (Volume~M21, Chapter~3).
+
+\begin{theorem}{Interpolation}\label{thm:m11lagrange}\index{interpolation}
+Let $x_0,\ldots,x_n$ be different numbers and $y_0,\ldots,y_n$ any numbers. Exactly one polynomial $p$ of degree at most $n$ has $p(x_i)=y_i$ for all $i$. Its \term{Lagrange form} is
+\[p(x)=y_0L_0(x)+\cdots+y_nL_n(x),\quad L_i(x)=\frac{x-x_0}{x_i-x_0}\cdots\frac{x-x_n}{x_i-x_n}\ \text{ without the factor for }x_i.\]
+\end{theorem}
+\begin{proof}
+$L_i$ is 1 at $x_i$ and 0 at every other $x_j$, so $p(x_i)=y_i$. By Theorem~\ref{thm:m11roots}(d) there is no second one.
+\end{proof}
+
+\textbf{Sharing a secret.} A vault opens with $p(0)$ for a secret parabola $p$. Three guards know the points $(1,6)$, $(2,11)$ and $(3,18)$. Together they find
+\[p(0)=6\cdot\frac{(0-2)(0-3)}{(1-2)(1-3)}+11\cdot\frac{(0-1)(0-3)}{(2-1)(2-3)}+18\cdot\frac{(0-1)(0-2)}{(3-1)(3-2)}=18-33+18=3.\]
+Two guards know nothing: for \emph{every} number $s$ some polynomial of degree at most 2 goes through $(0,s)$ and their two points. Adi Shamir proposed this in 1979, calculating with remainders (Volume~M2, Chapter~4).
+
+\quickq{Find the parabola through $(0,0)$, $(2,8)$ and $(4,0)$.}
+
+\section{Rational functions}
+
+\keyidea{Divide to see a quotient of polynomials far out, factor to see its signs, and split it into simple pieces.}
+
+\begin{property}{The graph of a rational function}\label{prop:m11asym}
+Let $f=\frac pd$ be a quotient of polynomials, a \term{rational function}, defined where $d(x)\ne0$.
+\begin{parts}
+\item Cancel all common factors. If a zero $a$ of $d$ is then gone from the bottom, the graph has a \term[hole in a graph]{hole} there. If not, $|f(x)|$ grows beyond every bound near $a$: the line $x=a$ is a \term{vertical asymptote}.
+\item Divide: $f=q+\frac rd$. For large $|x|$ the fraction $\frac rd$ comes close to 0 and the graph close to that of $q$, a \term{horizontal asymptote} if $q$ is constant, a \term{slant asymptote} if $q$ has degree 1.
+\end{parts}
+\end{property}
+
+(For (b), divide the top and bottom of $\frac rd$ by the highest power in $d$: the top comes close to 0, the bottom to a constant $\ne0$.) Divide $x^3-3x^2+x-3$ by $x^2-4x+3=(x-1)(x-3)$: take away $x$ times the divisor, then once the divisor, and $2x-6$ is left. So
+\[f(x)=\frac{x^3-3x^2+x-3}{x^2-4x+3}=x+1+\frac{2(x-3)}{(x-1)(x-3)}=x+1+\frac2{x-1}\qquad(x\ne3).\]
+
+You read off the asymptotes $y=x+1$ and $x=1$ and a hole at $(3,5)$.
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+\textbf{Signs.}\index{sign chart} Where is $f(x)\ge5$, the thick part in Figure~\ref{fig:m11asym}? Bring everything to one side and factor:
+\[f(x)-5=\frac{x^2-5x+6}{x-1}=\frac{(x-2)(x-3)}{x-1}\ge0.\]
+The sign can change only at a zero of top or bottom, and it does so where the multiplicity is odd. Far to the right it is $+$, so it is $-$ from 2 to 3, $+$ from 1 to 2, and $-$ before 1. Zeros of the top belong to $\ge$, zeros of the \emph{original} bottom never do: $1<x\le2$ or $x>3$.
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering\captionsetup{width=58mm}
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,width=60mm,height=57mm,xmin=-3.4,xmax=5.6,ymin=-5,ymax=8.9,xtick={2,4},ytick={-4,2,5,8}]
+\addplot[helper,domain=-3.3:5.4]{x+1};\draw[helper](axis cs:1,-5)--(axis cs:1,8.9);
+\draw[mbgrey](axis cs:-3.3,5)--(axis cs:5.5,5);
+\addplot[other,domain=-3.3:0.635,samples=120]{x+1+2/(x-1)};\addplot[other,domain=1.31:5.4,samples=140]{x+1+2/(x-1)};
+\addplot[mbblue,line width=1.7pt,domain=1.31:2,samples=40]{x+1+2/(x-1)};\addplot[mbblue,line width=1.7pt,domain=3:5.4,samples=40]{x+1+2/(x-1)};
+\addplot[only marks,mark=*,mbblue,mark size=1.7pt]coordinates{(2,5)};
+\addplot[only marks,mark=*,mark options={fill=white,draw=mbblue,line width=0.8pt},mark size=2.1pt]coordinates{(3,5)};
+\node[anchor=north west,inner sep=2pt,font=\scriptsize]at(axis cs:3.4,4.35){$y=x+1$};\node[anchor=west,inner sep=2pt,font=\scriptsize]at(axis cs:1.1,-4.3){$x=1$};\node[anchor=south east,inner sep=2pt,font=\scriptsize]at(axis cs:-1.5,5){$y=5$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The function $f$.}\label{fig:m11asym}
+\end{minipage}
+
+\begin{method}{Partial fractions}\label{met:m11pf}\index{partial fractions}
+If the top doesn't have the smaller degree, divide first. Factor the bottom and take for each factor
+\[(x-a)^k:\quad\frac{A_1}{x-a}+\cdots+\frac{A_k}{(x-a)^k},\qquad\qquad x^2+bx+c\ \text{ without real roots:}\quad\frac{Bx+C}{x^2+bx+c},\]
+and one such term for each power if the quadratic is repeated. Multiply by the bottom. Then put in roots, or compare the coefficients of equal powers. (Problem~23 proves for simple roots that this always works, Volume~M18, Chapter~2 in general.)
+\end{method}
+
+For example, set $\dfrac{6x^2-6x+4}{(x-1)^2(x^2+1)}=\dfrac A{x-1}+\dfrac B{(x-1)^2}+\dfrac{Cx+D}{x^2+1}$. Without fractions,
+\[6x^2-6x+4=A(x-1)(x^2+1)+B(x^2+1)+(Cx+D)(x-1)^2.\]
+The root $x=1$ gives $4=2B$, so $B=2$. Compare coefficients: $0=A+C$ for $x^3$, $4=-A+B+D$ for the constants, and $6=-A+B-2C+D$ for $x^2$. The last two differ by $2=-2C$. So $C=-1$, $A=1$ and $D=3$. Test it at $x=0$: the original is 4, and the pieces give $-1+2+3=4$.
+
+\quickq{Split $\dfrac{3x+5}{(x-1)(x+3)}$.}
+
+\section{Exponentials and logarithms}
+
+\keyidea{In equal steps an exponential function multiplies by the same factor. Its inverse, the logarithm, brings an unknown exponent down.}
+
+For $a>0$, $a\ne1$ and $C\ne0$, $f(x)=C\,a^x$ is an \term{exponential function} with the domain $\mathbb R$. (Volume~M4, Chapter~1 shows what $a^x$ means for irrational $x$, and that the rules for powers stay true.) For $C>0$ the range is $(0,\infty)$, and $f$ is strictly increasing if $a>1$ and strictly decreasing if $a<1$. Since $f(x+h)=a^hf(x)$, equal steps give equal factors. If half is gone after each time $H$, the \term{half-life}, then $C\cdot2^{-t/H}$ is left at the time $t$. If a quantity doubles in each time $D$, the \term{doubling time}, it is $C\cdot2^{t/D}$.
+
+Loans and medicines lead to sums in which each term is $r$ times the one before. With a sigma sign, $\sum_{k=0}^nr^k$ means $1+r+r^2+\cdots+r^n$.
+
+\begin{theorem}{Geometric sum}\label{thm:m11geo}\index{geometric sum}
+For $r\ne1$, $\ \sum_{k=0}^{n}r^k=\frac{1-r^{n+1}}{1-r}$. If $|r|<1$, the sums come as close as you like to $\frac1{1-r}$ when $n$ grows, and one writes $\sum_{k=0}^{\infty}r^k=\frac1{1-r}$.
+\end{theorem}
+\begin{proof}
+Call the sum $S$. Then $S-rS=1-r^{n+1}$: everything between cancels. For $|r|<1$ the sum misses $\frac1{1-r}$ by $\frac{r^{n+1}}{1-r}$, and the powers of $r$ shrink below every bound (Problem~24).
+\end{proof}
+
+\textbf{The number $e$.}\index{e@$e$, the number} A bank pays 100\% a year, and \$1 becomes \$2. If it pays 50\% twice, you get $1.5^2=2.25$. With $n$ payments of $\frac1n$ the factor is $\left(1+\frac1n\right)^n$: 2.6130 for $n=12$, 2.7146 for $n=365$. As $n$ grows it approaches the number $e=2.718281828\ldots$ (Problem~24). With the rate $r$ in place of 1, put $n=mr$: then $\left(1+\frac rn\right)^n=\left[\left(1+\frac1m\right)^m\right]^r$ approaches $e^r$. So a quantity that grows continuously at the rate $r$ follows $Ce^{rt}$, and with a negative $r$ it decays. Calculus prefers the base $e$ because $e^x$ has the slope 1 at $x=0$ (Volume~M3, Chapter~2).
+
+\begin{theorem}{Logarithms}\label{thm:m11laws}
+Let $b>0$, $b\ne1$ and $x>0$. The \term{logarithm} $\log_bx$ is the exponent $u$ with $b^u=x$, so $\log_b$ is the inverse of $b^x$. For the base $e$ it is the \term{natural logarithm} $\ln x$. For $x,y>0$ and real $p$,
+\[\log_b(xy)=\log_bx+\log_by,\quad\log_b\frac xy=\log_bx-\log_by,\quad\log_b(x^p)=p\log_bx,\quad\log_bx=\frac{\ln x}{\ln b}.\]
+\end{theorem}
+\begin{proof}
+Write $x=b^u$ and $y=b^v$. Then $xy=b^{u+v}$, $\frac xy=b^{u-v}$ and $x^p=b^{pu}$. Read off the exponents. For the last law take $\ln$ of $x=b^u$.
+\end{proof}
+
+So $\log_{10}0.01=-2$, and every exponential function has a form with the base $e$, since $a^x=e^{x\ln a}$. If the unknown is an exponent, take $\ln$ of both sides. Carbon-14 has a half-life of about 5{,}730 years. A bone with 30\% of the carbon-14 of a living one has $2^{-t/5730}=0.3$, so it is $t=5730\cdot\frac{\ln(1/0.3)}{\ln2}\approx9{,}950$ years old.
+
+\begin{example}{What does a loan cost?}\label{ex:m11loan}
+You borrow $L=300{,}000$ dollars at 0.4\% interest a month. How large are 360 equal monthly payments, the first one after a month? How long does it take with \$2{,}000 a month?
+
+\solution
+Money grows by the factor $q=1.004$ a month, so a payment $P$ after $k$ months is worth $P/q^k$ today. All $n$ payments together must be worth the loan:
+\[L=\frac Pq\Bigl(1+\frac1q+\cdots+\frac1{q^{n-1}}\Bigr)=\frac Pq\cdot\frac{1-q^{-n}}{1-q^{-1}}=P\,\frac{1-q^{-n}}{q-1}.\]
+For $n=360$, $P=\frac{L(q-1)}{1-q^{-n}}=\frac{1200}{1-1.004^{-360}}\approx1{,}574.00$ dollars, \$566{,}639 in all. With $P=2000$ the same equation says $q^{-n}=1-\frac{1200}{2000}=0.4$, so $n=\frac{\ln2.5}{\ln1.004}\approx229.5$. After 230 months the debt is gone, and you pay less than \$460{,}000. With \$1{,}200 a month or less it never ends.
+\end{example}
+
+\begin{mistake}
+There is no rule for $\ln(x+y)$. And joining logarithms can add solutions: $\ln x+\ln(x-3)=\ln10$ leads to $x^2-3x=10$, so to 5 and $-2$, but $\ln(-2)$ doesn't exist.
+\end{mistake}
+
+\quickq{A patient takes 400~mg of a drug every 8 hours. By then 40\% of the drug in the body is left. How much is in the body in the long run, just after a tablet?}
+
+\section{Finding the law}
+
+\keyidea{Plot $\ln y$ against $x$, and an exponential function becomes a line. Plot $\ln y$ against $\ln x$, and a power becomes a line, with the exponent as its slope.}
+
+\begin{theorem}{Two laws that become straight}\label{thm:m11straight}
+Let $C>0$, and let $x>0$ in (b).\\
+(a) $y=Ce^{kx}\iff\ln y=\ln C+kx$, a line in $x$ with the slope $k$.\\
+(b) $y=Cx^p\,\iff\ln y=\ln C+p\ln x$, a line in $\ln x$ with the slope $p$.
+\end{theorem}
+\begin{proof}
+Take $\ln$ of both sides (Theorem~\ref{thm:m11laws}). Applying $e^x$ leads back.
+\end{proof}
+
+On a \term{logarithmic scale} equal distances mean equal factors: from 1 to 10 is as far as from 10 to 100. A plot is \term[semilog plot]{semilog} if the $y$-axis has such a scale and \term[log-log plot]{log-log} if both axes have.
+
+Two readings fix the law, and a third one tests it. In (a) $k=\frac{\ln y_2-\ln y_1}{x_2-x_1}$, with the doubling time $\frac{\ln2}k$, or the half-life $\frac{\ln2}{|k|}$ if $k<0$. In (b) $p=\frac{\ln y_2-\ln y_1}{\ln x_2-\ln x_1}$.
+
+\begin{example}{The planets by hand}\label{ex:m11kepler}
+With the Earth as the unit, Saturn has $a=9.57$ and $T=29.4$, and Neptune has $a=30.18$ and $T=163.7$. Find the law and test it.
+
+\solution
+The points lie on a line on log-log axes, so $T=Ca^p$. The Earth, $a=T=1$, gives $C=1$. Saturn gives $p=\frac{\ln29.4}{\ln9.57}\approx1.497$, and we guess $p=\frac32$. For Neptune $30.18^{3/2}\approx165.8$, which misses the true year by 1.3\%.
+\end{example}
+
+A law holds only where it was tested. The bacterium \emph{E.~coli} can divide every 20 minutes. After a day of that, one cell of $10^{-12}$~g would weigh $2^{72}\cdot10^{-12}$~g, or 4{,}700 metric tons.
+
+Log scales also serve for quantities that range over many powers of ten. The \term[decibel]{sound level} is $L=10\log_{10}\frac I{I_0}$ decibels, with the intensity $I$ and $I_0=10^{-12}$~W/m$^2$. Intensities add, levels don't: two machines of 80~dB each make $80+10\log_{10}2\approx83$~dB.
+
+\quickq{Which law is a line through $(1,5)$ and $(100,5000)$ on log-log axes?}
+
+\lab{Which law is it?}{\cmd{for}, \cmd{fprintf}, \cmd{linspace}, \cmd{@(x)}, \cmd{polyfit}, \cmd{polyval}, \cmd{plot}, \cmd{semilogy}, \cmd{loglog}}
+
+\textbf{First contact.} Start MATLAB or the free program GNU Octave and type \cmd{x = 1}. The computer stores 1 under the name \cmd{x} and shows it, unless a semicolon ends the line. The equals sign is an order: calculate the right side, then store it under the name on the left. So \cmd{x = (x + 2/x)/2} makes sense. It finds $\sqrt2$: if $x$ is larger than $\sqrt2$, then $\frac2x$ is smaller, and their mean is closer. Type \cmd{format long} to see 15 digits. The part from \cmd{for} to \cmd{end} runs four times:
 
 \labcode{labs/ch01_root.m}
 \labout{labs/out/ch01_root.txt}
 
-The number \cmd{8.5786e-02} means $8.5786\cdot10^{-2}$. Look at the errors: each is roughly the square of the one before, times a third. That can be proved in one line. If $x=\sqrt2+e$, then
-\[\frac12\Bigl(x+\frac2x\Bigr)-\sqrt2=\frac{x^2-2\sqrt2\,x+2}{2x}=\frac{(x-\sqrt2)^2}{2x}=\frac{e^2}{2x}.\]
-So the number of correct digits doubles at every step, and after the first step $x$ is never below $\sqrt2$, which is again the inequality of the means.
+The new error is $\frac12\bigl(x+\frac2x\bigr)-\sqrt2=\frac{(x-\sqrt2)^2}{2x}$, about a third of the square of the old one. So the number of correct digits doubles.
 
-\textbf{Now you.} (a)~Start with $x=100$ and then with $x=-1$. What happens? (b)~Change the script so that it finds $\sqrt{10}$. (c)~Calculate $\sqrt{10^{15}+1}-\sqrt{10^{15}}$ in the two ways of Section~1.2:
-\cmd{sqrt(1e15 + 1) - sqrt(1e15)} and \cmd{1/(sqrt(1e15 + 1) + sqrt(1e15))}. Which result do you trust, and how large is the other one's error in percent?
+\textbf{Lists and functions.} \cmd{[2 5 8]} is a list, \cmd{1:8} the list from 1 to 8, \cmd{linspace(0, 1, 200)} a list of 200 numbers at equal distances. With a point before the sign, lists are multiplied, divided or raised number by number: \cmd{x.*y}, \cmd{x./y}, \cmd{x.\^{}2}. \cmd{f = @(x) x.\^{}2 + 1} stores a function, so \cmd{f(3)} is 10. \cmd{exp(x)} is $e^x$, and \cmd{log(x)} is the \emph{natural} logarithm. \cmd{plot(x, y, 'b')} joins points in blue, \cmd{'o'} draws circles, and \cmd{hold on} keeps the picture for the next curve. \cmd{semilogy} and \cmd{loglog} plot on log scales.
 
-\begin{keepbox}{Is this step safe?}
-\begin{tabular}{@{}L{0.53\linewidth}@{\enspace}L{0.42\linewidth}@{}}
-\textbf{Step} & \textbf{Danger}\\[1mm]
-Add a number, multiply by a number $\ne0$ & none\\
-Square, or multiply by an expression with $x$ & may add solutions: test them\\
-Divide by an expression with $x$ & may lose solutions: factor instead\\
-Take the root of both sides & write $\sqrt{u^2}=|u|$, or $\pm$\\
-Multiply an inequality by a negative number & turn the sign around
-\end{tabular}
+\cmd{p = polyfit(x, y, n)} finds the polynomial of degree $n$ that fits best, as the list of its coefficients, highest power first, so \cmd{p(1)} belongs to $x^n$. It hits $n+1$ points exactly. \cmd{polyval(p, x)} gives its values. (Later you also need \cmd{roots(p)}, the product \cmd{conv(p, q)}, and \cmd{[r, a] = residue(p, d)}, which splits $\frac pd$ into terms $\frac r{x-a}$.)
+
+\textbf{Which law?} The script fits a line to $(x,y)$, $(x,\ln y)$ and $(\ln x,\ln y)$, goes back to $y$, and prints by how many percent each fit misses on average. \cmd{fprintf} prints text with numbers in it: \cmd{\%6.1f} is a place for a number with one decimal, \cmd{\textbackslash n} starts a new line. \cmd{sum} adds up a list, \cmd{numel} counts it, and what follows \% is a note. The planets are data from NASA, the drug is invented. Save the lines as the \emph{script} \cmd{ch01\_laws.m} in the current folder, then type \cmd{ch01\_laws}.
+
+\labcode{labs/ch01_laws.m}
+\mbneed{6\baselineskip}
+\labout{labs/out/ch01_laws.txt}
+
+The smallest miss wins: the planets follow a power, the drug an exponential.
+
+\textbf{Now you.} (a)~Start the loop from 100 and from $-1$, then make it find $\sqrt{10}$. (b)~What is the half-life of the drug? Then add a table: a taxi asks 6.90, 11.60, 16.00, 22.20, 34.10 and 49.30 dollars for 2, 5, 8, 12, 20 and 30 kilometers. What is its law? (c)~Three guards bring the points $(2,46)$, $(4,90)$ and $(5,127)$ of a parabola. Find $p(0)$ with \cmd{polyfit}. (d)~Calculate \cmd{(1 + 1/n)\^{}n} for \cmd{n = 1e4}, \cmd{1e8}, \cmd{1e15}, \cmd{1e16}. A computer keeps about 16 digits. What goes wrong?
+
+\begin{keepbox}{Which law fits?}
+The five lines from \cmd{fit} to \cmd{loglg} work for every table with positive \cmd{x} and \cmd{y}. The smallest of \cmd{lin}, \cmd{semi} and \cmd{loglg} tells you which of $mx+b$, $Ce^{kx}$ and $Cx^p$ to use. Then plot the data on those axes.
 \end{keepbox}
 
-\begingroup\renewcommand{\Needspace}[1]{}
+\projectstep{Store the functions $X$ and $Y$ of Problem~11 with \cmd{@}, and their inverses. They put a point given in meters on a picture whose rows of pixels count from the top.}
+
 \begin{chaptersummary}
 \begin{center}\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}L{42mm}L{104mm}@{}}
+\begin{tabular}{@{}L{32mm}L{120mm}@{}}
 \toprule
-Powers & $a^{r+s}=a^ra^s$ for $a>0$; $\ a^{-r}=\frac1{a^r}$; $\ a^{m/n}=\sqrt[n]{a^m}$; $\ \sqrt{x^2}=|x|$\\
-Quadratic equation & $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$; sum of roots $-\frac ba$, product $\frac ca$\\
-Distance & $|x-a|<d\iff a-d<x<a+d$\\
-Triangle inequality & $|a+b|\le|a|+|b|$\\
-Means & $\sqrt{ab}\le\frac{a+b}2$ for $a,b\ge0$, equality only for $a=b$\\
+Quadratic & $a(x-h)^2+k$, $h=-\frac b{2a}$; $\ x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$; $\ x_1+x_2=-\frac ba$, $\ x_1x_2=\frac ca$\\
+Inequalities & $|x-a|<d\iff a-d<x<a+d$; $\ |a+b|\le|a|+|b|$; $\ \sqrt{ab}\le\frac{a+b}2$\\
+Graphs, inverses & $c\,f\bigl(k(x-h)\bigr)+d$ takes $(u,v)$ to $\left(h+\frac uk,\ cv+d\right)$; $\ (f\circ g)^{-1}=g^{-1}\circ f^{-1}$\\
+Polynomials & $x-a$ leaves $p(a)$; at most $n$ roots; exactly one through $n+1$ points\\
+Geometric sum & $\sum_{k=0}^nr^k=\frac{1-r^{n+1}}{1-r}$ for $r\ne1$; $\ \sum_{k=0}^\infty r^k=\frac1{1-r}$ for $|r|<1$\\
+Logarithms & $\ln xy=\ln x+\ln y$; $\ \ln x^p=p\ln x$; $\ \log_bx=\frac{\ln x}{\ln b}$; $\ a^x=e^{x\ln a}$\\
+Finding the law & $Ce^{kx}$ is straight on semilog axes, $Cx^p$ on log-log axes with the slope $p$\\
 \bottomrule
 \end{tabular}
 \end{center}
 \end{chaptersummary}
-\endgroup
 
-\problems
+\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
 \problemgroup{Check the ideas}
+\endgroup
 \begin{problem}
-Which of these numbers are rational? Write the rational ones as fractions.
-\begin{rowparts}\item $0.\overline{36}$\item $\sqrt{0.09}$\item $\sqrt{18}-3\sqrt2$\item $\sqrt2+1$\end{rowparts}
-(You may use that $\sqrt2$ is irrational.)
+Calculate (a)~$27^{2/3}$ and (b)~$16^{-3/4}$ without a computer. (c)~Simplify $\frac{(8x^6)^{1/3}}{x^{-1}}$ for $x>0$. (d)~Write $0.363636\ldots$ as a fraction. (Subtract the number from 100 times the number.) (e)~Write $\frac1{3-\sqrt7}$ without a root in the bottom. (Multiply top and bottom by the \term{conjugate} $3+\sqrt7$ and use $(u-v)(u+v)=u^2-v^2$.)
 \end{problem}
 \begin{problem}
-Calculate without a computer:
-\begin{rowparts}\item $27^{2/3}$\item $16^{-3/4}$\item $\bigl(\tfrac49\bigr)^{-1/2}$\item $\dfrac{2^{10}\cdot4^{-3}}{8}$\end{rowparts}
+Solve, and say which steps you couldn't undo: \begin{mbrow}\item $\sqrt{5x-4}=x$\item $\sqrt{x+2}=-3$\item $3x^3=12x$\item $x-5\sqrt x+6=0$\end{mbrow}
 \end{problem}
 \begin{problem}
-Remove the root from the denominator: \begin{mbrow}\item $\dfrac6{\sqrt3}$\item $\dfrac{1}{3-\sqrt7}$\item $\dfrac{x-4}{\sqrt x-2}$ for $x\ge0$, $x\ne4$\end{mbrow}
+Find the vertex, the range and the zeros of (a) $2x^2-12x+13$ and (b) $-x^2+4x-5$. (c) One root of $5x^2+bx-6=0$ is 2. Find $b$ and the other root without the formula.
 \end{problem}
 \begin{problem}
-Solve by completing the square: \begin{mbrow}\item $x^2-8x+3=0$\item $2x^2+6x+5=0$\end{mbrow}
+Solve: \begin{mbrow}\item $|2x+1|<7$\item $|x|>4$\item $\dfrac{x+1}{x-3}\ge2$\item $\dfrac{x^2(x-5)}{x+1}\ge0$\end{mbrow}
 \end{problem}
 \begin{problem}
-Write as an interval, or as two: \begin{mbrow}\item $|x-3|\le5$\item $|2x+1|<7$\item $|x|>4$\end{mbrow}
+\begin{parts}\item The point $(4,6)$ is on the graph of $f$. Which point does it give on the graphs of $f(x+1)-2$, of $-2f(3x+6)+1$, and of $f^{-1}(x)$, if it exists?\item Let $f(x)=\frac1{x-1}$ and $g(x)=\sqrt x$. Find $f\circ g$ and $g\circ f$ with their domains.\item Find the inverse of $(x-1)^2+2$ on $(-\infty,1]$ with its domain.\end{parts}
 \end{problem}
 \begin{problem}
-Solve, and say which steps you couldn't undo: \begin{mbrow}\item $\sqrt{5x-4}=x$\item $\sqrt{x+2}=-3$\item $3x^3=12x$\end{mbrow}
+\begin{parts}\item Without dividing, find the remainder of $x^{20}-3x+1$ after division by $x-1$ and by $x^2-1$. (The second has the form $ax+b$.)\item Find all holes and asymptotes of $\dfrac{x^2-x-6}{x^2-9}$.\item Split $\dfrac{5x-1}{x^2-1}$ and $\dfrac1{x^2(x+1)}$.\end{parts}
 \end{problem}
 \begin{problem}
-True or false? Give a reason or a counterexample. \begin{mbrow}\item $\sqrt{a^2+b^2}=a+b$ for $a,b\ge0$.\item If $a<b$, then $a^2<b^2$.\item If $0<a<b$, then $\frac1a>\frac1b$.\item $|a-b|\ge|a|-|b|$.\end{mbrow}
+Calculate (a) $\log_927$, (b) $\ln\frac1{\sqrt e}$ and (c) $\log_49\cdot\log_38$. Solve (d) $2^{x+1}=3^x$, (e) $e^{2x}-5e^x+6=0$ and (f) $\ln(x-1)+\ln(x+2)=\ln(3x+1)$.
 \end{problem}
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
 \problemgroup{Use them}
 \begin{problem}
-One root of $5x^2+bx-6=0$ is $x=2$. Find $b$ and the other root without the quadratic formula.
+You drop a stone into a well and hear the splash after 3.0~s. A stone falls $4.9t^2$ meters in $t$ seconds, and sound travels at 340~m/s. How deep is the water? How wrong are you if you forget the time of the sound?
 \end{problem}
 \begin{problem}
-Paper in the B series also halves to the same shape. The short side of B0 is 1~m. Find both sides of B5 in millimeters.
+You measure the sides of a rectangle as 40.0~cm and 25.0~cm, each with an error of at most 0.1~cm. Show that the error of the area is at most $6.51$~cm$^2$. The error of which side counts more, and why?
 \end{problem}
 \begin{problem}
-A phone screen has the diagonal 16.0~cm and the sides in the ratio $20:9$. Find its width, height and area. Then find the area of a square screen with the same diagonal. Why do the sellers prefer to quote the diagonal?
+A 12-volt battery with an inner resistance of 2~ohms gives a device of $R$ ohms the power $P(R)=\dfrac{144R}{(R+2)^2}$ watts, $R\ge0$. Find the range of $P$ by solving for $R$. Which device gets the most? Show that $R$ and $\frac4R$ get the same power. Can you find $R$ by measuring $P$?
 \end{problem}
 \begin{problem}
-You ride to a friend at $u$ km/h and return the same way at $v$ km/h. Show that the average speed for the whole trip is $\frac{2uv}{u+v}$, and that it is never larger than $\frac{u+v}2$.
+A drawing program shows the point $(x,y)$ of a plan, in meters, at the pixel $X=320+40x$, $Y=240-40y$. You click on the pixel $(400,90)$. Which point of the plan is that? Then you zoom in by the factor 2, and the point under the mouse stays where it is. Find the new formulas for $X$ and $Y$.
 \end{problem}
 \begin{problem}
-A resistor of $R_1$ ohms in parallel with one of $R_2$ ohms has the total resistance $R$ with $\frac1R=\frac1{R_1}+\frac1{R_2}$. One of them is 30 ohms larger than the other, and $R=20$ ohms. Find both.
+A magnetic sensor shows $s(B)=2.5+0.08B+0.0004B^2$ volts in a field of $B$ millitesla. Turned around, it sees the field $-B$. Write the odd part of $s$. What has disappeared? You read 2.91~V, turn the sensor, and read 2.11~V. Find $B$.
 \end{problem}
 \begin{problem}
-Solve \begin{mbrow}\item $\dfrac x{x-2}+\dfrac1{x+2}=\dfrac8{x^2-4}$\item $x^4-5x^2+4=0$\item $x-5\sqrt x+6=0$\end{mbrow}
+Any three guards can open a vault with a parabola. Guards 2, 5 and 6 bring the shares 21, 72 and 97. Find the secret $p(0)$. Then guard 8 brings the share 160. What do the four of them know now? How can a fifth guard help?
 \end{problem}
 \begin{problem}
-For which $x$ is $\dfrac{x+1}{x-3}\ge2$? (Don't multiply by $x-3$ before you know its sign.)
+Making $x$ chairs a week costs $0.02x^2+6x+800$ dollars. Find the average cost $K(x)$ of one chair and its two asymptotes, and explain what they mean. For which $x$ is a chair cheapest? For which $x$ does it cost at most 16 dollars?
 \end{problem}
 \begin{problem}
-A box without a lid has a square base of side $x$ and holds 4 liters, all lengths in decimeters. Show that its surface is $x^2+\frac{16}x$. Calculate it for $x=1,2,3$, and then use the inequality of the means for \emph{three} numbers, $\sqrt[3]{abc}\le\frac{a+b+c}3$, with $x^2,\frac8x,\frac8x$ to find the smallest possible surface. (Problem~21 proves that inequality.)
+You save \$250 at the end of every month and earn 0.3\% a month. Show that you have $250\cdot\frac{1.003^n-1}{0.003}$ dollars after $n$ payments. How much is it after 20 years, and how much of that is interest? After how many months do you have \$100{,}000?
 \end{problem}
 \begin{problem}
-You measure the sides of a rectangle as 40.0~cm and 25.0~cm, each with an error of at most 0.1~cm. Show that the error of the area is at most $6.51$~cm$^2$. Which side contributes more, and why?
+One table belongs to the drag on a car at speed $x$, the other to a growing colony.
+\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule
+$x$ & 5 & 10 & 20 & 40\\$y$ & 1.1 & 4.5 & 17.4 & 71\\\bottomrule\end{tabular}\qquad
+\begin{tabular}{@{}lcccc@{}}\toprule
+$x$ & 0 & 2 & 4 & 6\\$y$ & 5.0 & 7.2 & 10.4 & 15.0\\\bottomrule\end{tabular}\end{center}
+Decide by ratios alone which is a power and which is exponential, and find both formulas.
 \end{problem}
 \begin{problem}
-Simplify $\sqrt{3+2\sqrt2}$ to the form $p+\sqrt q$ with whole numbers $p$ and $q$. Then find $\sqrt{11-6\sqrt2}$.
+(Computer.) The values $3.1,\,4.9,\,7.1,\,9.1,\,10.9,\,13.1,\,14.9,\,16.9,\,19.1,\,20.9,\,23.1$ were measured at $x=0,1,\ldots,10$. They lie on $y=2x+3$ with errors of $\pm0.1$. Fit a polynomial of degree 10 and a line. Compare both with $2x+3$ at $x=0.5$, $9.5$ and $11$. The polynomial hits every point. Why is it still the wrong law?
 \end{problem}
 \problemgroup{Explore and explain}
 \begin{problem}
-(Computer.) \begin{parts}\item Use the rule $x_{\text{new}}=\frac12(x+\frac cx)$ for $c=3$, $30$ and $3000$, always from $x=1$. How many steps does each take until the error is below $10^{-10}$?\item For large $x$ the rule nearly halves $x$. Use this to explain the difference.\item Suggest a better first guess than 1 for a number $c=m\cdot4^k$ with $1\le m<4$.\end{parts}
+How close can a fraction $\frac pq$ with positive whole numbers $p,q$ come to $\sqrt2$? \begin{parts}\item Show that $\left|\frac pq-\sqrt2\right|=\frac{|p^2-2q^2|}{q^2(p/q+\sqrt2)}$, and deduce that $\left|\frac pq-\sqrt2\right|>\frac1{4q^2}$ if $\frac pq<2$. (Why is $p^2-2q^2$ not 0?)\item From $x=1$ the rule of the lab gives $\frac32$ and $\frac{17}{12}$. Find the next fraction and its value of $p^2-2q^2$. What do you conclude?\end{parts}
 \end{problem}
 \begin{problem}
-A student ``proves'' that $1=2$. Let $a=b\ne0$. Then $a^2=ab$, so $a^2-b^2=ab-b^2$, so $(a-b)(a+b)=b(a-b)$, so $a+b=b$, so $2b=b$ and $2=1$. Find the step that fails and explain it with the list at the end of the lab. Then invent a false ``proof'' of your own that uses a square root.
+A student writes: ``After 2 hours 64\% of the drug is left. So the body removes 18\% an hour, and after 5.6 hours everything is gone.'' Find the mistake, give the correct loss per hour, and say how much is really left after 5.6 hours.
 \end{problem}
 \begin{problem}
-In Figure~\ref{fig:m11amgm} the two dashed lines meet at a right angle on the circle (Chapter~5 shows why). Use the Pythagorean theorem in the three right triangles to show that the height is $\sqrt{ab}$. Where in the figure do you see that equality needs $a=b$?
+\begin{parts}\item On a logarithmic scale, which number lies exactly halfway between 10 and 1{,}000? Between two positive numbers $a$ and $b$? Can it be larger than $\frac{a+b}2$?\item A newspaper shows the users of two apps on a semilog plot. The curves are parallel lines. A reader says: ``The distance stays the same, so the small one always stays the same number of users behind.'' Explain what stays the same.\end{parts}
 \end{problem}
 \problemgroup{Starred problems}
 \begin{starproblem}
-\begin{parts}\item Prove $\sqrt[4]{abcd}\le\frac{a+b+c+d}4$ for $a,b,c,d\ge0$. (Use the theorem for two numbers three times.)\item Now let $a,b,c\ge0$ and put $d=\frac{a+b+c}3$. Deduce $\sqrt[3]{abc}\le\frac{a+b+c}3$.\item When does equality hold?\end{parts}
+\begin{parts}\item Prove $\sqrt[4]{abcd}\le\frac{a+b+c+d}4$ for $a,b,c,d\ge0$. (Use the case of two numbers three times.)\item Now let $a,b,c\ge0$ and put $d=\frac{a+b+c}3$. Deduce $\sqrt[3]{abc}\le\frac{a+b+c}3$. When does equality hold?\item A box without a lid has a square base of side $x$ and holds 4 liters, all lengths in decimeters. Show that its surface is $x^2+\frac{16}x=x^2+\frac8x+\frac8x$, and find the smallest one.\end{parts}
 \end{starproblem}
 \begin{starproblem}
-Let $p$ and $q$ be positive whole numbers. \begin{parts}\item Show that $\left|\frac pq-\sqrt2\right|=\dfrac{|p^2-2q^2|}{q^2\left(\frac pq+\sqrt2\right)}$.\item Deduce that $\left|\frac pq-\sqrt2\right|>\frac1{4q^2}$ if $\frac pq<2$. (Why is $p^2-2q^2$ not 0?) So a fraction with a small denominator can't come very close.\item Show that with $\frac pq$ also $\frac{p+2q}{p+q}$ approximates $\sqrt2$, and that $|p^2-2q^2|$ keeps its value. Start at $\frac11$ and find a fraction that misses $\sqrt2$ by less than $10^{-5}$.\end{parts}
+Find all functions $f(x)=\frac{ax+b}{cx+d}$ with $ad\ne bc$ that are their own inverse. Why is the condition $ad\ne bc$ there, and what do the graphs of your functions have in common?
 \end{starproblem}
 \begin{starproblem}
-For which real $m$ does $\sqrt{x+m}=x$ have two, one or no real solutions? Draw a picture that explains the answer.
+Let $a,b,c$ be different numbers and $p$ a polynomial of degree at most 2. \begin{parts}\item Use the Lagrange form to show that
+\[\frac{p(x)}{(x-a)(x-b)(x-c)}=\frac{A}{x-a}+\frac B{x-b}+\frac C{x-c}\quad\text{with}\quad A=\frac{p(a)}{(a-b)(a-c)},\]
+and give $B$ and $C$. So for simple roots partial fractions always exist.\item Prove that $\dfrac{a^2}{(a-b)(a-c)}+\dfrac{b^2}{(b-a)(b-c)}+\dfrac{c^2}{(c-a)(c-b)}=1$. What is the sum if you replace the tops by $a,b,c$? And by $1,1,1$?\end{parts}
 \end{starproblem}
 \begin{starproblem}
-Prove for all real $x,y,z$: \begin{parts}\item $x^2+y^2+z^2\ge xy+yz+zx$. When does equality hold?\item $\bigl||x|-|y|\bigr|\le|x-y|$.\item If $x,y,z>0$ and $x+y+z=1$, then $\frac1x+\frac1y+\frac1z\ge9$.\end{parts}
+\begin{parts}\item Use the geometric sum to show $a^n\ge1+n(a-1)$ for $a>0$ and whole $n\ge1$. Deduce that for $|r|<1$ the numbers $|r|^n$ fall below every positive number when $n$ grows.\item Let $x_n=\left(1+\frac1n\right)^n$ and $y_n=\left(1+\frac1n\right)^{n+1}$. Show that $x_{n-1}\le x_n$ and $y_n\le y_{n-1}$ for $n\ge2$. (Look at the quotients and use (a).)\item Why does this trap exactly one number? Find an $n$ for which $x_n$ misses it by less than 0.01, and an $m$ with $y_m<3$.\end{parts}
 \end{starproblem}
 \begin{starproblem}
-Two trains start at the same time, one from $A$ to $B$ and one from $B$ to $A$, each at its own constant speed. After they meet, the first needs 4 more hours and the second 9 more hours to arrive. \begin{parts}\item How long do they travel before they meet? \item Show that for the remaining times $s$ and $t$ the answer is always $\sqrt{st}$, and that the ratio of the speeds is $\sqrt{t}:\sqrt s$.\end{parts}
+A function $f$ is defined for all real numbers, is not 0 everywhere, and satisfies $f(x+y)=f(x)f(y)$ for all $x$ and $y$. \begin{parts}\item Show that $f(0)=1$ and $f(x)>0$ for every $x$.\item Let $a=f(1)$. Show that $f(r)=a^r$ for every rational $r$.\item Suppose that $f$ is strictly increasing. Show that $f(x)=a^x$ for every real $x$.\end{parts}
 \end{starproblem}
+\endgroup
 \countproblems

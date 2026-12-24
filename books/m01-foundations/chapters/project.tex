@@ -4,7 +4,7 @@
 
 \begingroup\titlespacing*{\section}{0pt}{5mm plus 2mm}{1.5mm}
 
-\textbf{What you will make.} A building of your own design, stored as at least 30 points in space and a list of edges. A script turns it about any axis, looks at it through a camera, and saves a short film. Near edges look longer than far ones, as they do for your eye. Our example is a small observatory with 39 corners. Take your school, a bridge or a tower that doesn't exist yet.
+\textbf{What you will make.} A building of your own design, stored as at least 30 points in space and a list of edges. A script turns it about any axis, looks at it through a camera, and saves a short film. Near edges look longer than far ones, as they do for your eye. Our example is a small observatory with 39 corners. Take your school, a bridge or a tower you invent.
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
@@ -35,11 +35,11 @@
 \caption*{Our observatory after turns of $285\dg$ and $310\dg$, and once more with walls (``Going further'').}
 \end{figure}
 
-\textbf{Tools.} MATLAB or Octave. \textbf{Chapters used.} 2 (functions, plots), 5 (similar triangles, sine and cosine), 6 (function files) and 7 (dot and cross product). \textbf{Time.} An hour for each step.
+\textbf{Tools.} MATLAB or Octave. \textbf{Chapters used.} 1 (functions, plots), 2 (similar triangles, sine and cosine, function files) and 3 (dot and cross product, turns). \textbf{Time.} About six hours. Steps 1 and 5 take the longest.
 
 \section*{Step 1: corners and edges}
 
-Draw the building on paper first, from above and from one side, in meters. Put the ground at $z=0$. Give every corner a number. Then write a function file \cmd{building.m} that returns two matrices. Row $k$ of \cmd{P} holds the three coordinates of corner $k$. Each row of \cmd{E} holds the numbers of two corners that are joined. A box starts like this:
+Draw the building on paper first, from above and from one side, in meters, with the ground at $z=0$. Number the corners. Then write a file \cmd{building.m} with the first line \cmd{function [P, E] = building()}. It needs no input and returns two matrices. Row $k$ of \cmd{P} holds the coordinates of corner $k$. Each row of \cmd{E} holds the numbers of two joined corners. For a box:
 \begin{code}
 P = [0 0 0;  8 0 0;  8 5 0;  0 5 0;  0 0 3;  8 0 3;  8 5 3;  0 5 3];
 E = [1 2;  2 3;  3 4;  4 1;  1 5;  2 6];      % and six more
@@ -47,7 +47,7 @@ E = [1 2;  2 3;  3 4;  4 1;  1 5;  2 6];      % and six more
 For a round tower the angles $\frac{2\pi k}8$ give eight corners $(r\cos t,r\sin t,z)$ on a circle:
 \begin{code}
 t = 2*pi*(0:7)'/8;                            % the ' makes a column
-ring = [3*cos(t), 3*sin(t), 8*ones(8, 1)];    % radius 3, height 8
+ring = [3*cos(t), 3*sin(t), 8*ones(8, 1)];    % ones(8, 1): a column of 8 ones
 P = [P; ring];                                % add eight rows to P
 E = [E; (9:16)' [10:16 9]'];                  % join corners 9 to 16 to a ring
 \end{code}
@@ -63,9 +63,7 @@ Turn the plot with the mouse. A wrong number in \cmd{E} shows at once as a line 
 
 \section*{Step 2: turn it about any axis}
 
-You have the formula already, from Section~7.5. For an axis through $\vc c$ with the unit vector $\vc n$, let $\vc x=\vc p-\vc c$ be the way from $\vc c$ to the corner $\vc p$. After a turn by the angle $t$ the corner is at
-\[\vc c+\cos t\;\vc x+\sin t\,(\vc n\times\vc x)+(1-\cos t)(\vc n\cdot\vc x)\,\vc n.\]
-Remember why. The part of $\vc x$ along $\vc n$ stays. The rest runs around a circle, and $\vc n\times\vc x$ is this rest after a quarter turn. The function applies the formula to one row after the other.
+The formula is Theorem~\ref{thm:m13turn}. For an axis through $\vc c$, use $\vc x=\vc p-\vc c$, the way from $\vc c$ to the corner $\vc p$, and add $\vc c$ at the end. The function does this for one row after the other.
 \labcode{project/turn.m}
 Test it with a case that you know. A quarter turn about the $z$-axis must send $(1,0,0)$ to $(0,1,0)$. Then plot the building before and after a turn about a tilted axis.
 
@@ -74,7 +72,7 @@ Test it with a case that you know. A quarter turn about the $z$-axis must send $
 Put the camera at $\vc k$ and let it look at the point $\vc g$. Three unit vectors at right angles describe its view: $\vc a$ forward, $\vc r$ to the right and $\vc u$ up. The first is $\vc g-\vc k$ divided by its length. The other two come from cross products, first with the vertical direction $(0,0,1)$.
 
 \begin{minipage}[c]{78mm}\setlength{\parskip}{0.6em}
-Let a corner have the vector $\vc v=\vc p-\vc k$ from the camera. Its \emph{depth} is $\vc v\cdot\vc a$, and it lies $\vc v\cdot\vc r$ to the right and $\vc v\cdot\vc u$ up. The picture plane stands at distance 1 before the camera. By similar triangles (Section~5.1), the height in the picture is the true height divided by the depth, and the same holds for the direction to the right.
+Let a corner have the vector $\vc v=\vc p-\vc k$ from the camera. Its \emph{depth} is $\vc v\cdot\vc a$, and it lies $\vc v\cdot\vc r$ to the right and $\vc v\cdot\vc u$ up. The picture plane stands at distance 1 before the camera. By similar triangles, the height in the picture is the true height divided by the depth, and the same holds for the direction to the right.
 \end{minipage}\hfill\begin{minipage}[c]{72mm}\centering
 \begin{tikzpicture}[fig,scale=0.98]
 \draw[-latex](0,0)--(6.6,0)node[anchor=south east]{$\vc a$};
@@ -88,7 +86,9 @@ Let a corner have the vector $\vc v=\vc p-\vc k$ from the camera. Its \emph{dept
 
 \Needspace{15\baselineskip}
 \labcode{project/camera.m}
-Plot the edges as before, now with \cmd{plot} and the two columns of \cmd{X}. (\cmd{plot} does the step to pixels from Chapter~2 for you.) Our camera stands at $(4,-24,8)$ and looks at $(4,0,8)$, in meters. Don't look straight up or down, because then $\vc a\times(0,0,1)=\vc0$ gives no direction to the right. If $\vc k$ and $\vc g$ have the same height, vertical walls stay vertical in the picture, and most photographers of buildings want that.
+\cmd{zeros(m, 2)} is a matrix of zeros with \cmd{m} rows and 2 columns, room for the results.
+
+Plot the edges as before, now with \cmd{plot} and the two columns of \cmd{X}. (\cmd{plot} does the step from meters to pixels for you.) Our camera stands at $(4,-24,8)$ and looks at $(4,0,8)$, in meters. Don't look straight up or down, because then $\vc a\times(0,0,1)=\vc0$ gives no direction to the right. If $\vc k$ and $\vc g$ have the same height, vertical walls stay vertical in the picture, and most photographers of buildings want that.
 
 \section*{Step 4: the film}
 
@@ -114,7 +114,7 @@ Write \cmd{check\_building.m}. It should print four things:
 \begin{enumerate}[itemsep=1pt,topsep=2pt]
 \item the error of the quarter turn from Step~2;
 \item the largest distance from the original after 36 turns of $10\dg$, this time each applied to the result of the one before, about a tilted axis such as $(1,2,3)$;
-\item the largest change of any edge length on the way;
+\item the largest change of any edge length on the way, where edge \cmd{j} has the length\\ \cmd{norm(P(E(j,1),:) - P(E(j,2),:))};
 \item for vertical edges of equal length and a camera that looks horizontally: the length in the picture times the depth, which must be the same for all of them.
 \end{enumerate}
 Then break something. Remove the line \cmd{n = n/norm(n)}, or exchange \cmd{n} and \cmd{x} in the cross product. Which of the tests notices it?
@@ -134,7 +134,7 @@ Write one page with two pictures of your building, the results of the tests and 
 \section*{Going further}
 
 \begin{itemize}[itemsep=1pt,topsep=2pt]
-\item \textbf{Walls.} List the corners of each wall counterclockwise as seen from outside. Then the cross product of its first two sides is a normal that points outward. Section~7.5 told you how a dot product with it decides whether the camera sees the wall. Paint only these walls, with \cmd{fill}, and the far ones first. This is our file \cmd{film\_walls.m}.
+\item \textbf{Walls.} List the corners of each wall counterclockwise as seen from outside. Then the cross product of its first two sides is a normal that points outward. A dot product with it decides whether the camera sees the wall (Section~\ref{sec:m13planes}). Paint only these walls, with \cmd{fill}, and the far ones first. This is our file \cmd{film\_walls.m}.
 \item \textbf{A walk.} Keep the building at rest and move the camera around it, or through the door.
 \end{itemize}
 
