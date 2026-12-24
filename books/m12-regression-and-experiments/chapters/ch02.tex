@@ -1,0 +1,365 @@
+\chapter{Analysis of Variance and Design}
+
+\begin{opening}
+A field has room for 24 plots of peas. You want to test three fertilizers, and the soil isn't equally good everywhere. How do you use the 24 plots so that the answer is about the fertilizers and not about the soil?
+\end{opening}
+
+\bigpicture
+
+Chapter~1 took the columns of $X$ as they came. In an experiment you choose them, as here for nitrogen (N), phosphate (P) and potassium (K):
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\footnotesize]
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](0.00,0.00)rectangle++(1.4,-0.95);\node at(0.70,-0.25){PK};\node at(0.70,-0.67){\textbf{49.5}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](1.40,0.00)rectangle++(1.4,-0.95);\node at(2.10,-0.25){NP};\node at(2.10,-0.67){\textbf{62.8}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](0.00,-0.95)rectangle++(1.4,-0.95);\node at(0.70,-1.20){none};\node at(0.70,-1.62){\textbf{46.8}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](1.40,-0.95)rectangle++(1.4,-0.95);\node at(2.10,-1.20){NK};\node at(2.10,-1.62){\textbf{57.0}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](3.05,0.00)rectangle++(1.4,-0.95);\node at(3.75,-0.25){N};\node at(3.75,-0.67){\textbf{59.8}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](4.45,0.00)rectangle++(1.4,-0.95);\node at(5.15,-0.25){NPK};\node at(5.15,-0.67){\textbf{58.5}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](3.05,-0.95)rectangle++(1.4,-0.95);\node at(3.75,-1.20){K};\node at(3.75,-1.62){\textbf{55.5}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](4.45,-0.95)rectangle++(1.4,-0.95);\node at(5.15,-1.20){P};\node at(5.15,-1.62){\textbf{56.0}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](6.10,0.00)rectangle++(1.4,-0.95);\node at(6.80,-0.25){P};\node at(6.80,-0.67){\textbf{62.8}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](7.50,0.00)rectangle++(1.4,-0.95);\node at(8.20,-0.25){NPK};\node at(8.20,-0.67){\textbf{55.8}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](6.10,-0.95)rectangle++(1.4,-0.95);\node at(6.80,-1.20){N};\node at(6.80,-1.62){\textbf{69.5}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](7.50,-0.95)rectangle++(1.4,-0.95);\node at(8.20,-1.20){K};\node at(8.20,-1.62){\textbf{55.0}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](0.00,-2.55)rectangle++(1.4,-0.95);\node at(0.70,-2.80){N};\node at(0.70,-3.22){\textbf{62.0}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](1.40,-2.55)rectangle++(1.4,-0.95);\node at(2.10,-2.80){NPK};\node at(2.10,-3.22){\textbf{48.8}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](0.00,-3.50)rectangle++(1.4,-0.95);\node at(0.70,-3.75){K};\node at(0.70,-4.17){\textbf{45.5}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](1.40,-3.50)rectangle++(1.4,-0.95);\node at(2.10,-3.75){P};\node at(2.10,-4.17){\textbf{44.2}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](3.05,-2.55)rectangle++(1.4,-0.95);\node at(3.75,-2.80){NP};\node at(3.75,-3.22){\textbf{52.0}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](4.45,-2.55)rectangle++(1.4,-0.95);\node at(5.15,-2.80){none};\node at(5.15,-3.22){\textbf{51.5}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](3.05,-3.50)rectangle++(1.4,-0.95);\node at(3.75,-3.75){NK};\node at(3.75,-4.17){\textbf{49.8}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](4.45,-3.50)rectangle++(1.4,-0.95);\node at(5.15,-3.75){PK};\node at(5.15,-4.17){\textbf{48.8}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](6.10,-2.55)rectangle++(1.4,-0.95);\node at(6.80,-2.80){NK};\node at(6.80,-3.22){\textbf{57.2}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=mbmid!60](7.50,-2.55)rectangle++(1.4,-0.95);\node at(8.20,-2.80){NP};\node at(8.20,-3.22){\textbf{59.0}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](6.10,-3.50)rectangle++(1.4,-0.95);\node at(6.80,-3.75){PK};\node at(6.80,-4.17){\textbf{53.2}};
+\filldraw[draw=mbblue,line width=0.4pt,fill=white](7.50,-3.50)rectangle++(1.4,-0.95);\node at(8.20,-3.75){none};\node at(8.20,-4.17){\textbf{56.0}};
+\node[mbgrey,anchor=south]at(1.40,-0.06){block 1};
+\node[mbgrey,anchor=south]at(4.45,-0.06){block 2};
+\node[mbgrey,anchor=south]at(7.50,-0.06){block 3};
+\node[mbgrey,anchor=south]at(1.40,-2.61){block 4};
+\node[mbgrey,anchor=south]at(4.45,-2.61){block 5};
+\node[mbgrey,anchor=south]at(7.50,-2.61){block 6};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=6.9cm,height=5.35cm,xmin=-8.4,xmax=10.4,ymin=0.4,ymax=6.8,xtick={-5,0,5},ytick={1,2,3,4,5,6},yticklabels={PK,NK,NP,K,P,N},xlabel={effect (pounds)},ylabel={},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-12pt}]
+\draw[helper](axis cs:0,0.4)--(axis cs:0,6.6);
+\foreach\y/\e in{6/5.62,5/-1.18,4/-3.98,3/-1.88,2/-2.35,1/0.28}{\edef\t{\noexpand\draw[mbblue,line width=1pt](axis cs:\e-3.50,\y)--(axis cs:\e+3.50,\y);\noexpand\addplot[only marks,mark=*,mark size=1.8pt,mbblue]coordinates{(\e,\y)};}\t}
+\end{axis}
+\end{tikzpicture}
+\caption{Left: six blocks of four plots, with the fertilizers and the yield of each plot in pounds (0.45~kg). Plots with nitrogen are dark. The places inside a block are not the real ones. Right: the effects with 95\% intervals. NP, NK and PK are interactions.}\label{fig:m12-2field}
+\end{figure}
+
+\textbf{Vary everything at once.} Twelve plots with nitrogen stand against twelve without, and in both dozens phosphate and potassium occur equally often. So every plot is used three times, once for each fertilizer.
+
+\textbf{Compare inside blocks.} Four neighboring plots have nearly the same soil. Compare only within such \emph{blocks}, and the differences between good and bad corners of the field drop out. The intervals shrink from $\pm4.8$ to $\pm3.5$ pounds.
+
+\textbf{Draw lots} for what is left. Inside a block, chance decides which plot gets what.
+
+Nitrogen brings 5.6 pounds more and potassium 4.0 less, and phosphate shows nothing clear. The price: eight combinations don't fit into a block of four, so one comparison can't be told from the soil. The planner gave up the one that matters least.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}\tcbset{mbframe/.append style={before skip=3mm,after skip=3mm,top=2mm,bottom=2mm}}
+\section{Splitting the sum of squares}
+
+\keyidea{Do the groups differ by more than the values inside a group do? Split the total sum of squares into a part between and a part within the groups, and compare them by $F$.}
+
+Let $y_{ij}$ be value $j$ of group $i$, with $k$ groups of the sizes $n_1,\dots,n_k$ and $N=\sum n_i$. The model is $y_{ij}=\mu_i+\varepsilon_{ij}$ with independent $N(0,\sigma^2)$ errors. This is the linear model of Chapter~1 with a constant and $k-1$ indicator columns, and the fitted values are the group averages $\bar y_i$.
+
+\begin{theorem}{Analysis of variance}\label{thm:m12-2anova}\index{analysis of variance}\index{sum of squares!between and within groups}
+\[\underbrace{\sum(y_{ij}-\bar y)^2}_{\text{total}}=\underbrace{\sum n_i(\bar y_i-\bar y)^2}_{\text{between}}+\underbrace{\sum(y_{ij}-\bar y_i)^2}_{\text{within}}.\]
+The \term{mean squares} are $\mathrm{MS}_{\text{b}}=\frac{\text{between}}{k-1}$ and $\mathrm{MS}_{\text{w}}=\frac{\text{within}}{N-k}=s^2$. If all $\mu_i$ are equal, $F=\frac{\mathrm{MS}_{\text b}}{\mathrm{MS}_{\text w}}$ is $F_{k-1,\,N-k}$. For groups of equal size $n$
+\[\mathrm E\,\mathrm{MS}_{\text w}=\sigma^2,\qquad\mathrm E\,\mathrm{MS}_{\text b}=\sigma^2+\frac n{k-1}\sum(\mu_i-\bar\mu)^2.\]
+\end{theorem}
+\begin{proof}
+The first line is $\mathrm{TSS}=\sum(\hat y-\bar y)^2+\mathrm{RSS}$, and $F$ is the test of Section~1.3 against the model with only a constant. The averages $\bar y_i$ are independent with the variance $\frac{\sigma^2}n$. So $\sum(\bar y_i-\bar y)^2$ has the mean $\sum(\mu_i-\bar\mu)^2+(k-1)\frac{\sigma^2}n$. Multiply by $\frac n{k-1}$.
+\end{proof}
+
+Three ovens bake three loaves each, which lose 18, 20, 22, then 24, 26, 28, then 19, 21, 23~grams of water. The averages are 20, 26, 21, and overall 22.33. The table is
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+&sum of squares&degrees of freedom&mean square&$F$&$p$\\\midrule
+between ovens&62&2&31&7.75&0.022\\
+within&24&6&4&&\\\midrule
+total&86&8&&&\\\bottomrule
+\end{tabular}
+\end{center}
+For two groups $F=t^2$ with the pooled $t$ of Volume~M11. The test needs equal spreads. Moderate differences do little harm if the groups have the same size.
+
+\quickq{Four groups of six values have the total 500 and the part within 300. Find $F$ and its degrees of freedom.}
+
+\section{Which groups differ?}
+
+\keyidea{Questions planned beforehand are contrasts with a $t$ test. If you look for differences after seeing the data, make the intervals longer: Tukey's for pairs, Scheff\'e's for everything.}
+
+A \term{contrast} is a combination $\sum c_i\mu_i$ with $\sum c_i=0$, like $\mu_2-\frac{\mu_1+\mu_3}2$. Its estimate $\sum c_i\bar y_i$ has the standard error $s\sqrt{\sum c_i^2/n_i}$ and $N-k$ degrees of freedom. If oven 2 is the only one with a fan, the contrast is $26-20.5=5.5$ with $\mathrm{SE}=2\sqrt{\frac{1.5}3}=1.41$, so $t=3.9$ and $p=0.008$. With equal group sizes, contrasts with $\sum c_ic_i'=0$ are independent, and $k-1$ such \textbf{orthogonal contrasts} split the sum of squares between the groups. For ordered groups they can stand for a slope, $(-1,0,1)$, and a bend, $(1,-2,1)$.
+
+Three ovens have 3 pairs, but ten groups have 45. If all ten are equal (and large), some pair still has $p<0.05$ in 63\% of all cases. Bonferroni's correction (Volume~M11, Chapter~2) helps when there are few planned contrasts. For all pairs there is an exact way: the largest difference decides. \term{Tukey's method} uses the 0.95-quantile $q$ of the \term{studentized range}, the largest minus the smallest of $k$ independent standard normal variables, divided by an independent $\sqrt{\chi^2_\nu/\nu}$. For equal sizes all intervals $\bar y_i-\bar y_j\pm\frac q{\sqrt2}\,s\sqrt{\frac2n}$ hold at once with the probability 0.95. The law has no simple formula. \cmd{tukeyq} simulates it, and $q=4.34$ for $k=3$ and $\nu=6$.
+
+\begin{theorem}{Scheff\'e's intervals}\label{thm:m12-2sch}\index{Scheff\'e's method}
+With the probability $1-\alpha$, all contrasts at once satisfy
+\[\Bigl|\sum c_i\bar y_i-\sum c_i\mu_i\Bigr|\le\sqrt{(k-1)\,F_{k-1,N-k,1-\alpha}}\;\cdot s\,\sqrt{\sum c_i^2/n_i}\,.\]
+\end{theorem}
+\begin{proof}
+Let $d_i=\bar y_i-\mu_i$ and $\bar d=\frac1N\sum n_id_i$. Since $\sum c_i\bar d=0$, by Cauchy and Schwarz
+\[\Bigl|\sum c_id_i\Bigr|=\Bigl|\sum\frac{c_i}{\sqrt{n_i}}\,\sqrt{n_i}(d_i-\bar d)\Bigr|\le\sqrt{\sum c_i^2/n_i}\,\sqrt{\sum n_i(d_i-\bar d)^2}\]
+for all $c$ at once. The last sum is the part between groups for the errors alone. So divided by $(k-1)s^2$ it is $F_{k-1,N-k}$.
+\end{proof}
+
+For a difference of two ovens the half lengths are 4.00 (one planned $t$ interval), 5.01 (Tukey), 5.24 (Scheff\'e) and 5.37 (Bonferroni for 3 pairs). The differences are 6, 5 and 1. So the bread of oven 2 clearly loses more than that of oven 1, but the 5 against oven 3 is just not enough for Tukey.
+
+\quickq{You have six groups, and you want to compare each of the five new ones with the old one only. Which level do you take for each $t$ test? Why not Tukey's method?}
+
+\section{Two factors}
+
+\keyidea{Two factors interact if the effect of one depends on the level of the other. Then don't speak of ``the'' effect.}
+
+Yarn from wool $A$ or $B$ is woven under low, medium or high tension, with nine looms for each combination. This table from a book by L.\,H.\,C. Tippett (1950) gives the average number of breaks in the yarn:\index{factor}
+
+\begin{minipage}[c]{0.56\linewidth}\setlength{\parskip}{0.5em}
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+&low&medium&high\\\midrule
+wool $A$&44.6&24.0&24.6\\
+wool $B$&28.2&28.8&18.8\\\bottomrule
+\end{tabular}
+\end{center}
+Without interaction the two lines would be parallel: $\mu_{ij}=\mu+\alpha_i+\beta_j$. The \term[main effect]{main effects} $\alpha$ and $\beta$ have 1 and 2 free parameters. What is left over is the \textbf{interaction}\index{interaction!of two factors}, with $1\cdot2$ of them.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=6.6cm,height=4.0cm,xmin=0.7,xmax=3.6,ymin=10,ymax=52,xtick={1,2,3},xticklabels={low,medium,high},ytick={20,30,40},xlabel={},ylabel={breaks}]
+\addplot[main,mark=*,mark size=1.6pt]coordinates{(1,44.6)(2,24.0)(3,24.6)};\addplot[other,mark=*,mark size=1.6pt]coordinates{(1,28.2)(2,28.8)(3,18.8)};
+\node[anchor=west,mbblue,font=\small]at(axis cs:3.05,25){$A$};\node[anchor=west,font=\small]at(axis cs:3.05,18.5){$B$};
+\end{axis}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{Not parallel.}\label{fig:m12-2wool}
+\end{minipage}
+
+In general $a$ and $b$ levels leave $(a-1)(b-1)$ degrees of freedom for the interaction. Test it with two nested models, with and without the product columns. Here $s=10.9$ and $F=4.19$ with 2 and 48, $p=0.021$. So which wool is better depends on the tension. At low tension $B$ has 16 breaks fewer on average, at medium tension a few more. (On the logarithmic scale the interaction is weaker, $p=0.047$. Effects that multiply look like an interaction until you take logarithms.)
+
+With equal numbers in all cells, the parts of the fit that belong to the two factors and to the interaction are orthogonal. Then their sums of squares add up, and the order doesn't matter. In an \emph{unbalanced} table they overlap like any two predictors (Section~1.4). Say which models you compare, and look at the interaction first.
+
+\quickq{Means of a two by two table: 10 and 14 in the first row, 13 and $x$ in the second. For which $x$ is there no interaction? For which none on the logarithmic scale?}
+
+\section{Randomize, repeat, block}
+
+\keyidea{Block what you know. Draw lots against what you don't know. Repeat the whole process to see how large the errors are.}
+
+\textbf{Draw lots.} If all plots with nitrogen lie on the left, or all runs with the new setting are made in the afternoon, the soil and the time of day become part of the effect, and no analysis can separate them. A random order turns every such trend into noise, which the standard error contains.\index{randomization}
+
+\textbf{Repeat.} Only true repetitions show $\sigma$. A \term{true repeat} goes through everything again that can vary: set the machine anew, bake another loaf, take another plot. Three readings of one loaf tell you about the scale and nothing about the oven.
+
+\textbf{Block.} A \term{block} is a set of runs under nearly equal conditions: a day, a batch, a corner of the field. Every treatment occurs in every block, in random order. (For the peas it is every \emph{fertilizer}. Section~2.6 shows how.) The blocks enter the model as indicator columns. Pairs (Volume~M11, Chapter~3) are blocks of two. For the peas the six blocks take 5 degrees of freedom, and $s$ falls from 5.58 to 3.93. Without them you would need $\bigl(\frac{5.58}{3.93}\bigr)^2=2.0$ times as many plots.\medskip
+
+\begin{minipage}[c]{0.74\linewidth}
+Against two trends at once, use a \term{Latin square}: each letter occurs once in every row and every column. Here four fuels $A$ to $D$ are tested by four drivers (rows) in four cars (columns). Apart from the constant, the three sets of columns are orthogonal, and 6 degrees of freedom remain for $\sigma$ (Problem~10). This assumes that nothing interacts.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.2\linewidth}\centering
+\begin{tikzpicture}[scale=0.5,font=\small]
+\foreach\r/\l in{0/{A,B,C,D},1/{B,A,D,C},2/{C,D,A,B},3/{D,C,B,A}}{\foreach\t[count=\c]in\l{\draw[mbblue](\c,-\r)rectangle++(1,-1);\node at(\c+0.5,-\r-0.5){$\t$};}}
+\end{tikzpicture}
+\end{minipage}
+
+\quickq{Two methods for a blood test are compared. Someone splits each of 10 samples into two halves and draws lots which half goes to which method. What are the blocks? What do 10 samples show that one sample split 20 times would not?}
+
+\section{Factorial designs}
+
+\keyidea{Run all combinations of $k$ factors at two levels. Each effect is then found from all $N$ runs, with the variance $\frac{4\sigma^2}N$, as if it were the only one.}
+
+Write the levels of each factor as $-1$ and $1$. The column of an interaction is the product of the columns of its factors. The \term{main effect} of $A$ is the average of all runs with $A=1$ minus the average of those with $A=-1$. The \textbf{effect of the interaction} $AB$ is the same with the column $AB$. It equals half the difference between the effect of $A$ when $B=1$ and when $B=-1$.
+
+\begin{theorem}{Two-level factorial design}\label{thm:m12-2fac}\index{factorial design}
+Let each of the $2^k$ combinations be run equally often, $N$ runs in all. Then the constant and the $2^k-1$ columns of the effects are orthogonal, so $X^TX=NI$. Each coefficient is $b=\frac1N\,\vc x\cdot\vc y$, whatever else is in the model. The effect $2b$ has the variance $\frac{4\sigma^2}N$.
+\end{theorem}
+\begin{proof}
+The entrywise product of two different columns is again the column of an effect, because squares are 1. Take one of its factors. Changing the level of this factor pairs off the runs, and in each pair the product has both signs. So it adds up to 0. Now $\operatorname{Var}b=\frac{\sigma^2}N$ by Theorem~1.3.
+\end{proof}
+
+Compare this with changing one factor at a time from a standard setting. It needs $k+1$ groups of $\frac N{k+1}$ runs, and each effect gets the variance $\frac{2(k+1)\sigma^2}N$. For $k=3$ this is twice as much. And no interaction would ever be seen.
+
+In the peas the effect of nitrogen is $57.68-52.07=5.62$ pounds. Its standard error is $\frac{2\cdot3.93}{\sqrt{24}}=1.60$ with 12 degrees of freedom, so the interval is $5.62\pm3.50$. The three interactions all lie within $\pm3.5$ of 0.
+
+\textbf{How many runs?}\index{sample size!factorial design} To find an effect $\delta$ at the level 5\% with the power 80\% you need $\frac{2\sigma}{\sqrt N}\cdot2.80=\delta$ ($2.80=1.96+0.84$, Volume~M11, Chapter~2). So $N\approx31.4\,\frac{\sigma^2}{\delta^2}$ runs in all, for any number of factors. Get $\sigma$ from a small pilot, and $\delta$ from what would matter in practice. Two levels can't show a bend. A few extra runs in the middle of all factors can: compare their average with that of the corners.
+
+\projectstep{Three factors, eight kinds of helicopter, four drops of each: $N=32$. Which effect can you find if the times vary with $\sigma=0.1$~s? Each block should hold every kind twice.}
+
+\quickq{A $2^2$ design, each combination once: $y=20$ for $(-,-)$, 30 for $(+,-)$, 24 for $(-,+)$ and 42 for $(+,+)$, with the sign of $A$ first. Find the effects of $A$, $B$ and $AB$.}
+
+\section{Half the runs}
+
+\keyidea{A well-chosen half of a factorial design still gives all main effects. The price is that effects come in pairs that can't be told apart.}
+
+Four factors need 16 runs. With 8 runs make a full design for $A,B,C$ and set $D=ABC$. Then $ABCD=1$ in every run. This \term{defining relation} shows everything that is lost: multiply both sides by $A$, and $A=BCD$. Multiply by $AB$, and $AB=CD$.
+
+\begin{theorem}{Aliases}\label{thm:m12-2alias}\index{alias}\index{fractional factorial design}
+Take the runs of a $2^k$ design in which the product $W$ of certain factors is 1. For an effect $S$ other than $W$ let $SW$ be the product in which double letters cancel. In these runs the columns of $S$ and $SW$ are equal, and their common coefficient estimates $\beta_S+\beta_{SW}$. All other columns are orthogonal to them.
+\end{theorem}
+\begin{proof}
+$SW$ is $S$ times 1. So $\vc y$ has the mean $(\beta_S+\beta_{SW})\vc x+\dots$ with one column $\vc x$. If $T$ is neither $S$ nor $SW$, then $\frac12\bigl(ST+STW\bigr)$ is $ST$ in the chosen runs and 0 in all others. Both columns add up to 0 over the full design.
+\end{proof}
+
+$S$ and $SW$ are called \textbf{aliases}. In the other half, with $D=-ABC$, the sum turns into $\beta_S-\beta_{SW}$. So if a result is unclear, run the other half as a second block, and you have both. With $p$ generators you run $\frac1{2^p}$ of the design, and each effect has $2^p-1$ aliases. The length of the shortest word in the defining relations is the \term{resolution}. With 3, main effects are mixed up with interactions of two factors, as for $D=AB$. With 4 they are only mixed up with those of three factors, which are mostly small. Books and programs list the best generators (we don't prove that they are). For example, seven factors fit into eight runs with $D=AB$, $E=AC$, $F=BC$, $G=ABC$.
+
+The same trick makes small blocks. In Figure~\ref{fig:m12-2field} the product NPK is 1 in the blocks 2, 3 and 4 and $-1$ in the others. So the interaction of all three is an alias of ``these blocks against those''.
+
+\quickq{Five factors in 16 runs, with $E=ABCD$. What is the alias of $A$, of $AB$? What is the resolution?}
+
+\section{When the group is the unit}
+
+\keyidea{Values from the same group resemble each other. So 800 pupils in 40 classes tell you much less than 800 pupils drawn one by one.}
+
+A new method is given to whole classes, or a survey visits a few villages. Then the group is itself drawn at random: $y_{ij}=\mu+u_i+\varepsilon_{ij}$ with independent $u_i$ and $\varepsilon_{ij}$ of mean 0 and the \term{variance components} $\tau^2$ between and $\sigma^2$ within groups. Two values of the same group have the correlation $\rho=\frac{\tau^2}{\tau^2+\sigma^2}$, the \term{intraclass correlation}.
+
+\begin{theorem}{Design effect}\label{thm:m12-2deff}\index{cluster sample}
+The average of $k$ random groups with $m$ values each has the variance
+\[\operatorname{Var}\bar y=\frac{\tau^2+\sigma^2}{km}\,\bigl(1+(m-1)\rho\bigr).\]
+The bracket is the \term{design effect}. The mean squares have the means $\mathrm E\,\mathrm{MS}_{\text w}=\sigma^2$ and $\mathrm E\,\mathrm{MS}_{\text b}=\sigma^2+m\tau^2$.
+\end{theorem}
+\begin{proof}
+The group averages are independent with the variance $\tau^2+\frac{\sigma^2}m=(\tau^2+\sigma^2)\bigl(\rho+\frac{1-\rho}m\bigr)$. Divide by $k$ for the first claim. $\mathrm{MS}_{\text b}$ is $m$ times their sample variance, so its mean is $m\bigl(\tau^2+\frac{\sigma^2}m\bigr)$.
+\end{proof}
+
+With 20 pupils in a class and $\rho=0.05$ the design effect is $1+19\cdot0.05=1.95$, so 800 pupils count like 410. More pupils in each class hardly help, more classes do. Estimate $\tau^2$ by $(\mathrm{MS}_{\text b}-\mathrm{MS}_{\text w})/m$. If the treatment was given to whole groups, analyze the group averages: one class is one value. (Models with several levels of groups: Volume~M47, Chapter~1.)
+
+\begin{mistake}
+Twenty pigs in one pen get the new feed and twenty in another pen the old one, and a $t$ test with 38 degrees of freedom gives $p=0.001$. But the pens differ too, in warmth, light and neighbors. There are two units here, not forty, and nothing left to measure their errors.
+\end{mistake}
+
+\quickq{A poll asks 5 people in each of 200 streets, and $\rho=0.1$. How many people drawn one by one would be as good? And for 50 people in each of 20 streets?}
+
+\section{Strata}
+
+\keyidea{If the population has parts of known size, sample each part separately. The differences between the parts then cost nothing. Take more from parts that are large or vary a lot.}
+
+Parts with the known shares $W_1,\dots,W_L$ of a large population are called \textbf{strata}. Draw $n_h$ units from part $h$, and estimate the mean by $\sum W_h\bar y_h$.
+
+\begin{theorem}{Stratified sample}\label{thm:m12-2strat}\index{stratified sample}\index{allocation!optimal}
+The variance of $\sum W_h\bar y_h$ is $\sum\frac{W_h^2\sigma_h^2}{n_h}$, where $\sigma_h$ is the spread in part $h$. For a fixed $n=\sum n_h$ it is smallest if $n_h$ is proportional to $W_h\sigma_h$, and then it is $\frac1n\bigl(\sum W_h\sigma_h\bigr)^2$.
+\end{theorem}
+\begin{proof}
+By Cauchy and Schwarz $\bigl(\sum W_h\sigma_h\bigr)^2=\Bigl(\sum\frac{W_h\sigma_h}{\sqrt{n_h}}\sqrt{n_h}\Bigr)^2\le\sum\frac{W_h^2\sigma_h^2}{n_h}\cdot n$, with equality if $\frac{W_h\sigma_h}{\sqrt{n_h}}$ is proportional to $\sqrt{n_h}$.
+\end{proof}
+
+With proportional numbers, $n_h=nW_h$, the variance is $\frac1n\sum W_h\sigma_h^2$. A simple random sample has $\frac1n\bigl(\sum W_h\sigma_h^2+\sum W_h(\mu_h-\mu)^2\bigr)$, by the rule of total variance. So proportional strata are never worse.
+
+Say 70\% of all firms are small and use $20\pm10$~MWh of electricity a year (mean and $\sigma$), 25\% are medium with $90\pm40$ and 5\% large with $800\pm300$. For $n=200$ the standard error of the mean, 76.5, is 12.9 for a simple sample, 5.0 for proportional strata and 2.3 for the best numbers, which are 44, 62 and 94.
+
+Whenever units are drawn with different probabilities $\pi_i$, a plain average is biased. Give each unit the weight $\frac1{\pi_i}$, the number of units that it stands for.\index{weights!in a survey} Strata and clusters want opposite things: strata should be as different as possible, but each cluster should be a small picture of the whole.
+
+\quickq{You can ask 100 people. Part 1 is 80\% of the population with $\sigma_1=5$, part 2 is 20\% with $\sigma_2=20$. Find the best numbers and the standard error.}
+
+\lab{Ovens, peas and half a design}{\cmd{squeeze}}
+
+\cmd{oneway(y, g, C)} prints the table of Section~2.1 for the values \cmd{y} in the groups \cmd{g}, Tukey's intervals for all pairs, and a planned contrast for each row of \cmd{C}. \cmd{design2(k, gen)} lays out $k$ factors at two levels, with a list of generators, and prints the aliases and a random order of the runs. The third part makes 20{,}000 experiments with six groups that are all alike. \cmd{squeeze} drops the dimension of length 1 that \cmd{mean} leaves behind.
+
+\labcode{labs/ch02_design.m}
+\labout[lastline=12]{labs/out/ch02_design.txt}
+
+The eight runs follow. The two rates have errors of about 0.003, and \cmd{tukeyq}, a simulation too, is up to 0.5\% off. So your last interval for the ovens may end just below 0. The exact end is 0.01.
+
+\begin{keepbox}{Two functions}
+\cmd{oneway.m} for groups, and \cmd{design2.m} for the run sheet of every experiment with factors at two levels: \cmd{design2(3, \{\})} has all combinations, \cmd{design2(7, \{'D=AB', 'E=AC', 'F=BC', 'G=ABC'\})} has seven factors in eight runs. Then put \cmd{[ones(N, 1) X]} and your results into \cmd{lm}.
+\end{keepbox}
+
+\textbf{Now you.} (a)~Hide the effects $A=3$, $B=-2$, $C=0$, $D=1$, $AB=2$ and errors with $\sigma=0.5$ behind the eight runs. Which effects does \cmd{lm} find for the columns 1, $A$, $B$, $C$, $D$, $AB$? Now add $CD=1$ to the hidden effects. What happens to $AB$, and how do the other eight runs, with $D=-ABC$, help? (b)~Make a population of 200 classes with 25 pupils: \cmd{P = 50 + 2*randn(1, 200) + 9*randn(25, 200)}. Compare the spread of the average of 500 random pupils with that of 20 random classes, in 5{,}000 repetitions. Which design effect do you see, and which does the theorem give?
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{34mm}L{118mm}@{}}\toprule
+Groups & total = between + within; $F=\mathrm{MS}_{\text b}/\mathrm{MS}_{\text w}$ with $k-1$ and $N-k$\\
+Contrast $\sum c_i\mu_i$ & $\mathrm{SE}=s\sqrt{\sum c_i^2/n_i}$; planned: $t$; all pairs: $q/\sqrt2$ for $t$; all contrasts: $\sqrt{(k-1)F}$\\
+Two factors & look at the interaction first, $(a-1)(b-1)$ degrees of freedom\\
+Plan & block what you know, draw lots against the rest, repeat the whole process\\
+Two levels, $N$ runs & effect = average at 1 minus average at $-1$, variance $4\sigma^2/N$; $N\approx31.4\,\sigma^2/\delta^2$\\
+A half & $D=ABC$ gives $ABCD=1$; $S$ and $SW$ are aliases\\
+Random groups & design effect $1+(m-1)\rho$; the unit is what was drawn or treated\\
+Strata & $n_h$ proportional to $W_h\sigma_h$, variance $(\sum W_h\sigma_h)^2/n$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Three brands of tires, four of each, last 41, 44, 39, 44, then 48, 46, 50, 48, then 45, 43, 47, 41 thousand kilometers. Write down the table of the analysis of variance and test whether the brands differ. ($F_{2,9}$ is above 4.26 in 5\% of all cases.)
+\end{problem}
+\begin{problem}
+From a report: ``5 groups of 6 each, total sum of squares 430, $s^2=10$.'' Reconstruct the table and $F$. What is $R^2$, and why does $F$ say more than $R^2$?
+\end{problem}
+\begin{problem}
+Doses of 0, 10, 20 and 30~mg give the averages 20, 26, 29 and 30, five animals each, $s=3$. The contrasts $(-3,-1,1,3)$, $(1,-1,-1,1)$ and $(-1,3,-3,1)$ stand for a line, a bend and an S-shape. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Check that they are orthogonal, and test each one. ($t_{16,0.975}=2.120$.)\item Show that their three sums of squares add up to the part between the groups.\end{mbrow}
+\end{problem}
+\begin{problem}
+The averages in a table of two by two are 10 and 20 in the first row, 30 and 60 in the second, four values each and $s=4$. Find the interaction as a contrast of the four means and its $t$. What happens to it on the logarithmic scale, and how would you tell the result to somebody in one sentence?
+\end{problem}
+\begin{problem}
+What is wrong, and how would you do it? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item All runs at $200\dg$C first, then all at $220\dg$C, because the oven heats up slowly.\item One batch of glue per recipe, tested on ten joints each.\item New seeds in the ten plots by the river, old ones in the other ten.\item A block of five plots for six varieties.\end{mbrow}
+\end{problem}
+\begin{problem}
+Eight runs with the factors $A$, $B$, $C$ (first $A$ changes, then $B$, then $C$) give 41, 57, 38, 56, 44, 75, 40, 73. Find all seven effects. Which matter? Describe the largest interaction in words, with the four averages that belong to it.
+\end{problem}
+\begin{problem}
+Five factors in eight runs, with $D=AB$ and $E=AC$. Find the three words of the defining relation, the resolution, and all aliases of $A$ and of $BC$. Which main effects are safe if only interactions with $A$ are possible?
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+Five glues are tested six times each, with the averages 21.0, 24.5, 25.0, 27.2 and 29.1 and $s=4.0$. The studentized range has $q_{5,25}=4.15$. Which pairs differ by Tukey's method, and which by plain $t$ intervals ($t_{25,0.975}=2.060$)? Someone says: ``The best is better than the worst, $t=3.5$, $p=0.002$.'' Comment.
+\end{problem}
+\begin{problem}
+For the peas the sum of squares between the blocks is 343.3, and 185.3 remains with 12 degrees of freedom. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Test whether the blocks differ. ($F_{5,12}$ is above 3.11 in 5\% of all cases.)\item Find the $s$ without blocks.\item Had the soil been the same everywhere, what would the blocks have cost? ($t_{12,0.975}=2.179$, $t_{17,0.975}=2.110$.)\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) In the Latin square of Section~2.4 the four drivers (rows) use 5.9, 6.0, 6.6, 6.3, then 6.7, 5.9, 6.3, 6.8, then 6.5, 5.9, 6.0, 6.4, then 6.3, 6.7, 6.8, 6.3 liters per 100~km. Test the fuels with \cmd{lm} and two nested models. What do you find if you forget drivers and cars?
+\end{problem}
+\begin{problem}
+(Computer.) \cmd{warpbreaks.txt} holds the looms of Section~2.3: wool (1, 2), tension (1, 2, 3) and breaks. Look at the residuals of the full model with \cmd{checkfit}, then take logarithms. Test the interaction again, and give the ratio of the breaks of $B$ and $A$ at each tension with 95\% intervals.
+\end{problem}
+\begin{problem}
+You study four factors and want to find effects of $0.75\,\sigma$ with 80\% power. How many runs does a factorial design need, and how many a design that changes one factor at a time? What would you run in practice, and what does a half fraction repeated twice as often change?
+\end{problem}
+\begin{problem}
+In a survey about a new road 40 villages are drawn, and 25 people in each. 40\% are in favor, and $\rho=0.05$. Find the 95\% margin of error, and compare it with the one that treats all 1{,}000 people as independent.
+\end{problem}
+\begin{problem}
+A chain has 50\% small shops, 30\% medium and 20\% large ones, with sales of $6\pm2$, $14\pm5$ and $30\pm15$ (thousand euros a day, mean and $\sigma$ between shops). You visit 120 shops to estimate the mean. Divide them in the best way, and compare the SE with proportional strata and with a simple sample.
+\end{problem}
+\begin{problem}
+An interviewer draws households at random and asks one adult in each, drawn by lot. 30 households with one adult report 20 hours online a week on average, 50 with two adults 26 hours, and 20 with three adults 35 hours. Why is the plain average of 26 hours wrong for adults? Correct it.
+\end{problem}
+\begin{problem}
+Three samples from each of 6 batches of a medicine give $\mathrm{MS}_{\text b}=46$ and $\mathrm{MS}_{\text w}=10$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Test whether the batches differ. ($F_{5,12}$ is above 3.11 in 5\% of all cases.) Estimate $\tau^2$, $\sigma^2$ and $\rho$.\item Give the standard error of the mean of all batches.\item What would it be with one sample from each of 18 batches, and with 100 samples from each of 6?\end{mbrow}
+\end{problem}
+\begin{problem}
+Seven factors were screened in eight runs with $D=AB$, $E=AC$, $F=BC$, $G=ABC$. The effects of the columns are $A=8.2$, $B=0.5$, $C=-0.3$, $D=5.9$, $E=0.4$, $F=-0.6$, $G=0.2$. Name the two-factor interactions that are aliases of $A$ and of $D$. Give three different explanations of the two large numbers. What do you run next?
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+``Factor $A$ has no significant effect ($p=0.6$), so we dropped it. But a colleague found a strong interaction $AB$ ($p<0.001$).'' Draw four averages for which both are true. What would you tell the company about $A$?
+\end{problem}
+\begin{problem}
+(Computer.) How well does the $F$ test stand unequal spreads? Simulate three equal means \begin{mbrow}[itemjoin=\hspace{0.6em}]\item with 5, 10, 25 values and $\sigma=3$, 2, 1,\item with 5, 10, 25 values and $\sigma=1$, 2, 3,\item with 13 values in each group and $\sigma=3$, 2, 1.\end{mbrow} How often is $p<0.05$? Explain the direction of the errors, and compare with the pooled $t$ test of Volume~M11, Chapter~3.
+\end{problem}
+\begin{problem}
+A new method was used by 10 weak and 30 strong pupils, with the averages 60 and 80. The old one was used by 30 weak and 10 strong pupils, with 62 and 82. Find the difference of the two overall averages, and the coefficient of the method if strength is in the model too. Explain why ``the sum of squares of the method'' depends here on the order of the terms, and why this can't happen in a balanced table.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Pupils in classes.)\index{nested groups} Two methods are given to $c$ whole classes each, with $m$ pupils in every class: $y=\mu_i+u_{ij}+\varepsilon_{ijl}$ with normal $u$ (variance $\tau^2$) and $\varepsilon$ ($\sigma^2$). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the means of the mean squares for methods, for classes within methods and for pupils within classes.\item Which ratio is an $F$ variable if the methods are equal, and with which degrees of freedom? Show that it is the squared $t$ statistic of the class averages.\item Someone uses all $2cm$ pupils as if they were independent. Show that for large $c$ their test at the level 5\% rejects with the probability $2\Phi\bigl(-1.96/\sqrt{1+(m-1)\rho}\bigr)$. Calculate it for $m=20$, $\rho=0.05$ and for $m=30$, $\rho=0.1$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Nothing beats orthogonal columns.)\index{optimal design} You choose the levels of $f$ factors in $n$ runs, each between $-1$ and 1, and fit the main effects with a constant. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that no unbiased linear estimate of a coefficient has a variance below $\frac{\sigma^2}n$, and that all coefficients reach this bound exactly if all levels are $\pm1$ and all columns are orthogonal.\item Conclude that no eight-run design estimates seven main effects better than the one of Problem~17.\item Show that for $f\ge2$ the bound can be reached only if $n$ is a multiple of 4.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(What $F$ really tests.)\index{F test@$F$ test!and contrasts} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that among all contrasts the largest $t^2$ is exactly $(k-1)F$, and that it belongs to $c_i=n_i(\bar y_i-\bar y)$.\item Conclude: the $F$ test at the level $\alpha$ rejects exactly if some Scheff\'e interval doesn't contain 0.\item Find this contrast and its $t$ for the three ovens. Compare it with the planned one, $t=3.89$. Why does it need a higher limit?\item Can $F$ be significant if no pair is, by Scheff\'e? Describe three groups for which this happens.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The cheapest cluster sample.)\index{cluster sample!best size} A visit to a village costs $c_1$ and each interview there $c_2$. You have the budget $K$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the best number of interviews in a village is $m=\sqrt{\frac{c_1}{c_2}\cdot\frac{1-\rho}\rho}$, whatever $K$ is, and find the smallest variance.\item Calculate $m$, the number of villages and the standard error (in units of the total spread) for $c_1=200$, $c_2=8$, $K=20{,}000$ and $\rho=0.05$. How much worse are $m=10$ and $m=50$?\item Let $m$ values have equal variances, and let any two of them have the correlation $\rho$. Show that $\rho\ge-\frac1{m-1}$. When could $\rho$ be negative?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Turning all signs.)\index{foldover} Let a design with $n$ runs at the levels $\pm1$ have orthogonal columns for the constant and the $f$ factors. Add $n$ more runs, in which every level of the first $n$ is reversed. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What happens to the columns of the main effects, of the interactions of two factors and of three in the added runs?\item Show that in all $2n$ runs the main effects are orthogonal to each other and to every interaction of two factors.\item Apply this to Problem~17. Which of your three explanations can the 16 runs tell apart?\item Show that the interactions of two factors still come in groups of three there. Which group belongs to $D=AB$?\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup

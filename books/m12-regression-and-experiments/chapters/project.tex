@@ -1,0 +1,91 @@
+\chapter*{Project: An Experiment at Home}
+\addcontentsline{toc}{chapter}{Project: An Experiment at Home}
+\markboth{Project: an experiment at home}{}
+
+\begingroup\renewcommand{\Needspace}[1]{\par\penalty-50}\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}
+
+\textbf{What you will make.} Paper helicopters, and the answer to one question: which kind stays in the air longest? You change three things at once, the length of the wings, the width of the body, and a paper clip. Thirty-two drops in random order give you every effect with its 95\% interval. Then you name the best design and predict its time, \emph{before} you fold a new one and drop it ten times.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.27]
+\draw[main,fill=mbtint](0,0)rectangle(5,10);\draw[main](2.5,2)--(2.5,10);\draw[helper](0,2)--(5,2);
+\draw[main,fill=mbtint](1,0)rectangle(4,-8);\draw[main,white,line width=1pt](1.05,0)--(3.95,0);
+\draw[main](0,0)--(1,0)(4,0)--(5,0);
+\draw[black,line width=0.8pt,rounded corners=1pt](2.2,-8.6)rectangle(2.8,-6.7);
+\draw[latex-latex](-1,2)--(-1,10)node[midway,left]{$L$};\draw[latex-latex](5.8,0)--(5.8,2)node[midway,right]{2 cm};\draw[latex-latex](5.8,-8)--(5.8,0)node[midway,right]{8 cm};
+\draw[latex-latex](1,-9.4)--(4,-9.4)node[midway,below]{$B$};\draw[latex-latex](0,10.8)--(5,10.8)node[midway,above]{5 cm};
+\node[anchor=west,align=left]at(10.5,6){Cut along the full lines.\\Bend one wing to the front\\and one to the back\\along the dashed line.};
+\node[anchor=west,align=left]at(10.5,-3.2){\begin{tabular}{@{}lcc@{}}\toprule factor&$-1$&$+1$\\\midrule $L$, wings&8 cm&12 cm\\ $B$, body&2 cm&4 cm\\ $C$, clip&no&yes\\\bottomrule\end{tabular}};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=6.3cm,height=6.2cm,xmin=-1.35,xmax=1.7,ymin=1.2,ymax=2.9,xtick={-1,1},xticklabels={8 cm,12 cm},ytick={1.5,2,2.5},xlabel={},ylabel={fitted time (s), our run},every axis y label/.style={at={(0,1)},anchor=south west,xshift=-6mm}]
+\addplot[main,mark=*,mark size=1.6pt]coordinates{(-1,1.72)(1,2.41)};\addplot[main,densely dashed,mark=*,mark options={solid},mark size=1.6pt]coordinates{(-1,1.94)(1,2.61)};
+\addplot[other,mark=*,mark size=1.6pt]coordinates{(-1,1.52)(1,2.16)};\addplot[other,densely dashed,mark=*,mark options={solid},mark size=1.6pt]coordinates{(-1,1.39)(1,2.02)};
+\node[font=\small,mbblue,anchor=south east]at(axis cs:0.5,2.52){no clip};\node[font=\small,anchor=north west]at(axis cs:0.15,1.62){with clip};
+\end{axis}
+\end{tikzpicture}
+\caption*{Left: the pattern, made of ordinary paper (80~g/m$^2$). Right: the eight kinds in our simulated run, with a narrow body (full lines) and a wide one (dashed).}
+\end{figure}
+
+\textbf{Tools.} Paper, scissors, paper clips and a phone that films. MATLAB or Octave with \cmd{lm}, \cmd{lmpred} and \cmd{nested} from the labs. \textbf{No room to drop things?} Then \cmd{helisim(sheet)} in our folder \cmd{project} drops them for you. It takes a run sheet and returns 32 times. Its effects are in the lower half of the file, so don't scroll down. \textbf{Chapters used.} 1 (fit, residuals, prediction), 2 (factors, blocks, true repeats) and 4 (what lots achieve). \textbf{Time.} About six hours: one each for Steps 1 and 2, one and a half each for Steps 3 and 4, one for Steps 5 and 6. Real paper adds about three, on two days: 18 helicopters to cut and fold, and 50 drops to film and to time.
+
+\section*{Step 1: a plan}
+
+Write half a page before the first real drop.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Fix everything that you don't study: the height (2.5~m, or whatever a chair allows), who drops, how the wings are held, what counts as landing. From a video with 30 pictures a second, how exact is one time?
+\item Fold one helicopter as a pilot and drop it eight times. How large is $s$? By Section~2.5, which effect can 32 drops find with the power 80\%?
+\item You need four drops of each of the eight kinds. Drop one helicopter four times, or fold four and drop each once? Our plan is in between: two \emph{copies} of each kind, one for each day, and two drops for each copy. What varies between copies that no number of drops of one copy can show?
+\end{enumerate}
+
+\section*{Step 2: the run sheet, and the drops}
+
+There are two blocks, two different days. In each block fold a fresh copy of all eight kinds, number them, and drop each one twice, all 16 drops in random order. Write \cmd{runsheet()}, which returns a matrix with a row for each drop, in the order of the drops, and the columns $L$ (cm), $B$ (cm), clip (0 or 1), block (1 or 2) and copy (1 to 16). \cmd{randperm(16)} draws the order. The simulator wants exactly this form:
+\begin{code}
+sheet = runsheet();
+t = helisim(sheet);        % or your own 32 times, in the same order
+\end{code}
+Save the sheet together with the times. Keep strange drops, and write down what happened. Don't repeat a drop because you dislike its time.
+
+\section*{Step 3: the effects}
+
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item The two drops of a copy share its folds and mistakes. So take the average of each copy, and work with 16 rows (Section~2.7). Write down $X$ with the columns 1, block ($\pm1$), $L$, $B$, $C$, $LB$, $LC$, $BC$, where $L$, $B$, $C$ are the levels $-1$ and $1$ of the table and not centimeters. How many degrees of freedom are left for $s$?
+\item Give the six effects ($2b$, in seconds) with their 95\% intervals. Which ones are clearly not 0?
+\item Fit all 32 drops as if they were independent. How do the intervals change, and why is that wrong?
+\item Draw the picture on the first page of this project with your own numbers. Look at the effect of $B$, and at the lines. Does the width of the body matter? Why can't its main effect answer that?
+\end{enumerate}
+
+\section*{Step 4: is the model any good?}
+
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Plot the residuals against the fitted values, and for all 32 drops against their order. Look for a funnel, a trend, a single wild value.
+\item Add the column $LBC$ and test it.
+\item A heavier helicopter falls faster by a \emph{factor}. So fit $\ln t$ as well. Do the interactions disappear? If one does, it was a matter of scale. If one stays, something else happens in the air. What could it be?
+\item You may say that a clip \emph{changes} the time by so and so much. What in your plan gives you the right to it? For which helicopters, rooms and people does it hold?
+\end{enumerate}
+
+\section*{Step 5: choose, and commit yourself}
+
+Calculate the fitted time of all eight kinds on the second day (block column $+1$) and choose the best. Then use \cmd{lmpred} for its 95\% interval for one \emph{new} value. A value is here the average of a copy. Which interval would be wrong, and why does a new copy need the wider one? Write the prediction down with the date.
+
+\section*{Step 6: the test}
+
+Fold a new copy of the chosen kind. Drop it ten times under the conditions of your second block, best on the same day. So write your programs before that day, and try them on the simulator. With it use block 2 and a new copy number:
+\begin{code}
+new = repmat([L, B, clip, 2, 17], 10, 1);  mean(helisim(new))
+\end{code}
+
+\textbf{Done when} every effect has its 95\% interval, and the average of the ten new drops lies inside the prediction interval that you wrote down before. If it doesn't, don't change the interval. In one case out of twenty this is bad luck. Otherwise ask what was different this time, and write that into the report.
+
+\textbf{The report} is one page: the question and the answer with its interval, the picture of the eight kinds, the table of effects, what the check showed, the prediction and its test, and what you would do next with 16 more drops.
+
+\section*{Going further}
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Is there a bend?} Two levels can't show one. Add wings of 10~cm with the best body and clip, two copies in each block, and compare them with the middle between 8 and 12~cm. How large would a bend have to be to be found?
+\item \textbf{What did the lots do?} (Simulator.) Run a sheet in which the kinds come one after the other, always in the same order, and average over 1{,}000 such experiments. Do the same with random order. Which effect is now wrong, and would you have noticed it in one experiment?
+\end{itemize}
+
+Our own run is in the folder \cmd{project}. Look at it when your report stands.
+\endgroup

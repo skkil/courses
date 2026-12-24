@@ -1,0 +1,331 @@
+\chapter{Counts, Classes and Prediction}
+
+\begin{opening}
+On the evening of January 27, 1986, engineers argued whether the space shuttle Challenger should be launched the next morning, which would be very cold. On 7 of the 23 earlier flights whose rockets were recovered, seals in the joints had been damaged. The coldest joint so far had been at $53\dg$F. What did the 23 flights say about $31\dg$F? And how do you find out whether a model that fits the past can predict anything?
+\end{opening}
+
+\bigpicture
+
+``Damaged or not'' has no bell curve around a straight line, and a line would leave the range from 0 to 1. So let the \emph{logarithm of the odds} be linear. The curve on the left of the figure comes from the 23 flights by maximum likelihood. It gives a damage at $31\dg$ the probability 0.9996. But its 95\% band there reaches from 48\% to 100\%, and even the band trusts a formula that no flight had tested below $53\dg$. The engineers' warning was right: the joint seal failed, and seven people died.
+
+The same recipe works for counts and for many other laws. Its estimates always fit the past as well as they can, and that is the second problem. On the right, polynomials of growing degree are fitted to 30 noisy points. On these points the error only falls. On \emph{new} data it falls and then rises, because the last terms fit nothing but noise. So you must judge a model by data it hasn't seen, and often a fit that is held back a little on purpose predicts better.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=8.3cm,height=5cm,xmin=28,xmax=86,ymin=-0.06,ymax=1.1,xtick={31,40,53,60,70,80},ytick={0,0.5,1},yticklabels={0,50\%,100\%},xlabel={joint temperature ($\dg$F)},ylabel={probability of damage},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-9pt},every axis y label/.style={at={(0,1)},anchor=south west,xshift=-7mm}]
+\addplot[name path=lo,draw=none,smooth]coordinates{(29,0.4925)(32,0.4761)(35,0.4594)(38,0.4425)(41,0.4253)(44,0.4076)(47,0.3894)(50,0.3703)(53,0.3499)(56,0.3271)(59,0.3001)(62,0.2649)(65,0.2136)(68,0.1383)(71,0.0629)(74,0.0216)(77,0.0065)(80,0.0018)(83,0.0005)};
+\addplot[name path=hi,draw=none,smooth]coordinates{(29,1)(32,1)(35,1)(38,1)(41,1)(44,1)(47,0.9998)(50,0.9994)(53,0.9978)(56,0.9919)(59,0.9717)(62,0.9104)(65,0.77)(68,0.5844)(71,0.455)(74,0.3867)(77,0.3467)(80,0.3189)(83,0.2973)};
+\addplot[mbmid!45]fill between[of=lo and hi];
+\addplot[main,domain=29:83]{1/(1+exp(-15.0429+0.232163*x))};
+\draw[helper](axis cs:53,0)--(axis cs:53,1.06);
+\addplot[only marks,mark=*,mark size=1.6pt,mbblue]coordinates{(53,1)(57,1)(58,1)(63,1)(69.6,1)(70.4,1)(75,1)};
+\addplot[only marks,mark=o,mark size=1.6pt,black]coordinates{(66,0)(66.6,0)(67.2,0)(67.8,0)(68.4,0)(69,0)(69.7,0)(70.4,0)(72,0)(73,0)(75,0)(75.8,0)(76.5,0)(78,0)(79,0)(81,0)};
+\node[font=\small,anchor=west]at(axis cs:29,0.2){no flight so cold};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=7.2cm,height=5cm,xmin=0.4,xmax=15.9,ymin=0,ymax=1.1,xtick={1,3,6,9,12,15},ytick={0,0.25,0.5,1},yticklabels={0,0.25,0.5,1},xlabel={degree},ylabel={mean squared error},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-9pt},every axis y label/.style={at={(0,1)},anchor=south west,xshift=-5mm}]
+\addplot[main,mark=*,mark size=1.2pt]coordinates{(1,1.014)(2,0.715)(3,0.697)(4,0.329)(5,0.312)(6,0.310)(7,0.317)(8,0.325)(9,0.333)(10,0.342)(11,0.350)(12,0.358)(13,0.367)(14,0.375)(15,0.383)};
+\addplot[other,mark=*,mark size=1.2pt]coordinates{(1,0.981)(2,0.665)(3,0.631)(4,0.246)(5,0.212)(6,0.193)(7,0.183)(8,0.175)(9,0.167)(10,0.158)(11,0.150)(12,0.142)(13,0.133)(14,0.125)(15,0.117)};
+\draw[helper](axis cs:0.4,0.25)--(axis cs:15.9,0.25);
+\node[font=\small,mbblue,anchor=south]at(axis cs:11.5,0.39){new data};\node[font=\small,anchor=north]at(axis cs:6.2,0.15){same data};\end{axis}
+\end{tikzpicture}
+\caption{Left: 23 flights with damage (full dots) and without, the fitted curve and its 95\% band. Right: expected squared error of polynomials fitted to 30 points with noise of variance 0.25 (dashed).}\label{fig:m12-3open}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}\tcbset{mbframe/.append style={before skip=3mm,after skip=3mm,top=2mm,bottom=2mm}}
+\section{A line for the log odds}
+
+\keyidea{A probability can't follow a straight line, but its log odds can. Then each unit of $x$ multiplies the odds by the same factor.}
+
+\begin{definition}{Logistic regression}\label{def:m12-3log}\index{log odds}
+The responses $Y_1,\dots,Y_n$ are independent, each 0 or 1. With the rows $\vc x_i$ of a matrix $X$ (the constant 1 included),
+\[\ln\frac{p_i}{1-p_i}=\eta_i=\vc x_i\cdot\boldsymbol\beta,\qquad\text{so}\qquad p_i=\mathrm P(Y_i=1)=\frac1{1+e^{-\eta_i}}.\]
+$\boldsymbol\eta=X\boldsymbol\beta$ is the \term{linear predictor}. This model is called \term{logistic regression}.
+\end{definition}
+
+If $x_j$ grows by 1 and the other predictors stay, the odds are multiplied by $e^{\beta_j}$. So $e^{\beta_j}$ is the odds ratio of Volume~M11, Chapter~3. The change of the probability depends on where you are: $\frac{dp}{dx_j}=\beta_j\,p(1-p)$, at most $\frac{\beta_j}4$, and nearly 0 at both ends.
+
+\begin{example}{The seals}\label{ex:m12-3seal}
+For each flight we have the temperature $T$ of the joint, in $\dg$F, and whether at least one of its seals was damaged. The fit is
+\[\ln\frac p{1-p}=15.04-0.232\,T\qquad(\mathrm{SE}\ 7.38\text{ and }0.108).\]
+Ten degrees less multiply the odds by $e^{2.32}=10$. At $64.8\dg$ the chance is one half, at $70\dg$ it is 23\%.
+
+At $31\dg$ the log odds are 7.85, with the standard error 4.04 (from the covariance matrix of the estimates, as in Chapter~1). So the 95\% interval is $7.85\pm7.92$, and transforming its ends gives the probabilities 0.48 and 1.00. This counts only chance. That the log odds go on along a straight line for another 22 degrees is an assumption, and no data test it. What the 23 flights did show is the trend: colder was worse.
+\end{example}
+
+\quickq{A machine fails within a month with the log odds $-4+0.5x$, where $x$ is its age in years. How likely is that at $x=2$ and at $x=8$? What does one more year do to the odds?}
+
+\section{Fitting by weighted least squares}
+
+\keyidea{The log-likelihood has only one top. Newton's method climbs it, and each of its steps is a weighted least-squares fit.}
+
+The log-likelihood is $\ell(\boldsymbol\beta)=\sum\bigl(y_i\ln p_i+(1-y_i)\ln(1-p_i)\bigr)=\sum\bigl(y_i\eta_i-\ln(1+e^{\eta_i})\bigr)$.
+
+\begin{theorem}{Score, one top, and Newton's step}\label{thm:m12-3irls}\index{Newton's method!for logistic regression}
+Let $\vc p$ hold the $p_i$ at $\boldsymbol\beta$, and the diagonal matrix $W$ the weights $w_i=p_i(1-p_i)$.
+\begin{parts}
+\item $\nabla\ell=X^T(\vc y-\vc p)$, and the matrix of second derivatives is $-X^TWX$. If the columns of $X$ are independent, $\ell$ is strictly concave. So it has at most one highest point, and this is where $X^T(\vc y-\vc p)=\vc0$.
+\item Newton's step from $\vc b$ leads to the weighted least-squares fit, with the weights $w_i$, to the numbers $z_i=\eta_i+\dfrac{y_i-p_i}{w_i}$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) $\frac d{d\eta}\ln(1+e^\eta)=\frac{e^\eta}{1+e^\eta}=p$ and $\frac{dp}{d\eta}=p(1-p)$. With the chain rule for $\boldsymbol\eta=X\boldsymbol\beta$ both formulas follow. For $\vc v\ne\vc0$, $\vc v^TX^TWX\vc v=\sum w_i(X\vc v)_i^2>0$, since all $w_i>0$ and $X\vc v\ne\vc0$. So $\ell$ is strictly concave on every line, and two highest points can't exist.
+
+(b) Newton's step solves $X^TWX(\vc b_{\text{new}}-\vc b)=X^T(\vc y-\vc p)$. Add $X^TWX\vc b=X^TW\boldsymbol\eta$ on both sides: $X^TWX\,\vc b_{\text{new}}=X^TW\vc z$. These are the normal equations with weights.
+\end{proof}
+
+Five to ten steps are usually enough. The information matrix is $X^TWX$, so for large $n$ the estimates are nearly normal with the covariance matrix $(X^TWX)^{-1}$, which gives the standard errors. (Volume~M36, Chapter~6 has the proof.)
+
+\textbf{Comparing models.} The \term{deviance} of a model is $D=2(\ell_{\max}-\ell)$, where $\ell_{\max}$ belongs to the model that fits every single value. For 0 and 1 this is 0, so $D=-2\ell$. If a larger model has $d$ more parameters and they are all 0, the drop of the deviance is $-2\ln\Lambda$ and has nearly the $\chi^2_d$ law (Volume~M11, Chapter~2). It replaces the $F$ test. Without the temperature the seals have $D=28.3$, with it 20.3. The drop of 7.95 with $d=1$ gives $p=0.005$. (The quotient $-0.232/0.108=-2.15$ would give 0.03. In small samples trust the deviance more.)
+
+If a line $\eta=0$ separates the two classes perfectly, steeper is always better, and there is no finite estimate (Problem~21).\index{separated classes}
+
+\quickq{With a new seal 3 of 4 tests succeed, with the old one 1 of 4. Fit $\ln\frac p{1-p}=\beta_0+\beta_1x$ with $x=1$ for the new seal, without a computer.}
+
+\section{Counts, and one family of models}
+
+\keyidea{Normal values, yes or no, and counts differ only in how the variance depends on the mean. One theory and one program fit them all.}
+
+\begin{theorem}{Laws of exponential type}\label{thm:m12-3glm}\index{exponential type, laws of}
+Let $Y$ have the density or law $\exp\Bigl(\dfrac{y\theta-a(\theta)}\varphi+c(y,\varphi)\Bigr)$. Then $\mu=\mathrm E\,Y=a'(\theta)$ and $\operatorname{Var}Y=\varphi\,a''(\theta)$.
+\end{theorem}
+\begin{proof}
+The score is $U=\frac{Y-a'(\theta)}\varphi$, and by Volume~M11, Chapter~1 it has the mean 0 and the variance $-\mathrm E\,\frac{dU}{d\theta}=\frac{a''(\theta)}\varphi$.
+\end{proof}
+
+A \term{generalized linear model} has responses of this type and a \term{link} $g$ with $g(\mu_i)=\vc x_i\cdot\boldsymbol\beta$. The natural choice is $\theta_i=\vc x_i\cdot\boldsymbol\beta$ (Problem~8). For it Theorem~\ref{thm:m12-3irls} holds with $\mu_i$ in place of $p_i$ and $w_i=a''(\theta_i)$. (Both derivatives are also divided by $\varphi$, which cancels in Newton's step.)
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+law & natural link & weight $a''(\theta)$ & deviance\\\midrule
+normal, $\varphi=\sigma^2$ & $\mu$ & 1 & $\sum(y-\mu)^2/\sigma^2$\\
+yes or no & $\ln\frac\mu{1-\mu}$ & $\mu(1-\mu)$ & $-2\ell$\\
+Poisson & $\ln\mu$ & $\mu$ & $2\sum\bigl(y\ln\frac y\mu-(y-\mu)\bigr)$\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Rates.} Counts grow with the time or the number of people behind them. In \term{Poisson regression} with the \term{exposure} $t_i$, $\mu_i=t_ie^{\vc x_i\cdot\boldsymbol\beta}$, so $\ln\mu_i=\ln t_i+\vc x_i\cdot\boldsymbol\beta$. The column $\ln t_i$, whose coefficient is fixed at 1, is an \term{offset}. Now $e^{\beta_j}$ is a \term{rate ratio}.
+
+\begin{example}{Doctors who smoke}\label{ex:m12-3doc}
+In 1951 British doctors were asked whether they smoked. Coronary deaths in ten years:
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+age & 35--44 & 45--54 & 55--64 & 65--74 & 75--84\\\midrule
+smokers: deaths & 32 & 104 & 206 & 186 & 102\\
+\quad person-years & 52{,}407 & 43{,}248 & 28{,}612 & 12{,}663 & 5{,}317\\
+others: deaths & 2 & 12 & 28 & 28 & 31\\
+\quad person-years & 18{,}790 & 10{,}673 & 5{,}710 & 2{,}585 & 1{,}462\\\midrule
+ratio of the rates & 5.7 & 2.1 & 1.5 & 1.4 & 0.9\\\bottomrule
+\end{tabular}
+\end{center}
+A model with one column for each age and one for smoking gives $b=0.355$ with the SE 0.107. So at equal age smokers die $e^{0.355}=1.43$ times as often (1.16 to 1.76). But the deviance is 12.1 with $10-6=4$ degrees of freedom. For counts that aren't very small, $D$ itself is nearly $\chi^2$ if the model is right, and here $p=0.016$. So the model doesn't fit, and the last row shows why: the ratio falls with age. One more column, smoking times (age group $-\,3$), has the coefficient $-0.309$ and brings $D$ down to 1.5.
+\end{example}
+
+\textbf{More spread than the law allows.} Real counts often have a variance above their mean, because days, places and people differ. This is \term{overdispersion}. If $\hat\varphi=\frac1{n-p}\sum\frac{(y_i-\hat\mu_i)^2}{\hat\mu_i}$ is well above 1, keep the estimates, but multiply all standard errors by $\sqrt{\hat\varphi}$.
+
+\quickq{Road $A$ had 18 accidents in 6 million vehicle kilometers, road $B$ 20 in 4 million. Find the rate ratio $B$ to $A$. What is $\beta$ if $x=1$ for $B$?}
+
+\section{Decisions and classes}
+
+\keyidea{A decision needs a probability and the price of each kind of mistake. If each class is a normal cloud of the same shape, the log odds are linear again.}
+
+\textbf{Where to cut.} A missed case costs $c_1$ and a false alarm $c_0$. An alarm is worth it if $p\,c_1>(1-p)\,c_0$, so if $p>\frac{c_0}{c_0+c_1}$. If a miss is 99 times as bad, give an alarm from 1\% on. Each cut has a sensitivity and a share of false alarms. Plot one against the other for all cuts, and you get the \term{ROC curve}. The area under it is the probability that a random case of class 1 gets a higher score than a random one of class 0 (Problem~18). This is $\frac U{n_1n_2}$ of the rank-sum test. For the seals it is 0.78 (a tie counts half), and guessing has 0.5.
+
+\textbf{Can you trust the numbers?} A model may rank all cases perfectly and still give wrong probabilities. It is \term[calibration!of probabilities]{calibrated} if among the cases with a predicted 20\% about 20\% happen. Compare both shares in a few groups, with data that weren't used for the fit.
+
+\begin{theorem}{Linear discriminant}\label{thm:m12-3lda}\index{linear discriminant}
+Class 1 has the share $\pi_1$ and the law $N(\vc m_1,\Sigma)$ for $\vc x$, class 0 has $\pi_0=1-\pi_1$ and $N(\vc m_0,\Sigma)$. Then with $\vc w=\Sigma^{-1}(\vc m_1-\vc m_0)$
+\[\ln\frac{\mathrm P(1\mid\vc x)}{\mathrm P(0\mid\vc x)}=\ln\frac{\pi_1}{\pi_0}+\vc w\cdot\Bigl(\vc x-\frac{\vc m_1+\vc m_0}2\Bigr).\]
+\end{theorem}
+\begin{proof}
+By Bayes' theorem add to $\ln\frac{\pi_1}{\pi_0}$ the logarithm of the ratio of the densities, $\frac12(\vc x-\vc m_0)^T\Sigma^{-1}(\vc x-\vc m_0)-\frac12(\vc x-\vc m_1)^T\Sigma^{-1}(\vc x-\vc m_1)$. The two $\vc x^T\Sigma^{-1}\vc x$ cancel.
+\end{proof}
+
+In practice put in the averages, shares and pooled covariance matrix. (Logistic regression gives the same kind of formula without normal clouds.) Let good bearings have on average $60\dg$C and a vibration of 2.0~mm/s, worn ones $66\dg$C and 3.0~mm/s, both with the spreads 4 and 0.5 and the correlation 0.6. Then $\vc w=(0.12,\,3.44)$. A bearing at $62\dg$C with 2.6~mm/s and one at $66\dg$C with only 2.4~mm/s get nearly the same score. Heat \emph{without} the vibration that usually comes with it is a weak sign.
+
+\quickq{In the example with the bearings, 10\% are worn. Which log odds and which probability does a bearing at $66\dg$C with 3.0~mm/s have?}
+
+\section{The error on new data}
+
+\keyidea{Expected squared error on new data is noise plus bias squared plus variance. The data used for the fit show it too small, by $\frac{2p\sigma^2}n$.}
+
+Now let $Y_i=f(x_i)+\varepsilon_i$ with an unknown function $f$ and errors with mean 0 and variance $\sigma^2$. From other data we have fitted $\hat f$. For a new value $Y$ at $x$
+\[\mathrm E\bigl(Y-\hat f(x)\bigr)^2=\sigma^2+\bigl(\mathrm E\,\hat f(x)-f(x)\bigr)^2+\operatorname{Var}\hat f(x),\]
+because the new error is independent of $\hat f$, and the rest is ``variance plus bias squared'' for the estimator $\hat f(x)$. A model that is too simple has a large bias,\index{bias and variance} one that is too flexible a large variance.
+
+\begin{theorem}{Optimism}\label{thm:m12-3opt}\index{optimism of a fit}
+Fit $p$ independent columns by least squares to $n$ values with uncorrelated errors. Let $B$ be the average squared bias at the $n$ points. The mean squared error has the expected value
+\[B+\sigma^2\Bigl(1-\frac pn\Bigr)\text{ on these data},\qquad B+\sigma^2\Bigl(1+\frac pn\Bigr)\text{ on new values at the same points.}\]
+\end{theorem}
+\begin{proof}
+Let $\vc f$ be the vector of the $f(x_i)$. The fit is $H\vc y$ with the hat matrix $H$, a projection with the trace $p$. The residuals are $(I-H)\vc f+(I-H)\boldsymbol\varepsilon$, and $|(I-H)\vc f|^2=nB$. The mixed term has the mean 0, and $\mathrm E|(I-H)\boldsymbol\varepsilon|^2=\sigma^2\operatorname{tr}(I-H)=\sigma^2(n-p)$. For new errors $\boldsymbol\varepsilon'$ the difference is $(I-H)\vc f+\boldsymbol\varepsilon'-H\boldsymbol\varepsilon$, with $\mathrm E|\boldsymbol\varepsilon'|^2=n\sigma^2$ and $\mathrm E|H\boldsymbol\varepsilon|^2=\sigma^2p$.
+\end{proof}
+
+These are the two curves of Figure~\ref{fig:m12-3open}. So correct the visible error: choose the model with the smallest $C=\frac{\mathrm{RSS}}n+\frac{2p\hat\sigma^2}n$, with $\hat\sigma^2$ from the largest model (\term{Mallows' criterion}). With a likelihood, use \term{Akaike's criterion} $\mathrm{AIC}=-2\ell+2p$ in the same way. For the seals it is $28.3+2=30.3$ without temperature and $20.3+4=24.3$ with it. Only differences for the same data have a meaning.
+
+\quickq{Two models for the same 40 values have $\mathrm{RSS}=100$ with $p=3$ and $\mathrm{RSS}=92$ with $p=6$, and $\hat\sigma^2=2.5$. Which one do you choose?}
+
+\section{Cross-validation}
+
+\keyidea{Leave out a part of the data, fit the rest, predict the part. Everything that looks at the responses must happen inside this loop.}
+
+\begin{method}{$K$-fold cross-validation}\label{met:m12-3cv}\index{cross-validation}
+Divide the rows by chance into $K$ equal parts (5 or 10). For each part, fit the model to the \emph{other} parts and predict the part that was left out. The average of all $n$ squared errors estimates the error on new data. Do this for each candidate, choose the best and fit it to all the data.
+\end{method}
+
+For $K=n$ and least squares no loop is needed. By Chapter~1 the error at a left-out row is $\frac{e_i}{1-h_{ii}}$, so $\mathrm{CV}=\frac1n\sum\bigl(\frac{e_i}{1-h_{ii}}\bigr)^2$. The error of the winner is a little too small again, since it won partly by luck. For an honest final number keep a \term{test set}, used only once.
+
+The left-out part must be as new to the model as the future will be. So keep all rows of a person in the same part, and with data in time fit the past and predict what comes after. No step may see the left-out rows, not even the choice of the predictors. In the lab, 1{,}000 columns of pure noise are offered for 50 values. Choose the five best \emph{first}, and cross-validation reports half the variance of $y$. Choose them inside the loop, and the error exceeds the variance, as it should for noise.
+
+\term[forward selection]{Forward selection} adds in each step the predictor that lowers RSS most, until cross-validation says stop. The $t$ tests of Chapter~1 are \emph{not} valid for predictors chosen this way, since the best of many noise columns looks significant (Problem~19).
+
+\begin{mistake}
+Scaling, filling gaps or choosing predictors with \emph{all} rows, and splitting afterwards. This is \term{leakage}: the left-out rows have helped to build the model.
+\end{mistake}
+
+\quickq{You predict the yield of a field from its satellite pictures. The data are 40 fields in 8 years. How do you divide them if the model is to work (a)~for new fields, (b)~for next year?}
+
+\section{Shrinking: ridge and lasso}
+
+\keyidea{A penalty on large coefficients adds a little bias and removes much variance. Ridge shrinks all of them, the lasso sets some to exactly 0.}
+
+Bring all predictors to mean 0 and spread 1, and don't penalize the constant. For $\lambda>0$, \term{ridge regression} makes $|\vc y-X\vc b|^2+\lambda|\vc b|^2$ smallest. The gradient gives $(X^TX+\lambda I)\vc b=X^T\vc y$, which always has exactly one solution.
+
+\begin{theorem}{What ridge does}\label{thm:m12-3ridge}\index{ridge regression}
+Let $X=UDV^T$ be the singular value decomposition with singular values $d_j$. (We need $\sigma$ for the noise.) Then
+\[X\vc b_\lambda=\sum_j\frac{d_j^2}{d_j^2+\lambda}\,(\vc u_j\cdot\vc y)\,\vc u_j.\]
+\end{theorem}
+\begin{proof}
+$X^TX+\lambda I=V(D^TD+\lambda I)V^T$ and $X^T\vc y=VD^TU^T\vc y$. So $\vc b_\lambda$ has the component $\frac{d_j}{d_j^2+\lambda}\,\vc u_j\cdot\vc y$ along $\vc v_j$, and $X\vc v_j=d_j\vc u_j$.
+\end{proof}
+
+Least squares has the factor 1 everywhere. Ridge hardly changes the directions with a large $d_j$, about which the data say much, and damps those with a small one. Take $n=20$ and two predictors with the correlation 0.95. Scaled to $\sum x^2=20$, they have $d_1^2=20\cdot1.95=39$ along the direction $(1,1)$ and $d_2^2=20\cdot0.05=1$ along $(1,-1)$. With $\lambda=1$ the factors are 0.975 and 0.5. For the second direction this halves the mean of the coefficient, but the variance falls from $\sigma^2$ to $\frac{\sigma^2}4$. The sum $\sum_j\frac{d_j^2}{d_j^2+\lambda}$ is the \term{effective number of parameters} and replaces $p$. Some $\lambda>0$ always beats least squares (Problem~22), and cross-validation finds a good one.
+
+The \term{lasso} makes $\frac12|\vc y-X\vc b|^2+\lambda\sum|b_j|$ smallest. If the columns are orthonormal, this splits into one problem for each $j$. Let $c_j=\vc x_j\cdot\vc y$, the least-squares value. Then $\frac12(b_j-c_j)^2+\lambda|b_j|$ is smallest at
+\[b_j=S_\lambda(c_j)=\begin{cases}c_j-\lambda&\text{if }c_j>\lambda,\\0&\text{if }|c_j|\le\lambda,\\c_j+\lambda&\text{if }c_j<-\lambda.\end{cases}\]
+Indeed, for $b_j>0$ the derivative is $b_j-c_j+\lambda$. It has a zero there only if $c_j>\lambda$, and for $b_j<0$ it is the mirror image. Otherwise the corner at 0 is lowest. So the lasso also \emph{chooses} predictors. With other columns, apply this \term{soft threshold} to one coefficient after the other until nothing changes (Problem~25). Take the lasso when you expect a few strong predictors among many, and ridge when there are many weak or related ones.
+
+\quickq{The columns are orthonormal, and least squares gives $5,\,-0.8,\,2,\,0.3$. Find the lasso fit for $\lambda=1$ and the ridge fit for $\lambda=1$.}
+
+\section{Trees, boosting and groups without labels}
+
+\keyidea{Trees predict without any formula. One tree is unstable, but sums of many small ones are among the best predictors for tables.}
+
+A \term{regression tree} splits the rows by one question, such as ``area above 80~m$^2$?''. Of all predictors and cuts it takes the one that lowers $\sum(y-\text{group average})^2$ most, then splits each part again. A new row gets the average of the part where it lands. A deep tree fits noise, but there are two cures. \term[averaged trees]{Averaging}\index{random forest} hundreds of trees, each grown on a bootstrap sample, lowers the variance (Problem~24). \term[boosting]{Boosting} fits a tiny tree to the residuals, adds a tenth of it to the model and repeats, which lowers the bias. Cross-validation says when to stop. (Error bounds are beyond this book.)
+
+Sometimes there is no response, only rows that may fall into groups. \term{k-means}\index{clustering} starts with $k$ centers and repeats two steps: assign each point to its nearest center, then move each center to the average of its points. The cost, the sum of the squared distances to the own center, never rises: the first step picks the best center for each point, the second the best center for each group, since $\sum|\vc x_i-\vc c|^2$ is smallest for the average. There are finitely many assignments, so this comes to an end, but perhaps too early. For the corners of a $4\times1$ rectangle the groups ``top'' and ``bottom'' don't change any more, with the cost $4\cdot2^2=16$. ``Left'' and ``right'' have $4\cdot0.5^2=1$. So start several times.
+
+\quickq{For $x=1,2,3,4$ the responses are 5, 7, 12, 14. Which first cut does a tree make, and which RSS is left?}
+
+\lab{Fit, then predict}{\cmd{strcmp}}
+
+\cmd{strcmp} compares two strings. In the folder \cmd{labs}, \cmd{cvridge(X, y, lambdas, K)} cross-validates ridge fits (least squares for $\lambda=0$), and \cmd{pick} returns the columns with the largest correlation with $y$. The second part of the script tests polynomials on 30 noisy points of $3e^{-2x}\sin9x$, the third is the trap of Section~3.6.
+
+\labcode{labs/ch03_predict.m}
+\labout{labs/out/ch03_predict.txt}
+
+Your numbers in parts 2 and 3 will differ, and so may the best degree. But the errors on the same data always fall, and the ten folds find roughly the right place. For high degrees they get wild at the edges.
+
+\begin{keepbox}{Yes or no, and counts, one function}
+\labcode{labs/glmfit2.m}
+\end{keepbox}
+\textbf{Now you.} (a)~Fit the doctors of Example~\ref{ex:m12-3doc} with \cmd{glmfit2}, with and without the extra column. (b)~Simulate 1{,}000 cases with $\eta=-1+2x$ and $x$ from \cmd{randn}, fit the first 500, predict the others, and compare predicted and observed shares in five groups. (c)~In part 3, give the noise a real signal: $y=X_1+\text{noise}$, where $X_1$ is the first column. What do the two ways say now?
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}L{32mm}L{118mm}@{}}\toprule
+Yes or no & $\ln\frac p{1-p}=\vc x\cdot\boldsymbol\beta$; $\ e^{\beta_j}$ is an odds ratio\\
+Counts & $\ln\mu=\ln t+\vc x\cdot\boldsymbol\beta$; $\ e^{\beta_j}$ is a rate ratio; more spread: errors times $\sqrt{\hat\varphi}$\\
+Fitting & repeated weighted fits; covariance $(X^TWX)^{-1}$; drop of $D$ against $\chi^2_d$\\
+Classes & $\vc w=\Sigma^{-1}(\vc m_1-\vc m_0)$; alarm if $p>\frac{c_0}{c_0+c_1}$; ROC and calibration\\
+New data & noise $+$ bias$^2$ $+$ variance; the same data hide $\frac{2p\sigma^2}n$; AIC $=-2\ell+2p$\\
+Cross-validation & every step that sees $y$ goes inside the loop\\
+Penalties & ridge factors $\frac{d^2}{d^2+\lambda}$; lasso $S_\lambda$ with exact zeros\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{\ifdim#1>5\baselineskip 7\baselineskip\else 3\baselineskip\fi}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Learners pass a driving test with the log odds $-3+0.15x$ after $x$ lessons. How likely is it after 10, 20 and 30 lessons? How many lessons give 90\%? Where does one more lesson help most, and by how much?
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Fit a logistic model with only the constant to $k$ successes in $n$ trials. Find $b_0$ and its SE from $X^TWX$.\item Add one predictor that is 0 or 1. Show that $b_1$ is the logarithm of the odds ratio of the $2\times2$ table. Which SE do you expect?\end{mbrow}
+\end{problem}
+\begin{problem}
+Start Newton's method for a logistic fit at $\vc b=\vc0$. Show that the first step gives 4 times the least-squares fit to $y_i-\frac12$. Do this step for $x=-2,-1,0,1,2$ with $y=0,0,1,0,1$. (The final estimates are $-0.62$ and 1.09.)
+\end{problem}
+\begin{problem}
+A hospital had 42 falls in 12{,}000 patient days. With new floors it had 19 falls in 9{,}000 days. Find the rate ratio. Its logarithm has $\mathrm{SE}^2=\frac1{42}+\frac1{19}$. Give the 95\% interval, and write down $X$, $\vc y$ and the offset for \cmd{glmfit2}.
+\end{problem}
+\begin{problem}
+Real coins weigh 7.50~g on average and false ones 7.30~g, both with the spread 0.10~g and a normal law. 2\% are false. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the log odds for ``false'' as a function of the weight.\item At which weight are both equally likely?\item It costs 50 times as much to accept a false coin as to reject a real one. Where should the machine cut?\end{mbrow}
+\end{problem}
+\begin{problem}
+Fits with $p=2,3,\dots,7$ columns to 50 values leave $\mathrm{RSS}=310$, 240, 205, 200, 197 and 196. Choose by Mallows' criterion. Show that the criterion takes one more column exactly if RSS falls by more than $2\hat\sigma^2$. Which level has this as a test, roughly?
+\end{problem}
+\begin{problem}
+Run k-means with $k=2$ on the numbers 1, 2, 6, 7, 14, starting with the centers 1 and 2. Where does it stop, and at which cost? Find a better division.
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+Waiting times have the exponential law with mean $\mu$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write it in the form of Theorem~\ref{thm:m12-3glm}, and find $\theta$, $a(\theta)$ and the variance as a function of $\mu$.\item Do the same for the Poisson law.\item The natural link for (a) is awkward. Why? Which link would you take?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) 40 beetles each got a poison in the concentration 1, 2, 4, 8 and 16~mg/L, and 3, 9, 21, 32 and 38 died. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Fit the log odds as a line in $x=\log_2(\text{concentration})$.\item Estimate the concentration that kills half of them.\item Find its 95\% interval with the delta method. Why do you need the covariance of $b_0$ and $b_1$?\end{mbrow}
+\end{problem}
+\begin{problem}
+On ten days a help line got 21, 35, 18, 44, 30, 26, 51, 23, 39 and 33 calls. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the SE of the mean if the counts are Poisson.\item Find $\hat\varphi$ and the corrected SE.\item Show that the corrected SE is exactly $\frac s{\sqrt n}$.\item Name two reasons why such counts vary more than the Poisson law allows.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A model predicts for groups of 200 new customers each that 10, 30, 50, 70 and 90\% will leave. In fact 40, 76, 100, 120 and 160 leave. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What is wrong with the predictions, and which kind of fit makes this mistake?\item Fit the observed outcomes by a logistic model in the \emph{predicted} log odds. What does a prediction of 95\% become?\item Does this repair change the ROC curve?\end{mbrow}
+\end{problem}
+\begin{problem}
+A discriminant was estimated from 50 ill and 50 healthy people. Now it is used where 1\% are ill. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which part of the formula must be changed, and by how much?\item The old formula gives a person the probability 90\%. What is it really?\item Why may you repair a logistic regression in the same way? (See the study with ill and healthy people in Volume~M11, Chapter~3.)\end{mbrow}
+\end{problem}
+\begin{problem}
+Predict each of $n$ values by the average of the others. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show with $h_{ii}=\frac1n$ that $\mathrm{CV}=\frac n{n-1}\,s^2$.\item Compare its expected value with the error on new data in Theorem~\ref{thm:m12-3opt}. Why is it a little larger?\end{mbrow}
+\end{problem}
+\begin{problem}
+What leaks here, and what would you do? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item 2{,}000 X-ray pictures of 500 patients are split by chance into two halves.\item Hourly prices of electricity are predicted, with ten random folds.\item Missing incomes are replaced by the average of all rows, then the rows are split.\item ``Will the customer leave?'' One predictor is the number of calls to the number for cancellations.\item 30 models are compared on the test set, and the best result is reported.\end{mbrow}
+\end{problem}
+\begin{problem}
+Two scaled predictors have $X^TX=\bigl(\begin{smallmatrix}10&9\\9&10\end{smallmatrix}\bigr)$ and $X^T\vc y=(20,17)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the least-squares fit and the ridge fit for $\lambda=1$. Explain the change of sign with the two directions $(1,1)$ and $(1,-1)$.\item What happens to both if the predictors are equal, with 10 everywhere and $X^T\vc y=(20,20)$?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Make 60 rows with 40 predictors from \cmd{randn} and $y=x_1-x_2+x_3-x_4+x_5+\text{noise}$ with $\sigma=1$. Compare least squares, ridge (with \cmd{cvridge}) and the lasso on 10{,}000 new rows. \cmd{lassofit(X, y, lambda)} is in the folder \cmd{labs}. Write the ten folds for its $\lambda$ yourself. How many of the five true predictors does it find, and how many false ones?
+\end{problem}
+\begin{problem}
+(Computer.) For the doctors of Example~\ref{ex:m12-3doc} compare four models by $D+2p$: age groups; and smoking; and smoking times (age group $-3$); and a separate rate for each of the ten cells. Why is this the same comparison as by AIC? Give the rate ratio that the winner predicts for each age. What would it say at the age of 100, and do you believe it?
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item A program finds card fraud and is ``right in 99.9\% of all cases''. One payment in 1{,}000 is a fraud. Write a program of one line that is as good. What should the company report?\item Four ill people have the scores 0.9, 0.7, 0.6, 0.4 and five healthy ones 0.8, 0.5, 0.3, 0.2, 0.1. Draw the ROC curve and find the area under it.\item Explain with this drawing why the area counts pairs.\end{mbrow}
+\end{problem}
+\begin{problem}
+``We measured 200 proteins in 40 patients. The one with the smallest $p$ (0.003) predicts the length of the illness.'' How likely is such a $p$ somewhere if no protein has anything to do with it, and all are independent? How would you have found out from the same 40 patients whether the finding predicts anything?
+\end{problem}
+\begin{problem}
+The commission that investigated the Challenger accident printed two pictures: one with the damaged flights only, and one with all flights. The seven damaged ones had 53, 57, 58, 63, 70, 70 and $75\dg$F. ``Damage happens when it is cold and when it is warm, so the temperature doesn't matter.'' What does this argument leave out? Use the other 16 flights, all at $66\dg$ or more, and Fisher's exact test for ``below $65\dg$''. Which warning belongs to this p-value?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(When there is no estimate.)\index{separated classes} Let the columns of $X$ be independent, and $s_i=2y_i-1$, so $s_i=\pm1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\ell(\boldsymbol\beta)=-\sum\ln\bigl(1+e^{-s_i\vc x_i\cdot\boldsymbol\beta}\bigr)$.\item Suppose some $\vc v\ne\vc0$ has $s_i\,\vc x_i\cdot\vc v\ge0$ for all $i$. (The plane $\vc x\cdot\vc v=0$ separates the classes, points on it allowed.) Show that $\ell$ has no highest point.\item Suppose there is no such $\vc v$. Show that there is a $\delta>0$ with $\min_is_i\vc x_i\cdot\boldsymbol\beta\le-\delta|\boldsymbol\beta|$ for all $\boldsymbol\beta$, and conclude that the estimate exists. (A continuous function on the unit sphere has a largest value.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Some shrinking always helps.)\index{ridge regression!beats least squares} Let $\vc y=X\boldsymbol\beta+\boldsymbol\varepsilon$ with uncorrelated errors of variance $\sigma^2>0$ and independent columns, and let $\alpha_j=\vc v_j\cdot\boldsymbol\beta$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $R(\lambda)=\mathrm E|\vc b_\lambda-\boldsymbol\beta|^2$. Show that $R(\lambda)=\sum_j\dfrac{\sigma^2d_j^2+\lambda^2\alpha_j^2}{(d_j^2+\lambda)^2}$.\item Show that $R$ falls at $\lambda=0$. So some $\lambda>0$ is better than least squares.\item Find the best $\lambda$ for a single direction.\item Calculate $R$ for $d_1^2=39$, $d_2^2=1$, $\sigma=\alpha_1=\alpha_2=1$ and $\lambda=0$, 1.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Two counts are a coin.)\index{rate ratio!exact test} Let $Y_1$ and $Y_0$ be independent Poisson counts with the exposures $t_1,t_0$ and the rates $re^\beta$ and $r$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that given $Y_1+Y_0=m$ the count $Y_1$ is binomial, with log odds $\ln\frac{t_1}{t_0}+\beta$.\item Of the youngest doctors, 32 smokers died in 52{,}407 years and 2 others in 18{,}790. Test $\beta=0$ exactly.\item What advantage has this test over the one with the SE of $b$? What does it say about the unknown $r$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Why average trees?)\index{averaged trees!variance} $B$ predictions for the same case have the variance $\sigma^2$ and the correlation $\rho$ with each other. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the variance of their average. What is left for $B\to\infty$?\item Before each split only a few predictors, drawn by lot, are allowed. What does this do to $\rho$, and what does it cost?\item Show that a bootstrap sample of $n$ rows leaves out about 37\% of them. How can you use these rows to estimate the error on new data without folds?\item The average has the same bias as a single tree. Should the trees be small or deep?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The lasso, one coefficient at a time.)\index{lasso!coordinate descent} Let $F(\vc b)=\frac12|\vc y-X\vc b|^2+\lambda\sum|b_j|$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Hold all $b_k$ with $k\ne j$ fixed and let $\vc r_j=\vc y-\sum_{k\ne j}b_k\vc x_k$. Show that $F$ is smallest for $b_j=S_\lambda(\vc x_j\cdot\vc r_j)/|\vc x_j|^2$.\item Show that $\vc b=\vc0$ is a lowest point exactly if $\lambda\ge\max_j|\vc x_j\cdot\vc y|$. So where should a list of values $\lambda$ begin?\item Two columns are equal. How do ridge and the lasso divide the coefficient between them?\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup

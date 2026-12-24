@@ -1,0 +1,272 @@
+\chapter{Confounding and Causes}
+
+\begin{opening}
+In seven weeks of the summer of 1854, cholera killed 315 people for every 10{,}000 houses in London that got their water from one company, and 37 for every 10{,}000 that got it from another. The doctor John Snow said: it is the water. But nobody had drawn lots. When may you say that changing $x$ \emph{changes} $y$, and not only that the two go together?
+\end{opening}
+
+\bigpicture
+
+The houses of the two companies could differ in much more than their water. If the first company served the poor and crowded streets, then poverty could be the \emph{common cause} of both, the bad water and the deaths. No regression output can tell you that. You have to know how the data came about, and a small drawing with arrows helps you to say it exactly.
+
+Snow knew it. The pipes of both companies ran down the same streets, and each supplied rich and poor, large houses and small. Until 1852 both took their water from the dirty part of the Thames, and then one of them moved its intake up the river. So history had nearly drawn lots. This chapter first says what lots achieve, then what to compare when there are none. The surprise comes with the third drawing below: holding a variable fixed, which means comparing only cases with the same value of it, can also \emph{create} a connection that isn't there.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,v/.style={circle,draw=mbblue,fill=white,minimum size=7mm,inner sep=0pt},a/.style={-{Latex[length=2.2mm]},mbblue,line width=0.8pt}]
+\begin{scope}
+\node[v,fill=mbtint](z)at(1.5,1.5){$z$};\node[v](x)at(0,0){$x$};\node[v](y)at(3,0){$y$};
+\draw[a](z)--(x);\draw[a](z)--(y);\draw[a,densely dashed](x)--(y)node[midway,below,black]{effect?};
+\node[align=center,anchor=north]at(1.5,-0.75){\textbf{common cause}\\hold $z$ fixed};
+\end{scope}
+\begin{scope}[xshift=5.4cm]
+\node[v,fill=mbtint](z)at(1.5,1.5){$z$};\node[v](x)at(0,0){$x$};\node[v](y)at(3,0){$y$};
+\draw[a](x)--(z);\draw[a](z)--(y);\draw[a,densely dashed](x)--(y)node[midway,below,black]{rest?};
+\node[align=center,anchor=north]at(1.5,-0.75){\textbf{in between}\\$z$ carries part of the effect: leave it};
+\end{scope}
+\begin{scope}[xshift=10.8cm]
+\node[v,fill=mbtint](z)at(1.5,1.5){$z$};\node[v](x)at(0,0){$x$};\node[v](y)at(3,0){$y$};
+\draw[a](x)--(z);\draw[a](y)--(z);\draw[a,densely dashed](x)--(y)node[midway,below,black]{effect?};
+\node[align=center,anchor=north]at(1.5,-0.75){\textbf{common effect}\\holding $z$ fixed does harm};
+\end{scope}
+\end{tikzpicture}
+\caption{Three places for a third variable. In all three $z$ is correlated with $x$ and with $y$, so the data alone can't tell them apart.}\label{fig:m12-4open}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}\tcbset{mbframe/.append style={before skip=3mm,after skip=3mm,top=2mm,bottom=2mm}}
+\section{Two outcomes, one of them seen}
+
+\keyidea{The effect of a treatment compares two outcomes of the same person, and you only ever see one of them. Lots make the group without treatment a fair picture of what you can't see.}
+
+\begin{definition}{Effect of a treatment}\label{def:m12-4eff}
+Each unit has two \term{potential outcomes}: $Y(1)$ with the treatment and $Y(0)$ without it. With $T=1$ or 0 for treated or not, we see $Y=Y(T)$. The \term{average effect} is $\tau=\mathrm E\bigl(Y(1)-Y(0)\bigr)$.
+\end{definition}
+
+This takes for granted that the treatment is one definite thing and that the treatment of one unit doesn't change the outcome of another. (Vaccines break the second assumption.)
+
+\begin{theorem}{What a difference of averages contains}\label{thm:m12-4rand}\index{selection bias}\index{randomized experiment}
+The difference $\mathrm E(Y\mid T=1)-\mathrm E(Y\mid T=0)$ is the sum
+\[\underbrace{\mathrm E\bigl(Y(1)-Y(0)\mid T=1\bigr)}_{\text{effect on the treated}}+\underbrace{\mathrm E\bigl(Y(0)\mid T=1\bigr)-\mathrm E\bigl(Y(0)\mid T=0\bigr)}_{\text{selection bias}}.\]
+If lots decide, so that $T$ is independent of $\bigl(Y(0),Y(1)\bigr)$, this is $\tau$, and the difference of the two group averages is an unbiased estimator of $\tau$.
+\end{theorem}
+\begin{proof}
+$\mathrm E(Y\mid T=1)=\mathrm E\bigl(Y(1)\mid T=1\bigr)$. Subtract and add $\mathrm E\bigl(Y(0)\mid T=1\bigr)$. If $T$ is independent, all conditions ``$\mid T=\dots$'' can be dropped. The bias is then 0 and the first term is $\tau$. For the sample, each group average has the mean $\mathrm E\,Y(1)$ or $\mathrm E\,Y(0)$.
+\end{proof}
+
+Suppose a course adds 5 points to everybody's test, but people who would have had 70 take it and people who would have had 60 don't. The averages are 75 and 60. Of the difference of 15 points, 10 are selection bias, and more data won't make them smaller.
+
+\quickq{A gym's members have a pulse of 62 on average, others 70. Suppose that members would have 66 without the gym. What is the effect on the members, and what is the selection bias?}
+
+\section{Arrows}
+
+\keyidea{Draw an arrow from each cause to what it changes. The picture then says which variables can be correlated, and what happens when you hold one fixed.}
+
+In a \term{causal diagram} an arrow $x\to y$ means that $x$ may change $y$ directly. No arrow means that it doesn't, and this is the strong claim. There are no loops, and what the diagram doesn't show is noise, independent for each variable. A common cause of two variables must therefore appear in it, observed or not. A \term{path} is a chain of arrows, in any direction. At each variable in its middle, it looks like one of the three drawings of Figure~\ref{fig:m12-4open}:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+on the path & name & without holding $z$ fixed & with $z$ held fixed\\\midrule
+$a\to z\to b$ & \term{mediator} & open & blocked\\
+$a\leftarrow z\to b$ & common cause, or \term{confounder} & open & blocked\\
+$a\to z\leftarrow b$ & common effect, or \term{collider} & blocked & \textbf{open}\\\bottomrule
+\end{tabular}
+\end{center}
+A path is open if it is open at every variable on it. If there is no open path between $x$ and $y$, they are independent. The first two rows are familiar: once you know $z$, $a$ tells you nothing new about $b$. The third needs an example.
+
+\begin{example}{Two talents}\label{ex:m12-4talent}
+In a population, talent for music $a$ and for mathematics $b$ are independent, both $N(0,1)$. A school admits everyone with $a+b>1$, about 24\% of all. Among its pupils the two talents have the correlation $-0.62$ (Problem~11). If one of the admitted isn't good at music, they must be good at mathematics, or they wouldn't be there. Nobody's talent has changed. We only looked at a selected group, and that means holding the common effect ``admitted'' fixed.
+\end{example}
+
+The same happens if you control for a common effect in a regression, or for something that it causes. And it happens before you begin if your data hold only patients of a hospital, customers who complained, or companies that survived.
+
+\quickq{Rain and the sprinkler both make the grass wet, and the sprinkler runs by a clock. Are rain and sprinkler independent? And if you know that the grass is wet?}
+
+\section{What to hold fixed}
+
+\keyidea{Block every path that enters $x$ through the back door, and touch nothing that $x$ itself changes. Then compare like with like, and average with the shares of the whole population.}
+
+A \term{back path} from $x$ to $y$ begins with an arrow \emph{into} $x$. It carries a correlation that isn't an effect of $x$. A set $Z$ of variables is an \term{adjustment set} if it contains nothing that comes after $x$ along the arrows and if it blocks every back path. In that case, among units with the same $Z$ the treatment is as good as drawn by lot. (This isn't proved here, see Volume~M47, Chapter~8.) The effect then follows from the data:
+
+\begin{theorem}{Stratify and average}\label{thm:m12-4strat}\index{stratification}\index{adjustment formula}
+Suppose that for each value $z$ of $Z$ both treatments occur, and that given $Z=z$ the treatment $T$ is independent of $\bigl(Y(0),Y(1)\bigr)$. Then
+\[\mathrm E\,Y(t)=\sum_z\mathrm P(Z=z)\,\mathrm E(Y\mid T=t,Z=z)\qquad(t=0,1).\]
+\end{theorem}
+\begin{proof}
+By total expectation $\mathrm E\,Y(t)=\sum_z\mathrm P(z)\,\mathrm E\bigl(Y(t)\mid z\bigr)$. By independence, given $z$, this is $\sum_z\mathrm P(z)\,\mathrm E\bigl(Y(t)\mid T=t,z\bigr)$, and for those with $T=t$ we see $Y=Y(t)$.
+\end{proof}
+
+\begin{example}{Kidney stones, with arrows}\label{ex:m12-4stones}
+In Volume~M11, Chapter~3 treatment $B$ had more successes overall (83\% against 78\%), but $A$ was better for small stones and for large ones. The size $z$ was there before the treatment. Doctors chose the treatment by it, and it changes the chance of success: $x\leftarrow z\to y$ is a back path. So hold the size fixed. With the shares 51\% and 49\% of all patients, the formula gives 83.3\% for $A$ and 77.9\% for $B$. If instead $z$ were the blood pressure \emph{after} the treatment, $x\to z\to y$, the overall numbers would be right and the parts misleading. The tables would be the same.
+\end{example}
+
+\textbf{Regression as adjustment.} With many or continuous variables, fit $y=\alpha+\tau x+\gamma_1z_1+\gamma_2z_2+\cdots$. The coefficient of $x$ is the effect if the $z_j$ are an adjustment set \emph{and} the formula has the right shape. The coefficients of the $z_j$ are only tools. Don't read them as effects, because their own back paths may be open.
+
+\textbf{Matching.}\index{matching} Or compare each treated unit with an untreated one that looks the same. For many variables, similar values of one number are enough, the \term{propensity score} $e(z)=\mathrm P(T=1\mid Z=z)$ (Problem~22). Estimate it by logistic regression. Then make a \term{balance table}: for each variable, the difference between the two groups in units of its standard deviation. Values above 0.1 call for a better match. You can do all this without looking at a single outcome, so you can't cheat yourself. And if some units have a score near 0 or 1, nobody comparable exists for them, which a regression would hide by extrapolating.
+
+\quickq{Coffee and heart disease: smokers drink more coffee, smoking harms the heart, and coffee raises the blood pressure, which harms the heart. Draw the diagram. What do you hold fixed?}
+
+\section{The cause you didn't measure}
+
+\keyidea{A left-out common cause changes the slope by its own effect times its slope on $x$. To explain a strong connection completely, it must itself be strong.}
+
+\begin{theorem}{Omitted cause}\label{thm:m12-4omit}\index{omitted predictor!as a hidden cause}
+Let $Y=\alpha+\tau x+\gamma u+\varepsilon$, where $\varepsilon$ is uncorrelated with $x$, and $u$ isn't observed. Let $\delta=\frac{\operatorname{Cov}(x,u)}{\operatorname{Var}x}$ be the slope of $u$ on $x$. Then the regression of $Y$ on $x$ alone estimates $\tau+\gamma\delta$.
+\end{theorem}
+\begin{proof}
+$\dfrac{\operatorname{Cov}(x,Y)}{\operatorname{Var}x}=\dfrac{\tau\operatorname{Var}x+\gamma\operatorname{Cov}(x,u)}{\operatorname{Var}x}$.
+\end{proof}
+
+This is the formula of Section~1.4, now with a meaning. The sign of the bias is often clear even if its size isn't. Farmers put more fertilizer on their better fields ($\delta>0$), and better fields yield more ($\gamma>0$), so the plain slope is too large. If the relation goes the other way in one place, it is too small.
+
+\textbf{How strong would it have to be?} Critics said that smoking doesn't cause lung cancer, but that a hidden trait leads to both. In 1959 Jerome Cornfield and others answered with a calculation.
+
+\begin{theorem}{Cornfield's bound}\label{thm:m12-4corn}\index{Cornfield's bound}
+A hidden yes-or-no trait raises the risk from $r_0$ to $kr_0$ ($k>1$), and it occurs with the share $p_1$ among the exposed and $p_0$ among the others. The exposure itself does nothing. Then the risk ratio $R>1$ that you see is at most $k$ and at most $\frac{p_1}{p_0}$.
+\end{theorem}
+\begin{proof}
+$R=\dfrac{1+p_1(k-1)}{1+p_0(k-1)}$. The top is at most $k$ and the bottom at least 1, so $R\le k$. From $R>1$ follows $p_1>p_0$, and then $p_0\bigl(1+p_1(k-1)\bigr)\le p_1\bigl(1+p_0(k-1)\bigr)$, which is $R\le\frac{p_1}{p_0}$.
+\end{proof}
+
+If smokers have nine times the risk, the trait must be at least nine times as common among them, \emph{and} multiply the risk by nine or more. Nobody knew such a trait. For a ratio of 1.3 a hidden cause is easy to imagine. So always say how strong it would have to be.
+
+\begin{mistake}
+``We controlled for everything we had.'' Mediators and common effects do harm (Section~4.2), and what matters most may not be in the file. Choose from the diagram, before you see a coefficient.
+\end{mistake}
+
+\quickq{In truth one more hour of sleep adds 2 points to a test, and one unit of stress takes away 3. An hour more goes with 0.5 units less stress. What does the regression of points on sleep alone show?}
+
+\section{Experiments that nobody planned}
+
+\keyidea{Sometimes a rule, a border or a lottery moves $x$ for reasons that have nothing to do with $y$. Each such design replaces the lots by one assumption, and you must defend it.}
+
+\textbf{Before and after, with a control group.}\index{difference in differences}\index{before-and-after comparison} A town lowers its speed limit, and accidents fall from 30 to 22 a month. In a similar town without a change they fall from 28 to 25. The \term{difference in differences} is $(22-30)-(25-28)=-5$. \emph{Assumption:} without the change both towns would have moved by the same amount. Check it with the years before, when nothing happened. In a regression it is the coefficient of (new limit) $\times$ (after), beside both indicators.
+
+\textbf{A cutoff rule.}\index{cutoff design} Pupils with at least 80 points get a scholarship. Those with 79 and 80 are nearly alike, so the jump of the later outcome at 80 is the effect, for pupils near the line. Fit one line on each side, and use only points nearby. \emph{Assumption:} nothing else jumps there, and nobody can steer to the good side.
+
+\textbf{An instrument.} A variable $z$ that moves $x$, has no common cause with $y$, and reaches $y$ only through $x$, is an \term{instrument}. Then $z$ moves $y$ by its slope on $x$ times $\tau$, so
+\[\tau=\frac{\operatorname{Cov}(z,Y)}{\operatorname{Cov}(z,x)}.\]
+Hidden common causes of $x$ and $y$ don't matter any more. A training course is offered by lot. 60\% of those with an offer take it, and 10\% of the others get in anyway. The two halves differ by 1.5 points later. Then the effect of the course is $\frac{1.5}{0.60-0.10}=3.0$ points, for the people who took it \emph{because} of the offer (if the offer drove nobody away). If the bottom is small, the instrument is weak, and the ratio is worth little (Problem~21).
+
+Snow's study belongs here too. The company was nearly a lot, and until both had the same water, their customers died of cholera at similar rates. The company that didn't move had $\frac{315}{37.5}=8.4$ times the rate. By Cornfield, a hidden cause would have to be more than eight times as common in its houses, in the same streets.
+
+\projectstep{Your lots are the run order. Which hidden common causes do they cut off? Name one that they don't.}
+
+\quickq{Hospitals with more than 100 beds must have a night doctor. You compare the deaths in hospitals of 95 and of 105 beds. Which design is this, and what could spoil it?}
+
+\lab{Six diagrams, one true effect}{\cmd{switch}, \cmd{cov}}
+
+In all six cases one unit more of $x$ adds 1 to $y$, directly or through $z$. Before you run the script, draw each diagram and predict which of the two regressions returns 1. \cmd{switch k} runs the part after the matching \cmd{case}, and \cmd{cov} gives the covariance matrix of the columns.
+
+\labcode{labs/ch04_diagrams.m}
+\labout{labs/out/ch04_diagrams.txt}
+
+Only the first case is right both ways. (With $z$ the error there is smaller, which is a good reason to include it.) In cases 3, 4 and 5 the adjustment does the damage. In case 5 $z$ can even come \emph{before} $x$. It is correlated with both and looks like a common cause. In case 6 the hidden cause $u$ spoils both regressions, and controlling for the instrument makes it worse. All standard errors are below 0.01. They say nothing about the bias.
+
+\textbf{Now you.} (a)~In case 2 let $y$ depend on $z^2$ in place of $z$, and $x$ on $z^2$ too. Does the regression on $x$ and $z$ still work? Repair it. (b)~In case 4 let your data hold only the rows with $z>1$ and regress $y$ on $x$ alone. (c)~In case 6 write $x=0.02z+u+\cdots$, repeat with 100 different seeds, and look at the 100 ratios.
+
+\begin{keepbox}{A sheet for every causal claim}
+\begin{enumerate}[itemsep=0mm,topsep=0mm,leftmargin=6mm]
+\item \textbf{Question.} Which change of $x$, for whom, compared with what? What would the ideal experiment be?
+\item \textbf{Diagram.} All causes of $x$ that could also touch $y$, seen or not. How did a row get into the file?
+\item \textbf{Adjustment set.} Which back paths does it block? Does it hold anything that comes after $x$?
+\item \textbf{Comparison.} Balance table, units without a partner, estimate with its interval.
+\item \textbf{Assumption.} The one sentence that data can't check, and the best argument against it.
+\item \textbf{Hidden cause.} How strong must it be to explain everything (Theorems~\ref{thm:m12-4omit} and~\ref{thm:m12-4corn})? Is there one?
+\end{enumerate}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}L{32mm}L{118mm}@{}}\toprule
+Two averages & effect on the treated $+$ selection bias; lots remove the bias\\
+Open or blocked & holding $z$ fixed blocks $\to z\to$ and $\leftarrow z\to$, but opens $\to z\leftarrow$\\
+Adjustment set & blocks all back paths, holds nothing that comes after $x$\\
+Stratify and average & $\mathrm E\,Y(t)=\sum_z\mathrm P(z)\,\mathrm E(Y\mid t,z)$; or regression, or matching on $e(z)$\\
+Hidden cause & slope $\tau+\gamma\delta$; for a risk ratio $R$ both its ratios must be at least $R$\\
+Without lots & equal trends, no other jump at the cutoff, or an instrument: $\frac{\operatorname{Cov}(z,Y)}{\operatorname{Cov}(z,x)}$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{\ifdim#1>5\baselineskip 7\baselineskip\else 3\baselineskip\fi}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Suppose we knew both outcomes of six people, $\bigl(Y(0),Y(1)\bigr)$: $(60,65)$, $(70,74)$, $(50,58)$, $(80,82)$, $(55,64)$, $(75,77)$. Find the average effect. The three with the largest $Y(0)$ choose the treatment. What does the simple comparison show, and how does it divide into the two parts of Theorem~\ref{thm:m12-4rand}?
+\end{problem}
+\begin{problem}
+Explain each correlation by a diagram without an arrow from the first to the second. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The more firefighters come, the larger the damage.\item Cities with more police have more crime.\item At a selective university the hardest workers have the lowest school grades.\item Children with larger shoes read better.\end{mbrow}
+\end{problem}
+\begin{problem}
+$x\leftarrow a\to b\to y$, $\ x\to m\to y$, $\ x\to c\leftarrow y$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which paths between $x$ and $y$ are open if you hold nothing fixed?\item Name all adjustment sets for the effect of $x$ on $y$.\item What goes wrong with $\{a,c\}$ and with $\{a,m\}$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A job training: of the people without work for less than a year, 200 took part and 120 of them found a job, and 440 of the 800 others did. Of those without work for longer, 800 took part and 240 found a job, and 40 of the 200 others. Compare overall, in each group, and with Theorem~\ref{thm:m12-4strat}. Why do the first two disagree?
+\end{problem}
+\begin{problem}
+One more kilogram of fertilizer per hectare truly adds 0.04~t to the harvest, and one more unit of soil quality 1.5~t. What does the regression on fertilizer alone show \begin{mbrow}[itemjoin=\hspace{0.6em}]\item if good fields get more, with 0.010 more units for each kilogram,\item if poor fields get more, with 0.010 fewer units?\item Another study finds a slope of 0.055. Which slope of soil quality on fertilizer would explain all of it?\end{mbrow}
+\end{problem}
+\begin{problem}
+Forty shops in one region get a new layout. Their weekly sales go from 52.0 to 58.5 thousand euros on average, those of forty shops elsewhere from 47.0 to 50.5. Take the four averages as independent with the SE 0.9. Find the effect and its 95\% interval. What changes if the first group had already grown by 1.0 more than the second in the period before?
+\end{problem}
+\begin{problem}
+5{,}000 homes, drawn by lot, are offered a free energy check, and 40\% accept. Of 5{,}000 others 5\% get such a check by themselves. The first group uses 84~kWh a year less on average. What is the effect of a check, and for whom? Which assumption could fail because of the letter with the offer?
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+Exercise $x$ lowers the weight $w$, and weight harms the heart $y$. Exercise also helps the heart directly. Age $a$ lowers exercise and harms the heart, and diet $d$ changes weight and heart. Genes $g$, not observed, change weight and heart. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Draw the diagram, and find the smallest adjustment set for the whole effect of $x$. May $d$ be added, and would it help?\item Someone also holds $w$ fixed ``to get the direct effect''. Which path does this open?\end{mbrow}
+\end{problem}
+\begin{problem}
+Snow counted 1{,}263 deaths in 40{,}046 houses of the one company and 98 in 26{,}107 of the other. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the rate ratio and its 95\% interval as in Chapter~3.\item Several people of one house often fell ill together. What does this do to the interval? Repeat with $\hat\varphi=4$.\item What does Cornfield's bound say, with the lower end of (b)?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Invented numbers.) 10\% of smokers' babies weigh less than 2.5~kg and 5\% of the others'. Among the light babies 4\% of the smokers' and 8\% of the others' die, among the rest 0.6\% and 0.4\%. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Compare the overall rates.\item ``So for light babies it is better if the mother smokes.'' Use a diagram with a serious illness of the child that also lowers the weight, and find the error.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Two talents.) Let $a,b$ be independent $N(0,1)$, $S=a+b$ and $D=a-b$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $S$ and $D$ are independent with variance 2, also if you know $S>1$.\item Let $v=\operatorname{Var}(S\mid S>1)$. Show that the correlation of $a$ and $b$ among the admitted is $\frac{v-2}{v+2}$.\item (Computer.) Find $v$ by simulation. What happens for a stricter school?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) 2{,}000 pupils have points $s$, uniform between 60 and 100. From 80 points on they get a scholarship. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let the later outcome be $20+0.5s+4\cdot(\text{scholarship})+5Z$. Estimate the jump with \cmd{lm} and the columns $1$, $s-80$, the indicator, and their product.\item Now let the truth be the smooth curve $20+\frac{15}{1+e^{-(s-80)/3}}$ without any scholarship effect. What do you find with all pupils, and what within 4 points of the cutoff?\item How could you see in the data that some pupils pushed themselves over the line?\end{mbrow}
+\end{problem}
+\begin{problem}
+A drug is given by lot. Patients of type $A$ get well with probability 0.2 without and 0.5 with it, type $B$ with 0.5 and 0.8. Half of all patients are of each type. Find the odds ratio for each type and for all patients together. Is there confounding? What follows for a logistic regression with and without the type as a predictor?
+\end{problem}
+\begin{problem}
+Three treated units have the propensity scores 0.80, 0.60, 0.50 and the outcomes 14, 12, 9. Five others have 0.78, 0.62, 0.47, 0.20, 0.10 and 11, 10, 8, 5, 4. Compare the plain averages, then match each treated unit with its nearest partner. Whose average effect is this? What do the last two units tell you?
+\end{problem}
+\begin{problem}
+1{,}000 people drawn by lot are offered a course, and 700 take it. Later they have 55.0 points on average, the 300 who refused 45.3, and 1{,}000 people without an offer (nobody could get in) 50.0. The spread within each group of 1{,}000 is 15. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Compare those who took it with the group without an offer. Why is this wrong?\item Compare the two groups as drawn, with the SE.\item Find the effect on those who take the course, with its SE.\item Check (c): what would the takers have had without the course, if refusers are alike in both groups?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Use the doctors of Chapter~3 again. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Divide all deaths of smokers by all their person-years, the same for the others, and find the ratio. Why does it differ from 1.43? Draw the diagram.\item Apply Theorem~\ref{thm:m12-4strat} with age as $z$ and the person-years of all doctors as weights. Which ratio do you get?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) In case 4 of the lab, use \cmd{cvridge} with $\lambda=0$ to compare the prediction of $y$ from $x$ alone and from $x$ and $z$, with 1{,}000 rows. Which model would you choose for predicting, and which for deciding whether to change $x$? Explain why these are different questions.
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+``We compared the incomes of people with and without a degree. Holding the job fixed, the degree adds almost nothing. So it isn't worth it.'' Find the error with a diagram. For which question would holding the job fixed make sense, and what would it still need?
+\end{problem}
+\begin{problem}
+Older people who get a flu shot die less often in winter than those who don't, even after adjusting for age and sex. The same comparison for the \emph{summer}, when there is no flu, shows nearly the same difference. What do you conclude? Explain in general how an outcome that $x$ can't change tests a study.
+\end{problem}
+\begin{problem}
+Fill in the sheet of this chapter for one claim: ``Cyclists with helmets have fewer head injuries, so helmets protect'', ``Children in homes with many books read better, so give away books'', or one from today's news. Name the best design that is possible without lots.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Weak instruments.)\index{instrument!weak} Let $Y=\alpha+\tau x+w$, where $w$ (hidden causes and noise) has the spread $\sigma_w$ and is correlated with $x$, but not with the instrument $z$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Derive $\tau=\frac{\operatorname{Cov}(z,Y)}{\operatorname{Cov}(z,x)}$, and show that it is the slope of $Y$ on $z$ divided by the slope of $x$ on $z$. For a lot $z=0,1$ write it with averages.\item From $n$ rows calculate $\hat\tau=\frac{\sum(z_i-\bar z)Y_i}{\sum(z_i-\bar z)x_i}$. Let $w$ and $z$ be independent. Show that for large $n$ its SE is about $\frac{\sigma_w}{\sqrt n\,\sigma_x|\rho|}$, where $\rho$ is the correlation of $z$ and $x$. How many times more rows than a randomized $x$ does $\rho=0.1$ need?\item Suppose $z$ also reaches $Y$ directly, with the coefficient $\kappa$. Find the bias. Why is a weak instrument dangerous even with a million rows?\item Suppose $z$ doesn't move $x$ at all, and $x$ and $w$ are jointly normal. Show that $\hat\tau$ is then spread around the \emph{biased} slope of the regression on $x$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(One number is enough.)\index{propensity score!theorem} Let $e(Z)=\mathrm P(T=1\mid Z)$, and suppose that given $Z$ the treatment is independent of $\bigl(Y(0),Y(1)\bigr)$. Take $Z$ with finitely many values. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that among units with the same score $e$, $Z$ has the same law in both groups.\item Show that given $e(Z)$ the treatment is independent of $\bigl(Y(0),Y(1)\bigr)$. So Theorem~\ref{thm:m12-4strat} holds with $e(Z)$ in place of $Z$.\item Show that $\mathrm E\,\frac{T\,Y}{e(Z)}=\mathrm E\,Y(1)$ if all scores are positive. Which units get a large weight here, and why is this a risk?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(What a collider does to a slope.)\index{collider!bias} Let $y=\tau x+\varepsilon$ and $z=ax+by+\eta$, with $x,\varepsilon,\eta$ independent $N(0,1)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show with partial regression (Chapter~1) that the regression of $y$ on $x$ and $z$ gives $x$ the coefficient $\frac{\tau-ab}{1+b^2}$.\item Check it with case 4 of the lab. When does $z$ do no harm? When does the sign change?\item With $\tau=0$ and $a=b=1$, what does the regression claim, and how large is $t$ with 100 rows?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The error of a randomized experiment.)\index{randomized experiment!standard error} $N$ fixed units have the outcomes $Y_i(1),Y_i(0)$ and the effects $\tau_i$ with the average $\tau$. Lots choose $n_1$ for the treatment, and $n_0=N-n_1$ remain. Let $S_1^2,S_0^2,S_\tau^2$ be the variances of $Y_i(1)$, $Y_i(0)$ and $\tau_i$ in the $N$ units, with the divisor $N-1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\hat\tau=\bar Y_1-\bar Y_0$ is the average of $c_i=Y_i(1)+\frac{n_1}{n_0}Y_i(0)$ over the treated units, minus a constant.\item Conclude from the variance of an average without replacement (Volume~M11, Chapter~1) that $\operatorname{Var}\hat\tau=\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}-\frac{S_\tau^2}N$.\item What does this say about Welch's standard error? No law was assumed for the outcomes. Where does the randomness come from?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(What the data say without any assumption.)\index{average effect!bounds} The outcomes are 0 or 1, a share $q$ is treated, and we know $a=\mathrm P(Y=1\mid T=1)$ and $b=\mathrm P(Y=1\mid T=0)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the smallest and the largest possible value of $\mathrm E\,Y(1)$ and of $\mathrm E\,Y(0)$, and of $\tau$. Show that the interval for $\tau$ always has the length 1.\item Calculate it for $q=0.4$, $a=0.7$, $b=0.4$. What do more data change?\item Suppose the treated would have done at least as well as the others in either case: $\mathrm E(Y(t)\mid T=1)\ge\mathrm E(Y(t)\mid T=0)$ for $t=0,1$. Show that $\tau\le a-b$.\item What is left of the interval for $\tau$ if lots decide and everybody follows them?\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup

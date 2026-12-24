@@ -1,0 +1,413 @@
+\chapter{Regression}
+
+\begin{opening}
+Thirty-one cherry trees were felled and measured. A tree that is one meter taller has 143 liters more timber, says one fit. Another fit to the same trees says 32 liters. Which of them is right?
+\end{opening}
+
+\bigpicture
+
+Both are, but they answer different questions. The first fit knows only the heights. A tree that is one meter taller is also 2.1~cm thicker on average, and the thickness brings most of the timber. The second fit contains the diameter too. Its 32 liters compare trees \emph{of the same diameter}. A fitted coefficient always means ``one more unit of this predictor, with the others in the model held fixed''. So it changes when you change the others.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=7.9cm,height=4.7cm,xmin=18.5,xmax=27.6,ymin=0,ymax=2300,xtick={19,21,23,25,27},ytick={0,1000,2000},yticklabels={0,1000,2000},xlabel={height (m)},ylabel={timber (liters)},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-12pt},every axis y label/.style={at={(0,1)},anchor=south west,xshift=-8mm}]
+\addplot[only marks,mark=*,mark size=1.3pt,mbblue]coordinates{(21.34,292)(19.81,292)(19.20,289)(21.95,464)(24.69,532)(25.30,558)(20.12,442)(22.86,515)(24.38,640)(22.86,564)(24.08,685)(23.16,595)(23.16,606)(21.03,603)(22.86,541)(22.56,629)(25.91,957)(26.21,776)(21.64,728)(19.51,705)(23.77,977)(24.38,898)(22.56,1028)(21.95,1085)(23.47,1206)(24.69,1569)(24.99,1577)(24.38,1651)(24.38,1458)(24.38,1444)(26.52,2180)};
+\addplot[main,domain=18.7:27.2]{-2467.1+143.38*x};\node[font=\small,anchor=south east]at(axis cs:22.6,1130){143 per meter};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=7.9cm,height=4.7cm,xmin=-4.3,xmax=3.7,ymin=-260,ymax=330,xtick={-4,-2,0,2},ytick={-200,0,200},xlabel={height left over (m)},ylabel={timber left over (liters)},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-12pt},every axis y label/.style={at={(0,1)},anchor=south west,xshift=-8mm}]
+\addplot[only marks,mark=*,mark size=1.3pt,mbblue]coordinates{(-0.24,147)(-1.86,104)(-2.53,73)(-0.34,4)(2.34,44)(2.92,55)(-2.33,-90)(0.42,-16)(1.91,94)(0.35,3)(1.54,110)(0.59,5)(0.59,17)(-1.64,-29)(0.10,-134)(-0.50,-176)(2.86,153)(3.03,-86)(-1.67,-191)(-3.83,-228)(0.37,15)(0.91,-93)(-1.01,-6)(-2.10,-165)(-0.68,-86)(0.22,133)(0.46,113)(-0.28,129)(-0.31,-78)(-0.31,-92)(0.99,271)};
+\addplot[main,domain=-4.1:3.4]{31.517*x};\node[font=\small,anchor=north west]at(axis cs:1.5,-130){32 per meter};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: timber against height. Right: from both, the part that the diameter explains is subtracted first. What is left over has the slope of the second fit.}\label{fig:m12-1open}
+\end{figure}
+
+Two questions remain. How sure are the 32 liters? With one assumption about the errors, every coefficient gets an interval, here from 7 to 56 liters. And is the model itself any good? For that you look at what it leaves over. These leftovers will show that the second fit is wrong too, in its form, and lead to a better one.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}\tcbset{mbframe/.append style={before skip=3mm,after skip=3mm,top=2mm,bottom=2mm}}
+\section{Fitting is projection}
+
+\keyidea{Put the predictors into the columns of a matrix $X$. The fitted values are the point of its column space that is closest to $\vc y$.}
+
+\begin{definition}{Linear model}\label{def:m12-1lm}\index{regression}\index{residual}
+In the \term{linear model} $\vc y=X\boldsymbol\beta+\boldsymbol\varepsilon$ each of the $n$ rows of $X$ belongs to one observation. Its $p$ columns are the constant 1 and the \textbf{predictors}. The \textbf{errors} $\varepsilon_i$ are random with mean 0. The \textbf{coefficients} $\boldsymbol\beta$ are fixed and unknown, and $\vc b$ is their estimate by least squares. $\vc e=\vc y-X\vc b$ are the \textbf{residuals}, and $\mathrm{RSS}=|\vc e|^2$ is their sum of squares.
+\end{definition}
+
+``Linear'' refers to $\boldsymbol\beta$. A column may hold $x^2$, $\ln x$ or a product. If the columns are independent, Volume~M5, Chapter~4 gives
+\[\vc b=(X^TX)^{-1}X^T\vc y,\qquad X\vc b=H\vc y\quad\text{with }H=X(X^TX)^{-1}X^T.\]
+$H$ is the projection onto the column space, called the \term{hat matrix} here because it turns $\vc y$ into $\hat{\vc y}$. The residuals are orthogonal to every column of $X$. In particular they add up to 0. Let $\mathrm{TSS}=\sum(y_i-\bar y)^2$ be the total sum of squares. By Pythagoras $\mathrm{TSS}=\sum(\hat y_i-\bar y)^2+\mathrm{RSS}$, and $R^2=1-\frac{\mathrm{RSS}}{\mathrm{TSS}}$ is the \term{share of variance explained}.\index{R squared@$R^2$}
+
+\begin{theorem}{One predictor}\label{thm:m12-1line}\index{regression!line}
+Let $S_{xx}=\sum(x_i-\bar x)^2$ and $S_{xy}=\sum(x_i-\bar x)(y_i-\bar y)$. The least-squares line $\hat y=b_0+b_1x$ has
+\[b_1=\frac{S_{xy}}{S_{xx}}=r\,\frac{s_y}{s_x},\qquad b_0=\bar y-b_1\bar x,\qquad R^2=r^2,\]
+where $r$ is the correlation and $s_x,s_y$ are the standard deviations of the data.
+\end{theorem}
+\begin{proof}
+From $\sum e_i=0$ follows $\bar y=b_0+b_1\bar x$. So $e_i=(y_i-\bar y)-b_1(x_i-\bar x)$, and $\sum(x_i-\bar x)e_i=0$ gives $S_{xy}=b_1S_{xx}$. Then $\sum(\hat y_i-\bar y)^2=b_1^2S_{xx}=r^2S_{yy}$.
+\end{proof}
+
+In standard units the slope is $r$. So a case that lies 2 standard deviations above average in $x$ is predicted only $2r$ above average in $y$. This \term{regression to the mean} is the reason why very tall parents have children who are shorter than they are (Volume~M10, Chapter~3). It also gives false credit to treatments.
+
+\begin{mistake}
+``We put speed cameras at the 25 worst junctions, and accidents there fell by a third.'' Part of the worst year was bad luck, and luck doesn't repeat. The numbers would have fallen without cameras too (Problem~13). Only other bad junctions \emph{without} cameras show by how much.
+\end{mistake}
+
+\quickq{A spring gets longer by 1.1, 2.9, 5.2, 6.8, 9.1~cm under loads of 0, 1, 2, 3, 4~N (it was a little stretched before). Find $S_{xx}$, $S_{xy}$ and the line.}
+
+\section{The law of the estimates}
+
+\keyidea{If the errors are independent and normal with one $\sigma$, then $\vc b$ is normal with the covariance matrix $\sigma^2(X^TX)^{-1}$. Estimate $\sigma^2$ by $\frac{\mathrm{RSS}}{n-p}$, and $t$ laws give every interval.}
+
+\begin{theorem}{Estimates in the normal linear model}\label{thm:m12-1law}\index{degrees of freedom!in regression}
+Let $\boldsymbol\varepsilon$ be $N(\vc0,\sigma^2I)$ and $X$ have $p<n$ independent columns. Let $C=(X^TX)^{-1}$ and $s^2=\frac{\mathrm{RSS}}{n-p}$.
+\begin{parts}
+\item $\vc b$ is $N(\boldsymbol\beta,\sigma^2C)$. $\ \mathrm{RSS}/\sigma^2$ is $\chi^2_{n-p}$ and independent of $\vc b$.
+\item $\dfrac{b_j-\beta_j}{s\sqrt{C_{jj}}}$ is $t_{n-p}$, and so is $\dfrac{\vc x\cdot\vc b-\vc x\cdot\boldsymbol\beta}{s\sqrt h}$ with $h=\vc x^TC\vc x$, for every fixed row $\vc x$ of predictor values.
+\item A new value $y_{\text{new}}=\vc x\cdot\boldsymbol\beta+\varepsilon_{\text{new}}$, whose error is independent of the others and has the same law, lies in $\vc x\cdot\vc b\pm t_{n-p,0.975}\,s\sqrt{1+h}$ with the probability 0.95.
+\end{parts}
+\end{theorem}
+\begin{proof}
+Since $\vc b=\boldsymbol\beta+CX^T\boldsymbol\varepsilon$, it is normal with mean $\boldsymbol\beta$ and covariance $CX^T(\sigma^2I)XC=\sigma^2C$. Now take an orthonormal basis $\vc q_1,\dots,\vc q_n$ of $\mathbb R^n$ whose first $p$ vectors span the column space of $X$, and let $w_i=\vc q_i\cdot\boldsymbol\varepsilon$. As in Volume~M11, Chapter~2, the $w_i$ are independent and $N(0,\sigma^2)$. The projection keeps the first $p$ parts, $X\vc b-X\boldsymbol\beta=H\boldsymbol\varepsilon=\sum_{i\le p}w_i\vc q_i$, and the residual is the rest, $\vc e=\sum_{i>p}w_i\vc q_i$. So $\mathrm{RSS}=w_{p+1}^2+\dots+w_n^2$ is independent of $X\vc b$, and with it of $\vc b$. This is (a). The variance of $\vc x\cdot\vc b$ is $\sigma^2\vc x^TC\vc x$, and a new error adds $\sigma^2$. Divide by $s$, and you have the definition of the $t$ law.
+\end{proof}
+
+The $p$ estimates use up $p$ of the $n$ directions, and $n-p$ are left to measure $\sigma$. For an average of $m$ new values at $\vc x$ write $\frac1m+h$ in place of $1+h$. The function \cmd{lm(X, y)} of this volume prints all of this, and \cmd{lmpred} the intervals of (b) and (c).
+
+For a line, $\operatorname{Var}b_1=\frac{\sigma^2}{S_{xx}}$ and $h=\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}$ at the point $x_0$. So measure at points that are far apart, and expect less certainty the farther you go from $\bar x$. For the spring $s=0.189$ with 3 degrees of freedom and $t_{3,0.975}=3.182$. The slope is
+\[1.99\pm3.182\cdot\frac{0.189}{\sqrt{10}},\quad\text{from 1.80 to 2.18~cm per newton}.\]
+A new measurement is predicted within $\pm0.66$~cm at 2~N and within $\pm1.66$~cm at 10~N. The second one also assumes that the spring is still a straight line there. No measurement says so, and no formula warns you. This is \term{extrapolation}.
+
+If the errors aren't normal, the central limit theorem saves (b) for large $n$, but not (c). And least squares keeps a good property for every $n$.
+
+\begin{theorem}{Gauss and Markov}\label{thm:m12-1gm}\index{Gauss-Markov theorem}
+Assume only that the errors have mean 0, equal variances $\sigma^2$ and no correlation. Among all estimators $\vc a\cdot\vc y$ that are unbiased for $\vc c\cdot\boldsymbol\beta$, $\ \vc c\cdot\vc b$ has the smallest variance.
+\end{theorem}
+\begin{proof}
+Unbiased means $\vc a^TX\boldsymbol\beta=\vc c^T\boldsymbol\beta$ for all $\boldsymbol\beta$, so $\vc a^TX=\vc c^T$. Then $\vc c\cdot\vc b=\vc a^TX\vc b=\vc a^TH\vc y=(H\vc a)\cdot\vc y$. The variances are $\sigma^2|\vc a|^2$ and $\sigma^2|H\vc a|^2$, and a projection never makes a vector longer.
+\end{proof}
+
+\quickq{Where is the interval for a new value shortest? Which part of it stays, however much you measure?}
+
+\section{Comparing two models}
+
+\keyidea{If a larger model lowers the RSS by more than its extra columns would by chance, keep it. The $F$ statistic compares the two.}
+
+\begin{definition}{$F$ law}\label{def:m12-1f}\index{F law@$F$ law}
+If $U$ is $\chi^2_a$ and $V$ is $\chi^2_b$, independent, then $F=\dfrac{U/a}{V/b}$ has the \textbf{$F$ law} with $a$ and $b$ degrees of freedom, $F_{a,b}$.
+\end{definition}
+
+Its mean is $\frac b{b-2}$ for $b>2$, so near 1 for large $b$. The square of a $t_b$ variable is $F_{1,b}$. The files \cmd{fprob(f, a, b)} and \cmd{fquant(p, a, b)} compute it.
+
+\begin{minipage}[c]{0.64\linewidth}
+\begin{theorem}{$F$ test}\label{thm:m12-1f}\index{F test@$F$ test}\index{nested models}
+Let the columns of $X_0$ span a part of the column space of $X$, with $d$ dimensions less. If already the small model holds, with normal errors, then
+\[F=\frac{(\mathrm{RSS}_0-\mathrm{RSS})/d}{\mathrm{RSS}/(n-p)}\quad\text{is }F_{d,\,n-p}.\]
+\end{theorem}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.33\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\fill[mbtint](-0.35,-0.75)--(3.9,-0.75)--(4.5,0.75)--(0.25,0.75)--cycle;
+\coordinate(a)at(0.6,-0.25);\coordinate(b)at(3.3,0.25);\coordinate(y)at(3.3,2.25);
+\draw[main](a)--(b);\draw[main](b)--(y);\draw[other](a)--(y);
+\pic[rt]{right angle=y--b--a};
+\node[dot]at(a){};\node[dot]at(b){};\node[dot]at(y){};
+\node[anchor=north]at(a){$\hat{\vc y}_0$};\node[anchor=north west,inner sep=1.5pt]at(b){$\hat{\vc y}$};\node[anchor=west]at(y){$\vc y$};
+\node[anchor=south east]at(1.95,1.0){$\sqrt{\mathrm{RSS}_0}$};\node[anchor=west]at(3.35,1.3){$\sqrt{\mathrm{RSS}}$};
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{The plane is the column space of $X$.}\label{fig:m12-1tri}
+\end{minipage}
+
+\begin{proof}
+Choose the basis of the last proof so that $\vc q_1,\dots,\vc q_{p-d}$ span the small space. If the small model holds, $\mathrm{RSS}_0=\sum_{i>p-d}w_i^2$. So the numerator has the $d$ squares from $p-d+1$ to $p$ and the denominator the other $n-p$, and these are independent.
+\end{proof}
+
+Leave out one column, and $F=t^2$ (Problem~22). Leave out all but the constant, and $F$ asks whether the model says anything at all. This $F$ is in the last line of \cmd{lm}. The likelihood ratio is $\Lambda=(\mathrm{RSS}/\mathrm{RSS}_0)^{n/2}$, so this is the likelihood ratio test (Volume~M36, Chapter~5 shows in which sense it is the best).
+
+For the trees, height, diameter and a constant leave $\mathrm{RSS}_0=338{,}300$. With a column for the square of the diameter it is 149{,}200. So $F=\frac{338{,}300-149{,}200}{149{,}200/27}=34.2$ with 1 and 27 degrees of freedom, and $p=0.000003$. The straight model isn't good enough.
+
+\quickq{A model with 4 columns for 24 rows has $\mathrm{RSS}=60$. Without two of the columns it is 81. Find $F$. ($F_{2,20}$ exceeds 3.49 in 5\% of all cases.)}
+
+\section{What one coefficient means}
+
+\keyidea{$b_j$ is the slope that remains after the other predictors have explained what they can, in $y$ and in $x_j$. If they explain nearly all of $x_j$, little is left to measure it with.}
+
+\begin{theorem}{Partial regression}\label{thm:m12-1part}\index{partial regression}
+Let $\vc r$ be the residual of the column $\vc x_j$ after its regression on all other columns of $X$, and $R_j^2$ the $R^2$ of that regression. Then
+\[b_j=\frac{\vc r\cdot\vc y}{|\vc r|^2},\qquad\operatorname{Var}b_j=\frac{\sigma^2}{|\vc r|^2}=\frac{\sigma^2}{S_{jj}}\cdot\frac1{1-R_j^2},\qquad S_{jj}=\sum_i(x_{ij}-\bar x_j)^2.\]
+The first formula stays true if $\vc y$ is replaced by its own residual after the regression on the other columns.
+\end{theorem}
+\begin{proof}
+$\vc x_j=\vc r+(\text{others})$. So $\vc y=X\vc b+\vc e=b_j\vc r+(\text{others})+\vc e$. Take the dot product with $\vc r$, which is orthogonal to the other columns and to $\vc e$: $\vc r\cdot\vc y=b_j|\vc r|^2$. The variance of $\vc r\cdot\vc y$ is $\sigma^2|\vc r|^2$, and $|\vc r|^2=(1-R_j^2)S_{jj}$. The residual of $\vc y$ differs from $\vc y$ by a combination of the other columns, and these don't change $\vc r\cdot\vc y$.
+\end{proof}
+
+This is the right side of Figure~\ref{fig:m12-1open}. It gives you two tools.
+
+\textbf{Leaving a predictor out.}\index{omitted predictor} Let the fit with two predictors be $b_0+b_1x_1+b_2x_2$, and let $x_2$ have the slope $d$ on $x_1$. Then the fit with $x_1$ alone has the slope $b_1+b_2d$. (Write $x_2=\text{const}+dx_1+(\text{rest})$. This rest and the residuals of the first fit are orthogonal to 1 and $x_1$, so a fit with $x_1$ alone doesn't see them.) For the trees $31.5+52.5\cdot2.13=143$. So a coefficient can change its sign when another predictor enters (Problem~10). Whether it is an \emph{effect}, so that changing $x_j$ would change $y$, the formula can't say. That is Chapter~4.
+
+\textbf{Collinearity.}\index{collinearity} The factor $\frac1{1-R_j^2}$ is the \term[variance inflation factor]{variance inflation}, VIF. For two predictors with the correlation 0.95 it is 10.3. Then both coefficients have large errors, because the data hardly contain cases where one changes without the other. In terms of singular values, the variances add up to $\sigma^2\sum\frac1{s_k^2}$, so one small $s_k$ is enough. Predictions for cases like the old ones remain good. If you need the single coefficients, you need other data. Dropping a predictor doesn't help, it changes the question.
+
+Units don't matter for any test. If $x_j$ is measured in units that are 100 times smaller, $b_j$ and its SE are 100 times smaller, and $t$ stays. Subtracting a constant from $x_j$ changes only $b_0$, unless products or powers of $x_j$ are in the model.
+
+\quickq{Two predictors have $t=0.9$ and $t=1.1$, but the $F$ test for leaving out both gives $p<0.001$. How can that be?}
+
+\section{Groups and interactions}
+
+\keyidea{A group enters as a column of zeros and ones. Its product with another predictor gives each group its own slope.}
+
+\begin{minipage}[c]{0.55\linewidth}\setlength{\parskip}{0.5em}
+In the 1960s Derek Whiteside recorded the gas that his house in England used, in 26 weeks before its walls were insulated and 30 weeks after. Let $T$ be the recorded outside temperature in $^\circ$C, $z=0$ before and $z=1$ after. This \term{indicator column} shifts the line. The product $zT$, an \term{interaction}, also turns it:
+\[\hat y=194.1-11.1\,T-60.3\,z+3.3\,zT\quad(\text{m}^3\text{ a week}).\]
+After the insulation the house used 60~m$^3$ a week less at $T=0$, and $60.3-5\cdot3.3=44$ less at $T=5$. So no single number describes the difference. Is the last column needed? $F=t^2=\bigl(\frac{3.27}{0.91}\bigr)^2=12.9$ with 1 and 52 degrees of freedom, $p=0.0007$. It is.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=7.2cm,height=5.2cm,xmin=-1.5,xmax=11.5,ymin=0,ymax=215,xtick={0,5,10},ytick={0,100,200},xlabel={$T$ ($^\circ$C)},ylabel={gas (m$^3$ a week)},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-12pt},every axis y label/.style={at={(0,1)},anchor=south west,xshift=-6mm}]
+\addplot[only marks,mark=o,mark size=1.3pt,black]coordinates{(-0.8,204)(-0.7,195)(0.4,181)(2.5,170)(2.9,164)(3.2,164)(3.6,159)(3.9,133)(4.2,164)(4.3,147)(5.4,139)(6.0,139)(6.0,122)(6.0,125)(6.2,127)(6.3,130)(6.9,105)(7.0,110)(7.4,119)(7.5,113)(7.5,110)(7.6,99)(8.0,113)(8.5,102)(9.1,88)(10.2,74)};
+\addplot[only marks,mark=*,mark size=1.3pt,mbblue]coordinates{(-0.7,136)(0.8,130)(1.0,133)(1.4,113)(1.5,119)(1.6,119)(2.3,116)(2.5,113)(2.5,99)(3.1,91)(3.9,110)(4.0,99)(4.0,105)(4.2,99)(4.3,99)(4.6,105)(4.7,99)(4.9,96)(4.9,105)(4.9,113)(5.0,102)(5.3,105)(6.2,79)(7.1,85)(7.2,79)(7.5,74)(8.0,76)(8.7,79)(8.8,37)(9.7,42)};
+\addplot[other,domain=-1:10.8]{194.08-11.135*x};\addplot[main,domain=-1:10.8]{133.76-7.870*x};
+\node[font=\small,anchor=west]at(axis cs:3.9,178){before};\node[font=\small,mbblue,anchor=east]at(axis cs:3.0,76){after};
+\end{axis}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{One model, two lines.}\label{fig:m12-1gas}
+\end{minipage}
+
+Read no more into these numbers than they hold. The one source that we found doubts the temperatures: they are far too low for weekly averages, and may be averages of the lowest value of each day. And one house in two heating seasons can't show that the walls alone made the difference (Chapter~4).
+
+For $k$ groups use $k-1$ indicator columns. The coefficients then compare each group with the one left out, the \term{reference group}. (All $k$ indicators add up to the constant column, so $X$ would lose its rank.) Ask about a group or an interaction with an $F$ test of all its columns at once. Keep $z$ and $T$ as long as $zT$ is in the model, and read their coefficients with care: the $-60.3$ belongs to $T=0$ and nothing else.
+
+\quickq{Three machines make parts at different speeds $x$. Which columns let each machine have its own line? How many are there, and which test asks for equal slopes?}
+
+\section{Looking at the residuals}
+
+\keyidea{The table of estimates looks the same for a good model and a bad one. Plot the residuals, and find the rows on which everything depends.}
+
+F.\,J. Anscombe published these four data sets in 1973. Each has $\hat y=3.00+0.50x$, $R^2=0.67$ and $p=0.002$ for the slope. Only for the first one is this line a good description.\index{Anscombe's data}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=4.75cm,height=3.9cm,xmin=2,xmax=21,ymin=2,ymax=14,xtick={5,10,15},ytick={5,10},xlabel={},ylabel={1}]
+\addplot[main,domain=3:20]{3+0.5*x};\addplot[only marks,mark=*,mark size=1.3pt]coordinates{(10,8.04)(8,6.95)(13,7.58)(9,8.81)(11,8.33)(14,9.96)(6,7.24)(4,4.26)(12,10.84)(7,4.82)(5,5.68)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=4.75cm,height=3.9cm,xmin=2,xmax=21,ymin=2,ymax=14,xtick={5,10,15},ytick={5,10},xlabel={},ylabel={2}]
+\addplot[main,domain=3:20]{3+0.5*x};\addplot[only marks,mark=*,mark size=1.3pt]coordinates{(10,9.14)(8,8.14)(13,8.74)(9,8.77)(11,9.26)(14,8.10)(6,6.13)(4,3.10)(12,9.13)(7,7.26)(5,4.74)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=4.75cm,height=3.9cm,xmin=2,xmax=21,ymin=2,ymax=14,xtick={5,10,15},ytick={5,10},xlabel={},ylabel={3}]
+\addplot[main,domain=3:20]{3+0.5*x};\addplot[only marks,mark=*,mark size=1.3pt]coordinates{(10,7.46)(8,6.77)(13,12.74)(9,7.11)(11,7.81)(14,8.84)(6,6.08)(4,5.39)(12,8.15)(7,6.42)(5,5.73)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=4.75cm,height=3.9cm,xmin=2,xmax=21,ymin=2,ymax=14,xtick={5,10,15},ytick={5,10},xlabel={},ylabel={4}]
+\addplot[main,domain=3:20]{3+0.5*x};\addplot[only marks,mark=*,mark size=1.3pt]coordinates{(8,6.58)(8,5.76)(8,7.71)(8,8.84)(8,8.47)(8,7.04)(8,5.25)(19,12.50)(8,5.56)(8,7.91)(8,6.89)};
+\end{axis}
+\end{tikzpicture}
+\caption{Anscombe's four data sets with the same line.}\label{fig:m12-1ans}
+\end{figure}
+
+With several predictors you can't plot the data like this, but you can plot the residuals $e_i$:
+\begin{center}\small
+\begin{tabular}{@{}L{44mm}L{36mm}L{66mm}@{}}\toprule
+plot $e_i$ against & if you see & then\\\midrule
+fitted values, each predictor & a bend & add a square or an interaction, or use another scale\\
+fitted values & a funnel & logarithm of $y$, or weights (Section~1.8)\\
+time or order & long runs of one sign & the errors depend on each other (Section~1.8)\\
+quantiles of the bell & ends that bend away & don't trust intervals for single new values\\\bottomrule
+\end{tabular}
+\end{center}
+
+A row can also hide by pulling the fit toward itself. The \term{leverage} $h_i=H_{ii}$, which is the $h$ of Theorem~\ref{thm:m12-1law} for row $i$, says how much: $\hat y_i=h_iy_i+\sum_{j\ne i}H_{ij}y_j$.
+
+\begin{theorem}{Leverage and leaving one row out}\label{thm:m12-1loo}\index{leave-one-out residual}
+\begin{parts}
+\item $0\le h_i\le1$, $\ \sum h_i=p$, and $\operatorname{Var}e_i=\sigma^2(1-h_i)$ for uncorrelated errors with variance $\sigma^2$.
+\item If $h_i<1$, fit the model without row $i$ and predict $y_i$ from it. The error of this prediction is $\dfrac{e_i}{1-h_i}$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) $\vc e=(I-H)\boldsymbol\varepsilon$ has the covariance matrix $\sigma^2(I-H)(I-H)^T=\sigma^2(I-H)$. So $1-h_i\ge0$. From $H=HH^T$ follows $h_i=\sum_jH_{ij}^2\ge0$. The trace of $H$ is that of $(X^TX)^{-1}X^TX=I_p$. (b) Let $\tilde y$ be the prediction. Replace $y_i$ by $\tilde y$ and fit all $n$ rows. The old fit without row $i$ is still best, since the new row has the residual 0. So $\tilde y=h_i\tilde y+\sum_{j\ne i}H_{ij}y_j=h_i\tilde y+\hat y_i-h_iy_i$. Subtract this from $y_i$: $(y_i-\tilde y)(1-h_i)=y_i-\hat y_i$.
+\end{proof}
+
+So no second fit is necessary. Give the residuals equal spread with $z_i=\frac{e_i}{s\sqrt{1-h_i}}$, the \emph{standardized} residual. With the $s$ of the fit without row $i$ in place of $s$ it is the \term{studentized residual} $t_i=z_i\sqrt{\frac{n-p-1}{n-p-z_i^2}}$, which is $t_{n-p-1}$ in the normal model. How far all fitted values move when row $i$ is left out is measured by \term{Cook's distance}
+\[D_i=\frac{|\hat{\vc y}-\hat{\vc y}_{(i)}|^2}{p\,s^2}=\frac{z_i^2}p\cdot\frac{h_i}{1-h_i}\qquad\text{(Problem~23)}.\]
+Look at rows with $|t_i|>3$ or $D_i$ above about $\frac12$. In Anscombe's third set one row has $t_i=1204$. In the fourth the row with $x=19$ has the leverage 1: the line goes through it wherever it lies, so its residual is 0 and shows nothing. Don't delete a row because it is far off. Find out what happened there, and report the fit with and without it.
+
+\quickq{In a fit with $n=20$ and $p=2$ a row has $e=2.4$, $h=0.4$ and $s=1.5$. By how much does a fit without this row miss it? Find $z$ and Cook's $D$.}
+
+\section{Another scale}
+
+\keyidea{Logarithms turn products into sums and percent into differences. They often repair a bend and a funnel at once.}
+
+\begin{minipage}[c]{0.5\linewidth}\setlength{\parskip}{0.5em}
+The residuals of the trees bend. The model gives too little timber for thin and thick trees and too much between. No wonder, since adding $52\cdot$diameter and $32\cdot$height isn't how a volume is made. A trunk of a given form has a volume proportional to $D^2H$. So try $V=c\,D^{\beta_1}H^{\beta_2}\cdot(\text{error factor})$, which is linear in the logarithms:
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=7.8cm,height=3.7cm,xmin=19,xmax=55,ymin=-230,ymax=270,xtick={20,30,40,50},ytick={-200,0,200},xlabel={diameter (cm)},ylabel={residual (liters)},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-12pt},every axis y label/.style={at={(0,1)},anchor=south west,xshift=-7mm,yshift=-1mm}]
+\draw[helper](axis cs:19,0)--(axis cs:55,0);
+\addplot[only marks,mark=*,mark size=1.3pt,mbblue]coordinates{(21.1,155)(21.8,163)(22.4,152)(26.7,15)(27.2,-30)(27.4,-37)(27.9,-17)(27.9,-30)(28.2,34)(28.4,-8)(28.7,62)(29.0,-13)(29.0,-2)(29.7,22)(30.5,-137)(32.8,-160)(32.8,63)(33.8,-181)(34.8,-139)(35.1,-108)(35.6,3)(36.1,-122)(36.8,26)(40.6,-98)(41.4,-64)(43.9,126)(44.5,98)(45.5,138)(45.7,-68)(45.7,-82)(52.3,240)};
+\end{axis}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{Residuals of the second fit.}\label{fig:m12-1res}
+\end{minipage}
+\[\ln\hat V=-3.81+1.98\ln D+1.12\ln H,\qquad s=0.081.\]
+
+The 95\% intervals of the exponents are 1.83 to 2.14 and 0.70 to 1.54. Test the exponents 2 and 1 together: the small model is $\ln V-2\ln D-\ln H=\beta_0+\varepsilon$, and $F=0.17$ with 2 and 28 degrees of freedom, $p=0.85$. So $V=0.0301\,D^2H$ (cm, m, liters) says all that these data can say, and it needs one number. It is 38\% of a cylinder with the same $D$ and $H$.
+
+Now the first question has a better answer. For a tree of 40~cm and 25~m the fit gives 1{,}213 liters. One more meter is 4\% more height, and brings $1.12\cdot4\%=4.5\%$ more timber, or 54 liters. For a tree of 25~cm and the same height it is only 21 liters.
+
+\textbf{Reading a model back.}\index{logarithm!of the response} If $\ln y$ is the response, one more unit of $x$ multiplies $y$ by $e^{b}$, which is nearly $100\,b$ percent for small $b$. If $\ln x$ is a predictor too, 1\% more $x$ brings $b$\% more $y$. Intervals go back by $e^{(\cdot)}$ at both ends. But $e^{\text{fit}}$ estimates the median of $y$ and not the mean, which is larger by the factor $e^{\sigma^2/2}$ in the normal model.
+
+\textbf{Which power?}\index{Box-Cox family} The \term{Box-Cox family} is $y^{(\lambda)}=\frac{y^\lambda-1}\lambda$, with $\ln y$ for $\lambda=0$. Let the data choose: take the $\lambda$ with the largest log likelihood $-\frac n2\ln\mathrm{RSS}_\lambda+(\lambda-1)\sum\ln y_i$. (The second term comes from the change of variables.) By the $\chi^2_1$ limit of Volume~M11, all $\lambda$ within 1.92 of the maximum form a 95\% interval. For $V$ with the predictors $D$ and $H$ the best is $\lambda=0.31$, and the interval is 0.12 to 0.49. So $V$ itself is out, and $V^{1/3}$, which is a length like $D$ and $H$, fits well.
+
+\quickq{$\ln(\text{price})=11.2-0.08\cdot\text{age}$ for used cars. What does a car lose in a year, in percent? After how many years is half of the price gone?}
+
+\mbneed{16\baselineskip}
+\section{When the errors aren't equal or independent}
+
+\keyidea{Least squares stays unbiased, but its standard errors are wrong. Transform a known pattern away, or estimate the standard errors in another way.}
+
+\begin{theorem}{Generalized least squares}\label{thm:m12-1gls}\index{least squares!weighted and generalized}
+Let $\boldsymbol\varepsilon$ have the covariance matrix $\sigma^2\Sigma$ with a known positive definite $\Sigma=LL^T$. Then
+\[\vc b=(X^T\Sigma^{-1}X)^{-1}X^T\Sigma^{-1}\vc y\]
+is the best linear unbiased estimator, with the covariance matrix $\sigma^2(X^T\Sigma^{-1}X)^{-1}$.
+\end{theorem}
+\begin{proof}
+$L^{-1}\vc y=L^{-1}X\boldsymbol\beta+L^{-1}\boldsymbol\varepsilon$, and $L^{-1}\boldsymbol\varepsilon$ has the covariance $\sigma^2L^{-1}LL^TL^{-T}=\sigma^2I$. So this is a model with equal and uncorrelated errors. Use Theorems~\ref{thm:m12-1law} and~\ref{thm:m12-1gm}, with $(L^{-1}X)^TL^{-1}X=X^T\Sigma^{-1}X$.
+\end{proof}
+
+For independent errors with variances $\sigma^2v_i$ this is \textbf{weighted least squares}: divide row $i$ of $X$ and $\vc y$ by $\sqrt{v_i}$. An average of $m$ values has $v_i=\frac1m$, so it counts like $m$ rows.
+
+If the variances differ and you don't know how, keep the ordinary $\vc b$. Its covariance matrix is $C\bigl(\sum\sigma_i^2\vc x_i\vc x_i^T\bigr)C$. Put in $\bigl(\frac{e_i}{1-h_i}\bigr)^2$ for $\sigma_i^2$, and the roots of the diagonal are \term{robust standard errors}. They are right for large $n$ (Volume~M36, Chapter~6, not proved here).
+
+\textbf{Dependent errors} do the most damage, because a larger $n$ doesn't repair it. Suppose each error has the correlation $\rho$ with the one before, $\rho^2$ with the one before that, and so on. For large $n$ the variance of an average is then $\frac{\sigma^2}n\cdot\frac{1+\rho}{1-\rho}$ (Problem~25). For $\rho=0.6$ the factor is 4: 100 values are worth 25, the \term{effective sample size}. An interval calculated as if they were independent covers the truth not in 95\% but in 67\% of all cases, for the average and also for a slope over time (see the lab).
+
+\textbf{Outliers.} Squares give one wild value a lot of power. \emph{Robust} fits minimize something that grows more slowly, like $\sum|e_i|$, which gives the median in place of the mean.\index{robust regression} \emph{Huber's} choice is the square for $|e_i|\le1.345\,\sigma$ and a straight line beyond. To compute it, repeat weighted fits with the weights $\min\bigl(1,\frac{1.345\,\hat\sigma}{|e_i|}\bigr)$. This protects against wild $y$, not against wild $x$.
+
+\textbf{Errors in $x$.}\index{attenuation} So far $x$ was exact. Let $y=\beta_0+\beta_1x+\varepsilon$. If you see $x+u$ in place of $x$, with a noise $u$ that is independent of everything else, the slope of the best line is
+\[\frac{\operatorname{Cov}(x+u,y)}{\operatorname{Var}(x+u)}=\beta_1\,\frac{\sigma_x^2}{\sigma_x^2+\sigma_u^2}.\]
+So noise in $x$ pulls the slope toward 0 (\term{attenuation}), and more data don't help.
+
+\quickq{Four instruments measure the same length: $10.2\pm0.1$, $10.4\pm0.2$, $10.0\pm0.2$ and $11.0\pm0.4$~cm (one $\sigma$ each). Find the weighted mean and its standard error.}
+
+\projectstep{Your factors are columns with the values $-1$ and 1, and the two blocks are an indicator column. Plot the residuals in the order of the drops. Paper gets worn.}
+
+\lab{Thirty-one trees}{\cmd{load}}
+
+\cmd{load('trees.txt')} reads the table of the 31 trees, one row each, in inches and feet. \cmd{lm} without a result on the left prints a table, and \cmd{r = lm(X, y)} prints nothing and keeps the parts, for example \cmd{r.b}, \cmd{r.se}, \cmd{r.ci}, \cmd{r.res} for the residuals and \cmd{r.h} for the leverages. \cmd{nested(r0, r1)} is the $F$ test of Section~1.3. \cmd{checkfit(X, y)} draws the residuals in four ways and lists the rows to look at. The third part makes 20{,}000 series of 100 errors, one in each column, and fits a line to each.
+
+\labcode{labs/ch01_trees.m}
+\labout{labs/out/ch01_trees.txt}
+
+The last two rates have errors of about 0.003.
+
+\begin{keepbox}{One function for every linear model}
+\labcode[lastline=16]{labs/lm.m}
+The rest of the file prints the table. \cmd{qr} is used as in Volume~M5, Chapter~4, because $X^TX$ would double the loss of digits (Volume~M13, Chapter~3).
+\end{keepbox}
+
+\textbf{Now you.} (a)~Run \cmd{checkfit} for the logarithms, and for Anscombe's second and third set (Figure~\ref{fig:m12-1ans} shows the values; type them in roughly). (b)~Find the $\lambda$ of Box and Cox for the trees on a grid. (c)~Take \cmd{x = 10.\^{}(2*(0:49)'/49)}, from 1 to 100, and $y=x\varepsilon$ with standard normal $\varepsilon$. How often does the usual 95\% interval for the slope contain 0, and how often with robust standard errors?
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{34mm}L{118mm}@{}}\toprule
+Fit & $\vc b=(X^TX)^{-1}X^T\vc y$, $\ \hat{\vc y}=H\vc y$. For a line $b_1=S_{xy}/S_{xx}=r\,s_y/s_x$\\
+Standard errors & $s^2=\mathrm{RSS}/(n-p)$, $\ \mathrm{SE}(b_j)=s\sqrt{C_{jj}}$ with $C=(X^TX)^{-1}$, $t$ law with $n-p$\\
+Fitted, new value & $s\sqrt h$ and $s\sqrt{1+h}$ with $h=\vc x^TC\vc x$\\
+Two nested models & $F=\frac{(\mathrm{RSS}_0-\mathrm{RSS})/d}{\mathrm{RSS}/(n-p)}$ with $d$ and $n-p$ degrees of freedom\\
+One coefficient & slope of the leftovers; variance $\frac{\sigma^2}{S_{jj}(1-R_j^2)}$; without $x_2$ it is $b_1+b_2d$\\
+Groups & $k-1$ indicators, products for different slopes\\
+Check & residual plots; without row $i$ the error is $e_i/(1-h_i)$; Cook's $D_i=\frac{z_i^2}p\frac{h_i}{1-h_i}$\\
+Repair & logarithms, Box-Cox; weights; $n\frac{1-\rho}{1+\rho}$ values in place of $n$; noise in $x$ flattens\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Cables of 10, 20, 30, 40 and 50~m have the resistances 0.21, 0.35, 0.52, 0.66 and 0.86~ohm (the plugs included). Find the line, $s$ and the 95\% interval for the resistance of one meter. What does $b_0$ mean, and do the plugs matter? ($t_{3,0.975}=3.182$.)
+\end{problem}
+\begin{problem}
+Rents of 40 flats are fitted by area (10~m$^2$), distance to the center (km) and an indicator for a balcony. The balcony has $b=35$ with $\mathrm{SE}=19$, and $R^2=0.82$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How many degrees of freedom does $s$ have? Find $t$ and the interval for the balcony. ($t_{0.975}=2.028$.)\item Find the $F$ for the whole model.\item A friend says that balconies don't change the rent. What do you answer?\end{mbrow}
+\end{problem}
+\begin{problem}
+$x$ is measured in centimeters and then in meters, and $y$ in euros. What happens to $b_0$, $b_1$, their SEs, $t$, $s$ and $R^2$? What happens if you subtract $\bar x$ from $x$ instead? Why is $\bar x$ a good origin?
+\end{problem}
+\begin{problem}
+A line $5+1.8x$ was fitted to 25 points with $\bar x=12$, $S_{xx}=400$ and $s=3$. Give the 95\% intervals for the mean and for one new value at $x=12$ and at $x=30$, and for the average of 10 new values at $x=12$. ($t_{23,0.975}=2.069$.)
+\end{problem}
+\begin{problem}
+45 rows, $\mathrm{TSS}=1600$. A model with 3 columns has $\mathrm{RSS}=480$, and with 2 more columns 400. Find both $R^2$ and test the new columns. ($F_{2,40}$ is above 3.23 in 5\% of all cases.) Could $R^2$ alone have told you this?
+\end{problem}
+\begin{problem}
+The true law is $y=3x_1-2x_2+\varepsilon$, and in your data $x_2$ has the slope 1.5 on $x_1$ and the correlation 0.95 with it. What does a regression on $x_1$ alone find? How many times more rows do you need, compared with uncorrelated predictors, to know the coefficient of $x_1$ equally well?
+\end{problem}
+\begin{problem}
+What do you do? The residuals \begin{mbrow}[itemjoin=\hspace{0.6em}]\item form a valley against the fitted values,\item spread more for large fitted values, and $y$ is an income,\item are positive for all of January and negative for all of February,\item look fine, but one row has $h=0.9$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+Samples of a liquid with volumes 10, 20, 30, 50~mL have the masses 8.1, 15.7, 23.9, 39.4~g. An empty beaker weighs nothing after taring, so use the line through the origin. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $b=\frac{\sum xy}{\sum x^2}$ with the variance $\frac{\sigma^2}{\sum x^2}$, and find the density with its interval.\item With a constant in the model the SE of the slope is twice as large. Why? When is it dangerous to leave the constant out?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Calibration.)\index{calibration} Solutions of 0, 2, 4, 6, 8~mg/L give the absorbances 0.02, 0.15, 0.31, 0.44, 0.58. An unknown sample gives 0.37. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Estimate its concentration $x_0$.\item By the delta method its standard error is about $\frac s{|b_1|}\sqrt{\frac1m+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}}$ if you average $m$ readings. Explain the three terms, and calculate it for $m=1$ and $m=4$.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Eight flats have the areas 52, 60, 71, 78, 90, 101, 118, 135~m$^2$, with 2, 3, 3, 3, 4, 4, 5, 5 rooms, and the prices 240, 251, 291, 334, 361, 402, 462, 524 thousand euros. Fit the price by rooms alone and by area and rooms. Explain the change of sign, check it with the formula for a predictor left out, and give the VIF. An owner wants to put up a wall and make one room into two. What does your fit say about that?
+\end{problem}
+\begin{problem}
+(Computer.) \cmd{whiteside.txt} holds the house of Section~1.5: $z$, $T$ and the gas in 1{,}000 cubic feet (28.3~m$^3$). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How much less gas was used at $T=5$ after the insulation? Give a 95\% interval. (Put $T-5$ in place of $T$.)\item At which $T$ do the two lines meet, and how much gas do they give there? What can you believe of this?\item The averages of the two heating seasons differ by only 36~m$^3$. Why isn't this the answer?\end{mbrow}
+\end{problem}
+\begin{problem}
+Four students measure $g$: $9.79\pm0.04$, $9.83\pm0.02$, $9.81\pm0.01$ and $9.88\pm0.05$~m/s$^2$ (one $\sigma$ each). Find the best weighted mean and its standard error, and compare with the plain average. Then check whether the four agree within their stated errors: under the model $\sum w_i(y_i-\hat y)^2$ is $\chi^2_3$, which has the mean 3.
+\end{problem}
+\begin{problem}
+The 500 junctions of a city had 4.0 accidents each on average. The 25 worst, with 9.0 on average, got cameras. The year after they had 6.5. From other years one knows that the numbers of two years have the correlation 0.6 and the same mean and spread. What would you expect without cameras? What may the cameras claim? How should the city have done it?
+\end{problem}
+\begin{problem}
+In Anscombe's third set ($n=11$, $\bar x=9$, $\bar y=7.5$, $s=1.236$) the row $x=13$, $y=12.74$ has $e=3.241$ and $h=0.236$. Find the error of a fit without this row, $z$ and Cook's $D$. The largest possible $|z|$ is $\sqrt{n-p}=3$. Why does the studentized residual explode here? Which line do the other ten points give? (You know its value at 13, and it goes through the averages of the ten.)
+\end{problem}
+\begin{problem}
+(Computer.) \cmd{cars.txt} holds the speed (miles per hour) and the stopping distance (feet) of 50 cars from the 1920s. Before braking you travel $\beta_1v$ during your reaction time $\beta_1$, then $\frac{v^2}{2a}$ with the deceleration $a$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The spread of the distances grows about like $v$. Which weights follow? Show that you may fit $\frac dv$ by a line in $v$.\item Convert to m/s and m, and give the reaction time and $a$ with 95\% intervals.\item Why is a constant in $d$ not needed?\end{mbrow}
+\end{problem}
+\begin{problem}
+The logarithm of a town's yearly water use is fitted by $\ln y=4.60+0.032\,t$, with $\mathrm{SE}(b_1)=0.004$, $s=0.25$ and many years $t$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item By how much does the use grow in a year, with a 95\% interval?\item When has it doubled?\item What are the median and the mean at $t=10$, and between which values does one new year lie?\end{mbrow}
+\end{problem}
+\begin{problem}
+Salt intake $x$ varies between people with $\sigma_x=3$~g a day. A questionnaire measures it with a noise of $\sigma_u=2$~g. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which share of the true slope do you find on average? How large must a study be to remove this bias?\item Two independent answers per person are averaged. What is the share now?\item How could the two answers be used to estimate the factor?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+``We fitted sales by the budget for posters and the budget for radio. Neither is significant ($p=0.3$ and 0.4), so we can drop both.'' The table says $R^2=0.71$ with 30 months. Find the error, explain what probably happened in these data, and say what the company should do next year to find out.
+\end{problem}
+\begin{problem}
+(Computer.) Make 20 rows with 10 predictors and a response, all from \cmd{randn}. What is $R^2$? Repeat this 5{,}000 times and find the average and the value that is exceeded in 5\% of all cases. Prove that the average is $\frac{10}{19}$. (Which share of the $n-1$ directions do the predictors take?) What do you conclude about a report that only gives $R^2$?
+\end{problem}
+\begin{problem}
+A sensor reports a temperature every minute, and the average over a day gets an SE of $\frac s{\sqrt{1440}}$. Neighboring errors have the correlation 0.95. How many independent values is this day worth? Would a reading every second help? Explain how averages over blocks of two hours give an honest SE, and what decides how long the blocks must be.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Where to measure.)\index{design!for a slope} You may take $n$ measurements (a multiple of 4) at points of $[0,1]$ to find the slope of a line. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $S_{xx}\le\frac n4$, and find the best design.\item Compare its variance of the slope with that of many equally spaced points.\item What can the best design not detect? Which one-line change of the model shows this?\item Put $\frac n4$ points at 0, $\frac n2$ in the middle and $\frac n4$ at 1. What does it cost, and with which contrast of the three averages do you test for a bend? Find its variance.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(One more predictor.) A column $\vc u$ is added to $X$. Let $\vc d$ be the coefficients of its regression on $X$, $\vc r=\vc u-X\vc d$ its residual, and $c$ its coefficient in the larger model. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the RSS falls by exactly $c^2|\vc r|^2$, so it never rises. When does it stay the same?\item Conclude that $F=t^2$ for one column.\item Show that the old coefficients change from $\vc b$ to $\vc b-c\,\vc d$. When do all of them stay, whatever $\vc y$ is?\item What follows for an experimenter who can choose the columns?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Leaving out a row.)\index{Cook's distance!proof} Let $\vc x^T$ be row $i$ of $X$, $C=(X^TX)^{-1}$ and $h=\vc x^TC\vc x<1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Check that $(X^TX-\vc x\vc x^T)^{-1}=C+\frac{C\vc x\vc x^TC}{1-h}$.\item Conclude that $\vc b-\vc b_{(i)}=\frac{e_i}{1-h}\,C\vc x$ for the fit $\vc b_{(i)}$ without row $i$.\item Derive the formula for Cook's $D_i$.\item Show that $z_i^2\le n-p$ always, so $D_i\le\frac{n-p}p\cdot\frac h{1-h}$. So which rows can't matter?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Calibration without approximation.)\index{calibration!exact set} A line has been fitted to $n$ points. A new reading $y_0$ belongs to an unknown $x_0$. Accept every $x_0$ for which $y_0$ lies in the 95\% interval for a new value at $x_0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that this set contains the true $x_0$ with the probability 0.95.\item With $u=x_0-\bar x$, $v=y_0-\bar y$ and $q=t_{n-2,0.975}$, write the condition as a quadratic inequality in $u$.\item Show that the set is an interval exactly if the slope is significant at the 5\% level. Which sets can come out otherwise, and what do they tell you?\item Calculate the interval for Problem~9 and compare it with the approximation.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(What dependent values are worth.)\index{effective sample size} Let $\operatorname{Cov}(\varepsilon_i,\varepsilon_j)=\sigma^2\rho^{|i-j|}$ with $0\le\rho<1$, and $y_i=\mu+\varepsilon_i$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\operatorname{Var}\bar y$ exactly, and show that $n\operatorname{Var}\bar y\to\sigma^2\frac{1+\rho}{1-\rho}$.\item Within a fixed time $T$ you take $n$ values at distances $\frac Tn$, with $\rho=e^{-T/(n\tau)}$. Show that the effective size tends to $\frac T{2\tau}$ for large $T$, however many values you take.\item Let $u_1=\sqrt{1-\rho^2}\,y_1$ and $u_i=y_i-\rho y_{i-1}$ for $i>1$. Show that the errors of the $u_i$ are uncorrelated with equal variances, and find the generalized least-squares estimate of $\mu$ and its variance.\item Compare for $\rho=0.6$ and $n=100$. What does the better method gain here, and what is it really good for?\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup
