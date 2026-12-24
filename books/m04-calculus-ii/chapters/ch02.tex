@@ -1,0 +1,356 @@
+\chapter{Computing Integrals}
+
+\begin{opening}
+No formula gives the area under the bell curve $e^{-x^2}$. How do you still find all of it, and prove how good your number is?
+\end{opening}
+
+\bigpicture
+
+You can differentiate every formula, step by step. For integrals only sums and constant factors have such a rule. But you can read the rules of differentiation \emph{backward}. In $2x\,e^{-x^2}$ the factor $2x$ is the derivative of $x^2$, and the chain rule, read backward, turns the area into one under $e^{-u}$. So $\int_0^22x\,e^{-x^2}dx=1-e^{-4}$. Without the factor $2x$ this fails, and it has been proved that no other formula exists.
+
+So calculate instead. The bell curve never ends, but a simple comparison shows that beyond 3 less than 0.00005 is left. From 0 to 3 put pieces of 12 parabolas in place of the curve. Their area is 0.88621, and a theorem says that it is wrong by at most 0.00005. So the right half of the bell has the area 0.8862, with a \emph{proved} error below 0.0001.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=5.6cm,height=3.8cm,xmin=-0.1,xmax=2.45,ymin=0,ymax=1.15,xtick={1,2},ytick={0.5,1},xlabel={$x$},title={\small $2x\,e^{-x^2}$}]
+\fill[mbblue!12](axis cs:0,0)--plot[domain=0:2,samples=50](axis cs:\x,{2*\x*exp(-\x*\x)})--(axis cs:2,0)--cycle;
+\fill[mbblue!45](axis cs:1,0)--plot[domain=1:1.41421,samples=20](axis cs:\x,{2*\x*exp(-\x*\x)})--(axis cs:1.41421,0)--cycle;
+\foreach\q in{1,1.41421,1.73205,2}{\edef\tmp{\noexpand\draw[mbblue](axis cs:\q,0)--(axis cs:\q,{2*\q*exp(-\q*\q)});}\tmp}
+\addplot[main,domain=0:2.35]{2*x*exp(-x*x)};
+\end{axis}
+\begin{axis}[xshift=5.1cm,mbaxis,grid=none,width=5.6cm,height=3.8cm,xmin=-0.17,xmax=4.8,ymin=0,ymax=1.15,xtick={1,2,3,4},ytick={0.5,1},xlabel={$u$},title={\small $e^{-u}$ with $u=x^2$}]
+\fill[mbblue!12](axis cs:0,0)--plot[domain=0:4,samples=50](axis cs:\x,{exp(-\x)})--(axis cs:4,0)--cycle;
+\fill[mbblue!45](axis cs:1,0)--plot[domain=1:2,samples=20](axis cs:\x,{exp(-\x)})--(axis cs:2,0)--cycle;
+\foreach\q in{1,2,3,4}{\edef\tmp{\noexpand\draw[mbblue](axis cs:\q,0)--(axis cs:\q,{exp(-\q)});}\tmp}
+\addplot[main,domain=0:4.6]{exp(-x)};
+\end{axis}
+\begin{axis}[xshift=10.2cm,mbaxis,grid=none,width=5.6cm,height=3.8cm,xmin=-0.12,xmax=3.1,ymin=0,ymax=1.15,xtick={1.6},xticklabels={$b$},ytick={0.5,1},xlabel={$x$},title={\small $e^{-x^2}$}]
+\fill[mbblue!12](axis cs:0,0)--plot[domain=0:1.6,samples=50](axis cs:\x,{exp(-\x*\x)})--(axis cs:1.6,0)--cycle;
+\fill[mbblue!60](axis cs:1.6,0)--plot[domain=1.6:3,samples=30](axis cs:\x,{exp(-\x*\x)})--(axis cs:3,0)--cycle;
+\addplot[main,domain=0:3]{exp(-x*x)};
+\node[font=\scriptsize]at(axis cs:0.52,0.25){calculate};\node[font=\scriptsize,anchor=south]at(axis cs:2.35,0.13){bound};
+\end{axis}
+\end{tikzpicture}
+\caption{Left and middle: each strip keeps its area, since the height loses the factor $2x$ and the width gains it. Right: no such trick exists, so cut at $b$.}\label{fig:m42strips}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{8\baselineskip}}
+\mbneed{14\baselineskip}
+\section{Two rules read backward}
+
+\keyidea{The chain rule backward: call an inner function $u$ if its derivative is there as a factor. The product rule backward: move a derivative from one factor to the other.}
+
+\begin{theorem}{Substitution and parts}\label{thm:m42sub}\index{substitution (integral)}\index{integration by parts}
+Let $g$, $u$ and $v$ have continuous derivatives on an interval that contains $a$ and $b$. Let $f$ be continuous on an interval that contains all values $g(x)$, and let $F'=f$. Then
+\[\int f(g(x))\,g'(x)\,dx=F(g(x))+C,\qquad\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du,\]
+\[\int u\,v'\,dx=u\,v-\int u'\,v\,dx,\qquad\int_a^bu\,v'\,dx=\bigl[u\,v\bigr]_a^b-\int_a^bu'\,v\,dx.\]
+\end{theorem}
+\begin{proof}[Proof]
+By the chain rule $F(g(x))$ has the derivative $f(g(x))\,g'(x)$, so both sides of the second formula are $F(g(b))-F(g(a))$. For the last two integrate $(uv)'=u'v+uv'$.
+\end{proof}
+
+\textbf{Substitution.} Write $u=g(x)$ and $du=g'(x)\,dx$ and replace both. Look for $u$ under a root, in an exponent, in a denominator or inside a sine. A definite integral gets \emph{new limits}.
+
+\textbf{A storm basin.} After a cloudburst, water runs into a basin at the rate $\frac{600\,t}{t^2+9}$ liters per minute, $t$ in minutes. How much arrives in the first 12 minutes? Take $u=t^2+9$. Then $du=2t\,dt$, so $600\,t\,dt=300\,du$. As $t$ goes from 0 to 12, $u$ goes from 9 to 153:
+\[\int_0^{12}\frac{600\,t}{t^2+9}\,dt=300\int_9^{153}\frac{du}u=300\ln\frac{153}9=300\ln17\approx850\text{ liters}.\]
+
+If an $x$ is left over, express it by $u$: with $u=x+1$, $\int x\sqrt{x+1}\,dx=\int(u-1)\sqrt u\,du$. Learn these patterns by heart, for $F'=f$, $a>0$, $k\ne0$, on any interval where they make sense:
+\begin{align*}
+\int f(kx+c)\,dx&=\frac1k\,F(kx+c)+C, & \int\frac{g'(x)}{g(x)}\,dx&=\ln|g(x)|+C,\\
+\int\frac{dx}{x^2+a^2}&=\frac1a\arctan\frac xa+C, & \int\frac{dx}{\sqrt{a^2-x^2}}&=\arcsin\frac xa+C.
+\end{align*}
+For example $\int\tan x\,dx=-\int\frac{-\sin x}{\cos x}\,dx=-\ln|\cos x|+C$. And $u=-x$ turns $\int_{-a}^0f(x)\,dx$ into $\int_0^af(-u)\,du$. So $\int_{-a}^af(x)\,dx$ is 0 for an odd continuous $f$, and $2\int_0^af(x)\,dx$ for an even one.
+
+\textbf{Parts.} Next to $e^{kx}$, $\sin kx$ or $\cos kx$ take a power of $x$ as $u$. A logarithm or an arctangent becomes $u$, if need be with $v'=1$: $\int\ln x\,dx=x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x+C$.
+
+\begin{example}{How much of a drug does the body see?}\label{ex:m42drug}
+After a tablet the concentration in the blood is $6\,t\,e^{-t/2}$ mg per liter after $t$ hours. Find the area under this curve, the exposure, for the first 8 hours and in the long run.
+
+\solution
+Take $u=6t$ and $v'=e^{-t/2}$, so $u'=6$ and $v=-2e^{-t/2}$:
+\[\int6t\,e^{-t/2}dt=-12t\,e^{-t/2}+12\int e^{-t/2}dt=-(12t+24)\,e^{-t/2}+C.\]
+From 0 to 8 this gives $24-120\,e^{-4}\approx21.8$ mg$\cdot$h per liter. For a later end $T$ it is $24-(12T+24)\,e^{-T/2}$, which tends to 24. So 91\% of the exposure falls into the first 8 hours.
+\end{example}
+
+The factor $x^2$ needs two rounds: $\int x^2e^x\,dx=x^2e^x-2\int xe^x\,dx=(x^2-2x+2)\,e^x+C$. Sometimes the integral you want comes back. With $v'=e^x$ both times, $\int e^x\cos x\,dx=e^x\cos x+e^x\sin x-\int e^x\cos x\,dx$, so it is $\frac12e^x(\cos x+\sin x)+C$. The same trick lowers a power of the sine by 2:
+
+\begin{theorem}{Reduction formula}\label{thm:m42red}
+For whole numbers $n\ge2$, $\ \displaystyle\int\sin^nx\,dx=-\frac{\sin^{n-1}x\,\cos x}n+\frac{n-1}n\int\sin^{n-2}x\,dx$.
+\end{theorem}
+\begin{proof}[Proof]
+Let $I_n=\int\sin^nx\,dx$, $u=\sin^{n-1}x$ and $v'=\sin x$. Then $I_n=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2x\,dx$. With $\cos^2x=1-\sin^2x$ the last integral is $I_{n-2}-I_n$. Solve for $I_n$.
+\end{proof}
+
+From 0 to $\frac\pi2$ the first term vanishes, so $\int_0^{\pi/2}\sin^nx\,dx=\frac{n-1}n\int_0^{\pi/2}\sin^{n-2}x\,dx$ for $n\ge2$.
+
+\quickq{Calculate $\int_0^{\sqrt\pi}x\sin(x^2)\,dx$ and find $\int x\cos3x\,dx$.}
+
+\section{Sines, cosines and square roots}
+
+\keyidea{Identities make powers of sine and cosine easy. A root like $\sqrt{a^2-x^2}$ disappears if you put $x=a\sin t$, because $1-\sin^2t$ is a square.}
+
+\textbf{Powers.} For $\int\sin^mx\cos^nx\,dx$ with whole numbers $m,n\ge0$: if one power is odd, split off one factor of it for $du$ and let $u$ be the other function. For example, with $u=\sin x$, $\int\sin^2x\cos^3x\,dx=\int\sin^2x\,(1-\sin^2x)\cos x\,dx=\int(u^2-u^4)\,du=\frac13\sin^3x-\frac15\sin^5x+C$. If both powers are even, use $\sin^2x=\frac12(1-\cos2x)$ and $\cos^2x=\frac12(1+\cos2x)$. So $\int_0^\pi\sin^2x\,dx=\frac12\int_0^\pi(1-\cos2x)\,dx=\frac\pi2$.
+
+\begin{method}{Quadratic roots}\label{met:m42trig}\index{trigonometric substitution}
+Complete the square if there is a middle term. Then, for $a>0$, take the line that fits.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+$\sqrt{a^2-x^2}$ & $x=a\sin t,\ dx=a\cos t\,dt$ & $-\frac\pi2\le t\le\frac\pi2$ & root $=a\cos t$\\[2pt]
+$\sqrt{a^2+x^2}$ & $x=a\tan t,\ dx=a\sec^2t\,dt$ & $-\frac\pi2<t<\frac\pi2$ & root $=a\sec t$\\[2pt]
+$\sqrt{x^2-a^2}$, $x\ge a$ & $x=a\sec t,\ dx=a\sec t\tan t\,dt$ & $0\le t<\frac\pi2$ & root $=a\tan t$
+\end{tabular}
+\end{center}
+\end{method}
+
+For the first line,
+\begin{equation}\label{eq:m42circle}
+\int\sqrt{a^2-x^2}\,dx=\int a^2\cos^2t\,dt=\frac{a^2}2(t+\sin t\cos t)+C=\frac{a^2}2\arcsin\frac xa+\frac x2\sqrt{a^2-x^2}+C.
+\end{equation}
+
+(Here $\cos^2t=\frac12(1+\cos2t)$ and $\frac12\sin2t=\sin t\cos t$.) The way back to $x$ is a right triangle with the angle $t$, the hypotenuse $a$ and the opposite leg $x$. Its third side is $\sqrt{a^2-x^2}=a\cos t$. For a definite integral change the limits instead: $\int_0^1\sqrt{1-x^2}\,dx=\int_0^{\pi/2}\cos^2t\,dt=\frac\pi4$, a quarter of the unit disk.
+
+The other two lines need $\int\sec t\,dt=\ln|\sec t+\tan t|+C$, which has the form $\frac{g'}g$ after you multiply top and bottom by $\sec t+\tan t$. With $x=a\tan t$ it gives $\int\frac{dx}{\sqrt{x^2+a^2}}=\int\sec t\,dt=\ln\bigl(x+\sqrt{x^2+a^2}\bigr)+C$, where $-\ln a$ has gone into $C$. But try a plain substitution first, as $u=x^2+9$ in $\int x\sqrt{x^2+9}\,dx$.
+
+\textbf{A dipstick.} An oil tank is a cylinder of radius 1~m and length 4~m that lies on its side. The oil is 0.5~m deep. How much is there? Measure $x$ downward from the center of the round end. There the tank is $2\sqrt{1-x^2}$ wide, and the oil reaches from $x=0.5$ to $x=1$. By formula~(\ref{eq:m42circle}) its area is $\bigl[\arcsin x+x\sqrt{1-x^2}\bigr]_{0.5}^1=\frac\pi2-\frac\pi6-\frac{\sqrt3}4\approx0.614$~m$^2$. Times 4~m this is 2.46~m$^3$. At a quarter of the height the tank is only 19.6\% full.
+
+\quickq{Which substitution removes the root in $\int\sqrt{5+4x-x^2}\,dx$?}
+
+\section{Fractions, and functions without a formula}
+
+\keyidea{Every fraction of polynomials splits into pieces that you can integrate. For $e^{-x^2}$ and many others it is proved that no formula exists.}
+
+Divide first if the degree on top is too high, then split (Volume~M1). For example, $\int\frac{5x-4}{(x-2)(x+1)}\,dx=\int\bigl(\frac2{x-2}+\frac3{x+1}\bigr)dx=2\ln|x-2|+3\ln|x+1|+C$. For a quadratic without real roots split off the derivative of the bottom: $2x+5=(2x+2)+3$, so $\int\frac{2x+5}{(x+1)^2+9}\,dx=\ln(x^2+2x+10)+\arctan\frac{x+1}3+C$. The splitting always works (Volume~M18, Chapter~2), and these integrals settle every case:
+
+\begin{theorem}{Integrals of partial fractions}\label{thm:m42pf}\index{partial fractions!integration}
+Let $k\ge1$ be a whole number and $a>0$. On intervals where the functions are defined, and up to a constant,
+\begin{gather*}
+\int\frac{dx}{x-r}=\ln|x-r|,\qquad\int\frac{dx}{(x-r)^{k+1}}=-\frac1{k\,(x-r)^k},\qquad\int\frac{dx}{x^2+a^2}=\frac1a\arctan\frac xa,\\
+\int\frac{dx}{(x^2+a^2)^{k+1}}=\frac1{2ka^2}\left(\frac x{(x^2+a^2)^k}+(2k-1)\int\frac{dx}{(x^2+a^2)^k}\right).
+\end{gather*}
+With $u=x^2+a^2$ for an $x$ on top and a shift that completes the square, every rational function has an antiderivative made of rational functions, logarithms and arctangents.
+\end{theorem}
+\begin{proof}[Proof]
+Only the last formula is new. Differentiate $\frac x{(x^2+a^2)^k}$ and use $x^2=(x^2+a^2)-a^2$. The result is $\frac{1-2k}{(x^2+a^2)^k}+\frac{2ka^2}{(x^2+a^2)^{k+1}}$. Integrate this and solve for the last term.
+\end{proof}
+
+\textbf{Yeast in a jar.} A jar can feed at most 10~g of yeast. Its mass $y$ (in g, $t$ in hours) follows $\frac{dy}{dt}=0.8\,y\left(1-\frac y{10}\right)$. How long does it take from 0.5~g to 5~g, and from 5~g to 9.5~g? Since $y$ increases, $t$ is a function of $y$ with the derivative $\frac{dt}{dy}=\frac{10}{0.8\,y(10-y)}$, and
+\[t=1.25\int\frac{10\,dy}{y(10-y)}=1.25\int\left(\frac1y+\frac1{10-y}\right)dy=1.25\,\ln\frac y{10-y}+C\qquad(0<y<10).\]
+The logarithm is $-\ln19$ at $0.5$, 0 at 5 and $\ln19$ at $9.5$. Both times are $1.25\ln19\approx3.7$ hours.
+
+\textbf{No formula.} A function is \term[elementary function]{elementary} if you can build it in finitely many steps from $x$ and constants with the four operations, roots, $e^x$, $\ln$, the trigonometric functions and their inverses. In the 1830s Joseph Liouville showed how to prove that $e^{-x^2}$, $\frac{\sin x}x$, $\frac1{\ln x}$, $\frac{e^x}x$, $\sin(x^2)$ and $\sqrt{1+x^3}$ have no elementary \emph{antiderivative} (beyond this book, but see Problem~24). Each still has one, its area function. Its values come from a series (Chapter~4) or from Section~2.6.
+
+\quickq{Find $\int\frac{dx}{x^2-4}$.}
+
+\section{Integrals without end}
+
+\keyidea{Stop early, integrate up to there, and let the stopping point move. Under $\frac1{x^p}$ the area from 1 to $\infty$ is finite exactly for $p>1$, the area from 0 to 1 exactly for $p<1$.}
+
+\textbf{A horn.} Rotate the curve $y=\frac1x$, $x\ge1$, about the $x$-axis.\index{Gabriel's horn} The cross section at $x$ is a disk of the area $\frac\pi{x^2}$. Up to $x=b$ the disks add up to the volume $\int_1^b\frac\pi{x^2}\,dx=\pi\bigl(1-\frac1b\bigr)$ (Chapter~3), so the whole horn holds $\pi$. The circles on its skin have the length $\frac{2\pi}x$, and $\int_1^b\frac{2\pi}x\,dx=2\pi\ln b$ has no bound. The skin slopes, so its area is even larger. The volume is finite, the surface infinite.
+
+\begin{definition}{Improper integral}\label{def:m42imp}
+\begin{parts}
+\item If $f$ is continuous on $[a,\infty)$, then $\int_a^\infty f\,dx=\lim\limits_{b\to\infty}\int_a^bf\,dx$.
+\item If $f$ is continuous on $(a,b]$ but not bounded near $a$, then $\int_a^bf\,dx=\lim\limits_{c\to a^+}\int_c^bf\,dx$.
+\end{parts}
+If the limit is a number, the \term{improper integral} \term[convergence!of an improper integral]{converges}, otherwise it \term[divergence!of an improper integral]{diverges}. The end $-\infty$ and a bad point at $b$ are treated in the same way. With several bad ends cut the interval in between. \emph{Every} piece must converge.
+\end{definition}
+
+\begin{theorem}{Powers}\label{thm:m42powers}
+$\displaystyle\int_1^\infty\frac{dx}{x^p}=\frac1{p-1}$ for $p>1$ and $\displaystyle\int_0^1\frac{dx}{x^p}=\frac1{1-p}$ for $p<1$. Both diverge for all other $p$.
+\end{theorem}
+\begin{proof}[Proof]
+For $p\ne1$ the integrals from 1 to $b$ and from $c$ to 1 are $\frac{b^{1-p}-1}{1-p}$ and $\frac{1-c^{1-p}}{1-p}$. For $p>1$ the first power tends to 0 and the second to $\infty$, for $p<1$ it is the other way round. For $p=1$ they are $\ln b\to\infty$ and $-\ln c\to\infty$.
+\end{proof}
+
+So $f(x)\to0$ isn't enough for a finite area. Often used are $\int_0^\infty e^{-kx}\,dx=\frac1k$ for $k>0$ and $\int_{-\infty}^\infty\frac{dx}{1+x^2}=\frac\pi2+\frac\pi2=\pi$.
+
+\textbf{A falling stone.} After $y$ meters its speed is $\sqrt{2gy}$, so the next $dy$ meters take $\frac{dy}{\sqrt{2gy}}$ seconds. This has no bound at $y=0$, but $\frac12<1$, and 20~m take $\int_0^{20}\frac{dy}{\sqrt{2gy}}=\sqrt{\frac{2\cdot20}g}\approx2.02$~s.
+
+\textbf{Two traps.} A bad point \emph{inside} the interval is easy to miss: $\int_{-1}^1\frac{dx}{x^2}$ from Section~1.5 diverges, since the area on each side of 0 is infinite. And $\int_{-\infty}^\infty\frac{x\,dx}{1+x^2}$ isn't 0 ``because the function is odd'', since each half diverges.
+
+\quickq{Find $\int_2^\infty\frac{dx}{x^3}$ and $\int_0^1\ln x\,dx$. (You need $c\ln c\to0$ for $c\to0^+$.)}
+
+\section{Comparison and the gamma function}
+
+\keyidea{A nonnegative function below one with a finite area has a finite area too. So you can prove convergence, and bound a tail, without an antiderivative.}
+
+\textbf{The tail of the bell curve.} For $x\ge b>0$ we have $x^2\ge bx$, so
+\begin{equation}\label{eq:m42tail}
+\int_b^\infty e^{-x^2}\,dx\le\int_b^\infty e^{-bx}\,dx=\frac{e^{-b^2}}b.
+\end{equation}
+Beyond 3 there is at most $\frac13e^{-9}<4.2\cdot10^{-5}$. The exact area under the whole curve is $\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt\pi$, by an integral in the plane (Volume~M6, Chapter~3). That the left side of~(\ref{eq:m42tail}) exists at all is part of the general rule:
+
+\begin{theorem}{Comparison test}\label{thm:m42comp}\index{comparison test!for integrals}
+Let $0\le f(x)\le g(x)$ be continuous on $[a,\infty)$. If $\int_a^\infty g(x)\,dx$ converges, so does $\int_a^\infty f(x)\,dx$, and it isn't larger. So if $\int_a^\infty f(x)\,dx$ diverges, $\int_a^\infty g(x)\,dx$ does too. The same holds at a bad point.
+\end{theorem}
+\begin{proof}[Proof]
+$F(b)=\int_a^bf(x)\,dx$ never falls as $b$ grows, and it never passes $\int_a^\infty g(x)\,dx$. So its values have a least upper bound $L$. For every $\varepsilon>0$ some $F(b_0)$ is above $L-\varepsilon$, and then $L-\varepsilon<F(b)\le L$ for all $b\ge b_0$. So $F(b)\to L$.
+\end{proof}
+
+Often only the size far out matters. If $f,g>0$ and $\frac{f(x)}{g(x)}\to L$ with $0<L<\infty$, then $\frac L2g\le f\le2Lg$ from some point on, so both integrals converge or both diverge. This is the \term[limit comparison test!for integrals]{limit comparison test}: $\int_1^\infty\frac{dx}{\sqrt{x^3+x}}$ converges like that of $x^{-3/2}$. If $f$ changes its sign, test $|f|$. If $\int_a^\infty|f|\,dx$ converges, so does $\int_a^\infty f\,dx$, because $0\le f+|f|\le2|f|$. This is \term[absolute convergence!of integrals]{absolute convergence}.
+
+\begin{theorem}{The gamma function}\label{thm:m42gamma}\index{gamma function}
+$\Gamma(s)=\displaystyle\int_0^\infty x^{s-1}e^{-x}\,dx$ converges for every $s>0$. It satisfies $\Gamma(s+1)=s\,\Gamma(s)$, and $\Gamma(n+1)=n!$ for $n=0,1,2,\ldots$
+\end{theorem}
+\begin{proof}[Proof]
+Far out, $x^{s-1}e^{-x/2}\to0$, so in the end $x^{s-1}e^{-x}\le e^{-x/2}$. Near 0, $x^{s-1}e^{-x}\le\frac1{x^{1-s}}$ with $1-s<1$. So both ends converge. By parts, $\int_c^bx^se^{-x}\,dx=\bigl[-x^se^{-x}\bigr]_c^b+s\int_c^bx^{s-1}e^{-x}\,dx$, and the bracket tends to 0. So $\Gamma(s+1)=s\,\Gamma(s)$. From $\Gamma(1)=1$ follows $\Gamma(n+1)=n!$ by induction.
+\end{proof}
+
+With $x=u^2$ you get $\Gamma\left(\frac12\right)=2\int_0^\infty e^{-u^2}\,du=\sqrt\pi$, and $u=kx$ gives $\int_0^\infty x^{s-1}e^{-kx}\,dx=\frac{\Gamma(s)}{k^s}$ for $k>0$. The whole exposure of Example~\ref{ex:m42drug} is $6\cdot\frac{\Gamma(2)}{0.5^2}=24$, in one step.
+
+\quickq{Does $\int_1^\infty\frac{2+\sin x}x\,dx$ converge? Find $\int_0^\infty x^3e^{-2x}\,dx$.}
+
+\section{Trapezoids and parabolas}
+
+\keyidea{Replace the curve by straight pieces or by pieces of parabolas. Twice as many pieces divide the error bound by 4 or by 16, so you can choose their number before you start.}
+
+Cut $[a,b]$ into $n$ \term[panel (numerical integration)]{panels} of the width $h=\frac{b-a}n$, and let $f_i=f(a+ih)$. A trapezoid over one panel has the area $h\,\frac{f_{i-1}+f_i}2$. A parabola needs three points, so take two panels at a time. Its area over them is $\frac h3(f_0+4f_1+f_2)$. To see this, put the middle at 0 and write $q(x)=Ax^3+Bx^2+Cx+D$. The odd powers cancel in the integral $\int_{-h}^hq\,dx=\frac23Bh^3+2Dh$ and in $q(-h)+q(h)=2Bh^2+2D$, and $\frac h3\bigl(2Bh^2+2D+4D\bigr)$ is the same. So the rule for parabolas is even exact for cubics.
+
+\begin{theorem}{Two rules and their errors}\label{thm:m42rules}\index{error bound!of the trapezoid rule}\index{error bound!of Simpson's rule}
+Let $I=\int_a^bf(x)\,dx$. The \term{trapezoid rule} and, for even $n$, \term[Simpson's rule]{Simpson's rule} are
+\[T_n=h\Bigl(\tfrac12f_0+f_1+\dots+f_{n-1}+\tfrac12f_n\Bigr),\quad S_n=\frac h3\bigl(f_0+4f_1+2f_2+4f_3+\dots+4f_{n-1}+f_n\bigr).\]
+If $f''$ is continuous with $|f''|\le M_2$ on $[a,b]$, and if $f''''$ is continuous with $|f''''|\le M_4$, then
+\[|T_n-I|\le\frac{(b-a)M_2}{12}\,h^2,\qquad|S_n-I|\le\frac{(b-a)M_4}{180}\,h^4.\]
+\end{theorem}
+\begin{proof}[Proof]
+\emph{Trapezoid.} On a panel $[u,w]$ let $k(x)=\frac12(x-u)(w-x)$. Then $k(u)=k(w)=0$, $k'(u)=\frac h2$, $k'(w)=-\frac h2$ and $k''=-1$. Integrate by parts twice:
+\[\int_u^wk\,f''\,dx=-\int_u^wk'f'\,dx=-\bigl[k'f\bigr]_u^w-\int_u^wf\,dx=h\,\frac{f(u)+f(w)}2-\int_u^wf\,dx.\]
+This is the error of the panel. Since $k\ge0$ and $\int_u^wk\,dx=\frac{h^3}{12}$, its size is at most $\frac{M_2h^3}{12}$. Add $n$ panels, $nh=b-a$.
+
+\emph{Simpson.} Put the middle of a pair of panels at 0. For $0\le t\le h$ let $E(t)=\int_{-t}^tf(x)\,dx-\frac t3\bigl(f(-t)+4f(0)+f(t)\bigr)$, so that $E(h)$ is the error of the pair. Differentiate three times. First $E'(t)=\frac23\bigl(f(-t)-2f(0)+f(t)\bigr)-\frac t3\bigl(f'(t)-f'(-t)\bigr)$. After two more steps $E(0)=E'(0)=E''(0)=0$ and $E'''(t)=-\frac t3\bigl(f'''(t)-f'''(-t)\bigr)$. By the mean value theorem $|E'''(t)|\le\frac t3\cdot2tM_4$. Integrate from 0 three times: $|E(t)|\le\frac1{90}M_4t^5$. There are $\frac n2$ pairs, and $\frac n2\cdot\frac{M_4h^5}{90}=\frac{(b-a)M_4}{180}h^4$.
+\end{proof}
+
+\begin{example}{The bell curve, with a promise}\label{ex:m42panels}
+Find $\int_0^1e^{-x^2}\,dx$ with 4 panels. How many panels guarantee an error of at most $10^{-6}$?
+
+\solution
+The values at $0,\frac14,\frac12,\frac34,1$ are 1, 0.939413, 0.778801, 0.569783, 0.367879. They give $T_4\approx0.74298$ and $S_4=\frac1{12}(1+4\cdot0.939413+2\cdot0.778801+4\cdot0.569783+0.367879)\approx0.74686$. The true value is 0.746824, so with the same five numbers Simpson's rule is 120 times closer.
+
+$f''=(4x^2-2)e^{-x^2}$ and $f''''=(16x^4-48x^2+12)e^{-x^2}$ have the greatest sizes $M_2=2$ and $M_4=12$, at 0 (see a plot). So $\frac2{12n^2}\le10^{-6}$ takes 409 panels, and $\frac{12}{180n^4}\le10^{-6}$ takes 18.
+\end{example}
+
+Without $M_4$ you can still \emph{estimate}. If halving $h$ divides the error by about 16, then $S_{n/2}-I\approx16(S_n-I)$, and so $S_n-I\approx\frac1{15}(S_{n/2}-S_n)$. That isn't a proof, and it fails if $f$ isn't smooth. $\sqrt x$ has no bounded derivative at 0, and there both rules only reach an error of about $h^{3/2}$. The cure is a substitution: with $x=u^2$, $\int_0^1\sqrt x\,dx=\int_0^12u^2\,du$, and Simpson's rule is exact.
+
+\quickq{Estimate $\ln3=\int_1^3\frac{dx}x$ with $S_2$. How far off are you?}
+
+\lab{A number with a proof}{\cmd{nargin}}
+
+The script prints, for each $n$, the errors $T_n-I$ and $S_n-I$ for $e^{-x^2}$, then for $\sqrt x$, on $[0,1]$. Then it finds the area of the bell up to 3. The function \cmd{simpson} stands below, and \cmd{@sqrt} is short for \cmd{@(x) sqrt(x)}.
+
+\labcode{labs/ch02_rules.m}
+\mbneed{5\baselineskip}
+\labout{labs/out/ch02_rules.txt}
+
+For $e^{-x^2}$ the errors fall by 4 and by 16, as the theorem says, for $\sqrt x$ only by about 2.8.
+
+\begin{keepbox}{An integral with its error}
+The function returns Simpson's value, the estimate and, if you give it $M_4$, the proved bound. (\cmd{nargin} counts the inputs.)
+\labcode{labs/simpson.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Find $\int x^2\cos x\,dx$ and test your answer: compare its centered differences with $x^2\cos x$ at 100 points. Then draw the errors of both rules for $n=4,8,\ldots,128$ on log-log axes. Which slopes do you see? (b)~With the tail, how good is 0.886207 for $\int_0^\infty e^{-x^2}\,dx$? Choose $b$ and $n$ for a proved error below $10^{-6}$. (c)~Integrate $\sin^2(8\pi x)$ over $[0,1]$ with $n=8$ and $n=12$. The exact value is $\frac12$. What do you learn about \cmd{est}? (d)~Give the program $\int_0^1\sin\sqrt x\,dx$ directly and after $x=u^2$, with $n=16$. Compare the estimates.
+
+\projectstep{\cmd{simpson} is the integral key of your calculator, and \cmd{bound} its error.}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{63mm}L{89mm}@{}}
+\toprule
+What you see & What to try\\\midrule
+an inner function times its derivative & substitute, $\int f(g(x))\,g'(x)\,dx=\int f(u)\,du$, new limits\\
+$x^ne^{kx}$, $\ x^n\sin kx$, $\ \ln x$, $\ \arctan x$ & parts, $\int uv'\,dx=uv-\int u'v\,dx$\\
+$\sin^mx\cos^nx$, $\ \sqrt{a^2\pm x^2}$, $\ \sqrt{x^2-a^2}$ & identities, or an angle for the root\\
+a fraction of polynomials & divide, factor, split\\
+an infinite tail or a bad point & a limit; compare with $x^{-p}$, $p>1$ far out, $p<1$ at 0\\
+$x^{s-1}e^{-kx}$ on $(0,\infty)$ & $\Gamma(s)/k^s$, with $\Gamma(n+1)=n!$ and $\Gamma(\frac12)=\sqrt\pi$\\
+no formula & $T_n$, error $\le\frac{(b-a)M_2}{12}h^2$, or $S_n$, error $\le\frac{(b-a)M_4}{180}h^4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Find by substitution: \begin{mbrow}[itemjoin={\hspace{3mm plus 3mm}}]\item $\int(4x-3)^7\,dx$\item $\int\frac{x^2}{x^3+5}\,dx$\item $\int\frac{dx}{x\,(\ln x)^2}$\item $\int_0^4\frac{dx}{\sqrt{2x+1}}$\item $\int_0^{\pi/2}\frac{\sin x}{1+\cos^2x}\,dx$\end{mbrow}
+\end{problem}
+\begin{problem}
+Integrate by parts: \begin{mbrow}[itemjoin={\hspace{3mm plus 3mm}}]\item $\int x\,e^{3x}\,dx$\item $\int x^3\ln x\,dx$\item $\int_0^\pi x\sin x\,dx$\item $\int\arctan x\,dx$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find \begin{mbrow}[itemjoin={\hspace{3mm plus 3mm}}]\item $\int\cos^3x\,dx$\item $\int_0^\pi\sin^4x\,dx$\item $\int\frac{x+1}{\sqrt{4-x^2}}\,dx$\item $\int_{-1}^1(x^5+3)\sqrt{1-x^2}\,dx$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find by partial fractions: \begin{mbrow}[itemjoin={\hspace{3mm plus 3mm}}]\item $\int\frac{x+5}{x^2+x-2}\,dx$\item $\int\frac{x^2}{x+1}\,dx$\item $\int\frac{x+3}{(x+1)^2}\,dx$\item $\int\frac{dx}{x(x^2+1)}$\item $\int\frac{dx}{(x^2+1)^2}$\end{mbrow}
+\end{problem}
+\begin{problem}
+Calculate, or show that it diverges: \begin{mbrow}[itemjoin={\hspace{3mm plus 3mm}}]\item $\int_4^\infty\frac{dx}{\sqrt x}$\item $\int_{-\infty}^0\frac{dx}{(x-2)^2}$\item $\int_0^2\frac{dx}{\sqrt{2-x}}$\item $\int_{-1}^8\frac{dx}{\sqrt[3]x}$\item $\int_0^3\frac{dx}{x-1}$\end{mbrow}
+\end{problem}
+\begin{problem}
+Which integrals converge? Name the function that you compare with. \begin{mbrow}[itemjoin={\hspace{3mm plus 3mm}}]\item $\int_1^\infty\frac{x+1}{\sqrt{x^4+x}}\,dx$\item $\int_0^1\frac{e^x}x\,dx$\item $\int_0^1\frac{dx}{\sqrt{x+x^2}}$\item $\int_1^\infty\frac{\sin x}{x^2}\,dx$.\end{mbrow} Find \begin{mbrow}[start=5,itemjoin={\hspace{3mm plus 3mm}}]\item $\Gamma\left(\frac52\right)$ \item $\int_0^\infty x^2e^{-3x}\,dx$\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\space]\item If a continuous function has no elementary antiderivative, its integral over $[0,1]$ doesn't exist.\item If $f$ is continuous on $[1,\infty)$ and $f(x)\to0$, then $\int_1^\infty f(x)\,dx$ converges.\item For some $p$ the integral $\int_0^\infty\frac{dx}{x^p}$ converges.\item $S_2$ gives the exact value of $\int_0^4(x^3-x)\,dx$.\item If $f''\ge0$, the trapezoid rule never gives too little.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+Calculate $T_4$ and $S_4$ for $\int_0^2\frac{dx}{1+x^2}$ to four decimals, and their errors. Then find how many panels guarantee an error of at most $10^{-6}$ for $\int_0^2e^{-x}\,dx$ with each of the two rules.
+\end{problem}
+\begin{problem}
+A Mercator map draws the circle of latitude $\varphi$ as long as the equator, so $\sec\varphi$ times too long. To keep small shapes, it stretches steps to the north by the same factor. (a)~Show that the latitude $\varphi$ is drawn at the height $R\ln(\sec\varphi+\tan\varphi)$ above the equator, with the Earth's radius $R$ on the scale of the map. (b)~The equator is 40~cm long. At which heights are $30\dg$, $60\dg$ and $80\dg$ drawn? (c)~Why is the North Pole on no such map?
+\end{problem}
+\begin{problem}
+Two substances react, one molecule with one molecule. At the beginning there are 4 units of the first and 1 unit of the second. After $t$ minutes $x$ units of each are used up, and $\frac{dx}{dt}=0.05\,(4-x)(1-x)$. When are 50\%, 90\% and 99\% of the second substance used up? Which improper integral is the time until all of it is gone, and what follows?
+\end{problem}
+\begin{problem}
+A straight wire from $-L$ to $L$ on the $x$-axis carries a current. Its magnetic field at the distance $a$ from the middle is proportional to $\int_{-L}^L\frac{a\,dx}{(x^2+a^2)^{3/2}}$. (a)~Calculate the integral. (b)~What is it for an infinitely long wire? (c)~How long must the wire be, compared with $a$, for 99\% of this value?
+\end{problem}
+\begin{problem}
+Use parts with $v'=1$, and $x^2=(x^2+1)-1$, to show that
+\[\int\sqrt{1+x^2}\,dx=\tfrac12\Bigl(x\sqrt{1+x^2}+\ln\bigl(x+\sqrt{1+x^2}\bigr)\Bigr)+C.\]
+Chapter~3 needs this for the length of a parabola. Compare $\int_0^2\sqrt{1+x^2}\,dx$ with $S_4$.
+\end{problem}
+\begin{problem}
+(a)~At the distance $r$ from the center of Mars a body of mass $m$ has the weight $mg\frac{R^2}{r^2}$, with $R=3{,}390$~km and $g=3.73$~m/s$^2$ at the surface. How much work does it take to move 1~kg from the surface out to infinity? With which starting speed $v$, without engine and air, does a body never fall back? (Its energy $\frac12mv^2$ must pay for this work.) (b)~How far out has 90\% of the work been done?
+\end{problem}
+\begin{problem}
+A radioactive atom that is there at the time 0 decays between $t$ and $t+dt$ with the probability $\lambda e^{-\lambda t}\,dt$. (a)~Show that the total probability is 1. (b)~The mean lifetime is $\int_0^\infty t\,\lambda e^{-\lambda t}\,dt$. Find it. (c)~Carbon-14 has a half-life of 5,730 years. What is its mean lifetime, and why is it longer?
+\end{problem}
+\begin{problem}
+Let $K=\int_0^1\frac{e^{-x}}{\sqrt x}\,dx$. (a)~Why does $K$ converge, and why can't you use $S_n$ directly? (b)~Substitute $x=u^2$ and use Example~\ref{ex:m42panels} to calculate $K$. (c)~Which gamma value is $\int_0^\infty\frac{e^{-x}}{\sqrt x}\,dx$, and what fraction of it is $K$?
+\end{problem}
+\begin{problem}
+A program prints $S_4$, $S_8$, $S_{16}$. For $A=\int_0^2e^{\sin x}\,dx$ it gives 4.238107, 4.236614, 4.236536, for $B=\int_0^1\sqrt[3]x\,dx$ it gives 0.728457, 0.741448, 0.746606. (a)~Find the ratio of the two differences for $A$ and for $B$. (b)~Estimate the errors of the last values with the factor $\frac1{15}$. For $B$ you know the true value. What went wrong? (c)~Repair $B$ with a substitution.
+\end{problem}
+\begin{problem}
+(Computer.) The total heat that a hot body radiates contains the number $\int_0^\infty\frac{x^3}{e^x-1}\,dx$. (a)~Which value must the integrand get at $x=0$? (b)~Show that $e^x-1\ge\frac12e^x$ for $x\ge1$, and that the part beyond 30 is less than $10^{-8}$. (c)~Calculate the integral with an estimated error below $10^{-6}$. The exact value is $\frac{\pi^4}{15}$.
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Let $J_n=\int_0^1x^ne^{-x}\,dx$. (a)~Show that $J_n=n\,J_{n-1}-\frac1e$ and $0<J_n<\frac1{n+1}$. (b)~Start with $J_0=1-\frac1e$ and use the rule in a loop up to $n=20$. From where on are the results certainly wrong? Explain what happens to an error of $10^{-16}$ in $J_0$. (c)~Now start with the wrong value $J_{30}=0$ and go backward, $J_{n-1}=\frac1n\bigl(J_n+\frac1e\bigr)$, down to $J_{20}$. Compare with \cmd{integral}, and explain.
+\end{problem}
+\begin{problem}
+Find the mistake in each line, and say what is true. \begin{mbrow}[itemjoin=\space]\item $\int_0^3\frac x{\sqrt{x^2+16}}\,dx=\frac12\int_0^3\frac{du}{\sqrt u}=\sqrt3$.\item Parts with $u=\frac1x$, $v'=1$: $\int\frac{dx}x=1+\int\frac{dx}x$, so $0=1$.\item $\int_0^\pi\frac{dx}{\cos^2x}=\tan\pi-\tan0=0$.\item $\int_{-1}^1x^2\,dx=0$, because $u=x^2$ gives $x^2\,dx=\frac{\sqrt u}2\,du$ and both limits are 1.\end{mbrow}
+\end{problem}
+\begin{problem}
+The horn of Section~2.4 (unit 1~cm) holds $\pi$~cm$^3$ of paint, but no amount seems enough to paint its infinite surface. (a)~Fill it. Isn't the inside painted then? Explain with the thickness of a coat of paint. (b)~A water molecule is about $3\cdot10^{-8}$~cm wide. From which $x$ on is the horn too narrow for it, and about how large is the surface up to there? (c)~Rotate $y=x^{-p}$ instead, $x\ge1$, $p>0$. For which $p$ is the volume finite and the surface infinite? (The surface is $\int2\pi y\sqrt{1+y'^2}\,dx$.)
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Let $s_n=\int_0^{\pi/2}\sin^nx\,dx$. \begin{mbrow}[itemjoin=\space]\item Why is $s_{2k+1}\le s_{2k}\le s_{2k-1}$ for $k\ge1$? Conclude that $\frac{s_{2k}}{s_{2k+1}}\to1$ as $k\to\infty$.\item Deduce \term{Wallis's product} $\frac\pi2=\frac{2\cdot2}{1\cdot3}\cdot\frac{4\cdot4}{3\cdot5}\cdot\frac{6\cdot6}{5\cdot7}\cdots$.\item Show that the product of the first $k$ fractions is smaller than $\frac\pi2$, by less than $\frac\pi{4k}$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $f(x)=\frac{\sin x}x$ for $x>0$ and $f(0)=1$. \begin{mbrow}[itemjoin=\space]\item Integrate by parts on $[1,b]$ to show that $\int_0^\infty f(x)\,dx$ converges.\item Show that $\int_{(k-1)\pi}^{k\pi}|f(x)|\,dx\ge\frac2{k\pi}$ for $k=1,2,3,\ldots$ and compare the sum of these numbers with $\int\frac{dx}x$ to see that $\int_0^\infty|f(x)|\,dx$ diverges.\item You stop the integral at $b\ge1$. Show that the error is at most $\frac2b$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How large is $n!$?) Let $d_n=\ln n!-\left(n+\frac12\right)\ln n+n$. \begin{mbrow}[itemjoin=\space]\item Show that $d_k-d_{k+1}$ is the integral of $\ln x$ from $k$ to $k+1$ minus the trapezoid with the same ends.\item Deduce from the proof of Theorem~\ref{thm:m42rules} that $0<d_k-d_{k+1}\le\frac1{12k^2}$, and that $d_n$ tends to a number $d$. So $\frac{n!}{\sqrt n\,(n/e)^n}\to e^d$.\item Problem~21 can be written as $\frac{4^k\,(k!)^2}{(2k)!\,\sqrt k}\to\sqrt\pi$. Use it to find $e^d$. The result is \term{Stirling's formula}. Test it for $n=10$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Liouville proved: if $p$ is a polynomial, $p\ne0$, and $g$ is a polynomial of degree at least 1, then $p(x)\,e^{g(x)}$ has an elementary antiderivative only if it has one of the form $q(x)\,e^{g(x)}$ with a polynomial $q$. Accept this. \begin{mbrow}[itemjoin=\space]\item Show that $q$ must satisfy $q'+g'q=p$.\item Deduce that $e^{-x^2}$ has no elementary antiderivative.\item Find all polynomials $p$ of degree at most 3 for which $p(x)\,e^{-x^2}$ has one.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The exact size of the trapezoid error.) Let $f''$ be continuous on $[a,b]$. \begin{mbrow}[itemjoin=\space]\item Use the proof of Theorem~\ref{thm:m42rules} to show that the error of one panel is exactly $\frac{h^3}{12}f''(c)$ for some $c$ in the panel.\item Conclude that $\frac{T_n-I}{h^2}\to\frac{f'(b)-f'(a)}{12}$ for $n\to\infty$.\item So $T_n-\frac{h^2}{12}\bigl(f'(b)-f'(a)\bigr)$ should be better. Test it with $T_4$ from Example~\ref{ex:m42panels}.\item What does (b) say about $\int_0^{2\pi}\sqrt{\sin^2t+0.25\cos^2t}\,dt$, the length of an ellipse? Compute $T_8$, $T_{16}$, $T_{32}$.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

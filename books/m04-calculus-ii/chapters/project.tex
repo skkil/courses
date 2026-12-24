@@ -1,0 +1,96 @@
+\chapter*{Project: A Calculator\\That Shows Its Error}
+\addcontentsline{toc}{chapter}{Project: A Calculator That Shows Its Error}
+\markboth{Project: a calculator that shows its error}{}
+
+\begingroup\renewcommand{\Needspace}[1]{\par\penalty-50}\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}
+
+\textbf{What you will make.} A small library that calculates square roots, exponentials, sines, definite integrals and roots of equations with the four operations. Every function returns \emph{two} numbers, the answer and a bound for its error. The bounds come from theorems of this volume, not from a comparison with the right answer. At the end you compare them with the true errors, in a table.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=128mm,height=74mm,xmin=-17.6,xmax=-7.6,ymin=0.3,ymax=10.7,y dir=reverse,axis lines=left,xtick={-16,-14,-12,-10,-8},xticklabels={$10^{-16}$,$10^{-14}$,$10^{-12}$,$10^{-10}$,$10^{-8}$},ytick={1,...,10},yticklabels={$\sqrt2$,$e$,$e^5$,$e^{10}$,$\sin2$,$\sin22$,$\sin1000$,$\smallint_0^1e^{-x^2}dx$,$\smallint_0^\pi\sin x\,dx$,$x^3+x=3$},ticklabel style={font=\small},xmajorgrids,major grid style={mbgrid},clip=false]
+\foreach\y/\e/\b in{1/-15.65/-15.07,2/-14.89/-13.60,3/-13.24/-10.96,4/-10.74/-8.47,5/-15.95/-14.36,6/-15.07/-13.66,7/-14.0/-12.05,8/-10.52/-9.60,9/-9.60/-9.40,10/-12.07/-11.92}{\edef\t{\noexpand\draw[mbmid,line width=1.6pt](axis cs:\e,\y)--(axis cs:\b,\y);\noexpand\fill[black](axis cs:\e,\y)circle(1.9pt);\noexpand\draw[mbblue,line width=1.6pt](axis cs:\b,\y-0.32)--(axis cs:\b,\y+0.32);}\t}
+\end{axis}
+\end{tikzpicture}
+\caption*{Ten answers of our calculator. Dots: the true errors. Bars: the bounds that it printed. No dot may pass its bar.}
+\end{figure}
+
+\textbf{Tools.} MATLAB or Octave. \textbf{Chapters used.} Volume~M3, Chapter~4 (Newton's method), and from this volume 2 (Simpson's rule) and 4 (Taylor's theorem). \textbf{Time.} About six hours: two for Steps 1 to 3, three for Steps 4 and 5, one for Step 6.
+
+\section*{Step 1: the square root, and what rounding costs}
+
+For $a>0$ the rule $y\to\frac12\bigl(y+\frac ay\bigr)$ is Newton's method for $y^2=a$. By the inequality of the means no result is smaller than $\sqrt a$. So $\frac ay\le\sqrt a$, the root lies \emph{between} $\frac ay$ and $y$, and the error is at most $y-\frac ay$. This bound needs no theorem about the speed of Newton's method.
+
+There is a second error. A computer rounds after every step, and each operation can change a number by the relative amount $\frac12$\,\cmd{eps}, where \cmd{eps} is the number $2^{-52}\approx2.2\cdot10^{-16}$ that MATLAB knows by this name. So every bound gets two parts, one for the method and one for the rounding. For the second we count the operations and round up generously. (Volume~M13, Chapter~1 does this properly.)
+\needspace{9\baselineskip}
+\labcode{project/bsqrt.m}
+
+\section*{Step 2: the exponential function}
+
+Near 0 a Taylor polynomial is excellent, far away it is poor. But $e^x=(e^{x/2})^2$. So halve $x$ until $|r|\le\frac12$, use the polynomial for $e^r$, and square the result as often as you have halved.
+
+For $|r|\le\frac12$ and degree 14 the remainder is at most $\frac{2\cdot0.5^{15}}{15!}<5\cdot10^{-17}$. Since $e^r>0.6$, the \emph{relative} error is below $10^{-16}$, and 20 \cmd{eps} are enough for the rounding. What does squaring do to a relative error $d$? The number $Y(1+d)$ becomes $Y^2(1+2d+d^2)$, so $d$ is replaced by $2d+d^2$, and one more rounding is added.
+\labcode{project/bexp.m}
+In the last line $y$ is the calculated value and $Y$ the true one. From $|y-Y|\le d\,Y$ follows $Y\le\frac y{1-d}$.
+
+\section*{Step 3: the sine}
+
+You have the program, \cmd{mysin} from the lab of Chapter~4. Let it run up to the power 19, so that the first term left out is $\frac{r^{21}}{21!}$. The rest of the bound is for the rounding, and here one source is special: $k\pi$ is calculated from a stored $\pi$ that isn't exact, so its error grows with $k$, and that means with $|x|$. Our bound is
+\begin{code}
+e = abs(term) + 4*eps*(abs(x) + 3);    % term is now r^21/21!
+\end{code}
+
+\section*{Step 4: integrals and roots}
+
+\textbf{Integrals.} \cmd{simpson} from Chapter~2 returns a proved bound if it knows $M_4\ge|f''''|$. Your function \cmd{bint(f, a, b, M4, tol)} chooses the number of panels first, so that $\frac{(b-a)^5M_4}{180\,n^4}$ is at most half of \cmd{tol}, and then calls it. (Start with $n=4$ and double.) Add $(n+8)$~\cmd{eps}$\,(b-a)\max|f|$ for the rounding. You find $M_4$ by hand, with a plot of $f''''$.
+
+\textbf{Roots.} Let $f$ change its sign on $[a,b]$ and $|f'|\ge m>0$ there. Then there is exactly one root $r$, and by the mean value theorem $f(x)=f(x)-f(r)=f'(c)(x-r)$, so
+\[|x-r|\le\frac{|f(x)|}m\qquad\text{for \emph{every} }x\text{ in }[a,b],\text{ wherever it comes from.}\]
+Write \cmd{broot(f, df, a, b, m, tol)}, where \cmd{df} is $f'$. It finds a good $x$ with Newton's method and halves the interval when a step leaves it:
+\labcode[firstline=3,lastline=18]{project/broot.m}
+The bound assumes that $f$ itself is calculated with an error of at most $10^{-14}$:
+\begin{code}
+e = (abs(f(x)) + 1e-14)/m;
+\end{code}
+
+\section*{Step 5: test it}
+
+\cmd{check\_calc.m} calculates 20 answers, at least three from each function, and prints value, bound and true error. For the true value use the commands of MATLAB, or integrals and roots that you know from theory, such as $\int_0^1\frac{dx}{1+x^2}=\frac\pi4$. A list of functions is a cell array, and \cmd{T\{k,2\}()} calls the one in row $k$. Each line is a row:
+\begin{code}
+T = {'exp(5)', @() bexp(5), exp(5)
+     'sin(2)', @() bsin(2), sin(2)};
+for k = 1:size(T, 1)
+  [y, e] = T{k,2}();  err = abs(y - T{k,3});
+  fprintf('%-10s %16.12g %9.1e %9.1e %d\n', T{k,1}, y, e, err, err <= e)
+end
+\end{code}
+Then write \cmd{check\_many.m}, which tries 2000 inputs for each of the first three functions and counts the errors that leave their bounds. We took $a$ from $10^{-12}$ to $10^{12}$ for the root, $x$ from $-30$ to 12 for $e^x$ and from $-1000$ to 1000 for the sine. Now break your library on purpose, one mistake at a time:
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item stop the loop of \cmd{bexp} at 9 in place of 14;
+\item in \cmd{bexp} replace \cmd{2*d + d\^{}2 + eps} by \cmd{d + eps}, as if squaring kept the relative error;
+\item leave out the rounding part in \cmd{bsin}.
+\end{enumerate}
+Which of the two tests notices which mistake?
+
+\textbf{Done when} all 20 errors lie inside their bounds, no bound is larger than $10^{-6}$, and none of the 6000 further errors leaves its bound.
+
+\section*{Step 6: explain it}
+
+Write one page with your table and your answers to these questions.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Adding the series of $e^x$ at $x=-20$ gives a result that is almost three times too large (Problem~18 of Chapter~4). Why does \cmd{bexp(-20)} have no trouble?
+\item Many bounds are 10 to 200 times larger than the errors. Which assumption makes them so careful? Why would you not divide them by 10?
+\item What do you get for \cmd{bsin(1e15)}? Is the answer wrong, and is the \emph{bound} wrong?
+\item Give \cmd{bint} the function $\sqrt x$ on $[0,1]$ with $M_4=24$, and $e^{-x^2}$ with $M_4=0.01$. What happens? Who is responsible for a bound?
+\item You integrate a function that is itself only known up to an error of $\delta$. What must be added to the bound?
+\end{enumerate}
+
+\section*{Going further}
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Logarithm.} Write $a=2^kc$ with $\frac23\le c\le\frac43$, and use the series of $\ln\frac{1+z}{1-z}$ (Problem~10 of Chapter~4) for $\ln c$ and for $\ln2$.
+\item \textbf{Arctangent.} For $x>1$ use $\frac\pi2-\arctan\frac1x$. For $x>0.42$ use $2\arctan\frac x{1+\sqrt{1+x^2}}$. For smaller $x$ take the series. Then the bounds hold for every input.
+\end{itemize}
+
+Our files are in the folder \cmd{project}. Look at them when your own table is done.
+\endgroup

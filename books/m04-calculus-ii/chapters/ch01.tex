@@ -1,0 +1,378 @@
+\chapter{The Integral and the Fundamental Theorem}
+
+\begin{opening}
+An aircraft knows only its speed at every moment. How far has it flown, and why can you find out without adding anything?
+\end{opening}
+
+\bigpicture
+
+Think of a takeoff. The speed rises for 30 seconds, from 0 to 72~m/s. Read it every second and multiply by one second. With the speed at the \emph{start} of each second the sum of the products is too small, with the one at the \emph{end} it is too large. Both sums use the same readings, except that one has the 0 and the other the 72. So they differ by $72\text{ m/s}\cdot1\text{ s}=72$~m. With ten readings a second the gap is 7.2~m. The one number that fits between all such sums is the distance, and it is the area under the graph of the speed. It is called the \emph{integral}.
+
+Now let the area grow. In a short time $h$ its right edge sweeps over a strip that is $h$ wide and about $v(t)$ high. So the area grows at the rate $v(t)$, and a rate of growth is a slope. To find the distance, look for a function with the derivative $v$. For $v(t)=3t-0.02t^2$ take $s(t)=\frac32t^2-\frac{0.02}3t^3$. Then $s(30)=1350-180=1170$~m, exactly, without any sum.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=0.115cm,y=0.034cm]
+\foreach\k/\n/\w in{0/6/5,1/30/1}{\begin{scope}[xshift=\k*50mm]
+\pgfmathtruncatemacro{\m}{\n-1}
+\foreach\i in{0,...,\m}{\pgfmathsetmacro{\l}{\i*\w}\pgfmathsetmacro{\r}{\l+\w}\pgfmathsetmacro{\a}{3*\l-0.02*\l*\l}\pgfmathsetmacro{\b}{3*\r-0.02*\r*\r}
+\draw[black!45,line width=0.3pt,fill=mbmid!75](\l,0)rectangle(\r,\a);\draw[black!45,line width=0.3pt,fill=mbtint](\l,\a)rectangle(\r,\b);}
+\draw[main,line width=1.1pt]plot[domain=0:30,samples=40](\x,{3*\x-0.02*\x*\x});
+\draw[-latex](0,0)--(34,0)node[anchor=west]{$t$};\draw[-latex](0,0)--(0,84)node[anchor=south]{$v$};\end{scope}}
+\begin{scope}[xshift=100mm]
+\fill[mbmid!60]plot[domain=0:20,samples=30](\x,{3*\x-0.02*\x*\x})--(20,0)--cycle;
+\fill[mbblue!65]plot[domain=20:23,samples=8](\x,{3*\x-0.02*\x*\x})--(23,0)--(20,0)--cycle;
+\draw[main,line width=1.1pt]plot[domain=0:30,samples=40](\x,{3*\x-0.02*\x*\x});
+\draw[-latex](0,0)--(34,0)node[anchor=west]{$t$};\draw[-latex](0,0)--(0,84)node[anchor=south]{$v$};
+\draw[latex-latex](20,68)--(23,68);\draw[helper](20,52)--(20,71)(23,58.4)--(23,71);\node[anchor=south]at(21.5,69){$h$};
+\node at(13.6,14){$s(t)$};\end{scope}
+\foreach\k/\a/\b in{0/{a reading every 5 s}/{987.5 to 1347.5 m},1/{a reading every second}/{1133.9 to 1205.9 m},2/{the area grows}/{by about $v(t)\,h$}}{
+\node[anchor=north,align=center]at($(15,-4)+(\k*50mm,0)$){\textbf{\a}\\\b};}
+\end{tikzpicture}
+\caption{The takeoff. Dark: at least this far. Dark and light: at most this far.}\label{fig:m41map}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}
+\section{Between two sums}
+
+\keyidea{Every lower sum is at most every upper sum. If only one number fits between all of them, it is the integral.}
+
+Let $f$ be bounded on $[a,b]$, $a<b$: all its values lie between two fixed numbers. The steps may have different widths, and on each we take the best bounds there are.
+
+\begin{definition}{Lower sum, upper sum, integral}\label{def:m41int}
+A \term{partition} $P$ of $[a,b]$ is a finite list of cuts $a=x_0<x_1<\cdots<x_n=b$. Let $m_i$ be the greatest lower bound and $M_i$ the least upper bound of $f$ on $[x_{i-1},x_i]$. The \term{lower sum} and the \term{upper sum} are
+\[L(P)=\sum_{i=1}^nm_i\,(x_i-x_{i-1}),\qquad U(P)=\sum_{i=1}^nM_i\,(x_i-x_{i-1}).\]
+If exactly one number $I$ satisfies $L(P)\le I\le U(P)$ for \emph{every} partition $P$, then $f$ is \term[integrable function]{integrable} on $[a,b]$, and $I=\int_a^bf(x)\,dx$ is its \term{definite integral}.
+\end{definition}
+
+The least upper bound exists because the real line has no holes (Volume~M3, Chapter~1). The greatest lower bound is its mirror image, the largest number that no value of $f$ falls below. For a continuous $f$ they are its smallest and largest value on the piece, for an increasing one the values at the two ends. The sign $\int$ is a long S for ``sum'', and $dx$ names the variable, so $\int_0^1x^2\,dx=\int_0^1t^2\,dt$. Nobody has to try every partition:
+
+\begin{theorem}{Closing the gap}\label{thm:m41gap}
+\begin{parts}
+\item More cuts never lower the lower sum and never raise the upper sum. So $L(P)\le U(Q)$ for any two partitions $P$, $Q$ of $[a,b]$.
+\item $f$ is integrable exactly if for every $\varepsilon>0$ some partition has $U(P)-L(P)<\varepsilon$. If $U(P_n)-L(P_n)\to0$, then $L(P_n)$ and $U(P_n)$ both tend to $\int_a^bf(x)\,dx$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) A new cut splits a piece in two. On each part the greatest lower bound is at least the old $m_i$, because fewer values are left. So the lower sum doesn't fall, and in the same way the upper sum doesn't rise. Now let $R$ have the cuts of both $P$ and $Q$. Then $L(P)\le L(R)\le U(R)\le U(Q)$.
+
+(b) Let $s$ be the least upper bound of all lower sums and $t$ the greatest lower bound of all upper sums. By (a), $s\le t$, and the numbers between all sums are exactly those in $[s,t]$. So $f$ is integrable exactly if $s=t$. Gaps below every $\varepsilon$ force $t-s<\varepsilon$ for every $\varepsilon>0$, so $s=t$. Conversely, if $s=t$, choose $L(P)>s-\frac\varepsilon2$ and $U(Q)<s+\frac\varepsilon2$; the partition with the cuts of both has a gap below $\varepsilon$. Finally, the integral lies between $L(P_n)$ and $U(P_n)$, so both miss it by at most their gap.
+\end{proof}
+
+\begin{example}{The area under a parabola, from sums alone}\label{ex:m41par}
+For $\int_0^3x^2\,dx$ take $n$ equal pieces of the width $h=\frac3n$. The function increases, so $M_i=(ih)^2$. The sum of the first $n$ squares is $\frac16n(n+1)(2n+1)$ (Volume~M2, Chapter~2), so
+\[U(P_n)=\sum_{i=1}^n(ih)^2\,h=\frac{27}{n^3}\cdot\frac{n(n+1)(2n+1)}6=\frac92\Bigl(1+\frac1n\Bigr)\Bigl(2+\frac1n\Bigr)\to9.\]
+The lower sum has the heights $((i-1)h)^2$, the same list without the last one and with a 0 in front. So the gap is $3^2h=\frac{27}n\to0$, and the integral is 9.
+\end{example}
+
+Until now ``area'' had no exact meaning for a region with a curved edge. Now it has: for an integrable $f\ge0$ the \emph{area} under the graph \emph{is} the integral.\index{area!under a curve} Where $f<0$, the products are negative, so area below the axis counts with a minus sign: $\int_0^5(x-2)\,dx=4.5-2=2.5$, from two triangles.
+
+\quickq{Find $L(P)$ and $U(P)$ for $f(x)=(x-1)^2$ on $[0,3]$ with the cuts $0,2,3$. (Where is $f$ smallest on the first piece?)}
+
+\section{Which functions have an integral}
+
+\keyidea{For a function that only rises or only falls you know the gap before you start. Every continuous function has an integral too.}
+
+A function is \term[monotone function]{monotone} on $[a,b]$ if it is increasing there or decreasing there, where neighboring values may be equal.
+
+\begin{theorem}{Integrable functions}\label{thm:m41which}
+A function $f$ on $[a,b]$ is integrable
+\begin{parts}
+\item if $f$ is monotone. With $n$ equal pieces of the width $h=\frac{b-a}n$ the gap is $|f(b)-f(a)|\,h$;
+\item if $f$ is bounded and $[a,b]$ can be cut into finitely many pieces inside which $f$ is monotone;
+\item if $f$ is continuous on $[a,b]$.
+\end{parts}
+\end{theorem}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+\begin{proof}[Proof]
+(a) Let $f$ be increasing. Then $m_i=f(x_{i-1})$ and $M_i=f(x_i)$, so the gap is
+\[\sum_{i=1}^n\bigl(f(x_i)-f(x_{i-1})\bigr)h=\bigl(f(b)-f(a)\bigr)h,\]
+since all values in between cancel. It is below any $\varepsilon>0$ for large $n$. If $f$ falls, the ends change roles.
+\end{proof}
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering\captionsetup{width=62mm}
+\begin{tikzpicture}[fig,x=0.55cm,y=0.66cm]
+\foreach\i in{0,...,5}{\pgfmathsetmacro{\a}{0.45+3.6*(\i/6)-1.2*(\i/6)^2}\pgfmathsetmacro{\b}{0.45+3.6*((\i+1)/6)-1.2*((\i+1)/6)^2}
+\draw[black!50,line width=0.4pt,fill=mbmid!75](\i,0)rectangle(\i+1,\a);\draw[black!50,line width=0.4pt,fill=mbtint](\i,\a)rectangle(\i+1,\b);
+\draw[black!50,line width=0.4pt,fill=mbtint](7.4,\a)rectangle(8.4,\b);}
+\draw[main,line width=1.1pt]plot[domain=0:6,samples=40](\x,{0.45+3.6*(\x/6)-1.2*(\x/6)^2});
+\draw[helper](6,2.85)--(7.4,2.85);\draw[helper](6,0.45)--(7.4,0.45);
+\draw[-latex](-0.2,0)--(9.3,0);
+\node[anchor=north]at(0,-0.05){$a$};\node[anchor=north]at(6,-0.05){$b$};
+\draw[latex-latex](7.4,3.05)--(8.4,3.05)node[midway,anchor=south]{$h$};
+\end{tikzpicture}
+\captionof{figure}{The light boxes are the gap. Pushed together, they fill one column.}\label{fig:m41gap}
+\end{minipage}
+
+(b) Let $|f|\le K$ with $K>0$. At the cuts $f$ may jump. So put intervals around them and at both ends, all together shorter than $\frac\varepsilon{4K}$. The bounds of $f$ differ by at most $2K$ there, so these add less than $\frac\varepsilon2$ to the gap. On the closed intervals that remain $f$ is monotone, and by (a) their share can be less than $\frac\varepsilon2$ too. Part (c) is proved in Volume~M14, Chapter~6: on very short pieces a continuous function changes very little.
+
+Some bounded functions have no integral. Let $f(x)=1$ for rational $x$ and $f(x)=0$ for irrational $x$. Every piece contains both kinds of numbers, so on $[0,1]$ always $L(P)=0$ and $U(P)=1$, and every number from 0 to 1 fits between them.
+
+A computer takes \emph{one} value on each piece. Such a sum, $\sum f(c_i)(x_i-x_{i-1})$ with $c_i$ in the $i$-th piece, is a \term{Riemann sum}. It is a \emph{left}, \emph{right} or \emph{midpoint sum} if $c_i$ is the left end, the right end or the middle. It lies between $L(P)$ and $U(P)$, so it misses the integral by at most the gap. For a continuous $f$ the gap, and with it the error, tends to 0 whenever the widest piece shrinks to 0 (Volume~M14, Chapter~6). For a monotone $f$ the left and the right sum \emph{are} $L(P)$ and $U(P)$, and their mean misses by at most half the gap. So before you start you can choose the number of pieces for an error of at most $d$: $\ n\ge\frac{(b-a)\,|f(b)-f(a)|}{2d}$. If $f$ rises and falls, cut at the turning points and add up the errors.
+
+\quickq{How many pieces guarantee that the mean of the left and the right sum for $\int_0^4\sqrt x\,dx$ misses by at most 0.01?}
+
+\section{Rules and averages}
+
+\keyidea{Sums split, constant factors come out, intervals join, and a larger function has a larger integral. A continuous function takes its average value somewhere.}
+
+First two agreements: $\int_a^af(x)\,dx=0$ and $\int_b^af(x)\,dx=-\int_a^bf(x)\,dx$.
+
+\begin{theorem}{Rules for integrals}\label{thm:m41rules}\index{integral!rules}
+Let $f$ and $g$ be integrable on $[a,b]$, $k$ a number and $a<c<b$. Then $f+g$, $kf$ and $|f|$ are integrable on $[a,b]$, $f$ is integrable on $[a,c]$ and $[c,b]$, and (with $f$ short for $f(x)$)
+\begin{parts}
+\item $\int_a^b(f+g)\,dx=\int_a^bf\,dx+\int_a^bg\,dx\ $ and $\ \int_a^bkf\,dx=k\int_a^bf\,dx$;
+\item $\int_a^cf\,dx+\int_c^bf\,dx=\int_a^bf\,dx$;
+\item if $f\le g$ on $[a,b]$, then $\int_a^bf\,dx\le\int_a^bg\,dx$. In particular $\bigl|\int_a^bf\,dx\bigr|\le\int_a^b|f|\,dx$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) On every piece $f+g$ is at least the lower bound of $f$ plus that of $g$, and similarly above. So
+\[L_f(P)+L_g(P)\le L_{f+g}(P)\le U_{f+g}(P)\le U_f(P)+U_g(P).\]
+Take a $P$ for which the gaps of $f$ and of $g$ are both below $\frac\varepsilon2$. (Join the cuts of a good partition for $f$ and of one for $g$.) The outer numbers then differ by less than $\varepsilon$, and $\int_a^bf\,dx+\int_a^bg\,dx$ lies between them too. So $f+g$ is integrable with this integral. A factor $k\ge0$ multiplies all sums by $k$. For $k<0$ lower and upper sums also change roles.
+
+(b) Put the cut $c$ into every partition. The gap only gets smaller, and the sums for $[a,b]$ are those for $[a,c]$ plus those for $[c,b]$. (c) $g-f\ge0$ has only lower sums $\ge0$. For the last claim, $\bigl||u|-|v|\bigr|\le|u-v|$ says that $|f|$ spreads no wider than $f$ on any piece. So $|f|$ is integrable. Now compare $-|f|\le f\le|f|$.
+\end{proof}
+
+With the agreements, (b) holds for $a,b,c$ in any order. There is no rule for products. Distance divided by time is the average speed, 39~m/s for the takeoff. In the same way the \term{average value} of an integrable $f$ on $[a,b]$ is $\frac1{b-a}\int_a^bf(x)\,dx$.
+
+\begin{theorem}{Mean value theorem for integrals}\label{thm:m41mvt}\index{mean value theorem!for integrals}
+If $f$ is continuous on $[a,b]$, there is a $c$ in $[a,b]$ with $\int_a^bf(x)\,dx=f(c)\,(b-a)$.
+\end{theorem}
+\begin{proof}[Proof]
+By comparison the average lies between the smallest and the largest value of $f$. So $f$ takes it, by the intermediate value theorem (Volume~M3, Chapter~1).
+\end{proof}
+
+Rough bounds come from comparison. On $[0,1]$ the function $\sqrt{1+x^4}$ grows from 1 to $\sqrt2$, so $1\le\int_0^1\sqrt{1+x^4}\,dx\le\sqrt2<1.42$. For an error of at most 0.001, Section~1.2 asks for $n\ge\frac{\sqrt2-1}{0.002}\approx207.1$ pieces. With 208 the lab finds 1.0894.
+
+\quickq{Let $\int_0^3f(x)\,dx=5$ and $\int_0^7f(x)\,dx=2$. Find $\int_3^7\bigl(2f(x)+1\bigr)dx$.}
+
+\section{The area so far}
+
+\keyidea{Let the right end of an integral move. Where $f$ is continuous, the area grows at the rate $f$: its slope is $f$ itself.}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+Let $f$ be integrable on every closed interval inside an interval $I$, and let $a$ be in $I$. The \term{area function} of $f$ from $a$ is $A(x)=\int_a^xf(t)\,dt$. The letter $t$ runs from $a$ to $x$, and $x$ marks where it stops.
+
+In Figure~\ref{fig:m41flow} $f$ is the flow into a tank. The rectangle from 0 to 2 gives $A(2)=4$~L, and up to 4 a triangle adds 2~L. Then water flows out, and $A(8)=0$. $A$ is highest where $f$ crosses 0.
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering\captionsetup{width=62mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,scale only axis,width=5.3cm,height=2.9cm,xmin=0,xmax=8.8,ymin=-2.6,ymax=6.9,xtick={2,4,6,8},ytick={-2,2,4,6},xlabel={$t$},ylabel={},xticklabel style={fill=white,inner sep=1pt,yshift=-1pt}]
+\addplot[other]coordinates{(0,2)(2,2)(6,-2)(8,-2)};
+\addplot[main,domain=0:2,samples=2]{2*x};\addplot[main,domain=2:6]{-x^2/2+4*x-2};\addplot[main,domain=6:8,samples=2]{16-2*x};
+\node[anchor=north]at(axis cs:4.6,-0.75){\small$f$};\node[anchor=west]at(axis cs:5.7,4.9){\small$A$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{A flow $f$ (L/min) and the gain $A$ (L).}\label{fig:m41flow}
+\end{minipage}
+
+An area function is always continuous, even if $f$ jumps: for $|f|\le K$ we have $|A(y)-A(x)|\le K\,|y-x|$.
+
+\begin{theorem}{Fundamental theorem, first part}\label{thm:m41one}\index{fundamental theorem of calculus}
+Let $f$ be continuous at the point $x$ of $I$. Then its area function has the derivative $f(x)$ there: $\ \dfrac d{dx}\displaystyle\int_a^xf(t)\,dt=f(x)$. (At an end of $I$ the derivative is one-sided.)
+\end{theorem}
+\begin{proof}[Proof]
+Let $\varepsilon>0$. There is a $\delta>0$ with $|f(t)-f(x)|<\varepsilon$ whenever $|t-x|<\delta$. Let $0<|h|<\delta$. By joining, $A(x+h)-A(x)=\int_x^{x+h}f(t)\,dt$, and the constant $f(x)$ has the integral $f(x)\,h$ over the same strip. So
+\[\Bigl|\frac{A(x+h)-A(x)}h-f(x)\Bigr|=\frac1{|h|}\Bigl|\int_x^{x+h}\bigl(f(t)-f(x)\bigr)dt\Bigr|\le\frac1{|h|}\cdot\varepsilon\,|h|=\varepsilon.\qedhere\]
+\end{proof}
+
+If the ends move too, use the chain rule. For continuous $f$ and differentiable $u$, $w$ the integral from $u(x)$ to $w(x)$ is $A(w(x))-A(u(x))$, so
+\[\frac d{dx}\int_{u(x)}^{w(x)}f(t)\,dt=f(w(x))\,w'(x)-f(u(x))\,u'(x).\]
+For example $\frac d{dx}\int_0^{x^2}\sin(t^2)\,dt=\sin\bigl((x^2)^2\bigr)\cdot2x=2x\sin(x^4)$. So you know the slope, although no formula for the integral exists (Chapter~2).
+
+The most important of these new functions have names. You meet the \term{error function} $\operatorname{erf}(x)=\frac2{\sqrt\pi}\int_0^xe^{-t^2}\,dt$ with the bell curve and the spread of heat, and the \term{sine integral} $\operatorname{Si}(x)=\int_0^x\frac{\sin t}t\,dt$ with signals that are switched on and off. (At $t=0$ take the limit 1 for $\frac{\sin t}t$.) Read their shape from the integrand, which is the slope. So $\operatorname{Si}$ rises up to $\pi$, falls up to $2\pi$, and so on. The factor $\frac1t$ makes each rise and fall smaller than the one before, so the first top, $\operatorname{Si}(\pi)\approx1.852$, is the highest.
+
+\quickq{Let $G(x)=\int_x^{2x}e^{-t^2}dt$. Find $G'(x)$. Where is $\operatorname{erf}$ steepest?}
+
+\section{Antiderivatives and net change}
+
+\keyidea{To integrate a continuous $f$ from $a$ to $b$, take any function $F$ with $F'=f$ and calculate $F(b)-F(a)$. So the integral of a rate is the total change.}
+
+By the first part, a continuous function has an antiderivative (Volume~M3, Chapter~4): its area function.
+
+\begin{theorem}{Fundamental theorem, second part}\label{thm:m41two}\index{fundamental theorem of calculus}
+Let $f$ be continuous on $[a,b]$ and let $F'=f$ on $[a,b]$. Then $\displaystyle\int_a^bf(x)\,dx=F(b)-F(a)$.
+\end{theorem}
+\begin{proof}[Proof]
+Let $A(x)=\int_a^xf(t)\,dt$. Then $(F-A)'=f-f=0$ on $[a,b]$, so $F-A$ is constant (Volume~M3, Chapter~3). Hence $F(b)-F(a)=A(b)-A(a)=\int_a^bf(x)\,dx$.
+\end{proof}
+
+One writes $\bigl[F(x)\bigr]_a^b$ for $F(b)-F(a)$. The \term{indefinite integral} $\int f(x)\,dx=F(x)+C$ stands for \emph{all} antiderivatives on an interval. (Volume~M14, Chapter~6 allows integrands with jumps, and Volume~M31, Chapter~8 goes further.)
+
+\begin{keepbox}{Antiderivatives and where they hold}
+\begin{center}\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lll@{\hspace{7mm}}lll@{}}
+$f(x)$ & $F(x)$ & on & $f(x)$ & $F(x)$ & on\\\midrule
+$x^r$, $r\ne-1$ & $\frac{x^{r+1}}{r+1}$ & $x>0\;^*$ & $\frac1{\cos^2x}$ & $\tan x$ & $(-\frac\pi2,\frac\pi2)$\\
+$\frac1x$ & $\ln|x|$ & $x>0$ or $x<0$ & $\frac1{1+x^2}$ & $\arctan x$ & $\mathbb R$\\
+$e^{kx}$, $\ a^x$ & $\frac1ke^{kx}$, $\ \frac{a^x}{\ln a}$ & $\mathbb R$ & $\frac1{\sqrt{1-x^2}}$ & $\arcsin x$ & $(-1,1)$\\
+$\cos kx$, $\ \sin kx$ & $\frac1k\sin kx$, $\ -\frac1k\cos kx$ & $\mathbb R$ & $\frac1{\sqrt{1+x^2}}$ & $\ln\bigl(x+\sqrt{1+x^2}\bigr)$ & $\mathbb R$\\
+$\cosh x$, $\ \sinh x$ & $\sinh x$, $\ \cosh x$ & $\mathbb R$ & & &
+\end{tabular}
+\end{center}
+Here $k\ne0$, $a>0$, $a\ne1$. $^*$ On $\mathbb R$ for $r=0,1,2,\ldots$, and also on $x<0$ for $r=-2,-3,\ldots$ To check a line, differentiate.
+\end{keepbox}
+
+One arch of the sine has the area $\int_0^\pi\sin x\,dx=\bigl[-\cos x\bigr]_0^\pi=1-(-1)=2$, and $\int_0^1\frac{dx}{1+x^2}=\bigl[\arctan x\bigr]_0^1=\frac\pi4$. Sums would give 0.785, but not tell you that this is $\frac\pi4$.
+
+But the conditions matter. The result $\int_{-1}^1\frac{dx}{x^2}=\bigl[-\frac1x\bigr]_{-1}^1=-2$ can't be right, since $\frac1{x^2}$ is positive. This function isn't bounded near 0, so the theorem says nothing about $[-1,1]$.
+
+Read the theorem with $F$ in the main role: if $F'$ is continuous, $F(b)=F(a)+\int_a^bF'(t)\,dt$. The integral of a rate is the \term{net change}. For a velocity $v$ it is the \term{displacement}, in which ways forward and back cancel. The \term[distance traveled]{distance} is $\int_a^b|v(t)|\,dt$: integrate between the zeros of $v$ and add the sizes.
+
+For example, a robot moves on a rail with $v(t)=t^2-4t+3$ (in m/s) for $0\le t\le4$. From 0 it gets to $s(t)=\frac{t^3}3-2t^2+3t$, so its displacement is $s(4)=\frac43$~m. But $v(t)=(t-1)(t-3)$ changes sign at 1 and at 3, and the positions at $t=0,1,3,4$ are $0,\frac43,0,\frac43$. It goes $\frac43$~m forward, the same back, and forward again: the distance is 4~m.
+
+\quickq{A tank holds 50~L. Water flows in at 3~L/min and out at $0.5t$~L/min ($t$ in minutes). How much is in it after 8 minutes, and when is it fullest?}
+
+\section{The logarithm as an area}
+
+\keyidea{Define $\ln x$ as the area under $\frac1t$ from 1 to $x$. All laws of logarithms and powers follow, and $a^x$ gets a meaning for every real $x$.}
+
+\begin{minipage}[c]{84mm}\setlength{\parskip}{0.6em}
+Until now $2^{\sqrt2}$, the limit $e$ of $(1+\frac1n)^n$ and $\frac{e^h-1}h\to1$ were used without proof (Volume~M1, and Volume~M3, Chapter~2). To prove them, forget what you know about $\ln$ and $e^x$ and start with
+\[\ln x=\int_1^x\frac{dt}t\qquad(x>0).\]
+\end{minipage}\hfill\begin{minipage}[c]{66mm}\centering\captionsetup{width=64mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,scale only axis,width=5.6cm,height=1.9cm,xmin=0,xmax=9,ymin=0,ymax=1.35,xtick={1,2,4,8},ytick={1},grid=none,xlabel={$t$},ylabel={}]
+\addplot[draw=none,fill=mbblue!15,domain=1:2]{1/x}--(axis cs:2,0)--(axis cs:1,0)--cycle;
+\addplot[draw=none,fill=mbblue!38,domain=2:4]{1/x}--(axis cs:4,0)--(axis cs:2,0)--cycle;
+\addplot[draw=none,fill=mbblue!15,domain=4:8]{1/x}--(axis cs:8,0)--(axis cs:4,0)--cycle;
+\addplot[main,domain=0.75:8.8,samples=120]{1/x};
+\node[anchor=west]at(axis cs:1.75,0.9){\small$y=\frac1t$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Three equal areas: twice as wide, half as high.}\label{fig:m41ln}
+\end{minipage}
+
+\begin{theorem}{Logarithm and real powers}\label{thm:m41ln}\index{logarithm!natural}
+\begin{parts}
+\item $\ln'(x)=\frac1x$, and $\ln$ is strictly increasing. For $a,b>0$ and rational $r$, $\ln(ab)=\ln a+\ln b$ and $\ln(a^r)=r\ln a$. Every real number is the logarithm of exactly one $x>0$.
+\item So $\ln$ has an inverse $\exp$ on $\mathbb R$. Define $e=\exp(1)$ and $a^x=\exp(x\ln a)$ for $a>0$ and real $x$. For rational $x$ this is the old power, and $\exp(x)=e^x$.
+\item For $a,b>0$ and real $x,y$: $\ln(a^x)=x\ln a$, $\ a^{x+y}=a^xa^y$, $\ (a^x)^y=a^{xy}$, $\ (ab)^x=a^xb^x$.
+\item $(e^x)'=e^x$, $\ (a^x)'=a^x\ln a$, $\ \lim\limits_{h\to0}\frac{e^h-1}h=1\ $ and $\ \lim\limits_{n\to\infty}\bigl(1+\frac1n\bigr)^n=e$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) The derivative is the first part of the fundamental theorem, and it is positive. For a fixed $a$ the function $\ln(ax)$ has the derivative $\frac1{ax}\cdot a=\frac1x$, the same as $\ln x$. So $\ln(ax)=\ln x+C$, and $x=1$ gives $C=\ln a$. In the same way $\ln(x^r)$ has the derivative $\frac{r\,x^{r-1}}{x^r}=\frac rx$, so $\ln(x^r)=r\ln x+C$, now with $C=0$. Since $\ln2>0$, the numbers $\ln(2^n)=n\ln2$ and $\ln(2^{-n})=-n\ln2$ pass every bound, and by the intermediate value theorem $\ln$ takes all values between them.
+
+(b), (c) $\ln(a^x)=x\ln a$ is the definition with $\ln$ applied to both sides. Two positive numbers with the same logarithm are equal. For rational $x$ the old power has the logarithm $x\ln a$ too, by (a), and $e^x=\exp(x\ln e)=\exp(x)$. Next, $\ln(a^xa^y)=x\ln a+y\ln a=\ln(a^{x+y})$, and the other two laws follow in the same way.
+
+(d) The rule for inverse functions gives $\exp'(x)=1\big/\frac1{\exp(x)}=\exp(x)$, and the chain rule $(a^x)'$. The first limit is the derivative of $e^x$ at 0. For the second put $h=\frac1n$: $\ \ln\bigl(1+\frac1n\bigr)^n=\frac{\ln(1+h)-\ln1}h\to\ln'(1)=1$. Since $\exp$ is continuous, $\bigl(1+\frac1n\bigr)^n\to\exp(1)=e$.
+\end{proof}
+
+\quickq{Write $x^{\sqrt2}$ with $\exp$ and $\ln$ and differentiate it for $x>0$. Which old rule comes out?}
+
+\lab{Two bounds for a distance, and e as an area}{\cmd{cumsum}, \cmd{integral}}
+
+\cmd{cumsum} adds up a list on the way: \cmd{cumsum([2 5 1])} is \cmd{[2 7 8]}. So one line turns a table of speeds (invented here) into a table of positions. \cmd{v(1:end-1)} is the list without its last entry and gives the left sums, \cmd{v(2:end)} is the list without its first and gives the right sums.
+
+For an integral with fixed ends there is \cmd{integral(f, a, b)}. It calls \cmd{f} with a whole list, so write \cmd{./} and \cmd{.\textasciicircum} in \cmd{f}. \cmd{'RelTol'} and \cmd{'AbsTol'} set the relative and the absolute error that you allow. Part 2 uses it to find $e$ without $e^x$, as the $x$ whose area $L(x)=\int_1^x\frac{dt}t$ is 1. The slope of $L$ is $\frac1x$, so Newton's step is $x-(L(x)-1)\,x$.
+
+\mbneed{6\baselineskip}
+\labcode{labs/ch01_areas.m}
+\labout{labs/out/ch01_areas.txt}
+
+The gap is what the formula says. For a formula in place of a table, keep this function:
+
+\labcode{labs/sumbounds.m}
+
+\textbf{Now you.} (a)~The aircraft passes a mark 500~m from its start. Between which two readings can that happen, by \cmd{lo} and \cmd{up}? (b)~Find $\int_0^1\sqrt{1+x^4}\,dx$ with \cmd{sumbounds} and 208 pieces. Then try $\sin x$ on $[0,\pi]$ with $n=10$. The gap is 0, but the result isn't exact. Why, and how do you get correct bounds? (c)~Build $A(x)=\int_0^x\cos(t^2)\,dt$ on $[0,3]$ with \cmd{cumsum}, midpoint heights and the step 0.01. How far are its slopes, by centered differences, from $\cos(x^2)$? What does half the step do? (d)~Compare $L(6)$ with $L(2)+L(3)$. Then solve $\operatorname{erf}(x)=\frac12$ as in part 2, and test it with \cmd{erf}.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{34mm}L{118mm}@{}}
+\toprule
+Integral & the only number between all lower and all upper sums\\
+Integrable & continuous, or bounded and made of finitely many monotone pieces\\
+First part & $\frac d{dx}\int_a^xf(t)\,dt=f(x)$, $\ \frac d{dx}\int_{u(x)}^{w(x)}f(t)\,dt=f(w(x))\,w'(x)-f(u(x))\,u'(x)$\\
+Second part & $\int_a^bf(x)\,dx=F(b)-F(a)$ for $f$ continuous and $F'=f$ on $[a,b]$\\
+Logarithm, powers & $\ln x=\int_1^x\frac{dt}t$, $\exp$ is its inverse, $a^x=\exp(x\ln a)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\endgroup
+\begin{problem}
+A train brakes until it stops. After 0, 10, 20, 30, 40 and 50~s its speed is 30, 27, 22, 15, 7 and 0~m/s, and it falls all the time. Give bounds for the braking distance. How often would you have to read the speed for a gap of at most 30~m?
+\end{problem}
+\begin{problem}
+Let $f(x)=x^2-2x$ on $[0,3]$. (a)~Find $L(P)$ and $U(P)$ for the cuts $0,\frac12,2,3$. (b)~Add the cut 1. Which sum changes, and why does the other one stay? (c)~Find $\int_0^3f(x)\,dx$ with an antiderivative. Does it lie between your sums?
+\end{problem}
+\begin{problem}
+Find from a sketch: \begin{mbrow}[itemjoin={\hspace{3mm plus 3mm}}]\item $\int_{-3}^3\sqrt{9-x^2}\,dx$\item $\int_{-1}^5|x-2|\,dx$\item $\int_{-2}^4(3-2x)\,dx$\end{mbrow}\\
+Let $\int_1^4f(x)\,dx=6$, $\int_1^9f(x)\,dx=4$ and $\int_1^4g(x)\,dx=-2$. Find (d)~$\int_9^4f(x)\,dx$ and (e)~$\int_1^4\bigl(3f(x)-2g(x)+5\bigr)dx$.
+\end{problem}
+\begin{problem}
+Differentiate for $x>1$: \begin{mbrow}[itemjoin={\hspace{4mm plus 3mm}}]\item $\int_x^3\ln(1+t^4)\,dt$\item $\int_0^{3x}\!e^{-t^2}dt$\item $\int_x^{x^2}\frac{dt}{\ln t}$\item $x\int_0^xe^{t^2}dt$\end{mbrow}
+\end{problem}
+\begin{problem}
+Calculate \begin{mbrow}[itemjoin={\hspace{3mm plus 3mm}}]\item $\int_1^4\bigl(\sqrt x+\frac1{x^2}\bigr)dx$\item $\int_0^{1/2}\frac{dx}{\sqrt{1-x^2}}$\item $\int_0^{\ln5}e^{-x}dx$\item $\int_{-6}^{-2}\frac{dx}x$\item $\int_0^32^x\,dx$\end{mbrow}
+\end{problem}
+\begin{problem}
+Test these antiderivatives of $\ln x$, $xe^{-x}$, $\cos^2x$ and $\tan x$: \begin{mbrow}[itemjoin={\hspace{3mm plus 3mm}}]\item $x\ln x-x$\item $-(x+1)e^{-x}$\item $\frac13\cos^3x$\item $-\ln|\cos x|$.\end{mbrow} Then find $\int_1^e\ln x\,dx$, $\int_0^2xe^{-x}dx$ and $\int_0^{\pi/3}\tan x\,dx$.
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. \begin{mbrow}[itemjoin=\space]\item If $f\ge0$ is integrable and $\int_a^bf(x)\,dx=0$, then $f(x)=0$ for all $x$ in $[a,b]$.\item If $|f|$ is integrable, then $f$ is integrable.\item $\frac d{dx}\int_0^1e^{t^2}dt=e$.\item If $f$ has a jump at $c$, its area function has a jump at $c$.\item If $F'(x)=G'(x)$ for all $x\ne0$, then $F-G$ is constant for $x\ne0$.\end{mbrow}
+\end{problem}
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}
+\problemgroup{Use them}
+\begin{problem}
+During a flood the flow of a river is measured every 6 hours: 20, 45, 110, 180, 150, 95, 60, 40, 30~m$^3$/s. It rises until the fourth reading and then falls. (a)~Give safe bounds for the volume of water in the 48 hours, in millions of m$^3$. (b)~How often must one measure for a gap of at most 1 million m$^3$? (c)~Suppose the true peak lay somewhere between the third and the fifth reading. Which bound is still safe?
+\end{problem}
+\begin{problem}
+A fast charger gives an electric car 50~kW for the first 20 minutes. Then the power falls along a line to 10~kW at 50 minutes. (a)~Find formulas for the energy $E(t)$ in kWh after $t$ hours in both parts. (b)~Why must their slopes agree at 20 minutes? (c)~What is the average power? When does the car have half of the energy?
+\end{problem}
+\begin{problem}
+A phone measures its acceleration, and an app integrates twice to find its position. (a)~The signal contains a fast disturbance $0.01\sin(100t)$, in m/s$^2$. How do differentiating and integrating from 0 to $t$ change its size? (b)~The sensor also has a constant error of 0.01~m/s$^2$. How large is the error of the position after 1 minute, and after 10 minutes? (c)~Which kind of error is dangerous for integrals, and which for derivatives?
+\end{problem}
+\begin{problem}
+To warm 1~kg of a metal by one degree takes $c(T)=0.90+0.0005\,(T-300)$ kilojoules when its temperature is $T$ kelvin. (a)~How much energy brings 1~kg from 300~K to 600~K? (b)~By how many percent are you wrong if you use the value at 300~K all the way? (c)~Which temperature gives the right result if you use $c$ there all the way? Show that for a function $mx+k$ on $[a,b]$ the $c$ of Theorem~\ref{thm:m41mvt} is always the middle.
+\end{problem}
+\begin{problem}
+The voltage in a socket is $u(t)=A\sin(\omega t)$, and a heater of resistance $R$ takes the power $\frac{u(t)^2}R$. (a)~Explain with the graphs why $\sin^2(\omega t)$ and $\cos^2(\omega t)$ have the same average over a full period. Conclude that this average is $\frac12$. (b)~Which constant voltage gives the same average power? For a ``230~V'' socket it is 230~V. How high is the peak $A$?
+\end{problem}
+\begin{problem}
+Let $I=\int_0^1e^{-x^2}\,dx$. (a)~Use $e^u\ge1+u$ (the curve lies above its tangent line at 0) to show $\frac23\le I\le1$. (b)~Show $e^{-x^2}\le\frac1{1+x^2}$ and deduce a better upper bound. (c)~How many pieces give $I$ with an error of at most 0.001? Calculate it with \cmd{sumbounds}.
+\end{problem}
+\begin{problem}
+Find the limits for $n\to\infty$, as right sums: \begin{mbrow}[itemjoin={\hspace{3mm plus 3mm}}]\item $\frac1n\sum\limits_{k=1}^n\sin\frac{k\pi}n$\item $\sum\limits_{k=1}^n\frac n{n^2+k^2}$\item $\sum\limits_{k=1}^n\frac1{n+k}$\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $F(x)=\int_0^x(4-t^2)\,e^{-t}\,dt$. (a)~Without a formula for $F$, find where $F$ rises, its local extremes and its inflection points. (b)~Check that $F(x)=(x^2+2x-2)\,e^{-x}+2$, and calculate the two extreme values. (c)~What is $\lim\limits_{x\to\infty}F(x)$?
+\end{problem}
+\begin{problem}
+A gas at constant temperature has the pressure $p=\frac cV$ at the volume $V$. In a pump there is 1.0~L at 100~kPa, so $c=100$~J. Pressing it from $V_1$ to $V_2<V_1$ takes the work $\int_{V_2}^{V_1}p\,dV$. (a)~How much work brings it to 0.20~L? (b)~Show that halving the volume always takes the same work. (c)~To which volume can you press it with 300~J?
+\end{problem}
+\begin{problem}
+(Computer.) Find $\int_0^3xe^{-x}\,dx$ with a guaranteed error of at most 0.001. Plan the pieces on both sides of the turning point and use \cmd{sumbounds} twice. Compare with the exact value (Problem~6).
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Let $C(x)=\int_0^x\cos(t^2)\,dt$ and $S(x)=\int_0^x\sin(t^2)\,dt$. (a)~Calculate both for $0\le x\le5$ with \cmd{cumsum} and the step 0.001. Plot the points $(C(x),S(x))$ with \cmd{axis equal}. (b)~Show that a point which is at $(C(x),S(x))$ at the time $x$ moves in the direction of the angle $x^2$ and has the speed 1. (c)~Such a piece joins a straight road to a circular bend. What does (b) say about the steering wheel of a car on it?
+\end{problem}
+\begin{problem}
+A student checks that $F(x)=-\arctan\frac1x$ has the derivative $\frac1{1+x^2}$ and writes $\int_{-1}^1\frac{dx}{1+x^2}=\bigl[-\arctan\frac1x\bigr]_{-1}^1=-\frac\pi4-\frac\pi4=-\frac\pi2$. The derivative is right. How can you see that the result is wrong, and where is the mistake? Sketch $F$. Then show how $F$ can still be used, on $[-1,0]$ and $[0,1]$, to get the correct value.
+\end{problem}
+\begin{problem}
+Let $f(x)=1$ for rational $x$ and $f(x)=0$ for irrational $x$. A student writes: ``I took left sums on $[0,1]$ with 10, 100 and 1000 equal pieces. The result was always exactly 1. So the sums converge and the integral is 1.'' Where is the mistake? Give points $c_i$ for which every Riemann sum is 0. Why could a computer never show you such a sum?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Let $f(x)=\frac1q$ if $x=\frac pq$ is a rational number in lowest terms with $q\ge1$, and $f(x)=0$ if $x$ is irrational. Prove that $f$ has the integral 0 on $[0,1]$. (How many points have $f(x)\ge\frac1N$?)
+\end{starproblem}
+\begin{starproblem}
+Let $f$ be continuous, strictly increasing and unbounded on $[0,\infty)$ with $f(0)=0$, and let $g$ be its inverse. \begin{mbrow}[itemjoin=\space]\item Let $P$ be a partition of $[0,a]$ with the cuts $x_i$, and $Q$ the partition of $[0,f(a)]$ with the cuts $f(x_i)$. Show that $L_f(P)+U_g(Q)=a\,f(a)$. A picture helps. Deduce $\int_0^af(x)\,dx+\int_0^{f(a)}g(y)\,dy=a\,f(a)$.\item Show that $ab\le\int_0^af(x)\,dx+\int_0^bg(y)\,dy$ for all $a,b\ge0$. (Fix $b$, and find the smallest value of the right side minus the left side as a function of $a$.) When does equality hold?\item Let $p>1$ and $\frac1p+\frac1q=1$. Deduce $ab\le\frac{a^p}p+\frac{b^q}q$. Which inequality of Volume~M1 is the case $p=2$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $f$ and $g$ be continuous on $[a,b]$, $a<b$. \begin{mbrow}[itemjoin=\space]\item Show: if $f\ge0$ and $f(c)>0$ for one $c$, then $\int_a^bf(x)\,dx>0$.\item Prove the \term{Cauchy-Schwarz inequality} for integrals, $\bigl(\int_a^bfg\,dx\bigr)^2\le\int_a^bf^2\,dx\cdot\int_a^bg^2\,dx$. (The integral of $(f(x)+t\,g(x))^2$ is a quadratic function of $t$ that is never negative.)\item Deduce that the square of the average of $f$ is at most the average of $f^2$. When are they equal?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $f$ be continuous for $x\ge0$, and suppose that $f(x)\le c+k\int_0^xf(t)\,dt$ for all $x\ge0$, with constants $c$ and $k>0$. \begin{mbrow}[itemjoin=\space]\item Let $A(x)=\int_0^xf(t)\,dt$. Show that the derivative of $A(x)\,e^{-kx}$ is at most $c\,e^{-kx}$, and integrate this from 0 to $x$.\item Deduce $f(x)\le c\,e^{kx}$.\item Let $y\ge0$, $y(0)=0$ and $y'\le ky$, with $y'$ continuous. What is $y$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $c_n=1+\frac12+\cdots+\frac1n-\ln n$ for whole numbers $n\ge1$. \begin{mbrow}[itemjoin=\space]\item Use areas to show $\frac1{n+1}<\ln\bigl(1+\frac1n\bigr)<\frac1n$.\item Show that $c_n$ is decreasing and positive. So it has a limit $\gamma$, called \term{Euler's constant}.\item Show that $0<c_n-\gamma\le\frac1n$. (Bound $c_n-c_m$ for $m>n$.)\item Use $c_n$ to find the limit of $1-\frac12+\frac13-\frac14+\cdots-\frac1{2n}$, and compare with Problem~14(c).\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

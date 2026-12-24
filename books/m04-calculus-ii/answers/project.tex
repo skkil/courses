@@ -1,0 +1,29 @@
+\section*{Project: a calculator that shows its error}\addcontentsline{toc}{section}{Project}
+These are the numbers of our version in Octave. The last digits may differ on your computer.
+
+\textbf{Step 5.} All 20 errors lie inside their bounds. The largest bound is $3.4\cdot10^{-9}$, for $e^{10}$. Some rows:
+
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrcc@{}}\toprule
+Task & Answer & Bound & True error\\\midrule
+$\sqrt2$ & 1.41421356237 & $8.5\cdot10^{-16}$ & $2.2\cdot10^{-16}$\\
+$e^{-20}$ & $2.06115362244\cdot10^{-9}$ & $6.3\cdot10^{-22}$ & $6.2\cdot10^{-24}$\\
+$\sin1000$ & 0.826879540532 & $8.9\cdot10^{-13}$ & $1.0\cdot10^{-14}$\\
+$\int_0^1e^{-x^2}dx$, $M_4=12$ & 0.746824132843 & $2.5\cdot10^{-10}$ & $3.0\cdot10^{-11}$\\
+$x^3+x=3$ on $[1,2]$, $m=4$ & 1.21341166276 & $1.2\cdot10^{-12}$ & $8.5\cdot10^{-13}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Mistake 1 is noticed by both tests. Five of the 20 answers leave their bounds. Mistake 2 is dangerous: all 20 answers still lie inside, because the 20 \cmd{eps} at the start were generous. Only the 2000 inputs show it, with 593 errors outside. Mistake 3 is noticed by both (4 of 20, and nearly all of 2000). So a table with a few good rows proves little. The proof is in the reasoning, and the tests look for mistakes in it.
+
+\textbf{Step 6.} (a) The large terms never appear. \cmd{bexp} halves $-20$ six times to $-0.3125$, adds terms smaller than 1, and then only squares. Squaring doubles a relative error but cancels nothing.
+
+(b) Every bound assumes that all roundings go the same way and are as large as possible. In fact they go both ways and cancel in part. A bound divided by 10 would be true most of the time, and that is an estimate, not a guarantee.
+
+(c) About 0.8415 with the bound 0.89. The true value is 0.858. The answer is nearly worthless, and the bound says so. The remainder of the Taylor polynomial isn't the reason. The stored $\pi$ is multiplied by $k\approx3.2\cdot10^{14}$, and the multiple is rounded.
+
+(d) For $\sqrt x$ the program promises $5.0\cdot10^{-10}$, but the error is $5.6\cdot10^{-5}$. No $M_4$ exists, since the derivatives have no bound near 0. For $e^{-x^2}$ it promises $5.3\cdot10^{-11}$ and is wrong by $7.8\cdot10^{-9}$. The program can't check $M_4$. The theorem is right, its condition was false, and the condition is the responsibility of the person who calls the function.
+
+(e) $(b-a)\,\delta$, by comparison of integrals. The sum of Simpson's weights times $\frac h3$ is exactly $b-a$, so the same holds for the rule.
+
+\textbf{Going further.} \cmd{blog.m} and \cmd{batan.m}. In 2000 tests each, with $a$ from $10^{-300}$ to $10^{300}$ and $|x|$ from $10^{-8}$ to $10^8$, no error left its bound.

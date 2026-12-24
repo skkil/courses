@@ -1,0 +1,363 @@
+\chapter{Series and Taylor's Theorem}
+
+\begin{opening}
+How does a calculator find the sine of 0.3 when it can only add and multiply?
+\end{opening}
+
+\bigpicture
+
+It can take a polynomial in place of the sine. Near 0,
+\[\sin x\approx x-\frac{x^3}6+\frac{x^5}{120},\qquad\text{so}\qquad\sin0.3\approx0.3-0.0045+0.00002025=0.29552025.\]
+The coefficients come from the derivatives of the sine at the single point 0, and we can prove that the error is below $4.4\cdot10^{-8}$ without knowing the true value.
+
+If you never stop adding terms, you have an endless sum, a \emph{series}. Does it settle at a number, and how far away are you if you stop? To answer both, compare it with a sum or an integral that you know. For $e^x$, $\sin x$ and $\cos x$ the endless sum is exactly the function, for every $x$. You can calculate with it as with a polynomial, and this gives integrals without a formula and one equation that contains all of trigonometry.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=14.4cm,height=4.0cm,xmin=-0.6,xmax=8.2,ymin=-2.4,ymax=2.4,clip mode=individual,xtick={1,...,8},xticklabels={1,2,,,,,7,8},ytick={-2,-1,1,2},xticklabel style={fill=white,inner sep=1pt,yshift=-1pt},samples=100]
+\addplot[other,domain=-0.6:2.3,samples=2]{x};
+\addplot[other,domain=-0.6:3.23]{x-x^3/6};
+\addplot[other,domain=-0.6:4.13]{x-x^3/6+x^5/120};
+\addplot[other,domain=-0.6:4.40]{x-x^3/6+x^5/120-x^7/5040};
+\addplot[other,domain=-0.6:5.53]{x-x^3/6+x^5/120-x^7/5040+x^9/362880};
+\addplot[other,domain=-0.6:6.78]{x-x^3/6+x^5/120-x^7/5040+x^9/362880-x^11/39916800+x^13/6227020800};
+\addplot[main,line width=1.5pt,domain=-0.6:8]{sin(deg(x))};
+\node[anchor=south]at(axis cs:2.3,2.35){\small$T_1$};\node[anchor=north]at(axis cs:3.2,-2.35){\small$T_3$};\node[anchor=south]at(axis cs:4.1,2.35){\small$T_5$};\node[anchor=north]at(axis cs:4.42,-2.35){\small$T_7$};\node[anchor=south]at(axis cs:5.6,2.35){\small$T_9$};\node[anchor=south]at(axis cs:6.85,2.35){\small$T_{13}$};
+\node[mbblue,anchor=west]at(axis cs:7.45,0.45){\small$\sin x$};
+\end{axis}
+\end{tikzpicture}
+\caption{The sine and some of its Taylor polynomials at 0. A higher degree stays longer with the curve.}\label{fig:m44sin}
+\end{figure}
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5\baselineskip}}
+\section{Taylor polynomials and their error}
+
+\keyidea{A polynomial can copy the value and the first $n$ derivatives of $f$ at one point. Its error looks like the next term, with the derivative taken somewhere nearby.}
+
+Write a polynomial as $p(x)=c_0+c_1(x-a)+\dots+c_n(x-a)^n$, differentiate $k$ times and put $x=a$. Lower powers have disappeared, higher ones still have a factor $x-a=0$, and $p^{(k)}(a)=k!\,c_k$ remains. So $p^{(k)}(a)=f^{(k)}(a)$ holds exactly for $c_k=\frac{f^{(k)}(a)}{k!}$. The polynomial with these coefficients is the $n$-th \term{Taylor polynomial}\label{def:m44taylor} of $f$ at $a$,
+\[T_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\dots+\frac{f^{(n)}(a)}{n!}(x-a)^n.\]
+$T_1$ is the tangent line. For $e^x$ at 0 all derivatives are 1, so $T_n=1+x+\frac{x^2}{2!}+\dots+\frac{x^n}{n!}$. Those of $\sin x$ are $0,1,0,-1$, again and again, so $T_5=T_6=x-\frac{x^3}{3!}+\frac{x^5}{5!}$. For $\frac1{1-x}$ the $k$-th derivative at 0 is $k!$, and $T_n=1+x+\dots+x^n$.
+
+\begin{theorem}{Taylor's theorem}\label{thm:m44lag}\index{Taylor's theorem}\index{remainder of a Taylor polynomial}
+Let $f$ be $n+1$ times differentiable on an open interval that contains $a$ and $x\ne a$. Then there is a $c$ strictly between $a$ and $x$ with
+\[f(x)=T_n(x)+\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}.\]
+So if $|f^{(n+1)}|\le M$ between $a$ and $x$, then $|f(x)-T_n(x)|\le\dfrac{M\,|x-a|^{n+1}}{(n+1)!}$.
+\end{theorem}
+\begin{proof}[Proof]
+Keep $x$ fixed and let $K$ be the number with $f(x)-T_n(x)=K(x-a)^{n+1}$. Look at $g(t)=f(t)-T_n(t)-K(t-a)^{n+1}$. At $t=a$ the function $g$ and its first $n$ derivatives are 0, and by the choice of $K$ also $g(x)=0$. Now use Rolle's theorem again and again. From $g(a)=g(x)=0$ we get a $c_1$ between $a$ and $x$ with $g'(c_1)=0$, from $g'(a)=g'(c_1)=0$ a $c_2$ between $a$ and $c_1$ with $g''(c_2)=0$. After $n+1$ steps there is a $c$ with $g^{(n+1)}(c)=0$. Since $T_n$ has at most the degree $n$, $g^{(n+1)}(t)=f^{(n+1)}(t)-K(n+1)!$. So $K=\frac{f^{(n+1)}(c)}{(n+1)!}$.
+\end{proof}
+
+For $n=0$ this is the mean value theorem. Near $a$ the error is small even compared with $(x-a)^n$, and one says that $T_n$ and $f$ have \emph{contact of order $n$}.
+
+\begin{example}{Choosing the degree}\label{ex:m44deg}
+A program must give $\sin x$ for $|x|\le\frac\pi2$ with an error below $10^{-10}$. All derivatives of the sine are at most 1 in size. For odd $n$ we have $T_n=T_{n+1}$, so we may use the bound for $n+1$, which is $\frac{|x|^{n+2}}{(n+2)!}$. At $|x|=\frac\pi2$ it is $6.7\cdot10^{-10}$ for $n=13$ and $6.1\cdot10^{-12}$ for $n=15$. Degree 15, eight terms, is enough. (For $\sin0.3$ and $n=5$ it is $\frac{0.3^7}{7!}<4.4\cdot10^{-8}$, as promised.)
+\end{example}
+
+\quickq{Estimate $\sqrt[3]{8.5}$ with $T_2$ at $a=8$, and bound the error.}
+
+\section{Endless sums}
+
+\keyidea{A series has a sum if the sums you get by stopping have a limit. For this the terms must go to 0, but that alone isn't enough.}
+
+Nobody can add endlessly many numbers. So stop after $n$ terms, and look where this leads.
+
+\begin{definition}{Convergent series}\label{def:m44conv}
+The \term{series} $\sum_{k=1}^\infty a_k$ has the \term[partial sum]{partial sums} $s_n=a_1+a_2+\dots+a_n$. If $s_n\to s$ for $n\to\infty$, the series \term[convergence!of a series]{converges} and $s$ is its \emph{sum}. Otherwise it \term[divergence!of a series]{diverges}. The difference $s-s_n=a_{n+1}+a_{n+2}+\cdots$ is the \term[tail of a series]{tail} after $n$ terms.
+\end{definition}
+
+Write $\sum a_k$ when the start doesn't matter. Finitely many terms may change the sum, but not whether there is one. By the limit laws, convergent series may be added term by term and multiplied by a number. For two kinds you know $s_n$. The \term{geometric series} has $1+r+\dots+r^n=\frac{1-r^{n+1}}{1-r}$ for $r\ne1$. So $\sum_{k=0}^\infty r^k=\frac1{1-r}$ for $|r|<1$, and it diverges for $|r|\ge1$. In a \term{telescoping series} each term is a difference of neighbors, and almost everything cancels, for example $\sum_{k=1}^n\frac1{k(k+1)}=\sum_{k=1}^n\bigl(\frac1k-\frac1{k+1}\bigr)=1-\frac1{n+1}\to1$.
+
+\textbf{Term test.}\index{term test} If $\sum a_k$ converges, then $a_n=s_n-s_{n-1}\to s-s=0$. So a series whose terms don't go to 0 diverges. The test can't prove convergence. In the \term{harmonic series} $\sum\frac1k$ the terms go to 0, but group them:
+\[1+\frac12+\underbrace{\Bigl(\frac13+\frac14\Bigr)}_{\ge\,2\cdot\frac14}+\underbrace{\Bigl(\frac15+\dots+\frac18\Bigr)}_{\ge\,4\cdot\frac18}+\cdots\]
+Every group adds at least $\frac12$, so the partial sums pass every bound.
+
+\quickq{The partial sums of a series are $s_n=\frac{4n}{n+1}$. Find its sum and its tenth term.}
+
+\section{Compare with what you know}
+
+\keyidea{Without negative terms the partial sums can only rise. So the series converges exactly if they stay below some bound, and a larger series or an integral gives you one.}
+
+A rising sequence with an upper bound has a limit, its least upper bound $s$: for every $\varepsilon>0$ some $s_N$ is larger than $s-\varepsilon$, and all later $s_n$ lie between $s_N$ and $s$.
+
+\begin{theorem}{Comparison tests}\label{thm:m44comp}\index{comparison test!for series}\index{limit comparison test!for series}
+\begin{parts}
+\item Let $0\le a_k\le b_k$ from some index on. If $\sum b_k$ converges, so does $\sum a_k$. If $\sum a_k$ diverges, so does $\sum b_k$.
+\item Let $a_k,b_k>0$ and $\frac{a_k}{b_k}\to c$ with $0<c<\infty$. Then both series converge or both diverge.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) Finitely many terms don't matter, so let $0\le a_k\le b_k$ for all $k$. If $\sum b_k=B$, the partial sums of $\sum a_k$ rise and stay below $B$, so they converge. The second sentence is the contrapositive. (b) From some index on $\frac c2b_k\le a_k\le2c\,b_k$. Use (a) twice.
+\end{proof}
+
+\begin{theorem}{Integral test}\label{thm:m44int}\index{integral test}
+Let $f$ be continuous, positive and decreasing on $[1,\infty)$, and $a_k=f(k)$. Then $\sum a_k$ converges exactly if $\int_1^\infty f(x)\,dx$ does, and in that case $\ \int_{n+1}^\infty f(x)\,dx\le s-s_n\le\int_n^\infty f(x)\,dx$.
+\end{theorem}
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+\emph{Proof.} On $[k,k+1]$ we have $a_{k+1}\le f(x)\le a_k$, and the interval has the length 1. So $a_{k+1}\le\int_k^{k+1}f(x)\,dx\le a_k$. Add this up:
+\[\int_1^{n+1}f(x)\,dx\le s_n\le a_1+\int_1^nf(x)\,dx.\]
+A finite integral bounds $s_n$, an infinite one drives it to infinity. For the tail add from $k=n+1$ on, or from $k=n$ on. \hfill\qedsymbol
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering\captionsetup{width=58mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=6.4cm,height=3.7cm,xmin=0,xmax=6.4,ymin=0,ymax=2.35,xtick={1,...,6},ytick=\empty,ylabel={}]
+\foreach\k in{1,...,5}{\edef\t{\noexpand\draw[mbblue,fill=mbblue!14](axis cs:\k,0)rectangle(axis cs:\k+1,2/\k);}\t}
+\addplot[main,domain=0.93:6.2]{2/x};
+\foreach\k in{1,2,3}{\edef\t{\noexpand\node at(axis cs:\k+0.5,0.28){\noexpand\small$a_{\k}$};}\t}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{$s_5\ge\int_1^6f(x)\,dx$}\label{fig:m44stairs}
+\end{minipage}
+
+\vspace{1.5mm}
+With $f(x)=x^{-p}$ and Chapter~2 this decides about the most useful comparison series, the \term[p-series@$p$-series]{$p$-series}: $\ \sum\frac1{k^p}$ \emph{converges for $p>1$ and diverges for $p\le1$.} (For $p\le0$ the terms don't even go to 0.) In a fraction only the fastest growing parts count: $\frac{2k+3}{k^3+k+1}$ behaves like $\frac2{k^2}$ (their quotient goes to 1), so $\sum\frac{2k+3}{k^3+k+1}$ converges.
+
+\textbf{How far are ten terms?} Ten terms of $\sum\frac1{k^2}$ add up to 1.54977. Since $\int_n^\infty\frac{dx}{x^2}=\frac1n$, the tail lies between $\frac1{11}$ and $\frac1{10}$, so the sum lies between 1.6406 and 1.6498. The exact value is $\frac{\pi^2}6=1.64493\ldots$ (Volume~M8, Chapter~3).
+
+For $f(x)=\frac1x$ the sums $H_n=1+\frac12+\dots+\frac1n$ are called \term[harmonic number]{harmonic numbers}. From $n-1$ to $n$, $H_n$ grows by $\frac1n$ and $\ln n$ by $\int_{n-1}^n\frac{dx}x$, which is more. So $H_n-\ln n$ falls, but not below 0, since $H_n\ge\ln(n+1)$. Its limit is Euler's constant\index{Euler's constant} $\gamma=0.5772\ldots$, so $H_n\approx\ln n+\gamma$.
+
+\quickq{Does $\sum\frac{5k-2}{3k^2+1}$ converge? And $\sum_{k\ge2}\frac1{k(\ln k)^2}$?}
+
+\section{Ratio and root}
+
+\keyidea{If each term is in the long run about $L$ times the one before, the series behaves like a geometric series with the ratio $L$.}
+
+Use the ratio for factorials, the root when the whole term is a $k$-th power, and a $p$-series for powers of $k$.
+
+\begin{theorem}{Ratio test and root test}\label{thm:m44ratio}\index{ratio test}\index{root test}
+Let $a_k>0$, and suppose that $\frac{a_{k+1}}{a_k}\to L$ or $\sqrt[k]{a_k}\to L$, where $L=\infty$ is allowed. If $L<1$, the series $\sum a_k$ converges. If $L>1$, it diverges, and the terms don't go to 0. If $L=1$, both are possible.
+\end{theorem}
+\begin{proof}[Proof]
+Let $L<1$ and choose $r$ with $L<r<1$. From some index $N$ on, $a_{k+1}\le r\,a_k$, so $a_{N+j}\le a_N\,r^j$, and $\sum a_k$ converges by comparison with a geometric series. In the root test, $a_k\le r^k$ from some index on. If $L>1$, then from some index on the terms rise, or $a_k>1$. For $L=1$ look at $\sum\frac1k$ and $\sum\frac1{k^2}$, whose ratios both go to 1.
+\end{proof}
+
+The proof also bounds the tail. If all ratios after $a_{n+1}$ are at most $r<1$, then $\ s-s_n\le a_{n+1}(1+r+r^2+\cdots)=\frac{a_{n+1}}{1-r}$.
+
+
+For $\sum\frac{k!}{k^k}$ the ratio is $\bigl(\frac k{k+1}\bigr)^k=\frac1{(1+1/k)^k}\to\frac1e$, so it converges. By the binomial theorem $(1+\frac1k)^k\ge1+k\cdot\frac1k=2$, so every ratio is at most $\frac12$, and after ten terms the tail is at most $2a_{11}<0.00028$. With $s_{10}=1.87963$ the sum is 1.880 to three decimals.
+
+The word \emph{limit} matters. For $\sum\frac1k$ every ratio $\frac k{k+1}$ is less than 1, and the series diverges, because the ratios come closer and closer to 1.
+
+\quickq{Does $\sum\frac{(k!)^2}{(2k)!}$ converge?}
+
+\section{Signs and order}
+
+\keyidea{If the signs alternate and the sizes fall to 0, the series converges, and the error is at most the first term you leave out. For other signs, test the sizes alone.}
+
+\begin{theorem}{Series with signs}\label{thm:m44alt}\index{alternating series}\index{absolute convergence!of series}
+\begin{parts}
+\item Let $b_1\ge b_2\ge b_3\ge\cdots$ and $b_k\to0$. Then $b_1-b_2+b_3-b_4+\cdots$ converges, and $|s-s_n|\le b_{n+1}$.
+\item An \textbf{absolutely convergent} series $\sum a_k$, one for which $\sum|a_k|$ converges, converges.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) From $s_n$ to $s_{n+2}$ you take a step of the size $b_{n+1}$ and then a step back of the size $b_{n+2}\le b_{n+1}$. So $s_2,s_4,s_6,\dots$ rise and $s_1,s_3,s_5,\dots$ fall. Since $s_{2m}\le s_{2m-1}\le s_1$, the even ones have a limit $s$, and since $s_{2m+1}-s_{2m}=b_{2m+1}\to0$, the odd ones have the same limit. So $s$ lies between any two neighbors, and these are $b_{n+1}$ apart. (b) $0\le a_k+|a_k|\le2|a_k|$, so $\sum(a_k+|a_k|)$ converges by comparison. Subtract $\sum|a_k|$.
+\end{proof}
+
+By (b), $\sum\frac{\sin k}{k^2}$ converges, since $\bigl|\frac{\sin k}{k^2}\bigr|\le\frac1{k^2}$. By (a), so does the \term{alternating harmonic series} $1-\frac12+\frac13-\cdots$ Its sum is $\ln2$: add all $\frac1k$ up to $2n$ and subtract the even ones twice, and you get $s_{2n}=H_{2n}-H_n\to\lim(\ln2n-\ln n)=\ln2$. Without its signs it diverges. A series that converges, but not absolutely, is called \term[conditional convergence]{conditionally convergent}.
+
+\textbf{Does the order matter?}\index{rearrangement of a series} In an absolutely convergent series it doesn't: every order gives the same sum. But a conditionally convergent one can be reordered to have any sum $T$ you like (Riemann's theorem, both parts are proved in Volume~M14, Chapter~3). For then the positive terms alone have an infinite sum, and so do the negative ones. (With one infinite sum the series would diverge, with none it would converge absolutely.) So take positive terms, in their order, until the sum passes $T$, then negative ones until it is back at $T$ or below, and so on. Every term gets its turn, and since the terms go to 0, the sums go to $T$.
+
+\quickq{Can you reorder $1-\frac14+\frac19-\frac1{16}+\cdots$ so that the sum becomes 100? And $1-\frac13+\frac15-\frac17+\cdots$?}
+
+\section{Power series}
+
+\keyidea{A series in powers of $x-a$ converges at all points closer to $a$ than a certain distance $R$. There you may calculate with it as with a polynomial.}
+
+A \term{power series}\label{def:m44power} with the center $a$ is $\sum_{n=0}^\infty c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\cdots$ with fixed numbers $c_n$ and a variable $x$.
+
+\begin{theorem}{Radius of convergence}\label{thm:m44rad}
+For every power series there is an $R$ with $0\le R\le\infty$, its \term{radius of convergence}, such that it converges absolutely for $|x-a|<R$ and diverges for $|x-a|>R$. If $\left|\frac{c_n}{c_{n+1}}\right|$ has a limit, which may be $\infty$, this limit is $R$.
+\end{theorem}
+\begin{proof}[Proof]
+Suppose the series converges at a point $x_0\ne a$. Its terms there go to 0, so they are all at most some number $B$ in size. For a point $x$ closer to $a$ put $q=\frac{|x-a|}{|x_0-a|}<1$. Then $|c_n(x-a)^n|=|c_n(x_0-a)^n|\,q^n\le B\,q^n$, and by comparison we have absolute convergence at $x$. So let $R$ be the least upper bound of all distances at which there is convergence, or $\infty$. If $\left|\frac{c_n}{c_{n+1}}\right|\to\rho$, the ratio of neighboring terms goes to $\frac{|x-a|}\rho$, and the ratio test gives $R=\rho$.
+\end{proof}
+
+At the endpoints $a\pm R$ the theorem says nothing, so check them one by one. $\sum\frac{x^n}n$ has $\frac{n+1}n\to1$, so $R=1$. At $x=1$ it is harmonic, at $x=-1$ it alternates: it converges for $-1\le x<1$. And $\sum\frac{x^n}{n!}$ has $\frac{(n+1)!}{n!}\to\infty$: it converges for all $x$.
+
+\begin{theorem}{Term by term}\label{thm:m44term}
+Let $f(x)=\sum_{n=0}^\infty c_n(x-a)^n$ have the radius $R>0$. For $|x-a|<R$,
+\[f'(x)=\sum_{n=1}^\infty n\,c_n(x-a)^{n-1},\qquad\int_a^xf(t)\,dt=\sum_{n=0}^\infty\frac{c_n}{n+1}(x-a)^{n+1},\]
+and both series have the radius $R$ again. So $f$ has derivatives of every order there, and $c_n=\frac{f^{(n)}(a)}{n!}$.
+\end{theorem}
+
+For infinitely many terms this needs a proof, and for series of other functions it can fail. Volume~M14, Chapter~8 has the proof. The last sentence says that $f$ determines its coefficients. The series with $c_n=\frac{f^{(n)}(a)}{n!}$ is the \term{Taylor series} of $f$ at $a$, and \emph{any} way to find a power series for $f$ gives this one. From $\frac1{1-x}=1+x+x^2+\cdots$ you get $\frac1{(1-x)^2}=1+2x+3x^2+\cdots$ by differentiating. Integrate $\frac1{1+x^2}=1-x^2+x^4-\cdots$ (put $-x^2$ in place of $x$), and you get $\arctan x=x-\frac{x^3}3+\frac{x^5}5-\cdots$, all for $|x|<1$.
+
+\begin{mistake}
+``The Taylor series of $f$ converges, so its sum is $f$.'' Take $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$. One can show that all its derivatives at 0 are 0, so its Taylor series is $0+0+\cdots$, but $f(x)>0$ for $x\ne0$. The sum is $f(x)$ exactly if the remainder $f(x)-T_n(x)$ goes to 0.
+\end{mistake}
+
+\quickq{Find the radius of $\sum\frac{n\,x^n}{4^n}$. What happens at the endpoints?}
+
+\section{The standard series}
+
+\keyidea{A handful of series is enough. The others come from them by substituting, multiplying, differentiating and integrating.}
+
+\begin{theorem}{The standard series}\label{thm:m44main}\index{Taylor series!standard}\index{binomial series}
+In the last line $p$ is any real number.
+\begin{align*}
+e^x&=1+x+\tfrac{x^2}{2!}+\tfrac{x^3}{3!}+\cdots&&\text{all }x\\
+\sin x&=x-\tfrac{x^3}{3!}+\tfrac{x^5}{5!}-\cdots,\qquad\cos x=1-\tfrac{x^2}{2!}+\tfrac{x^4}{4!}-\cdots&&\text{all }x\\
+\ln(1+x)&=x-\tfrac{x^2}2+\tfrac{x^3}3-\cdots&&-1<x\le1\\
+\arctan x&=x-\tfrac{x^3}3+\tfrac{x^5}5-\cdots&&-1\le x\le1\\
+(1+x)^p&=1+px+\tfrac{p(p-1)}{2!}x^2+\tfrac{p(p-1)(p-2)}{3!}x^3+\cdots&&-1<x<1
+\end{align*}
+\end{theorem}
+\begin{proof}[Proof]
+\emph{Exponential, sine, cosine.} Fix $x$. Between 0 and $x$ all derivatives are at most $e^{|x|}$ in size, so by Taylor's theorem the error is at most $e^{|x|}\frac{|x|^{n+1}}{(n+1)!}$. This goes to 0, because these are terms of the convergent series $\sum\frac{|x|^n}{n!}$.
+
+\emph{Logarithm.} The geometric sum says $\frac1{1+t}=1-t+t^2-\dots+(-t)^{n-1}+\frac{(-t)^n}{1+t}$. Integrate from 0 to $x$. For $0\le x\le1$ the last part is at most $\int_0^1t^n\,dt=\frac1{n+1}$ in size, and for $-1<x<0$ at most $\frac{|x|^{n+1}}{(n+1)(1-|x|)}$. Both go to 0. For the arctangent put $t^2$ in place of $t$. The last line is Problem~22, and for $p=0,1,2,\dots$ the binomial theorem.
+\end{proof}
+
+At $x=1$ you get $\ln2=1-\frac12+\frac13-\cdots$ and $\frac\pi4=1-\frac13+\frac15-\cdots$ For calculating both are far too slow, because $x=1$ lies at the edge. A small $x$ is much better (Problems~10 and~12).
+
+\textbf{An integral and a limit.} The function $e^{-x^2}$ has no elementary antiderivative. But put $-x^2$ into the series of $e^x$ and integrate:
+\[\int_0^1e^{-x^2}dx=\int_0^1\Bigl(1-x^2+\frac{x^4}{2!}-\frac{x^6}{3!}+\cdots\Bigr)dx=1-\frac13+\frac1{5\cdot2!}-\frac1{7\cdot3!}+\frac1{9\cdot4!}-\cdots\]
+The terms alternate and their sizes fall to 0. Nine terms, up to $\frac1{17\cdot8!}$, give $0.7468243$, and the first one left out is $1.5\cdot10^{-7}$ in size, so the integral is $0.746824$ to six decimals.
+
+You can also read off limits of the type $\frac00$: for $x\to0$, $\frac{e^x-1-x}{x^2}=\frac12+\frac x6+\cdots\to\frac12$.
+
+\quickq{Find the first three nonzero terms of the series of $x\,e^{-2x}$ at 0.}
+
+\section{Euler's formula}
+
+\keyidea{Put $it$ into the series of the exponential function. The even powers give the cosine and the odd ones $i$ times the sine: $e^{it}=\cos t+i\sin t$.}
+
+You can't multiply $e$ by itself $i$ times. But $1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\cdots$ needs only addition and multiplication, and complex numbers have both. So for every complex $z$ we \emph{define} $e^z=\sum_{n=0}^\infty\frac{z^n}{n!}$. It converges, since the real and imaginary parts of the terms have at most the size $\frac{|z|^n}{n!}$.
+
+\begin{theorem}{Euler's formula}\label{thm:m44euler}\index{Euler's formula}
+For every real $t$, $\ e^{it}=\cos t+i\sin t$. For all complex $z,w$, $\ e^{z+w}=e^ze^w$. So $\ e^{a+bi}=e^a(\cos b+i\sin b)\ $ for real $a,b$.
+\end{theorem}
+\begin{proof}[Proof]
+The law for $e^{z+w}$ is Problem~24. The powers of $i$ are $1,i,-1,-i$, again and again. So
+\[e^{it}=1+it-\frac{t^2}{2!}-i\frac{t^3}{3!}+\frac{t^4}{4!}+\cdots=\Bigl(1-\frac{t^2}{2!}+\frac{t^4}{4!}-\cdots\Bigr)+i\Bigl(t-\frac{t^3}{3!}+\cdots\Bigr)=\cos t+i\sin t.\qedhere\]
+\end{proof}
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+So $e^{it}$ is the point on the unit circle at the angle $t$, and $e^{i\pi}=-1$. The polar form of Volume~M1 becomes $z=re^{it}$, and ``multiply the lengths, add the angles'' becomes a law of exponents. Read backward, the formula writes waves as exponentials: $\ \cos t=\frac{e^{it}+e^{-it}}2\ $ and $\ \sin t=\frac{e^{it}-e^{-it}}{2i}$. Now every identity between sines and cosines is ordinary algebra. And $e^{(a+bi)t}=e^{at}(\cos bt+i\sin bt)$ has the derivative $(a+bi)e^{(a+bi)t}$, so growth, decay and oscillation are one function. Volumes~M7 and~M8 rest on this.
+\end{minipage}\hfill\begin{minipage}[c]{52mm}\centering\captionsetup{width=50mm}
+\begin{tikzpicture}[fig,scale=1.12]
+\draw[-latex](-1.7,0)--(1.9,0)node[right]{Re};\draw[-latex](0,-0.4)--(0,2.35)node[above]{Im};
+\draw[helper](1,0)arc(0:180:1);
+\draw[-latex,mbblue,line width=1.1pt](0,0)--(1,0);\draw[-latex,mbblue,line width=1.1pt](1,0)--(1,2);\draw[-latex,mbblue,line width=1.1pt](1,2)--(-1,2);\draw[-latex,mbblue,line width=1.1pt](-1,2)--(-1,0.6667);\draw[-latex,mbblue,line width=1.1pt](-1,0.6667)--(-0.3333,0.6667);\draw[mbblue,line width=1.1pt](-0.3333,0.6667)--(-0.3333,0.9333)--(-0.4222,0.9333)--(-0.4222,0.9079);
+\fill(-0.4161,0.9093)circle(1.1pt);
+\node[anchor=north]at(0.5,-0.03){$1$};\node[anchor=west]at(1.03,1.2){$2i$};\node[anchor=south]at(-0.62,2.0){$\frac{(2i)^2}{2!}$};\node[anchor=east]at(-1.05,1.4){$\frac{(2i)^3}{3!}$};\node at(-0.5,0.36){$\frac{(2i)^4}{4!}$};
+\end{tikzpicture}
+\captionof{figure}{The terms of $e^{2i}$. Each makes a quarter turn from the one before.}\label{fig:m44euler}
+\end{minipage}
+
+\quickq{Calculate $e^{i\pi/2}$, $e^{2\pi i}$ and $|e^{3+4i}|$.}
+
+\lab{Your own sine}{\cmd{factorial}}
+
+The polynomial of Example~\ref{ex:m44deg} is good for $|x|\le\frac\pi2$. For other $x$ subtract a multiple of $\pi$. With $x=k\pi+r$ we have $\sin x=\sin r$ for even $k$ and $-\sin r$ for odd $k$. If $k$ is $\frac x\pi$ rounded, then $|r|\le\frac\pi2$. Each term comes from the one before, so no power and no factorial is calculated.
+
+\begin{keepbox}{A sine with a known error}
+\labcode{labs/mysin.m}
+\end{keepbox}
+
+Test it on 1000 points. \cmd{factorial(17)} is $17!$.
+\labcode{labs/ch04_sine.m}
+\labout{labs/out/ch04_sine.txt}
+
+\textbf{Now you.} (a)~Which error does \cmd{mysin} have with 7 terms and with 9? Compare each with the bound. (b)~Try the interval $[10^{15},10^{15}+100]$. What goes wrong? (Neighboring numbers there are 0.125 apart, and the stored \cmd{pi} is off by about $1.2\cdot10^{-16}$.) (c)~Write \cmd{n = taylordeg(r, tol, M)}, which finds the smallest $n$ with $\frac{Mr^{n+1}}{(n+1)!}\le$ \cmd{tol}. Run it for $e^x$ on $[-1,1]$ with the errors $10^{-4}$, $10^{-8}$ and $10^{-12}$, where $M=3$. (d)~Program the construction of Section~4.5: reorder $1-\frac12+\frac13-\cdots$ for the target $T=1.5$. Where are you after 10{,}000 terms?
+
+\projectstep{Now build $e^x$ and $\sin x$ from the four operations, with a proved bound for each.}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{28mm}L{124mm}@{}}\toprule
+Taylor & $T_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k$; $\ $ error $\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$\\
+Which test? & powers of $k$: compare with $\frac1{k^p}$; factorials: ratio; signs: alternating, or test $|a_k|$\\
+Tail after $a_n$ & between $\int_{n+1}^\infty f$ and $\int_n^\infty f$; $\ $ $\frac{a_{n+1}}{1-r}$ for ratios $\le r$; $\ $ $b_{n+1}$ if alternating\\
+Power series & converges for $|x-a|<R=\lim\bigl|\frac{c_n}{c_{n+1}}\bigr|$; test the endpoints; $c_n=\frac{f^{(n)}(a)}{n!}$\\
+Euler's formula & $e^{it}=\cos t+i\sin t$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\setlength{\parskip}{0.4em plus 0.2em}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Find the sums: \begin{mbrow}[itemjoin=\enspace]\item $\sum\limits_{k=1}^\infty\frac5{4^k}$\item $\sum\limits_{k=1}^\infty\frac1{k(k+2)}$\item $\sum\limits_{k=0}^\infty\frac{2^k+(-3)^k}{5^k}$\end{mbrow}
+\end{problem}
+\begin{problem}
+Which series converge? Name the test.\\ \begin{mbrow}[itemjoin=\hspace{5mm}]\item $\sum\frac{k+3}{4k}$\item $\sum\frac1{3\sqrt k-1}$\item $\sum\frac{2^k}{3^k-1}$\item $\sum\frac{k^4}{3^k}$\item $\sum\frac{k!}{100^k}$\item $\sum\bigl(1-\cos\frac1k\bigr)$\end{mbrow}
+\end{problem}
+\begin{problem}
+Absolutely convergent, conditionally convergent or divergent?
+\begin{rowparts}\item $\sum\frac{(-1)^k}{k^2+1}$\item $\sum\frac{(-1)^k}{\ln(k+1)}$\item $\sum\frac{(-1)^k(k+1)}{2k}$\item $\sum\frac{(-1)^kk}{k^2+1}$\end{rowparts}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $T_2$ of $\sqrt x$ at $a=9$.\item Find $T_3$ of $\sqrt[3]{1+x}$ at 0.\item Write $x^3-3x+2$ in powers of $x-2$.\item Find the first three nonzero terms at 0 of $\frac1{1+9x^2}$ and of $\sin x\cos x$. Where do the series hold?\end{mbrow}
+\end{problem}
+\begin{problem}
+Calculate $e^{-0.2}$ with $T_3$ of $e^x$ at 0. Bound the error, and say why the result is too small.
+\end{problem}
+\begin{problem}
+For which $x$ do the series converge? In (d) find only the radius.
+\begin{rowparts}\item $\sum\limits_{n\ge0}\frac{x^n}{5^n}$\item $\sum\limits_{n\ge1}\frac{(x+1)^n}{n\,2^n}$\item $\sum\limits_{n\ge0}\frac{x^{2n}}{9^n}$\item $\sum\limits_{n\ge1}\frac{n!}{n^n}x^n$\end{rowparts}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If $\sum a_k$ converges, then $\sum a_k^2$ converges.\item If $\sum a_k$ converges and $\sum b_k$ diverges, then $\sum(a_k+b_k)$ diverges.\item If a power series with the center 0 converges at $x=4$, it converges at $x=-3$.\item And at $x=-4$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A university wants to pay a prize of \$2{,}000 every year forever, the first time today. The money it hasn't yet paid out earns 4\% interest a year. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that it needs $2{,}000\bigl(1+\frac1{1.04}+\frac1{1.04^2}+\cdots\bigr)$ dollars today, and calculate this.\item How much does it need if the prize grows by 2\% every year? And by 4\%?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) The number $\zeta(1.5)=\sum\frac1{k^{1.5}}$ is needed in the physics of very cold gases. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How many terms do you need until the tail is surely at most 0.001?\item Now add to $s_n$ the middle between the two bounds for the tail. Show that this is wrong by at most $\frac1{\sqrt n}-\frac1{\sqrt{n+1}}$. How many terms do you need now?\item Calculate the number in this way.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\ln\frac{1+x}{1-x}=2\bigl(x+\frac{x^3}3+\frac{x^5}5+\cdots\bigr)$ for $|x|<1$.\item Which $x$ gives $\ln1.5$? Add three terms and bound the tail with a geometric series.\item Which $x$ would give $\ln1000$, and why would you rather use $1000=2^{10}\cdot\frac{1000}{1024}$?\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the limits with series, in (a) to (c) for $x\to0$ and in (d) for $x\to\infty$.
+\begin{rowparts}\item $\frac{\cos x-1+x^2/2}{x^4}$\item $\frac{\ln(1+x)-x}{x^2}$\item $\frac{\sin x-x\cos x}{x^3}$\item $\sqrt{x^2+x}-x$\end{rowparts}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show with the addition formula of the tangent that $\frac\pi4=4\arctan\frac15-\arctan\frac1{239}$. (Double $\arctan\frac15$ twice.)\item Machin used this formula in 1706 to calculate 100 decimals of $\pi$. Show that 7 terms of the first series and 2 of the second give $\pi$ with an error below $4\cdot10^{-11}$.\item About how many terms of $1-\frac13+\frac15-\cdots$ would that take?\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $f$ have four continuous derivatives with $|f^{(4)}|\le M_4$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use Taylor's theorem for $f(x+h)$ and $f(x-h)$ with $n=3$ to show that
+$\frac{f(x+h)-2f(x)+f(x-h)}{h^2}$ differs from $f''(x)$ by at most $\frac{M_4h^2}{12}$.\item Test this for $f(x)=\ln x$ at $x=2$ with $h=0.1$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A pendulum of the length $l$ that swings out to the angle $\alpha$ has the period $T=4\sqrt{\frac lg}\int_0^{\pi/2}\frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}}$ with $k=\sin\frac\alpha2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use the binomial series and $\int_0^{\pi/2}\sin^2\varphi\,d\varphi=\frac\pi4$ to show that $T=2\pi\sqrt{\frac lg}\bigl(1+\frac{k^2}4+\cdots\bigr)$.\item A clock is set for tiny swings but swings out to $10\dg$. By how many seconds a day does it go wrong, and in which direction?\end{mbrow}
+\end{problem}
+\begin{problem}
+Someone throws a die until the first six comes. On average that takes $\sum_{n\ge1}n\cdot\frac16\bigl(\frac56\bigr)^{n-1}$ throws (Volume~M10, Chapter~2 explains why). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find this number with a series from Section~4.6.\item Find $\sum_{n\ge1}n^2x^n$ for $|x|<1$, and calculate $\sum\frac{n^2}{2^n}$.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write $e^{i\pi/3}$ and $e^{\ln3-i\pi/2}$ in the form $a+bi$, and $-2+2i$ in the form $re^{it}$.\item Show with $\cos t=\frac12(e^{it}+e^{-it})$ that $\cos^3t=\frac14\cos3t+\frac34\cos t$.\item Find an antiderivative of $e^{-2x}\cos3x$ with complex numbers.\end{mbrow}
+\end{problem}
+\begin{problem}
+(The leaning tower.) Bricks of length 1 are stacked over the edge of a table, one on each level. Build from the top down, so that the upper $k$ bricks always have their common center of mass exactly above the right edge of brick $k+1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that brick $k+1$ sticks out by $\frac1{2(k+1)}$ over what is below it, so that $n$ bricks reach $\frac12H_n$ beyond the table.\item (Computer.) How many bricks do you need to pass 1, 2 and 3 brick lengths?\item About how many for ten lengths?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Calculate $e^{-20}$ by adding the terms $\frac{(-20)^n}{n!}$ until they no longer change the sum, each term from the one before. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Compare with the true value, about $2.0612\cdot10^{-9}$.\item Which term is the largest, and how large is it? A computer keeps about 16 digits. Explain the error.\item Calculate $e^{20}$ in the same way and take $\frac1{e^{20}}$. Why is this so much better?\end{mbrow}
+\end{problem}
+\begin{problem}
+The function $f(x)=\frac1{1+x^2}$ has all derivatives for every real $x$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its series at 0 and the radius.\item Plot $f$ with $T_4$, $T_8$ and $T_{16}$ on $[-1.5,1.5]$. What do you see?\item On the real line nothing special happens at $\pm1$. Look in the complex plane: where is $1+z^2=0$, and how far is that from 0?\item Guess the radius of the Taylor series of $f$ at $a=1$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Two students. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item ``In $\sum\frac1{k^{1+1/k}}$ the exponent is always greater than 1, so this is a convergent $p$-series.'' What does the series really do, and where is the error?\item The other one puts $x=2$ into the series of $\ln(1+x)$, adds 20 terms and gets $\ln3\approx-34{,}360$. ``More terms will repair it.'' Why won't they? Find $\ln3$ in two ways with points inside the radius, once from $\ln\frac13$ and once with Problem~10. Which one needs fewer terms?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(No nines.) Leave out of the harmonic series every $\frac1n$ for which $n$ has a digit 9 in its decimal form. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How many numbers with $d$ digits have no digit 9?\item Show that the remaining series converges and that its sum is less than 80.\item Show that the terms that were left out have an infinite sum. What does this say about large numbers?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The binomial series.) Let $p$ be a real number that isn't $0,1,2,\ldots$, let $b_0=1$ and $b_n=\frac{p(p-1)\cdots(p-n+1)}{n!}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\sum b_nx^n$ has the radius 1.\item Let $g(x)$ be its sum for $|x|<1$. Show that $(n+1)b_{n+1}+n\,b_n=p\,b_n$, and conclude that $(1+x)g'(x)=p\,g(x)$.\item Differentiate $g(x)(1+x)^{-p}$ and conclude that $g(x)=(1+x)^p$.\item Use $p=-\frac12$ to find four terms of the series of $\arcsin x$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The number $e$ is irrational.)\index{e@$e$ (number), irrational} Suppose $e=\frac pq$ with positive whole numbers $p,q$, and let $s=1+1+\frac1{2!}+\dots+\frac1{q!}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use Taylor's theorem with $n=q$ to show that $0<e-s<\frac3{(q+1)!}$. (Use $e<3$.)\item Show that $q!\,(e-s)$ would be a whole number, and find the contradiction, first for $q\ge2$.\item Why doesn't the argument work for $\ln2=1-\frac12+\frac13-\cdots$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(One law for all exponents.) Let $P_N(z)=\sum_{n=0}^N\frac{z^n}{n!}$, and let $z,w$ be complex numbers. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use the binomial theorem to show that $P_N(z+w)$ is the sum of all $\frac{z^j}{j!}\cdot\frac{w^k}{k!}$ with $j+k\le N$.\item Which terms of $P_N(z)P_N(w)$ are missing there? Conclude that $|P_N(z)P_N(w)-P_N(z+w)|\le P_N(|z|)P_N(|w|)-P_N(|z|+|w|)$.\item Let $N\to\infty$ and conclude that $e^{z+w}=e^ze^w$.\item Find all complex $z$ with $e^z=1$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(An integral and a sum that look alike.) Show that $\int_0^1x^{-x}\,dx=1+\frac1{2^2}+\frac1{3^3}+\frac1{4^4}+\cdots$ in these steps. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $u=-x\ln x$ for $0<x\le1$ and $u=0$ for $x=0$. Show that $0\le u\le\frac1e$, and that $x^{-x}=e^u$ differs from $1+u+\frac{u^2}{2!}+\dots+\frac{u^N}{N!}$ by less than $\frac2{(N+1)!\,e^{N+1}}$.\item Put $x=e^{-t/(n+1)}$ and use $\int_0^\infty t^ne^{-t}\,dt=n!$ from Chapter~2 to show that $\int_0^1(-x\ln x)^n\,dx=\frac{n!}{(n+1)^{n+1}}$.\item Finish the proof.\item How many terms of the sum are enough for an error below $10^{-9}$? Calculate the integral.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

@@ -1,0 +1,397 @@
+\chapter{Areas, Volumes and Curves}
+
+\begin{opening}
+A barrel, a rolling wheel, a comet: how can one idea measure all three?
+\end{opening}
+
+\bigpicture
+
+Cut the thing into pieces so thin that whatever varies is nearly constant on each, and write down \emph{one} piece with school formulas. The pieces add up to a sum of the kind you know from Chapter~1, and its limit is an integral.
+
+A barrel becomes a stack of thin disks. With 90~cm length, a radius of 28~cm at the ends and 35~cm in the middle it holds 303~liters. The path of a stone in a rolling tire becomes a chain of tiny steps, and from road to road it is four wheel diameters long. The line from the Sun to a comet sweeps out thin triangles, equal areas in equal times, so Halley's comet must pass the Sun at about 55~km/s. Such paths aren't graphs of functions, so we give a point by its time, $(x(t),y(t))$, or by its direction.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.46]
+\draw[main,fill=mbtint]plot[domain=-4.5:4.5,samples=40](\x,{3.5-0.034568*\x*\x})arc[start angle=90,end angle=-90,x radius=0.65,y radius=2.8]plot[domain=4.5:-4.5,samples=40](\x,{-3.5+0.034568*\x*\x})arc[start angle=270,end angle=90,x radius=0.65,y radius=2.8];
+\draw[helper](4.5,-2.8)arc[start angle=270,end angle=90,x radius=0.65,y radius=2.8];
+\draw[helper](-5.4,0)--(5.7,0)node[anchor=west]{$x$};
+\fill[mbmid](-0.7,3.483)arc[start angle=90,end angle=270,x radius=0.75,y radius=3.483]--(-0.3,-3.497)arc[start angle=270,end angle=90,x radius=0.75,y radius=3.497]--cycle;
+\draw[main,fill=mbmid!55](-0.3,0)ellipse[x radius=0.75,y radius=3.497];\draw[main](-0.7,3.483)arc[start angle=90,end angle=270,x radius=0.75,y radius=3.483](-0.7,3.483)--(-0.3,3.497)(-0.7,-3.483)--(-0.3,-3.497);
+\draw[-latex,line width=0.8pt](-0.3,0)--(-0.3,3.497);\node[anchor=west,inner sep=1pt]at(0.85,1.65){$f(x)$};\draw[black!60](0.8,1.65)--(-0.22,1.65);
+\draw[-latex](-1.3,3.95)--(-0.72,3.95);\draw[-latex](0.3,3.95)--(-0.28,3.95);\node[anchor=south]at(-0.5,3.95){$dx$};
+\end{scope}
+\node[anchor=west]at(3.35,0){\small\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}lll@{}}\toprule
+total&one thin piece&is about\\\midrule
+area&strip&$(\text{top}-\text{bottom})\,dx$\\
+volume&slice&$A(x)\,dx$\\
+volume&shell&$2\pi x\,f(x)\,dx$\\
+work&short distance&$F(x)\,dx$\\
+moment&strip&$x\,f(x)\,dx$\\
+length&tiny step&$\sqrt{x'(t)^2+y'(t)^2}\,dt$\\
+swept area&thin triangle&$\frac12r(\theta)^2\,d\theta$\\\bottomrule
+\end{tabular}};
+\end{tikzpicture}
+\caption{One disk of the barrel, and the thin pieces of this chapter.}\label{fig:m43map}
+\end{figure}
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}
+\section{Slices and shells}
+
+\keyidea{Add up strips, and you have an area. Add up slices, and you have a volume.}
+
+\textbf{Area.}\index{area!between curves} The region between the graphs of two continuous functions over $[a,b]$ has the area $\int_a^b|f(x)-g(x)|\,dx$. So take top minus bottom between two crossings, or right minus left over $y$ if horizontal strips are simpler. Between the line $x=2y$ and the parabola $x=3-y^2$, which cross at $y=-3$ and $y=1$, the area is $\int_{-3}^1\bigl((3-y^2)-2y\bigr)dy=\frac{32}3$.
+
+\begin{property}{Volume by slices}\label{prop:m43slice}\index{volume!by slicing}
+\begin{parts}
+\item A solid lies between the planes $x=a$ and $x=b$. The plane through $x$ at right angles to the $x$-axis cuts it in a slice of area $A(x)$. If $A$ is continuous, the volume is $\int_a^bA(x)\,dx$.
+\item Let $f\ge g\ge0$ be continuous. If the region between the graphs turns about the $x$-axis, the slices are rings, and this \term{solid of revolution} has the volume $\pi\int_a^b\bigl(f(x)^2-g(x)^2\bigr)dx$.
+\end{parts}
+\end{property}
+
+(a) is what we \emph{mean} by the volume of a curved solid: the piece between two cuts is nearly a prism. (Cuts in another direction give the same number, see Volume~M6, Chapter~3.) In a pyramid or cone of height $h$, the slice at the distance $x$ from the tip is the base $B$ reduced by the factor $\frac xh$, so the volume is $\int_0^hB\,\frac{x^2}{h^2}\,dx=\frac13Bh$. The rings in (b) are called \term[washer]{washers}, or disks if $g=0$. Square first, then subtract.
+
+\begin{example}{The barrel}\label{ex:m43barrel}
+Let the outline of the barrel be a parabola. In decimeters, with the origin in the middle, $f(x)=3.5-cx^2$. At the end $x=4.5$ and $f=2.8$, so $c=\frac{0.7}{4.5^2}$. One dm$^3$ is a liter, and the volume is
+\[V=2\pi\int_0^{4.5}(3.5-cx^2)^2\,dx=2\pi\left[3.5^2x-\frac{7cx^3}3+\frac{c^2x^5}5\right]_0^{4.5}\approx303\text{ dm}^3.\]
+\end{example}
+
+\textbf{Shells.} If the region turns about the $y$-axis, a strip at the distance $x$ sweeps out a thin tube, a \emph{shell}. Cut open and laid flat, it is a sheet: circumference $2\pi x$, height $f(x)$, thickness $dx$.
+
+\begin{theorem}{Shells}\label{thm:m43shell}\index{shell method}\index{volume!by shells}
+Let $0\le a<b$ and let $f\ge0$ be continuous on $[a,b]$. If the region under the graph turns about the $y$-axis, the volume is $V=\int_a^b2\pi x\,f(x)\,dx$. Between two graphs $f\ge g$ the height is $f(x)-g(x)$.
+\end{theorem}
+\begin{proof}[Proof for a falling profile]
+Let $f$ have a continuous derivative $f'<0$, and call its inverse $x(y)$. The slices at right angles to the $y$-axis are washers with the inner radius $a$ and the outer radius $b$ for $y<f(b)$, $x(y)$ above that. Substitute $y=f(x)$, then integrate by parts:
+\[\pi b^2f(b)-\pi a^2f(a)+\int_{f(b)}^{f(a)}\!\!\pi x(y)^2\,dy=\pi b^2f(b)-\pi a^2f(a)-\int_a^b\!\pi x^2f'(x)\,dx=\int_a^b\!2\pi x\,f(x)\,dx.\]
+A rising profile goes the same way. For any $f$ see Volume~M6, Chapter~3.
+\end{proof}
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+At the distance $x$ from its center a hill of rubble is $40\,e^{-x^2/10{,}000}$ high (in m). How much lies within 200~m? The factor $x$ of the shell is just what the substitution $u=\frac{x^2}{10{,}000}$ needs:
+\begin{align*}V&=\int_0^{200}2\pi x\cdot40\,e^{-x^2/10{,}000}\,dx=400{,}000\,\pi\int_0^4e^{-u}\,du\\&=400{,}000\,\pi\,(1-e^{-4})\approx1.23\cdot10^6\text{ m}^3.\end{align*}
+With disks you would integrate a logarithm.
+\end{minipage}\hfill\begin{minipage}[c]{52mm}\centering\captionsetup{width=50mm}
+\begin{tikzpicture}[fig,x=1.03cm,y=1.9cm]
+\fill[mbtint]plot[domain=-2:2,samples=60](\x,{exp(-\x*\x)})--(2,0)--(-2,0)--cycle;
+\draw[main,fill=mbmid!60](-0.95,0.4056)arc[start angle=180,end angle=360,x radius=0.95,y radius=0.085]--(0.95,0)arc[start angle=360,end angle=180,x radius=0.95,y radius=0.085]--cycle;
+\draw[main,fill=mbmid!25](0,0.4056)ellipse[x radius=0.95,y radius=0.085];\draw[main,fill=mbtint](0,0.4056)ellipse[x radius=0.87,y radius=0.068];
+\draw[main,line width=1.1pt]plot[domain=-2:2,samples=60](\x,{exp(-\x*\x)});
+\draw[-latex](-2.2,0)--(2.3,0)node[anchor=west]{$x$};\draw[-latex](0,0)--(0,1.2)node[anchor=south]{$y$};
+\draw[-latex](0,0.4056)--(0.91,0.4056);\node[anchor=south,inner sep=1pt]at(0.42,0.52){$x$};
+\end{tikzpicture}
+\captionof{figure}{A hill and one shell.}\label{fig:m43shell}
+\end{minipage}
+
+\quickq{The region under $y=\frac1x$ from $x=1$ to $x=3$ turns first about the $x$-axis, then about the $y$-axis. Find both volumes.}
+
+\section{Work, pressure and balance}
+
+\keyidea{Force times distance, pressure times area, mass times position: each becomes an integral when one factor varies.}
+
+\begin{method}{Work and force as integrals}\label{met:m43work}\index{work}\index{pressure}
+Let $g=9.8$~m/s$^2$, and let $\rho$ be the density of a liquid (1{,}000~kg/m$^3$ for water).
+\begin{itemize}[leftmargin=5mm,itemsep=0pt,topsep=1pt]
+\item \textbf{A changing force} $F(x)$ does the work $\int_a^bF(x)\,dx$ on the way from $a$ to $b$. A spring that is stretched by $x$ pulls with $F(x)=kx$, so stretching it from 0 to $s$ takes $\frac12ks^2$.
+\item \textbf{Pumping.} A layer with the area $A(x)$ weighs $\rho g\,A(x)\,dx$. Raised by $h(x)$, all layers take the work $\int_a^b\rho g\,A(x)\,h(x)\,dx$.
+\item \textbf{A vertical wall}, $w(x)$ wide at the depth $x$. There the pressure is $\rho gx$ (a law of physics), so the force is $\int_a^b\rho gx\,w(x)\,dx$.
+\end{itemize}
+\end{method}
+
+A tank is a cone with its tip down, 3~m deep, with radius 1.5~m at the top. Pump all its water over the rim. At the depth $x$ the layer has the radius $\frac{3-x}2$ and must rise by $x$. With $\rho g=9{,}800$~N/m$^3$,
+\[W=\int_0^39{,}800\,\pi\,\frac{(3-x)^2}4\,x\,dx=2{,}450\,\pi\int_0^3(9x-6x^2+x^3)\,dx=2{,}450\,\pi\cdot6.75\approx52{,}000\text{ J}.\]
+
+\textbf{Balance.} Masses $m_1,m_2,\dots$ at the places $x_1,x_2,\dots$ balance at $\frac{m_1x_1+m_2x_2+\cdots}{m_1+m_2+\cdots}$. The sum on top is their \term{moment}. In a thin uniform plate the strips are the masses, with the area $(f-g)\,dx$ and their own centers at the height $\frac{f+g}2$. So the region between $f\ge g$ over $[a,b]$, with the area $A>0$, balances at its \term{centroid}\index{center of mass} $(\bar x,\bar y)$,
+\begin{equation}\label{eq:m43com}\bar x=\frac1A\int_a^bx\,\bigl(f(x)-g(x)\bigr)dx,\qquad\bar y=\frac1A\int_a^b\frac{f(x)^2-g(x)^2}2\,dx.\end{equation}
+It lies on every axis of symmetry. For a uniform solid with the slices $A(x)$, $\bar x=\frac1V\int_a^bx\,A(x)\,dx$.
+
+\begin{theorem}{Pappus's theorem}\label{thm:m43pappus}\index{Pappus's theorem}
+A region of area $A$ turns once about an axis in its plane that doesn't cut through it. If its centroid has the distance $d$ from the axis, the solid has the volume $V=2\pi d\cdot A$.
+\end{theorem}
+\begin{proof}[Proof]
+Let the axis be the $y$-axis, so $a\ge0$. By shells, $V=2\pi\int_a^bx\,\bigl(f(x)-g(x)\bigr)dx=2\pi\bar x\,A$, and $d=\bar x$.
+\end{proof}
+
+A life ring, which is a disk of radius 6~cm turned about an axis 30~cm from its center, has the volume $2\pi\cdot30\cdot\pi\cdot6^2\approx21{,}300$~cm$^3$, without any integral.
+
+\quickq{A half disk of radius $r$ turns into a ball of volume $\frac43\pi r^3$. How far is its centroid from the straight side?}
+
+\section{Curves traced in time}
+
+\keyidea{Give $x$ and $y$ as functions of the time $t$. The velocity is the vector $(x',y')$, the slope is $y'$ divided by $x'$, and the length is the integral of the speed.}
+
+A \term{parametric curve}\label{def:m43param} is a pair of continuous functions $x(t),y(t)$ on an interval. The variable $t$ is its \term{parameter}, and the set of all points $(x(t),y(t))$ is its \term[path of a curve]{path}. The pair $(a\cos t,\ b\sin t)$, $0\le t\le2\pi$, runs once around an ellipse, counterclockwise. Remove $t$ to see it: $\frac{x^2}{a^2}+\frac{y^2}{b^2}=\cos^2t+\sin^2t=1$. With $2t$ in place of $t$ you trace it twice as fast. The path is the same, and so is its length.
+
+\begin{theorem}{Slope and length}\label{thm:m43length}\index{arc length}
+Let $x'$ and $y'$ be continuous on $[\alpha,\beta]$.
+\begin{parts}
+\item Where $x'(t)\ne0$, the curve is near this point the graph of a function of $x$, with the slope $\frac{dy}{dx}=\frac{y'(t)}{x'(t)}$.
+\item The length of the curve, counted with every repetition, is $\int_\alpha^\beta\sqrt{x'(t)^2+y'(t)^2}\,dt$. For a graph $y=f(x)$ over $[a,b]$ this is $\int_a^b\sqrt{1+f'(x)^2}\,dx$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) Near this $t$, $x'$ keeps its sign, so $x(t)$ has a differentiable inverse $t(x)$ with the derivative $\frac1{x'(t)}$. The chain rule gives the slope of $y(t(x))$.
+
+(b) The length is the limit of the lengths of chains of chords, as their time steps $\Delta t$ go to 0. By the mean value theorem a chord has $\Delta x=x'(t_1)\,\Delta t$ and $\Delta y=y'(t_2)\,\Delta t$ with two times $t_1,t_2$ in its step, so \emph{exactly} the length $\sqrt{x'(t_1)^2+y'(t_2)^2}\,\Delta t$. For a graph, $t=x$ and $x'=1$, and this is a value of the integrand times $\Delta t$. So the chain lies between the lower and the upper sum, and both go to the integral. In general, put $t_2$ in place of $t_1$. The root changes by at most $|x'(t_1)-x'(t_2)|$, which is as small as you like on \emph{all} steps at once if they are short (Volume~M14, Chapter~4).
+\end{proof}
+
+If only $x'=0$, the tangent is vertical. If both are 0, there may be a sharp tip, a \term{cusp}, as in $(t^2,t^3)$ at $t=0$. For $\frac{d^2y}{dx^2}$ differentiate the slope and divide by $x'$ again.
+
+The \term{speed} $v=\sqrt{x'^2+y'^2}$ is the length of the velocity $\vc v$, and $\vc a=(x'',y'')$ is the \emph{acceleration}.\index{acceleration} From $v^2=\vc v\cdot\vc v$ you get $vv'=\vc v\cdot\vc a$. So at constant speed the acceleration is 0 or at a right angle to the motion. On the circle $(R\cos\omega t,\ R\sin\omega t)$ it is $-\omega^2(x,y)$: it points to the center and has the size $\omega^2R=\frac{v^2}R$. A train at 200~km/h, or 55.6~m/s, whose passengers may feel at most 1~m/s$^2$ sideways needs curves with a radius of at least $55.6^2\approx3{,}090$~m.
+
+\begin{theorem}{The cycloid}\label{thm:m43cyc}
+A stone in the tread of a wheel of radius $r$ that rolls along the $x$-axis moves on the \term{cycloid} $\ x=r(t-\sin t),\ y=r(1-\cos t)$, where $t$ is the angle by which the wheel has turned. One arch has the length $8r$ and the area $3\pi r^2$ below it.
+\end{theorem}
+\begin{minipage}[c]{74mm}\setlength{\parskip}{0.6em}
+\emph{Proof.} The wheel doesn't slip, so the line $OT$ is as long as the arc $TP$, which is $rt$. The center is $C=(rt,r)$. From $C$ to $P$ go $r\sin t$ to the left and $r\cos t$ down.
+
+For the length, $x'=r(1-\cos t)$ and $y'=r\sin t$. So $x'^2+y'^2=2r^2(1-\cos t)=4r^2\sin^2\frac t2$. On $[0,2\pi]$ the root is $2r\sin\frac t2$.
+\end{minipage}\hfill\begin{minipage}[c]{78mm}\centering\captionsetup{width=76mm}
+\begin{tikzpicture}[fig,scale=0.92]
+\draw[-latex](-0.35,0)--(6.7,0)node[anchor=west]{$x$};\draw[-latex](0,-0.2)--(0,2.3)node[anchor=south]{$y$};
+\draw[helper](0,2)--(6.6,2);\node[anchor=east]at(-0.03,2){$2r$};
+\draw[main]plot[domain=0:360,samples=121,variable=\t]({\t*pi/180-sin(\t)},{1-cos(\t)});
+\pgfmathsetmacro\tt{115}\pgfmathsetmacro\cx{\tt*pi/180}
+\coordinate(C)at(\cx,1);\coordinate(T)at(\cx,0);\coordinate(P)at({\cx-sin(\tt)},{1-cos(\tt)});
+\draw[black!60](C)circle(1);\draw[line width=1.8pt,black!70](P)arc(270-\tt:270:1);\draw[line width=1.8pt,black!70](0,0)--(T);
+\pic[ang,angle radius=5mm,"$t$",angle eccentricity=1.45]{angle=P--C--T};
+\draw[other](C)--(P)node[midway,above]{$r$};\draw[other](C)--(T);
+\foreach\t in{0,45,90,135,180,225,270,315,360}\fill[mbblue]({\t*pi/180-sin(\t)},{1-cos(\t)})circle(1pt);
+\fill(C)circle(1pt)(T)circle(1pt);\fill[mbblue](P)circle(1.5pt);\node[anchor=south east]at(P){$P$};\node[anchor=west]at(C){$C$};\node[anchor=north]at(T){$T$};\node[anchor=north east]at(0,0){$O$};
+\node[anchor=north]at(0.9,-0.02){$rt$};\node[anchor=north]at(3.1416,-0.045){$\pi r$};\node[anchor=north]at(6.2832,0){$2\pi r$};
+\end{tikzpicture}
+\captionof{figure}{The stone after each eighth of a turn.}\label{fig:m43cyc}
+\end{minipage}
+
+So $L=\int_0^{2\pi}2r\sin\frac t2\,dt=\bigl[-4r\cos\frac t2\bigr]_0^{2\pi}=8r$. For the area substitute $x=x(t)$ in $\int y\,dx$:
+\[\int_0^{2\pi}y(t)\,x'(t)\,dt=r^2\int_0^{2\pi}(1-2\cos t+\cos^2t)\,dt=r^2(2\pi+0+\pi)=3\pi r^2.\tag*{\qedsymbol}\]
+
+\textbf{Surfaces.}\index{surface area!of a solid of revolution} If a graph $y=f(x)\ge0$ turns about the $x$-axis, each chord sweeps out a band cut from a cone. Its area is the middle circumference times the \emph{slanted} width, and the bands add up to $\ S=\int_a^b2\pi f(x)\sqrt{1+f'(x)^2}\,dx$. (Volume~M6, Chapter~4 defines the area of any curved surface.) On a sphere, $f(x)=\sqrt{r^2-x^2}$ and $f'(x)=\frac{-x}{f(x)}$, so $f\sqrt{1+f'^2}=\sqrt{f^2+x^2}=r$. The zone between two parallel planes at the distance $h$ has the area $2\pi rh$, wherever they cut, and the whole sphere has $4\pi r^2$. For a volume you may replace the pieces by cylinders, but not here: the unit sphere would get $\int_{-1}^12\pi\sqrt{1-x^2}\,dx=\pi^2$ in place of $4\pi$.
+
+\quickq{Find the length of $y=\cosh x$ from $x=0$ to $x=\ln3$.}
+
+\section{Ellipse, hyperbola, parabola}
+
+\keyidea{A fixed sum of two distances gives an ellipse, a fixed difference a hyperbola, and equal distances from a point and a line a parabola.}
+
+These curves are called \term[conic section]{conic sections}, because you get all of them when you cut a cone with a plane. A circle is the limit case with both points in one place.
+
+\begin{definition}{Conic sections}\label{def:m43conic}
+Let $r_1,r_2$ be the distances of a point from $F_1=(-c,0)$ and $F_2=(c,0)$, with $c>0$. An \term{ellipse} consists of all points with $r_1+r_2=2a$, for a fixed $a>c$. A \term{hyperbola} consists of all points with $|r_1-r_2|=2a$, for a fixed $a$ with $0<a<c$. The points $F_1,F_2$ are the \term[focus]{foci}, and $e=\frac ca$ (here not $2.718\ldots$) is the \term{eccentricity}. A \term{parabola} consists of all points with equal distances from one point, its focus, and a line that doesn't contain it, the \term{directrix}. It has $e=1$.
+\end{definition}
+
+\begin{theorem}{Equations and directrices}\label{thm:m43conic}
+The ellipse is $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ with $b^2=a^2-c^2$, and the hyperbola is $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ with $b^2=c^2-a^2$. On both, $r_2$ is $e$ times the distance from $x=\frac ae$, the directrix of $F_2$.
+\end{theorem}
+\begin{proof}[Proof for the ellipse]
+Always $r_1^2-r_2^2=(x+c)^2-(x-c)^2=4cx$. If $r_1+r_2=2a$, divide: $r_1-r_2=\frac{2c}ax=2ex$. Subtract this from $r_1+r_2=2a$ and halve: $r_2=a-ex=e\bigl(\frac ae-x\bigr)$. That is the statement about the line. Squared, it is $(x-c)^2+y^2=(a-ex)^2$, and with $c=ae$ this becomes $(1-e^2)x^2+y^2=a^2(1-e^2)=b^2$. Divide by $b^2$. Read backward, the equation gives $r_2^2=(a-ex)^2$ and in the same way $r_1^2=(a+ex)^2$. Both brackets are positive, as $|x|\le a$ and $e<1$, so $r_1+r_2=2a$. For the hyperbola $r_1=|ex+a|$, $r_2=|ex-a|$, and the same steps work.
+\end{proof}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+The parabola with focus $(0,f)$ and directrix $y=-f$ is $x^2+(y-f)^2=(y+f)^2$, so $y=\frac{x^2}{4f}$.
+
+\textbf{Mirrors.} The tangent of an ellipse at $P$ makes equal angles with the lines from $P$ to the foci (Problem~23). So an elliptic mirror sends light from one focus to the other. A parabolic one collects rays parallel to its axis in its focus. A satellite dish 80~cm wide and 10~cm deep has $10=\frac{40^2}{4f}$, so its receiver sits $f=40$~cm above the bottom.
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering\captionsetup{width=62mm}
+\begin{tikzpicture}[fig,scale=0.72]
+\draw[main](0,0)ellipse[x radius=2.5,y radius=1.5];
+\coordinate(A)at(-2,0);\coordinate(B)at(2,0);\coordinate(P)at({2.5*cos(65)},{1.5*sin(65)});
+\draw[other,-{Latex[length=2mm]}](A)--($(A)!0.55!(P)$);\draw[other](A)--(P);\draw[other,-{Latex[length=2mm]}](P)--($(P)!0.6!(B)$);\draw[other](P)--(B);
+\draw[helper]($(P)+(-1.25,{1.25*0.2798})$)--($(P)+(1.25,{-1.25*0.2798})$);
+\node[dot]at(A){};\node[dot]at(B){};\node[dot]at(P){};\node[anchor=north west,inner sep=1pt]at(-1.95,-0.08){$F_1$};\node[anchor=north east,inner sep=1pt]at(1.95,-0.08){$F_2$};
+\node[anchor=north,inner sep=1pt]at(-0.2,0.62){$r_1$};\node[anchor=east,inner sep=1pt]at(1.42,0.6){$r_2$};\node[anchor=south west,inner sep=2pt]at(P){$P$};
+\draw[thick](3.125,-1.5)--(3.125,1.7);\node[anchor=west]at(3.15,-1.2){$x=\frac ae$};\node at(0,-1.0){$r_1+r_2=2a$};
+\end{tikzpicture}
+\captionof{figure}{From focus to focus.}\label{fig:m43reflect}
+\end{minipage}
+
+\quickq{A gardener fixes a rope of 10~m at two pegs that are 8~m apart, and pulls a stick along the tight rope. How long and wide is the bed?}
+
+\section{Polar coordinates}
+
+\keyidea{Give a point by its distance $r$ from a center and its direction $\theta$. The area swept out by $r(\theta)$ is $\int\frac12r^2\,d\theta$.}
+
+The point with the \term{polar coordinates}\label{def:m43polar} $(r,\theta)$ is $x=r\cos\theta$, $y=r\sin\theta$. The origin is called the \term{pole}. For $r<0$ the point lies at the distance $|r|$ in the \emph{opposite} direction. From $x,y$ you get $r^2=x^2+y^2$, and $\tan\theta=\frac yx$ if you mind the quadrant. The same point has other names: add $2\pi$ to $\theta$, or add $\pi$ and change the sign of $r$.
+
+An equation $r=f(\theta)$ describes a \term{polar curve}. The spiral $r=a\theta$ moves out by $2\pi a$ in each turn. To recognize a curve, multiply by $r$ if this helps: $r=2a\cos\theta$ becomes $x^2+y^2=2ax$, or $(x-a)^2+y^2=a^2$, a circle through the pole.
+
+\begin{theorem}{Area and length in polar coordinates}\label{thm:m43area}\index{area!in polar coordinates}
+Let $f\ge0$ be continuous on $[\alpha,\beta]$, with $\beta-\alpha\le2\pi$. The region $0\le r\le f(\theta)$, $\alpha\le\theta\le\beta$ has the area $\int_\alpha^\beta\frac12f(\theta)^2\,d\theta$. If $f'$ is continuous, the curve $r=f(\theta)$ has the length $\int_\alpha^\beta\sqrt{f^2+f'^2}\,d\theta$.
+\end{theorem}
+\begin{proof}[Proof]
+On a piece of width $\Delta\theta$ let $m$ be the smallest and $M$ the largest value of $f$. This part of the region contains a circular sector of radius $m$ and lies inside one of radius $M$. So its area is between $\frac12m^2\Delta\theta$ and $\frac12M^2\Delta\theta$. Added up, the area lies between every lower and every upper sum of $\frac12f^2$, and only the integral does that. For the length, take $x=f\cos\theta$, $y=f\sin\theta$ with the parameter $\theta$. In $x'^2+y'^2=(f'\cos\theta-f\sin\theta)^2+(f'\sin\theta+f\cos\theta)^2$ the mixed terms cancel, and $f'^2+f^2$ is left. (With the same $x'$ and $y'$, the slope of the curve is $\frac{y'}{x'}$.)
+\end{proof}
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+The curves $r=\cos n\theta$ are \term[rose (polar curve)]{roses}. A petal of $r=\cos3\theta$ begins and ends at the pole, where $\cos3\theta=0$. So the right one has the area
+\[\int_{-\pi/6}^{\pi/6}\tfrac12\cos^23\theta\,d\theta=\tfrac14\int_{-\pi/6}^{\pi/6}(1+\cos6\theta)\,d\theta=\frac\pi{12}\approx0.262.\]
+\end{minipage}\hfill\begin{minipage}[c]{52mm}\centering\captionsetup{width=50mm}
+\begin{tikzpicture}[fig,scale=0.98]
+\fill[mbmid!45]plot[domain=-30:30,samples=60,variable=\t]({\t}:{cos(3*\t)})--cycle;
+\foreach\g in{30,150}\draw[mbgrid](\g+180:1.05)--(\g:1.05);
+\draw[main]plot[domain=0:180,samples=181,variable=\t]({cos(3*\t)*cos(\t)},{cos(3*\t)*sin(\t)});
+\draw[-latex](-1,0)--(1.4,0)node[anchor=west]{$x$};\draw[-latex](0,-1.05)--(0,1.0)node[anchor=south]{$y$};
+\node[anchor=north west,inner sep=1pt]at(1.03,-0.04){1};\node[anchor=south west,inner sep=1pt]at(30:1.07){$\theta=\frac\pi6$};\node[anchor=north west,inner sep=1pt]at(-30:1.07){$\theta=-\frac\pi6$};
+\end{tikzpicture}
+\captionof{figure}{$r=\cos3\theta$}\label{fig:m43polar}
+\end{minipage}
+
+\begin{mistake}
+Draw the curve before you choose the limits. From 0 to $2\pi$ this rose is traced \emph{twice}, since the negative values of $r$ fall on the same petals. And look at the pole separately: two curves $r=f(\theta)$ and $r=g(\theta)$ can meet there although $f(\theta)=g(\theta)$ has no such solution.
+\end{mistake}
+
+\quickq{Which curve is $r=6\sin\theta$? Find its area with $0\le\theta\le\pi$.}
+
+\section{Orbits}
+
+\keyidea{Seen from a focus, all conic sections have the one equation $r=\frac p{1+e\cos\theta}$. Equal areas in equal times then tell you how fast the planet moves.}
+
+Kepler\index{Kepler's laws} found two laws by observation. A planet moves on an ellipse with the Sun at a focus, and the line from the Sun to the planet sweeps out equal areas in equal times. (Mechanics derives both from the law of gravitation.) So put the pole at the Sun.
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+\begin{theorem}{Conics with a focus at the pole}\label{thm:m43orbit}
+Let $p>0$. The equation
+\[r=\frac p{1+e\cos\theta},\qquad1+e\cos\theta>0,\]
+is a circle for $e=0$, an ellipse for $0<e<1$ with $p=a(1-e^2)$, a parabola for $e=1$ and one branch of a hyperbola for $e>1$. The eccentricity is $e$, and a focus is at the pole.
+\end{theorem}
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering\captionsetup{width=62mm}
+\begin{tikzpicture}[fig,scale=0.62]
+\begin{scope}\clip(-4.9,-3.1)rectangle(3.0,3.1);
+\draw[main]plot[domain=0:360,samples=145,variable=\t]({\t}:{1.6/(1+0.6*cos(\t))});
+\draw[main,mbmid]plot[domain=0:360,samples=100,variable=\t]({\t}:1.6);
+\draw[other]plot[domain=-138:138,samples=121,variable=\t]({\t}:{1.6/(1+cos(\t))});
+\draw[helper,thick,black!65]plot[domain=-121:121,samples=121,variable=\t]({\t}:{1.6/(1+1.5*cos(\t))});
+\end{scope}
+\draw[-latex](-4.5,0)--(2.7,0)node[anchor=west]{$x$};\fill(0,0)circle(3pt);\node[anchor=north east,inner sep=2pt]at(-0.05,-0.05){Sun};
+\draw[-latex,line width=0.8pt](0,0)--(0,1.6)node[pos=0.5,anchor=east]{$p$};
+\node[anchor=west]at(1.62,0.45){$e=0$};\node[anchor=north east]at(-3.0,-1.55){$e=0.6$};\node[anchor=east]at(-2.35,2.75){$e=1$};\node[anchor=west]at(-0.75,2.8){$e=1.5$};
+\end{tikzpicture}
+\captionof{figure}{Four orbits, one $p$.}\label{fig:m43orbits}
+\end{minipage}
+
+\begin{proof}[Proof]
+Let $e>0$. On a conic the distance $r$ from a focus is $e$ times the distance from the directrix. Put the pole at this focus, turn the picture until the directrix is the vertical line $x=\frac pe$ to the right of the pole, and take the points on the pole's side of it. Their distance from the line is $\frac pe-r\cos\theta$, so $r=p-er\cos\theta$. Solve for $r$. Conversely, every point with this property lies on the conic, since squaring it led to the equation of the conic. In the ellipse of Theorem~\ref{thm:m43conic} the line is $\frac ae-c$ away from the focus. So $p=e\bigl(\frac ae-ae\bigr)=a(1-e^2)$.
+\end{proof}
+
+For $e<1$ the bottom stays positive and the orbit closes. The nearest point has $\theta=0$ and $r=a(1-e)$, the farthest $\theta=\pi$ and $r=a(1+e)$. For $e\ge1$ the bottom reaches 0 in some direction, and the comet leaves for good.
+
+By Theorem~\ref{thm:m43area} the swept area grows at the rate $\frac12r^2\frac{d\theta}{dt}$. If $T$ is the time for the whole ellipse, with its area $\pi ab$, then Kepler's second law says $\frac12r^2\frac{d\theta}{dt}=\frac{\pi ab}T$ at every moment.
+
+\begin{example}{Halley's comet}\label{ex:m43halley}
+It has $e=0.967$, $a=17.8$~AU and $T\approx75.1$ years. (1~AU, 149.6 million km, is the mean distance of the Earth from the Sun.) The nearest distance is $a(1-e)\approx0.587$~AU, inside the orbit of Venus, and the farthest $a(1+e)\approx35.0$~AU, beyond Neptune. With $b=a\sqrt{1-e^2}\approx4.535$~AU the area grows at the rate $\frac{\pi ab}T\approx3.377$~AU$^2$ per year. At both points $r$ has an extreme value, so $\frac{dr}{dt}=0$ and by Theorem~\ref{thm:m43area} the speed is $r\frac{d\theta}{dt}=\frac2r\cdot3.377$. With 1~AU per year $=$ 4.74~km/s this is 54.5~km/s near the Sun and 0.91~km/s far away.
+\end{example}
+
+\quickq{Which conic is $r=\dfrac{12}{3+2\cos\theta}$, and what are its smallest and largest distances from the pole?}
+
+\lab{Measure from a photo and from a table}{\cmd{imread}, \cmd{image}, \cmd{ginput}}
+
+A computer sees an outline as a table: at the place $x_k$ on the axis the radius is $r_k$. Straight lines in between make each piece a slice of a cone, and \cmd{solid} adds up the exact formulas.
+
+\begin{keepbox}{Volume, surface and center of mass from an outline}
+\labcode{labs/solid.m}
+The places \cmd{x} must increase, and \cmd{S} leaves out the end disks. For points on any curve, \cmd{sum(sqrt(diff(x).\^{}2 + diff(y).\^{}2))} is the length, and the line from $(0,0)$ sweeps out the triangles $\frac12(x_ky_{k+1}-x_{k+1}y_k)$.
+\end{keepbox}
+
+Test it on a ball of radius 1: \cmd{t = linspace(0, pi, 81)} and \cmd{[V, S] = solid(1 - cos(t), sin(t))} give 4.1872 and 12.5639, where $\frac43\pi=4.1888$ and $4\pi=12.5664$ are right.
+
+Now photograph a bottle from a few meters away. \cmd{imread} loads it, \cmd{image} shows it, and \cmd{ginput} returns the points that you click. One complex division (Volume~M1) turns and scales the picture, so that $x$ is the real part and $r$ the size of the imaginary part.
+
+\labcode{labs/ch03_photo.m}
+
+\textbf{Now you.} (a)~Compare with the water that the bottle holds, and aim for 5\%. Which way does the thickness of the glass push your result? (b)~In \cmd{solid}, leave the root out of \cmd{S}. To which number does the area of the ball now tend? (c)~The barrel stands upright. How high do 100~liters reach? (Use \cmd{fzero}.) (d)~Halley's comet has $r=0.587,\ 0.627,\ 0.729,\ 0.865,\ 1.015$~AU and $\theta=0,\ 29.4,\ 52.8,\ 69.7,\ 81.8$ degrees at the days 0, 10, 20, 30, 40. Compare the four triangles with Example~\ref{ex:m43halley}. Why are they too small, the first most of all?
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}L{32mm}L{120mm}@{}}
+\toprule
+Area, volume & $\int|f-g|\,dx$; slices $\int A(x)\,dx$; washers $\pi\int(f^2-g^2)\,dx$; shells $\int2\pi xf\,dx$\\
+Work, wall & $\int F\,dx$, $\int\rho gx\,w(x)\,dx$; Pappus $V=2\pi dA$; surface $\int2\pi f\sqrt{1+f'^2}\,dx$\\
+Curve $x(t),y(t)$ & slope $\frac{y'}{x'}$; length $\int\sqrt{x'^2+y'^2}\,dt$; area below $\int y\,x'\,dt$\\
+Conics & $\frac{x^2}{a^2}\pm\frac{y^2}{b^2}=1$ with $c^2=a^2\mp b^2$, $e=\frac ca$; $\ y=\frac{x^2}{4f}$\\
+Polar, orbit & area $\int\frac12r^2\,d\theta$; length $\int\sqrt{r^2+r'^2}\,d\theta$; $\ r=\frac p{1+e\cos\theta}$, $\ \frac12r^2\frac{d\theta}{dt}=\frac{\pi ab}T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\setlength{\parskip}{0.4em plus 0.2em}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Find the areas between \begin{mbrow}[itemjoin=\space]\item $x^2$, $3x$,\item $x=y^2$, $x=y+6$,\item $\sin x$, $\cos x$ on $[0,\pi]$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the volume if the region between $x^2$, $2x$ turns about \begin{mbrow}[itemjoin=\space]\item $y=0$,\item $x=0$,\item $y=5$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Describe solids of revolution with these volumes, and find the volumes: \begin{mbrow}[itemjoin=\space]\item $\pi\int_{-3}^3(9-x^2)\,dx$,\item $\int_0^32\pi x\,(3-x)\,dx$,\item $\pi\int_0^1(x-x^4)\,dx$.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\space]\item A force of 12~N holds a spring 8~cm longer than at rest. How much work do the first 8~cm take, and the next 8~cm?\item Find the centroid of the region under $\sqrt x$, $0\le x\le4$, and check $\bar y$ with Pappus.\item And of a solid cone of height $h$.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\space]\item Remove the parameter from $x=5\sin t$, $y=5\cos t$, $0\le t\le\pi$, and from $x=e^t$, $y=e^{-2t}$, all real $t$. Say which part is traced, and how.\item For $x=t^3-3t$, $y=t^2$ find all points with a horizontal or vertical tangent, and the point where the curve crosses itself.\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the lengths: \begin{mbrow}[itemjoin=\space]\item $\frac23x^{3/2}$, $[0,8]$;\item $\frac{x^2}4-\frac{\ln x}2$, $[1,2]$;\item $r=\theta^2$, $0\le\theta\le\sqrt{12}$.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\space]\item Give the point $(-3,3\sqrt3)$ in polar coordinates, once with $r>0$ and once with $r<0$.\item Name the curve $r=4\sin\theta-2\cos\theta$.\item Find the area inside $r=3+\cos\theta$.\item Find the foci and the eccentricity of $\frac{x^2}{25}+\frac{y^2}9=1$ and of $\frac{x^2}9-\frac{y^2}{16}=1$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A magnifying lens, 50~mm wide with a sharp edge, is flat on one side and part of a sphere of radius 100~mm on the other. \begin{mbrow}[itemjoin=\space]\item Show with disks that a cap of height $h$, cut from a ball of radius $R$, has the volume $\pi h^2\bigl(R-\frac h3\bigr)$.\item How thick is the lens in the middle, and what is its mass, if glass has 2.5~g/cm$^3$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A bowl has the shape of $y=\frac{x^2}6$, turned about the $y$-axis, and is 6~cm deep. \begin{mbrow}[itemjoin=\space]\item Find its volume with disks and again with shells.\item Up to which height is it half full?\item When it is full, how deep is the center of mass of the water?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\space]\item A round hole through the center of a ball is $h$ long. Show that the volume $\pi h^3/6$ is left, whatever the radius of the ball.\item A tent has a round floor of radius 3~m, and every cut at right angles to one diameter is a square. Find its volume.\end{mbrow}
+\end{problem}
+\begin{problem}
+A power line hangs between two masts of the same height, 80~m apart, with the shape $y=200\cosh\frac x{200}$ (in m). \begin{mbrow}[itemjoin=\space]\item How far does it sag, and how long is it?\item For masts at the distance $w$ and the sag $s$, engineers take the length $w+\frac{8s^2}{3w}$. How good is that here? Derive it with a parabola for the curve and $1+\frac u2$ for $\sqrt{1+u}$.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\space]\item Show that the water force on a vertical plate is its area times the pressure at its centroid.\item Find the force on a round aquarium window of radius 0.5~m with its center 3~m below the surface.\item Show that pumping a full tank empty over the rim takes the weight of the water times the depth of its center of mass. Find it for a cylinder on its side, 4~m long, radius 1~m.\end{mbrow}
+\end{problem}
+\begin{problem}
+A train wheel rolls with the radius 45~cm, and its rim, the flange, reaches 3~cm below the rail. A point at the distance $d$ from the center is below the center at $t=0$. \begin{mbrow}[itemjoin=\space]\item Show that it moves on $x=rt-d\sin t$, $y=r-d\cos t$, where $r$ is the rolling radius.\item The train moves at 30~m/s. With which velocity does the lowest point of the flange move?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two microphones stand at $(\pm300,0)$, in m. A bang reaches the right one 1.00~s before the left one. Sound travels at 340~m/s. \begin{mbrow}[itemjoin=\space]\item On which curve does the source lie? Give its equation.\item It is known to be on the line $y=400$. Where is it?\end{mbrow}
+\end{problem}
+\begin{problem}
+Paper 0.15~mm thick is wound on a core until the radius has grown from 2.0 to 5.0~cm. Treat it as the spiral $r=2+k\theta$ (in cm). \begin{mbrow}[itemjoin=\space]\item Find $k$ and the number of turns.\item Find its length. Why may you leave out $r'$?\item Check it with the area of the ring.\end{mbrow}
+\end{problem}
+\begin{problem}
+A probe flies to Mars on an ellipse with the Sun in its focus. Its nearest point touches the orbit of the Earth ($r=1$~AU) and its farthest the orbit of Mars ($r=1.524$~AU), both taken as circles. \begin{mbrow}[itemjoin=\space]\item Find $a$, $e$ and the equation of the ellipse.\item By Kepler's third law the full time around is $a^{3/2}$ years. How many days does the trip take?\item Compare the speeds at the two ends of the trip.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) The length of an ellipse with half axes $a>b$ has no elementary formula. Ramanujan's approximation is $\pi\bigl(3(a+b)-\sqrt{(3a+b)(a+3b)}\bigr)$. \begin{mbrow}[itemjoin=\space]\item Write the exact length as an integral, and show without a computer that it lies between $2\pi b$ and $2\pi a$.\item For $a=1$ and $b=0.8,\ 0.5,\ 0.2$ compare the approximation with \cmd{integral}. When is it good?\item How long is the orbit of Halley's comet?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+In 1613 Kepler watched a wine merchant measure barrels with a rod. It went through the hole in the side to the farthest point of one end, and its length $d$ gave the volume. Take a cylinder of length $2u$ first. \begin{mbrow}[itemjoin=\space]\item Show that $V=\frac\pi2u\,(d^2-u^2)$. Can two barrels with the same $d$ hold different amounts?\item For which $u$ is $V$ largest? How much is lost if $u$ is 10\% off?\item Calculate $d$ for the barrel of Example~\ref{ex:m43barrel}, and compare the largest $V$ with its true volume. Why did the rod work?\end{mbrow}
+\end{problem}
+\begin{problem}
+Three students, three errors. Explain each one and correct the result. \begin{mbrow}[itemjoin=\space]\item ``The point $(\cos^2t,\ \sin^2t)$, $0\le t\le2\pi$, has a path of the length $\int_0^{2\pi}2\sqrt2\,|\sin t\cos t|\,dt=4\sqrt2$.''\item ``For $x=t^2$, $y=t^3$ we have $\frac{d^2y}{dx^2}=\frac{6t}2=3t$.''\item ``The curve $r=1+\cos\theta$ has the length $\int_0^{2\pi}2\cos\frac\theta2\,d\theta=0$.''\end{mbrow}
+\end{problem}
+\begin{problem}
+Roll a coin around an equal one on a table, without slipping. \begin{mbrow}[itemjoin=\space]\item How many full turns does it make? Try it.\item Let both have the radius $a$, and the fixed one its center at the origin. A mark on the edge of the moving coin starts at the contact point $(a,0)$. Show that it moves on $x=2a\cos t-a\cos2t$, $y=2a\sin t-a\sin2t$.\item Take $(a,0)$ as the pole and find the polar equation, the length and the enclosed area.\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Why $2\pi r$ and $\pi r^2$ have the same $\pi$.) The arc of the unit circle from $(0,1)$ to $P=(x,\sqrt{1-x^2})$, $0\le x<1$, has the length $L(x)$, and $S(x)$ is the area of the sector between it and the center. \begin{mbrow}[itemjoin=\space]\item Write $L$ and $S$ with integrals, without any sine. (For $S$, take the area under the arc and subtract a triangle.)\item Show that $L'(x)=2S'(x)$, and conclude $L(x)=2S(x)$.\item Let $\pi$ be defined as half the circumference of the unit circle. Deduce from (b), with $x=\frac1{\sqrt2}$ and symmetry, that the unit disk has the area $\pi$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A water clock.) A bowl with the profile $x=r(y)$, turned about the $y$-axis, has a small hole at the bottom, $y=0$. By a law of physics, water of height $y$ runs out at the rate $k\sqrt y$ (volume per time), $k>0$. \begin{mbrow}[itemjoin=\space]\item Show that the level falls at the rate $\frac{k\sqrt y}{\pi r(y)^2}$.\item For which shapes does the level fall at a constant rate $c$?\item A clock is to run 12~hours, with 30~cm of water at the start and a radius of 15~cm there. Find $c$, the profile and the volume of water.\item How long does a \emph{cylinder} with this radius, height and hole take to run empty? (As $y\to0$, take a limit.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+\begin{mbrow}[itemjoin=\space]\item A point $P(t)$ moves along an ellipse with velocity $\vc v\ne\vc 0$. Let $\vc u_1$ and $\vc u_2$ be the unit vectors from $F_1$ to $P$ and from $F_2$ to $P$. Show that $r_1'=\vc u_1\cdot\vc v$ and $r_2'=\vc u_2\cdot\vc v$.\item Deduce that the lines from $P$ to the foci make equal angles with the tangent, so rays from one focus are reflected to the other.\item Prove that a parabola collects rays parallel to its axis.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A planet moves on $x=a\cos E$, $y=b\sin E$ with the Sun at the focus $(ea,0)$. At the time $t=0$ it is at the nearest point, $E=0$. \begin{mbrow}[itemjoin=\space]\item Show that up to $E\in[0,\pi]$ the line from the Sun has swept out the area $\frac12ab(E-e\sin E)$. (Start with the area seen from the center.)\item Deduce \term{Kepler's equation} $\ \frac{2\pi t}T=E-e\sin E$, and show that $r=a(1-e\cos E)$.\item Where is Halley's comet ten years after its nearest point? Solve for $E$ with Newton's method, find $r$, and compare $r$ with $a$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(From the orbit to the force.) A body moves on $r=\frac p{1+e\cos\theta}$ with the Sun at the pole, and $r^2\frac{d\theta}{dt}=h$ is constant. \begin{mbrow}[itemjoin=\space]\item Show that the velocity is $\ \frac{dx}{dt}=-\frac hp\sin\theta$, $\ \frac{dy}{dt}=\frac hp(e+\cos\theta)$.\item Show that the acceleration always points to the Sun and has the size $\frac{h^2}{p\,r^2}$.\item For an ellipse write $\frac{h^2}p$ with $a$ and $T$. What follows if all planets have the same value of $\frac{a^3}{T^2}$?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems
