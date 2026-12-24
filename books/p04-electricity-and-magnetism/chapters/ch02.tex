@@ -1,0 +1,454 @@
+\chapter{Potential, Capacitance and Current}
+
+\begin{opening}
+The electrons in a lamp cord crawl more slowly than a snail. Why does the light still come on at once, and what does the battery give to a charge?
+\end{opening}
+
+\bigpicture
+
+A battery of 1.5~V doesn't make charge. It gives 1.5~J to each coulomb that passes. The free electrons are everywhere in the wire and the lamp, and they all start to drift as soon as there is a field where they are. The field runs along the wire faster than half the speed of light.
+
+For charges at rest or in a steady current, the field has a landscape. Every point gets a number, the \emph{potential} $V$, which works like a height. The field is its slope, and pushes positive charges downhill. The battery lifts each charge up, and it slides down through the lamp (Figure~\ref{fig:p42loop}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.95]
+\draw[rope](0,0)rectangle(4.2,2.0);
+\draw[helper](-0.75,0.2)rectangle(0.55,1.8);\node[anchor=south east,inner sep=2pt]at(-0.15,1.85){battery};
+\fill[white](-0.2,0.5)rectangle(0.2,0.68);\draw[line width=0.9pt](-0.32,0.68)--(0.32,0.68);\draw[line width=2.2pt](-0.16,0.5)--(0.16,0.5);\node[anchor=east]at(-0.75,0.6){1.5~V};
+\draw[body](-0.13,1.05)rectangle(0.13,1.6);\node[anchor=east]at(-0.75,1.35){0.3~$\Omega$};
+\draw[body](4.2,1.0)circle(0.36);\draw($(4.2,1.0)+(45:0.36)$)--($(4.2,1.0)+(225:0.36)$)($(4.2,1.0)+(135:0.36)$)--($(4.2,1.0)+(-45:0.36)$);\node[anchor=east]at(3.8,1.0){2.7~$\Omega$};
+\draw[velo](1.6,2.0)--(2.5,2.0)node[midway,anchor=south]{0.5~A};
+\foreach\p/\q in{{(0,0)}/a,{(0,2)}/b,{(4.2,2)}/c,{(4.2,0)}/d}\fill\p circle(1.6pt);
+\node[anchor=north]at(0,-0.03){$a$};\node[anchor=south west,inner sep=2pt]at(0.05,2.0){$b$};\node[anchor=south west,inner sep=2pt]at(4.2,2){$c$};\node[anchor=north]at(4.2,-0.03){$d$};
+\end{scope}
+\begin{scope}[xshift=6.4cm,yshift=-0.15cm]
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=8.4cm,height=3.8cm,xmin=0,xmax=10.6,ymin=0,ymax=1.75,xtick={0,3,6.5,8,10},xticklabels={$a$,$b$,$c$,$d$,$a$},ytick={0.5,1,1.5},xlabel={},ylabel={$V$ (V)},grid=major]
+\addplot[main,line width=1.3pt]coordinates{(0,0)(0.9,0)(0.9,1.5)(1.7,1.5)(2.6,1.35)(6.5,1.35)(6.7,1.35)(7.8,0)(10,0)};
+\node[font=\scriptsize,anchor=west,fill=white,inner sep=1pt]at(axis cs:1.05,0.72){battery lifts};\node[font=\scriptsize,anchor=south]at(axis cs:4.6,1.36){wire: nearly level};\node[font=\scriptsize,anchor=west,fill=white,inner sep=1pt]at(axis cs:7.45,0.85){lamp};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{The potential on the way around. Some height is lost inside the battery.}\label{fig:p42loop}
+\end{figure}
+
+One number per point is easier to handle than an arrow. It tells how much charge two plates hold, where a spark will jump, and how strong a current is.
+
+\enlargethispage{0.7\baselineskip}
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Potential and voltage}
+
+\keyidea{The work of the field between two points is the same on every path. Divided by the charge it is the voltage between them.}
+
+The field of a point charge is a gradient, $\frac{kQ}{r^2}\hat{\vc r}=-\nabla\frac{kQ}r$. Fields add, so the field of \emph{all} charges at rest is a gradient too. Then the work $q\int\vc E\cdot d\vc r$ depends only on the ends of the path (Volume~M6, Chapter~4), so we can give charges a potential energy $U$.
+
+\begin{definition}{Potential}\label{def:p42V}\index{potential!electric}\index{voltage}
+The \term[potential!electric]{electric potential} at a point is $V=U/q$, where $U$ is the potential energy of a small charge $q$ there. The \term{voltage} between $A$ and $B$ is the difference
+\[V(B)-V(A)=-\int_A^B\vc E\cdot d\vc r.\]
+The unit is the \term[volt (unit)]{volt}, 1~V $=$ 1~J/C, and so the field has the unit V/m $=$ N/C.
+\end{definition}
+
+\begin{property}{Potential and energy of point charges}\label{prop:p42pt}\index{potential energy!electric}
+With $V=0$ far away:
+\begin{parts}
+\item Charges $q_i$ at the distances $r_i$ from a point make there $V=\sum\frac{kq_i}{r_i}$, a spread-out charge $V=\int\frac{k\,dq}r$.
+\item Two charges at the distance $r$ have the energy $U=\frac{kq_1q_2}r$. For more, add over all pairs, each pair once.
+\item If only $\vc E$ does work, $\frac12mv^2+qV$ stays constant.
+\end{parts}
+\end{property}
+\begin{proof}[Proof]
+(a) For one charge $-\int_\infty^r\frac{kq}{s^2}\,ds=\frac{kq}r$, and the rest is adding. (b) Bring the charges in one by one. Each newcomer needs the work against all that are already there. (c) is conservation of energy.
+\end{proof}
+
+Potentials add as plain numbers, without components. For charged particles the \term[electronvolt (unit)]{electronvolt} is handy, the energy of the charge $e$ after 1~V: 1~eV $=1.602\cdot10^{-19}$~J. An electron that passes 1~V from rest is already at $\sqrt{2e\cdot1\text{ V}/m_e}=593$~km/s. After 2{,}000~V, in the tube of an old oscilloscope, it has $593\sqrt{2{,}000}=26{,}500$~km/s, whatever the shape of the field in between.
+
+\textbf{A ball of charge.} How much energy does it take to fill a ball of radius $R$ evenly with the charge $Q$? Add thin shells. When the radius is $r$, the ball has $q=Q\frac{r^3}{R^3}$ and the next shell brings $dq=\frac{3Qr^2}{R^3}\,dr$. So\index{energy!of a charged ball}
+\[U=\int\frac{kq\,dq}r=\int_0^R\frac{3kQ^2r^4}{R^6}\,dr=\frac{3kQ^2}{5R}.\]
+For a uranium nucleus this is about 950~MeV. When it splits, a good part of it is set free (Problem~8).
+
+\quickq{$A$ has the potential 20~V and $B$ has $-30$~V. An electron and a proton each fly from $A$ to $B$. By how many electronvolts does the kinetic energy of each change?}
+
+\section{The field is the slope}
+
+\keyidea{$\vc E=-\nabla V$. The field points straight downhill, across the lines of equal potential, and is strong where they are close together.}
+
+\begin{property}{Field and potential of charges at rest}\label{prop:p42grad}\index{equipotential}\index{Poisson's equation}
+\[\vc E=-\nabla V,\qquad\nabla\times\vc E=\vc0,\qquad\nabla^2V=-\frac\rho{\varepsilon_0}.\]
+\end{property}
+\begin{proof}[Proof]
+For a small step the definition of $V$ says $dV=-\vc E\cdot d\vc r$, and this is the first equation. The curl of a gradient is $\vc0$. Put the first into $\nabla\cdot\vc E=\frac\rho{\varepsilon_0}$. ($\nabla^2$ is the Laplacian of Volume~M6. We don't write it as $\Delta$, which means a difference here.)
+\end{proof}
+
+
+A surface with one value of $V$ is an \term{equipotential}. The gradient is perpendicular to it, so moving a charge along it takes no work. In a uniform field, as between two plates at the distance $d$, the voltage is $Ed$. With 9~V across 3~mm the field is 3{,}000~V/m.
+
+Now the field of a ring takes one line: all of it is at the distance $\sqrt{x^2+a^2}$, so $V=\frac{kQ}{\sqrt{x^2+a^2}}$, and $-\frac{dV}{dx}$ is the formula of Chapter~1. A dipole is just as short, and now we get its field in \emph{every} direction.\vspace{1mm}
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+\begin{property}{Potential of a dipole, $r\gg d$}\label{prop:p42dip}\index{dipole!potential of}
+\[V=\frac{kp\cos\theta}{r^2},\ \ E_r=\frac{2kp\cos\theta}{r^3},\ \ E_\theta=\frac{kp\sin\theta}{r^3}\]
+\end{property}
+\emph{Proof.} From far away the two distances differ by $r_--r_+\approx d\cos\theta$, where $\theta$ is the angle to $\vc p$. So $V=kq\,\frac{r_--r_+}{r_+r_-}\approx\frac{kqd\cos\theta}{r^2}$, since $r_+r_-\approx r^2$. A step outward has the length $dr$ and a step around $r\,d\theta$, so $E_r=-\frac{\partial V}{\partial r}$ and $E_\theta=-\frac1r\frac{\partial V}{\partial\theta}$.\hfill\textcolor{mbblue}{$\blacksquare$}
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering\captionsetup{width=58mm}
+\tikzset{fl/.style={mbblue,line width=0.7pt},fa/.style={-{Latex[length=1.8mm,width=1.4mm]},mbblue,line width=0.7pt},eq/.style={black!70,line width=0.5pt}}
+\begin{tikzpicture}[fig,scale=1.12]
+\begin{scope}\clip(-2.6,-1.7)rectangle(2.6,1.7);
+\draw[eq]plot[smooth]coordinates{(-0.63,-1.70)(-0.48,-1.53)(-0.36,-1.33)(-0.26,-1.13)(-0.19,-0.91)(-0.13,-0.68)(-0.10,-0.46)(-0.08,-0.23)(-0.07,0.00)(-0.08,0.23)(-0.10,0.46)(-0.13,0.68)(-0.19,0.91)(-0.26,1.13)(-0.36,1.33)(-0.48,1.53)(-0.63,1.70)};
+\draw[eq]plot[smooth]coordinates{(0.63,-1.70)(0.48,-1.53)(0.36,-1.33)(0.26,-1.13)(0.19,-0.91)(0.13,-0.68)(0.10,-0.46)(0.08,-0.23)(0.07,0.00)(0.08,0.23)(0.10,0.46)(0.13,0.68)(0.19,0.91)(0.26,1.13)(0.36,1.33)(0.48,1.53)(0.63,1.70)};
+\draw[eq]plot[smooth cycle]coordinates{(-1.36,-1.35)(-1.14,-1.33)(-0.92,-1.27)(-0.72,-1.17)(-0.55,-1.03)(-0.40,-0.86)(-0.30,-0.66)(-0.23,-0.45)(-0.18,-0.23)(-0.17,-0.01)(-0.18,0.22)(-0.22,0.44)(-0.29,0.65)(-0.40,0.85)(-0.54,1.02)(-0.71,1.17)(-0.91,1.27)(-1.13,1.33)(-1.35,1.35)(-1.57,1.32)(-1.78,1.25)(-1.98,1.14)(-2.16,1.01)(-2.31,0.84)(-2.43,0.65)(-2.52,0.45)(-2.57,0.23)(-2.59,0.01)(-2.57,-0.22)(-2.52,-0.44)(-2.43,-0.64)(-2.32,-0.83)(-2.17,-1.00)(-1.99,-1.14)(-1.79,-1.25)(-1.58,-1.32)};
+\draw[eq]plot[smooth cycle]coordinates{(1.36,-1.35)(1.14,-1.33)(0.92,-1.27)(0.72,-1.17)(0.55,-1.03)(0.40,-0.86)(0.30,-0.66)(0.23,-0.45)(0.18,-0.23)(0.17,-0.01)(0.18,0.22)(0.22,0.44)(0.29,0.65)(0.40,0.85)(0.54,1.02)(0.71,1.17)(0.91,1.27)(1.13,1.33)(1.35,1.35)(1.57,1.32)(1.78,1.25)(1.98,1.14)(2.16,1.01)(2.31,0.84)(2.43,0.65)(2.52,0.45)(2.57,0.23)(2.59,0.01)(2.57,-0.22)(2.52,-0.44)(2.43,-0.64)(2.32,-0.83)(2.17,-1.00)(1.99,-1.14)(1.79,-1.25)(1.58,-1.32)};
+\draw[eq]plot[smooth cycle]coordinates{(-1.17,-0.87)(-0.95,-0.85)(-0.74,-0.77)(-0.57,-0.64)(-0.43,-0.46)(-0.35,-0.26)(-0.32,-0.04)(-0.33,0.18)(-0.40,0.40)(-0.51,0.58)(-0.68,0.73)(-0.88,0.83)(-1.09,0.87)(-1.31,0.85)(-1.52,0.77)(-1.70,0.63)(-1.84,0.46)(-1.93,0.26)(-1.96,0.04)(-1.94,-0.18)(-1.87,-0.39)(-1.75,-0.58)(-1.59,-0.73)(-1.39,-0.83)};
+\draw[eq]plot[smooth cycle]coordinates{(1.17,-0.87)(0.95,-0.85)(0.74,-0.77)(0.57,-0.64)(0.43,-0.46)(0.35,-0.26)(0.32,-0.04)(0.33,0.18)(0.40,0.40)(0.51,0.58)(0.68,0.73)(0.88,0.83)(1.09,0.87)(1.31,0.85)(1.52,0.77)(1.70,0.63)(1.84,0.46)(1.93,0.26)(1.96,0.04)(1.94,-0.18)(1.87,-0.39)(1.75,-0.58)(1.59,-0.73)(1.39,-0.83)};
+\draw[eq]plot[smooth cycle]coordinates{(-1.07,-0.53)(-0.95,-0.53)(-0.84,-0.49)(-0.73,-0.43)(-0.64,-0.35)(-0.57,-0.25)(-0.53,-0.13)(-0.51,-0.01)(-0.53,0.11)(-0.56,0.23)(-0.63,0.33)(-0.71,0.42)(-0.82,0.48)(-0.93,0.52)(-1.06,0.53)(-1.18,0.51)(-1.29,0.46)(-1.39,0.39)(-1.47,0.30)(-1.52,0.19)(-1.55,0.07)(-1.56,-0.05)(-1.53,-0.17)(-1.48,-0.28)(-1.40,-0.38)(-1.31,-0.45)(-1.19,-0.51)};
+\draw[eq]plot[smooth cycle]coordinates{(1.07,-0.53)(0.95,-0.53)(0.84,-0.49)(0.73,-0.43)(0.64,-0.35)(0.57,-0.25)(0.53,-0.13)(0.51,-0.01)(0.53,0.11)(0.56,0.23)(0.63,0.33)(0.71,0.42)(0.82,0.48)(0.93,0.52)(1.06,0.53)(1.18,0.51)(1.29,0.46)(1.39,0.39)(1.47,0.30)(1.52,0.19)(1.55,0.07)(1.56,-0.05)(1.53,-0.17)(1.48,-0.28)(1.40,-0.38)(1.31,-0.45)(1.19,-0.51)};
+\draw[eq](0,-1.7)--(0,1.7);
+\draw[fl]plot[smooth]coordinates{(-0.96,0.03)(-0.81,0.12)(-0.66,0.22)(-0.51,0.30)(-0.34,0.37)(-0.17,0.42)(0.00,0.44)(0.18,0.42)(0.35,0.37)(0.51,0.30)(0.66,0.22)(0.81,0.12)(0.96,0.03)};
+\draw[fa](0.058,0.431)--(0.197,0.414);
+\draw[fl]plot[smooth]coordinates{(-0.96,-0.03)(-0.81,-0.12)(-0.66,-0.22)(-0.51,-0.30)(-0.34,-0.37)(-0.17,-0.42)(0.00,-0.44)(0.18,-0.42)(0.35,-0.37)(0.51,-0.30)(0.66,-0.22)(0.81,-0.12)(0.96,-0.03)};
+\draw[fa](0.058,-0.431)--(0.197,-0.414);
+\draw[fl]plot[smooth]coordinates{(-0.97,0.04)(-0.88,0.20)(-0.79,0.35)(-0.68,0.50)(-0.56,0.63)(-0.42,0.74)(-0.26,0.83)(-0.09,0.88)(0.09,0.88)(0.26,0.83)(0.42,0.74)(0.56,0.63)(0.68,0.49)(0.79,0.35)(0.89,0.20)(0.98,0.04)};
+\draw[fa](0.086,0.876)--(0.222,0.841);
+\draw[fl]plot[smooth]coordinates{(-0.97,-0.04)(-0.88,-0.20)(-0.79,-0.35)(-0.68,-0.50)(-0.56,-0.63)(-0.42,-0.74)(-0.26,-0.83)(-0.09,-0.88)(0.09,-0.88)(0.26,-0.83)(0.42,-0.74)(0.56,-0.63)(0.68,-0.49)(0.79,-0.35)(0.89,-0.20)(0.98,-0.04)};
+\draw[fa](0.086,-0.876)--(0.222,-0.841);
+\draw[fl]plot[smooth]coordinates{(-0.99,0.05)(-0.96,0.22)(-0.93,0.39)(-0.88,0.56)(-0.82,0.72)(-0.75,0.88)(-0.66,1.03)(-0.54,1.16)(-0.41,1.27)(-0.25,1.35)(-0.09,1.39)(0.09,1.39)(0.26,1.35)(0.41,1.27)(0.54,1.16)(0.66,1.03)(0.75,0.88)(0.82,0.72)(0.88,0.56)(0.93,0.39)(0.96,0.22)(0.99,0.05)};
+\draw[fa](0.131,1.377)--(0.266,1.340);
+\draw[fl]plot[smooth]coordinates{(-0.99,-0.05)(-0.96,-0.22)(-0.93,-0.39)(-0.88,-0.56)(-0.82,-0.72)(-0.75,-0.88)(-0.66,-1.03)(-0.54,-1.16)(-0.41,-1.27)(-0.25,-1.35)(-0.09,-1.39)(0.09,-1.39)(0.26,-1.35)(0.41,-1.27)(0.54,-1.16)(0.66,-1.03)(0.75,-0.88)(0.82,-0.72)(0.88,-0.56)(0.93,-0.39)(0.96,-0.22)(0.99,-0.05)};
+\draw[fa](0.131,-1.377)--(0.266,-1.340);
+\draw[fl]plot[smooth]coordinates{(-1.01,0.05)(-1.04,0.22)(-1.06,0.39)(-1.07,0.56)(-1.08,0.73)(-1.08,0.90)(-1.06,1.07)(-1.03,1.23)(-0.98,1.40)(-0.91,1.55)(-0.83,1.70)};
+\draw[fa](-1.073,0.932)--(-1.058,1.071);
+\draw[fl]plot[smooth]coordinates{(-1.01,-0.05)(-1.04,-0.22)(-1.06,-0.39)(-1.07,-0.56)(-1.08,-0.73)(-1.08,-0.90)(-1.06,-1.07)(-1.03,-1.23)(-0.98,-1.40)(-0.91,-1.55)(-0.83,-1.70)};
+\draw[fa](-1.073,-0.932)--(-1.058,-1.071);
+\draw[fl]plot[smooth]coordinates{(0.83,1.70)(0.91,1.55)(0.98,1.40)(1.03,1.23)(1.06,1.07)(1.08,0.90)(1.08,0.73)(1.07,0.56)(1.06,0.39)(1.04,0.22)(1.01,0.05)};
+\draw[fa](1.077,0.862)--(1.081,0.722);
+\draw[fl]plot[smooth]coordinates{(0.83,-1.70)(0.91,-1.55)(0.98,-1.40)(1.03,-1.23)(1.06,-1.07)(1.08,-0.90)(1.08,-0.73)(1.07,-0.56)(1.06,-0.39)(1.04,-0.22)(1.01,-0.05)};
+\draw[fa](1.077,-0.862)--(1.081,-0.722);
+\draw[fl]plot[smooth]coordinates{(-1.02,0.04)(-1.11,0.20)(-1.20,0.35)(-1.28,0.51)(-1.35,0.67)(-1.42,0.84)(-1.47,1.01)(-1.52,1.18)(-1.56,1.35)(-1.59,1.52)(-1.61,1.70)};
+\draw[fa](-1.429,0.875)--(-1.475,1.007);
+\draw[fl]plot[smooth]coordinates{(-1.02,-0.04)(-1.11,-0.20)(-1.20,-0.35)(-1.28,-0.51)(-1.35,-0.67)(-1.42,-0.84)(-1.47,-1.01)(-1.52,-1.18)(-1.56,-1.35)(-1.59,-1.52)(-1.61,-1.70)};
+\draw[fa](-1.429,-0.875)--(-1.475,-1.007);
+\draw[fl]plot[smooth]coordinates{(1.61,1.70)(1.59,1.52)(1.56,1.35)(1.52,1.18)(1.47,1.01)(1.42,0.84)(1.35,0.67)(1.28,0.51)(1.20,0.35)(1.11,0.20)(1.02,0.04)};
+\draw[fa](1.402,0.802)--(1.350,0.673);
+\draw[fl]plot[smooth]coordinates{(1.61,-1.70)(1.59,-1.52)(1.56,-1.35)(1.52,-1.18)(1.47,-1.01)(1.42,-0.84)(1.35,-0.67)(1.28,-0.51)(1.20,-0.35)(1.11,-0.20)(1.02,-0.04)};
+\draw[fa](1.402,-0.802)--(1.350,-0.673);
+\draw[fl]plot[smooth]coordinates{(-1.04,0.03)(-1.20,0.13)(-1.35,0.23)(-1.50,0.34)(-1.65,0.45)(-1.79,0.57)(-1.93,0.68)(-2.07,0.80)(-2.21,0.93)(-2.34,1.05)(-2.48,1.18)(-2.60,1.32)};
+\draw[fa](-1.902,0.657)--(-2.009,0.747);
+\draw[fl]plot[smooth]coordinates{(-1.04,-0.03)(-1.20,-0.13)(-1.35,-0.23)(-1.50,-0.34)(-1.65,-0.45)(-1.79,-0.57)(-1.93,-0.68)(-2.07,-0.80)(-2.21,-0.93)(-2.34,-1.05)(-2.48,-1.18)(-2.60,-1.32)};
+\draw[fa](-1.902,-0.657)--(-2.009,-0.747);
+\draw[fl]plot[smooth]coordinates{(2.60,1.32)(2.48,1.18)(2.34,1.05)(2.21,0.93)(2.07,0.80)(1.93,0.68)(1.79,0.57)(1.65,0.45)(1.50,0.34)(1.35,0.23)(1.20,0.13)(1.04,0.03)};
+\draw[fa](1.823,0.591)--(1.713,0.504);
+\draw[fl]plot[smooth]coordinates{(2.60,-1.32)(2.48,-1.18)(2.34,-1.05)(2.21,-0.93)(2.07,-0.80)(1.93,-0.68)(1.79,-0.57)(1.65,-0.45)(1.50,-0.34)(1.35,-0.23)(1.20,-0.13)(1.04,-0.03)};
+\draw[fa](1.823,-0.591)--(1.713,-0.504);
+\end{scope}
+\fill[mbblue](-1,0)circle(3.2pt);\draw[line width=0.9pt,fill=white](1,0)circle(3.2pt);
+\end{tikzpicture}
+\captionof{figure}{Field lines (blue) and equipotentials (thin) of $+q$ and $-q$. The straight one has $V=0$.}\label{fig:p42dip}
+\end{minipage}\vspace{1mm}
+
+\begin{mistake}
+``Where $V=0$, there is no field.'' Halfway between $+q$ and $-q$ the potential is 0 and the field is strong. Inside a charged metal ball it is the other way around. The field is the \emph{slope} of $V$.
+\end{mistake}
+
+\quickq{On a map of the potential the lines for 10 and 20~V are 4~mm apart at some place. How strong is the field there, and where does it point? What is $\vc E$ if $V=3x^2-2yz$ (in V and m)?}
+
+\section{Metals, points and sparks}
+
+\keyidea{A piece of metal with its charges at rest has one potential. At the surface of a ball the field is $\frac VR$, so small balls and sharp points make the strongest fields.}
+
+In the metal $\vc E=\vc0$, so $\int\vc E\cdot d\vc r=0$ between any two of its points. Bodies that are joined by a wire also have one potential. A ball with the charge $Q$ acts like a point outside, so on its surface
+\begin{equation}\label{eq:p42ball}
+V=\frac{kQ}R,\qquad E=\frac{kQ}{R^2}=\frac VR,
+\end{equation}
+and inside $V$ stays at $\frac{kQ}R$. Air breaks down at about $3\cdot10^6$~V/m $=30$~kV/cm (for gaps of a centimeter or more), because free electrons then gain enough energy between two bumps to knock out others. So a ball of 10~cm radius sparks at about 300~kV. For one of 1~mm the rule gives 3~kV, but it takes about 7~kV, because so close to a tiny ball air stands more.\index{breakdown of air}\index{spark}\vspace{1mm}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+Join two balls with the radii $R_1$ and $R_2$ by a long thin wire. Both get the same $V$, so
+\[\frac{Q_1}{Q_2}=\frac{R_1}{R_2}\qquad\text{but}\qquad\frac{E_1}{E_2}=\frac{R_2}{R_1}.\]
+The large ball takes more charge, and the small one has the stronger field. A tip is like a small ball on a large body. In the figure the air in front of the tip feels about 21~kV/cm, nine times the field at the plate. If it fails there, it glows and lets charge leak away, a \term{corona discharge}. So parts for high voltage are smooth and round. A lightning rod is there to be struck. A thick wire then leads the current into the ground.\index{lightning rod}
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering\captionsetup{width=62mm}
+\tikzset{fa/.style={-{Latex[length=1.8mm,width=1.4mm]},mbblue,line width=0.7pt}}
+\begin{tikzpicture}[fig,font=\footnotesize,scale=0.56]
+\foreach\s in{1,-1}{\draw[mbblue,line width=0.7pt]plot[smooth,tension=0.6]coordinates{(\s*0.220,2.040)(\s*0.410,1.560)(\s*0.550,1.050)(\s*0.630,0.540)(\s*0.660,0.000)};\draw[fa](\s*0.558,1.000)--(\s*0.577,0.881);}
+\foreach\s in{1,-1}{\draw[mbblue,line width=0.7pt]plot[smooth,tension=0.6]coordinates{(\s*0.390,2.170)(\s*0.590,1.980)(\s*0.780,1.750)(\s*0.950,1.500)(\s*1.080,1.230)(\s*1.190,0.950)(\s*1.270,0.640)(\s*1.320,0.320)(\s*1.340,0.000)};\draw[fa](\s*1.119,1.131)--(\s*1.163,1.019);}
+\foreach\s in{1,-1}{\draw[mbblue,line width=0.7pt]plot[smooth,tension=0.6]coordinates{(\s*0.490,2.370)(\s*0.790,2.250)(\s*1.070,2.050)(\s*1.340,1.790)(\s*1.570,1.480)(\s*1.750,1.150)(\s*1.890,0.780)(\s*1.970,0.410)(\s*2.000,0.010)};\draw[fa](\s*1.642,1.348)--(\s*1.700,1.243);}
+\draw[black!70,line width=0.5pt]plot[smooth,tension=0.6]coordinates{(-4.60,3.61)(-3.95,2.94)(-3.32,2.36)(-2.72,1.88)(-2.13,1.48)(-1.57,1.18)(-1.04,0.98)(-0.52,0.85)(0.00,0.81)(0.52,0.85)(1.04,0.98)(1.57,1.18)(2.13,1.48)(2.72,1.88)(3.32,2.36)(3.95,2.94)(4.60,3.61)};
+\draw[black!70,line width=0.5pt]plot[smooth,tension=0.6]coordinates{(-2.62,4.56)(-2.31,3.76)(-2.02,3.10)(-1.71,2.54)(-1.41,2.12)(-1.10,1.80)(-0.75,1.56)(-0.56,1.47)(-0.38,1.41)(0.00,1.37)(0.38,1.41)(0.56,1.47)(0.75,1.56)(1.10,1.80)(1.41,2.12)(1.71,2.54)(2.02,3.10)(2.31,3.76)(2.62,4.56)};
+\draw[black!70,line width=0.5pt]plot[smooth,tension=0.6]coordinates{(-1.47,4.56)(-1.34,3.78)(-1.21,3.14)(-1.07,2.66)(-0.93,2.32)(-0.76,2.06)(-0.54,1.86)(-0.28,1.73)(0.00,1.69)(0.28,1.73)(0.54,1.86)(0.76,2.06)(0.93,2.32)(1.07,2.66)(1.21,3.14)(1.34,3.78)(1.47,4.56)};
+\draw[black!70,line width=0.5pt]plot[smooth,tension=0.6]coordinates{(-0.85,4.56)(-0.77,3.10)(-0.72,2.66)(-0.66,2.40)(-0.56,2.18)(-0.41,2.02)(-0.22,1.92)(0.00,1.88)(0.22,1.92)(0.41,2.02)(0.56,2.18)(0.66,2.40)(0.72,2.66)(0.77,3.10)(0.85,4.56)};
+\draw[main,fill=mbmid!75](-0.5,4.6)--(-0.5,2.5)arc(180:360:0.5)--(0.5,4.6);
+\draw[draw=none,fill=mbmid!75](-4.7,-0.3)rectangle(4.7,0);\draw[main](-4.7,0)--(4.7,0);
+\node at(0,3.6){10};\node[anchor=south]at(0.87,4.56){8};\node[anchor=south]at(1.5,4.56){6};\node[anchor=south]at(2.65,4.56){4};\node[anchor=south,inner sep=2pt]at(4.6,3.61){2};\node[anchor=south,inner sep=2pt]at(4.4,0.05){0};
+
+\draw[latex-latex,black!60](-4.95,0)--(-4.95,2)node[midway,anchor=east]{2 cm};\draw[helper](-5.05,2)--(-0.35,2);
+\end{tikzpicture}
+\captionof{figure}{A metal rod at 10~kV above a plate at 0. Equipotentials, with their values in kV, and field lines (blue), calculated.}\label{fig:p42rod}
+\end{minipage}
+
+\quickq{You walk over a carpet and are charged to 10~kV. How close does your finger come to a doorknob before a spark jumps, if you treat the field as uniform? Why is the true distance different?}
+
+\section{Averages}
+
+\keyidea{Without charge, $V$ at a point is the average of its neighbors. So it has no peaks and no pits, and a computer finds it by averaging until nothing changes.}
+
+Often you know the potentials of the metal parts, but not where their charges sit. In the space between them $\nabla^2V=0$, \term{Laplace's equation}.
+
+\begin{property}{What Laplace's equation says}\label{prop:p42avg}\index{Earnshaw's theorem}
+Let $\nabla^2V=0$ in a region.
+\begin{parts}
+\item $V$ at a point is the average of $V$ over every sphere around it that lies in the region with its inside.
+\item $V$ has no maximum or minimum inside, unless it is constant.
+\item On a square grid with a small spacing $h$ (if $V$ doesn't depend on $z$), $V$ is nearly the average of its four neighbors.
+\end{parts}
+\end{property}
+\begin{proof}[Proof]
+(a) Let the sphere grow from the radius $r$ to $r+dr$. The average changes by $dr$ times the average of $\frac{\partial V}{\partial r}=-\vc E\cdot\hat{\vc n}$. By Gauss's law this is 0, since no charge is inside. So the average doesn't depend on $r$, and for $r\to0$ it is $V$ at the center. (b) An average can't be larger than everything around it. (c) By Taylor's formula $V(x\pm h,y)\approx V\pm hV_x+\frac12h^2V_{xx}$. With the same for $y$, the four neighbors together give $4V+h^2(V_{xx}+V_{yy})=4V$.
+\end{proof}
+
+By (b) no charge can be held at rest by the field of fixed charges alone, because its energy $qV$ would need a minimum there (\term{Earnshaw's theorem}). The property also says that two solutions with the same values on the whole edge are equal: their difference is 0 there (in open space also far away) and has no peak or pit inside. So if you have guessed a $V$ that fits all electrodes, it is the right one. (That one exists isn't proved here, see Volume~M9, Chapter~1.) In an empty hollow in a metal a constant fits, so $\vc E=\vc0$ in the can of Chapter~1.
+
+\begin{minipage}[c]{96mm}\setlength{\parskip}{0.6em}
+Now the computer. Keep the grid points on metal fixed, start the others anywhere, and replace each by the average of its four neighbors, again and again, until nothing changes. The figure shows a long box with one wall at 100~V and three at 0, on a grid of $4\times4$ cells. The center has exactly 25~V. To see why, turn the box three times by $90\dg$ and add the four potentials. Now all walls have 100~V, so the inside does too, and the center gets the same from each.
+\end{minipage}\hfill\begin{minipage}[c]{56mm}\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\draw[mbgrid,line width=0.7pt](0,0)grid(4,4);\draw[main](0,3.94)--(0,0)--(4,0)--(4,3.94);\draw[mbblue,line width=2pt](0.06,4)--(3.94,4);
+\foreach\x/\y/\v in{1/3/42.9,2/3/52.7,3/3/42.9,1/2/18.8,2/2/25.0,3/2/18.8,1/1/7.1,2/1/9.8,3/1/7.1}\node[fill=white,inner sep=1.5pt,font=\footnotesize]at(\x,\y){\v};
+\node[anchor=south,font=\footnotesize]at(2,4.0){100~V};\node[anchor=north,font=\footnotesize]at(2,0){0~V};
+\end{tikzpicture}
+\captionsetup{width=54mm}\captionof{figure}{A box on a coarse grid.}\label{fig:p42box}
+\end{minipage}
+
+\quickq{In the box the left wall is also brought to 100~V. What does the center get? And what do you get at the point one cell below the middle of the top?}
+
+\section{Capacitors}
+
+\keyidea{Two conductors with the charges $\pm Q$ have a voltage proportional to $Q$. The ratio $C=Q/V$ depends on their shape, and the energy $\frac12CV^2$ sits in the field.}
+
+Double all charges, and by superposition $\vc E$ and $V$ double everywhere. So for two insulated conductors, a \term{capacitor}, the \term{capacitance} $C=\frac QV$ is a constant, with $V$ for the \emph{voltage} between them. The unit is the \term[farad (unit)]{farad}, 1~F $=$ 1~C/V. To find $C$, put $\pm Q$ on the conductors, get $\vc E$ from Gauss's law, and integrate it from one to the other.
+
+\begin{property}{Capacitors}\label{prop:p42cap}\index{capacitance!of plates, cylinders and balls}\index{energy!of a capacitor}\index{energy density!of the electric field}
+\begin{parts}
+\item Plates with the area $A$ at a small distance $d$: $C=\dfrac{\varepsilon_0A}d$. Coaxial cylinders with the length $L$ and the radii $a<b$: $C=\dfrac{2\pi\varepsilon_0L}{\ln(b/a)}$. A single ball: $C=4\pi\varepsilon_0R$.
+\item Side by side (parallel) capacitances add. In a row (series) their reciprocals add.
+\item The stored energy is $U=\dfrac{Q^2}{2C}=\frac12QV=\frac12CV^2$. A field in empty space holds the energy $\frac12\varepsilon_0E^2$ per volume.
+\end{parts}
+\end{property}
+\begin{proof}[Proof]
+(a) Between plates $E=\frac Q{\varepsilon_0A}$ and $V=Ed$. Between cylinders $E=\frac{Q/L}{2\pi\varepsilon_0r}$, and the integral from $a$ to $b$ is $V=\frac Q{2\pi\varepsilon_0L}\ln\frac ba$. For the ball use (\ref{eq:p42ball}). (b) In parallel all have the same $V$, so the charges add. In a row the piece between two capacitors was neutral and stays so. So all have the same $Q$, and the voltages $\frac Q{C_i}$ add. (c) When the charge $q$ has arrived, the next $dq$ must climb the voltage $\frac qC$, so $U=\int_0^Q\frac qC\,dq$. For plates $U=\frac12\frac{\varepsilon_0A}d(Ed)^2=\frac12\varepsilon_0E^2\cdot Ad$, and $Ad$ is the volume of the field.
+\end{proof}
+
+We found the energy density for a uniform field, but it holds for all. Try a charged metal ball: $\int_R^\infty\frac12\varepsilon_0\bigl(\frac{kQ}{r^2}\bigr)^2\,4\pi r^2\,dr=\frac{kQ^2}{2R}$, exactly its $\frac12QV$. The energy of light, far from all charges, can sit nowhere else (Chapter~4).
+
+\textbf{A defibrillator}\index{defibrillator} sends the charge of a capacitor through a heart that only trembles, so that it can beat evenly again. Suppose that it has 150~\textmu F at 1{,}600~V. That is $\frac12CV^2=192$~J. In air even the strongest field holds only $\frac12\varepsilon_0(3\cdot10^6)^2=40$~J/m$^3$, so an air capacitor would fill 4.8~m$^3$. The device is as large as a lunch box, so it must hold something better than air.
+
+\quickq{You charge two plates, take the battery away and pull the plates to twice the distance. What happens to $Q$, $E$, $V$, $C$ and $U$? Who paid for the change of $U$?}
+
+\section{Insulators in the field}
+
+\keyidea{In a field the molecules of an insulator stretch or turn. This weakens the field inside by the factor $\varepsilon_r$, so the same voltage holds $\varepsilon_r$ times the charge.}
+
+An insulator in a field is a \term{dielectric}. Fill the space between the plates with it, and the capacitance grows from $C_0$ to $\varepsilon_rC_0$. This measured number $\varepsilon_r>1$ is the \term{relative permittivity} of the material.\vspace{1mm}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+The reason lies in the molecules, which become or already are dipoles. Let $P$ be their dipole moment per volume, the \term{polarization}. Inside, plus and minus of neighbors cancel. But at the two faces a layer of \term{bound charge} is left. A block with the area $A$ and the thickness $\ell$ has the dipole moment $PA\ell$, which must be (charge on a face) times $\ell$. So the layers have the density $\pm P$, against the charge $\pm\sigma$ of the plates:
+\[E=\frac{\sigma-P}{\varepsilon_0}.\]
+In most materials $P$ is proportional to $E$. Write it as $P=(\varepsilon_r-1)\,\varepsilon_0E$, and you get
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering\captionsetup{width=62mm}
+\begin{tikzpicture}[fig,scale=0.98]
+\fill[black!6](0,-1.1)rectangle(5.4,1.1);\draw[line width=2.2pt,black!70](0,1.32)--(5.4,1.32)(0,-1.32)--(5.4,-1.32);
+\foreach\x in{0.3,0.9,...,5.2}{\node[font=\footnotesize,anchor=south,inner sep=2pt]at(\x,1.34){$+$};\node[font=\footnotesize,anchor=north,inner sep=2pt]at(\x,-1.34){$-$};}
+\foreach\x/\y/\a in{0.45/0.45/12,1.35/0.45/-22,2.25/0.45/18,3.15/0.45/-10,4.05/0.45/26,0.9/-0.05/-20,1.8/-0.05/9,2.7/-0.05/-14,3.6/-0.05/17,4.5/-0.05/-9,0.45/-0.55/-12,1.35/-0.55/20,2.25/-0.55/-18,3.15/-0.55/14,4.05/-0.55/-24}
+ {\begin{scope}[shift={(\x+0.2,\y+0.05)},rotate=\a]\draw[line width=0.5pt,fill=white](0,0)ellipse(0.15 and 0.23);\node[font=\tiny,inner sep=0pt]at(0,0.1){$-$};\node[font=\tiny,inner sep=0pt]at(0,-0.11){$+$};\end{scope}}
+\foreach\x in{0.6,1.5,2.4,3.3,4.2}{\node[mbblue,font=\footnotesize,inner sep=0pt]at(\x,0.95){$\boldsymbol-$};\node[mbblue,font=\footnotesize,inner sep=0pt]at(\x,-0.95){$\boldsymbol+$};}
+\draw[force](5.1,0.75)--(5.1,-0.75);\node[anchor=west,inner sep=3pt]at(5.38,0){$\vc E$};
+\end{tikzpicture}
+\captionof{figure}{Turned dipoles leave a layer of charge (blue signs) on both faces.}\label{fig:p42diel}
+\end{minipage}
+\begin{equation}\label{eq:p42diel}
+E=\frac\sigma{\varepsilon_r\varepsilon_0},\qquad C=\frac{\varepsilon_r\varepsilon_0A}d,\qquad u=\tfrac12\varepsilon_r\varepsilon_0E^2.
+\end{equation}
+(Fields and shapes of every kind: Volume~P40, Chapter~2.) A dielectric also stands a stronger field than air before a spark goes through:\index{breakdown!of a dielectric}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lccccc@{}}\toprule
+ & air & paper & mica & polypropylene & aluminum oxide\\\midrule
+$\varepsilon_r$ & 1.0006 & 3.7 & 6 & 2.2 & 9.6\\
+breakdown field (MV/m) & 3 & 16 & 118 & 650 & 710\\
+highest $u$ (J/cm$^3$) & 0.00004 & 0.004 & 0.4 & 4 & 21\\\bottomrule
+\end{tabular}
+\end{center}
+
+(The last two are films.) So 192~J fit into 50~cm$^3$ of polypropylene. With kitchen foil on both sides of paper ($\varepsilon_r=3$, 0.1~mm, 0.06~m$^2$) you get 16~nF. The lab builds this one.
+
+\quickq{A sheet with $\varepsilon_r=2.5$ is pushed between plates that have 200~pF and 500~V. Find $V$ and $U$ if the battery has been taken away, and $Q$ and $U$ if it stays connected.}
+
+\section{Current and resistance}
+
+\keyidea{A current is many charges that drift slowly. Between two collisions the field speeds them up, and each collision takes the gain away. This gives Ohm's law.}
+
+\vspace{1mm}\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+Let there be $n$ free charges $q$ per volume with the average velocity $\vc v_d$, the \term{drift velocity}. In the time $dt$ all of them in a piece of the length $v_d\,dt$ pass the cross section $A$, which is the charge $nqAv_d\,dt$. So the \term{current}, the charge per second in \term[ampere (unit)]{amperes} (1~A $=$ 1~C/s), is $I=nqv_dA$.
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\fill[mbtint](0,0)rectangle(4.8,1.1);\fill[mbmid!60](1.0,0)rectangle(3.0,1.1);\draw[main](0,0)--(4.8,0)(0,1.1)--(4.8,1.1);\draw[helper](1.0,0)--(1.0,1.1);\draw[main](3.0,0)--(3.0,1.1);
+\foreach\x/\y in{0.3/0.25,0.45/0.8,1.4/0.3,1.75/0.8,2.35/0.35,3.4/0.75,3.75/0.3,4.1/0.7}{\fill[mbblue](\x,\y)circle(1.7pt);\draw[velo,line width=0.6pt](\x,\y)--++(0.42,0);}
+\draw[dim](1.0,-0.22)--(3.0,-0.22)node[midway,below,inner sep=2pt]{$v_d\,dt$};\node[anchor=south,inner sep=2pt]at(3.0,1.13){$A$};
+\end{tikzpicture}
+\end{minipage}\vspace{1mm}
+
+The current per area is an arrow, the \term{current density} $\vc J=nq\,\vc v_d$, and $I=\iint_S\vc J\cdot\hat{\vc n}\,dS$. Charge is conserved, so $\frac{\partial\rho}{\partial t}+\nabla\cdot\vc J=0$ (Volume~M6, Chapter~4). In a steady current as much enters every piece of wire as leaves it, and $I$ is the same all along.
+
+\textbf{How slow is the drift?}\index{drift velocity!in copper} Copper has $8.5\cdot10^{28}$ free electrons per m$^3$. With 1~A in a wire of 1~mm$^2$ they drift at $v_d=\frac I{neA}=0.07$~mm/s and need 1.6~days for 10~m. But closing the switch moves charge on the \emph{surface} of the wires, and the field of this charge spreads along the cord at more than half the speed of light. All electrons start nearly at once.
+
+\begin{theorem}{Ohm's law from collisions}\label{thm:p42ohm}\index{Ohm's law}\index{conductivity}
+Let the free electrons bump into something at random moments, a time $\tau$ apart on average, and forget their direction then. In a field $\vc E$ that is weak and steady
+\[\vc J=\sigma_c\vc E,\qquad\sigma_c=\frac{ne^2\tau}{m_e}.\]
+A wire with the length $L$ and the cross section $A$ then has $V=RI$ with the \term{resistance} $R=\rho_rL/A$, where $\rho_r=1/\sigma_c$. The power $P=VI=RI^2$ becomes heat.
+\end{theorem}
+\begin{proof}[Proof]
+Since its last collision an electron has had the acceleration $-\frac{e\vc E}{m_e}$ for the time $t_i$. Its velocity just after the collision is 0 on average, because every direction is equally likely. So $\vc v_d=-\frac{e\vc E}{m_e}\,\tau$, where $\tau$ is the average of the $t_i$. (If collisions come at random moments, this is also the mean time between them.) Put this into $\vc J=-ne\,\vc v_d$. In a wire $V=EL$ and $I=\sigma_cEA$. A charge $dq=I\,dt$ loses the energy $V\,dq$ on its way.
+\end{proof}
+
+The unit of $R$ is the \term[ohm (unit)]{ohm}, 1~$\Omega=1$~V/A. The \term{resistivity} $\rho_r$ is a constant of the material, as long as $n$ and $\tau$ don't depend on the field. (The index keeps it apart from the charge density.) For copper at $20\dg$C it is $1.68\cdot10^{-8}~\Omega\,$m, which means $\tau=2.5\cdot10^{-14}$~s. The free electrons rush in all directions at about 1{,}600~km/s, even without a field, so each one passes more than 100 atoms in this time. Volume~P45, Chapter~3 explains why so few of them stop it. In a hotter metal they do it more often: $\rho_r$ grows by the share $\alpha=0.0039$ per degree in copper.\index{temperature coefficient}
+
+\projectstep{20~m of copper wire, 0.50~mm thick, have 1.7~$\Omega$, and 20\% more at $70\dg$C. Watch the drop $RI$ and the heat $RI^2$ when you choose the wire of the magnet.}
+
+\quickq{A copper wire is pulled until it is twice as long, and its volume stays the same. What happens to $R$? And to $v_d$, if the voltage is the same?}
+
+\section{Batteries, resistors and a slow capacitor}
+
+\keyidea{A real battery is a fixed voltage behind a small resistance. Through a resistor a capacitor gets 63\% of its final voltage in the time $RC$.}
+
+In a circuit the field alone can't keep a current going, because $\oint\vc E\cdot d\vc r=0$. A battery carries charge uphill by a chemical reaction. The work per charge is its \term{electromotive force} $\mathcal E$ (a voltage, not a force). Inside, the current also passes the \term{internal resistance} $r$, so at the poles you find
+\begin{equation}\label{eq:p42emf}
+V=\mathcal E-rI,\qquad\text{and with a resistor $R$ outside}\quad I=\frac{\mathcal E}{R+r}.
+\end{equation}
+In a row the current is the same and the voltages add, so $R=R_1+R_2+\dots$ Side by side the voltage is the same and the currents add, so $\frac1R=\frac1{R_1}+\frac1{R_2}+\dots$\index{resistors in series and parallel} Behind this are two conservation laws. No charge piles up at a node, and a charge that comes back to its start has gained and lost the same energy. Volume~P5, Chapter~1 turns them into a method for every network.\vspace{1mm}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+\textbf{Charging.} Connect an empty capacitor $C$ through $R$ to a source $\mathcal E$. Around the loop $\mathcal E=RI+V$, with $I=\frac{dQ}{dt}=C\frac{dV}{dt}$. So $\frac{dV}{\mathcal E-V}=\frac{dt}{RC}$, and integration from $V=0$ gives
+\[V=\mathcal E\,(1-e^{-t/\tau}),\quad I=\frac{\mathcal E}R\,e^{-t/\tau},\quad\tau=RC.\]
+The \term{time constant} $\tau$ sets the pace: 63\% after $\tau$, 95\% after $3\tau$, 99.3\% after $5\tau$. Discharging through $R$ is $V=V_0\,e^{-t/\tau}$.\index{RC circuit}
+
+\textbf{Half is lost.} The source gives $\mathcal EQ=C\mathcal E^2$, but only $\frac12C\mathcal E^2$ is stored. The heat is $\int_0^\infty RI^2\,dt=\frac{\mathcal E^2}R\cdot\frac\tau2=\frac12C\mathcal E^2$, for \emph{every} $R$.
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering\captionsetup{width=62mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=6.5cm,height=4.9cm,xmin=0,xmax=5.3,ymin=0,ymax=1.15,xlabel={$t$},ylabel={},xtick={1,2,3,4,5},xticklabels={$\tau$,$2\tau$,$3\tau$,$4\tau$,$5\tau$},ytick={0.5,1},yticklabels={50\%,100\%}]
+\addplot[main,line width=1.2pt,domain=0:5.1]{1-exp(-x)};\addplot[black,line width=0.9pt,domain=0:5.1]{exp(-x)};\addplot[helper,domain=0:1.0]{x};\addplot[only marks,mark=*,mark size=1.6pt,mbblue]coordinates{(1,0.632)};
+\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:2.1,0.7){$V/\mathcal E$};\node[font=\small,anchor=west,fill=white,inner sep=1pt]at(axis cs:2.1,0.27){$RI/\mathcal E$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Charging. With its first slope $V$ would be at $\mathcal E$ after $\tau$.}\label{fig:p42rc}
+\end{minipage}
+
+\quickq{A capacitor of 47~\textmu F is discharged through 22~k$\Omega$. Find $\tau$, and the time until 1\% of the voltage is left. How much of the energy is left then?}
+
+\lab{Potentials for any shape of metal}{\cmd{gradient} with a spacing}
+
+The function in the box averages as in Section~2.4, but goes a little beyond each average (\cmd{w > 1}), which brings the values to rest far sooner. The script does the box with one wall at 1~V. Then it takes two long plates at $+1$ and $-1$~V. Their capacitance per length follows from $\frac12CV^2=\iint\frac12\varepsilon_0E^2\,dx\,dy$. On a square grid the integral of $E^2$ is the sum of $(\Delta V)^2$ over all pairs of neighbors.
+
+\labcode{labs/ch02_relax.m}
+\labout{labs/out/ch02_relax.txt}
+
+\begin{keepbox}{The potential between any electrodes}
+\labcode{labs/relax.m}
+\end{keepbox}
+
+For these plates $\frac{\varepsilon_0A}d$ gives 5. The field that bulges out at the edges adds a third. \textbf{Now you.} (a)~Why does the middle between the plates have exactly 500~V/m? (b)~Make the plates 8, 20 and 32~mm wide. How does the excess behave? (c)~Draw a rod with a tip above a plate and find where the field is strongest. (d)~Build the foil capacitor: two sheets of kitchen foil of 20~cm by 30~cm with one sheet of paper between them, no contact at the edges. Measure it with a multimeter that can do this, first loose, then under a pile of books. (Our made-up readings are 7.0 and 14.6~nF.) How thick a layer of air explains each value?
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{22mm}L{94mm}L{32mm}@{}}\toprule
+Potential & $V=\sum\frac{kq_i}{r_i}$, $\ \vc E=-\nabla V$, $\ \nabla^2V=-\frac\rho{\varepsilon_0}$; $\ \frac12mv^2+qV$ constant & charges at rest\\
+Metal & one $V$; ball $E=\frac VR$; air fails near $3\cdot10^6$~V/m & charges at rest\\
+Capacitor & $C=\frac QV$, plates $\frac{\varepsilon_r\varepsilon_0A}d$; $\ U=\frac12CV^2$, $\ u=\frac12\varepsilon_r\varepsilon_0E^2$ & gap $\ll$ width\\
+Current & $\vc J=nq\,\vc v_d=\sigma_c\vc E$, $\ \sigma_c=\frac{ne^2\tau}{m_e}$, $\ R=\rho_r\frac LA$, $\ P=VI$ & steady, weak field\\
+Battery & $V=\mathcal E-rI$ & moderate currents\\
+Charging & $V=\mathcal E(1-e^{-t/\tau})$, $\ \tau=RC$; half the energy is lost & constant $\mathcal E$, $R$, $C$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{6\baselineskip}}
+Use $k=8.99\cdot10^9$~N\,m$^2$/C$^2$, $\varepsilon_0=8.854\cdot10^{-12}$~F/m, $e=1.602\cdot10^{-19}$~C, $m_e=9.109\cdot10^{-31}$~kg, $3\cdot10^6$~V/m as the limit for air, and $\rho_r=1.68\cdot10^{-8}~\Omega\,$m for copper.
+\problemgroup{Check the ideas}
+\begin{problem}
+The charge $4.0$~nC is at $x=0$ and $-6.0$~nC at $x=0.50$~m on the $x$-axis. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item At which two points of the axis is $V=0$? Find the field there.\item How much work do you need to bring $2.0$~nC from far away to $(0,\,0.30)$~m?\end{mbrow}
+\end{problem}
+\begin{problem}
+Charges of 3.0, 3.0 and $-2.0$~\textmu C sit at the corners of a triangle with sides of 5.0~cm. Find the energy of the arrangement. Does it take work to pull all three apart, or is energy set free?
+\end{problem}
+\begin{problem}
+In a region $V=50x^2-20y$ (in V, with $x,y$ in m). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\vc E$.\item Which charge density is there?\item In which direction is an electron pushed at $(0.10,\,0)$, and in which direction does an equipotential run there?\end{mbrow}
+\end{problem}
+\begin{problem}
+A metal ball with the radius 12~cm is at 30~kV. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its charge, the field at its surface and its energy.\item You join it by a long thin wire to a neutral ball with the radius 3.0~cm. Find the potential, both charges and both fields. Will there be a spark?\item How much energy is missing now, and where is it?\end{mbrow}
+\end{problem}
+\begin{problem}
+You have capacitors of 2.0, 3.0 and 6.0~\textmu F. Find the capacitance \begin{mbrow}[itemjoin=\hspace{0.6em}]\item of all three side by side,\item of all three in a row,\item of the 2.0 in a row with the other two side by side.\end{mbrow} The last one is connected to 12~V. How much energy does it hold, and what is the voltage of the 2.0~\textmu F?
+\end{problem}
+\begin{problem}
+A battery shows 1.58~V when nothing is connected, and 1.46~V with a lamp of 4.0~$\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the current and the internal resistance.\item How much power does the lamp get, and how much heats the battery?\item Which current would flow in a short circuit?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Where $\vc E=\vc0$, $V=0$.\item Free electrons move toward higher potential.\item A capacitor with the charge $Q$ has the total charge $Q$.\item In a row of capacitors the smallest one gets the highest voltage.\item If you double the voltage of a wire, the electrons drift twice as fast.\item In a dead battery there is no charge left.\end{mbrow}
+\end{problem}
+\mbneed{12\baselineskip}\problemgroup{Use them}
+\begin{problem}
+A nucleus with $A$ protons and neutrons is nearly a uniform ball of charge with the radius $1.25\,A^{1/3}$~fm. A uranium nucleus ($A=236$, 92 protons) splits into two equal balls. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How much electric energy do the pieces have less than the whole, after they have flown far apart? Use $ke^2=1.44$~MeV\,fm.\item In reality about 200~MeV are set free. What takes the rest? (Think of drops of water.)\end{mbrow}
+\end{problem}
+\begin{problem}
+In an X-ray tube electrons pass 60~kV. During a picture of 0.10~s the current is 5.0~mA. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How many electrons arrive, and how much energy does the target get? With which power?\item Only about 1\% becomes X-rays. Why does the target rotate?\item Calculate the speed of the electrons with $\frac12mv^2$. Compare it with the speed of light, $3.0\cdot10^8$~m/s. Can you trust it?\end{mbrow}
+\end{problem}
+\begin{problem}
+The membrane of a nerve cell is a fatty layer, 4.0~nm thick, with 70~mV between inside and outside and a capacitance of 1.0~\textmu F for each cm$^2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the field in it. Compare it with the limit for air.\item Which $\varepsilon_r$ does the membrane have?\item How many elementary charges sit on each square micrometer?\end{mbrow}
+\end{problem}
+\begin{problem}
+A power line has fallen, and 50~A flow from its end into the ground ($\rho_r=100~\Omega\,$m). They spread evenly in all directions of the lower half space. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\vc J$ and $\vc E$ at the distance $r$ from the contact, and show that $V=\frac{\rho_rI}{2\pi r}$.\item Which voltage lies between your feet, 0.80~m apart, if you walk straight away and the nearer foot is 2.0~m or 20~m from the contact?\item Why should you make tiny steps, or hop with your feet together?\end{mbrow}
+\end{problem}
+\begin{problem}
+In the chip that tells a phone which way is down, a tiny mass on a spring carries one plate of a capacitor. Its natural frequency is 5.0~kHz, the gap is 2.0~\textmu m, and $C=0.10$~pF. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item By how much does the weight move the mass when you turn the phone upright? (Volume~P1, Chapter~5: $k/m=\omega_0^2$.)\item By how many percent does $C$ change?\item Find the area of the plate. Real chips have hundreds of narrow fingers instead of one plate. Why?\end{mbrow}
+\end{problem}
+\begin{problem}
+A camper runs a 12~V cooler that takes 10~A through a cord of 25~m. The cord has two copper wires with 1.5~mm$^2$ each. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which voltage reaches the cooler, and how much heat does the cord make?\item Which cross section would keep the loss at 5\% of 12~V?\item Why is this no problem for a cooler of the same power at 230~V?\end{mbrow}
+\end{problem}
+\begin{problem}
+A car lamp is marked 12~V, 21~W. Its tungsten wire is at about $2{,}600\dg$C when it shines. The resistance grows by the share $0.0045$ for each degree above $20\dg$C, compared with its value at $20\dg$C. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the resistance when it shines.\item Find it when it is cold, and the current in the first moment.\item When do such lamps usually burn out? Why?\end{mbrow}
+\end{problem}
+\begin{problem}
+A chip may start only when its supply has settled. A capacitor of 22~\textmu F is charged from the supply of 5.0~V through a resistor $R$, and the chip starts when the capacitor reaches 3.3~V. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Choose $R$ for a delay of 0.50~s.\item The capacitance can be 20\% off. Which delays must you expect?\item The supply sags to 4.0~V. What happens to the delay, and when would the chip never start?\end{mbrow}
+\end{problem}
+\begin{problem}
+The defibrillator of Section~2.5 (150~\textmu F, 1{,}600~V) is discharged through a chest with 75~$\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the current in the first moment and the time constant.\item The electrodes add 10~$\Omega$. Find the current now, the time until 10\% of the voltage is left, and the energy that reaches the chest.\item The battery of the device gives at most 40~W. How long does it charge?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A deep metal cup stands on a grounded floor, and far above it a plate is at 100~V. Use \cmd{relax} on a grid of $41\times41$ points: the lowest row and a cup are at 0, with walls 10 cells apart, 20 cells high, in the middle. The top row is at 100. On the left and right edge $V$ grows evenly from 0 to 100. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Draw the equipotentials.\item Read $V$ on the middle line at the opening and 5, 10 and 15~cells below it. By which factor does it fall each time?\item Theory says $e^{\pi/2}$ for each half width. What does this mean for a shield with a hole?\end{mbrow}
+\end{problem}
+\mbneed{10\baselineskip}\problemgroup{Explore and explain}
+\begin{problem}
+Estimate to a power of ten the energy of the electric field in a thundercloud. Suppose that the field is $10^5$~V/m in a space 3~km high and 5~km wide. How many liters of gasoline (32~MJ each) hold as much? Which of your numbers is the least certain, and why does it matter so much?
+\end{problem}
+\begin{problem}
+Someone measured an AA battery (made-up values): with nothing connected 1.58~V, with 10, 4.7, 2.2 and 1.0~$\Omega$ it shows 1.54, 1.50, 1.42 and 1.26~V. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find a good graph that is a straight line, and read $\mathcal E$ and $r$ from it.\item An old battery shows 1.45~V with nothing connected, but a toy doesn't run on it. Explain.\item Measure one yourself with two or three resistors of 2 to 10~$\Omega$, a few seconds each. (Resistors get hot. Never short a battery, above all not a lithium cell.) Which error do you expect from a meter that shows two decimals?\end{mbrow}
+\end{problem}
+\begin{problem}
+``Half of the energy is lost in the resistor when I charge a capacitor. So I take a very small resistance, almost 0, and lose almost nothing.'' \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Where is the mistake? What does change?\item Charge the capacitor in two steps, first to $\frac{\mathcal E}2$ and then to $\mathcal E$, with two batteries. How much is lost now?\item And in $N$ equal steps? What do you conclude about slow charging? (Chips that must save energy use this.)\end{mbrow}
+\end{problem}
+\mbneed{12\baselineskip}\problemgroup{Starred problems}
+\begin{starproblem}
+(A cube of resistors.) Twelve equal resistors $R$ form the edges of a cube. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the resistance between two \emph{opposite} corners. (Use symmetry: which corners have the same potential?)\item Find it between two corners at the ends of a diagonal of one face.\item Find it between two neighbors, like this. Send the current $I$ into one corner $A$ and take $\frac I8$ out of every corner. Then take $I$ out of the neighbor $B$ and send $\frac I8$ into every corner. Add the two.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(No levitation at rest.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show from Property~\ref{prop:p42avg}(a) that a point charge can't rest in a stable way in empty space in the field of fixed charges.\item Show the same for a rigid body with charges $q_1,\dots,q_n$ that moves without turning.\item Show that $\nabla^2(E^2)\ge0$ where $\rho=0$. (Each component of $\vc E$ satisfies Laplace's equation too.) So $E^2$ has no maximum there.\item A small neutral ball has the energy $-\frac12\alpha E^2$ with $\alpha>0$. Can a static field hold it at rest? Which kind of body could be held, and which two ways out does nature or engineering use?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A mirror for charge.) A point charge $q$ is at the height $h$ above a large flat sheet of metal at the potential 0. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Take the metal away and put $-q$ at the depth $h$ below the plane. Show that $V=0$ on the plane. Why is the potential of the two charges the true one above the metal?\item With which force does the metal attract $q$? Find it for 1.0~nC at 1.0~cm.\item Find the charge density $\sigma$ on the metal at the distance $s$ from the foot of the perpendicular, and show that the metal gets the charge $-q$ in total.\item Why did the ground double the field under the thundercloud in Problem~18 of Chapter~1?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The best cable.) A coaxial cable has a wire with the radius $a$ in a tube with the inner radius $b$. The insulation breaks down at the field $E_b$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the field is the strongest at the wire, with $E=\frac V{a\ln(b/a)}$.\item For a given $b$, which $a$ allows the highest voltage? Explain why a very thin \emph{and} a very thick wire are bad.\item Which $a$ allows the most energy per meter?\item Find both $a$ and the highest voltage for $b=5.0$~mm and air. Which voltage can polyethylene take there, with $E_b=20$~MV/m?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How long does charge stay?) A material has the resistivity $\rho_r$ and the relative permittivity $\varepsilon_r$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use conservation of charge, Ohm's law and Gauss's law, $\nabla\cdot\vc E=\frac\rho{\varepsilon_r\varepsilon_0}$, to show that a charge density inside dies out like $e^{-t/\tau}$ with $\tau=\varepsilon_r\varepsilon_0\rho_r$. Where does the charge go?\item Find $\tau$ for sea water ($0.21~\Omega\,$m, $\varepsilon_r=80$), glass ($10^{12}~\Omega\,$m, 5) and a plastic ($10^{16}~\Omega\,$m, 2.2).\item For copper you get $10^{-19}$~s. Compare this with the time between collisions. What do you conclude?\item Two metal bodies of any shape lie in a slightly conducting material. Show that the capacitance and the resistance between them always satisfy $RC=\varepsilon_r\varepsilon_0\rho_r$.\item Why does a charged comb lose its charge much sooner than the plastic in (b)?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

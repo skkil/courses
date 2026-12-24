@@ -1,0 +1,108 @@
+\chapter*{Project: A Magnet \mbox{Designed on Paper}}
+\addcontentsline{toc}{chapter}{Project: A Magnet Designed on Paper}
+\markboth{Project: a magnet designed on paper}{}
+
+\begingroup\renewcommand{\Needspace}[1]{\par\penalty-50}\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}
+
+\textbf{What you will make.} An electromagnet that lifts half a kilogram from one AA cell, and before that a design sheet that tells you how many turns of which wire it needs. You also calculate the field of its coil and check it with your phone. The field will agree within a few percent. The pull won't, because a tenth of a millimeter of paint counts as much as all the steel. So you measure this gap with sheets of paper, and then your prediction fits. If you have no parts, use our two files of made-up measurements. We calculated every step and tested it with these files, but we did not wind the coil. So take the building instructions as a plan, and expect to change details.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.95]
+\filldraw[fill=mbtint,draw=mbblue,line width=0.8pt](-1.45,0)--(-1.45,1.5)arc(180:0:1.45)--(1.45,0)--(0.95,0)--(0.95,1.5)arc(0:180:0.95)--(-0.95,0)--cycle;
+\foreach\s in{-1,1}{\fill[mbmid](\s*1.2-0.45,0.25)rectangle(\s*1.2+0.45,1.45);\draw[main](\s*1.2-0.45,0.25)rectangle(\s*1.2+0.45,1.45);\foreach\y in{0.37,0.49,...,1.4}\draw[mbblue,line width=0.4pt](\s*1.2-0.45,\y)--(\s*1.2+0.45,\y+0.05);}
+\draw[black!60,line width=1.6pt](-1.7,-0.07)--(-0.7,-0.07)(0.7,-0.07)--(1.7,-0.07);
+\filldraw[fill=mbtint,draw=mbblue,line width=0.8pt](-1.8,-0.55)rectangle(1.8,-0.14);
+\draw[line width=0.8pt](0,-0.55)--(0,-0.95);\filldraw[fill=white,draw=black!70,line width=0.8pt](-0.28,-1.95)--(-0.28,-1.25)--(-0.1,-1.1)--(-0.1,-0.95)--(0.1,-0.95)--(0.1,-1.1)--(0.28,-1.25)--(0.28,-1.95)--cycle;\fill[mbmid!60](-0.26,-1.93)rectangle(0.26,-1.4);
+\node[anchor=west]at(0.4,-1.5){bottle with water};
+\node[anchor=east]at(-1.85,-0.0){paper};\node[anchor=west]at(1.85,-0.35){steel bar};
+\node[anchor=west,align=left]at(1.75,0.85){150 turns\\on each leg};\node at(0,1.35){$\vc B$};
+\draw[black,densely dashed,line width=0.8pt](-1.2,-0.34)--(-1.2,1.5)arc(180:0:1.2)--(1.2,-0.34)--cycle;\draw[-{Latex[length=2mm]},line width=0.9pt](-0.05,2.7)--(0.12,2.7);
+\end{scope}
+\begin{axis}[xshift=6.3cm,yshift=-1.55cm,mbaxis,axis x line=bottom,axis y line=left,width=8.0cm,height=5.6cm,xmin=0,xmax=0.43,ymin=0,ymax=12.5,xtick={0.1,0.2,0.3,0.4},ytick={2,4,...,12},xlabel={gap at each pole (mm)},ylabel={load (kg)},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-10pt},samples=80]
+\addplot[main,line width=1.2pt,domain=0.0737:0.42]{4.0774*(0.35563/(0.075+2*x))^2};\addplot[main,line width=1.2pt,domain=0:0.0737,samples=2]{10.44};
+\addplot[black,densely dashed,line width=1pt,domain=0:0.42]{4.0774*(0.35563/(0.3+2*x))^2};
+\addplot[helper,domain=0:0.42,samples=2]{0.5};
+\node[anchor=west,mbblue,font=\small]at(axis cs:0.14,5.0){$\mu_r=2{,}000$};\node[anchor=west,font=\footnotesize,inner sep=1pt]at(axis cs:0.004,6.95){$\mu_r=500$};\node[anchor=south west,font=\scriptsize,inner sep=1pt]at(axis cs:0.006,0.55){your load};
+\end{axis}
+\end{tikzpicture}
+\caption*{Left: the magnet, cut open. Right: the calculated load for 300 turns and 0.94~A. Nobody tells you which $\mu_r$ and which gap you have.}
+\end{figure}
+
+\textbf{Tools.} MATLAB or Octave with \cmd{coil} from Chapter~3. Work in the folder \cmd{project} and type \cmd{addpath ../labs} first. A phone with phyphox, and the parts of Step~3. \textbf{Chapters used.} 2 (resistance, internal resistance), 3 (coil, gap, pull), 4 (the spark). \textbf{Time.} About seven hours: two for Step~1, half an hour for Step~2, two for Step~3, one each for Steps 4 and 5, half an hour for the report.
+
+\section*{Step 1: the design sheet}
+
+The core is a U of mild steel, 8.0~mm thick, that is closed by a flat steel bar. The way through the steel is 150~mm. Each leg carries a coil of 30~mm length on a paper sleeve of 0.5~mm, so the inner radius of the coil is 4.5~mm. The current comes from one AA cell (1.5~V, 0.25~$\Omega$ inside) through a resistor of 0.47~$\Omega$. It limits the current to about 2~A even if the coil has a short circuit.
+
+Write \cmd{[m, I, dT] = design(N, d, g, mur)}. $N$ is the number of turns on both legs together, $d$ the thickness of the copper, $g$ the gap at \emph{each} pole.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt,series=mag]
+\item Get the resistance of both coils from \cmd{coil} and then the current.
+\item Get $B$ from (\ref{eq:p43gap}) with \emph{both} gaps. Steel stops near 1.6~T, so take the smaller one of your $B$ and 1.6. Then find the pull of two poles, as a load $m$ in kilograms.
+\item In the long run the coils give off about 10~W per m$^2$ of their outer surface and per kelvin. By how many kelvins \cmd{dT} do they get warmer than the room? (Count the layers. Each is $1.1\,d$ thick.)
+\item Print $R$, $I$, $NI$, $m$ and \cmd{dT} for $d=0.4$, 0.5 and 0.6~mm and $N=100$, 200, 300, 400, 600. Take two cases: a bad one with $g=0.3$~mm and $\mu_r=500$, and a good one with $g=0.1$~mm and $\mu_r=2{,}000$.
+\item Choose a wire and $N$, so that the bad case still lifts 0.5~kg and the wire stays below $60\dg$C in a room of $20\dg$C. Why does the pull hardly grow any more with many turns (Chapter~3, Problem~20)?
+\end{enumerate}
+We go on with 300 turns of 0.5~mm wire, 150 on each leg.
+
+\section*{Step 2: predict the field}
+
+\begin{enumerate}[resume*=mag]
+\item Take one coil alone, without steel. Print its field on the axis for 1~A, in \textmu T, at 3, 4, 6, 8 and 10~cm from its middle. Write this down before you measure.
+\item From which distance on is $\frac{\mu_0}{4\pi}\,\frac{2m}{z^3}$ within 5\% of it?
+\end{enumerate}
+
+\section*{Step 3: wind it}
+
+\textbf{Be careful.} Use one alkaline AA cell and never a rechargeable one, which can drive many amperes through a short circuit. Put the fuse and the resistor right at the cell and never bridge them: the resistor limits the current even if the coil has a short circuit, and the fuse blows if the resistor is bridged too. Switch on for 10~s at a time and wait a minute, because coil and resistor get hot. Take the cell out when you stop. When you switch off, the coil makes a small spark, so use the button and don't hold bare wires. Keep the magnet away from pacemakers and bank cards, and bring the phone near only in Step~4, where the coil has no steel in it. The bar jumps to the poles, so keep your fingers out of the gap. The load hangs 5~cm above a folded towel, never above your feet.
+
+\textbf{Parts.} A U-bolt of mild steel, 8~mm thick, with its legs sawn and filed flat to the same height. (Clamp it in a vise, wear safety glasses, and file the edges smooth.) Two bolts M8 and a flat bar across their heads work too. A flat steel bar, 60~by 20~by 5~mm, with a hole for a hook. 12~m of enameled copper wire, 0.5~mm. A holder for one AA cell, a resistor of 0.47~$\Omega$ and 3~W, a fuse of 2~A, a push button, a meter for 10~A, paper, tape, sandpaper, a bottle of 2~liters (a small bucket if your magnet is a good one).
+
+Roll the paper sleeves so that they slide off the legs. Wind 150 turns on each, in three layers side by side, and tape every layer. Leave 15~cm at both ends and sand the enamel off the last 2~cm. Connect cell, resistor, fuse, button and both coils in a row.
+\begin{enumerate}[resume*=mag]
+\item Measure the current. It should be within 10\% of your sheet. If it is much too large, there is a short circuit between turns.
+\item Hold a compass at the two poles. They must be of different kinds. If they are equal, both coils push the flux against each other. Exchange the two ends of one coil.
+\end{enumerate}
+
+\section*{Step 4: map the field}
+
+Slide one coil off its leg and connect it alone, with resistor and fuse. (Now about 1.3~A flow.) Lay it on a wooden table, with nothing of steel within half a meter, and the phone in line with it, at a height where the reading is largest. Open the magnetometer in phyphox. For eight distances from the end of the coil to the phone, 15 to 70~mm, read the field along the axis ($y$, if the top of the phone points at the coil), then turn the cell around and read it again. Write down the current too, because the cell gets tired. (Or use \cmd{fieldmap.txt}: distance in mm, current in A, both readings in \textmu T.)
+\begin{enumerate}[resume*=mag]
+\item Find the field of the coil per ampere and the depth of the sensor in the phone, as in the lab of Chapter~3.
+\item Print the ratio of measured to calculated field. How large are the errors at 9~cm, and where do they come from?
+\end{enumerate}
+
+\section*{Step 5: lift, and find the gap}
+
+Put the coil back. Hang the bar with hook and bottle from the magnet, and pour in water, 50~mL at a time, until it falls while the button is pressed. Weigh what fell. Do it again with 1, 2, 3 and 4 sheets of paper between poles and bar. Measure 100~sheets to get the thickness of one, about 0.10~mm. (Or use \cmd{lift.txt}: number of sheets and kilograms, with 0.93~A.)
+
+With $k$ sheets of the thickness $p$ the pull should be
+\[F=\mu_0A\left(\frac{NI}{s+2kp}\right)^2,\qquad s=\frac\ell{\mu_r}+2g_0,\qquad\text{so}\qquad\frac1{\sqrt F}=\frac{s+2kp}{NI\sqrt{\mu_0A}}.\]
+\begin{enumerate}[resume*=mag]
+\item Derive this from Step~1. Then fit a line to $\frac1{\sqrt F}$ against $2kp$ with \cmd{polyfit}. How do you get $s$, without knowing $NI$ or $\mu_r$?
+\item From the slope find $NI$ and compare it with turns times current. What is missing, and where does it go?
+\item By what factor does one sheet of paper lower the pull? By what factor was the pull of Step~1 uncertain, and how uncertain is it now?
+\end{enumerate}
+
+\textbf{Done when} the magnet holds 0.5~kg for ten seconds, the wire stays below $60\dg$C, and the measured field lies within 15\% of the calculated curve at all distances from two coil diameters (2.5~cm) to 9~cm. With our files: when the field passes this test and your line gives the five loads within 15\%.
+
+\section*{Step 6: a report of one or two pages}
+
+Show your table of Step~1 with your choice, the field map with the curve, the line of Step~5, and answer these questions.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item The field was right within some percent, and the pull was uncertain by a factor of ten. The same laws are behind both. Why is this so?
+\item Your bad case had $g=0.3$~mm. Was that wise or wasteful? What would a designer do who must \emph{guarantee} 0.5~kg?
+\item How long does it take until the wire has warmed by 10~K? (18~g of copper, 0.39~J/(g\,K).) Why is the final temperature of your sheet never reached here?
+\item A magnet that holds a load does no work. Where does the energy of the cell go? What would you use if the load had to hang for a month?
+\end{enumerate}
+
+\section*{Going further: half the current}
+
+Lift the same load with half the current, from the same cell and on the same core.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item How many turns do you need? Take the same wire first. Which series resistor sets the current? Compare the copper in grams, the heat in the wire and the life of the cell.
+\item Now take a wire with half the cross section and the same mass of copper. What happens to the heat, and why can't one AA cell drive it?
+\item Show that for a given $NI$ and a given length of a turn, the product of heat and copper mass is always the same. What does that say about large electric motors?
+\end{itemize}
+Our files are in the folder \cmd{project}. Look at them when yours work.
+\endgroup

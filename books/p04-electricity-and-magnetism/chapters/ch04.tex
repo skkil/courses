@@ -1,0 +1,430 @@
+\chapter{Induction, Maxwell's Equations and Light}
+
+\begin{opening}
+How did a calculation on paper reveal that light is electricity and magnetism?
+\end{opening}
+
+\tikzset{pics/bout/.style={code={\draw[black!45,line width=0.4pt](0,0)circle(1.7pt);\fill[black!45](0,0)circle(0.55pt);}},
+  pics/bin/.style={code={\draw[black!45,line width=0.4pt](0,0)circle(1.7pt)(-1.2pt,-1.2pt)--(1.2pt,1.2pt)(-1.2pt,1.2pt)--(1.2pt,-1.2pt);}}}
+
+\bigpicture
+
+A strong magnet needs many seconds to fall through a meter of copper pipe, though copper isn't magnetic. When the magnet passes, $\vc B$ changes in the wall, and a changing magnetic field makes an electric field that runs in circles. It drives currents around the pipe, and their field holds the magnet back. Generators, transformers and wireless chargers work in the same way.
+
+James Clerk Maxwell found the other half on paper. The laws of electricity and magnetism contradicted each other while a capacitor is being charged. They agree if a changing \emph{electric} field also makes a magnetic one. But then the two fields can keep each other going without any charge or current. The equations say that such a pair runs through empty space with the speed $\frac1{\sqrt{\mu_0\varepsilon_0}}$. Both constants come from experiments with capacitors and coils, and the result is 299{,}792~km/s, the speed of light.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.92]
+\fill[mbmid!45](-0.95,-1.95)rectangle(0.95,1.95);\fill[white](-0.7,-1.95)rectangle(0.7,1.95);
+\draw[main](-0.95,-1.95)--(-0.95,1.95)(0.95,-1.95)--(0.95,1.95)(-0.7,-1.95)--(-0.7,1.95)(0.7,-1.95)--(0.7,1.95);
+\draw[main,fill=black!12](-0.42,0)rectangle(0.42,0.45);\draw[main,fill=mbblue!25](-0.42,-0.45)rectangle(0.42,0);\node at(0,0.23){\scriptsize S};\node at(0,-0.22){\scriptsize N};
+\foreach\y in{-0.95,-1.4}{\draw[helper](0.82,\y)arc(0:180:0.82 and 0.2);\draw[main,line width=1.2pt,postaction={decorate,decoration={markings,mark=at position 0.62 with{\arrow{latex}}}}](-0.82,\y)arc(180:360:0.82 and 0.2);}
+\foreach\y in{0.95,1.4}{\draw[helper](0.82,\y)arc(0:180:0.82 and 0.2);\draw[main,line width=1.2pt,postaction={decorate,decoration={markings,mark=at position 0.62 with{\arrow{latex}}}}](0.82,\y)arc(0:-180:0.82 and 0.2);}
+\draw[velo](-1.3,0.35)--(-1.3,-0.45)node[midway,anchor=east]{$\vc v$};
+\node[anchor=west]at(1.0,1.15){pulls back};\node[anchor=west]at(1.0,-1.15){repels};
+\end{scope}
+\begin{scope}[xshift=4.3cm,yshift=0.1cm,x={(0.88cm,0cm)},y={(0cm,1cm)},z={(-0.45cm,-0.33cm)}]
+\draw[axisline](-0.3,0,0)--(10.8,0,0)node[anchor=west]{$x$};\draw[axisline](0,-1.3,0)--(0,1.7,0)node[anchor=south]{$y$};\draw[axisline](0,0,-1.3)--(0,0,2.2)node[anchor=north east,inner sep=1pt]{$z$};
+\foreach\k in{1,...,20}{\pgfmathsetmacro\X{\k*0.5}\pgfmathsetmacro\A{1.2*cos(\k*36)}
+\ifdim\A pt>0.05pt\draw[-{Latex[length=1.6mm]},black,line width=0.6pt](\X,0,0)--(\X,0,\A*1.2);\draw[-{Latex[length=1.6mm]},mbblue,line width=0.8pt](\X,0,0)--(\X,\A,0);\fi
+\ifdim\A pt<-0.05pt\draw[-{Latex[length=1.6mm]},black,line width=0.6pt](\X,0,0)--(\X,0,\A*1.2);\draw[-{Latex[length=1.6mm]},mbblue,line width=0.8pt](\X,0,0)--(\X,\A,0);\fi}
+\draw[black,line width=0.9pt]plot[domain=0:10.2,samples=120,variable=\t]({\t},{0},{1.44*cos(\t*72)});
+\draw[main,line width=1.2pt]plot[domain=0:10.2,samples=120,variable=\t]({\t},{1.2*cos(\t*72)},{0});
+\node[mbblue,anchor=south west]at(5.2,1.05,0){$\vc E$};\node[anchor=north]at(4.6,0,1.55){$\vc B$};
+\draw[velo](8.4,-1.45,0)--(10.2,-1.45,0)node[anchor=west]{$c$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a magnet falling through a pipe that is cut open, with the currents in the near side of the wall. Right: a plane wave at one moment, $\vc E$ (blue) and $\vc B$ (black). At all points of a plane across the $x$-axis the fields are the same.}\label{fig:p44big}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Faraday's law}
+
+\keyidea{When the magnetic flux through a loop changes, a voltage acts around the loop. The current that it drives works against the change.}
+
+The \term{magnetic flux} through a surface with the edge $C$ is $\Phi=\int\vc B\cdot d\vc A$. Here $d\vc A=\hat{\vc n}\,dA$ points along the right thumb when the fingers follow $C$. No line of $\vc B$ ends, so every surface with the edge $C$ gives the same $\Phi$. In 1831 Michael Faraday found that a magnet at rest does nothing to a coil, but a moving one makes a current.
+
+\begin{law}{Induction}\label{law:p44far}\index{Faraday's law}\index{electromotive force!induced}
+Around a closed loop of thin wire acts the electromotive force (work per charge on one trip around)
+\[\mathcal E=-\frac{d\Phi}{dt},\]
+whether the field changes or the loop moves or both. In a coil of $N$ turns with the same flux, $\mathcal E=-N\frac{d\Phi}{dt}$.
+\end{law}
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+\textbf{Lenz's rule.}\index{Lenz's rule} The minus sign has a simple meaning. The induced current makes a field of its own, and this works against the change. If the flux through a ring grows, the ring's own field points against it. If the flux shrinks, it points along with it. Otherwise the smallest current would make itself grow, and you would get energy from nothing. So a magnet that comes near a ring is repelled, and one that leaves is held back. Your work becomes heat in the ring.
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[fig,scale=0.9]
+\foreach\x/\s/\t in{0/1/{comes, is repelled},3.4/-1/{leaves, is held}}{\begin{scope}[xshift=\x cm]
+\draw[main,fill=black!12](-0.28,1.75)rectangle(0.28,2.25);\draw[main,fill=mbblue!25](-0.28,1.25)rectangle(0.28,1.75);\node at(0,2.0){\scriptsize S};\node at(0,1.5){\scriptsize N};
+\draw[velo](0.65,\ifnum\s>0 2.1\else1.4\fi)--(0.65,\ifnum\s>0 1.4\else2.1\fi);
+\draw[main,line width=1.5pt](0,0)ellipse(1.05 and 0.3);
+\ifnum\s>0\draw[main,line width=1.5pt,-latex](-0.12,-0.3)--(0.16,-0.3);\draw[velo](0,0)--(0,0.85);\else\draw[main,line width=1.5pt,-latex](0.12,-0.3)--(-0.16,-0.3);\draw[black,line width=0.9pt](0,0)--(0,-0.28);\draw[velo](0,-0.34)--(0,-0.95);\fi
+\node[anchor=north]at(0,-0.95){\t};
+\end{scope}}
+\node[anchor=west,inner sep=2pt]at(1.05,0){$I$};
+\end{tikzpicture}
+
+{\small Black arrow at the ring: its own field.}
+\end{minipage}
+
+\textbf{A charging pad.}\index{wireless charging} A phone coil of 12 turns and 15~cm$^2$ lies in a field that swings with the amplitude 1.0~mT at 140~kHz. The electromotive force has the amplitude $NAB_0\omega=12\cdot1.5\cdot10^{-3}\cdot10^{-3}\cdot2\pi\cdot1.4\cdot10^5=16$~V. At the 50~Hz of a power line it would be 6~mV.
+
+If a coil with the total resistance $R$ closes the circuit, the charge $\int I\,dt=\frac1R\int\mathcal E\,dt=-\frac{N\,\Delta\Phi}R$ flows, however fast the change is. Pull a small coil out of a field and measure this charge, and you know the field.
+
+\begin{mistake}
+``The induced current works against the field.'' It works against the \emph{change}. When the outer field gets weaker, the current helps it.
+\end{mistake}
+
+\quickq{The flux through each of the 200 turns of a coil grows evenly from 0 to 0.60~mWb in 30~ms and then stays there. (1~Wb $=$ 1~V\,s.) Find $|\mathcal E|$ during and after this time.}
+
+\section{Moving wires and generators}
+
+\keyidea{A wire that moves across a field is a source with $\mathcal E=B\ell v$. When it delivers current, the field brakes it, and the mechanical power that you put in is exactly the electric power that comes out.}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+A rod slides with the speed $v$ on two rails, a distance $\ell$ apart, across a field $B$. Its charges move with it and feel the force $qvB$ along the rod. Over the length $\ell$ this does the work $qvB\ell$, so the rod is a source with
+\begin{equation}\label{eq:p44rod}
+\mathcal E=B\ell v.
+\end{equation}
+Faraday's law gives the same: the area of the loop grows by $\ell v\,dt$ in the time $dt$, and the flux by $B\ell v\,dt$. Here the law isn't new. It follows from the Lorentz force.
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\foreach\x in{0.7,1.5,2.3,3.1,3.9,4.7}\foreach\y in{0.3,1.7}\pic at(\x,\y){bin};\foreach\x in{0.7,1.5}\pic at(\x,1.0){bin};
+\draw[black!70,line width=1.6pt](0,0)--(5.1,0)(0,2)--(5.1,2);\draw[black!70,line width=1.6pt](0,0)--(0,0.6)(0,1.4)--(0,2);\draw[main,fill=white](-0.16,0.6)rectangle(0.16,1.4);\node[anchor=east]at(-0.2,1.0){$R$};
+\draw[mbblue,line width=3pt](3.5,-0.08)--(3.5,2.08);
+\draw[velo](3.55,1.0)--(4.45,1.0);\node[anchor=south,fill=white,inner sep=1pt]at(4.25,1.1){$\vc v$};
+\draw[force](3.45,1.35)--(2.6,1.35);\node[mbblue,fill=white,inner sep=1pt]at(2.72,1.0){$I\ell B$};
+\draw[velo](2.6,2.25)--(1.6,2.25)node[midway,anchor=south,inner sep=2pt]{$I$};\draw[dim](5.3,0)--(5.3,2)node[midway,fill=white,inner sep=1pt]{$\ell$};
+\end{tikzpicture}
+
+{\small $\vc B$ away from you. The flux into the page grows, so $I$ runs counterclockwise.}
+\end{minipage}
+
+The current $I=\frac{\mathcal E}R$ flows through the rod, and the field pushes the rod with $I\ell B$ against its motion. To keep up the speed you must pull with
+\[F=I\ell B=\frac{B^2\ell^2v}R,\qquad\text{so}\qquad Fv=I\,B\ell v=I\mathcal E=RI^2.\]
+Your power is the heat in the resistor. With 0.50~T, 20~cm, 3.0~m/s and 0.50~$\Omega$ you get 0.30~V, 0.60~A, 0.060~N and 0.18~W. Now put a battery with the voltage $V$ in the circuit and let the rod run free. It speeds up, and its own $\mathcal E$ works against the battery, so $V=RI+B\ell v$. Of the battery's power $VI$ the part $RI^2$ becomes heat, and $B\ell v\,I=Fv$ moves the load. This is where a motor gets its energy (Chapter~3). An idling motor takes little current, a blocked one $\frac VR$, which can burn it.\index{motor!back voltage}
+
+\textbf{A turning coil.}\index{generator} Turn a coil with $\omega$ in a field $B$ across its axle. The flux through a turn is $BA\cos\omega t$, so
+\begin{equation}\label{eq:p44gen}
+\mathcal E=NBA\,\omega\sin\omega t.
+\end{equation}
+This is \term{alternating voltage}. The voltage is largest when the flux passes 0. With the current $I$ the coil has the moment $NIA$, and turning it needs the torque $NIAB\sin\omega t$. Its power $\omega\cdot NIAB\sin\omega t$ is again $\mathcal EI$. The 50 or 60 periods a second of a wall socket come from the turning generators of the power plants.
+
+\quickq{You turn a generator with a fixed load resistor twice as fast. By which factors do the voltage, the current, the torque and the power change?}
+
+\section{Electric fields without charges}
+
+\keyidea{A changing magnetic field makes an electric field that runs in closed loops. It has no potential. In solid metal it drives eddy currents, which brake and heat.}
+
+A loop at rest in a changing field has a current too. Its charges are at rest at first, so only an \emph{electric} force can start them. This is new. Where $\vc B$ changes there is an electric field with
+\begin{equation}\label{eq:p44curl}
+\oint_C\vc E\cdot d\vc r=-\int\frac{\partial\vc B}{\partial t}\cdot d\vc A,\qquad\nabla\times\vc E=-\frac{\partial\vc B}{\partial t},
+\end{equation}
+with or without a wire. The second form follows by Stokes' theorem on small surfaces. For charges at rest the circulation was 0 and $\vc E$ had a potential (Chapter~2). This field has none, and ``the voltage between two points'' depends on the way between them.\index{electric field!induced}
+
+\begin{minipage}[c]{94mm}\setlength{\parskip}{0.6em}
+\textbf{Around a coil.} In a long solenoid of radius $a$ let $B$ change at the rate $\dot B$. By symmetry $\vc E$ runs in circles around the axis. On a circle of radius $r$, $2\pi rE=\pi r^2|\dot B|$ inside and $\pi a^2|\dot B|$ outside, so
+\[E=\frac r2\,|\dot B|\ \ (r\le a),\qquad E=\frac{a^2}{2r}\,|\dot B|\ \ (r\ge a).\]
+Outside there is no magnetic field at all, and still a ring of wire there gets the voltage $\pi a^2|\dot B|$.
+\end{minipage}\hfill\begin{minipage}[c]{58mm}\centering
+\begin{tikzpicture}[fig,scale=0.88]
+\fill[mbtint](0,0)circle(0.95);\draw[black!70,line width=2pt](0,0)circle(0.95);
+\foreach\x/\y in{0/0,0.62/0,-0.62/0,0/0.62,0/-0.62}\pic at(\x,\y){bout};
+\foreach\r in{0.36,1.3,1.7}\draw[mbblue,line width=1pt,postaction={decorate,decoration={markings,mark=at position 0.15 with{\arrowreversed{latex}},mark=at position 0.65 with{\arrowreversed{latex}}}}](0,0)circle(\r);
+\node[anchor=west,mbblue]at(1.62,0.8){$\vc E$};
+\node[anchor=west,align=left]at(1.75,-0.55){$\vc B$ toward you\\and growing};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Eddy currents.}\index{eddy currents} In a plate or a pipe the induced currents close in whirls. As for the rod, $\mathcal E$, then $I$ and then the force grow in proportion to $v$, so slow metal is braked with $F=cv$. The magnet in the pipe sinks at the constant speed $\frac{Mg}c$, for a strong magnet in a tight pipe only some centimeters a second (Problem~21). Trains and roller coasters brake with magnets beside a metal rail. No part touches, and nothing wears, but at rest the force is 0. Where whirls only waste energy, as in the iron of a transformer, the metal is cut into thin sheets with paint between them.
+
+A magnet that moves toward a ring and a ring that moves toward a magnet give the same current. The first time the cause is an electric field, the second time the force $q\vc v\times\vc B$, and yet one law covers both. This hint, that the split into $\vc E$ and $\vc B$ depends on who looks, led Einstein to relativity (Volume~P40, Chapter~8).
+
+\quickq{Why does a strong magnet slide slowly down a sloping plate of aluminum, and fast down one of wood? What does a comb of aluminum with narrow slits do?}
+
+\section{Inductance and magnetic energy}
+
+\keyidea{A coil resists every change of its own current, as a mass resists a change of its velocity. The energy $\frac12LI^2$ sits in its field, $\frac{B^2}{2\mu_0}$ in each cubic meter.}
+
+The current in a coil makes a flux through the coil itself, in proportion to $I$. The factor in $N\Phi=LI$ is the \term{inductance} $L$, in henry, 1~H $=$ 1~V\,s/A. When $I$ changes, Faraday's law gives
+\begin{equation}\label{eq:p44L}
+\mathcal E=-L\,\frac{dI}{dt}.
+\end{equation}
+For a long solenoid $\Phi=\mu_0\frac N\ell I\,A$, so $L=\mu_0\frac{N^2A}\ell$. A coil of 200 turns, 4~cm long and 2~cm wide, has about 0.39~mH. Iron multiplies this many times.
+
+To raise the current you must drive it against $\mathcal E$. That takes the power $LI\frac{dI}{dt}=\frac d{dt}\bigl(\frac12LI^2\bigr)$, so the energy $U=\frac12LI^2$ is stored. For the solenoid put in $L$ and $I=\frac{B\ell}{\mu_0N}$:
+
+\begin{property}{Energy of a magnetic field}\label{prop:p44en}\index{magnetic energy}\index{energy density!of a magnetic field}
+A coil holds $U=\frac12LI^2$. In a long solenoid this is $\frac{B^2}{2\mu_0}\cdot A\ell$, so the field in a vacuum holds the energy
+\[u=\frac{B^2}{2\mu_0}\quad\text{per volume, beside }\ \frac{\varepsilon_0E^2}2\ \text{ for the electric field.}\]
+\end{property}
+
+That $u$ holds for every field is proved in Volume~P40, Chapter~4. It fits the pull of Chapter~3: if you move two faces apart by $dx$, the new volume $A\,dx$ of field needs $\frac{B^2}{2\mu_0}A\,dx$, and that is $F\,dx$. At 1.5~T a cubic meter holds 0.9~MJ. A field of $3\cdot10^6$~V/m, at which air breaks down, holds only 40~J.
+
+A coil with the resistance $R$ on a battery has $V=RI+L\frac{dI}{dt}$. The solution is $I=\frac VR(1-e^{-Rt/L})$: the current needs the time $\frac LR$ to get to 63\%. If you cut the circuit, $\frac{dI}{dt}$ is huge, and so is the voltage: a spark jumps across the switch. Never hold the bare ends of the wire when you disconnect an electromagnet.
+
+\textbf{Two coils.}\index{transformer}\index{mutual inductance} If a current $I_1$ sends the flux $MI_1$ through a second coil, that coil gets $-M\frac{dI_1}{dt}$. $M$ is the \emph{mutual inductance}. When iron leads the same flux through every turn of both coils, the voltages are in the ratio of the turns, $\frac{V_2}{V_1}=\frac{N_2}{N_1}$. Such a \term{transformer} needs a changing flux, so it works only with alternating voltage. If nothing is lost, the currents are in the opposite ratio, and power lines use this to carry a small current at a high voltage.
+
+\quickq{A coil of 2.0~H carries 3.0~A. How much energy does it hold, and which voltage appears if the current stops within 1.0~ms?}
+
+\section{Oscillating circuits}
+
+\keyidea{A coil and a capacitor swing like a mass on a spring, with $\omega_0=\frac1{\sqrt{LC}}$. The energy goes back and forth between the electric and the magnetic field.}
+
+Connect a charged capacitor to a coil without resistance. Once around the loop, the voltage $\frac QC$ of the capacitor and $L\frac{dI}{dt}$ of the coil add up to 0.
+
+\begin{minipage}[c]{86mm}\setlength{\parskip}{0.6em}
+With $I=\dot Q$ this is
+\[L\ddot Q+\frac QC=0,\]
+the equation of a mass on a spring (Volume~P1, Chapter~5). So the charge swings:
+\begin{equation}\label{eq:p44lc}
+Q=Q_0\cos\omega_0t,\qquad\omega_0=\frac1{\sqrt{LC}}.
+\end{equation}
+\end{minipage}\hfill\begin{minipage}[c]{66mm}\centering\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}\toprule
+Mass on a spring & Circuit\\\midrule
+$x$, $\ v=\dot x$ & $Q$, $\ I=\dot Q$\\
+mass $m$ & inductance $L$\\
+stiffness $k$ & $1/C$\\
+friction $c$ & resistance $R$\\
+$\frac12kx^2$, $\ \frac12mv^2$ & $\frac{Q^2}{2C}$, $\ \frac12LI^2$\\
+$\zeta=\frac c{2\sqrt{mk}}$ & $\zeta=\frac R2\sqrt{\frac CL}$\\\bottomrule
+\end{tabular}
+\end{minipage}
+
+The energy $\frac{Q^2}{2C}+\frac12LI^2$ stays $\frac{Q_0^2}{2C}$. With 10~mH and 10~nF the circuit rings at $\frac{\omega_0}{2\pi}=15.9$~kHz. A resistor adds $R\dot Q$, and all results about damping and resonance carry over with the table. This is how a radio picks one station out of many.
+
+\textbf{Alternating voltage.}\index{phasor} Write $V_0\cos\omega t$ as the real part of $V_0e^{i\omega t}$, an arrow that turns in the complex plane. Every derivative becomes a factor $i\omega$. So a coil has $V=i\omega L\,I$, a capacitor $V=\frac1{i\omega C}I$, and the three in a row take the current
+\[I=\frac V{R+i\omega L+\frac1{i\omega C}},\]
+largest at $\omega=\omega_0$. In the coil the voltage leads the current by a quarter turn, in the capacitor it lags by one. Volume~P5, Chapter~4 builds whole circuits on this.
+
+\quickq{You double the number of turns of the coil at the same length. How does the frequency change?}
+
+\section{The missing term and Maxwell's equations}
+
+\keyidea{Amp\`ere's law contradicts the conservation of charge while a capacitor is charged. With the term $\mu_0\varepsilon_0\frac{\partial\vc E}{\partial t}$ the four laws agree, and they contain all of classical electricity and magnetism.}
+
+\begin{minipage}[c]{86mm}\setlength{\parskip}{0.6em}
+Charge a capacitor with the current $I$, and look at the circle $C$ around the wire. Amp\`ere's law asks for the current through a surface with the edge $C$. The flat disk gives $I$. A bag with the same edge that passes between the plates gives 0. Both can't be right.
+
+What crosses the bag is a growing electric field. With the charge $Q$ on the plate its flux is $\Phi_E=\frac Q{\varepsilon_0}$ by Gauss's law, so
+\[\varepsilon_0\,\frac{d\Phi_E}{dt}=\frac{dQ}{dt}=I,\]
+exactly as much as seems to be missing.
+\end{minipage}\hfill\begin{minipage}[c]{66mm}\centering
+\begin{tikzpicture}[fig,scale=0.92]
+\draw[main,fill=mbtint](1.0,0.95)..controls(1.5,1.9)and(3.1,2.0)..(3.1,0)..controls(3.1,-2.0)and(1.5,-1.9)..(1.0,-0.95);
+\draw[main,fill=mbmid!75](1.0,0)ellipse(0.25 and 0.95);
+\draw[line width=1.8pt,black!70](-0.5,0)--(1.0,0);\draw[line width=1.8pt,black!40](1.0,0)--(1.25,0);\draw[line width=1.8pt,black!70](1.25,0)--(2.5,0)(3.7,0)--(5.0,0);
+\draw[line width=3pt,black!75](2.5,-1.1)--(2.5,1.1)(3.7,-1.1)--(3.7,1.1);
+\foreach\y in{-0.9,-0.54,-0.18,0.18,0.54,0.9}\draw[-{Latex[length=2mm]},mbblue,line width=0.8pt](2.6,\y)--(3.62,\y);
+\draw[velo](-0.5,0.3)--(0.3,0.3)node[midway,above]{$I$};\draw[velo](4.0,0.3)--(4.8,0.3)node[midway,above]{$I$};
+\node[anchor=south]at(0.85,1.0){$C$};\node[anchor=north]at(0.7,-1.0){disk};\node[anchor=north]at(2.2,-1.55){bag};\node[mbblue,anchor=west]at(3.8,-0.6){$\vc E$ grows};
+\end{tikzpicture}
+\end{minipage}
+
+The same at a point: the divergence of a curl is 0, so $\nabla\times\vc B=\mu_0\vc J$ demands $\nabla\cdot\vc J=0$. But where charge piles up, its conservation says $\nabla\cdot\vc J=-\frac{\partial\rho}{\partial t}$ (Chapter~2), and with Gauss's law $\rho=\varepsilon_0\nabla\cdot\vc E$ this becomes
+\begin{equation}\label{eq:p44disp}
+\nabla\cdot\left(\vc J+\varepsilon_0\frac{\partial\vc E}{\partial t}\right)=0.
+\end{equation}
+So the bracket can stand where $\vc J$ stood. Its second part is called \term{displacement current}, though nothing flows there. This shows that a term is missing and which one is the simplest. Experiments show that it is right, above all the waves of the next section.
+
+In a copper wire at 60~Hz the new term is less than $10^{-16}$ of $\vc J$, so nobody had missed it. Between round plates of radius 5~cm that are charged with 2.0~A it does everything: a circle with $r\le5$~cm holds the share $\frac{r^2}{R^2}$ of the flux, so $B=\frac{\mu_0I\,r}{2\pi R^2}$, at the edge 8.0~\textmu T as around the wire.
+
+\begin{keepbox}{Maxwell's four equations}\index{Maxwell's equations}\vspace{-3mm}
+\begin{center}\small\renewcommand{\arraystretch}{1.75}
+\begin{tabular}{@{}L{15mm}L{58mm}L{36mm}L{25mm}@{}}\toprule
+Law & over a closed surface, around a loop & at a point & use it for\\\midrule
+Gauss & $\oint\vc E\cdot d\vc A=\dfrac{Q_{\text{in}}}{\varepsilon_0}$ & $\nabla\cdot\vc E=\dfrac\rho{\varepsilon_0}$ & balls, wires, plates\\
+no poles & $\oint\vc B\cdot d\vc A=0$ & $\nabla\cdot\vc B=0$ & iron cores\\
+Faraday & $\oint_C\vc E\cdot d\vc r=-\dfrac d{dt}\int\vc B\cdot d\vc A$ & $\nabla\times\vc E=-\dfrac{\partial\vc B}{\partial t}$ & generators, eddy currents\\
+Amp\`ere, Maxwell & $\oint_C\vc B\cdot d\vc r=\mu_0I_{\text{in}}+\mu_0\varepsilon_0\dfrac d{dt}\int\vc E\cdot d\vc A$ & $\nabla\times\vc B=\mu_0\vc J+\mu_0\varepsilon_0\dfrac{\partial\vc E}{\partial t}$ & coils, waves\\[2mm]\bottomrule
+\end{tabular}
+\end{center}
+Surfaces and loops at rest. Together with $\vc F=q(\vc E+\vc v\times\vc B)$ and Newton's laws this is the whole theory.
+\end{keepbox}
+
+The two columns say the same, by the theorems of Gauss and Stokes (Volume~M6, Chapter~4). Use the left one when symmetry gives you a good surface or loop, the right one to see how fields develop. All four laws are linear, so fields add.
+
+\quickq{A capacitor is charged with 3.0~mA. How large is the displacement current between its plates, and how large when it is full?}
+
+\section{Waves in empty space}
+
+\keyidea{Without charges and currents the four laws become a wave equation with the speed $\frac1{\sqrt{\mu_0\varepsilon_0}}$. In a plane wave $\vc E$, $\vc B$ and the direction of travel are perpendicular to each other, and $E=cB$.}
+
+A shape $f(x)$ that moves to the right with the speed $c$ is $f(x-ct)$. Two derivatives with respect to $t$ bring out the factor $c^2$, two with respect to $x$ none. So $f(x-ct)$, and also $g(x+ct)$, which runs to the left, solve the \term{wave equation}
+\begin{equation}\label{eq:p44wave}
+\frac{\partial^2u}{\partial t^2}=c^2\,\frac{\partial^2u}{\partial x^2}.
+\end{equation}
+(There are no other solutions than sums of the two, Volume~M9, Chapter~1.) If you meet this equation, you know that something travels, and you can read off its speed.
+
+Now let $\rho=0$ and $\vc J=\vc0$, and look for fields that depend only on $x$ and $t$.
+
+\textbf{Step 1: no field along $x$.} Gauss's law says $\frac{\partial E_x}{\partial x}=0$. The $x$-part of $\nabla\times\vc B$ has only derivatives with respect to $y$ and $z$, so the fourth law says $\frac{\partial E_x}{\partial t}=0$. $E_x$ is a constant that takes no part in a wave, and so is $B_x$. The fields of a wave stand across its direction: it is \term{transverse}.
+
+\textbf{Step 2: the pair $E_y$, $B_z$.} The $z$-part of Faraday's law and the $y$-part of the fourth law are
+\begin{equation}\label{eq:p44pair}
+\frac{\partial E_y}{\partial x}=-\frac{\partial B_z}{\partial t},\qquad-\frac{\partial B_z}{\partial x}=\mu_0\varepsilon_0\,\frac{\partial E_y}{\partial t}.
+\end{equation}
+
+\textbf{Step 3: the wave equation.} Differentiate the first with respect to $x$ and the second with respect to $t$. The mixed derivative $\frac{\partial^2B_z}{\partial x\,\partial t}$ stands in both, and
+\[\frac{\partial^2E_y}{\partial x^2}=-\frac{\partial^2B_z}{\partial x\,\partial t}=\mu_0\varepsilon_0\,\frac{\partial^2E_y}{\partial t^2}.\]
+This is (\ref{eq:p44wave}) with $c^2=\frac1{\mu_0\varepsilon_0}$. $B_z$ satisfies the same equation.
+
+\textbf{Step 4: the size of $\vc B$.} For $E_y=f(x-ct)$ the first equation says $\frac{\partial B_z}{\partial t}=-f'(x-ct)$, so $B_z=\frac1cf(x-ct)$, up to a constant field. The pair $E_z$, $B_y$ works alike, with $B_y=-\frac1cE_z$.
+
+\begin{theorem}{Plane waves}\label{thm:p44plane}\index{electromagnetic wave}\index{speed of light}
+In empty space the fields can travel as a wave of any shape $\vc E(x-ct)$ with the speed
+\[c=\frac1{\sqrt{\mu_0\varepsilon_0}}=\frac1{\sqrt{1.25664\cdot10^{-6}\cdot8.85419\cdot10^{-12}}}\text{ m/s}=2.9979\cdot10^8\text{ m/s}.\]
+At every place and time $\vc E\perp\vc B$, both are perpendicular to the direction of travel, $\vc E\times\vc B$ points along it, and $|\vc E|=c\,|\vc B|$.
+\end{theorem}
+
+In October 1861 Maxwell wrote to Faraday that his number was 193{,}088 miles per second, and that light, as measured in France, makes 193{,}118. He concluded that light \emph{is} such a wave. From 1886 on Heinrich Hertz made waves some meters long with sparks in a circuit, found $\vc E$ across their direction, and showed that they run as fast as light.\index{Maxwell, James Clerk}\index{Hertz, Heinrich}
+
+The same holds in every direction. For any field $\nabla\times(\nabla\times\vc E)=\nabla(\nabla\cdot\vc E)-\nabla^2\vc E$ (write out one component). Without charges the first term on the right is 0. On the left use Faraday's law and then the fourth: $\nabla\times(-\frac{\partial\vc B}{\partial t})=-\mu_0\varepsilon_0\frac{\partial^2\vc E}{\partial t^2}$. So $\frac{\partial^2\vc E}{\partial t^2}=c^2\nabla^2\vc E$ in three dimensions.
+
+A radio station with 100~MHz has the wavelength $\lambda=\frac cf=3.0$~m. If its $\vc E$ swings with 20~mV/m, its $\vc B$ swings with $6.7\cdot10^{-11}$~T, a millionth of the Earth's field. For the electrons in an antenna the magnetic force is smaller than the electric one by the factor $\frac vc$.
+
+\quickq{A plane wave runs along $z$. At some moment $\vc E$ points along $x$ with 6.0~V/m. Find $\vc B$.}
+
+\section{What light carries}
+
+\keyidea{A wave carries the power $\frac1{\mu_0}\vc E\times\vc B$ through each square meter, and it pushes what swallows it with the pressure $\frac Ic$. Radio, light and X-rays differ only in their frequency.}
+
+In a plane wave $B=\frac Ec$, so the magnetic half of the energy, $\frac{B^2}{2\mu_0}=\frac{E^2}{2\mu_0c^2}=\frac{\varepsilon_0E^2}2$, equals the electric one, and $u=\varepsilon_0E^2$. This energy moves with $c$. So through a square meter across the wave the power $uc=\varepsilon_0cE^2=\frac{EB}{\mu_0}$ flows, in the direction of $\vc E\times\vc B$:
+
+\begin{property}{Energy and push of a plane wave}\label{prop:p44poy}\index{Poynting vector}\index{intensity!of light}\index{radiation pressure}
+The energy flow is $\vc S=\frac1{\mu_0}\vc E\times\vc B$, in W/m$^2$. For a wave $E_0\cos(kx-\omega t)$ its mean, the \term{intensity}, is
+\[I=\tfrac12\,\varepsilon_0c\,E_0^2.\]
+A body at rest that swallows the light feels the pressure $\frac Ic$, a mirror $\frac{2I}c$.
+\end{property}
+\begin{proof}[Proof]
+We have checked $\vc S$ for a plane wave. (Volume~P40, Chapter~4 has the proof for all fields.) The mean of $\cos^2$ is $\frac12$. For the push, let $\vc E$ move a charge $q$ in the body with the velocity $\vc v$. It takes up the power $P=qv_yE_y$, and the magnetic force on it along $x$ is $qv_yB_z=\frac{qv_yE_y}c=\frac Pc$. Add this over all charges: the force is the swallowed power divided by $c$. A mirror also sends the momentum back.
+\end{proof}
+
+\textbf{Sunlight.}\index{sunlight} Above the air $I=1{,}361$~W/m$^2$. A single wave with this intensity would have $E_0=\sqrt{\frac{2I}{\varepsilon_0c}}=1{,}013$~V/m and $B_0=3.4$~\textmu T. It pushes a black surface with 4.5~\textmu Pa. A black sheet of 100~m by 100~m feels 0.05~N. In space no air brakes it and the push never ends, so a light sail can travel without fuel.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=0.84cm]
+\foreach\a/\b/\t/\c in{4/8.48/radio/mbtint,8.48/11.48/microwaves/mbmid!50,11.48/14.63/infrared/mbtint,14.88/16.48/{UV}/mbtint,16.48/19.48/X-rays/mbmid!50,19.48/21/{\footnotesize gamma}/mbtint}{\fill[\c](\a,0)rectangle(\b,0.6);\draw[mbblue,line width=0.5pt](\a,0)rectangle(\b,0.6);\node at({(\a+\b)/2},0.3){\strut\t};}
+\fill[mbblue](14.63,0)rectangle(14.88,0.6);\node[anchor=south]at(14.75,0.72){visible};\draw[black!60](14.75,0.74)--(14.75,0.6);
+\foreach\k in{5,8,11,14,17,20}{\draw(\k,0)--(\k,-0.12);\node[anchor=north,font=\footnotesize]at(\k,-0.1){$10^{\k}$~Hz};}
+\foreach\k/\t in{6.477/{100 m},9.477/{10 cm},12.477/{0.1 mm},15.477/{0.1 \textmu m},18.477/{0.1 nm}}{\draw[mbblue](\k,0)--(\k,-0.12);\node[anchor=north,font=\footnotesize,mbblue]at(\k,-0.1){\t};}
+\end{tikzpicture}
+\caption{The electromagnetic spectrum by frequency, with some wavelengths $\lambda=\frac cf$ in blue. Visible light has 380 to 750~nm. The borders between the other names are only conventions.}\label{fig:p44spec}
+\end{figure}
+
+Charges that swing send out such waves. (Volume~P40, Chapter~7 calculates how much.) What light does in glass, water and air is the subject of Volume~P10.
+
+\quickq{A black sail and a mirror sail of the same size and mass drift in sunlight. Compare their accelerations.}
+
+\lab{Let Maxwell's equations run}{\cmd{continue}}
+
+The two equations (\ref{eq:p44pair}) tell how each field changes in time from how the other one changes in space. So a computer can step them. Put $E$ at the grid points and $B$ halfway between them, and take turns: new $B$ from $E$, new $E$ from $B$. The program sends one pulse from the left end down a line of 6~m between two metal walls. In metal $E=0$. It runs with three time steps.
+
+\labcode{labs/ch04_wave.m}
+\labout{labs/out/ch04_wave.txt}
+
+Nobody told the program the speed of the pulse. It comes out of the two laws. At a metal wall the pulse turns back upside down, so that the sum of both is 0 there.
+
+\textbf{Now you.} (a)~Why does it blow up for $S>1$? Think of how far a signal can get in one step of the program. (b)~Fill the right half with glass, where $\varepsilon_0$ becomes $2.25\,\varepsilon_0$: set \cmd{er = ones(1,\,n-1); er(300:end) = 2.25;} and use \cmd{S*diff(B)./er}. Plot \cmd{E} after 600 steps with $S=1$. Read off the heights of the pulse that turns back and of the one that goes on, and the speed in glass. (c)~Take the glass out and let the source run on, \cmd{E(1) = sin(2*pi*3e8*k*dt)}, with $S=1$, and plot \cmd{E} for the steps 1{,}000 to 1{,}040 into one picture. How far apart are the points in the right half where $E$ stays 0? Hertz found the wavelength in this way.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{32mm}L{72mm}L{44mm}@{}}\toprule
+Induction & $\mathcal E=-\frac{d\Phi}{dt}$, $\quad\nabla\times\vc E=-\frac{\partial\vc B}{\partial t}$ & any loop of thin wire; loop at rest\\
+Rod, turning coil & $B\ell v$, $\quad NBA\omega\sin\omega t$; $\quad Fv=\mathcal EI$ & all at right angles, uniform $\vc B$\\
+Coil & $\mathcal E=-L\dot I$, $\ L=\mu_0\frac{N^2A}\ell$, $\ U=\frac12LI^2$ & long coil without iron\\
+Field energy & $\frac{\varepsilon_0E^2}2+\frac{B^2}{2\mu_0}$ per volume & vacuum, air\\
+Oscillating circuit & $\omega_0=\frac1{\sqrt{LC}}$, $\quad\zeta=\frac R2\sqrt{C/L}$ & $L$, $C$, $R$ constant\\
+Missing term & $\nabla\times\vc B=\mu_0\vc J+\mu_0\varepsilon_0\frac{\partial\vc E}{\partial t}$ & always\\
+Plane wave & $c=\frac1{\sqrt{\mu_0\varepsilon_0}}$, $\ E=cB$, $\ I=\frac12\varepsilon_0cE_0^2$, $\ p=\frac Ic$ & empty space; black surface\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+$\mu_0=1.2566\cdot10^{-6}$~T\,m/A, $\varepsilon_0=8.854\cdot10^{-12}$~C/(V\,m), $c=2.998\cdot10^8$~m/s.
+\problemgroup{Check the ideas}
+\begin{problem}
+A coil of 50 turns and 8.0~cm$^2$ stands across a field that falls evenly from 0.30~T to 0 in 20~ms. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $|\mathcal E|$.\item And if the field is at $60\dg$ to the coil's axis?\item The circuit has 5.0~$\Omega$. Which charge flows in (a), and which if $B$ falls ten times as fast?\end{mbrow}
+\end{problem}
+\begin{problem}
+In which direction does the current run, seen from above? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The \emph{south} pole of a magnet comes from above toward a ring on the table.\item A loop of soft wire lies in a field that points up, and you pull it out into a narrow strip.\item A loop lies on the table to the right of a long wire, whose current runs away from you and grows.\end{mbrow}
+\end{problem}
+\begin{problem}
+An airplane with 60~m wing span flies at 250~m/s. The Earth's vertical field is 45~\textmu T. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which voltage is there between the wing tips?\item A passenger runs two wires from a lamp to the tips. Why does it stay dark?\item Find the voltage across a car 1.8~m wide at 30~m/s.\end{mbrow}
+\end{problem}
+\begin{problem}
+A coil has 500 turns on a tube 20~cm long and 2.0~cm wide. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $L$ and the energy at 3.0~A.\item Which voltage appears if the current stops within 1.0~ms?\item Find the energy again from $\frac{B^2}{2\mu_0}$.\item An iron core multiplies $B$ by 200 at the same current. What happens to $L$ and $U$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A radio has a coil of 0.25~mH and a capacitor with a knob. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which values of $C$ tune it to 600 and to 1{,}500~kHz?\item The coil has 9.4~$\Omega$. Find the quality factor $\frac{\omega_0L}R$ at 600~kHz. How wide is the band that it lets through (Volume~P1, Chapter~5)?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two round plates of 20~cm$^2$, close together, are charged with 3.0~mA. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How fast does $E$ grow between them?\item Find $B$ between the plates, 1.0~cm from the axis.\item Does the distance of the plates matter? And glass between them?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Where $\vc B=\vc0$ at some moment, there is no induced $\vc E$.\item A transformer with twice as many turns on the second side doubles a direct voltage.\item The induced current always has the direction that makes the flux smaller.\item In a plane wave $\vc E$ and $\vc B$ carry equal energy.\item If you double $E_0$ of a wave, the pressure of the light doubles.\item A coil passes slow changes easily and holds back fast ones. For a capacitor it is the other way around.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+In the hub of a bicycle wheel a ring of 28 magnet poles, north and south in turn, runs around a coil. The wheel rolls 2.1~m per turn. At 15~km/h the voltage has the amplitude 8.5~V. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What is its frequency?\item Find the amplitude of the flux $N\Phi$ through the coil.\item The lamp takes 3.0~W, and the generator turns 65\% of your work into electricity. Which extra force do you feel?\end{mbrow}
+\end{problem}
+\begin{problem}
+A roller coaster car of 1{,}200~kg enters the brakes with 20~m/s. Magnets beside its metal fins give $F=cv$, $c=2{,}000$~N\,s/m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the speed falls in a straight line with the \emph{distance}. After how many meters would it be 0?\item How long does it take to 1~m/s? Why does the ride need another brake at the end?\item Where do its 240~kJ go?\item What do fins of twice the thickness change?\end{mbrow}
+\end{problem}
+\begin{problem}
+The two wires of an audio cable form a loop 20~cm long and 5.0~cm wide. Its nearer side is 2.0~cm from a single long wire with 10~A (amplitude 14~A) at 50~Hz. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the flux through the loop and the mutual inductance $M$.\item Which voltage hums in the cable? A microphone gives about 1~mV.\item Name three ways to make it smaller. Why does twisting the two wires help so much?\end{mbrow}
+\end{problem}
+\begin{problem}
+The scanner magnet of Chapter~3, Problem~15, has 1.5~T in a cylinder 1.7~m long and 1.0~m wide at 500~A. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Estimate the field's energy and the inductance.\item If one place gets warm, it gets a resistance, and all this energy becomes heat. How much liquid helium can it boil, at 2.6~kJ per liter?\item Which voltage charges the coil in 20 minutes?\end{mbrow}
+\end{problem}
+\begin{problem}
+The motor of an electric car has $V=RI+k\omega$ with $R=0.050~\Omega$ and $k=0.80$~V\,s. The battery has 360~V. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the current, the heat and the mechanical power at $\omega=400$~s$^{-1}$.\item Downhill the car drives the motor at 470~s$^{-1}$. What do the current and the energy do now?\item Below which $\omega$ can't it charge the battery in this way?\end{mbrow}
+\end{problem}
+\begin{problem}
+In a defibrillator a capacitor of 32~\textmu F at 5.0~kV discharges through a coil of 0.10~H and the patient's chest, 50~$\Omega$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How much energy is stored?\item Find $\omega_0$ and $\zeta$. Does the current swing back?\item The current is largest at the first zero of $\dot I$. When is this, and how large is it? ($I$ obeys the same equation as $Q$, Volume~P1, Chapter~5, and starts at 0.) How large at the start without the coil?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two round plates of radius 6.0~cm, 5.0~mm apart, get an alternating voltage of 100~V amplitude and 10~MHz. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the amplitudes of the displacement current and of $B$ at the edge of the plates.\item Compare $cB$ with $E$.\item $B$ changes too, and by Faraday's law it bends $\vc E$. Up to which frequency, roughly, may we leave this out? Compare the plates with $\lambda$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A router sends 0.10~W at 2.4~GHz evenly in all directions. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $I$, $E_0$ and $B_0$ at 3.0~m.\item $\vc B$ goes straight through a ring of wire of 5.0~mm radius. Which voltage does it give?\item By which factors do $I$ and the voltage fall at 30~m? Compare $I$ in (a) with sunlight, 1{,}000~W/m$^2$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A laser cutter puts 3.0~kW on a spot of 0.20~mm diameter. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $I$ and $E_0$. Compare with $5.1\cdot10^{11}$~V/m, the field at the electron in a hydrogen atom.\item How hard does the light push on black steel, and on a mirror?\item Why is the push so tiny, though the steel melts at once?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A magnet falls through a flat coil of 100 turns and 12~mm radius. \cmd{ch04\_drop.txt} holds made-up readings in milliseconds and millivolts. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Plot them. Integrate both pulses with \cmd{trapz}. Why are the areas equal, though one pulse is higher?\item From the area find the largest flux through a turn, and with $\Phi=\frac{\mu_0ma^2}{2(a^2+z^2)^{3/2}}$ the moment $m$ of the magnet. Why is it a few percent too small?\item At which $z$ is $|\mathcal E|$ largest? Find the speed of the magnet from the time between the peaks.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+A magnet falls toward a ring on the floor, once of copper, once of a \emph{superconductor}, a metal that has $R=0$ below some temperature. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Why can the flux through the superconducting ring never change?\item What does the magnet do in both cases? Where does its energy go?\item Now the magnet lies inside the ring \emph{before} you cool the ring to $R=0$. What happens when you take the magnet away?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Estimate.) How hard does sunlight push on the Earth, to a power of ten? Compare with the Sun's gravity, $3.5\cdot10^{22}$~N. Why is the ratio so much larger for a grain of dust?
+\end{problem}
+\begin{problem}
+Jonas writes: ``In a wave $E_y=E_0\cos(kx-\omega t)$. A changing $E$ makes $B$. $E$ changes fastest where it is 0, so $B$ is largest where $E$ is 0, as in an oscillating circuit.'' \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $B_z$ from (\ref{eq:p44pair}). Where exactly is his mistake?\item Two equal waves run against each other, $E_y=E_0\cos(kx-\omega t)+E_0\cos(kx+\omega t)$. Find $B_z$. Is he right for this one?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(The magnet in the pipe.) A small magnet, its moment $m$ along the axis, sinks with the speed $v$ through a pipe of radius $a$, wall thickness $w\ll a$ and resistivity $\rho_r$. The wall is a stack of rings. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Integrate the dipole field of Section~3.7 over the disk inside a ring at the height $z$ above the magnet. Show that the flux is $\Phi=\frac{\mu_0ma^2}{2(a^2+z^2)^{3/2}}$.\item Find $\mathcal E$ and the current in a ring of the height $dz$.\item Add up the heat of all rings and show that $F=cv$ with $c=\frac{45}{1024}\cdot\frac{\mu_0^2m^2w}{\rho_ra^4}$. ($\int_{-\infty}^\infty\frac{z^2dz}{(a^2+z^2)^5}=\frac{5\pi}{128a^7}$)\item Find the final speed for 8.5~g, $m=1.08$~A\,m$^2$, $a=8.0$~mm, $w=1.0$~mm in copper ($1.72\cdot10^{-8}~\Omega$\,m). How does it depend on $w$ and $m$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(What the four laws demand.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Take the divergence of the fourth law and show that charge is conserved, $\frac{\partial\rho}{\partial t}+\nabla\cdot\vc J=0$.\item Show from Faraday's law that $\nabla\cdot\vc B$ stays 0 if it is 0 at one moment. So what are the two laws with a divergence good for?\item A charged ball stands in a weakly conducting liquid, and its charge $Q$ leaks away evenly to all sides. Show by symmetry that $\vc B=\vc0$ everywhere, though currents flow. How does the fourth law manage that, and what would Amp\`ere's old law say?\item Suppose magnetic charges with the density $\rho_m$ and the current $\vc J_m$ were found, with $\nabla\cdot\vc B=\mu_0\rho_m$. Which term must Faraday's law get, so that they are conserved?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A wave in a cable.) A coaxial cable has a wire of radius $a$ and a thin tube of radius $b$, with plastic between ($\varepsilon_r$ times $\varepsilon_0$). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the inductance $L'$ and the capacitance $C'$ of a meter of cable. (Only the field between wire and tube counts.) What is $L'C'$?\item A short piece $dx$ is a small coil and a small capacitor. Show that $\frac{\partial V}{\partial x}=-L'\frac{\partial I}{\partial t}$ and $\frac{\partial I}{\partial x}=-C'\frac{\partial V}{\partial t}$, and find the speed of a signal.\item Show that a wave to the right has $V=ZI$ with $Z=\sqrt{L'/C'}$. Calculate $Z$ and the speed for $a=0.50$~mm, $b=1.8$~mm and $\varepsilon_r=2.25$.\item You switch a lamp on at the other end of 10~m of cable. When does it get a current, though the electrons drift with less than 1~mm/s?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Sailing on light.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the ratio $\beta$ of light push and Sun's gravity is the same at every distance from the Sun.\item Near the Earth's orbit the Sun's gravity gives 5.93~mm/s$^2$. How many grams per square meter may a mirror sail have to hang still above the Sun?\item A black ball of dust with the density 2{,}000~kg/m$^3$ has $\beta=1$. Find its radius. (Waves much longer than the grain hardly feel it, so this is a rough value.)\item A comet on a circular orbit loses dust. From which $\beta$ on does a grain leave the Sun for ever? (Use the energy, Volume~P1, Chapter~4.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A sheet that sends and swallows.) In the plane $x=0$ a current of $K(t)$ amperes per meter flows along $y$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use thin loops to show that $E_y$ is the same on both sides, and that $B_z$ falls by $\mu_0K$ from left to right.\item The sheet sends out waves to both sides. Show that at the sheet $E_y=-\frac{\mu_0c}2K$. ($\mu_0c=377~\Omega$)\item Now a wave from the left, $E_1(t)$ at the sheet, drives $K$ in a metal film, where $E_y=R_sK$ ($R_s$ is the resistance of a square of film). Which part of $E_1$ goes on, and which part of the power? At which $R_s$ does the film swallow most, and how much?\item A window has a film of 10~nm of copper, $\rho_r=1.72\cdot10^{-8}~\Omega$\,m, so $R_s=\frac{\rho_r}{10\text{ nm}}$. Which part of a phone's power gets through?\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup
