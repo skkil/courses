@@ -1,0 +1,318 @@
+\chapter{Comparing Groups and Tables}
+
+\begin{opening}
+Ten patients try two sleeping drugs. One analysis finds a clear difference between the drugs, another finds none in the same twenty numbers. And a treatment for kidney stones is better for small stones and better for large ones, but worse overall. When can you trust a comparison?
+\end{opening}
+
+\bigpicture
+
+To compare, you need a difference and a measure of what chance alone does to it. With the second drug the ten patients slept 1.58 hours longer than with the first, on average. If the numbers came from two groups of ten people, chance could explain this ($p=0.08$), because people differ so much. But here each patient took both drugs. Compare the two values of the same person, and little is left to chance ($p=0.003$). How the data were collected decides which analysis is right.
+
+The second question is about the mixture of cases. On the right of the figure, treatment $A$ wins at both ends. But the doctors gave $A$ mostly to patients with large stones, where every treatment does worse. No test repairs this. You have to compare like with like, and the best way is to make the groups alike beforehand, by drawing lots.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=6.6cm,height=4.9cm,xmin=-0.25,xmax=1.35,ymin=-2.1,ymax=6.2,xtick={0,1},xticklabels={drug 1,drug 2},ytick={-2,0,2,4,6},xlabel={},ylabel={hours of sleep gained},every axis y label/.style={at={(0,1)},anchor=south west,xshift=-5mm}]
+\draw[helper](axis cs:-0.25,0)--(axis cs:1.35,0);
+\foreach\a/\b in{0.7/1.9,-1.6/0.8,-0.2/1.1,-1.2/0.1,-0.1/-0.1,3.4/4.4,3.7/5.5,0.8/1.6,0/4.6,2/3.4}{\edef\t{\noexpand\addplot[mbblue,line width=0.6pt,mark=*,mark size=1.3pt]coordinates{(0,\a)(1,\b)};}\t}
+\addplot[only marks,mark=diamond*,mark size=3pt,black]coordinates{(-0.12,0.75)(1.12,2.33)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=8.6cm,height=4.9cm,xmin=0,xmax=1.12,ymin=0.62,ymax=0.97,xtick={0,0.229,0.49,0.751,1},xticklabels={0,23\%,49\%,75\%,100\%},ytick={0.7,0.8,0.9},yticklabels={70\%,80\%,90\%},xlabel={share of large stones},ylabel={successes},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-13pt},every axis y label/.style={at={(0,1)},anchor=south west,xshift=-7mm}]
+\draw[helper](axis cs:0.49,0.62)--(axis cs:0.49,0.8325);
+\addplot[main]coordinates{(0,0.9310)(1,0.7300)};\addplot[other]coordinates{(0,0.8667)(1,0.6875)};
+\addplot[only marks,mark=*,mark size=2.2pt,mbblue]coordinates{(0.751,0.78)};\addplot[only marks,mark=*,mark size=2.2pt,black]coordinates{(0.229,0.8257)};
+\node[font=\small,mbblue,anchor=south west,inner sep=2pt]at(axis cs:0.751,0.785){$A$: 78\%};\node[font=\small,anchor=north west,inner sep=2pt]at(axis cs:0.03,0.79){$B$: 83\%};
+\node[font=\small,mbblue,anchor=west]at(axis cs:1.0,0.735){$A$};\node[font=\small,anchor=west]at(axis cs:1.0,0.6875){$B$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: each line is one patient, and the averages are black. Right: the success rate of each treatment for different shares of large stones. The dots show the patients that it really got.}\label{fig:m11-3open}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{8\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{5.5mm plus 2mm}{2mm}\tcbset{mbframe/.append style={before skip=3.2mm,after skip=3.2mm,top=2.2mm,bottom=2.2mm}}
+\section{Two separate groups}
+
+\keyidea{The difference of two independent averages has the variance $\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}$. Put the sample variances in, and compare with a $t$ law whose degrees of freedom the data tell you.}
+
+Let $X_1,\dots,X_{n_1}$ have the law $N(\mu_1,\sigma_1^2)$ and $Y_1,\dots,Y_{n_2}$ the law $N(\mu_2,\sigma_2^2)$, all independent, with the sample variances $S_1^2$ and $S_2^2$. We want to know $\delta=\mu_2-\mu_1$ and estimate it by $\bar Y-\bar X$. As in Chapter~2, dividing by an estimated standard error turns the normal law into a $t$ law. If the two spreads are equal, this is exact.
+
+\begin{theorem}{Pooled $t$ statistic}\label{thm:m11-3pool}\index{t test@$t$ test!pooled}
+Let $\sigma_1=\sigma_2$, and let $S_p^2=\dfrac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$ be the \term{pooled variance}. Then
+\[T=\frac{\bar Y-\bar X-\delta}{S_p\sqrt{\frac1{n_1}+\frac1{n_2}}}\quad\text{has the $t$ law with }\nu=n_1+n_2-2\text{ degrees of freedom.}\]
+\end{theorem}
+\begin{proof}
+The numerator is normal with mean 0 and variance $\sigma^2\bigl(\frac1{n_1}+\frac1{n_2}\bigr)$, where $\sigma$ is the common spread. By Chapter~2, $(n_1-1)S_1^2/\sigma^2$ and $(n_2-1)S_2^2/\sigma^2$ are $\chi^2_{n_1-1}$ and $\chi^2_{n_2-1}$, and $\bar X,\bar Y,S_1,S_2$ are independent. So the sum $\nu S_p^2/\sigma^2$ is $\chi^2_\nu$ and independent of the numerator. This is the definition of the law $t_\nu$.
+\end{proof}
+
+But why should the spreads be equal? Take 10 values with $\sigma_1=3$ and 40 with $\sigma_2=1$, and no real difference. The pooled test at the level 5\% then finds one in 26\% of all cases (see the lab). This statistic avoids the assumption:
+
+\begin{method}{Welch's test and interval}\label{met:m11-3welch}\index{Welch's test}
+\[\mathrm{SE}=\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}},\qquad \nu=\frac{\mathrm{SE}^4}{\dfrac{(s_1^2/n_1)^2}{n_1-1}+\dfrac{(s_2^2/n_2)^2}{n_2-1}}.\]
+Treat $\dfrac{\bar y-\bar x-\delta}{\mathrm{SE}}$ as a $t$ variable with $\nu$ degrees of freedom (rarely a whole number). The 95\% interval for $\delta$ is $\bar y-\bar x\pm t_{\nu,0.975}\,\mathrm{SE}$.
+\end{method}
+
+Where does $\nu$ come from? $S^2$ has the variance $\frac{2\sigma^4}{n-1}$ (Chapter~2), and $\chi_\nu^2/\nu$ has $\frac2\nu$. Choose $\nu$ so that $\mathrm{SE}^2$ has the relative variance $\frac2\nu$, and you get the formula. The approximation is very good, and no exact law in simple form is known (the \emph{Behrens-Fisher problem})\index{Behrens-Fisher problem}. Always use Welch's test. You lose almost nothing when the spreads happen to be equal.
+
+\quickq{Find SE and $\nu$ for $n_1=10$, $s_1=4$ and $n_2=40$, $s_2=2$. Why is $\nu$ so close to 9?}
+
+\section{Paired data}
+
+\keyidea{If each value has a natural partner, take the differences and analyze them as one sample. What the partners have in common drops out.}
+
+For a pair with equal spreads $\sigma$ and correlation $\rho$, $\operatorname{Var}(Y-X)=\sigma^2+\sigma^2-2\rho\sigma^2=2\sigma^2(1-\rho)$, against $2\sigma^2$ for independent values. With $\rho=0.8$, pairs need only a fifth of the measurements for the same error. The price is small: $n-1$ degrees of freedom instead of about $2(n-1)$ (Problem~21).\index{paired data}
+
+\begin{example}{Student's sleep data}\label{ex:m11-3sleep}
+In 1908 W.\,S. Gosset, who signed as ``Student'', tried his new $t$ law on these hours of sleep gained:
+\begin{center}\small
+\begin{tabular}{@{}l*{10}{r}@{}}\toprule
+patient&1&2&3&4&5&6&7&8&9&10\\\midrule
+drug 1&0.7&$-1.6$&$-0.2$&$-1.2$&$-0.1$&3.4&3.7&0.8&0.0&2.0\\
+drug 2&1.9&0.8&1.1&0.1&$-0.1$&4.4&5.5&1.6&4.6&3.4\\
+difference&1.2&2.4&1.3&1.3&0.0&1.0&1.8&0.8&4.6&1.4\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{In pairs.} The differences have the average 1.58 and $s=1.23$, so $\mathrm{SE}=1.23/\sqrt{10}=0.389$ and $t=4.06$ with $\nu=9$. This gives $p=0.0028$ and the interval 0.70 to 2.46 hours.
+
+\textbf{As if there were 20 patients.} Now $s_1=1.79$ and $s_2=2.00$, so $\mathrm{SE}=\sqrt{\frac{1.79^2+2.00^2}{10}}=0.849$ and $t=1.86$ with $\nu=17.8$. This gives $p=0.079$ and the interval $-0.20$ to 3.36.
+
+The second analysis is wrong here. It treats the two values of a patient as independent, but their correlation is 0.80, and so it counts the differences \emph{between} patients as chance.
+\end{example}
+
+\begin{mistake}
+Computing both and reporting the smaller $p$. The design decides, before you see a result.
+\end{mistake}
+
+\quickq{Values have $\sigma=10$. You need $\mathrm{SE}=2$ for the difference. How many measurements in all do two separate groups need, and how many do pairs with $\rho=0.75$?}
+
+\section{Experiments, size of an effect, planning}
+
+\keyidea{Drawing lots makes groups alike in everything, known and unknown, except for chance, and tests measure chance. Report the effect with its interval, and settle the size of the groups before you begin.}
+
+In 1954 a polio vaccine was tried on schoolchildren in the United States. Of those whose parents agreed, chance chose who got the vaccine and who got a harmless fluid, a \emph{placebo}:
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+&children&cases of paralysis&per 100{,}000\\\midrule
+vaccine&200{,}745&33&16\\
+placebo&201{,}229&115&57\\
+not in the experiment&338{,}778&121&36\\\bottomrule
+\end{tabular}
+\end{center}
+The third row shows why lots were needed. These children got no vaccine either, but had fewer cases than the placebo group. So the families who agreed were different \emph{before} anything was injected. Compared with the third group, the vaccine would seem to prevent 54\% of the cases, not 71\%.
+
+In a \term{randomized experiment} chance assigns the treatment, so any difference beyond chance is caused by the treatment. Three rules protect this. In a \term{double-blind} study neither the patients nor those who judge the outcome know who got what. People who stop the treatment still count in the group to which chance sent them. And the analysis is written down first. What you can say without lots is the subject of Volume~M12, Chapter~4.
+
+\textbf{How large?} With a million users, a difference that nobody would notice has $p<0.001$. So first give the estimate with its interval, in units that matter. To compare across scales, use the \term{standardized difference} $\frac{\delta}{\sigma}$, which is 0.83 for the sleeping drugs. A large p-value doesn't show that two things are equal either. If differences up to $\Delta$ don't matter, you may call them \term[equivalence test]{equivalent} at the level 5\% when the whole 90\% interval lies between $-\Delta$ and $\Delta$. (These are two one-sided tests at 5\%.)
+
+\begin{theorem}{Size of two groups}\label{thm:m11-3size}\index{sample size!two groups}\index{power!of a comparison}
+Two groups of $n$ values each have a known common spread $\sigma$. The two-sided test of level $\alpha$ finds a true difference $\delta$ with the power $1-\beta$ if
+\[n=\frac{2\sigma^2\,(z_{1-\alpha/2}+z_{1-\beta})^2}{\delta^2}.\]
+\end{theorem}
+\begin{proof}
+$\bar Y-\bar X$ is normal with mean $\delta$ and variance $\frac{2\sigma^2}n$, like the average of one sample with the variance $2\sigma^2$. Put this into the formula of Section~2.6.
+\end{proof}
+
+For $\alpha=0.05$ and the power 80\% the bracket is $(1.960+0.842)^2=7.85$. Half a standard deviation then needs $n=62.8$, so 63 in each group, and 64 for the $t$ test, where $\sigma$ is estimated. Half the effect needs four times as many. For pairs, $2\sigma^2$ becomes $2\sigma^2(1-\rho)$.
+
+\quickq{A new tire should save 0.2 liters per 100~km. Fuel use varies with $\sigma=0.8$ between cars. How many cars in each group do you need for 80\% power at the level 5\%? What would you do instead?}
+
+\section{Two shares}
+
+\keyidea{A table of yes and no can be summed up by a difference, a ratio or a ratio of odds. Ratios get their standard error on the logarithmic scale.}
+
+In the first group $a$ say yes and $b$ no, in the second $c$ and $d$. Let $\hat p_1=\frac a{a+b}$ and $\hat p_2=\frac c{c+d}$. The \emph{difference} $\hat p_1-\hat p_2$ has $\mathrm{SE}^2=\frac{\hat p_1(1-\hat p_1)}{a+b}+\frac{\hat p_2(1-\hat p_2)}{c+d}$. Its reciprocal says how many people you must treat to change one outcome, the \term{number needed to treat}. The \term{risk ratio} is $\hat p_1/\hat p_2$, and the \term{odds ratio} is $\frac{\hat p_1}{1-\hat p_1}\Big/\frac{\hat p_2}{1-\hat p_2}=\frac{ad}{bc}$. For rare events the last two are nearly equal. The odds ratio has a special use: it doesn't change if you swap the roles of rows and columns. So you can also find it from a study that starts with ill and healthy people and asks what they did before (Problem~13).
+
+\begin{theorem}{Standard errors of ratios}\label{thm:m11-3or}
+For independent groups and counts that aren't small, the logarithms of the two ratios are nearly normal, with
+\[\mathrm{SE}\Bigl(\ln\frac{ad}{bc}\Bigr)=\sqrt{\frac1a+\frac1b+\frac1c+\frac1d},\qquad \mathrm{SE}\Bigl(\ln\frac{\hat p_1}{\hat p_2}\Bigr)=\sqrt{\frac1a-\frac1{a+b}+\frac1c-\frac1{c+d}}.\]
+\end{theorem}
+\begin{proof}
+Use the delta method of Chapter~1: a function $h(\hat p)$ has nearly the variance $h'(p)^2\frac{p(1-p)}n$. For $h(p)=\ln\frac p{1-p}$ we have $h'(p)=\frac1{p(1-p)}$, so the variance is $\frac1{np(1-p)}=\frac1{np}+\frac1{n(1-p)}$. Put in the counts: this is $\frac1a+\frac1b$ for the first group. The groups are independent, so add. For $h(p)=\ln p$ the variance is $\frac{1-p}{np}=\frac1{np}-\frac1n$.
+\end{proof}
+
+For the vaccine the risk ratio is $\frac{16.4}{57.1}=0.288$, with $\mathrm{SE}=0.198$ for its logarithm. So the interval is $0.288\,e^{\pm1.96\cdot0.198}$, from 0.20 to 0.42. The vaccine prevented between 58\% and 80\% of the cases of paralysis. The number needed to treat is 2{,}456 children for one case.
+
+For the size of the groups, replace $2\sigma^2$ in Theorem~\ref{thm:m11-3size} by $p_1(1-p_1)+p_2(1-p_2)$. Section~3.6 tests $p_1=p_2$.
+
+\quickq{30 of 100 customers buy with the old page and 45 of 100 with the new one. Find the difference and the odds ratio, new against old, with 95\% intervals.}
+
+\section{Does a law fit?}
+
+\keyidea{Count how often each case occurs, compare with what the law expects, and add up $\frac{(O-E)^2}E$. If the law is right, the sum is about as large as the number of cells minus one.}
+
+Throw $n$ balls independently into $k$ cells with the probabilities $p_1,\dots,p_k$. The counts $O_1,\dots,O_k$ follow the \term{multinomial law}. Each $O_i$ is binomial with the mean $E_i=np_i$. So is $O_i+O_j$, with $p_i+p_j$. Compare its variance with $\operatorname{Var}O_i+\operatorname{Var}O_j$, and you find $\operatorname{Cov}(O_i,O_j)=-np_ip_j$.
+
+\begin{theorem}{Pearson's chi-square}\label{thm:m11-3chi}\index{chi-square!test of fit}\index{goodness of fit}
+If the probabilities $p_i>0$ are right, then as $n\to\infty$ the law of $\displaystyle X^2=\sum_{i=1}^k\frac{(O_i-E_i)^2}{E_i}$ tends to the chi-square law with $k-1$ degrees of freedom. If you estimate $r$ parameters of the law from the same counts by maximum likelihood, there are $k-1-r$.
+\end{theorem}
+\begin{proof}[For two cells]
+Let $p=p_1$. Then $O_2-E_2=-(O_1-E_1)$ and $\frac1{np}+\frac1{n(1-p)}=\frac1{np(1-p)}$, so $X^2=\frac{(O_1-np)^2}{np(1-p)}$. This is the square of a standardized binomial variable, and by the central limit theorem its law tends to that of $Z^2$.
+\end{proof}
+Problem~23 does $k$ cells. For estimated parameters see Volume~M36, Chapter~7. As a rule, join cells until every $E_i$ is at least 5.
+
+\begin{example}{Mendel's peas}\label{ex:m11-3mendel}
+Mendel counted 556 seeds: 315 round and yellow, 108 round and green, 101 wrinkled and yellow, 32 wrinkled and green. His theory says $9:3:3:1$, so he should expect 312.75, 104.25, 104.25 and 34.75. Then
+\[X^2=\frac{2.25^2}{312.75}+\frac{3.75^2}{104.25}+\frac{3.25^2}{104.25}+\frac{2.75^2}{34.75}=0.47,\]
+and with 3 degrees of freedom $\mathrm P(X^2\ge0.47)=0.93$. The data fit very well. Whether all his data fit \emph{too} well is Problem~19.
+\end{example}
+
+\textbf{Continuous laws.} Without cells, compare the distribution function $F$ of the law with the share $F_n(x)$ of the data that are at most $x$. The \term[largest gap between distribution functions]{largest gap} $D_n=\max_x|F_n(x)-F(x)|$\index{Kolmogorov-Smirnov test} has the same law for every continuous $F$, because $F(X)$ is always uniform (Volume~M10, Chapter~2). For large $n$, $D_n$ is above $\frac{1.36}{\sqrt n}$ in only about 5\% of all samples (not proved here, see Volume~M36, Chapter~8). If you estimate $\mu$ and $\sigma$ from the same data, the gap gets smaller by itself. Then simulate the limit (Problem~17).
+
+A \term{quantile plot} shows \emph{where} the law fails. Plot the sorted values $x_{(i)}$ against the quantiles $F^{-1}\bigl(\frac{i-1/2}n\bigr)$. With the quantiles of $Z$, the points follow a line if the data are normal, whatever $\mu$ and $\sigma$ are. If they bend away at the ends, the tails are heavier or lighter.
+
+\quickq{A die shows 1 to 6 with the counts 15, 22, 18, 25, 21, 19. Test whether it is fair.}
+
+\section{Tables with rows and columns}
+
+\keyidea{If rows and columns are independent, a cell expects its row total times its column total divided by $n$. For small counts, fix the totals and calculate exactly.}
+
+A \term{contingency table} counts $n$ cases by two features, with row totals $R_i$ and column totals $C_j$. Independence means $p_{ij}=p_{i\cdot}\,p_{\cdot j}$. Estimate these from the totals, and you expect $E_{ij}=\frac{R_iC_j}n$. There are $r-1$ and $c-1$ free parameters among them, so $X^2=\sum\frac{(O_{ij}-E_{ij})^2}{E_{ij}}$ has nearly the chi-square law with $rc-1-(r-1)-(c-1)=(r-1)(c-1)$ degrees of freedom. The same test asks whether several groups (rows) have the same shares. For a table of two by two it becomes $X^2=\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}$. The likelihood ratio of Chapter~2 gives $-2\ln\Lambda=2\sum O\ln\frac OE$, called $G$, with the same limit. If $X^2$ is large, look for the cells that cause it: the \term{standardized residual} $(O_{ij}-E_{ij})\Big/\sqrt{E_{ij}\bigl(1-\frac{R_i}n\bigr)\bigl(1-\frac{C_j}n\bigr)}$ is roughly standard normal.
+
+\begin{theorem}{Fisher's exact test}\label{thm:m11-3fisher}\index{Fisher's exact test}\index{hypergeometric law!of a table}
+Let two independent groups have the sizes $R$ and $n-R$ and the same probability $p$ of a yes, and let $C$ be the total number of yeses. Given $C$, the number $A$ of yeses in the first group is hypergeometric, whatever $p$ is:
+\[\mathrm P(A=k\mid C)=\binom Rk\binom{n-R}{C-k}\bigg/\binom nC.\]
+\end{theorem}
+\begin{proof}
+The groups are independent, so $k$ and $C-k$ yeses have the probability $\binom Rk\binom{n-R}{C-k}\,p^C(1-p)^{n-C}$. Divide by $\binom nCp^C(1-p)^{n-C}$, the probability of $C$ yeses in all.
+\end{proof}
+
+The p-value is the sum of the probabilities of all tables that are at most as likely as the observed one. Suppose 7 of 8 seedlings survive with a new soil and 2 of 8 with the old. Given 9 survivors, $k$ lies between 1 and 8, and the tables with $k=1,2,7,8$ have together $p=2\,(0.0196+0.0007)=0.041$. The chi-square law gives 0.012. That is far too small, because the expected counts are only 4.5 and 3.5.
+
+\quickq{All 4 plants with a new fertilizer flower, but only 1 of 4 without it. Find the exact p-value.}
+
+\section{When a table turns around}
+
+\keyidea{An overall rate is an average of the rates in the parts, weighted with their sizes. If two groups have different weights, the comparison can turn around.}
+
+700 patients with kidney stones, published in 1986. $A$ is open surgery, $B$ works through a small hole:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+&small stones (below 2 cm)&large stones&all\\\midrule
+$A$&81 of 87 = 93\%&192 of 263 = 73\%&273 of 350 = 78\%\\
+$B$&234 of 270 = 87\%&55 of 80 = 69\%&289 of 350 = 83\%\\\bottomrule
+\end{tabular}
+\end{center}
+This is \term{Simpson's paradox}. In Figure~\ref{fig:m11-3open} each treatment is a line, and its overall rate is a point on it. $A$ has the higher line, but it was given to a worse mix. To compare fairly, \term[standardizing rates]{standardize}: give both the same mix. All 700 patients together have 51\% small and 49\% large stones, so
+\[A:\ 0.51\cdot93.1+0.49\cdot73.0=83.3\%,\qquad B:\ 0.51\cdot86.7+0.49\cdot68.8=77.9\%.\]
+The 83 and 78 have changed places, but the difference has a 95\% interval from $-1$ to 12 points.
+
+Should you always look inside the parts? No. The size of a stone was there \emph{before} the treatment and influenced which one was chosen, so you must compare within the sizes. If the parts are a \emph{result} of the treatment, dividing by them hides its effect (Problem~20). The table can't tell you which case you have (Volume~M12, Chapter~4).
+
+\projectstep{Two periods of a weather record are two groups. What else changed between them? Could you compare in pairs?}
+
+\quickq{Can the comparison turn around if chance assigns the treatments and the groups are large?}
+
+\lab{Two drugs, two tests, one mix}{}
+
+\cmd{twogroup} is printed after the script. \cmd{table2(a, b, c, d)}, in the folder \cmd{labs}, does the same for shares, with both tests and the odds ratio. Both return a structure with named parts, such as \cmd{r.p} and \cmd{r.ci}. The second part of the script makes 20{,}000 experiments without any difference, one in each column, and \cmd{var} is the variance of each column.
+
+\labcode{labs/ch03_compare.m}
+\labout{labs/out/ch03_compare.txt}
+
+\begin{keepbox}{Two groups, one line}
+\labcode{labs/twogroup.m}
+\end{keepbox}
+
+Your rates may differ by about 0.002, the 0.262 by 0.004. Welch's stay near 5\%. The pooled test fails when both the sizes and the spreads differ: five times too many alarms if the small group has the large spread, almost none in the opposite case.
+
+\textbf{Now you.} (a)~Use \cmd{randn} to make pairs with $\sigma=1$, the correlation 0.8 and $\delta=0.5$ (with $Y=0.5+0.8X+0.6Z$). How often do 10 pairs give $p<0.05$, in both analyses? (b)~Fisher's test: for two groups of 8 and $p=0.5$ in both, how often do \cmd{pchi} and \cmd{pexact} fall below 0.05? (c)~Simulate Mendel's 556 seeds 10{,}000 times and find how often $X^2\ge0.47$. (Compare \cmd{rand(556, 1)} with 9/16, 12/16 and 15/16.)
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}L{32mm}L{118mm}@{}}\toprule
+Two groups & Welch: $\mathrm{SE}^2=s_1^2/n_1+s_2^2/n_2$, $t$ law with $\nu$ from the data\\
+Pairs & one sample of differences, variance $2\sigma^2(1-\rho)$\\
+Group size & $n=2\sigma^2(z_{1-\alpha/2}+z_{1-\beta})^2/\delta^2$ each, $15.7\,\sigma^2/\delta^2$ for 5\% and 80\%\\
+Two shares & difference, risk ratio, odds ratio $\frac{ad}{bc}$; $\ \mathrm{SE}^2(\ln\frac{ad}{bc})=\frac1a+\frac1b+\frac1c+\frac1d$\\
+Fit of a law & $X^2=\sum(O-E)^2/E$ with $k-1-r$ degrees of freedom; $D_n$ against $1.36/\sqrt n$\\
+Tables & $E=RC/n$ with $(r-1)(c-1)$; for small counts Fisher's hypergeometric law\\
+Unequal mix & standardize; better, draw lots before\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Eight ropes of an old type break at 52.1~kN on average ($s=4.0$), and twelve of a new type at 57.3~kN ($s=5.0$). Find $t$, $\nu$ and the 95\% interval for the difference with Welch's method. How much changes if you pool?
+\end{problem}
+\begin{problem}
+Pairs or two groups? What do the partners have in common? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item 20 runners wear one shoe with an old sole and one with a new sole, drawn by lot.\item 30 of 60 pots get a fertilizer, drawn by lot.\item The electricity used by 50 homes in the week before and the week after new windows.\item 15 patients from one hospital and 15 from another.\end{mbrow}
+\end{problem}
+\begin{problem}
+A fair die is thrown 60 times. Find the variance of the number of ones, its covariance and correlation with the number of sixes, and the variance of both together. Why is the correlation negative?
+\end{problem}
+\begin{problem}
+Of 200 customers who got a reminder, 60 renewed a contract. Of 200 others, 40 did. Find the difference, the risk ratio and the odds ratio with 95\% intervals, and the number of reminders for one more contract.
+\end{problem}
+\begin{problem}
+Two towns were asked how people get to work. In one, 42 said by bus, 78 by car and 30 by bicycle, in the other 58, 62 and 30. Test whether the towns differ. Which cells contribute most?
+\end{problem}
+\begin{problem}
+Five machines run with new oil and five with old oil. Within a month 1 of the first and 5 of the second fail. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the exact two-sided p-value.\item Which tables of this size with both groups of 5 have $p<0.05$ at all?\end{mbrow}
+\end{problem}
+\begin{problem}
+In hospital $A$ 18 of 600 patients in good condition died and 120 of 1{,}400 in poor condition. In hospital $B$ it was 20 of 500 in good and 10 of 100 in poor condition. Find the rates in each part and overall, and standardize both to the mix of all patients. Which hospital would you choose?
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+Six cars drive the same road with fuel 1 and with fuel 2. They use 6.8, 8.1, 5.9, 7.4, 9.6, 6.6 and 6.5, 7.9, 5.8, 6.9, 9.3, 6.5 liters per 100~km. Analyze the data in pairs and, wrongly, as two groups. Explain the enormous difference with the correlation, 0.994. What should be decided by lot here?
+\end{problem}
+\begin{problem}
+Reaction times vary with $\sigma=40$~ms between people. A change of 15~ms matters for a display in a car. How many measurements do you need for 80\% power at the 5\% level \begin{mbrow}[itemjoin=\hspace{0.6em}]\item with two separate groups,\item if each person uses both displays and $\rho=0.7$?\item Which new problem does (b) bring, and how do you deal with it?\end{mbrow}
+\end{problem}
+\begin{problem}
+A shop shows a new page to 100{,}000 visitors chosen by lot, and 3{,}160 buy. Of 100{,}000 others 3{,}000 buy. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Give the p-value and the interval for the difference.\item The new page pays only if it brings at least 0.2 points more. What do you recommend?\item How large must each group be to find an increase from 3\% to 3.3\% with 80\% power?\end{mbrow}
+\end{problem}
+\begin{problem}
+In the years 1875 to 1894, 14 corps of the Prussian army reported how many men were killed by the kick of a horse. In 280 reports (one corps, one year) there were 0, 1, 2, 3 or 4 deaths with the counts 144, 91, 32, 11, 2. Fit a Poisson law and test it. (Join the last cells.) How many degrees of freedom are left?
+\end{problem}
+\begin{problem}
+(Computer.) The first 10{,}000 decimals of $\pi$ contain the digits 0 to 9 with the counts 968, 1026, 1021, 974, 1012, 1046, 1021, 970, 948, 1014. Do they look like random digits? Name a kind of pattern in the digits that this test can't see, and say how you would test for it.
+\end{problem}
+\begin{problem}
+\index{case-control study}A study asks 100 people with a lung disease and 100 without it whether they have smoked: 60 of the ill and 30 of the healthy have. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Why can't you find the risk ratio of smokers from this?\item Show that the odds ratio is the same whether you compare the shares of smokers or the shares of ill people. Find it with its 95\% interval.\item When does it tell you the risk ratio after all?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two spam filters judge the same 1{,}000 mails. In 31 cases only the first is wrong, in 14 cases only the second, and in all others both are right or both wrong. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Why is Pearson's test for two separate groups wrong here?\item If both are equally good, what is the law of the 31, given that 45 mails are judged differently? Test it exactly.\item Show that Pearson's $X^2$ for these two cells is $\frac{(31-14)^2}{31+14}$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A cheap sensor should replace an expensive one if it differs by less than 0.3 degrees on average. In 16 paired readings the mean difference is 0.08 with $s=0.30$. Show that the sensors are equivalent at the 5\% level. Why isn't the usual test ($p=0.30$) an argument for this?
+\end{problem}
+\begin{problem}
+A drug that does nothing is compared with a placebo, 200 people in each group. In both groups 80 get better. But the drug makes people feel sick, and 50 of those who don't get better leave the study. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What do you find if you analyze only those who stayed?\item What is the right analysis?\item The 50 are gone, and you don't know their outcome. What can you still report?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) You want to know whether 50 waiting times are exponential, and estimate the mean from the same data. Simulate 10{,}000 such samples, and find the value that the largest gap $D_{50}$ exceeds in 5\% of them. Compare with $\frac{1.36}{\sqrt{50}}$. Why doesn't it matter which mean you simulate? Then draw a quantile plot for one sample.
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+``The training helps men (5.0 points, SE 2.3, $p=0.03$), but not women (3.5 points, SE 2.7, $p=0.20$). So it works only for men.'' Find the error, and do the test that answers the question.
+\end{problem}
+\begin{problem}
+(Too good?)\index{Mendel, G.} In seven other experiments Mendel expected $3:1$ and counted $5474:1850$, $6022:2001$, $705:224$, $882:299$, $428:152$, $651:207$ and $787:277$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $X^2$ for each. Why may you add them, and with how many degrees of freedom?\item How likely is so \emph{small} a sum? R.\,A. Fisher added up all of Mendel's experiments in 1936 and got 41.6 with 84 degrees of freedom. How likely is that?\item Name two explanations. Does this make the theory wrong?\end{mbrow}
+\end{problem}
+\begin{problem}
+Take the numbers of the kidney stones, but with another meaning: $A$ and $B$ are two drugs assigned by lot, ``success'' means no stroke in five years, and ``small'' and ``large'' mean that the blood pressure after a month of treatment is normal or still high. Which drug would you take now? Explain why the same table leads to the opposite answer.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(When pairing doesn't pay.)\index{paired data!break-even} You can measure $n$ pairs with correlation $\rho$, or $n$ and $n$ separate values, all normal with the same $\sigma$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Compare the lengths of the two 95\% intervals, with $\sigma$ in place of the estimated values. Show that pairs win if $\rho>1-\left(\frac{t_{2n-2,\,0.975}}{t_{n-1,\,0.975}}\right)^2$.\item Find this limit for $n=3$, 5, 10 and 50.\item (Computer.) Let $n=5$ and $\delta=2\sigma$. Simulate the power of both designs for $\rho=0$, 0.28 and 0.7.\item Someone pairs people by the first letter of their name. What is $\rho$, and what is lost?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Fixed totals.)\index{Fisher's exact test!variance} In Theorem~\ref{thm:m11-3fisher}, let $q=\frac Cn$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write $A$ as a sum of $R$ indicators, and show that two of them have the covariance $-\frac{q(1-q)}{n-1}$. (Given $C$, every choice of the $C$ yeses among the $n$ people is equally likely.)\item Conclude that $\operatorname{Var}(A\mid C)=\frac{R(n-R)\,C(n-C)}{n^2(n-1)}$.\item Show that $\frac{(A-\mathrm E\,A)^2}{\operatorname{Var}A}=\frac{n-1}n\,X^2$, with Pearson's $X^2$ for the table. What is the exact mean of $X^2$ if the totals are fixed?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Why $k-1$?)\index{chi-square!degrees of freedom} Let $U_i=\frac{O_i-np_i}{\sqrt{np_i}}$, so $X^2=|\vc U|^2$, and let $\vc q$ be the vector with the entries $\sqrt{p_i}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\vc U$ has the covariance matrix $M=I-\vc q\vc q^T$, and that $M$ is the projection onto the vectors orthogonal to $\vc q$.\item Conclude that $\mathrm E\,X^2=k-1$ exactly, for every $n$.\item Take as given that the law of $\vc U$ tends to the normal law $N(\vc 0,M)$ (Volume~M35, Chapter~4). Show that $|\vc V|^2$ is chi-square with $k-1$ degrees of freedom if $\vc V$ has the law $N(\vc0,M)$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(More on Welch.)\index{Welch's test!degrees of freedom} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Prove that Welch's $\nu$ lies between the smaller of $n_1-1$ and $n_2-1$ and their sum. When is it equal to the sum?\item Show that for large groups $S_p^2\bigl(\frac1{n_1}+\frac1{n_2}\bigr)$ is close to $\frac{\sigma_1^2}{n_2}+\frac{\sigma_2^2}{n_1}$. What is wrong with this?\item Use (b) to predict the last two rates of the pooled test in the lab.\item You can pay for $N$ measurements in all. How do you divide them to make the variance of $\bar Y-\bar X$ smallest?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How strong must a hidden cause be?)\index{Simpson's paradox!when it is possible} $A$ succeeds with the rates $a_1$ for easy and $a_2$ for hard cases, $B$ with $b_1$ and $b_2$, where $a_1>b_1$, $a_2>b_2$, $a_1>a_2$, $b_1>b_2$. The share of hard cases is $s$ among those treated with $A$ and $t$ with $B$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item For which rates are there shares $s$ and $t$ such that $B$ is better overall?\item Show that this happens exactly if $s(a_1-a_2)-t(b_1-b_2)>a_1-b_1$.\item A drug with no effect at all does better than nothing by $D$ overall. A critic says that a hidden yes-or-no property explains this. Show that this property must change the success rate by at least $D$, and that its shares in the two groups must also differ by at least $D$.\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup

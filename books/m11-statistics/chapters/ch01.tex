@@ -1,0 +1,368 @@
+\chapter{Data and Estimation}
+
+\begin{opening}
+In 1936 more than two million Americans told a magazine for whom they would vote, and it announced the wrong president. Why would 1{,}000 people have been enough?
+\end{opening}
+
+\bigpicture
+
+Of the ballots for the two main candidates that came back to the \emph{Literary Digest}, 43\% were for Franklin Roosevelt. In the election he got 62.5\% of the votes for the two. For 1{,}000 voters drawn at random the share would typically have been off by 1.5 points. The poll with 2.3 million answers was off by almost 20.
+
+Volume~M10 starts from a law and works out what the data will look like. Statistics goes the other way: the data are given, the law isn't. We calculate an estimate from the data and ask how far it may be from the truth. There are two kinds of error. \emph{Chance error} is what differs from sample to sample. It shrinks like $1/\sqrt n$, and one sample is enough to tell its size. \emph{Bias} is what stays when you average over all samples. It doesn't shrink with more data, and the data don't show it. The second half of the chapter looks for good estimates, and finds a limit that none can beat.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,grid=none,axis y line=none,axis x line=bottom,width=145mm,height=31mm,xmin=39,xmax=71,ymin=0,ymax=0.4,xtick={40,45,...,70},xlabel={\% for Roosevelt},every axis x label/.style={at={(axis description cs:1,-0.27)},anchor=north east}]
+\addplot[main,fill=mbtint,domain=56.5:68.5]{0.2606*exp(-(x-62.5)^2/4.6878)};
+\draw[main,very thick](axis cs:42.9,0)--(axis cs:42.9,0.26);
+\draw[helper](axis cs:62.5,0)--(axis cs:62.5,0.27);
+\node[anchor=south,align=center]at(axis cs:62.5,0.27){the vote};
+\node[anchor=west,align=left]at(axis cs:43.2,0.19){2.3 million ballots,\\chance error 0.03 points};
+\node[anchor=west,align=left]at(axis cs:64.9,0.17){random samples\\of 1{,}000 voters};
+\end{axis}
+\end{tikzpicture}
+\caption{A small random sample scatters around the truth, a huge biased one misses it.}\label{fig:m11-1polls}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}\tcbset{mbframe/.append style={before skip=3mm,after skip=3mm,top=2mm,bottom=2mm}}
+\section{Look at the data}
+
+\keyidea{One wrong value can ruin the average, but not the median. And very different data can have the same summary, so draw a picture first.}
+
+Data come as a table with one row for each \emph{unit} (a person, a call) and one column for each \emph{variable}, either measured, like a length, or a group, like a blood type. Mark a missing value as missing (\cmd{NaN} in MATLAB), never as 0, and report how many there are.
+
+\begin{definition}{Summary of a sample}\label{def:m11-1sum}\index{sample!mean}\index{sample!standard deviation}\index{quantile!of a sample}
+Numbers $x_1,\dots,x_n$ have the \textbf{average} $\bar x=\frac1n\sum x_i$ and, for $n\ge2$, the \textbf{sample standard deviation} $s$ with $s^2=\frac1{n-1}\sum(x_i-\bar x)^2$. Their \term{empirical distribution function} $F_n(x)$ is the share of them that are $\le x$.
+
+The $q$-quantile is the smallest $x_i$ with $F_n(x_i)\ge q$, as in Volume~M10. The \term{quartiles} are the quantiles for $\frac14$ and $\frac34$. The \term[median!of a sample]{median} is the value in the middle, for even $n$ the average of the two in the middle.
+\end{definition}
+
+Here are 40 calls to a help line, in minutes (simulated).
+\begin{center}\small
+0.5\enspace0.6\enspace0.9\enspace0.9\enspace1.2\enspace1.3\enspace1.4\enspace1.4\enspace2.1\enspace2.1\enspace2.1\enspace2.3\enspace2.8\enspace2.8\enspace2.9\enspace3.1\enspace3.3\enspace3.3\enspace3.6\enspace3.8\\
+3.9\enspace4.0\enspace4.1\enspace4.2\enspace4.4\enspace4.4\enspace4.4\enspace4.5\enspace4.6\enspace4.7\enspace4.7\enspace6.0\enspace6.3\enspace6.7\enspace6.8\enspace6.8\enspace7.7\enspace9.1\enspace11.3\enspace14.5
+\end{center}
+The average is 4.14 and $s=2.90$ minutes. The median is $\frac{3.8+3.9}2=3.85$, and the quartiles are the 10th and the 30th value, 2.1 and 4.7. Now somebody types 145 in place of 14.5. The average jumps to 7.40 and $s$ to 22.4, while median and quartiles stay the same. The reason (Theorem~\ref{thm:m11-1center}): a value far out has a huge square, but it is only one value.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\pgfplotsset{calls/.style={mbaxis,grid=none,axis x line=bottom,axis y line=left,width=70mm,xmin=0,xmax=16.5,xtick={0,5,10,15},xlabel={},ylabel={}}}
+\begin{axis}[calls,height=36mm,ymin=0,ymax=0.19,ytick={0.05,0.1,0.15},yticklabels={0.05,0.10,0.15}]
+\addplot[ybar interval,draw=mbblue,fill=mbmid!55]coordinates{(0,0.1)(2,0.1625)(4,0.125)(6,0.075)(8,0.0125)(10,0.0125)(12,0)(14,0.0125)(16,0)};
+\addplot[black,densely dashed,domain=0:16]{0.22727*x^1.17163*exp(-0.524866*x)};
+\end{axis}
+\begin{axis}[calls,yshift=-13mm,height=26mm,ymin=0,ymax=1,ytick=\empty,axis y line=none,axis x line=none,clip=false]
+\draw[main,fill=mbtint](axis cs:2.1,0.2)rectangle(axis cs:4.7,0.8);\draw[main,very thick](axis cs:3.85,0.2)--(axis cs:3.85,0.8);
+\draw[main](axis cs:0.5,0.5)--(axis cs:2.1,0.5)(axis cs:4.7,0.5)--(axis cs:7.7,0.5)(axis cs:0.5,0.35)--(axis cs:0.5,0.65)(axis cs:7.7,0.35)--(axis cs:7.7,0.65);
+\addplot[only marks,mark=*,mark size=1.3pt,mbblue]coordinates{(9.1,0.5)(11.3,0.5)(14.5,0.5)};
+\end{axis}
+\begin{axis}[calls,xshift=80mm,yshift=-8mm,height=44mm,ymin=0,ymax=1.08,ytick={0.25,0.5,0.75,1},grid=major]
+\addplot[main,const plot]coordinates{(0,0)(0.5,0.025)(0.6,0.05)(0.9,0.075)(0.9,0.1)(1.2,0.125)(1.3,0.15)(1.4,0.175)(1.4,0.2)(2.1,0.225)(2.1,0.25)(2.1,0.275)(2.3,0.3)(2.8,0.325)(2.8,0.35)(2.9,0.375)(3.1,0.4)(3.3,0.425)(3.3,0.45)(3.6,0.475)(3.8,0.5)(3.9,0.525)(4,0.55)(4.1,0.575)(4.2,0.6)(4.4,0.625)(4.4,0.65)(4.4,0.675)(4.5,0.7)(4.6,0.725)(4.7,0.75)(4.7,0.775)(6,0.8)(6.3,0.825)(6.7,0.85)(6.8,0.875)(6.8,0.9)(7.7,0.925)(9.1,0.95)(11.3,0.975)(14.5,1)(16,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{The 40 calls. Left: histogram with bars 2 minutes wide, and the box plot. Right: the empirical distribution function. The dashed curve belongs to Section~1.5.}\label{fig:m11-1calls}
+\end{figure}
+
+\begin{theorem}{What average and median are best at}\label{thm:m11-1center}
+Among all numbers $a$, the sum $\sum(x_i-a)^2$ is smallest for $a=\bar x$ only, and $\sum|x_i-a|$ is smallest for $a$ equal to the median.
+\end{theorem}
+\begin{proof}
+$\sum(x_i-a)^2=\sum(x_i-\bar x)^2+n(\bar x-a)^2$, because $\sum(x_i-\bar x)=0$ removes the mixed term. For the second sum move $a$ a little to the right. It gets closer to every $x_i$ on its right and farther from all others. So the sum falls while more than half of the values lie to the right of $a$, and rises once fewer than half do.
+\end{proof}
+
+A \term{histogram} shows shares as \emph{areas}, so its height is $\frac{\text{share}}{\text{width}}$ and you can lay a density over it. Narrow bars show noise, wide ones hide the shape. (In a chart whose bars show the numbers themselves, start the axis at 0, or small differences look large.) The \term{box plot} draws a box from quartile to quartile with a line at the median, and marks single values that are more than 1.5 box lengths away from it. Lines reach to the last of the other values. The marked \term[outlier]{outliers} are values to look up. Remove one only for a reason that you can write into the report. The file \cmd{describe.m} in \cmd{labs} prints and draws all this for a list $x$.
+
+\textbf{Two columns.} For pairs $(x_1,y_1),\dots,(x_n,y_n)$ the \term[correlation!of a sample]{sample correlation} is
+\[r=\frac1{n-1}\sum_{i=1}^n\frac{x_i-\bar x}{s_x}\cdot\frac{y_i-\bar y}{s_y}\qquad(s_x,s_y>0).\]
+This is the $\rho$ of Volume~M10, Chapter~3, if each pair gets the probability $\frac1n$. So $|r|\le1$, with $|r|=1$ only for points on a line. New units ($x\to ax+b$ with $a>0$) don't change $r$. The best line goes through $(\bar x,\bar y)$ with the slope $r\frac{s_y}{s_x}$ (Volume~M12, Chapter~1).
+
+The data sets of Figure~\ref{fig:m11-1ans} are by Francis Anscombe (1973). All have $\bar x=9$, $\bar y=7.50$, $s_x=3.32$, $s_y=2.03$, $r=0.82$ and the line $y=3+0.5x$. The last $r$ comes from a single point.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\pgfplotsset{ans/.style={width=45mm,height=31mm,xmin=2.5,xmax=20,ymin=2.5,ymax=13.5,xtick={5,10,15},ytick={5,10},ticklabel style={font=\scriptsize},axis line style={black!60},tick align=outside,tick pos=left},pt/.style={only marks,mark=*,mark size=1.15pt,mbblue}}
+\begin{axis}[ans]
+\addplot[helper,domain=2.5:20]{3+0.5*x};\addplot[pt]coordinates{(10,8.04)(8,6.95)(13,7.58)(9,8.81)(11,8.33)(14,9.96)(6,7.24)(4,4.26)(12,10.84)(7,4.82)(5,5.68)};
+\end{axis}
+\begin{axis}[ans,xshift=38mm,yticklabels={}]
+\addplot[helper,domain=2.5:20]{3+0.5*x};\addplot[pt]coordinates{(10,9.14)(8,8.14)(13,8.74)(9,8.77)(11,9.26)(14,8.10)(6,6.13)(4,3.10)(12,9.13)(7,7.26)(5,4.74)};
+\end{axis}
+\begin{axis}[ans,xshift=76mm,yticklabels={}]
+\addplot[helper,domain=2.5:20]{3+0.5*x};\addplot[pt]coordinates{(10,7.46)(8,6.77)(13,12.74)(9,7.11)(11,7.81)(14,8.84)(6,6.08)(4,5.39)(12,8.15)(7,6.42)(5,5.73)};
+\end{axis}
+\begin{axis}[ans,xshift=114mm,yticklabels={}]
+\addplot[helper,domain=2.5:20]{3+0.5*x};\addplot[pt]coordinates{(8,6.58)(8,5.76)(8,7.71)(8,8.84)(8,8.47)(8,7.04)(8,5.25)(19,12.50)(8,5.56)(8,7.91)(8,6.89)};
+\end{axis}
+\end{tikzpicture}
+\caption{Anscombe's four data sets agree in averages, spreads, correlation and best line.}\label{fig:m11-1ans}
+\end{figure}
+
+\quickq{Five farms lie at the kilometers 0, 1, 2, 3 and 34 of a road. Each drives to the milk station once a day. Where should it stand?}
+
+\section{Who is in the sample}
+
+\keyidea{If chance alone picks the sample, the only error is chance error, and you can calculate it. Any other choice can add a bias that no sample size removes.}
+
+The \term{population} is the set of all $N$ units that the question is about. A \term{parameter} is a number that describes the population, or the law behind the data. A \term{statistic} is a number calculated from the sample. In a \term{simple random sample} every set of $n$ units is equally likely. You need a list of the population, then \cmd{randperm(N, n)} does the rest.
+
+A sample is biased if some units have a better chance to get in, \emph{and} these units differ in what you ask about. The usual ways: the list has gaps (the Digest wrote mostly to owners of phones and cars), some don't answer (\term{nonresponse}), only people with a strong opinion write a review (\term{self-selection}), or you see only the \term{survivors}. ``Our funds beat the market for ten years'' leaves out the funds that were closed.
+
+How strong is it? Let the share $p$ of a population say yes. Of these the fraction $a$ answers, and of the others $b$. The odds among the answers are $\frac{pa}{(1-p)b}$, the true odds times $\frac ab$, whatever the sample size. For Roosevelt the true odds were $\frac{0.625}{0.375}=1.67$ and the odds in the poll $\frac{0.429}{0.571}=0.75$. If this alone explains the result, his voters sent the card back only 0.45 times as often as the others. (Dominic Lusinchi estimated from a Gallup poll of 1937 that nonresponse made 14 of the 20 points, the list of addresses 6.) The cure: a small random sample, and hard work to reach them all.
+
+\quickq{A university writes to all 5{,}000 graduates of 2015. The 600 who answer earn 74{,}000 dollars on average. Name two reasons why the true average is probably lower. Would 1{,}200 answers help?}
+
+\section{The standard error}
+
+\keyidea{The average of $n$ random draws is typically off by $\sigma/\sqrt n$. The size of the population hardly matters. With the divisor $n-1$, $s^2$ hits $\sigma^2$ on average.}
+
+Before you draw it, a sample is a list of random variables. So $X_1,\dots,X_n$, $\bar X$ and $S^2$ get capitals, and what we then observe small letters.
+
+\begin{theorem}{Average and spread of a sample}\label{thm:m11-1se}\index{finite population}\index{sample!variance is unbiased}
+A population of $N\ge2$ numbers has the mean $\mu$ and the variance $\sigma^2$ (divisor $N$).
+\begin{parts}
+\item For draws with replacement, or for independent copies from any law with mean $\mu$ and variance $\sigma^2$: $\ \mathrm E\,\bar X=\mu$, $\ \operatorname{Var}\bar X=\frac{\sigma^2}n$ and $\mathrm E\,S^2=\sigma^2$.
+\item For a simple random sample (without replacement): $\ \mathrm E\,\bar X=\mu$, $\ \operatorname{Var}\bar X=\frac{\sigma^2}n\cdot\frac{N-n}{N-1}$ and $\mathrm E\,S^2=\frac N{N-1}\,\sigma^2$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+Every $X_i$ has the law of a single draw, so $\mathrm E\,\bar X=\mu$, and $\operatorname{Var}\bar X$ in (a) is known from Volume~M10. By the proof of Theorem~\ref{thm:m11-1center}, $\sum(X_i-\bar X)^2=\sum(X_i-\mu)^2-n(\bar X-\mu)^2$. This has the mean $n\sigma^2-n\operatorname{Var}\bar X$, which is $(n-1)\sigma^2$ in (a). Divide by $n-1$.
+
+(b) All pairs have the same covariance $c$. If you draw the whole population, $n=N$, the sum is a constant, so its variance $N\sigma^2+N(N-1)c$ is 0 and $c=-\frac{\sigma^2}{N-1}$. Now $\operatorname{Var}\bar X=\frac1{n^2}\bigl(n\sigma^2+n(n-1)c\bigr)=\frac{\sigma^2}n\bigl(1-\frac{n-1}{N-1}\bigr)$. Put this into $\frac1{n-1}(n\sigma^2-n\operatorname{Var}\bar X)$ to get $\mathrm E\,S^2$.
+\end{proof}
+
+We divide by $n-1$ because the values lie a little closer to their own average $\bar x$ than to $\mu$. The \term{standard error} of an estimate is its standard deviation, with estimates for all unknowns:
+\[\mathrm{SE}(\bar x)=\frac s{\sqrt n},\qquad\mathrm{SE}(\hat p)=\sqrt{\frac{\hat p(1-\hat p)}n}\le\frac1{2\sqrt n}\quad\text{for a share }\hat p.\]
+By the central limit theorem $\bar x\pm2\,\mathrm{SE}$ contains $\mu$ in about 95\% of all large samples (more in Chapter~2). The calls have $\mathrm{SE}=\frac{2.90}{\sqrt{40}}=0.46$ minutes. For 1{,}000 answers the SE of a share is at most 1.6 points. The factor $\frac{N-n}{N-1}$ of (b) is 0.99998 for 50 million people and 0.95 for a town of 20{,}000. So 1{,}000 people tell you as much about a country as about a town. But the SE measures chance error only.
+
+\quickq{54\% of 1{,}000 random voters are for a new law. Give the SE. How many voters do you need for an SE of half a point? What if you asked every one of the 1{,}000 in a town with 1{,}001 voters?}
+
+\section{Estimators and their error}
+
+\keyidea{An estimator is a formula, applied to random data. Its mean squared error is variance plus bias squared, so a little bias can be a good deal.}
+
+A \term{model} is a family of laws with an unknown parameter $\theta$. An \term{estimator} $\hat\theta$ is a function of the data, so it is random. Its \term{bias} is $\mathrm E\,\hat\theta-\theta$. It is \term[unbiased estimator]{unbiased} if this is 0 for every $\theta$, and \term[consistent estimator]{consistent} if $\hat\theta\to\theta$ in probability as $n\to\infty$. A mean square is variance plus square of the mean, so its \term{mean squared error} is $\mathrm{MSE}=\mathrm E(\hat\theta-\theta)^2=\operatorname{Var}\hat\theta+(\text{bias})^2$. If the MSE tends to 0, $\hat\theta$ is consistent, by Markov's inequality for $(\hat\theta-\theta)^2$.
+
+\begin{example}{How many tanks?}\label{ex:m11-1tanks}\index{tank problem}
+The machines of a series carry the numbers $1,2,\dots,N$. Four have been captured, at random: 19, 40, 42 and 60. What is $N$?
+
+\step{(a) From the average} The mean of a random number from $1,\dots,N$ is $\frac{N+1}2$. So take $2\bar x-1=2\cdot40.25-1=79.5$.
+
+\step{(b) From the largest number $M$} $N$ is at least 60, and probably more. The $n$ captured numbers cut the $N-n$ others into $n+1$ groups: below the smallest, between neighbors, above the largest. By symmetry each group has the mean size $\frac{N-n}{n+1}$. So $\mathrm E\,M=N-\frac{N-n}{n+1}=\frac{n(N+1)}{n+1}$. Solve for $N$: the estimator $\hat N=\frac{n+1}n\,M-1$ is unbiased. Here it gives $\frac54\cdot60-1=74$.
+
+\step{(c) Which one is better} For $N=100$ and $n=4$ the lab finds typical errors ($\sqrt{\mathrm{MSE}}$) of 28 for (a), 20 for (b) and 25 for $M$ itself, in spite of its bias of $-19.2$.
+\end{example}
+
+The Allies estimated German tank production from serial numbers. The figures quoted for June 1941: 244 by this method, 1{,}550 by intelligence reports, 271 in German records.
+
+\textbf{Moments and the delta method.}\index{delta method} Formula (a) is an example of the \term{method of moments}: write $\mathrm E\,X$ (and $\mathrm E\,X^2$, if there are two parameters) as a function of the parameters, put in the averages from the data, and solve. With one parameter the result has the form $g(\bar x)$. The tangent of $g$ at $\mu$ gives its error:
+\[g(\bar X)\approx g(\mu)+g'(\mu)(\bar X-\mu)\quad\text{gives}\quad\mathrm{SE}\bigl(g(\bar x)\bigr)\approx|g'(\bar x)|\;\mathrm{SE}(\bar x).\]
+For example, an exponential law with rate $\lambda$ has $\mu=\frac1\lambda$. So $\hat\lambda=\frac1{\bar x}$ with $\mathrm{SE}\approx\frac{s}{\bar x^2\sqrt n}$.
+
+For the calls we try the gamma law of Volume~M10, Chapter~3, now for every real $k>0$. Its density is $\frac{\lambda^k}{\Gamma(k)}x^{k-1}e^{-\lambda x}$ for $x>0$, its mean $\frac k\lambda$ and its variance $\frac k{\lambda^2}$. So $\hat k=\frac{\bar x^2}{s^2}=2.03$ and $\hat\lambda=\frac{\bar x}{s^2}=0.491$ per minute.
+
+\quickq{One scale shows the weight with the bias 0.3~g and the standard deviation 0.4~g, another is unbiased with 0.6~g. Which one is better for a single weighing, and which for the average of 16?}
+
+\section{Maximum likelihood}
+
+\keyidea{Take the parameter for which the data you got were most likely. This recipe works for every model, on paper or by computer.}
+
+\begin{definition}{Likelihood}\label{def:m11-1lik}\index{log-likelihood}
+For independent data $x_1,\dots,x_n$ from the law or density $f(x;\theta)$, the \term{likelihood} is $L(\theta)=\prod f(x_i;\theta)$, for fixed data a function of $\theta$. Its logarithm is $\ell(\theta)=\sum\ln f(x_i;\theta)$. A \term{maximum likelihood estimate} (MLE) $\hat\theta$ makes both largest.
+\end{definition}
+
+If $k$ of $n$ trials succeed, $\ell(p)=k\ln p+(n-k)\ln(1-p)$ plus a constant. Its derivative $\frac kp-\frac{n-k}{1-p}$ is 0 for $\hat p=\frac kn$. For normal data $\hat\mu=\bar x$ and $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$, which is a little too small on average (Problem~7). For the tanks every set of $n$ numbers up to $N$ has the probability $1/\binom Nn$. This is largest for the smallest possible $N$, so the MLE is $M=60$.
+
+\textbf{Invariance.}\index{invariance of the MLE} If $\hat\theta$ is the MLE of $\theta$, then $g(\hat\theta)$ is the MLE of $g(\theta)$ for every one-to-one $g$: a new name of the parameter doesn't change how likely the data were. (Being unbiased doesn't carry over: $\mathrm E\,S^2=\sigma^2$, but $\mathrm E\,S<\sigma$.)
+
+For the gamma law $\ell(k,\lambda)=n\bigl(k\ln\lambda-\ln\Gamma(k)\bigr)+(k-1)\sum\ln x_i-\lambda\sum x_i$. There is no formula for the maximum, so the computer searches. With the function \cmd{mle} of the lab $\hat k=2.17\pm0.45$ and $\hat\lambda=0.52\pm0.12$ per minute. This is the dashed curve in Figure~\ref{fig:m11-1calls}. It says that 4.2\% of all calls last more than 10 minutes. An exponential law with the same mean would say 8.9\%, and in our list there are 2 of 40.
+
+\quickq{Six buses came after waits of 3, 7, 1, 12, 4 and 9 minutes. Find the MLE of the rate $\lambda$ of an exponential law, and of the median wait $\frac{\ln2}\lambda$.}
+
+\section{The smallest possible error}
+
+\keyidea{A sharp peak of the log-likelihood pins the parameter down. Its curvature, the Fisher information, limits every unbiased estimator: the variance is at least $\frac1{nI}$.}
+
+The \term{score} of one observation is $U=\frac\partial{\partial\theta}\ln f(X;\theta)$, and the \term{Fisher information} is $I(\theta)=\operatorname{Var}U$. We call a model \term[regular model]{regular} if the set of $x$ with $f>0$ is the same for all $\theta$, $I(\theta)$ is finite and positive, and derivatives by $\theta$ may be taken under the integral signs below. Then the score has the mean 0:
+\[\mathrm E\,U=\int\frac{\partial f/\partial\theta}f\,f\,dx=\frac d{d\theta}\int f\,dx=\frac d{d\theta}1=0.\]
+Differentiate $\int\frac{\partial\ln f}{\partial\theta}\,f\,dx=0$ once more: $\mathrm E\,\frac{\partial^2\ln f}{\partial\theta^2}+\mathrm E\,U^2=0$. So
+\begin{equation}\label{eq:m11-1curv}
+I(\theta)=\mathrm E\,U^2=-\mathrm E\,\frac{\partial^2}{\partial\theta^2}\ln f(X;\theta),
+\end{equation}
+how strongly the log-likelihood bends down on average. For $n$ independent data scores and their variances add, so the information is $nI(\theta)$.
+
+\begin{theorem}{The Cramér-Rao bound}\label{thm:m11-1cr}\index{Cramer-Rao bound@Cramér-Rao bound}
+Let $T$ be an unbiased estimator of $\theta$ from $n$ independent observations in a regular model. Then $\operatorname{Var}T\ge\dfrac1{n\,I(\theta)}$.
+\end{theorem}
+\begin{proof}
+Let $f_n$ be the joint density of all data and $U_n=\frac\partial{\partial\theta}\ln f_n$ their score, with mean 0 and variance $nI$. Then
+\[\operatorname{Cov}(T,U_n)=\mathrm E\,TU_n=\int T\,\frac{\partial f_n}{\partial\theta}\,d\vc x=\frac d{d\theta}\,\mathrm E\,T=\frac{d\theta}{d\theta}=1.\]
+A correlation is at most 1 in size, so $1\le\operatorname{Var}T\cdot nI$.
+\end{proof}
+
+There is equality only if $T-\theta$ is a multiple of the score. For one yes-or-no trial $\ln f=x\ln p+(1-x)\ln(1-p)$, and~\eqref{eq:m11-1curv} gives $I(p)=\frac{\mathrm E\,X}{p^2}+\frac{1-\mathrm E\,X}{(1-p)^2}=\frac1p+\frac1{1-p}=\frac1{p(1-p)}$. The bound is $\frac{p(1-p)}n$, and this is the variance of $\hat p$. So no unbiased estimator of a probability beats the share. In the same way $\bar x$ is best for the mean of a normal law, where $I(\mu)=\frac1{\sigma^2}$.
+
+\begin{minipage}[t]{0.5\linewidth}\setlength{\parskip}{0.5em}\vspace{0pt}
+\textbf{A standard error from the curvature.}\index{standard error!from the likelihood} In a regular model the MLE for large $n$ is nearly normal with mean $\theta$ and variance $\frac1{nI(\theta)}$. So it reaches the bound in the limit. (Not proved here, see Volume~M36, Chapter~6.) We don't know $\theta$, but the curvature at the top of our own $\ell$ is close to $nI$. So
+\[\mathrm{SE}(\hat\theta)\approx\frac1{\sqrt{-\ell''(\hat\theta)}}.\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering\vspace{0pt}
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,width=72mm,height=42mm,xmin=0.05,xmax=0.56,ymin=-3.4,ymax=0.5,xtick={0.1,0.2,0.3,0.4,0.5},ytick={-3,-2,-1},xlabel={$\lambda$},ylabel={$\ell-\ell(\hat\lambda)$},axis x line=bottom,axis y line=left,samples=120,clip=true]
+\addplot[main,domain=0.12:0.42]{40*(ln(4.1375*x)+1-4.1375*x)};
+\addplot[other,domain=0.06:0.55]{8*(ln(4.1375*x)+1-4.1375*x)};
+\draw[helper](axis cs:0.2417,-3.4)--(axis cs:0.2417,0);
+\node[anchor=west]at(axis cs:0.355,-2.75){$n=40$};\node[anchor=south west]at(axis cs:0.43,-1.05){$n=8$};
+\end{axis}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{Log-likelihood of an exponential law for 8 and for 40 calls with the average 4.14.}\label{fig:m11-1curve}
+\end{minipage}
+
+With several parameters take the roots of the diagonal of $(-H)^{-1}$, with the matrix $H$ of second derivatives, as for $\hat k$ and $\hat\lambda$ above. The uniform law on $(0,\theta)$ is not regular. Its largest value misses the end $\theta$ by only about $\frac\theta n$, far less than $\frac1{\sqrt n}$ allows (Problem~22). The tanks profit from this too.
+
+\quickq{Find $I(\lambda)$ for the exponential law with rate $\lambda$. Which SE of $\hat\lambda$ does this give for the 40 calls?}
+
+\section{Nothing left in the data}
+
+\keyidea{A sufficient statistic keeps all that the data say about $\theta$. Average any estimator over what is left, and it can only get better.}
+
+A statistic $T$ is \term[sufficient statistic]{sufficient} for $\theta$ if the conditional law of the data given $T=t$ is the same for all $\theta$. So once you know $T$, the rest is pure noise, which a random generator could fill in without knowing $\theta$.
+
+\begin{theorem}{Factorization, and improvement}\label{thm:m11-1rb}\index{factorization theorem}\index{Rao-Blackwell theorem}
+\begin{parts}
+\item $T$ is sufficient exactly if $f(x_1,\dots,x_n;\theta)=g\bigl(T(x_1,\dots,x_n);\theta\bigr)\,h(x_1,\dots,x_n)$ with an $h$ that doesn't contain $\theta$.
+\item (Rao and Blackwell.) Let $\hat\theta$ be an estimator with finite variance and $T$ sufficient. Then $\theta^*=\mathrm E(\hat\theta\mid T)$ is an estimator with the same mean, and $\operatorname{Var}\theta^*\le\operatorname{Var}\hat\theta$ for every $\theta$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) for discrete data. Write $\vc x$ for the whole list and let $T(\vc x)=t$. If the product form holds,
+\[\mathrm P(\vc x\mid T=t)=\frac{g(t;\theta)\,h(\vc x)}{\sum_{T(\vc y)=t}g(t;\theta)\,h(\vc y)}=\frac{h(\vc x)}{\sum_{T(\vc y)=t}h(\vc y)},\]
+without $\theta$. Conversely, $\mathrm P(\vc x)=\mathrm P(T=t)\cdot\mathrm P(\vc x\mid T=t)$ is such a product. (For densities see Volume~M36, Chapter~1.)
+
+(b) Since $T$ is sufficient, $\theta^*$ doesn't contain the unknown $\theta$, so you can calculate it. The tower rule gives the mean, and the total variance $\operatorname{Var}\hat\theta=\mathrm E\,\operatorname{Var}(\hat\theta\mid T)+\operatorname{Var}\theta^*$ gives the rest.
+\end{proof}
+
+For yes-or-no trials the number of successes is sufficient, for normal data the pair $(\bar x,s^2)$. For the tanks the likelihood $1/\binom Nn$ for $N\ge M$ contains only $M$.
+
+\begin{example}{From a poor estimate to a good one}\label{ex:m11-1rb}
+Estimate the number of tanks from the \emph{first} number alone: $2X_1-1$ is unbiased. Now improve it. Given $M=m$, the first number is $m$ with the probability $\frac1n$, and otherwise it is uniform on $1,\dots,m-1$, with the mean $\frac m2$. So
+\[\mathrm E(2X_1-1\mid M=m)=2\Bigl(\frac1n\,m+\frac{n-1}n\cdot\frac m2\Bigr)-1=\frac{n+1}n\,m-1.\]
+That is $\hat N$ of Example~\ref{ex:m11-1tanks}. (No unbiased estimator is better here. Volume~M36, Chapter~2 has the tool for this.)
+\end{example}
+
+\quickq{$X_1,\dots,X_n$ are independent and Poisson with mean $\lambda$. Show that $T=X_1+\dots+X_n$ is sufficient. What is $\mathrm E(X_1\mid T)$?}
+
+\lab{Ten thousand captures}{\cmd{fminsearch}, \cmd{gammaln}}
+
+The first part repeats Example~\ref{ex:m11-1tanks} with four estimators. (In the third the gap at the top is taken as large as that at the bottom.) The second part fits the gamma law. \cmd{gammaln(k)} is $\ln\Gamma(k)$, and \cmd{fminsearch(f, start)} looks for the lowest point of a function of several variables, so we give it $-\ell$. The unknowns are $\ln k$ and $\ln\lambda$, so that $k$ and $\lambda$ can't become negative.
+
+\labcode{labs/ch01_tanks.m}
+\labout{labs/out/ch01_tanks.txt}
+
+The exact biases are 0, $-19.2$, 0 and 0. Yours may be off by 0.6.
+
+\textbf{Now you.} (a)~Which estimator wins for $n=2$, and which for $n=20$? (b)~Make a population of 50{,}000 exponential times with mean 5. Draw 2{,}000 random samples of 400 with \cmd{randi} and compare the spread of the averages with $\frac\sigma{\sqrt n}$. Now a value $x$ answers only with the probability $\frac1{1+x/5}$. Take samples of 400 and 6{,}400 from the answers. What happens to spread and error? (c)~How good is the SE of $\hat k$? Make 500 lists of 40 calls from the fitted law with \cmd{gammaincinv(rand(40, 1), k)/lambda}, which is $F^{-1}(U)$, and fit each one (20 seconds). Compare mean and spread with the output above.
+
+\begin{keepbox}{Estimate and standard error for any model}
+\cmd{[est, se] = mle(negloglik, start)} (in \cmd{labs/mle.m}). You write $-\ell$ as a function of the list of parameters, with the data inside, as the lab does. \cmd{mle} finds its lowest point with \cmd{fminsearch}, takes the second derivatives there by small steps, and returns the roots of the diagonal of the inverse matrix. For a parameter $\theta>0$ use $u=\ln\theta$. Then $\hat\theta=e^{\hat u}$ with $\mathrm{SE}(\hat\theta)\approx\hat\theta\cdot\mathrm{SE}(\hat u)$.
+\end{keepbox}
+
+\projectstep{Run \cmd{describe} on every column. Note what could not get into the file.}
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}L{31mm}L{120mm}@{}}\toprule
+Center, spread & $\bar x$ and $s$, or median and quartiles, which a wrong value can't ruin\\
+Average & $\mathrm{SE}=\frac s{\sqrt n}$, times $\sqrt{\frac{N-n}{N-1}}$ without replacement; $\mathrm E\,S^2=\sigma^2$\\
+Error & $\mathrm{MSE}=\operatorname{Var}\hat\theta+\text{bias}^2$; $\ \mathrm{SE}(g(\bar x))\approx|g'(\bar x)|\,\mathrm{SE}(\bar x)$\\
+Likelihood & maximize $\ell(\theta)=\sum\ln f(x_i;\theta)$; $\ \mathrm{SE}\approx1/\sqrt{-\ell''(\hat\theta)}$\\
+Bound & $\operatorname{Var}T\ge\frac1{nI}$ for unbiased $T$, $\ I=-\mathrm E\,\frac{\partial^2}{\partial\theta^2}\ln f$, regular models\\
+Sufficient $T$ & $f=g(T;\theta)\,h$; $\ \mathrm E(\hat\theta\mid T)$ is never worse than $\hat\theta$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Eight deliveries took 12, 15, 9, 22, 14, 11, 16 and 13 minutes. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find average, median, $s$ and the quartiles.\item Someone types 220 in place of 22. Which of the five numbers change, and to what?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If $r=0$, then $y$ has nothing to do with $x$.\item If all $y_i=100-3x_i$, then $r=-1$.\item If $r=0.9$ for lengths in meters, it is smaller for lengths in feet.\item One more point can turn $r=0$ into $r>0.9$.\end{mbrow}
+\end{problem}
+\begin{problem}
+What is wrong with each sample, and in which direction does the result move? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item To find the mean household size, a class asks every student how many people live at home.\item A clinic asks patients at their last visit whether the therapy helped. Many stopped coming.\item A city measures how long people wait for a bus by asking those who stand at the stop at noon.\end{mbrow}
+\end{problem}
+\begin{problem}
+A school has 600 students. A simple random sample of 100 spends 74 minutes a day on homework on average, with $s=24$. Find the SE, with and without the factor for a finite population. How large would the SE be if you had asked 400?
+\end{problem}
+\begin{problem}
+Ten players throw until they hit a target. They need 3, 1, 4, 2, 6, 1, 5, 2, 3, 3 throws. Take the geometric law with the unknown probability $p$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the MLE of $p$, in general and for these data.\item Show that $I(p)=\frac1{p^2(1-p)}$, and give the SE.\item What is the MLE of the mean number of throws?\end{mbrow}
+\end{problem}
+\begin{problem}
+$X_1,\dots,X_n$ are independent and exponential with rate $\lambda$. Then $S=X_1+\dots+X_n$ has the gamma law with $n$ and $\lambda$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\hat\lambda=\frac nS$ has the mean $\frac n{n-1}\lambda$ for $n\ge2$.\item Make it unbiased, and show that the variance is then $\frac{\lambda^2}{n-2}$ for $n\ge3$.\item Compare with the bound of Cramér and Rao.\end{mbrow}
+\end{problem}
+\begin{problem}
+For independent $N(\mu,\sigma^2)$ data, show with $\sum(x_i-\mu)^2=(n-1)s^2+n(\bar x-\mu)^2$ that \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $(\bar x,s^2)$ is sufficient for the pair $(\mu,\sigma^2)$,\item the MLE is $\hat\mu=\bar x$, $\hat\sigma^2=\frac{n-1}ns^2$.\item Find the bias of $\hat\sigma^2$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+(Only the summaries are left.) One clinic had 30 patients with the average blood pressure 150 and $s=8$, another 20 patients with 160 and $s=6$. Find average and $s$ of all 50 patients.
+\end{problem}
+\begin{problem}
+You want to know a share $p$ to within 2 points, so that $\hat p\pm1.96\,\mathrm{SE}$ is at most $\hat p\pm0.02$ whatever $p$ is. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How many people must you ask in a large country?\item And in a town with 5{,}000 people?\item Half of the people you draw don't answer. A friend says: ``So we draw twice as many.'' Which error does this repair, and which not?\end{mbrow}
+\end{problem}
+\begin{problem}
+(An honest answer to a delicate question.)\index{randomized response} Each of 800 students flips a coin in secret. With heads they answer truthfully whether they ever cheated in an exam. With tails they say yes. 58\% say yes. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find an unbiased estimator of the true share $p$, and its value.\item Give its SE. How much larger is it than for a direct question, if all told the truth?\item Which error does the coin remove? When is it worth the price?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Fish in a lake.)\index{capture and recapture} You catch 120 fish, mark them and put them back. A week later you catch 150, of which 30 have a mark. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Estimate the number $N$ of fish in the lake by comparing shares.\item Let $L(N)$ be the likelihood of 30 marked fish. Show that $\frac{L(N)}{L(N-1)}=\frac{(N-120)(N-150)}{N(N-240)}$, and find the MLE.\item Find an SE with the delta method.\item What happens to the estimate if marked fish avoid the net?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Lamps that still burn.)\index{censored data} 20 lamps are tested for 1{,}000 hours. Six fail, after 140, 310, 480, 590, 760 and 930 hours. The other 14 still burn. Take an exponential law. A lamp that lasts beyond 1{,}000~h contributes the factor $e^{-1000\lambda}$ to the likelihood. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the MLE of $\lambda$ and of the mean life $\frac1\lambda$.\item Find both SEs from the curvature.\item What do you get if you average the six known lives? Why is that so far off?\end{mbrow}
+\end{problem}
+\begin{problem}
+A pendulum of the length $L=0.800$~m has the period $T=2\pi\sqrt{L/g}$. Ten measured periods have the average 1.796~s and $s=0.012$~s. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Estimate $g$ and its SE from the periods.\item The length has an SE of 0.001~m of its own. Show that relative errors combine as $\bigl(\frac{\mathrm{SE}_g}g\bigr)^2=\bigl(\frac{2\,\mathrm{SE}_T}T\bigr)^2+\bigl(\frac{\mathrm{SE}_L}L\bigr)^2$ to first order, and find the SE of $g$.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Heavy tails.)\index{Pareto law} Losses above 1 million follow the density $ax^{-a-1}$ for $x>1$, with $a>1$. Ten losses were 1.2, 3.4, 1.1, 1.9, 8.7, 1.4, 2.6, 1.05, 5.0, 1.6 million. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the method of moments estimate and the MLE of $a$.\item Find the information and the SE of the MLE.\item Estimate the probability of a loss above 20 million.\item Why don't you trust the average here?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two labs measure the same quantity: $9.78\pm0.04$ and $9.83\pm0.02$ (estimate and SE, unbiased and independent). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Among all $wT_1+(1-w)T_2$, which has the smallest variance? Show that the weights are proportional to $\frac1{\mathrm{SE}^2}$ and that these numbers add up to $\frac1{\mathrm{SE}^2}$ of the result.\item Combine the two labs. Is the plain average better or worse than the second lab alone?\item What has this to do with adding information?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.)\index{Newton's method!for a likelihood} Show that the MLE of the gamma law satisfies $\lambda=\frac k{\bar x}$ and $\ln k-\psi(k)=c$, where $\psi=(\ln\Gamma)'$ and $c=\ln\bar x-\frac1n\sum\ln x_i$. For the 40 calls $c=0.24757$. Solve for $k$ with Newton's method from the start 2.03. (\cmd{psi(k)} is $\psi$ and \cmd{psi(1, k)} its derivative.)
+\end{problem}
+\begin{problem}
+For normal data $\operatorname{Var}S^2=\frac{2\sigma^4}{n-1}$ (Chapter~2). Consider the estimators $c\sum(X_i-\bar X)^2$ of $\sigma^2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the MSE for $c=\frac1{n-1}$ and $\frac1n$, with numbers for $n=10$.\item Which $c$ gives the smallest MSE?\item Why does everyone still divide by $n-1$?\end{mbrow}
+\end{problem}
+\mbneed{8\baselineskip}\problemgroup{Explore and explain}
+\begin{problem}
+Find the error in each sentence. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item ``The SE of our average is 3 minutes, so most calls lie within 6 minutes of it.''\item ``95\% is the probability that this estimate is right.''\item ``The MLE is the most probable value of $\theta$.''\item ``Our estimator is unbiased, so this result isn't too high or too low.''\end{mbrow}
+\end{problem}
+\begin{problem}
+(What can be said for sure?)\index{nonresponse!bounds} Of 1{,}000 people drawn at random, 600 answer, and 360 of them say yes. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which shares of the whole sample are possible, if you assume nothing about the silent ones?\item Compare the width with the interval $\hat p\pm2\,\mathrm{SE}$ of the 600.\item With the same money you could draw 500 people and get 450 answers. Which plan is better?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Is the average or the median the better estimate of the center? Simulate samples of 25 from the standard normal law, from the uniform law on $[-1,1]$ and from the law with the density $\frac12e^{-|x|}$ (a random sign times an exponential number). Compare the standard deviations of both estimates. Which feature of the law decides? What would you do with data that contain a few typing errors?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Liters per 100 kilometers.)\index{ratio estimator} For $n$ independent trips $(X_i,Y_i)$ are distance and fuel, with means $\mu_X>0$ and $\mu_Y$. You want $R=\frac{\mu_Y}{\mu_X}$ and use $\hat R=\frac{\bar Y}{\bar X}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\hat R-R=\frac{\bar Y-R\bar X}{\bar X}$, and conclude that to first order $\operatorname{Var}\hat R\approx\frac1{n\mu_X^2}\operatorname{Var}(Y-RX)$.\item How do you get an SE from the data?\item Test (a) by simulation: $n=25$, $X$ uniform on $(20,180)$~km, $Y=0.07X+Z$ liters with a standard normal $Z$.\item Compare with the average of the ratios $\frac{Y_i}{X_i}$. Why is it worse here?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The end of an interval.)\index{uniform law!estimating its end} $X_1,\dots,X_n$ are independent and uniform on $(0,\theta)$, and $M$ is the largest. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the variances of the unbiased estimators $2\bar X$ and $\frac{n+1}nM$. Compare them for $n=10$ and for large $n$.\item Show that $\mathrm P\bigl(\frac{n(\theta-M)}\theta>x\bigr)\to e^{-x}$ for $x\ge0$, and explain in words why the error is of the size $\frac1n$ and not $\frac1{\sqrt n}$.\item Find $\mathrm E(2\bar X\mid M)$.\item Which step in the proof of the bound of Cramér and Rao fails?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How likely is a quiet night?) The number of alarms in a night is Poisson with an unknown mean $\lambda$. From $n$ independent nights you want $\theta=e^{-\lambda}$, the probability of no alarm. Let $T$ be the total. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Improve the poor estimator ``1 if the first night was quiet, else 0'' by averaging over the law given $T$. Show that the result is $\theta^*=\bigl(1-\frac1n\bigr)^T$.\item Check with the generating function of $T$ that it is unbiased, and find its variance.\item The bound for estimators of $g(\lambda)$ is $\frac{g'(\lambda)^2}{nI(\lambda)}$ (Problem~24). Compare.\item There were 30 alarms in 12 nights. Give $\theta^*$, the MLE, and the SE of the simple share of quiet nights if $\lambda=2.5$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(More about the bound.) The model is regular. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $T$ have the mean $g(\theta)$ for every $\theta$. Show that $\operatorname{Var}T\ge\frac{g'(\theta)^2}{nI(\theta)}$. Conclude that an estimator of $\theta$ with the bias $b(\theta)$ has $\mathrm{MSE}\ge\frac{(1+b'(\theta))^2}{nI(\theta)}+b(\theta)^2$.\item From $n$ trials with success probability $p$, show that no estimator of $\frac1p$ is unbiased for all $p$ in $(0,1)$.\item For normal data with known $\sigma$ take $c\bar X$ with $0<c<1$ for $\mu$. Find its MSE and show that it equals the bound in (a). For which $\mu$ is it below $\frac{\sigma^2}n$? Why doesn't this contradict Theorem~\ref{thm:m11-1cr}?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The lighthouse.)\index{Cauchy law!estimating its center} A lighthouse stands 1~km off a straight coast, at an unknown position $\theta$ along it. Flashes in random directions hit the coast at $x_1,\dots,x_n$, with the density $\frac1{\pi(1+(x-\theta)^2)}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Why is $\bar x$ useless here, for every $n$?\item Show that $I(\theta)=\frac12$. (Put $x-\theta=\tan t$.) Which SE is the best you can hope for?\item For large $n$ the median has the variance $\frac1{4nf(\theta)^2}$ (Volume~M36, Chapter~8). Compare.\item (Computer.) Simulate $n=25$ and $n=100$. Start at the median and improve with one step $\hat\theta=\theta_0+\frac{\ell'(\theta_0)}{nI}$. How close to the bound do you come?\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup

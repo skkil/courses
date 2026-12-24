@@ -1,0 +1,371 @@
+\chapter{Confidence Intervals and Tests}
+
+\begin{opening}
+The label says 500 grams. Twelve packets from the shelf weigh 497.3 grams on average. Is the machine set too low, or was it bad luck?
+\end{opening}
+
+\bigpicture
+
+Suppose the machine is right. The twelve weights have $s=3.2$~g, so an average of twelve has an SE of $\frac{3.2}{\sqrt{12}}=0.92$~g. Ours lies 2.9 SEs below 500. If only luck were at work, a deviation of this size or more would turn up in 1.5\% of all such samples. So luck is a poor explanation. That is a \emph{test}.
+
+Now ask the same question for every other setting. For which mean weights would our data be nothing unusual? For those between 495.3 and 499.4~g. This is a \emph{confidence interval}, and it says more: how far the machine is off.
+
+Both answers need a law, and here is the trick of the chapter. We know neither the mean $\mu$ nor $\sigma$, but $\frac{\bar X-\mu}{S/\sqrt n}$ has a law in which neither of them appears. It isn't quite the bell, because $S$ is an estimate too.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=2.35mm,y=9mm]
+\draw[black!50](1,-0.65)--(1,0.54);\draw[black!50](2,-0.89)--(2,0.21);\draw[black!50](3,-0.86)--(3,0.05);\draw[black!50](4,-1.19)--(4,0.15);\draw[black!50](5,-0.46)--(5,0.93);\draw[black!50](6,-0.17)--(6,0.58);\draw[black!50](7,-1.03)--(7,0.06);\draw[black!50](8,-0.99)--(8,0.13);\draw[black!50](9,-0.66)--(9,0.40);\draw[black!50](10,-0.45)--(10,0.63);\draw[black!50](11,-0.60)--(11,0.51);\draw[main,line width=1.6pt](12,0.10)--(12,1.04);\draw[black!50](13,-0.79)--(13,0.79);\draw[black!50](14,-0.69)--(14,0.16);\draw[black!50](15,-0.85)--(15,0.76);\draw[black!50](16,-0.32)--(16,1.25);\draw[black!50](17,-0.92)--(17,0.52);\draw[black!50](18,-0.03)--(18,1.11);\draw[black!50](19,-0.54)--(19,1.05);\draw[black!50](20,-0.94)--(20,0.32);\draw[black!50](21,-0.68)--(21,0.42);\draw[black!50](22,-0.07)--(22,0.69);\draw[black!50](23,-0.53)--(23,0.82);\draw[black!50](24,-0.77)--(24,0.34);\draw[black!50](25,-0.77)--(25,0.28);\draw[black!50](26,-0.50)--(26,0.76);\draw[black!50](27,-1.20)--(27,0.45);\draw[black!50](28,-0.73)--(28,0.41);\draw[black!50](29,-0.51)--(29,0.86);\draw[main,line width=1.6pt](30,-0.86)--(30,-0.11);\draw[black!50](31,-1.05)--(31,0.49);\draw[black!50](32,-0.37)--(32,0.51);\draw[black!50](33,-0.28)--(33,0.93);\draw[black!50](34,-0.51)--(34,0.79);\draw[black!50](35,-0.05)--(35,0.87);\draw[black!50](36,-0.70)--(36,0.46);\draw[black!50](37,-0.16)--(37,1.06);\draw[black!50](38,-0.58)--(38,0.54);\draw[black!50](39,-0.27)--(39,1.01);\draw[black!50](40,-0.45)--(40,0.67);\draw[black!50](41,-0.57)--(41,0.56);\draw[black!50](42,-0.80)--(42,0.86);\draw[black!50](43,-0.56)--(43,0.44);\draw[black!50](44,-1.40)--(44,0.07);\draw[black!50](45,-0.21)--(45,0.90);\draw[black!50](46,-0.93)--(46,0.54);\draw[black!50](47,-1.03)--(47,0.45);\draw[black!50](48,-0.87)--(48,0.64);\draw[main,line width=1.6pt](49,-1.16)--(49,-0.04);\draw[black!50](50,-0.30)--(50,0.68);\draw[black!50](51,-0.80)--(51,0.57);\draw[black!50](52,-0.40)--(52,0.99);\draw[black!50](53,-0.23)--(53,1.31);\draw[black!50](54,-0.35)--(54,1.47);\draw[black!50](55,-0.62)--(55,0.63);\draw[black!50](56,-0.83)--(56,0.55);\draw[black!50](57,-0.65)--(57,0.44);\draw[black!50](58,-1.09)--(58,0.25);\draw[black!50](59,-0.65)--(59,0.68);\draw[black!50](60,-0.60)--(60,0.46);
+\draw[helper,black](0,0)--(61.5,0)node[anchor=west]{$\mu$};
+\end{tikzpicture}
+\caption{95\% intervals from 60 simulated samples of 12 packets. Here the three thick ones miss the true mean $\mu$. In practice you have one of the 60 and can't see the line.}\label{fig:m11-2many}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}\tcbset{mbframe/.append style={before skip=3mm,after skip=3mm,top=2mm,bottom=2mm}}
+\section{From a pivot to an interval}
+
+\keyidea{Take a function of data and parameter whose law you know. Solve ``it lies in its usual range'' for the parameter. In 95\% of all samples this catches the truth.}
+
+We write $z_q$ for the $q$-quantile of the standard normal law: $z_{0.95}=1.645$, $z_{0.975}=1.960$, $z_{0.995}=2.576$.
+
+\begin{definition}{Confidence interval}\label{def:m11-2ci}\index{coverage}\index{pivot}
+Let $X$ be the data from a law with the parameter $\theta$. An interval $[A(X),B(X)]$ is a \term{confidence interval} with the \term{confidence level} $1-\alpha$ if $\mathrm P_\theta\bigl(A(X)\le\theta\le B(X)\bigr)\ge1-\alpha$ for every $\theta$. A \textbf{pivot} is a function $Q(X,\theta)$ whose law is the same for all $\theta$ (and all other unknown parameters).
+\end{definition}
+
+Say $X_1,\dots,X_n$ are independent and $N(\mu,\sigma^2)$ (the second entry is the variance) with known $\sigma$. Then $\frac{\bar X-\mu}{\sigma/\sqrt n}$ is standard normal, a pivot, and
+\[-1.96\le\frac{\bar X-\mu}{\sigma/\sqrt n}\le1.96\quad\iff\quad\bar X-1.96\,\frac\sigma{\sqrt n}\le\mu\le\bar X+1.96\,\frac\sigma{\sqrt n}.\]
+The left side has the probability 0.95, so the right side has it too. If you only want a \term{one-sided bound}, ``$\mu$ is at most \dots'', put all 5\% on one side: $\mu\le\bar X+1.645\frac\sigma{\sqrt n}$.
+
+\begin{mistake}
+``$\mu$ lies between 495.3 and 499.4 with probability 95\%.'' Once the numbers are in, nothing is random any more: this interval holds $\mu$ or it doesn't. The 95\% belong to the method, which fails in 1 of 20 samples (Figure~\ref{fig:m11-2many}). The interval also isn't the range of 95\% of the packets.
+\end{mistake}
+
+\quickq{How does the length of the interval change if you \begin{mbrow}[itemjoin=\hspace{0.6em}]\item take four times the data,\item ask for 99\% in place of 95\%?\end{mbrow}}
+
+\section{The laws of chi-square and t}
+
+\keyidea{For normal data $\bar X$ and $S^2$ are independent. So $\frac{\bar X-\mu}{S/\sqrt n}$ has a fixed law, the $t$ law, with heavier tails than the bell.}
+
+\begin{definition}{Two laws}\label{def:m11-2laws}\index{degrees of freedom}
+Let $Z,Z_1,Z_2,\dots$ be independent and standard normal, and $\nu\ge1$ a whole number.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $V=Z_1^2+\dots+Z_\nu^2$ has the \term{chi-square law} with $\nu$ \textbf{degrees of freedom}, $\chi^2_\nu$.
+\item If $V$ is $\chi^2_\nu$ and independent of $Z$, then $T=\dfrac Z{\sqrt{V/\nu}}$ has the \textbf{$t$ law}\index{t law@$t$ law} with $\nu$ degrees of freedom, $t_\nu$.
+\end{itemize}
+\end{definition}
+
+By Volume~M10, Chapter~2, $Z^2$ has the density $\frac1{\sqrt{2\pi y}}e^{-y/2}$. This is the gamma law with $k=\lambda=\frac12$. Sums of independent gamma variables with the same $\lambda$ are gamma again, with the $k$ added (multiply the generating functions). So $\chi^2_\nu$ is the gamma law with $k=\frac\nu2$ and $\lambda=\frac12$. It has the mean $\nu$ and the variance $2\nu$.
+
+The density of $t_\nu$ is $c\,\bigl(1+\frac{t^2}\nu\bigr)^{-(\nu+1)/2}$ (Problem~23). For $\nu=1$ this is the Cauchy law, and for large $\nu$ it tends to $ce^{-t^2/2}$, the bell.
+
+\begin{theorem}{Average and variance of a normal sample}\label{thm:m11-2t}\index{sample!average and variance are independent}
+Let $X_1,\dots,X_n$, $n\ge2$, be independent and $N(\mu,\sigma^2)$. Then $\bar X$ and $S^2$ are independent,
+\[\frac{(n-1)S^2}{\sigma^2}\ \text{ is }\chi^2_{n-1},\qquad\text{and}\qquad T=\frac{\bar X-\mu}{S/\sqrt n}\ \text{ is }t_{n-1}.\]
+\end{theorem}
+\begin{proof}
+Let $Z_i=\frac{X_i-\mu}\sigma$. Choose an orthogonal matrix $Q$ whose first row is $\frac1{\sqrt n}(1,\dots,1)$, and let $\vc W=Q\vc Z$. A rotation keeps lengths, and so the density of $\vc Z$. So the $W_i$ are again independent and standard normal. Now $W_1=\sqrt n\,\bar Z$, and
+\[\sum(Z_i-\bar Z)^2=\sum Z_i^2-n\bar Z^2=\sum W_i^2-W_1^2=W_2^2+\dots+W_n^2.\]
+The left side is $\frac{(n-1)S^2}{\sigma^2}$. So it is $\chi^2_{n-1}$ and independent of $W_1$, that is, of $\bar X$. In $T=\frac{W_1}{S/\sigma}$ the unknown $\sigma$ has canceled, and this is the definition of $t_{n-1}$.
+\end{proof}
+
+One of the $n$ directions is used up for the average, and $n-1$ are left for the spread. From the variance of $\chi^2_{n-1}$ also follows $\operatorname{Var}S^2=\frac{2\sigma^4}{n-1}$.
+
+\begin{minipage}[c]{0.55\linewidth}\setlength{\parskip}{0.5em}
+\raggedright Files in \cmd{labs} compute the distribution functions, \cmd{chi2prob(x, nu)} and \cmd{tprob(t, nu)}, and the quantiles, \cmd{chi2quant(p, nu)} and \cmd{tquant(p, nu)}. Some 0.975-quantiles of $t_\nu$:
+
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+$\nu$ & 2 & 5 & 11 & 30 & 100 & $\infty$\\\midrule
+quantile & 4.303 & 2.571 & 2.201 & 2.042 & 1.984 & 1.960\\\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=none,width=68mm,height=37mm,xmin=-5,xmax=5.3,ymin=0,ymax=0.42,xtick={-4,-2,0,2,4},xlabel={$t$}]
+\addplot[helper,domain=-5:5]{exp(-x^2/2)/2.5066};
+\addplot[main,domain=-5:5]{0.35355*(1+x^2/2)^(-1.5)};
+\node[anchor=west]at(axis cs:0.75,0.34){bell};\node[anchor=west]at(axis cs:2.1,0.11){$t_2$};
+\end{axis}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{The bell and $t_2$.}\label{fig:m11-2t}
+\end{minipage}
+
+\quickq{$V$ is $\chi^2_2$. Which well-known law is this? How likely is $V>6$?}
+
+\section{Intervals for normal data}
+
+\keyidea{For the mean: $\bar x\pm t\,\frac s{\sqrt n}$ with $n-1$ degrees of freedom. For one new value, its own variance adds a 1 under the root.}
+
+\begin{theorem}{Three intervals with level $1-\alpha$}\label{thm:m11-2int}\index{t interval@$t$ interval}\index{prediction interval}
+Let the data be as in Theorem~\ref{thm:m11-2t}, let $t$ be the $(1-\frac\alpha2)$-quantile of $t_{n-1}$, and $a,b$ the $\frac\alpha2$- and $(1-\frac\alpha2)$-quantiles of $\chi^2_{n-1}$.
+\[\mu:\ \bar x\pm t\,\frac s{\sqrt n},\qquad\sigma:\ \Bigl[s\sqrt{\tfrac{n-1}b},\ s\sqrt{\tfrac{n-1}a}\,\Bigr],\qquad\text{a new value }X_{n+1}:\ \bar x\pm t\,s\sqrt{1+\tfrac1n}.\]
+\end{theorem}
+\begin{proof}
+Solve $-t\le T\le t$ for $\mu$, and $a\le\frac{(n-1)S^2}{\sigma^2}\le b$ for $\sigma$. A new value is independent of the sample, so $X_{n+1}-\bar X$ is $N\bigl(0,\sigma^2(1+\frac1n)\bigr)$ and independent of $S$. Divided by $S\sqrt{1+\frac1n}$ it is $t_{n-1}$.
+\end{proof}
+
+\begin{example}{Twelve packets}\label{ex:m11-2pack}
+Weights in grams: 499.2, 494.1, 502.3, 496.8, 491.7, 498.5, 501.4, 495.3, 497.9, 493.6, 499.8, 497.4 (invented). So $\bar x=497.33$, $s=3.205$ and $\frac s{\sqrt{12}}=0.925$. With $t_{11,0.975}=2.201$ and the $\chi^2_{11}$ quantiles 3.816 and 21.92,
+\[\mu:\ 497.33\pm2.04=[495.3,\,499.4],\qquad\sigma:\ [2.3,\,5.4],\qquad\text{a new packet: }497.3\pm7.3.\]
+More data make the first two intervals as short as you like. The third one never gets shorter than $\pm1.96\,\sigma$, because single packets differ.
+\end{example}
+
+And if the data aren't normal? For large $n$ the interval for $\mu$ still works, by the central limit theorem. For small lopsided samples it misses too often (Problem~16). The other two intervals depend on the shape for every $n$.
+
+\quickq{Five measurements have $\bar x=20$ and $s=2$. Find the 95\% interval for $\mu$. ($t_{4,0.975}=2.776$.) By which factor is it longer than with 1.96?}
+
+\section{Shares and sample size}
+
+\keyidea{For a share, $\hat p\pm1.96\,\mathrm{SE}$ fails when there are few successes. Don't put $\hat p$ into the SE, solve for $p$ instead. A margin of 3 points needs 1{,}068 answers.}
+
+Let $K$ be the number of successes in $n$ trials and $\hat p=\frac Kn$. For $n=20$ and $p=0.1$ the simple interval covers $p$ with only 87.6\%. With $K=0$ it is the single point 0, which is nonsense. Its mistake is to use $\hat p(1-\hat p)$ for $p(1-p)$. This isn't necessary.
+
+\begin{theorem}{Wilson's interval}\label{thm:m11-2wil}\index{Wilson interval}\index{confidence interval!for a share}
+Let $0<p<1$. Then $|\hat p-p|\le z\sqrt{\frac{p(1-p)}n}$ exactly if $p$ lies between the two values
+\[\frac1{1+\frac{z^2}n}\left(\hat p+\frac{z^2}{2n}\pm z\sqrt{\frac{\hat p(1-\hat p)}n+\frac{z^2}{4n^2}}\right).\]
+\end{theorem}
+\begin{proof}
+Square: $(\hat p-p)^2\le\frac{z^2}n(p-p^2)$, so $\bigl(1+\frac{z^2}n\bigr)p^2-\bigl(2\hat p+\frac{z^2}n\bigr)p+\hat p^2\le0$. This parabola opens upward, so the solutions are the $p$ between its two roots.
+\end{proof}
+
+By the central limit theorem the inequality holds for $z=1.96$ with about 95\%. The interval moves the center from $\hat p$ a little toward $\frac12$. Figure~\ref{fig:m11-2cov} compares the exact coverage, a sum of binomial probabilities. If the level must hold for certain, take the \term{exact interval}: all $p$ for which neither $\mathrm P(K\ge k)$ nor $\mathrm P(K\le k)$ is below 2.5\% for the observed $k$. It is a little longer.
+
+\textbf{How many?}\index{sample size!for a margin of error} Turn the formula around. A mean within $\pm d$ needs $n=\bigl(\frac{1.96\,\sigma}d\bigr)^2$, with $\sigma$ from a small pilot study. A share has $\sigma=\sqrt{p(1-p)}\le\frac12$, so $n=\frac{0.9604}{d^2}$ is always enough: 1{,}068 for 3 points, 9{,}604 for 1 point.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=150mm,height=43mm,xmin=0,xmax=1.02,ymin=0.7,ymax=1.02,xtick={0,0.1,0.3,0.5,0.7,0.9},ytick={0.7,0.8,0.9,1},extra y ticks={0.95},extra y tick labels={0.95},extra y tick style={grid style={black!60}},xlabel={$p$},ylabel={coverage},clip=true]
+\addplot[black!65,densely dashed]coordinates{(0.005,0.095)(0.010,0.182)(0.015,0.261)(0.020,0.332)(0.025,0.397)(0.030,0.456)(0.035,0.509)(0.040,0.557)(0.045,0.600)(0.050,0.639)(0.055,0.674)(0.060,0.704)(0.065,0.738)(0.070,0.764)(0.075,0.787)(0.080,0.808)(0.085,0.826)(0.090,0.842)(0.095,0.855)(0.100,0.876)(0.105,0.888)(0.110,0.899)(0.115,0.908)(0.120,0.916)(0.125,0.922)(0.130,0.928)(0.135,0.932)(0.140,0.936)(0.145,0.952)(0.150,0.819)(0.155,0.832)(0.160,0.844)(0.165,0.855)(0.170,0.865)(0.175,0.873)(0.180,0.880)(0.185,0.887)(0.190,0.909)(0.195,0.915)(0.200,0.921)(0.205,0.926)(0.210,0.930)(0.215,0.933)(0.220,0.935)(0.225,0.937)(0.230,0.938)(0.235,0.873)(0.240,0.881)(0.245,0.888)(0.250,0.895)(0.255,0.901)(0.260,0.905)(0.265,0.909)(0.270,0.913)(0.275,0.915)(0.280,0.917)(0.285,0.941)(0.290,0.944)(0.295,0.946)(0.300,0.947)(0.305,0.948)(0.310,0.887)(0.315,0.892)(0.320,0.896)(0.325,0.899)(0.330,0.901)(0.335,0.928)(0.340,0.931)(0.345,0.934)(0.350,0.936)(0.355,0.938)(0.360,0.939)(0.365,0.939)(0.370,0.939)(0.375,0.939)(0.380,0.889)(0.385,0.891)(0.390,0.922)(0.395,0.925)(0.400,0.928)(0.405,0.930)(0.410,0.931)(0.415,0.932)(0.420,0.933)(0.425,0.932)(0.430,0.932)(0.435,0.930)(0.440,0.886)(0.445,0.920)(0.450,0.923)(0.455,0.926)(0.460,0.927)(0.465,0.929)(0.470,0.929)(0.475,0.929)(0.480,0.929)(0.485,0.928)(0.490,0.926)(0.495,0.924)(0.500,0.959)(0.505,0.924)(0.510,0.926)(0.515,0.928)(0.520,0.929)(0.525,0.929)(0.530,0.929)(0.535,0.929)(0.540,0.927)(0.545,0.926)(0.550,0.923)(0.555,0.920)(0.560,0.886)(0.565,0.930)(0.570,0.932)(0.575,0.932)(0.580,0.933)(0.585,0.932)(0.590,0.931)(0.595,0.930)(0.600,0.928)(0.605,0.925)(0.610,0.922)(0.615,0.891)(0.620,0.889)(0.625,0.939)(0.630,0.939)(0.635,0.939)(0.640,0.939)(0.645,0.938)(0.650,0.936)(0.655,0.934)(0.660,0.931)(0.665,0.928)(0.670,0.901)(0.675,0.899)(0.680,0.896)(0.685,0.892)(0.690,0.887)(0.695,0.948)(0.700,0.947)(0.705,0.946)(0.710,0.944)(0.715,0.941)(0.720,0.917)(0.725,0.915)(0.730,0.913)(0.735,0.909)(0.740,0.905)(0.745,0.901)(0.750,0.895)(0.755,0.888)(0.760,0.881)(0.765,0.873)(0.770,0.938)(0.775,0.937)(0.780,0.935)(0.785,0.933)(0.790,0.930)(0.795,0.926)(0.800,0.921)(0.805,0.915)(0.810,0.909)(0.815,0.887)(0.820,0.880)(0.825,0.873)(0.830,0.865)(0.835,0.855)(0.840,0.844)(0.845,0.832)(0.850,0.819)(0.855,0.952)(0.860,0.936)(0.865,0.932)(0.870,0.928)(0.875,0.922)(0.880,0.916)(0.885,0.908)(0.890,0.899)(0.895,0.888)(0.900,0.876)(0.905,0.855)(0.910,0.842)(0.915,0.826)(0.920,0.808)(0.925,0.787)(0.930,0.764)(0.935,0.738)(0.940,0.704)(0.945,0.674)(0.950,0.639)(0.955,0.600)(0.960,0.557)(0.965,0.509)(0.970,0.456)(0.975,0.397)(0.980,0.332)(0.985,0.261)(0.990,0.182)(0.995,0.095)};
+\addplot[main]coordinates{(0.005,0.905)(0.010,0.983)(0.015,0.964)(0.020,0.940)(0.025,0.912)(0.030,0.979)(0.035,0.969)(0.040,0.956)(0.045,0.941)(0.050,0.925)(0.055,0.978)(0.060,0.971)(0.065,0.963)(0.070,0.953)(0.075,0.942)(0.080,0.929)(0.085,0.977)(0.090,0.971)(0.095,0.964)(0.100,0.957)(0.105,0.948)(0.110,0.939)(0.115,0.979)(0.120,0.974)(0.125,0.969)(0.130,0.963)(0.135,0.957)(0.140,0.949)(0.145,0.941)(0.150,0.978)(0.155,0.974)(0.160,0.970)(0.165,0.937)(0.170,0.935)(0.175,0.932)(0.180,0.927)(0.185,0.963)(0.190,0.961)(0.195,0.959)(0.200,0.956)(0.205,0.953)(0.210,0.949)(0.215,0.945)(0.220,0.974)(0.225,0.972)(0.230,0.970)(0.235,0.967)(0.240,0.938)(0.245,0.937)(0.250,0.935)(0.255,0.932)(0.260,0.962)(0.265,0.962)(0.270,0.961)(0.275,0.959)(0.280,0.957)(0.285,0.955)(0.290,0.952)(0.295,0.948)(0.300,0.975)(0.305,0.948)(0.310,0.949)(0.315,0.949)(0.320,0.949)(0.325,0.948)(0.330,0.946)(0.335,0.944)(0.340,0.941)(0.345,0.969)(0.350,0.968)(0.355,0.967)(0.360,0.966)(0.365,0.939)(0.370,0.939)(0.375,0.939)(0.380,0.937)(0.385,0.936)(0.390,0.963)(0.395,0.963)(0.400,0.963)(0.405,0.962)(0.410,0.961)(0.415,0.959)(0.420,0.933)(0.425,0.932)(0.430,0.932)(0.435,0.959)(0.440,0.960)(0.445,0.960)(0.450,0.960)(0.455,0.959)(0.460,0.958)(0.465,0.957)(0.470,0.929)(0.475,0.929)(0.480,0.929)(0.485,0.957)(0.490,0.958)(0.495,0.958)(0.500,0.959)(0.505,0.958)(0.510,0.958)(0.515,0.957)(0.520,0.929)(0.525,0.929)(0.530,0.929)(0.535,0.957)(0.540,0.958)(0.545,0.959)(0.550,0.960)(0.555,0.960)(0.560,0.960)(0.565,0.959)(0.570,0.932)(0.575,0.932)(0.580,0.933)(0.585,0.959)(0.590,0.961)(0.595,0.962)(0.600,0.963)(0.605,0.963)(0.610,0.963)(0.615,0.936)(0.620,0.937)(0.625,0.939)(0.630,0.939)(0.635,0.939)(0.640,0.966)(0.645,0.967)(0.650,0.968)(0.655,0.969)(0.660,0.941)(0.665,0.944)(0.670,0.946)(0.675,0.948)(0.680,0.949)(0.685,0.949)(0.690,0.949)(0.695,0.948)(0.700,0.975)(0.705,0.948)(0.710,0.952)(0.715,0.955)(0.720,0.957)(0.725,0.959)(0.730,0.961)(0.735,0.962)(0.740,0.962)(0.745,0.932)(0.750,0.935)(0.755,0.937)(0.760,0.938)(0.765,0.967)(0.770,0.970)(0.775,0.972)(0.780,0.974)(0.785,0.945)(0.790,0.949)(0.795,0.953)(0.800,0.956)(0.805,0.959)(0.810,0.961)(0.815,0.963)(0.820,0.927)(0.825,0.932)(0.830,0.935)(0.835,0.937)(0.840,0.970)(0.845,0.974)(0.850,0.978)(0.855,0.941)(0.860,0.949)(0.865,0.957)(0.870,0.963)(0.875,0.969)(0.880,0.974)(0.885,0.979)(0.890,0.939)(0.895,0.948)(0.900,0.957)(0.905,0.964)(0.910,0.971)(0.915,0.977)(0.920,0.929)(0.925,0.942)(0.930,0.953)(0.935,0.963)(0.940,0.971)(0.945,0.978)(0.950,0.925)(0.955,0.941)(0.960,0.956)(0.965,0.969)(0.970,0.979)(0.975,0.912)(0.980,0.940)(0.985,0.964)(0.990,0.983)(0.995,0.905)};
+\end{axis}
+\end{tikzpicture}
+\caption{Exact coverage for $n=20$: the simple interval (dashed) and Wilson's.}\label{fig:m11-2cov}
+\end{figure}
+
+\quickq{Of 20 patients 3 had a side effect. Find the simple interval and Wilson's.}
+
+\section{Tests and p-values}
+
+\keyidea{Assume that nothing is going on. The p-value is the probability of data at least as extreme as yours. A confidence interval is the set of all values that a test doesn't reject.}
+
+Ronald Fisher's book \emph{The Design of Experiments} (1935) describes a test for a lady who says that she can taste whether the milk or the tea was poured first. She gets eight cups in random order, four of each kind, and has to pick the four with milk first. Without any skill each of the $\binom84=70$ choices is equally likely, so all four right happens by luck with $\frac1{70}=1.4\%$. This argument needs no normal law. The random order of the cups makes it exact.
+
+\begin{definition}{Test and p-value}\label{def:m11-2test}\index{hypothesis test}\index{level of a test}
+The \term{null hypothesis} $H_0$ is a model or a value of a parameter that we put to the test. Choose a \term{test statistic} $W$ for which large values speak against $H_0$. If the observed value is $w$, the \term{p-value} is $p=\mathrm P(W\ge w)$, calculated under $H_0$. The test with the \textbf{level} $\alpha$ \textbf{rejects} $H_0$ if $p\le\alpha$. Often $\alpha=0.05$. A result with $p\le\alpha$ is called \textbf{significant}.\index{significant}
+\end{definition}
+
+With $W=|T|$ deviations in both directions count: a \term{two-sided test}. Use one side only if the other direction couldn't matter, and decide this before you see the data.
+
+\begin{theorem}{How p-values behave}\label{thm:m11-2p}\index{p-value!law under $H_0$}\index{duality of tests and intervals}
+\begin{parts}
+\item If $W$ is continuous, the p-value is uniform on $[0,1]$ under $H_0$. For every $W$, $\mathrm P(p\le\alpha)\le\alpha$.
+\item Take a test of level $\alpha$ for each value $\theta_0$. The set $C$ of all $\theta_0$ that are not rejected contains the true $\theta$ with probability at least $1-\alpha$. Conversely, ``reject $\theta_0$ if it isn't in the $(1-\alpha)$-interval'' is a test of level $\alpha$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) Let $G(w)=\mathrm P(W\ge w)$. If $W$ is continuous with the distribution function $F$, then $p=1-F(W)$, and $F(W)$ is uniform (Volume~M10, Chapter~2). In general $G$ never rises, and $\{G(W)\le\alpha\}$ is an event $W\ge c$ or $W>c$. The first has the probability $G(c)\le\alpha$, the second is the limit of such events. (b) $\theta$ isn't in $C$ exactly if the test of the true value rejects, and this has at most the probability $\alpha$.
+\end{proof}
+
+\begin{method}{The $t$ test for a mean}\label{met:m11-2ttest}\index{t test@$t$ test}
+For $H_0:\mu=\mu_0$ and normal data (or large $n$) let $t_0=\frac{\bar x-\mu_0}{s/\sqrt n}$. The two-sided p-value is $2\,\mathrm P(T\le-|t_0|)$ with $n-1$ degrees of freedom, \cmd{2*tprob(-abs(t0), n-1)}.
+\end{method}
+
+For the packets $t_0=\frac{497.33-500}{0.925}=-2.88$ and $p=0.015$. So 500 is rejected at the level 5\%, and it lies outside of the 95\% interval. At the level 1\% it isn't rejected, and the 99\% interval reaches up to 500.2. For a share, $H_0:p=p_0$ uses $z_0=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}$. This test belongs to Wilson's interval, and small samples get exact binomial probabilities.
+
+\begin{mistake}
+$p=0.015$ is \emph{not} the probability that $H_0$ is true, nor $98.5\%$ that it is false. It is calculated \emph{as if} $H_0$ were true. And a large $p$ proves nothing: with three packets a machine that is far off would often pass. Report the interval: it shows how far off the machine may be.
+\end{mistake}
+
+\quickq{In the tea test somebody finds three of the four cups with milk first. What is the p-value?}
+
+\section{Two kinds of error and power}
+
+\keyidea{The level limits false alarms. The power is the chance to find a true effect, and it depends on the size of the effect and on $n$. Plan $n$ before you measure.}
+
+Rejecting a true $H_0$ is an \term{error of the first kind}, a false alarm. Not rejecting a false one is an \term{error of the second kind}. The \term{power} is the probability to reject, as a function of the true parameter.\medskip
+
+\begin{minipage}[c]{0.52\linewidth}\setlength{\parskip}{0.5em}
+Let the true mean be $\mu_0+\delta$ with $\delta>0$. Then $\frac{\bar X-\mu_0}{\sigma/\sqrt n}$ is normal with mean $\frac{\delta\sqrt n}\sigma$ and variance 1. It exceeds $z_{1-\alpha/2}$ with the probability
+\begin{equation}\label{eq:m11-2pow}
+\text{power}\approx\Phi\Bigl(\frac{\delta\sqrt n}\sigma-z_{1-\alpha/2}\Bigr).
+\end{equation}
+(The other tail hardly matters.) Set this equal to $1-\beta$ and solve for $n$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=none,width=74mm,height=38mm,xmin=-3.2,xmax=6.2,ymin=0,ymax=0.5,xtick={0,1.96},xticklabels={0,1.96},xlabel={}]
+\addplot[draw=none,fill=mbmid!70,domain=1.96:6]{exp(-(x-2.83)^2/2)/2.5066}\closedcycle;
+\addplot[draw=none,fill=black!65,domain=1.96:3.6]{exp(-x^2/2)/2.5066}\closedcycle;
+\addplot[helper,black,domain=-3.2:4]{exp(-x^2/2)/2.5066};
+\addplot[main,domain=-0.8:6.1]{exp(-(x-2.83)^2/2)/2.5066};
+\draw[black!60](axis cs:1.96,0)--(axis cs:1.96,0.44);
+\node[anchor=south]at(axis cs:-0.3,0.4){$H_0$};\node[anchor=south]at(axis cs:3.1,0.4){shifted};\node[font=\scriptsize]at(axis cs:2.95,0.2){power};
+\end{axis}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{$\delta=\frac\sigma2$ and $n=32$.}\label{fig:m11-2pow}
+\end{minipage}
+
+\begin{method}{Sample size for a test}\label{met:m11-2size}\index{sample size!for a test}
+To find a shift $\delta$ with a two-sided test of level $\alpha$ and the power $1-\beta$, take
+\[n=\Bigl(\bigl(z_{1-\alpha/2}+z_{1-\beta}\bigr)\frac\sigma\delta\Bigr)^2.\]
+\end{method}
+
+For $\alpha=0.05$ and 80\% power the sum is $1.96+0.84=2.80$, so $n\approx7.85\bigl(\frac\sigma\delta\bigr)^2$. Half a standard deviation needs 32 values. (The $t$ test has 78\% power then and needs 34.) Half of the effect needs four times the data. To notice packets that are 1~g too light you need $7.85\cdot3.2^2\approx80.4$, so 81 of them.
+
+\quickq{A study with $n=20$ and $\delta=\frac\sigma2$ finds nothing. How surprising is that? Use~\eqref{eq:m11-2pow}.}
+
+\section{Tests from the likelihood}
+
+\keyidea{Compare the best that $H_0$ can do with the best that the whole model can do. This gives a test for every model, and for normal data it is the $t$ test.}
+
+\begin{definition}{Likelihood ratio}\label{def:m11-2lr}\index{likelihood ratio test}
+$\Lambda=\dfrac{\text{largest }L(\theta)\text{ under }H_0}{\text{largest }L(\theta)\text{ in the whole model}}\le1$. The \textbf{likelihood ratio test} rejects if $\Lambda$ is small, so if $-2\ln\Lambda$ is large.
+\end{definition}
+
+For two fixed laws, $H_0$ and $H_1$, no test of the same level has more power than the one that rejects for small $\frac{L_0}{L_1}$ (Neyman and Pearson, Problem~24). In general, if $H_0$ fixes $d$ parameters of a regular model, $-2\ln\Lambda$ is nearly $\chi^2_d$ under $H_0$ for large $n$. (Volume~M36, Chapters~5 and~7. The second isn't proved here.)
+
+\begin{theorem}{The $t$ test is a likelihood ratio test}\label{thm:m11-2tlr}
+For independent $N(\mu,\sigma^2)$ data and $H_0:\mu=\mu_0$, $\ \Lambda=\Bigl(1+\dfrac{t_0^2}{n-1}\Bigr)^{-n/2}$ with the $t_0$ of Method~\ref{met:m11-2ttest}.
+\end{theorem}
+\begin{proof}
+For fixed $\mu$ the best variance is $v=\frac1n\sum(x_i-\mu)^2$, and with it $L=(2\pi v)^{-n/2}e^{-n/2}$ (Chapter~1, Problem~7). So $\Lambda=\bigl(\frac{v_1}{v_0}\bigr)^{n/2}$, where $nv_1=\sum(x_i-\bar x)^2=(n-1)s^2$ belongs to $\mu=\bar x$ and $nv_0=(n-1)s^2+n(\bar x-\mu_0)^2$ to $\mu_0$. Their ratio is $\frac{v_0}{v_1}=1+\frac{t_0^2}{n-1}$.
+\end{proof}
+
+So $\Lambda$ is small exactly if $|t_0|$ is large. For the packets $-2\ln\Lambda=12\ln\bigl(1+\frac{2.882^2}{11}\bigr)=6.75$. The $\chi^2_1$ approximation gives $p=0.009$ in place of the exact 0.015. Twelve isn't large.
+
+\quickq{7 of 10 trials succeed. Find $-2\ln\Lambda$ for $H_0:p=\frac12$.}
+
+\section{Many tests}
+
+\keyidea{Test 100 true null hypotheses at 5\%, and you get about five false alarms. Divide $\alpha$ by the number of tests, or use Holm's steps, which reject more at the same risk.}
+
+For $m$ independent tests of true hypotheses, some false alarm has the probability $1-0.95^m$: 40\% for $m=10$ and 99.4\% for $m=100$. If each single test has the level $\frac\alpha m$, the probability of any false alarm is at most $m\cdot\frac\alpha m=\alpha$, dependent or not. This is the \term{Bonferroni correction}. It can be improved for free.
+
+\begin{theorem}{Holm's correction}\label{thm:m11-2holm}\index{Holm's correction}
+Sort the p-values, $p_{(1)}\le\dots\le p_{(m)}$. Reject one after the other as long as $p_{(j)}\le\frac\alpha{m-j+1}$, and stop at the first that fails. The probability to reject any true one is at most $\alpha$.
+\end{theorem}
+\begin{proof}
+Let $m_0\ge1$ hypotheses be true, and let the first of them be rejected at step $j$. Before it only false ones were rejected, so $j-1\le m-m_0$. Its p-value is at most $\frac\alpha{m-j+1}\le\frac\alpha{m_0}$. But that one of the $m_0$ true hypotheses has such a small p-value happens at most with the probability $m_0\cdot\frac\alpha{m_0}=\alpha$.
+\end{proof}
+
+You also run many tests if you try several outcomes, subgroups or cleaning rules and report the best one, or if you look at the data every day and stop at $p<0.05$ (Problem~22). No formula repairs this afterward. Write down the question, the test and $n$ first, and report everything you tried. (With thousands of tests one controls the \emph{share} of false alarms among the findings instead: Volume~M46, Chapter~7.)
+
+\quickq{Five tests give $p=0.003$, 0.011, 0.02, 0.04 and 0.3. Which are rejected for $\alpha=0.05$, by Bonferroni and by Holm?}
+
+\lab{Does 95\% mean 95\%?}{\cmd{arrayfun}, \cmd{reshape}}
+
+The first part needs no chance. For each $p$ of a list it adds the binomial probabilities of all $k$ whose interval contains $p$, and draws Figure~\ref{fig:m11-2cov}. \cmd{arrayfun(f, k)} applies \cmd{f} to each entry of \cmd{k}. The second part estimates the power of the $t$ test for $\delta=\frac\sigma2$. The third runs 100{,}000 tests of true hypotheses, and \cmd{reshape} puts them into 1{,}000 columns, one for each study.
+
+\labcode{labs/ch02_tests.m}
+\labout{labs/out/ch02_tests.txt}
+
+The powers have errors of about 0.003, the last line of about 0.007.
+
+\textbf{Now you.} (a)~Add the exact interval of Section~2.4 to the first part. (\cmd{cumsum(B)} holds all $\mathrm P(K\le k)$. For $\mathrm P(K\ge k)$ add from below, with \cmd{flipud}.) How far above 95\% does its coverage stay? (b)~Write \cmd{samplesize(delta, sigma, alpha, power)}, which returns the $n$ of Method~\ref{met:m11-2size} and prints the simulated power of the $t$ test with this $n$. (c)~Let 30 of the 100 hypotheses in each study be false, with $\delta=1.5\,\sigma$. How many of the 30 do Bonferroni and Holm find on average, and how often is there a false alarm?
+
+\begin{keepbox}{Two intervals that keep their promise}
+\labcode{labs/tint.m}
+\labcode{labs/wilson.m}
+\end{keepbox}
+
+\projectstep{Give each estimate an interval. Choose the test before you see the data.}
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}L{27mm}L{124mm}@{}}\toprule
+Interval & solve ``the pivot lies in its usual range'' for $\theta$; 95\% belongs to the method\\
+Normal data & $\frac{(n-1)S^2}{\sigma^2}$ is $\chi^2_{n-1}$, $\frac{\bar X-\mu}{S/\sqrt n}$ is $t_{n-1}$; mean $\bar x\pm t\frac s{\sqrt n}$, new value $\bar x\pm ts\sqrt{1+\frac1n}$\\
+Share & Wilson; $n\approx\frac{0.96}{d^2}$ for a margin $d$\\
+p-value & $\mathrm P(\text{at least as extreme}\mid H_0)$; rejected values lie outside of the interval\\
+Planning & $n=\bigl((z_{1-\alpha/2}+z_{1-\beta})\frac\sigma\delta\bigr)^2$, about $7.85\,(\sigma/\delta)^2$ for 5\% and 80\%\\
+Any model & $-2\ln\Lambda$ against $\chi^2_d$, large $n$\\
+$m$ tests & reject while $p_{(j)}\le\frac\alpha{m-j+1}$ (Holm)\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Nine normal measurements have $\bar x=52$ and $s=6$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the intervals for $\mu$ with the levels 90\%, 95\% and 99\%. The quantiles of $t_8$ are 1.860, 2.306 and 3.355.\item Test $H_0:\mu=47$. Between which bounds does $p$ lie, and how do you see this from (a)?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A 95\% interval for $\mu$ contains about 95\% of the data.\item If 100 labs compute a 95\% interval for the same $\mu$, about 95 of them hold $\mu$.\item With four times the data the interval for $\sigma$ gets about half as long, and so does the prediction interval.\item $\bar x$ always lies in the $t$ interval.\end{mbrow}
+\end{problem}
+\begin{problem}
+$V$ is $\chi^2_5$ and $W$ is $\chi^2_3$, independent. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which law has $V+W$? Give its mean and variance.\item Why is $\frac{V_\nu-\nu}{\sqrt{2\nu}}$ nearly standard normal for $V_\nu$ with law $\chi^2_\nu$ and large $\nu$? Estimate the 0.95-quantile of $\chi^2_{100}$. (Exact: 124.3.)\end{mbrow}
+\end{problem}
+\begin{problem}
+A test gives $p=0.03$. Which of these follow? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $H_0$ is true with probability 3\%.\item If $H_0$ is true, data like these or more extreme ones come up in 3\% of all studies.\item The effect is large.\item If you repeat the study, you find $p<0.05$ again with 97\%.\item The 95\% interval doesn't contain the value of $H_0$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A coin shows 14 heads in 20 flips. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the exact two-sided p-value for a fair coin.\item Compare with the normal law, with and without continuity correction.\item How many heads are needed for $p\le0.05$? What is the true level of this test?\end{mbrow}
+\end{problem}
+\begin{problem}
+The time for a job has $\sigma=12$ minutes. How many jobs must you measure \begin{mbrow}[itemjoin=\hspace{0.6em}]\item to know the mean within 2 minutes (95\%),\item to find a change of 5 minutes with the power 80\% (two-sided, $\alpha=0.05$),\item with the power 90\%? ($z_{0.9}=1.282$)\end{mbrow}
+\end{problem}
+\begin{problem}
+You make $m$ independent tests of true hypotheses with continuous statistics. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the distribution function of the smallest p-value.\item For $m=20$, how likely is it below 0.05, and what is its median?\item Which level for each test gives exactly 5\% for some false alarm? Compare with Bonferroni.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A machine must make shafts with $\sigma\le0.030$~mm. A sample of 15 shafts has $s=0.021$~mm. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the 95\% interval for $\sigma$. (Quantiles of $\chi^2_{14}$: 5.63 and 26.12.)\item Find a one-sided 95\% upper bound. (Quantile 6.57.) Have you shown that the machine is good enough?\item Why should you look at the shape of the data here?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Nothing has happened yet.)\index{rule of three} In 200 operations no complication occurred. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the exact one-sided 95\% upper bound for its probability $p$.\item Show that it is about $\frac3n$ for large $n$.\item How many operations without a complication would show that $p<0.001$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A crossing had 10 accidents a year on average. This year there were 16. Take a Poisson law with mean $\lambda$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\mathrm P(K\ge16)$ for $\lambda=10$, and the one-sided p-value.\item By random arrivals $\mathrm P(K\ge k)$ is the probability that the $k$th arrival comes before the time $\lambda$. Conclude that it equals $\mathrm P(V\le2\lambda)$ for a $\chi^2_{2k}$ variable $V$.\item Find the exact 95\% interval for $\lambda$ with \cmd{chi2quant}.\item The crossing was chosen because it had the most accidents of 50. What does this change?\end{mbrow}
+\end{problem}
+\begin{problem}
+Eight pumps ran until they failed, together 9{,}600 hours. Take exponential lives with the mean $\mu$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $S$ be the sum of the lives. Show that $\frac{2S}\mu$ is a pivot with the law $\chi^2_{16}$.\item Find the 95\% interval for $\mu$. (Quantiles 6.91 and 28.85.)\item The maker promises a mean of 2{,}000 hours. Do the data contradict this?\item Compare with $\hat\mu\pm1.96\,\mathrm{SE}$ from Chapter~1.\end{mbrow}
+\end{problem}
+\begin{problem}
+Twenty batteries last 41.2 hours on average with $s=2.5$ hours. ($t_{19,0.975}=2.093$.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Give an interval for the mean life of this type.\item You own one new battery. Between which bounds will it last?\item Which one belongs in an advertisement, and which one in a rescue plan?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) To test a coin you flip it 100 times and reject ``fair'' if the number of heads differs from 50 by 11 or more. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the exact level.\item Find the power for $p=0.6$, and draw it as a function of $p$.\item How many flips would give a power of 80\% for $p=0.6$ by the normal formula? Use $\sigma=\frac12$.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Calls again.) An exponential law is a gamma law with $k=1$. For the 40 calls of Chapter~1 the largest log-likelihood is $-96.80$ for the exponential and $-91.18$ for the gamma law. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Test $H_0:k=1$. (\cmd{chi2prob} or a table: 95\% of $\chi^2_1$ lies below 3.84.)\item Compare with the estimate $\hat k=2.17\pm0.45$.\item The exponential model has fewer parameters. Can it ever have the larger maximum?\end{mbrow}
+\end{problem}
+\begin{problem}
+(How many findings are true?) In a field 10\% of all tested ideas are true. Studies have the level 5\% and the power 80\%. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which share of the significant results is false?\item And with the power 20\%?\item Which number in this problem does nobody know? What does a p-value say about it?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) How bad is the $t$ interval for lopsided data? Simulate exponential data with mean 1 for $n=10$, 40 and 200. How often does the 95\% interval miss, and on which side? Explain the side with the correlation between $\bar X$ and $S$ (which would be 0 for normal data).
+\end{problem}
+\begin{problem}
+(Computer.) 7 of 10 trials succeed. All $p$ with $2\bigl(\ell(\hat p)-\ell(p)\bigr)\le3.84$ form a 95\% interval from the likelihood. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Why is this an interval in the sense of Theorem~\ref{thm:m11-2p}(b), for large $n$?\item Find it with \cmd{fzero} and compare with the simple interval, Wilson's and the exact one.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Find the error in each report. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item ``$p=0.40$, so the two methods are equally good.''\item ``The data went up, so we used the one-sided test and got $p=0.04$.''\item ``Group 1 improved significantly ($p=0.04$), group 2 didn't ($p=0.08$). So the drug works better in group 1.''\item ``We measured 12 blood values, and iron was significant ($p=0.03$).''\end{mbrow}
+\end{problem}
+\begin{problem}
+Two studies of the same score. A: 20 people, average change 4.0 points, $s=9$. B: 100{,}000 people, average change 0.1 points, $s=9$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the p-value and the 95\% interval of each.\item A change below 1 point has no practical use. What do you conclude from each study?\item What would you print in place of ``significant'' and ``not significant''?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer. The winner's curse.)\index{winner's curse} The true effect is $\delta=0.3\,\sigma$, and studies have $n=25$. Simulate many of them. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What is the power?\item Suppose that a journal prints only significant results. What is the average of the printed estimates of $\frac\delta\sigma$?\item Why does a second, larger study of a famous result usually find less?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(The shortest interval.) For normal data $\bigl[\frac{(n-1)s^2}b,\frac{(n-1)s^2}a\bigr]$ holds $\sigma^2$ with 95\% for all $a<b$ that enclose 95\% of $\chi^2_{n-1}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $f$ be the density of $\chi^2_{n-1}$. Show that the shortest interval has $a^2f(a)=b^2f(b)$.\item Show that equal tails don't satisfy this in general. Find both intervals for $n=10$ in multiples of $s^2$, with \cmd{chi2quant} and \cmd{fzero}.\item Are the roots of the ends the shortest interval for $\sigma$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Peeking.)\index{peeking at the data} You test $H_0:\mu=0$ after 10, 20, \dots, 100 values and stop as soon as $p<0.05$. Suppose $H_0$ is true. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Give an upper bound for the probability that you ever reject.\item Simulate it. Why is it below $1-0.95^{10}=0.40$?\item Which level for each look makes the total 5\%? Find it by simulation to two digits.\item Show that with no limit on $n$ you can be nearly certain to reject some day. (Look at the sample sizes $n_1,n_2,\dots$ that grow so fast that everything before counts for almost nothing.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The density of $t$.) Let $T=\frac Z{\sqrt{V/\nu}}$ as in Definition~\ref{def:m11-2laws}. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which law has $T$ given $V=v$? Average its density over $V$ and show that $T$ has the density $\frac{\Gamma(\frac{\nu+1}2)}{\sqrt{\pi\nu}\,\Gamma(\frac\nu2)}\bigl(1+\frac{t^2}\nu\bigr)^{-(\nu+1)/2}$.\item Show that $\operatorname{Var}T=\frac\nu{\nu-2}$ for $\nu\ge3$. For which $\nu$ is there a mean?\item With three measurements, how likely is $|T|>1.96$? (For $\nu=2$ the distribution function is $\frac12+\frac t{2\sqrt{2+t^2}}$. Check this.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The best test for two laws.)\index{Neyman-Pearson lemma} The data have the density $f_0$ under $H_0$ and $f_1$ under $H_1$. Let $c>0$ and let $R$ be the set where $f_0\le c\,f_1$, and $\alpha=\int_Rf_0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $R'$ be another set with $\int_{R'}f_0\le\alpha$. Look at the sign of $f_1-\frac1cf_0$ on $R$ and outside, and show that $\int_Rf_1\ge\int_{R'}f_1$. So no test of this level has more power than ``reject on $R$''.\item For $n$ normal values with known $\sigma$, $H_0:\mu=0$ and $H_1:\mu=\mu_1>0$, show that this test rejects for large $\bar x$, and that it is the same for every $\mu_1>0$. What about $\mu_1<0$?\item A single $X$ has the density 1 on $(0,1)$ under $H_0$ and $2x$ under $H_1$. Find the best test of level 5\% and its power.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Five weak hints.)\index{combining p-values} Let $p_1,\dots,p_m$ be independent p-values with continuous statistics. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $-2\sum\ln p_i$ is $\chi^2_{2m}$ if all $m$ null hypotheses are true. (Fisher's method.)\item Five small studies of the same question have the one-sided values 0.08, 0.12, 0.06, 0.20 and 0.10. Combine them. (For even $\nu=2m$, $\mathrm P(\chi^2_{2m}>x)=e^{-x/2}\sum_{k<m}\frac{(x/2)^k}{k!}$. Why?)\item What would Bonferroni say? When is it the better choice?\item Someone collects 5 published studies, all with $p<0.05$, and combines them. Suppose there is no effect at all, and studies with $p\ge0.05$ were never published. What is the mean of $-2\ln p$ then? What will they conclude?\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup

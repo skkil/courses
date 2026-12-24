@@ -1,0 +1,319 @@
+\chapter{Resampling and Bayesian Statistics}
+
+\begin{opening}
+Fourteen deliveries took between 21 and 58 minutes, and one took 190. How long is a typical delivery, and how sure are you, if you assume no shape for the law? And how do you use what you knew before the first one arrived?
+\end{opening}
+
+\bigpicture
+
+The usual interval for the mean is 21 to 67 minutes here. It is useless, because one wild value ruins both the average and $s$, and nothing about these data is normal. Ask for the \emph{median} instead. Each delivery falls below it with probability $\frac12$, whatever the law is, so counting is enough: with 96\% certainty the median lies between the 4th and the 12th of the ordered values, 27 and 42 minutes. In the same spirit you can exchange labels between two groups, or draw new samples from your own sample, and let the computer show you what chance does.
+
+The second half goes the other way and adds an assumption: what you knew before, written as a law for the parameter. Bayes' theorem turns it into a new law after the data. Seven successes in ten attempts then don't mean ``70\%'' but a curve, and what the curve looks like depends on where you started. With much data the start hardly matters.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=none,width=7.6cm,height=4.7cm,xmin=0,xmax=208,ymin=0,ymax=5,xtick={0,50,100,150},xlabel={minutes},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-9pt}]
+\addplot[only marks,mark=*,mark size=1.6pt,mbblue]coordinates{(21,0.5)(24,0.5)(25,0.5)(27,0.5)(28,0.5)(29,0.5)(31,0.5)(33,0.5)(34,0.5)(36,0.5)(39,0.5)(42,0.5)(47,0.5)(58,0.5)(190,0.5)};
+\draw[main,|-|](axis cs:27,1.7)--(axis cs:42,1.7);\addplot[only marks,mark=*,mark size=1.8pt,mbblue]coordinates{(33,1.7)};\node[font=\small,anchor=west,mbblue]at(axis cs:46,1.7){median, any law};
+\draw[other,|-|](axis cs:21.3,3)--(axis cs:67.2,3);\addplot[only marks,mark=*,mark size=1.8pt,black]coordinates{(44.3,3)};\node[font=\small,anchor=west]at(axis cs:71,3){mean, $t$ interval};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=none,width=7.6cm,height=4.7cm,xmin=0,xmax=1.05,ymin=0,ymax=6.6,xtick={0,0.5,0.7,1},xlabel={probability of success},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-9pt},samples=120]
+\addplot[helper,domain=0:1]{1};\addplot[main,domain=0:1]{1320*x^7*(1-x)^3};
+\addplot[black,densely dashed,domain=0.15:0.85]{exp(27.952)*x^19*(1-x)^19};
+\addplot[other,domain=0.2:0.9]{exp(34.8329)*x^26*(1-x)^22};
+\node[font=\small,anchor=east]at(axis cs:0.41,4.0){coin-like prior};\node[font=\small,mbblue,anchor=west]at(axis cs:0.8,2.6){flat start};\node[font=\small,anchor=west]at(axis cs:0.6,5.2){from the coin-like prior};
+\node[font=\small,anchor=south west,mbgrey]at(axis cs:0,1){flat prior};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: 15 deliveries with two 95\% intervals. Right: what you believe about a probability before (dashed) and after (full lines) 7 successes in 10 attempts, from two different starts.}\label{fig:m11-4open}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{8\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{5.5mm plus 2mm}{2mm}\tcbset{mbframe/.append style={before skip=3.2mm,after skip=3.2mm,top=2.2mm,bottom=2.2mm}}
+\section{Ordered values}
+
+\keyidea{How many of $n$ values lie below a point is a binomial number. This gives the law of the $k$th smallest value, and an interval for the median that holds for every continuous law.}
+
+Let $X_1,\dots,X_n$ be independent with the density $f$, and let $X_{(1)}<\dots<X_{(n)}$ be the same values in order, the \term[order statistic]{order statistics}.
+
+\begin{theorem}{The $k$th smallest value}\label{thm:m11-4order}\index{order statistic!density}\index{median!interval for the}
+\begin{parts}
+\item $X_{(k)}$ has the density $\ \dfrac{n!}{(k-1)!\,(n-k)!}\,F(x)^{k-1}\bigl(1-F(x)\bigr)^{n-k}f(x)$.
+\item Let $m$ be the median of the law and $k\le\frac n2$. Then
+\[\mathrm P\bigl(X_{(k)}\le m\le X_{(n+1-k)}\bigr)=1-2\,\mathrm P\bigl(K\le k-1\bigr)\qquad\text{with $K$ binomial}\left(n,\tfrac12\right).\]
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) For $X_{(k)}$ to fall into a small interval of length $h$ at $x$, one value must fall there, $k-1$ below it and $n-k$ above. There are $n$ choices for the one and $\binom{n-1}{k-1}$ for those below, each with probability near $F(x)^{k-1}\,f(x)\,h\,(1-F(x))^{n-k}$. Divide by $h$ and let $h\to0$. (Two or more values in the interval have a probability of the order $h^2$.)
+
+(b) $X_{(k)}>m$ means that at most $k-1$ values lie below $m$, and their number is binomial$(n,\frac12)$. By symmetry $X_{(n+1-k)}<m$ has the same probability. The two can't happen together.
+\end{proof}
+
+For 15 values and $k=4$ the probability is $1-2\cdot\frac{1+15+105+455}{2^{15}}=96.5\%$. For uniform values on $(0,1)$ the density in (a) is a multiple of $x^{k-1}(1-x)^{n-k}$. This is a \term[beta law]{beta law}: $\mathrm{Beta}(a,b)$ has on $(0,1)$ the density
+\[\frac{\Gamma(a+b)}{\Gamma(a)\,\Gamma(b)}\,x^{a-1}(1-x)^{b-1},\qquad\text{the mean }\frac a{a+b}\text{ and the variance }\frac{ab}{(a+b)^2(a+b+1)}.\]
+So $X_{(k)}$ is on average at $\frac k{n+1}$: the values divide $(0,1)$ evenly, on average. We'll meet this law again in Section~4.5.
+
+\quickq{For $n=6$, how likely does the median lie between the smallest and the largest value? Can you get a 95\% interval of this kind from 5 values?}
+
+\section{Ranks}
+
+\keyidea{Replace the values by their places in the order. Without a difference between the groups every arrangement of the ranks is equally likely, so the null law is counting, and a wild value is only ``the largest''.}
+
+For pairs, test the differences $d_i$ (from a continuous law). The \term{sign test} counts the positive ones, a binomial$(n,\frac12)$ number if the median of the differences is 0. It throws the sizes away. Wilcoxon's \term{signed-rank test} keeps their order: rank the $|d_i|$ from 1 to $n$ and let $W$ be the sum of the ranks with $d_i>0$. If the law of $d$ is symmetric about 0, every rank has the sign plus with probability $\frac12$, independently. So $\mathrm E\,W=\frac12\sum k=\frac{n(n+1)}4$ and $\operatorname{Var}W=\frac14\sum k^2=\frac{n(n+1)(2n+1)}{24}$.
+
+\begin{theorem}{Rank-sum test}\label{thm:m11-4rank}\index{rank-sum test}\index{Mann-Whitney test|see{rank-sum test}}\index{Wilcoxon's tests}
+Rank all $N=n_1+n_2$ values together, and let $W$ be the sum of the ranks of the second group. If both groups come from the same continuous law, then
+\[\mathrm E\,W=\frac{n_2(N+1)}2,\qquad\operatorname{Var}W=\frac{n_1n_2(N+1)}{12}.\]
+The number $U=W-\frac{n_2(n_2+1)}2$ counts the pairs with $x_i<y_j$, so $\dfrac U{n_1n_2}$ estimates $\mathrm P(X<Y)$.
+\end{theorem}
+\begin{proof}
+The ranks of the second group are $n_2$ numbers drawn without replacement from $1,\dots,N$, a population with the mean $\frac{N+1}2$ and the variance $\frac{N^2-1}{12}$. By Chapter~1 their average has this mean and the variance $\frac{N^2-1}{12\,n_2}\cdot\frac{N-n_2}{N-1}=\frac{(N+1)\,n_1}{12\,n_2}$. Multiply by $n_2$ and by $n_2^2$. For $U$: the $j$th smallest $y$ has as its rank $j$ plus the number of $x$ below it. Add over $j$.
+\end{proof}
+
+For groups of 10 or more use the normal law with a correction of $\frac12$. For small ones count exactly, with $c(n_1,n_2,u)$ arrangements that have $U=u$. The largest value is a $y$, which beats all $n_1$ values $x$, or an $x$:
+\[c(n_1,n_2,u)=c(n_1,n_2-1,u-n_1)+c(n_1-1,n_2,u).\]
+Equal values get the average of their ranks, and then the next section is the clean way to a p-value.
+
+What do ranks cost when the data \emph{are} normal? Little: for large samples the rank-sum test needs about $\frac\pi3=1.05$ times as many values as the $t$ test (Volume~M36, Chapter~8). For heavy tails it needs far fewer.
+
+\quickq{The first group has the values 3, 5 and the second 4, 8, 9. Find $W$, $U$ and the estimate of $\mathrm P(X<Y)$. How many arrangements are there?}
+
+\section{Permutation tests}
+
+\keyidea{If the treatment did nothing, the labels are arbitrary. Exchange them in all possible ways, and see how often chance does as well as the real labels.}
+
+\begin{method}{Permutation test}\label{met:m11-4perm}\index{permutation test}\index{exchangeable}
+Choose any statistic $T$ before you look. Calculate it for the real labels and for all $M$ ways to give the same values the labels of groups of the same sizes. For pairs, exchange the two values within each pair, which changes the sign of the difference. The p-value is the share of the $M$ results that are at least as extreme as the real one, itself included.
+\end{method}
+
+\begin{theorem}{The level is exact}\label{thm:m11-4level}
+Suppose that under the null hypothesis all $M$ relabelings of the data are equally likely (the data are \textbf{exchangeable}). Then $\mathrm P(p\le\alpha)\le\alpha$ for every law of the data and every statistic $T$.
+\end{theorem}
+\begin{proof}
+Take the values as given. Then the real labeling is one of the $M$, each with probability $\frac1M$. Sort the $M$ results from the most extreme down. If the result has $p\le\alpha$, then at most $\alpha M$ results are as extreme, so it is among the first $\alpha M$. These have together the probability at most $\alpha$. This holds for any given values, so it holds overall.
+\end{proof}
+
+For the sleep data of Chapter~3 there are $2^{10}=1024$ ways to change signs. Only 4 of them give an average as far from 0 as 1.58, so $p=\frac4{1024}=0.0039$. The $t$ test gave 0.0028, and here no normal law was needed. If $M$ is too large, draw $B$ random relabelings and take $p=\frac{1+\text{number as extreme}}{1+B}$. This is exact too, because the real labeling is one of $B+1$ equally likely ones.
+
+With random assignment the null hypothesis ``the treatment changes nothing for anybody'' makes the labels exchangeable by design. But equal means alone don't. If the spreads differ, the test can go as wrong as the pooled $t$ test (Problem~19).
+
+\projectstep{Treat the summers of both periods as labeled values, and use a permutation test beside Welch's.}
+
+\quickq{Two groups of 4 plants each: how small can the two-sided p-value of a permutation test get?}
+
+\section{The bootstrap}
+
+\keyidea{You want to know how an estimate varies from sample to sample, but have only one sample. Take it as the population, and draw new samples from it with replacement.}
+
+\begin{method}{Bootstrap}\label{met:m11-4boot}\index{bootstrap}
+From $x_1,\dots,x_n$ draw $n$ values with replacement, and calculate the estimate $\hat\theta^*$ from them. Do this $B$ times. The standard deviation of the $\hat\theta^*$ is the standard error of $\hat\theta$. Their quantiles at 2.5\% and 97.5\% are the ends of the \term{percentile interval}.
+\end{method}
+
+This works for medians, correlations, ratios, anything you can program. The idea is that $\hat\theta^*$ varies around $\hat\theta$ as $\hat\theta$ does around $\theta$, because the empirical law $F_n$ is close to $F$. For smooth statistics and large $n$ this can be proved (Volume~M36, Chapter~8). For the 15 deliveries the median has $\mathrm{SE}=3.4$ minutes and the percentile interval 27 to 42, the same as in Section~4.1.
+
+For an average you can check the method on paper. Under $F_n$ one draw has the variance $\frac1n\sum(x_i-\bar x)^2$, so the bootstrap finds $\mathrm{SE}^2=\frac{n-1}n\cdot\frac{s^2}n$, a little too small. For small lopsided samples the percentile interval is too short as well. For 15 exponential values it holds the mean in only 88\% of all cases. The \term[bootstrap!studentized interval]{studentized interval} does better: find in each resample $t^*=\frac{\bar x^*-\bar x}{s^*/\sqrt n}$, take its quantiles, and use $\bigl(\bar x-t^*_{0.975}\frac s{\sqrt n},\ \bar x-t^*_{0.025}\frac s{\sqrt n}\bigr)$. It holds in 94\%.
+
+\begin{mistake}
+Trusting the bootstrap everywhere. A resample repeats the largest value with probability $1-\bigl(1-\frac1n\bigr)^n$, near 0.64 for $n=20$. So for \textbf{extremes} it only shows the sample's own maximum. \textbf{Dependent data} need whole blocks to be drawn. And with \textbf{five values} the sample is a poor picture of the population, and no resampling adds information.
+\end{mistake}
+
+\quickq{A sample is 1, 2, 6. List what the median of a resample can be, and with which probabilities.}
+
+\section{From prior to posterior}
+
+\keyidea{Describe what you know about $\theta$ by a law. After the data its density is the old one times the likelihood, divided by a constant.}
+
+Until now $\theta$ was an unknown number. In \term{Bayesian statistics} it gets a law, which says how sure we are of its values. Before the data this is the \term{prior} with the density $g(\theta)$. Bayes' theorem for densities (Volume~M10, Chapter~3) gives the \term{posterior}
+\[g(\theta\mid x)=\frac{L(\theta)\,g(\theta)}{\int L(t)\,g(t)\,dt}\ \propto\ L(\theta)\,g(\theta).\]
+If more independent data come, today's posterior is tomorrow's prior. The likelihoods multiply, so the order doesn't matter.
+
+For some pairs of likelihood and prior, the posterior is of the same kind as the prior. Such priors are called \term[conjugate prior]{conjugate}:
+
+\begin{theorem}{Three conjugate updates}\label{thm:m11-4conj}\index{beta law!as a prior}\index{gamma law!as a prior}
+{\centering\small\renewcommand{\arraystretch}{1.2}\vspace{-1mm}
+\begin{tabular}{@{}lll@{}}\toprule
+data&prior&posterior\\\midrule
+$k$ successes in $n$ trials&$\theta$: $\mathrm{Beta}(a,b)$&$\mathrm{Beta}(a+k,\ b+n-k)$\\
+Poisson counts, sum $S$ in $n$ periods&$\lambda$: gamma$(a,b)$&gamma$(a+S,\ b+n)$\\
+$n$ values from $N(\mu,\sigma^2)$, $\sigma$ known&$\mu$: $N(m,\tau^2)$&$N\bigl(\frac{wm+v\bar x}{w+v},\frac1{w+v}\bigr)$, $\ w=\frac1{\tau^2},\ v=\frac n{\sigma^2}$\\\bottomrule
+\end{tabular}\par}
+\end{theorem}
+\begin{proof}
+Multiply and leave out constants. (1) $\theta^k(1-\theta)^{n-k}\cdot\theta^{a-1}(1-\theta)^{b-1}$ is the shape of $\mathrm{Beta}(a+k,b+n-k)$. (2) gamma$(a,b)$ has a density proportional to $\lambda^{a-1}e^{-b\lambda}$, and $e^{-n\lambda}\lambda^S\cdot\lambda^{a-1}e^{-b\lambda}=\lambda^{a+S-1}e^{-(b+n)\lambda}$. (3) The exponent is $-\frac12\bigl(v(\bar x-\mu)^2+w(\mu-m)^2\bigr)$ plus terms without $\mu$. Completing the square gives $-\frac12(w+v)\bigl(\mu-\frac{wm+v\bar x}{w+v}\bigr)^2$ plus such terms.
+\end{proof}
+
+(gamma$(a,b)$ is the gamma law with $k=a$ and $\lambda=b$. Its mean is $\frac ab$.) So a prior works like earlier data: $a$ successes and $b$ failures, or $a$ events in $b$ periods. In the third row precisions add up, where a precision is one over a variance. Two scales show 71.3 with $\sigma=0.5$ and 70.6 with $\sigma=0.2$. The precisions are 4 and 25, so together they say $\frac{4\cdot71.3+25\cdot70.6}{29}=70.70$, with the spread $\frac1{\sqrt{29}}=0.19$.
+
+\begin{example}{Seven of ten}\label{ex:m11-4seven}
+Of ten test users seven finish a task. With the flat prior $\mathrm{Beta}(1,1)$ the posterior is $\mathrm{Beta}(8,4)$. Its mean is $\frac8{12}=0.667$, and 95\% of it lie between 0.39 and 0.89. Suppose instead that you know from twenty similar tests that such rates are mostly between 35\% and 65\%. $\mathrm{Beta}(20,20)$ says this. Now the posterior is $\mathrm{Beta}(27,23)$ with the mean 0.54 and the interval 0.40 to 0.67. After 70 successes in 100, the two starts would give 0.70 and 0.64.
+\end{example}
+
+\quickq{At a crossing there were 2, 0, 3, 1 accidents in four years. Similar crossings have one per year on average, and you use the prior gamma$(3,3)$. Find the posterior and its mean.}
+
+\section{Statements and predictions}
+
+\keyidea{Every question about $\theta$ has an answer in the posterior: a mean, an interval that holds $\theta$ with 95\% probability, a forecast.}
+
+The posterior mean is the best single number if a miss costs its square: for any $c$, $\mathrm E\bigl((\theta-c)^2\mid x\bigr)=\operatorname{Var}(\theta\mid x)+\bigl(\mathrm E(\theta\mid x)-c\bigr)^2$. For the beta prior it is a weighted average,
+\[\frac{a+k}{a+b+n}=\frac{a+b}{a+b+n}\cdot\frac a{a+b}+\frac n{a+b+n}\cdot\frac kn.\]
+
+A 95\% \term{credible interval} holds 95\% of the posterior. You may say: ``given the data and my prior, $\theta$ lies in it with probability 95\%''. This is what most people wrongly think a confidence interval says. A confidence interval promises that the \emph{method} is right in 95\% of its uses, whatever $\theta$ is, and needs no prior. With much data the two nearly agree, since the posterior becomes normal around the \emph{maximum likelihood estimate}, with the variance $\frac1{nI(\theta)}$ (for regular models and a prior that is positive around the true value; not proved here, see Volume~M47, Chapter~1).
+
+To \textbf{predict}, average over the posterior. The next trial succeeds with the posterior mean, $\frac23$ after seven of ten. The number $J$ of successes in $m$ further trials has the \term{beta-binomial law}. With $\mathrm{Beta}(a,b)$ as the posterior,
+\[\mathrm P(J=j)=\binom mj\int_0^1\theta^j(1-\theta)^{m-j}g(\theta\mid x)\,d\theta=\binom mj\frac{\Gamma(a+b)\,\Gamma(a+j)\,\Gamma(b+m-j)}{\Gamma(a)\,\Gamma(b)\,\Gamma(a+b+m)}.\]
+Five successes in five trials have the probability 0.18, not $\left(\frac23\right)^5=0.13$, since $\theta$ itself is uncertain. You can test the model in the same way. Draw $\theta$ from the posterior and then new data from the model, many times. If the real data have a feature that these copies hardly ever show, the model is wrong (Problem~16).
+
+\quickq{Your posterior is $\mathrm{Beta}(2,8)$. How likely are the next two trials both successes?}
+
+\section{Which prior?}
+
+\keyidea{No prior is neutral on every scale. So say which one you took, try others, and show how much the answer moves.}
+
+``I know nothing, so I take a flat law'' depends on the scale. If $\theta$ is flat on $(0,1)$, then the log odds $\eta=\ln\frac\theta{1-\theta}$ are not. By the change of variable they have the density $\theta(1-\theta)$, a hill around 0. Jeffreys' rule avoids this: take $g(\theta)\propto\sqrt{I(\theta)}$, with the Fisher information of Chapter~1.\index{Jeffreys' prior} If $\eta=h(\theta)$ is another parameter, the score gets the factor $\frac{d\theta}{d\eta}$, so $\sqrt{I(\eta)}=\sqrt{I(\theta)}\,\bigl|\frac{d\theta}{d\eta}\bigr|$, which is just how a density changes. The rule gives the same answer on each scale. For a coin $I(\theta)=\frac1{\theta(1-\theta)}$, so Jeffreys' prior is $\mathrm{Beta}(\frac12,\frac12)$.
+
+Better than any rule is a prior from earlier studies, with less weight if they differ from yours. And always show the posterior mean and interval for several priors:\index{sensitivity table}
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+prior&7 of 10&70 of 100\\\midrule
+flat, $\mathrm{Beta}(1,1)$&0.67\quad 0.39 to 0.89&0.70\quad 0.60 to 0.78\\
+Jeffreys, $\mathrm{Beta}(\frac12,\frac12)$&0.68\quad 0.39 to 0.91&0.70\quad 0.61 to 0.78\\
+coin-like, $\mathrm{Beta}(20,20)$&0.54\quad 0.40 to 0.67&0.64\quad 0.56 to 0.72\\\bottomrule
+\end{tabular}
+\end{center}
+If the rows disagree, the data can't decide the question alone.
+
+\quickq{A colleague takes the prior $\mathrm{Beta}(1000,1000)$ for the share of heads of a bent coin. What is the posterior mean after 70 heads in 100, and what is wrong?}
+
+\section{Posteriors without a formula}
+
+\keyidea{For the posterior you need only likelihood times prior, up to a constant. Tabulate it on a grid, or let a random walk visit each value as often as the posterior says.}
+
+With one or two parameters a \textbf{grid} is enough: calculate $L\cdot g$ on it, divide by the sum. Or draw $\theta$ from the prior and keep it with probability $L(\theta)/L_{\max}$. What you keep has the posterior law (\term{rejection sampling}). But with more data or more parameters you keep almost nothing. Then use a Markov chain:
+
+\begin{theorem}{Metropolis rule}\label{thm:m11-4metro}\index{Metropolis algorithm}
+Let $v_i>0$ be the probabilities of a law on a finite set, known up to a common factor. From $i$ propose $j$ with probability $q_{ij}$, where $q_{ij}=q_{ji}$. Go to $j$ with probability $\min\bigl(1,\frac{v_j}{v_i}\bigr)$, otherwise stay. Then $\vc v$ is stationary for this chain.
+\end{theorem}
+\begin{proof}
+For $i\ne j$ we have $v_ip_{ij}=v_iq_{ij}\min\bigl(1,\frac{v_j}{v_i}\bigr)=q_{ij}\min(v_i,v_j)$, which is symmetric in $i$ and $j$. So $v_ip_{ij}=v_jp_{ji}$, detailed balance, and then $\vc vP=\vc v$ (Volume~M10, Chapter~5).
+\end{proof}
+
+If the proposals connect all values and the chain is aperiodic, its law tends to $\vc v$ from any start. For a continuous $\theta$, propose $\theta+cZ$ with a normal $Z$ and use the ratio of the densities. In practice, leave out the beginning, choose $c$ so that a third to a half of the proposals are accepted, and find the standard error from the averages of long blocks, because successive values depend on each other (Volume~M10, Chapter~4). How fast such chains converge is a hard question (Volume~M28, Chapter~4).
+
+\quickq{Why does the constant $\int L\,g$ drop out of the Metropolis rule? What happens if $c$ is tiny, and if it is huge?}
+
+\lab{Shuffle, resample, walk}{\cmd{dec2bin}, \cmd{randperm}}
+
+\cmd{dec2bin(0:1023)} writes the numbers in base 2, one in each row, and \cmd{- '0'} turns the characters into 0 and 1. This gives all sign patterns. \cmd{gridpost(loglik, logprior, grid)}, in the folder \cmd{labs}, returns the mean, the interval and random draws of a posterior on a grid. Part 4 is the whole Metropolis rule.
+
+\labcode{labs/ch04_resample.m}
+\labout{labs/out/ch04_resample.txt}
+
+The chain finds the mean $\frac8{12}$ to about 0.002, though it never uses the beta law. Your SE of the median may differ by 0.1, and your interval may begin at 28 or end at 39: 27 and 39 lie almost exactly at the 2.5\% and 97.5\% of all resamples.
+
+\textbf{Now you.} (a)~\cmd{permtest} compares two groups with any statistic. Use it for the sleep data as if they were two groups, with averages and with medians, and compare with Welch's $p=0.079$. (b)~Bootstrap the correlation of the ten sleep pairs. \cmd{boot} draws whole rows, so give it a matrix with two columns. How sure is the 0.80? (c)~Change the step 0.3 of the walk to 0.01 and to 5. Plot the first 2{,}000 steps, and compare the standard errors.
+
+\begin{keepbox}{Two loops that replace many formulas}
+\labcode{labs/permtest.m}
+\labcode{labs/boot.m}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}L{32mm}L{118mm}@{}}\toprule
+Median & between $x_{(k)}$ and $x_{(n+1-k)}$ with $1-2\,\mathrm P(K<k)$, $K$ binomial$(n,\frac12)$\\
+Ranks & $\mathrm E\,W=\frac{n_2(N+1)}2$, $\operatorname{Var}W=\frac{n_1n_2(N+1)}{12}$; $\ U/(n_1n_2)$ estimates $\mathrm P(X<Y)$\\
+Permutation test & exact level if the labels are exchangeable\\
+Bootstrap & resample the data; not for extremes, dependent data or tiny samples\\
+Bayes & posterior $\propto$ likelihood $\times$ prior; conjugate: beta, gamma, normal\\
+Report & mean, credible interval, forecast, and a table for several priors\\
+Simulation & grid, rejection, Metropolis with $\min(1,v_j/v_i)$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Five independent values are uniform on $(0,1)$. Name the laws of the largest and of the middle one, with their means. How likely is the largest above 0.9?
+\end{problem}
+\begin{problem}
+Ten rents, in euros: 540, 580, 610, 640, 650, 690, 720, 790, 880, 1{,}950. Find an interval for the median that holds with at least 95\%. How sure is it exactly? Which law did you assume?
+\end{problem}
+\begin{problem}
+Group 1 has the values 3.1, 4.0, 5.2 and group 2 has 4.6, 6.3, 7.0, 7.7. Find $W$ and $U$, their means and variance under the null hypothesis, and the exact two-sided p-value by listing the arrangements that are at least as extreme.
+\end{problem}
+\begin{problem}
+Find mean and variance of the average of a resample from 1, 2, 6. Compare the bootstrap's standard error with $\frac s{\sqrt n}$. Which factor lies between them, and when does it matter?
+\end{problem}
+\begin{problem}
+Before a test you describe the share of faulty parts by $\mathrm{Beta}(1,19)$. Then 3 of 50 parts are faulty. Find the posterior and its mean. Which weight has the prior? What would the flat prior give?
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A 95\% credible interval holds the true value in 95\% of all studies.\item More resamples ($B$) make a bootstrap interval shorter.\item If a permutation test gives $p=0.20$, the groups don't differ.\item A flat prior on $\lambda$ is also flat on $\ln\lambda$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Let the states 1, 2, 3 have probabilities proportional to 1, 2, 4. From each state one of the other two is proposed with probability $\frac12$. Write down the transition matrix of the Metropolis chain and check that $\frac17(1,2,4)$ is stationary.
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+(Computer.) A page loads in 1.2, 1.4, 1.5, 1.9, 2.1, 2.4, 3.0, 9.5 seconds with the old program and in 0.9, 1.0, 1.1, 1.3, 1.6, 1.7, 2.0, 2.2 with the new one. Compare Welch's test, the rank-sum test (exact or normal) and \cmd{permtest} with the difference of the averages. Explain the differences. Which one would you have chosen beforehand?
+\end{problem}
+\begin{problem}
+You measure a random sample of parts, and want to say: ``at least 99\% of all parts are below the largest value that I saw.'' \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How many parts make this true with 95\% certainty, for any continuous law?\item You want both: at least 95\% of all parts lie between the smallest and the largest of the sample. Show that this fails with probability $n\,0.95^{n-1}-(n-1)\,0.95^n$, and find $n$ for 95\% certainty.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Ten trips of 12, 45, 8, 120, 30, 65, 15, 210, 22 and 50~km took 1.1, 3.0, 0.8, 6.9, 2.1, 3.9, 1.2, 11.6, 1.7 and 3.2 liters. Estimate the use per 100~km by the ratio of the totals. Find its standard error with \cmd{boot}. Why must you draw trips, and not kilometers and liters separately? Why is the average of the ten single ratios so much larger?
+\end{problem}
+\begin{problem}
+Eight people solve a task before and after a course. They gain 0.4, 1.1, $-0.2$, 0.9, 1.6, 0.7, $-0.3$, 2.5 points. Find the two-sided p-values of the sign test and of the signed-rank test (count the sign patterns with $W\ge33$), and compare with the $t$ test. What does each of them assume?
+\end{problem}
+\begin{problem}
+A machine succeeded in 7 of 10 trials (flat prior). A customer orders 5 pieces and accepts at most one failure. How likely is this \begin{mbrow}[itemjoin=\hspace{0.6em}]\item with the beta-binomial law,\item if you calculate with $\theta=0.7$ as if it were known?\item Why is the honest answer less optimistic here, although it is more optimistic about five of five?\end{mbrow}
+\end{problem}
+\begin{problem}
+A new drug helps 9 of 30 patients. In an older study of a similar drug it was 40 of 200. Find the posterior mean and, with a computer, the 95\% interval \begin{mbrow}[itemjoin=\hspace{0.6em}]\item with a flat prior,\item if the older patients count fully,\item if each older patient counts as a tenth.\item How would you present these three results?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A new bakery sold 11 and 14 cakes on its first two Mondays. Treat the numbers as Poisson. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the posterior of $\lambda$ for the weak prior gamma$(1,0.1)$, its mean and its standard deviation.\item Find the law of next Monday's number by adding over a grid of $\lambda$. How many cakes are enough with a probability of 95\%?\item Compare with a forecast that takes $\lambda=12.5$ as known.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) You believe about the log odds $\eta=\ln\frac\theta{1-\theta}$ that they are $N(0,1)$. There is no conjugate formula. Find the posterior mean of $\theta$ and the 95\% interval after 7 successes in 10, with \cmd{gridpost} on a grid for $\eta$ and with a Metropolis chain. Explain why the result lies between two rows of the table in Section~4.7.
+\end{problem}
+\begin{problem}
+(Computer.) In twelve months a machine had 0, 0, 7, 1, 0, 6, 2, 0, 0, 5, 0, 3 faults. Fit a Poisson law with the prior gamma$(1,0.1)$. Then draw 10{,}000 copies of the data (first $\lambda$, then 12 counts). How often is the variance of a copy as large as the real one? How often are there 6 or more months without a fault? What do you conclude about the model?
+\end{problem}
+\begin{problem}
+You use rejection sampling with a flat prior for 7 successes in 10. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that a proposal is kept with probability $\frac{\int_0^1L}{L_{\max}}$, and find it. (A beta integral.)\item What is it for 700 of 1{,}000? Use that the likelihood is nearly a normal curve with the standard deviation $\sqrt{0.7\cdot0.3/1000}$.\item Compare with the Metropolis chain.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Find the error in each sentence. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item ``We had only 6 patients, but with 10{,}000 bootstrap samples we got plenty of data.''\item ``$p=0.03$, so the null hypothesis is true with probability 3\%.''\item ``I tried three priors and report the one with the clearest result.''\item ``The 60 values are one measurement a second for a minute. The permutation test needs no assumptions, so I compare the first 30 with the last 30.''\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Take 10 values from $N(0,3^2)$ and 40 from $N(0,1)$. How often does a permutation test with the difference of the averages give $p\le0.05$? (Use 1{,}000 data sets with 499 relabelings each.) Then use Welch's $t$ as the statistic. Explain both results. Which null hypothesis does the first test reject correctly?
+\end{problem}
+\begin{problem}
+(Bayes' table.)\index{Bayes, T.} Throw $n+1$ balls at random on a line from 0 to 1. The first one marks $\theta$. You learn only that $k$ of the other $n$ lie to its left. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which law does $\theta$ have now, by Theorem~\ref{thm:m11-4conj}?\item Find it again without Bayes' theorem, from Theorem~\ref{thm:m11-4order}.\item Conclude without an integral that $k$ takes each of the values $0,\dots,n$ with the same probability before you look, and that $\int_0^1\theta^k(1-\theta)^{n-k}\,d\theta=\frac{k!\,(n-k)!}{(n+1)!}$.\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(The exact law of the signed ranks.)\index{signed-rank test!exact law} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $2^n\,\mathrm P(W=w)$ is the coefficient of $z^w$ in $(1+z)(1+z^2)\cdots(1+z^n)$.\item Why is the law symmetric about $\frac{n(n+1)}4$?\item (Computer.) Multiply out for $n=10$ with \cmd{conv}. For which $w$ is $\mathrm P(W\le w)$ still at most 2.5\%?\item Find $\mathrm P(W\le8)$ also with the bell and the correction by $\frac12$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(When $p=0.01$ speaks for the null.)\index{Bayes factor}\index{Lindley's paradox} The average $\bar X$ of $n$ values has the law $N(\mu,\frac{\sigma^2}n)$ with known $\sigma$. The \term{Bayes factor} $B$ is the density of $\bar X$ at the observed $\bar x$ under $H_0:\mu=0$ divided by the density there if $\mu$ has the prior $N(0,\tau^2)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item With $z=\frac{\bar x\sqrt n}\sigma$ and $r=\frac{n\tau^2}{\sigma^2}$, show that $B=\sqrt{1+r}\;e^{-\frac{z^2}2\cdot\frac r{1+r}}$.\item Let $\tau=\sigma$ and $z=2.576$, so $p=0.01$. Find $B$ for $n=100$, 10{,}000 and $10^6$. What does it mean?\item Show that for $z>1$ no $\tau$ gives a smaller $B$ than $z\,e^{(1-z^2)/2}$. How strong is $p=0.01$ at best?\item Explain in words how both numbers can be right.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Stop at the fifth failure.)\index{exponential law!order statistics} $n$ lamps have independent exponential lives with the mean $\theta$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the gaps $X_{(1)}$, $X_{(2)}-X_{(1)}$, \dots\ are independent, and that the $i$th is exponential with the mean $\frac\theta{n+1-i}$.\item You stop at the $r$th failure. Let $T=X_{(1)}+\dots+X_{(r)}+(n-r)\,X_{(r)}$ be the total time that all lamps were on. Show that $T$ is a sum of $r$ independent exponential variables with mean $\theta$, so that $\frac Tr$ is unbiased and $\frac{2T}\theta$ is chi-square with $2r$ degrees of freedom.\item 20 lamps are switched on. The first five fail after 62, 120, 210, 250 and 340 hours. Estimate $\theta$, with a 95\% interval.\item What did stopping early save, and what does the calculation rest on?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Where the bootstrap breaks.)\index{bootstrap!for a maximum} Let $M$ be the largest of $n$ uniform values on $(0,\theta)$ and $M^*$ the largest of a resample. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\frac{n(\theta-M)}\theta$ tends to an exponential law with mean 1.\item Show that $\mathrm P(M^*=M\mid\text{data})\to1-\frac1e$. Why can the law of $\frac{n(M-M^*)}M$ then never tend to the law in (a)?\item Resamples of a smaller size $m$, with $m\to\infty$ and $\frac mn\to0$, avoid this. What becomes of the probability in (b)?\item Find an exact 95\% interval for $\theta$ from the law of $\frac M\theta$, without any resampling.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The price of the median.)\index{median!efficiency} The law has a density $f$ that is continuous and positive at its median $m$, and $n$ is odd. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Express $\mathrm P\bigl(\text{sample median}\le m+\frac t{\sqrt n}\bigr)$ by a binomial number.\item Use the bell to show that it tends to $\Phi\bigl(2f(m)\,t\bigr)$. So for large $n$ the median is nearly $N\bigl(m,\frac1{4nf(m)^2}\bigr)$. (The success probability depends on $n$ here. Take as given that the central limit theorem still holds.)\item For normal data, how many more values does the median need than the average for the same error?\item Do the same for the density $\frac12e^{-|x|}$, and for the Cauchy law.\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup

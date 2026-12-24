@@ -1,0 +1,85 @@
+\chapter*{Project: An Analysis Someone Can Rerun}
+\addcontentsline{toc}{chapter}{Project: An Analysis Someone Can Rerun}
+\markboth{Project: an analysis someone can rerun}{}
+
+\begingroup\renewcommand{\Needspace}[1]{\par\penalty-50}\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}
+
+\textbf{What you will make.} A folder with one public data file, a plan and one script. Whoever types \cmd{analysis} in it gets your report again: every number and every figure. The question is whether summer nights in Cooperstown, a small town in the state of New York, were warmer in 1991 to 2020 than in 1961 to 1990. The first answer comes quickly and looks very certain. Then you'll ask what else changed between the two periods, and find something in the file that most people overlook.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[mapbox/.append style={minimum height=15mm,font=\footnotesize,inner sep=1.4mm}]
+\node[mapbox,text width=29mm](a)at(0,1){\cmd{summernights.csv}\\10{,}783 rows, never edited};
+\node[mapbox,text width=29mm](b)at(0,-1){\cmd{plan.txt}\\written first, with every later change};
+\node[mapbox,text width=33mm,fill=mbtint](c)at(5.1,0){\cmd{analysis.m}\\cleans by the rules, calculates, writes};
+\node[mapbox,text width=31mm](d)at(10.3,1){\cmd{report.txt}\\all numbers};
+\node[mapbox,text width=31mm](e)at(10.3,-1){\cmd{summers.png}, \cmd{neighbors.png}};
+\draw[maparrow](a.east)--(c);\draw[maparrow,densely dashed](b.east)--(c);\draw[maparrow](c)--(d.west);\draw[maparrow](c)--(e.west);
+\end{tikzpicture}
+\caption*{You may delete everything on the right at any time. One command makes it again.}
+\end{figure}
+
+\textbf{Tools.} MATLAB or Octave, new: \cmd{textscan}, \cmd{strcmp}, \cmd{cellfun}. From the labs: \cmd{twogroup}, \cmd{permtest}, \cmd{tprob}, \cmd{tquant}. \textbf{Chapters used.} 1 (what a sample stands for, dependent values), 2 (intervals), 3 (Welch, pairs, what else changed) and 4 (permutation test). \textbf{Time.} About six hours: half for Step 1, one and a half for each of Steps 2 and 4, one hour each for Steps 3 and 5, half for Step 6.
+
+\section*{Step 1: a plan before the data}
+
+Make a new folder. Write \cmd{plan.txt}, at most a page, \emph{before} you open the data file. It answers these questions.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item What exactly do you compare? Which number stands for one summer, and why not one number for each night?
+\item Which values will you leave out? When do so many days of a summer fail that you leave out the summer?
+\item Which estimate, interval and check will you calculate? How large must the difference be to matter?
+\item What could make the two periods differ \emph{without} a warmer climate? Write down three things.
+\end{enumerate}
+At the end put the heading ``Departures from the plan''. You may change the analysis later, but each change goes there with its reason. A reader then knows which results were planned and which came from looking.
+
+\section*{Step 2: read and clean}
+
+Copy \cmd{summernights.csv} and \cmd{SOURCE.txt} from our folder \cmd{project}. The file has the daily minimum temperatures (TMIN) of June to August, 1961 to 2020, for \emph{two} stations. They are rows of two files of NOAA, the U.S. agency for weather and climate, selected but not changed:
+\begin{code}
+ID,DATE,ELEMENT,DATA_VALUE,M_FLAG,Q_FLAG,S_FLAG,OBS_TIME
+USC00301752,19610601,TMIN,89,,,0,1800
+\end{code}
+So on June 1, 1961 the minimum was $8.9\dg$C (the file has tenths of a degree), read at 18:00. If \cmd{Q\_FLAG} isn't empty, the value failed a quality check. Never correct this file by hand. All cleaning belongs into the program, where others can see it.
+
+Write \cmd{readsummers(file, station)}, which returns the years, the 60 averages (\cmd{NaN} for a summer that you leave out), and what it threw away. This line reads the file, with \cmd{fid = fopen(file)} before it and \cmd{fclose(fid)} after it:
+\begin{code}
+C = textscan(fid, '%s %f %s %f %s %s %s %f', 'Delimiter', ',', 'HeaderLines', 1);
+\end{code}
+\cmd{C\{2\}} is then the column of the dates as numbers. \cmd{strcmp(C\{1\}, station)} marks the rows of one station, and \cmd{cellfun('isempty', C\{6\})} those without a flag. Check one summer by hand. How many days are flagged at Cooperstown (\cmd{USC00301752}), and which summers do your rules leave out?
+
+\section*{Step 3: the planned analysis}
+
+Start the script \cmd{analysis.m}. Calculate the difference of the two averages with its interval, and the permutation p-value. (Take the \cmd{NaN} out first: \cmd{v(\~{}isnan(v))}.) Then answer in the report:
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item What do these tests take for granted about the summers? Which of your assumptions is the weakest?
+\item Someone puts all 5{,}393 good nights into \cmd{twogroup} and gets an interval of $\pm0.22$ degrees. Within a summer, the deviations of neighboring nights from its average have a correlation of about 0.5. Explain why this interval is far too narrow.
+\end{enumerate}
+
+\section*{Step 4: what else changed?}
+
+A small p-value says that chance alone hardly makes this difference. It doesn't say what did. Now look for the reason, in two ways.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item The column \cmd{OBS\_TIME} tells when the observer read the instrument. Print its median for each summer.
+\item The second station, \cmd{USC00304174}, stands in Ithaca, 128~km to the west. Warm summers are warm in both towns, so take \emph{pairs}: plot the difference between Cooperstown and Ithaca, year by year. What do you see, and when does it happen?
+\item Do your planned comparison again without the years that you now distrust, and also for Ithaca. Which statement about warmer nights do all these results support? How large is the change, and how sure are you of its size?
+\end{enumerate}
+These analyses were not in the plan, so list them as departures. Weather services search for such jumps in the same way, by comparing each station with its neighbors.
+
+\section*{Step 5: one command}
+
+Let the script write everything. \cmd{fprintf(fid, ...)} writes the numbers into \cmd{report.txt}, and a figure is saved with \cmd{print('summers.png', '-dpng', '-r150')}. No number in your report may be typed by hand. Set \cmd{rng(1)} at the top, and use no path of your own computer.
+
+\textbf{Done when} you copy the folder without \cmd{report.txt} and the pictures to a second computer, or at least to a new folder, start a fresh MATLAB or Octave there, type \cmd{analysis}, and get every number to three digits and both figures. The permutation p-value may differ a little, since the two programs have different random numbers. By how much?
+
+\section*{Step 6: the report}
+
+One page, for a reader who knows no statistics: the question and the answer in the first two sentences, with an interval in degrees. Then the data and what you left out, the planned result, the departures with their reasons, what the reader can't conclude from two stations, and the source of the data.
+
+\section*{Going further}
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Your own station.} \cmd{SOURCE.txt} says where NOAA keeps one file for each station, and where the list of stations is. Write the plan, choose a station and a neighbor by their \emph{distance and complete records}, and only then look at temperatures.
+\item \textbf{Several choices.} Repeat the analysis with 70 or 90 days in place of 80, with flagged values kept, and with medians in place of averages. Put the results into one table. Does any choice change the answer?
+\end{itemize}
+
+Our files are in the folder \cmd{project}. Look at them when your own report stands.
+\endgroup
