@@ -1,0 +1,113 @@
+\chapter*{Project: A Crane on the Desk}
+\addcontentsline{toc}{chapter}{Project: A Crane on the Desk}
+\markboth{Project: a crane on the desk}{}
+
+\begingroup\renewcommand{\Needspace}[1]{\par\penalty-50}\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}
+
+\textbf{What you will make.} A crane of two wooden strips and some string, 50~cm high, that lifts bottles of water. Before you hang anything on it, your program says how hard every cable will pull, which cable goes slack first when the boom swings, and at which load the crane tips. Then you test all of this with a luggage scale. If you have no wood and no scale, measure our made-up crane \cmd{simcrane}. It has hidden faults, as a real one does. We tested every step with \cmd{simcrane}, but we did not build the wooden crane. So take the building instructions as a plan, and expect to change details.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[x={(1.02mm,-0.14mm)},y={(0.52mm,0.46mm)},z={(0mm,1.10mm)}]
+\coordinate(O)at(0,0,0);\coordinate(T)at(0,0,50);\coordinate(E)at(30,0,33.54);\coordinate(P)at(-20,-16,0);\coordinate(Q)at(-20,16,0);
+\draw[fill=black!5,line width=0.7pt](-25,-20,0)--(15,-20,0)--(15,20,0)--(-25,20,0)--cycle;
+\draw[helper](P)--(O)--(Q);
+\draw[mbblue,line width=1.1pt](T)--(Q)(T)--(P)(T)--(E);
+\draw[body]($(T)!0.18!(E)+(0,0,-0.9)$)--($(T)!0.42!(E)+(0,0,-0.9)$)--($(T)!0.42!(E)+(0,0,0.9)$)--($(T)!0.18!(E)+(0,0,0.9)$)--cycle;
+\draw[black!55,line width=2.6pt](O)--(T)(O)--(E);
+\draw[line width=0.6pt](E)--++(0,0,-9)coordinate(H);\draw[body](H)++(-3,0,0)--++(6,0,0)--++(0,0,-12)--++(-6,0,0)--cycle;\node at($(H)+(0,0,-6)$){$m$};
+\foreach\p in{O,T,E,P,Q}\draw[fill=white,line width=0.7pt](\p)circle(0.75mm);
+\node[anchor=south]at(T){top $T$};\node[anchor=west,xshift=1mm]at(E){tip $E$};\node[anchor=north,inner sep=4pt]at(O){foot $O$};
+\node[anchor=west]at(0.6,0,33){mast};\node[anchor=east]at(20,0,25){boom};
+\node[mbblue,anchor=south west,inner sep=2pt]at(10,0,45.5){cable 1 with the scale};\node[mbblue,anchor=east]at(-12.4,-10,20){stay 3};\node[mbblue,anchor=west,fill=white,inner sep=0.8pt]at(-11.2,8.2,15){stay 2};
+\end{scope}
+\begin{scope}[xshift=88mm,yshift=18mm,scale=0.1]
+\draw[fill=black!5,line width=0.7pt](-25,-20)rectangle(15,20);
+\draw[helper](-23,-18)rectangle(13,18);\foreach\x in{-23,13}\foreach\y in{-18,18}\fill[black!65](\x,\y)circle(1);
+\draw[mbblue,line width=1.1pt](0,0)--(-20,16)(0,0)--(-20,-16);
+\draw[black!55,line width=2.6pt](0,0)--(27.19,12.68);
+\coordinate(O)at(0,0);\coordinate(X)at(20,0);\coordinate(Y)at(18.13,8.45);\pic[ang,angle radius=10mm,"$\psi$",angle eccentricity=2.0]{angle=X--O--Y};
+\draw[axisline](0,0)--(31,0)node[anchor=north]{$x$};\draw[axisline](0,0)--(0,28)node[anchor=west]{$y$};
+\foreach\p in{(0,0),(-20,16),(-20,-16),(27.19,12.68)}\draw[fill=white,line width=0.7pt]\p circle(0.8);
+\node[mbblue,anchor=south west]at(-12,8.5){2};\node[mbblue,anchor=north west]at(-12,-8.5){3};
+\node[anchor=south west,font=\scriptsize]at(27.5,12.5){tip};\node[anchor=north,font=\scriptsize]at(13,-20.5){feet at the corners};
+\end{scope}
+\end{tikzpicture}
+\caption*{The crane, and its base from above with the boom swung by $\psi$. The dots are the feet.}
+\end{figure}
+
+\textbf{Tools.} MATLAB or Octave with \cmd{truss} from Chapter~2. For the real crane the parts below. \textbf{Chapters used.} 1 (resultant, tipping), 2 (trusses, slack cables). \textbf{Time.} About six hours: two for Steps 1 and 2, one or two for building, one for Steps 3 and 4, one for Steps 5 and 6.
+
+\textbf{The plan} (in cm). The foot $O$ is the origin, on top of the board. The board reaches from $x=-25$ to 15 and from $y=-20$ to 20. Its four feet are at $x=-23$ and 13, $y=\pm18$. The mast is 50 long and the boom 45. The stays run from $T$ to $(-20,16,0)$ and $(-20,-16,0)$. The boom hangs on cable~1, with its tip at the distance $a$ from the mast, the \emph{reach}. Board 1.20~kg, mast 0.050~kg, boom 0.045~kg, luggage scale 0.090~kg. If your parts differ, measure them and use your own numbers everywhere.
+
+\section*{Step 1: the program}
+
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt,series=desk]
+\item Find the height of the tip and the length of cable~1 for the reach $a$.
+\item Write \cmd{[N, note] = crane(a, psi, m)}. It builds the five joints (in the order $O$, $T$, $E$, lower end of stay~2, of stay~3) and the five bars, calls \cmd{truss}, and returns the forces of mast, boom, cable~1 and the stays 2 and 3 in newtons. The joints at $O$ and at the lower ends of the stays are held in all three directions. Give the tip one more reaction, sideways, with the direction $(-\sin\psi,\cos\psi,0)$. That is your finger, or the friction that keeps the boom from swinging.
+\item If a cable has $N<0$, \cmd{crane} must take it out and solve again. What does \cmd{truss} answer then?
+\end{enumerate}
+
+\section*{Step 2: predictions}
+
+Write these down with the date, before any test.
+\begin{enumerate}[resume*=desk]
+\item By hand, for $\psi=0$: show that cable~1 pulls with $\frac{L_1}hmg$, where $L_1$ is its length and $h$ the height of the mast, and find the force in the stays. Check your program with it for $a=30$ and 1~kg.
+\item All five forces for these cases, as $N/g$ in kg, because that is what the scale shows:
+\begin{center}\small\begin{tabular}{@{}lccccc@{}}\toprule
+$a$ (cm)&30&30&20&38&30\\$\psi$&0&0&0&0&$25\dg$\\$m$ (kg)&1.0&2.0&1.5&1.0&1.5\\\bottomrule
+\end{tabular}\end{center}
+\item The boom swings slowly toward $+y$. Which cable goes slack first, and at which $\psi$? Explain it with the view from above: which directions of pull can two stays balance? Does the load matter? What happens at a larger angle?
+\item The resultant of all weights must meet the table between the feet (Section~1.4). At which load does the crane tip over its front feet, for $\psi=0$ and $a=20$, 30 and 40~cm? How much does a bottle of 1.0~kg at $(-20,0)$ help? Why do you need no cable force for this? (The scale hangs at about $x=\frac a4$.)
+\end{enumerate}
+
+\section*{Step 3: build it, and test the scale}
+
+\textbf{Parts.} A board of $40\times40$~cm, two strips of $1\times2$~cm, thin string that hardly stretches (builder's line or braided fishing line), four bottle caps as feet, small screw eyes, water bottles (1.0~L of water has 1.0~kg), and a luggage scale that shows 10~g. Put a nail into the lower end of the mast and let its head stand in a small hole in the board, so that the mast can lean in every direction. Tie the boom to the mast just above the foot, with a loop that lets it turn. The scale hangs in place of a piece of the cable that you measure, near the mast top. Shorten the string until the reach is right again \emph{with the load on}.
+
+\textbf{Be careful.} Never hang more than 2~kg on the crane. Let the bottle hang just above the table, with a towel under it, and keep fingers and feet away from below. Hold the mast with one hand in Step~5, because it will fall there.
+
+\textbf{Without parts} write \cmd{[r, state] = simcrane(a, psi, m, cable, ballast)}. You get the reading in kg and a word on what you see. \cmd{cable} says where the scale hangs.
+\begin{enumerate}[resume*=desk]
+\item Every scale has errors. Hang 0, 0.5, 1, 1.5 and 2~kg on it (or call \cmd{simcrane('scale', m)}). Fit a line with \cmd{polyfit}, and from now on turn every reading back into a true value with it.
+\end{enumerate}
+
+\section*{Step 4: five loads}
+
+\begin{enumerate}[resume*=desk]
+\item Put the ballast of 1.0~kg at $(-20,0)$. Measure cable~1 for the five cases of (e), then stay~3. Correct the readings, and give the difference from your prediction in percent.
+\item Are the differences scattered around 0, or do they have a sign? What does this tell you?
+\end{enumerate}
+
+\section*{Step 5: slack, and over}
+
+\begin{enumerate}[resume*=desk]
+\item With 0.5~kg at $a=30$ and the ballast on, swing the boom slowly from $30\dg$ on, and stop when a stay hangs loose. Compare with (f). Try the other side too.
+\item Take the ballast off and set $\psi=0$, $a=30$. Raise the load in small steps, for example by pouring water into a bottle that already hangs there, until the rear feet lift. (With \cmd{simcrane} use a loop.) Compare with (g).
+\end{enumerate}
+
+\textbf{Done when} all corrected cable forces of Step~4 are within 10\% of your matrix solution, and you had written down the right slack cable, its angle within $3\dg$ and the tipping load within 10\% before the tests.
+
+\section*{Step 6: a report of one or two pages}
+
+Show your crane, the table of predictions and measurements, and answers to these questions.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item The mast is pushed with almost twice the load. Where does the rest come from? What would you change to make this force smaller?
+\item How would a third stay in front change the slack angle, and why does a real crane of this kind often have stays all around?
+\item Real mobile cranes carry a table on the door: largest load for each reach. Make one for your crane, with and without ballast, so that it never carries more than two thirds of the tipping load.
+\item Which of your numbers would you trust least, and how would you improve it?
+\end{enumerate}
+
+\section*{Going further: close the gap}
+
+Two things are missing in the model, the weight of the parts and the stretch of the string.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Weight.} Half the boom and about 0.02~kg of the scale act at the tip. Add them to $m$.
+\item \textbf{Stretch.} A string with the force $N$ gets longer by the factor $1+\frac N{EA}$, and $EA$ is a number for your string. Hang 2~kg on 1~m of it and measure (or call \cmd{simcrane('string', 2)}). Longer cables move the joints. The function \cmd{place} finds them from the lengths of the three cables. So calculate the forces, then the new lengths, the new joints, and again the forces, until nothing changes.
+\end{itemize}
+\noindent\begin{minipage}{\textwidth}\labcode{project/place.m}\end{minipage}
+
+Let \cmd{crane} take the joints as a fourth input. Compare four models with the measurement for 1 and 2~kg at $a=30$: the plan, with weight, with stretch, with both. Which one closes more of the gap, and why does the answer depend on the load? What is still missing?
+
+If you like CAD, draw the board, both strips and a drilling template in FreeCAD before you saw. (We haven't tested this part either.) Our files are in the folder \cmd{project}. Look at them when yours work.
+\endgroup

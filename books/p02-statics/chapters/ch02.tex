@@ -1,0 +1,402 @@
+\chapter{Trusses, Frames and Machines}
+
+\begin{opening}
+A crane made of thin bars lifts six tons, and a bolt cutter turns the pull of two hands into two tons at its blades. How large are the forces inside?
+\end{opening}
+
+\bigpicture
+
+A light bar with a pin at each end is only pulled or pushed along its length (Section~1.6). At each joint of a crane these forces must balance, so you can go from joint to joint until you know them all. In the jib of Figure~\ref{fig:p22jib} a load of 60~kN makes 240~kN in the lower bar at the wall. The upper and the lower bars are only 1.5~m apart, and they must balance the moment of a load that hangs 6~m out.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=1.22]
+\tikzset{ten/.style={mbblue,line width=1.8pt},com/.style={black!55,line width=1.8pt}}
+\foreach\i in{0,...,3}\coordinate(L\i)at(2*\i,0);\foreach\i in{0,1,2}\coordinate(U\i)at(2*\i,1.5);
+\fill[pattern=north east lines,pattern color=mbgrey](-0.3,-0.4)rectangle(-0.12,1.9);\draw[line width=0.8pt](-0.12,-0.4)--(-0.12,1.9);
+\foreach\a/\b in{L0/L1,L1/L2,L2/L3,L1/U1,L2/U2}\draw[com](\a)--(\b);
+\foreach\a/\b in{U0/U1,U1/U2,U0/L1,U1/L2,U2/L3}\draw[ten](\a)--(\b);
+\foreach\p in{L0,L1,L2,L3,U0,U1,U2}\draw[fill=white,line width=0.7pt](\p)circle(0.065);
+\draw[line width=0.8pt](L0)--(-0.12,0)(U0)--(-0.12,1.5);
+\draw[force](L3)--++(0,-0.9)node[anchor=west,yshift=1mm]{60};
+\foreach\x/\n in{1/240,3/160,5/80}\node[anchor=north]at(\x,-0.03){\n};\foreach\x/\n in{1/160,3/80}\node[anchor=south,mbblue]at(\x,1.52){\n};
+\foreach\x in{1,3,5}\node[mbblue,anchor=south west,inner sep=1pt]at(\x+0.05,0.78){100};
+\foreach\x in{2,4}\node[anchor=west,inner sep=2pt]at(\x+0.02,0.45){60};
+\node[anchor=south east,inner sep=2pt]at(L0){};\node[anchor=north]at(L1){$L_1$};\node[anchor=north]at(L2){$L_2$};\node[anchor=south west,inner sep=2pt]at(L3){$L_3$};\node[anchor=south]at(U1){$U_1$};\node[anchor=south]at(U2){$U_2$};\node[anchor=south west,inner sep=2pt]at(U0){$U_0$};\node[anchor=north west,inner sep=2pt]at(L0){$L_0$};
+\draw[dim](0,-0.62)--(2,-0.62)node[midway,anchor=north]{2 m};\draw[dim](6.75,0)--(6.75,1.5)node[midway,anchor=west]{1.5 m};
+\end{tikzpicture}
+\caption{The jib of a crane, forces in kN. Blue bars are pulled, gray ones are pushed.}\label{fig:p22jib}
+\end{figure}
+
+The parts of a bolt cutter bend. There you take the machine apart at its pins and balance every part. In both cases the forces solve one linear system. Its rank tells you whether the thing is stiff, and near a determinant of 0 a small force can balance a huge one.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Why triangles}
+
+\keyidea{Three bars joined by pins make a stiff triangle. In a truss built from triangles every bar is only pulled or pushed.}
+
+Push at a corner of a square of four pinned bars, and it folds. A triangle can't, because three lengths fix its shape.
+
+\begin{definition}{Truss}\label{def:p22truss}\index{truss!definition}
+A \term{truss} consists of straight light bars that are joined only at their ends, by pins without friction. All loads and supports act at the joints. The \term{bar force} $N$ is positive in \emph{tension} (the bar is pulled and pulls on its joints) and negative in \emph{compression}.
+\end{definition}
+
+Each bar is a two-force body, so one number $N$ is enough. Real trusses come close to this. Their joints are welded or bolted and add some bending (Volume~P50, Chapter~3), and half the weight of a bar is given to each of its joints.\vspace{1mm}
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+How many bars make a plane truss stiff? Start with a triangle, and fasten each new joint with two new bars. So $j$ joints have $m=2j-3$ bars. The equations agree: each joint gives two of them, and the unknowns are $m$ bar forces and 3 reactions, so $m+3=2j$. (Section~2.4 shows why the count alone isn't enough.)
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\begin{scope}[line width=1.3pt,mbblue]
+\draw(0,0)--(1.1,0)--(0.55,0.95)--cycle;\draw(0.55,0.95)--(1.65,0.95)--(1.1,0);
+\end{scope}
+\foreach\p in{(0,0),(1.1,0),(0.55,0.95),(1.65,0.95)}\draw[fill=white,line width=0.7pt]\p circle(0.06);\node at(0.8,-0.4){stiff, $m=5$, $j=4$};
+\begin{scope}[xshift=3.1cm]
+\draw[helper](0,0)--(0,1)--(1,1)--(1,0);\draw[line width=1.3pt,mbblue](0,0)--(1,0)--(1.5,0.866)--(0.5,0.866)--cycle;
+\foreach\p in{(0,0),(1,0),(1.5,0.866),(0.5,0.866)}\draw[fill=white,line width=0.7pt]\p circle(0.06);\node at(0.6,-0.4){folds, $m=4$};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}\vspace{1mm}
+
+An equilateral triangle stands on two supports and carries $P$ at the top. Each side leans $30\dg$ from the vertical, so $2S\cos30\dg=P$ and each side is pushed with $S=0.577\,P$. The supports push up with $\frac P2$. The base keeps the feet together with the tension $S\sin30\dg=0.289\,P$.
+
+\quickq{A plane truss with 12 joints stands on a pin and a roller. How many bars does it need? One bar is missing. What can happen?}
+
+\section{Joint by joint}
+
+\keyidea{Every joint is at rest, so the bar forces and the load on it add up to zero. Start where only two bars are unknown. Some bars carry nothing, and you can see which.}
+
+\begin{method}{Method of joints}\label{met:p22joints}\index{method of joints}
+Find the reactions from the whole truss, if you need them. Then take a joint with at most two unknown bars, draw every unknown force as a pull \emph{away} from the joint, and solve $\sum F_x=0$ and $\sum F_y=0$. A negative result means compression. Go on to the next joint. The last one checks the result.
+\end{method}
+
+In the jib the diagonals drop 1.5~m over 2~m, so they are 2.5~m long, with sine 0.6 and cosine 0.8. Start at $L_3$. Up: $0.6\,N_{23}-60=0$, so the diagonal has $N_{23}=100$~kN. Sideways: $-0.8\cdot100-N=0$, so the last lower bar has $-80$~kN. At $U_2$ the diagonal pulls down with 60~kN and forward with 80~kN. So the post $U_2L_2$ has $-60$ and the bar $U_1U_2$ has $+80$~kN. At $L_2$ the same pattern starts again. The diagonals and posts repeat, and the chords (the upper and the lower row) grow by 80~kN in each field.
+
+\begin{property}{Bars without force}\label{prop:p22zero}\index{zero-force member}
+At a joint without a load or a support: (a) if only two bars meet there, not on one line, both have $N=0$. (b)~If three bars meet and two of them are on one line, the third has $N=0$.
+\end{property}
+
+\textbf{Why.} Look across the line of one of the bars, in (b) of the two that share a line. Only one force has a part in this direction, so it must be 0. In (a) the other one is then 0 as well.
+
+Use these rules before you calculate, and go through the joints again after each bar you find, because it no longer counts at its other end. These bars aren't useless. They carry something as soon as the load moves, and they keep long bars that are pushed from buckling sideways (Volume~P3, Chapter~4).
+
+\quickq{The load of the jib moves from $L_3$ to $L_2$. Which bars now have the force 0? Find the force in $L_1L_2$.}
+
+\section{Cut the truss in two}
+
+\keyidea{To get one bar in the middle, cut the truss through three bars and balance one half. Take moments about the point where two of the cut bars meet.}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+In this \term[method of sections]{method of sections} the half is a rigid body with three unknown forces and three equations. Cut the jib between $L_1$ and $L_2$ and keep the outer part. About $U_1$ two of the forces have no moment:
+\[-60\cdot4-N_{12}\cdot1.5=0,\quad N_{12}=-160\text{ kN}.\]
+About $L_2$: $\ N_U\cdot1.5-60\cdot2=0$, so $N_U=80$~kN. The chords are parallel, so for the diagonal balance the vertical forces: $0.6\,N=60$ and $N=100$~kN.
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+% 1 m = 0.95 cm ; force 1 cm = 110 kN : 160 -> 1.455, 80 -> 0.727, 100 -> 0.909, 60 -> 0.545
+\coordinate(L2)at(4,0);\coordinate(L3)at(6,0);\coordinate(U2)at(4,1.5);\coordinate(U1)at(2,1.5);
+\draw[mbblue,line width=1.4pt](L2)--(L3)--(U2)--cycle;
+\draw[helper](U1)--(3.3,1.5)(U1)--(2.95,0.7875);\draw[line width=1.4pt,mbblue](U2)--(3.35,1.5)(L2)--(3.45,0.4125)(L2)--(3.35,0);
+\draw[force](3.35,1.5)--++(-0.727,0)node[anchor=south]{$N_U$};\draw[force](3.45,0.4125)--++(-0.727,0.545)node[anchor=north east,inner sep=1pt]{$N$};
+\draw[force](1.895,0)--(3.35,0);\node[anchor=north]at(2.6,-0.03){160};
+\draw[force](L3)--++(0,-0.545)node[anchor=west,yshift=1mm]{60};
+\foreach\p in{L2,L3,U2,U1}\draw[fill=white,line width=0.7pt](\p)circle(0.065);
+\node[anchor=south]at(U1){$U_1$};\node[anchor=north]at(L2){$L_2$};\node[anchor=south]at(U2){$U_2$};
+\end{tikzpicture}
+
+{\small The lower bar pushes: its force is drawn as it really acts.}
+\end{minipage}\vspace{1mm}
+
+So a chord force is $\pm\frac Mh$, the moment of the loads beyond the cut divided by the distance $h$ of the chords. A crane or a bridge that is twice as high has half the chord forces. The top and the bottom of a solid beam work in the same way (Volume~P3, Chapter~2).
+
+\quickq{Find the largest chord force in the jib if it gets a fourth field of 2~m, with the same load at the end. How high must it be to come back to 240~kN?}
+
+\section{The truss as a matrix}
+
+\keyidea{All joint equations together are one linear system. Its rank decides whether the truss is stiff, and its null spaces show how it folds and which forces can lock themselves in.}
+
+A bar from joint $a$ to joint $b$ with the unit vector $\vc e$ from $a$ to $b$ pulls on $a$ with $N\vc e$ and on $b$ with $-N\vc e$. So its column has $\vc e$ in the rows of $a$, $-\vc e$ in those of $b$, and 0 everywhere else. A reaction has its direction in the rows of its joint. With $j$ joints in $k$ dimensions ($k=2$ or 3) the matrix $A$ has $kj$ rows and $m+r$ columns, for $m$ bars and $r$ reactions. With all these forces in $\vc f$ and the loads in $\vc p$, again $A\,\vc f+\vc p=\vc0$.
+
+\begin{theorem}{Stiff, or a mechanism, or locked}\label{thm:p22rank}\index{rank!of a truss}\index{mechanism}\index{self-stress}
+(a) The truss carries every load at its joints exactly if $\operatorname{rank}A=kj$. This needs $m+r\ge kj$. (b) The solutions of $A^T\vc v=\vc0$ are the small joint velocities that change the length of no bar and move no support. There are $kj-\operatorname{rank}A$ independent ones. If there is one, the truss is a \term{mechanism}. (c) There are $m+r-\operatorname{rank}A$ independent states of \term{self-stress}, forces that balance without a load.
+\end{theorem}
+\begin{proof}[Proof]
+As for Theorem~1.7. In (b) the product of a bar's column with $\vc v$ is $\vc e\cdot(\vc v_a-\vc v_b)$, and this is minus the rate at which the bar gets longer.
+\end{proof}
+
+\begin{minipage}[c]{104mm}\setlength{\parskip}{0.6em}
+\textbf{A square} on a pin and a roller has $kj=8$ and $4+3=7$ columns, so it folds. One diagonal makes the rank 8. With both diagonals there are 9 columns, and one self-stress. At a corner two sides with the force 1 and a diagonal with $-\sqrt2$ balance. So if you shorten one diagonal with a screw until it pulls with 10~kN, the other one pulls with 10~kN too, and all sides are pushed with 7.1~kN, without any load. 
+\end{minipage}\hfill\begin{minipage}[c]{48mm}\centering
+\begin{tikzpicture}[fig,scale=1.7]
+\draw[mbblue,line width=1.5pt](0,0)--(1,1)(1,0)--(0,1);\draw[black!55,line width=1.5pt](0,0)rectangle(1,1);
+\foreach\p in{(0,0),(1,0),(1,1),(0,1)}\draw[fill=white,line width=0.7pt]\p circle(0.045);
+\node[inner sep=1pt,text=mbblue]at(0.5,0.78){10};\node[anchor=north]at(0.5,-0.02){$-7.1$};\node[anchor=west]at(1.02,0.5){$-7.1$};
+\end{tikzpicture}
+\end{minipage}\vspace{1mm}
+
+\textbf{Cables} can only pull. If one comes out negative, it goes slack. Take it out and solve again. So a crossed pair of cables holds a square against loads from both sides, one cable at a time. With a self-stress that pulls in all cables, none goes slack until the load is large enough. This is why the cables of a mast and the spokes of a wheel are tightened.\index{cable!slack}\index{prestress}
+
+\projectstep{Your crane has two back cables. The program must find the one that goes slack.}
+
+\quickq{A square stands on a pin and a roller. Its two diagonals are cables, not tightened. A wind load of 3~kN pushes its upper left corner to the right. Which diagonal works, and with which force?}
+
+\section{Trusses in space}
+
+\keyidea{In space every joint gives three equations. Start from a tetrahedron and fasten each new joint with three bars that don't lie in one plane.}
+
+The count is $m=3j-6$ if six reactions hold the truss. Go from joint to joint as before, now with up to three unknown bars at each, or use Section~2.4 with $k=3$.\vspace{1mm}
+
+\begin{minipage}[c]{97mm}\setlength{\parskip}{0.6em}
+\textbf{A derrick.}\index{derrick} A mast $OT$ of 5~m stands on a ball joint $O$. Two stays lead from its top $T$ to the ground at $(-2,\pm2,0)$. A boom goes from $O$ to its tip $E=(3,0,3)$, where a cable from $T$ holds it. The load is 10~kN. At $E$, with the unit vectors $\frac1{\sqrt{18}}(-3,0,-3)$ of the boom and $\frac1{\sqrt{13}}(-3,0,2)$ of the cable,
+\[-\tfrac3{\sqrt{18}}N_B-\tfrac3{\sqrt{13}}N_C=0,\quad-\tfrac3{\sqrt{18}}N_B+\tfrac2{\sqrt{13}}N_C=10.\]
+So the cable pulls with $N_C=2\sqrt{13}=7.2$~kN, and the boom is pushed with 8.5~kN. The cable pulls $T$ forward with $3\cdot2=6$~kN. Each stay is $\sqrt{33}$~m long and pulls back with $\frac2{\sqrt{33}}N_S$, so $N_S=\frac32\sqrt{33}=8.6$~kN. Then $z$ at $T$ gives the mast $-19$~kN.
+\end{minipage}\hfill\begin{minipage}[c]{55mm}\centering
+\begin{tikzpicture}[fig,x={(0.76cm,-0.09cm)},y={(0.36cm,0.32cm)},z={(0cm,0.80cm)}]
+\coordinate(O)at(0,0,0);\coordinate(T)at(0,0,5);\coordinate(E)at(3,0,3);\coordinate(P)at(-2,-2,0);\coordinate(Q)at(-2,2,0);
+\fill[black!6](-2.4,-2.4,0)--(3.0,-2.4,0)--(3.0,2.4,0)--(-2.4,2.4,0)--cycle;
+\draw[helper](P)--(O)--(Q);
+\draw[mbblue,line width=1.1pt](T)--(Q)(T)--(P)(T)--(E);
+\draw[black!55,line width=2.2pt](O)--(T)(O)--(E);
+\draw[force](E)--++(0,0,-1.4)node[anchor=west]{10};
+\foreach\p in{O,T,E,P,Q}\draw[fill=white,line width=0.7pt](\p)circle(0.07);
+\node[anchor=south]at(T){$T$};\node[anchor=west]at(E){$E$};\node[anchor=north]at(O){$O$};
+\node[mbblue,anchor=south west,inner sep=1pt]at(1.5,0,4){7.2};\node[anchor=north west,inner sep=2pt]at(1.6,0,1.7){$-8.5$};\node[mbblue,anchor=east]at(-1.15,-1.15,2.4){8.6};\node[anchor=west,inner sep=2pt]at(0,0,2.5){$-19$};
+\end{tikzpicture}
+\end{minipage}\vspace{1mm}
+
+The stays pull the ground up with 7.5~kN each, so they need anchors or a heavy base. Here $kj=15$, but five bars and nine reactions make only 14 columns. One motion is free: the boom can swing around the mast. A vertical load doesn't start this motion, so the forces still balance.
+
+\quickq{A camera of 2.4~kg stands on a tripod. Each leg makes $25\dg$ with the vertical. Find the force in each leg. What keeps the legs from sliding apart?}
+
+\section{Frames: take them apart}
+
+\keyidea{A member with forces at three places bends. So take the structure apart at its pins and balance each member, with opposite forces on the two sides of every pin.}
+
+A structure with such members is a \term{frame}. A pin gives two unknown components.
+
+\begin{method}{Taking a frame apart}\label{met:p22frame}\index{frame!method}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Balance the whole frame. This gives the reactions, or some of them.
+\item Find the members with forces at only two pins. Their force lies along the line of the pins.
+\item Draw every other member alone. If a load acts at a pin, give it to one of the members.
+\item Write three equations for each member. The last member checks the result.
+\end{enumerate}
+\end{method}
+
+\begin{minipage}[c]{76mm}\setlength{\parskip}{0.6em}
+\textbf{A folding stool.}\index{folding stool} Two legs cross at a pin $C$. A strip of cloth joins their upper ends. A person of $W=800$~N sits on it, and the floor is smooth. By symmetry the floor pushes each foot up with $\frac W2$, and the cloth pulls each upper end down with $\frac W2$ and inward with $T$. Take one leg, with the half width $b=22$~cm and the half height $h=20$~cm. About $C$ both vertical forces turn it the same way, so
+\[T\,h=2\cdot\tfrac W2\,b,\qquad T=W\,\frac bh=880\text{ N}.\]
+\end{minipage}\hfill\begin{minipage}[c]{76mm}\centering
+\begin{tikzpicture}[fig,scale=0.85]
+% b = 1.32, h = 1.2 ; force 1 cm = 650 N : 400 -> 0.615, 880 -> 1.354
+\begin{scope}
+\ground{(-1.7,-1.2)}{(1.7,-1.2)}
+\draw[mbblue,line width=2.6pt](-1.32,-1.2)--(1.32,1.2)(1.32,-1.2)--(-1.32,1.2);\draw[line width=1.2pt](-1.32,1.2)to[bend right=9](1.32,1.2);
+\draw[fill=white,line width=0.7pt](0,0)circle(0.09);\node[anchor=west]at(0.1,0){$C$};\draw[force](0,1.95)--(0,1.12);\node[anchor=west]at(0.05,1.75){$W$};
+\end{scope}
+\begin{scope}[xshift=5.0cm]
+\draw[mbblue,line width=2.6pt](-1.32,-1.2)--(1.32,1.2);
+\draw[force](1.32,1.2)--++(-1.354,0)node[anchor=south]{$T$};\draw[force](1.32,1.2)--++(0,-0.615)node[anchor=west]{$\frac W2$};
+\draw[force](-1.32,-1.815)--(-1.32,-1.2);\node[anchor=west]at(-1.27,-1.65){$\frac W2$};
+\draw[force](0,0)--++(1.354,0)node[anchor=north]{$C_x$};\draw[fill=white,line width=0.7pt](0,0)circle(0.09);
+\draw[dim](-1.32,-0.62)++(0,0.0)--(0,-0.62);\node[anchor=north]at(-0.35,-0.65){$b$};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}\vspace{1mm}
+
+At $C$ the other leg pushes this one outward with 880~N and neither up nor down. The lower the stool, the larger the forces, and for $h\to0$ they have no limit.
+
+\begin{mistake}
+``The leg is a bar, so the force in it runs along the leg.'' That holds only for members with forces at two places. This leg has three, so it bends, and a cut through it shows more than a force along it (Chapter~3).
+\end{mistake}
+
+\quickq{A stepladder has two legs with a pin at the top and a cord between them. A person stands on a step of one leg, and the floor is smooth. Which parts are two-force members? Count the unknowns and the equations of the legs.}
+
+\section{Machines}
+
+\keyidea{A machine is a frame that moves. It trades force against distance, and you find its forces like those of a frame, from the hand to the tool.}
+
+The \term{mechanical advantage} is the output force divided by the input force. Without friction the work in equals the work out, so what is gained in force is lost in distance. (For friction see Chapter~4.)
+
+\textbf{A bolt cutter}\index{bolt cutter} is two levers one behind the other. Figure~\ref{fig:p22bolt} shows the upper half, and the lower one is its mirror image. The hand presses with $F=200$~N at $L=600$~mm behind the pin $C$ of the handles, and $a=25$~mm in front of $C$ the handle lifts the rear end $D$ of the jaw. The jaw turns about $E$, with $b=100$~mm behind it and the bolt $c=24$~mm in front of it. So
+\[S\,a=F\,L,\qquad Q\,c=S\,b,\qquad\frac QF=\frac La\cdot\frac bc.\]
+The jaw gets $S=4.8$~kN, and the bolt $Q=20$~kN, the weight of two tons. The pins feel $C=F+S=5.0$~kN and $E=S+Q=24.8$~kN. The advantages multiply, and the largest force acts on the pin next to the blade.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[mbblue,line width=2.6pt](-5.2,0)--(-1.0,0);\draw[mbblue,line width=1pt,fill=white](-3.3,-0.16)--(-3.12,0.16)(-3.12,-0.16)--(-2.94,0.16);
+\draw[force](-5.2,0.75)--(-5.2,0.05);\node[anchor=west]at(-5.15,0.5){$F=0.2$ kN};
+\draw[force](-1.5,-0.95)--(-1.5,-0.05);\node[anchor=east]at(-1.55,-0.82){$C=5.0$};
+\draw[force](-1.0,0.90)--(-1.0,0.05);\node[anchor=west]at(-0.95,0.62){$S=4.8$};
+\foreach\x in{-1.5,-1.0}\draw[fill=white,line width=0.7pt](\x,0)circle(0.08);
+\draw[dim](-5.2,-0.35)--(-1.5,-0.35);\node[fill=white,inner sep=1pt]at(-3.9,-0.35){$L=600$ mm};\draw[dim](-1.5,-0.35)--(-1.0,-0.35);\node[anchor=west]at(-1.0,-0.35){$a=25$};
+\node at(-3.9,-1.15){upper handle};
+\end{scope}
+\begin{scope}[xshift=1.6cm]
+\draw[mbblue,line width=2.6pt,rounded corners=2pt](0,0)--(3.4,0)--(4.15,0);
+\draw[force](0,-0.66)--(0,-0.05);\node[anchor=west]at(0.05,-0.75){$S=4.8$};
+\draw[force](3.3,1.75)--(3.3,0.05);\node[anchor=east]at(3.25,1.3){$E=24.8$};
+\draw[force](4.1,-1.42)--(4.1,-0.05);\node[anchor=west]at(4.15,-0.9){$Q=20$};
+\foreach\x in{0,3.3}\draw[fill=white,line width=0.7pt](\x,0)circle(0.08);
+\draw[dim](0,0.35)--(3.3,0.35)node[midway,anchor=south]{$b=100$};\draw[dim](3.3,0.35)--(4.1,0.35);\node[anchor=west]at(3.95,0.62){$c=24$};
+\node at(2.0,-1.15){upper jaw};
+\end{scope}
+\end{tikzpicture}
+\caption{Half a bolt cutter, taken apart. Forces in kN, not to scale.}\label{fig:p22bolt}
+\end{figure}
+
+\textbf{A hydraulic arm.}\index{hydraulic cylinder} A truck crane holds 8~kN at 3.0~m from the pin $A$ of its level boom (1.0~kN, center at 1.5~m). The cylinder is a two-force member. It meets the boom 1.0~m from $A$ and pushes in the direction $\frac1{1.44}(0.8,1.2)$. About $A$: $\frac{1.2}{1.44}F\cdot1.0=24+1.5$, so $F=30.6$~kN. The pin must pull the boom \emph{down} with $\frac{1.2}{1.44}F-9=16.5$~kN and back with 17~kN.
+
+\quickq{Garden shears have blades that cut 4~cm from the pin, and you press the handles with 60~N each, 20~cm from it. Find the force on a twig and on the pin. What changes if the twig is 2~cm from the pin?}
+
+\section{Toggles and dead points}
+
+\keyidea{When two bars come into one line, the determinant of the machine goes to 0. One force then grows without limit, or a tiny push holds an enormous load.}
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+A \term{scissor jack} is a rhombus of four equal arms at the angle $\theta$ to the ground. A screw pulls the side corners together. At the top two arms with the push $N$ carry the load, at a side corner two arms push against the screw force $S$:
+\[2N\sin\theta=W,\qquad2N\cos\theta-S=0.\]
+The determinant is $-2\sin\theta$, and the solution is
+\[N=\frac W{2\sin\theta},\qquad S=W\cot\theta.\]
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\draw[mbblue,line width=2.2pt](-1.879,0)--(0,0.684)--(1.879,0)--(0,-0.684)--cycle;\draw[line width=1pt](-2.3,0)--(2.2,0);
+\draw[force](0,1.45)--(0,0.78)node[anchor=west,yshift=4mm]{$W$};\ground{(-0.7,-0.78)}{(0.7,-0.78)}
+\foreach\p in{(-1.879,0),(0,0.684),(1.879,0),(0,-0.684)}\draw[fill=white,line width=0.7pt]\p circle(0.08);
+\coordinate(R)at(1.879,0);\coordinate(M)at(0,0);\coordinate(Z)at(0,0.684);\pic[ang,angle radius=9mm,"$\theta$",angle eccentricity=1.25]{angle=Z--R--M};
+\begin{scope}[yshift=-2.75cm]
+% side joint: arms push outward, S pulls in: N = 1.0 each at +-20 deg, S = 2cos20
+\coordinate(J)at(0.5,0);
+\draw[force]($(J)+(160:1.35)$)--($(J)+(160:0.12)$);\draw[force]($(J)+(200:1.35)$)--($(J)+(200:0.12)$);\draw[force](J)++(-0.1,0)--++(-2.31,0)node[anchor=east]{$S$};
+\draw[fill=white,line width=0.7pt](J)circle(0.08);\node[anchor=south]at(-0.35,0.45){$N$};\node[anchor=north]at(-0.35,-0.45){$N$};\node[anchor=west]at(0.65,0){side corner};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}\vspace{1mm}
+
+A load of 10~kN needs 27.5~kN in the screw at $\theta=20\dg$, 10~kN at $45\dg$ and 114~kN at $5\dg$. As $\theta\to0$ the arms come into one line, and no screw can lift the load. That is a \term{dead point}.\index{condition number!of a machine} Near it the condition number of the matrix grows like $\frac1\theta$, and a small error in $\theta$ changes the forces a lot.
+
+\textbf{The other way around} it is useful. Push sideways with $F$ on the knee of two equal arms, each at the small angle $\alpha$ to the line through their ends. The arms press outward with $Q=F/(2\tan\alpha)$, which is $14\,F$ at $\alpha=2\dg$. This \term{toggle} action closes clamps and presses. Many go a little past the line and against a stop. Then the load itself keeps them shut.
+
+In general, write all member equations of a machine as $A\vc f=-\vc p$. By Cramer's rule each force is a determinant divided by $\det A$ (Volume~M5, Chapter~2). So where $\det A\to0$, some force grows without limit for almost every load.
+
+\quickq{Two people pull a rope of 20~m tight between a car and a tree. Then one pushes sideways at the middle of the rope with 400~N, and it moves by 0.50~m. How hard does the rope pull the car?}
+
+\lab{A truss solver}{\cmd{num2str} (a number as text)}
+
+The function in the box builds the matrix of Section~2.4 for any truss and solves it. The script gives it the jib and draws the bars, thick where the force is large. Then it takes a square without a diagonal and prints the motion that is left, one row $(v_x,v_y)$ for each joint.
+
+\labcode{labs/ch02_jib.m}
+\labout{labs/out/ch02_jib.txt}
+
+\begin{keepbox}{Every bar force of a truss}
+\labcode{labs/truss.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Give the square one diagonal, then both. What does the function tell you each time? Compare \cmd{spare} with Section~2.4. (b)~Put in the derrick of Section~2.5. (c)~Solve the stool of Section~2.6 for $h=20$, 10, 5 and 2~cm, and the jack for $\theta=1\dg$ to $80\dg$ with \cmd{A = [2*sin(t) 0; 2*cos(t) -1]}. Plot $S$ and \cmd{cond(A)} with \cmd{semilogy}. What do both do near $0$?
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{@{}L{26mm}L{76mm}L{47mm}@{}}\toprule
+Truss & $\sum\vc F=\vc0$ at each joint, $N>0$ is tension & loads only at joints\\
+Section & chord force $=$ moment beyond the cut$\,/\,h$ & three cut bars\\
+Count & $m=2j-3$, in space $m=3j-6$ & needed, not enough\\
+Matrix & stiff if $\operatorname{rank}A=kj$, one solution if $m+r=kj$ & $k=2$ or 3 dimensions\\
+Compound lever & $\frac QF=\frac La\cdot\frac bc$ & no friction\\
+Jack, toggle & $S=W\cot\theta$, $\ Q=F/(2\tan\alpha)$ & equal arms, no friction\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Compare the number of unknowns with the number of equations. Is there surely a free motion, surely a self-stress, or can't you tell from the count? \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Plane, 9 joints, 15 bars, 3 reactions\item Plane, 6 joints, 10 bars, 3 reactions\item Space, 8 joints, 17 bars, 6 reactions\item Plane, 9 joints, 13 bars, 4 reactions\end{mbrow}
+\end{problem}
+\begin{problem}
+A lamp of 150~N hangs 0.80~m from a wall at the joint of two light bars. One runs horizontally to the wall. The other one meets the wall \begin{mbrow}[itemjoin=\hspace{0.7em}]\item 0.60~m lower,\item 0.60~m higher.\end{mbrow} Find both bar forces in each case. Which bar could be a cable?
+\end{problem}
+\begin{problem}
+\begin{minipage}[t]{96mm}
+The roof truss carries a single load at the joint $C$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find all bars without force, in the right order.\item The load moves to $B$. Which bars have no force now?\item Is the count of bars right for a pin at $A$ and a roller at $E$?\end{mbrow}
+\end{minipage}\hfill\begin{minipage}[t]{50mm}\centering\vspace{-3mm}
+\begin{tikzpicture}[fig,scale=0.56,every node/.style={font=\scriptsize}]
+\foreach\n/\x/\y in{A/0/0,B/2/0,C/4/0,D/6/0,E/8/0,F/2/1.5,G/4/3,H/6/1.5}\coordinate(\n)at(\x,\y);
+\draw[mbblue,line width=1.1pt](A)--(E)--(G)--cycle(B)--(F)--(C)--(G)(C)--(H)--(D);
+\foreach\p in{A,B,C,D,E,F,G,H}\draw[fill=white,line width=0.6pt](\p)circle(0.11);
+\draw[force](C)--++(0,-1.15);
+\foreach\p/\q in{A/north,B/north,C/north west,D/north,E/north,F/south east,G/south,H/south west}\node[anchor=\q,inner sep=2.5pt]at(\p){$\p$};
+\end{tikzpicture}
+\end{minipage}
+\end{problem}
+\begin{problem}
+A bridge truss has six fields of 4.0~m and parallel chords 3.0~m apart. It rests on both ends, with 40~kN at each of the five inner joints of the lower chord. The diagonals of the left half fall toward the middle. Find the forces in the chords and the diagonal of the third field.
+\end{problem}
+\begin{problem}
+A frame 4.0~m wide and 3.0~m high has pins at its corners and both diagonals. Without any load, one diagonal is shortened until it pulls with 10~kN. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find the forces in the other five bars.\item Which bar could you take out without making the frame a mechanism? Use the self-stress.\end{mbrow}
+\end{problem}
+\begin{problem}
+You press the levers of a nutcracker with 40~N each, 15~cm from the pin. The nut is 3.0~cm from the pin. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find the force on the nut and on the pin.\item In a pair of pliers with the same lengths the pin lies between hand and nut. What changes?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If you double all loads on a truss, all bar forces double.\item If you build it twice as large, with the same loads, all bar forces double.\item A plane truss with $m=2j-3$ is stiff.\item A light bar of a truss with a lamp at its middle is a two-force member.\item With a mechanical advantage of 20 you do a twentieth of the work.\item If three members meet at a pin, the forces on two of them are opposite.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A roof truss spans 8.0~m, from $A=(0,0)$ to $C=(8,0)$, with its top $D=(4,3)$. The points $E=(2,1.5)$ and $F=(6,1.5)$ are the middles of the slopes, and $B=(4,0)$. The bars are $AB$, $BC$, $AE$, $ED$, $DF$, $FC$, $BE$, $BF$, $BD$. Snow presses with 6.0~kN on each of $E$, $D$, $F$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find all bar forces.\item The wind has cleared the right side. Now 6.0~kN act at $E$ and 3.0~kN at $D$. Which bar feels more than before?\end{mbrow}
+\end{problem}
+\begin{problem}
+In the jib of Figure~\ref{fig:p22jib} the 60~kN hang from a trolley on the lower chord. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find the forces in $U_0U_1$, $U_0L_1$ and $U_1L_1$ with the load at $L_1$, $L_2$ and $L_3$.\item Between two joints they share the load. Plot the three forces against the place of the trolley.\item For which bar isn't the tip the only worst place?\end{mbrow}
+\end{problem}
+\begin{problem}
+The wall of a shed is a frame 4.0~m wide and 3.0~m high, with pins at the ground and at the upper corners and two crossed cables that aren't tightened. Wind pushes an upper corner with 12~kN from either side. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Which cable works, and with which force?\item What do the two posts feel? What must the ground do?\item Why not use one stiff diagonal bar?\end{mbrow}
+\end{problem}
+\begin{problem}
+A tripod stands on the ground at $(2,0,0)$ and $(-1,\pm\sqrt3,0)$ (in m), with its top at $(0,0,4)$. At the top hangs $W=3.0$~kN, and a rope pulls there with $H$ in the direction $+x$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find the leg forces for $H=0$ and for $H=1.0$~kN.\item The legs aren't fastened. At which $H$ do two feet lift off? And if the rope pulls in the direction $-x$?\item Find both results again with the line of the resultant (Section~1.4).\end{mbrow}
+\end{problem}
+\begin{problem}
+Three equal guys, fastened 5.0~m from its foot at $0\dg$, $120\dg$ and $240\dg$, hold a mast of 12~m at its top. Wind pushes the top with 2.0~kN toward the first anchor. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item The guys are only just straight. Find the forces in them and in the mast.\item Now all guys are tightened to $N_0$. The wind moves the top a little. By geometry, the first guy loses twice the force that each other one gains. Which $N_0$ keeps all tight?\item What does this cost the mast?\end{mbrow}
+\end{problem}
+\begin{problem}
+A level beam $AB$ of 2.0~m is pinned to a wall at $A$. A strut runs from $C$, 1.0~m from $A$, to a point of the wall 1.0~m below $A$. At $B$ sits a pulley of radius 0.10~m, and a rope over it carries 500~N at 2.10~m from the wall. From the top of the pulley the rope runs level to the wall. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find the force in the strut and the reaction at $A$.\item Now the rope ends at a winch that is bolted to the beam itself. Find both again, and explain the difference.\end{mbrow}
+\end{problem}
+\begin{problem}
+The body of a dump truck weighs 120~kN with its load and turns about a hinge $O$ at its rear end. Its center of mass is 2.0~m from $O$ along the floor of the body and 0.80~m above it. A cylinder pushes from a point of the truck 2.0~m in front of $O$ and 0.60~m below it against the floor at 3.0~m from $O$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find the force of the cylinder when the floor is level and when it is tilted by $45\dg$.\item When is it largest, and why?\item From which angle on would the body tip over by itself, if the load sticks?\end{mbrow}
+\end{problem}
+\begin{problem}
+A small press has two arms of 150~mm in line between a fixed pin and the ram. You push sideways on the knee between them with 250~N. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item At which angle $\alpha$ does the ram press with 5.0~kN?\item How far is it from its end position then?\item How far does the knee move during the last 1.0~mm of the ram? When is such a press useful?\end{mbrow}
+\end{problem}
+\begin{problem}
+A driver steps on a brake pedal with 300~N, 270~mm from its pivot. The rod to the main cylinder is 60~mm from the pivot. The main cylinder has a diameter of 22~mm, and at each of four wheels a cylinder of 54~mm presses a pad. The fluid has the same pressure everywhere. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find the force on one pad.\item Use the work to find how far the pedal goes when all four pads move by 0.30~mm.\item Air in the pipe makes the pedal feel soft. Why?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) If every bar gets the thickness that its force needs, the steel in a truss grows like $V=\sum|N_i|L_i$. Take the jib of Figure~\ref{fig:p22jib} with 60~kN at the tip and any height $h$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Calculate $V$ with \cmd{truss} for $h=0.5$ to 6~m, plot it, and find the best $h$.\item Show that $V=\frac{2880}h+300h$, and compare.\item Real jibs are lower. Give two reasons.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Estimate, to a power of ten, the largest bar force in a railway bridge of 60~m that consists of two trusses side by side, when a heavy train of 80~kN per meter stands on it. How thick must this bar be, if steel may carry 100~N on each mm$^2$?
+\end{problem}
+\begin{problem}
+Mia calculates a bridge truss and finds four bars with $N=0$. ``Leave them out, and the bridge gets lighter.'' Give three reasons why the engineer says no. Take the truss of Problem~3 as an example, and say what the rank of the matrix has to do with it.
+\end{problem}
+\begin{problem}
+Cut five strips of cardboard and join four of them to a square with paper fasteners. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Push at one corner. Which distances change, and which don't?\item Fasten a string along one diagonal. In which direction does the square now resist, and why only there?\item Use the fifth strip as a diagonal instead, then two strings. What can the square do each time? Use the words \emph{mechanism}, \emph{slack} and \emph{self-stress}.\item The strips bend easily. Why does the square still feel stiff in its plane?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(The hexagon.)\index{critical form} A regular hexagon with its three long diagonals has 9 bars and 6 joints. The diagonals aren't joined where they cross. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Check that the count says ``stiff''.\item Find a self-stress. Why must there also be a free motion?\item Show that it moves the corners along the radii, in turn outward and inward, at one speed.\item Move the corners by $\varepsilon$ in this way. Show that the sides then get longer by about $\frac{3\varepsilon^2}{2s}$, where $s$ is the side. What does this mean for steel bars?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(One number for all trusses.)\index{Maxwell's theorem on trusses} Let $\vc p_a$ be the sum of the loads and reactions at the joint $\vc r_a$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Multiply the balance of each joint by $\vc r_a$ and add. Show that $\sum N_iL_i=\sum\vc p_a\cdot\vc r_a$.\item Check it for the jib of Figure~\ref{fig:p22jib}.\item A bridge truss has vertical loads and reactions at its lower chord, all at one height. Show that the bars in tension and those in compression have the same $\sum|N_i|L_i$, whatever the shape.\item What does this say about saving steel?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Design review.) A bolt cutter as in Figure~\ref{fig:p22bolt} must press with 20~kN on a bolt that is $c=20$~mm in front of the pin $E$, with 200~N on each handle. No pin may carry more than 30~kN. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which $\frac bc$ is needed?\item Each blade must open by 6~mm, and each handle can swing by about 1~rad. Use the work to show that the handles need about 600~mm, wherever the pins are.\item Choose $a$ and $b$, and give all pin forces.\item What speaks for a larger $b$, and what against it? Which part of the tool bends most?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Why a toggle clamp stays shut.) Two arms of length $l$ push a block against a workpiece. They touch it at the angle $\alpha_0$ from their common line. From there on the workpiece and the frame act like a spring of stiffness $k$. All angles are small. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the clamp presses with $Q\approx kl(\alpha_0^2-\alpha^2)$.\item Show that your force on the knee, $F\approx2Q\alpha$, is largest at $\alpha=\frac{\alpha_0}{\sqrt3}$, with the value $\frac{4}{3\sqrt3}\,kl\,\alpha_0^3$.\item Let $l=60$~mm, $\alpha_0=6\dg$ and $k=1{,}000$~N/mm. Find the largest $F$ and the final $Q$ in the line.\item The knee goes on to a stop at $\alpha=-1.5\dg$. Which force opens the clamp? What happens if the workpiece shakes?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The lightest bracket.) A load $P$ is held at the distance $d$ from a wall by two bars that meet the wall at the angles $\theta_1$ above and $\theta_2$ below the horizontal line through the load. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item With $t_i=\tan\theta_i$, show that $V=\sum|N_i|L_i=Pd\,\dfrac{2+t_1^2+t_2^2}{t_1+t_2}$.\item Which two angles make $V$ smallest, and how small is it?\item One bar must be horizontal. Which angle is best for the other, and how much more steel is that?\item Bars in compression buckle, long ones sooner. What does this change?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

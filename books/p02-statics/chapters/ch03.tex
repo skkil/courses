@@ -1,0 +1,475 @@
+\chapter{Distributed Loads, Internal Forces and Cables}
+
+\begin{opening}
+Why does a loaded plank bend while a chain with the same load never does?
+\end{opening}
+
+\bigpicture
+
+A person of 80~kg stands in the middle of a light plank of 4~m. Look at its left half (Figure~\ref{fig:p23three}a). Its support pushes up with 392~N, 2~m from the middle, and would turn the half with 785~N\,m. Only the right half can prevent this, at the cut. It has to pull at the lower fibers and press on the upper ones. In a plank 4~cm thick these pulls and pushes are less than 3~cm apart, so each must be about 30~kN, the weight of three tonnes. The fibers stretch and shrink under these forces, and the plank bends.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+% 1 m = 0.9 cm, 785 N = 1.3 cm
+\newcommand{\person}[2]{\begin{scope}[shift={(#1,#2)}]\draw[line width=1.6pt,black!50](0,0.42)--(0,0.85)(0,0.42)--(-0.12,0)(0,0.42)--(0.12,0)(0,0.78)--(-0.2,0.5)(0,0.78)--(0.2,0.5);\fill[black!50](0,1.0)circle(0.11);\end{scope}}
+\begin{scope}
+\draw[body,draw=mbgrey!50,fill=black!4](1.85,-0.07)rectangle(3.6,0.07);\person{2.02}{0.07}
+\draw[body,fill=mbmid](0,-0.07)rectangle(1.75,0.07);
+\draw[force](0,-0.72)--(0,-0.07);\node[anchor=west]at(0.04,-0.5){392 N};
+\draw[force](1.75,0)--(1.75,-0.65);\node[anchor=west]at(1.8,-0.62){392 N};
+\draw[maparrow](1.47,0.32)arc[start angle=120,end angle=240,radius=0.37];\node[anchor=south]at(1.0,0.42){785 N\,m};
+\node at(1.8,-1.75){(a) plank};
+\end{scope}
+\begin{scope}[xshift=5.8cm]
+\draw[line width=1.6pt,black!25](1.8,-0.9)--(3.6,0);\fill[black!25](3.6,0)circle(2pt);\person{1.93}{-0.86}
+\draw[mbblue,line width=1.8pt](0,0)--(1.8,-0.9);\fill(0,0)circle(2pt);
+\draw[force](0,0)--(0,0.65)node[anchor=west]{392 N};\draw[force](0,0)--(-1.3,0)node[anchor=north west,xshift=-1mm]{785 N};
+\draw[force](1.8,-0.9)--++(1.3,-0.65)node[anchor=south west,yshift=0.5mm]{877 N};
+\draw[helper](0,0)--(3.6,0)(0.35,-0.9)--(1.7,-0.9);\draw[dim](0.6,-0.32)--(0.6,-0.9);
+\node at(1.8,-1.75){(b) chain};
+\end{scope}
+\begin{scope}[xshift=11.6cm]
+\draw[line width=3pt,black!20](1.8,0.9)--(3.6,0);\fill[black!25](3.6,0)circle(2pt);
+\person{1.8}{0.94}\draw[mbblue,line width=3pt](0,0)--(1.8,0.9);\fill(0,0)circle(2pt);
+\draw[force](-1.3,0)--(-0.03,0);\node[anchor=south]at(-0.75,0.03){785 N};\draw[force](0,-0.68)--(0,-0.03);\node[anchor=west]at(0.05,-0.45){392 N};
+\draw[force](3.1,1.55)--(1.86,0.93);\node[anchor=west]at(2.55,1.05){877 N};
+\node at(1.8,-1.75){(c) two bars};
+\end{scope}
+\end{tikzpicture}
+\caption{The same person in the middle of three structures. Blue: forces on the left half.}\label{fig:p23three}
+\end{figure}
+
+The chain gets the same 785~N\,m in an easier way. It sags by 1~m, so a horizontal pull of 785~N, one meter below its ends, is enough. Every link is pulled along its own line. Turn the chain over, and the same numbers appear in an arch, with pushes in place of pulls. A chain can always do this because it changes its shape with the load. A plank stays straight, and an arch keeps the shape in which it was built.
+
+Loads like water, snow or the structure's own weight are spread out. So first replace them by single forces. This takes the centroid of a shape, and soon its second moment. Then cut beams, cables and arches open.
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{One force for a spread load}
+
+\keyidea{On a rigid body a spread load acts like one force. Its size is the area under the load curve, and its line passes through the centroid of this area.}
+
+\begin{minipage}[c]{104mm}\setlength{\parskip}{0.6em}
+A \term{line load}\index{distributed load} $w(x)$ is a force per length, in N/m. A beam of a floor carries the floor's weight this way. Here $w$ is positive downward.
+
+\begin{theorem}{Resultant of a line load}\label{thm:p23res}\index{resultant!of a line load}
+A load $w(x)$ on the straight piece $a\le x\le b$ is equivalent to one force $R$ on the line $x=\bar x$, if $R\ne0$:
+\[R=\int_a^bw(x)\,dx,\qquad\bar x=\frac1R\int_a^bx\,w(x)\,dx.\]
+\end{theorem}
+\end{minipage}\hfill\begin{minipage}[c]{48mm}\centering
+\begin{tikzpicture}[fig,scale=0.52]
+% water 6 m deep, 1 unit = 1 m; load at the bottom drawn 2.4 long
+\fill[mbtint](-3.4,0)rectangle(0,6);\draw[mbblue,line width=0.8pt](-3.4,6)--(0,6);
+\ground{(-3.4,0)}{(3.9,0)}
+\draw[line width=0.8pt,fill=black!12](0,0)rectangle(0.45,6.6);
+\draw[mbblue,line width=0.6pt](0,6)--(-2.4,0);
+\foreach\y in{4.8,3.6,2.8,1.2,0.4}\draw[-{Latex[length=1.5mm]},mbblue,line width=0.6pt]({-0.4*(6-\y)},\y)--(0,\y);
+\draw[force](-3.1,2)--(0,2);\node[anchor=south,fill=mbtint,inner sep=1pt]at(-2.55,2.15){$R$};
+\draw[line width=3pt,black!45](0.45,2)--(3.4,2);\fill[pattern=north east lines,pattern color=mbgrey](3.4,1.3)rectangle(3.75,2.7);\draw[line width=0.8pt](3.4,1.3)--(3.4,2.7);
+\node[anchor=south]at(1.95,2.1){prop};
+\draw[dim](1.2,0)--(1.2,1.85);\node[anchor=west]at(1.25,0.95){2.0 m};\draw[dim](1.2,2.95)--(1.2,6);\draw[helper](0.45,6)--(1.5,6);\node[anchor=west]at(1.25,4.4){4.0 m};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{proof}[Proof]
+The piece $dx$ carries the force $w\,dx$. Two force systems are equivalent if they have the same sum and the same moment about one point (Chapter~1). The sum is $R$. The moments about $x=0$ are $\int x\,w\,dx$ and $\bar xR$.
+\end{proof}
+
+A constant load gives $wL$ at the middle. One that grows from 0 to $w_0$ gives the area $\frac12w_0L$ of the triangle, at $\frac23L$ from its tip.
+
+\textbf{Water on a wall.}\index{water pressure on a wall} At the depth $h$, water presses with $\rho gh$ on each square meter, at right angles to the surface (Volume~P13, Chapter~1). On a strip of wall of the width $b$ this is a line load $\rho gb\,h$, a triangle. Take water 6.0~m deep and a strip of 1~m. The load is 58.9~kN/m at the bottom, so $R=\frac12\cdot58.9\cdot6.0=177$~kN, and it acts 2.0~m above the ground. One prop at this height holds the whole strip. A prop any higher or lower lets it turn. The force depends only on the depth. A long lake presses no harder than a narrow canal.
+
+\quickq{On a beam of 6~m with a support at each end, sand lies so that the load grows evenly from 0 at the left end to 3~kN/m at the right end. Find its resultant and both reactions.}
+
+\section{Centroids}
+
+\keyidea{The centroid is the average position in a shape. For a shape made of parts, average the centroids of the parts, weighted by their areas. A hole counts as a negative area.}
+
+The \term{centroid} of an area $A$ is the point with $\bar x=\frac1A\int x\,dA$ and $\bar y=\frac1A\int y\,dA$. For a line or a solid replace the area by length or volume. It lies on every axis of symmetry, and in a uniform body it is the center of mass. You know how to find it with strips (Volume~M4, Chapter~3). Measured from the flat side, it is at $\frac h3$ in a triangle, $\frac{4r}{3\pi}$ in a half disk, $\frac{2r}\pi$ in a thin half ring, $\frac h4$ in a cone or pyramid and $\frac{3r}8$ in a half ball.\index{centroid!table}
+
+\begin{minipage}[c]{105mm}\setlength{\parskip}{0.6em}
+An integral over a shape is the sum of the integrals over its parts. So if the parts have the areas $A_i$ and the centroids $\bar y_i$,
+\begin{equation}\label{eq:p23comp}
+\bar y=\frac{\sum A_i\,\bar y_i}{\sum A_i}\qquad\text{(and the same for $\bar x$)}.\index{centroid!of a composite shape}
+\end{equation}
+
+\textbf{A T-beam} is glued together from two boards of $100\times20$~mm. Measure $y$ from the bottom. The web has its centroid at 50~mm, the flange at 110~mm, and both have 2{,}000~mm$^2$. So $\bar y=\frac{50+110}2=80$~mm.
+\end{minipage}\hfill\begin{minipage}[c]{47mm}\centering
+\begin{tikzpicture}[fig,scale=0.029]
+\draw[body](-10,0)rectangle(10,100);\draw[body](-50,100)rectangle(50,120);
+\draw[helper](-62,80)--(62,80);\node[dot]at(0,80){};
+\fill(0,50)circle(45pt)(0,110)circle(45pt);
+\draw[dim](58,0)--(58,79);\node[anchor=west]at(60,40){80};\draw[helper](10,0)--(64,0);
+\draw[dim](-28,51)--(-28,79);\node[anchor=east]at(-30,65){30};\draw[helper](-34,50)--(-3,50);
+\draw[dim](-10,-9)--(10,-9);\node[anchor=north]at(0,-10){20};\draw[dim](-50,129)--(50,129);\node[anchor=south]at(0,129){100};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{theorem}{The theorems of Pappus}\label{thm:p23pap}\index{Pappus's theorem}
+A plane curve of length $s$ or a plane region of area $A$ turns once about an axis in its plane that doesn't cut it. Its centroid has the distance $d$ from the axis. Then the curve sweeps out a surface of the area $2\pi d\cdot s$, and the region a solid of the volume $2\pi d\cdot A$.
+\end{theorem}
+\begin{proof}[Proof]
+A piece $dA$ at the distance $x$ from the axis goes around a circle of the length $2\pi x$, at right angles to the plane, and sweeps out the volume $2\pi x\,dA$. The sum is $2\pi\int x\,dA=2\pi\,d\,A$. A short piece of the curve sweeps out a band of the area $2\pi x\,ds$.
+\end{proof}
+
+You can also read this backwards. A half ring turns into a sphere, $4\pi r^2=2\pi d\cdot\pi r$, so $d=\frac{2r}\pi$ as above. If the shape turns only by an angle $\alpha$, as in a bend of a pipe, replace $2\pi$ by $\alpha$.
+
+\quickq{A square plate with sides of 40~cm has a round hole of 10~cm diameter. The center of the hole lies 10~cm to the right of the middle. Where is the centroid of the plate?}
+
+\section{The second moment of area}
+
+\keyidea{If a pressure grows evenly with the distance $y$ from an axis, its moment about the axis contains $\int y^2\,dA$. For a shape made of simple parts you find it without integrals.}
+
+A pressure $ky$ has the moment $\int y\cdot ky\,dA$ about the axis $y=0$. Water below its surface is one example. The other is the inside of a bent beam, where the pull grows evenly with the distance from the middle (Volume~P3, Chapter~2).
+
+\begin{definition}{Second moments of an area}\label{def:p23I}\index{second moment of area}\index{polar second moment}
+$I_x=\int y^2\,dA$ about the $x$-axis, $\ I_y=\int x^2\,dA$ about the $y$-axis, $\ $and the \emph{polar} second moment about the origin, $I_p=\int(x^2+y^2)\,dA=I_x+I_y$. The unit is m$^4$ or mm$^4$.
+\end{definition}
+
+Many books call $I_x$ a moment of inertia too, but it contains no mass. About an axis through the centroid, a rectangle has $\frac1{12}bh^3$ (axis parallel to $b$), a triangle $\frac1{36}bh^3$ (axis parallel to its base $b$) and a disk $\frac\pi4r^4$.\index{second moment of area!table}
+
+\textbf{Parallel axes.}\index{parallel axis theorem!for areas} If $I_c$ belongs to an axis through the centroid, then about a parallel axis at the distance $d$
+\begin{equation}\label{eq:p23par2}I=I_c+Ad^2.\end{equation}
+The proof is the one for masses (Volume~P1, Chapter~3): $\int(y'+d)^2dA=\int y'^2dA+2d\int y'\,dA+Ad^2$, and the middle integral is zero because $y'$ starts at the centroid. So among parallel axes the one through the centroid has the smallest $I$. To get from one axis to another, always go to the centroid first.
+
+\textbf{The T-beam again.} Both boards have their centroids 30~mm from the axis at $\bar y=80$~mm:
+\[I_x=\underbrace{\tfrac{20\cdot100^3}{12}+2{,}000\cdot30^2}_{\text{web}}+\underbrace{\tfrac{100\cdot20^3}{12}+2{,}000\cdot30^2}_{\text{flange}}=3.47\cdot10^6+1.87\cdot10^6=5.33\cdot10^6\text{ mm}^4.\]
+Of the flange's 1.87 only 0.07 is its own $I_c$. The rest comes from the distance.\smallskip
+
+\begin{minipage}[c]{106mm}\setlength{\parskip}{0.6em}
+\textbf{A hatch under water.}\index{center of pressure} Where does the force on a flat vertical plate act? Measure $y$ downward from the surface. The force is $F=\rho g\int y\,dA=\rho g\,\bar yA$, the area times the pressure at the centroid. The moment about the surface line is $\rho g\,I=\rho g(I_c+A\bar y^2)$. So $F$ acts at the depth
+\[y_P=\bar y+\frac{I_c}{\bar yA},\]
+a little below the centroid. For a round hatch with $r=0.40$~m and its center 2.0~m deep, $F=9.86$~kN and $\frac{I_c}{\bar yA}=\frac{r^2}{4\bar y}=2$~cm. If the hatch turns about its horizontal middle axis, the water turns it with the moment $0.02\text{ m}\cdot F=\rho gI_c=197$~N\,m.
+\end{minipage}\hfill\begin{minipage}[c]{46mm}\centering
+\begin{tikzpicture}[fig,scale=1.0]
+% depth: centre 2.0 m -> 2.0 cm, r = 0.8 cm drawn (scale 2 for hatch)
+\fill[mbtint](-2.2,-3.3)rectangle(0,0);\draw[mbblue,line width=0.8pt](-2.2,0)--(0,0);
+\draw[line width=0.8pt,fill=black!12](0,0.35)rectangle(0.14,-1.2)(0,-2.8)rectangle(0.14,-3.3);
+\draw[mbblue,line width=2.4pt](0.07,-1.22)--(0.07,-2.78);
+\draw[mbblue,line width=0.6pt](-0.72,-1.2)--(-1.68,-2.8);
+\foreach\y in{1.2,1.6,2.4,2.8}\draw[-{Latex[length=1.5mm]},mbblue,line width=0.6pt]({-0.6*\y},-\y)--(0,-\y);
+\draw[force](-1.75,-2.11)--(0,-2.11);\node[anchor=north,fill=mbtint,inner sep=1pt]at(-1.78,-2.2){$F$};
+\fill(0.07,-2)circle(1.8pt);
+\draw[dim](0.6,0)--(0.6,-2.0);\node[anchor=west]at(0.63,-1){$\bar y$};\draw[helper](0,0)--(1.5,0)(0.2,-2.0)--(0.75,-2.0);
+\draw[dim](1.25,0)--(1.25,-2.11);\node[anchor=west]at(1.28,-1.2){$y_P$};\draw[helper](0.2,-2.11)--(1.45,-2.11);
+\end{tikzpicture}
+\end{minipage}
+
+\quickq{(a)~A rectangle has $I=\frac13bh^3$ about its lower side. Find $I_c$ from this. (b)~The same hatch sits 20~m deep. Find the force on it and the moment about its middle axis.}
+
+\section{Principal axes}
+
+\keyidea{Turn the axis about the centroid, and $I$ changes between a greatest and a least value. They belong to two perpendicular directions, the eigenvectors of a symmetric matrix.}
+
+A section without symmetry needs one more number, the \term{product of area} $I_{xy}=\int xy\,dA$. It can be negative. If $x=0$ or $y=0$ is an axis of symmetry, it is zero, because pieces like those at $(x,y)$ and $(-x,y)$ cancel. For parallel axes, $I_{xy}=I_{xy,c}+A\,\bar x\,\bar y$, with the same proof as before.
+
+\begin{theorem}{Principal axes of an area}\label{thm:p23prin}\index{principal axes!of an area}
+About the axis through the origin with the direction $\vc u=(\cos\theta,\sin\theta)$,
+\[I(\theta)=\vc u^{\mathsf T}\!J\vc u=I_x\cos^2\theta+I_y\sin^2\theta-2I_{xy}\sin\theta\cos\theta,\qquad J=\begin{pmatrix}I_x&-I_{xy}\\-I_{xy}&I_y\end{pmatrix}.\]
+The greatest and the least value are the eigenvalues of $J$,
+\[I_{1,2}=\frac{I_x+I_y}2\pm\sqrt{\Bigl(\frac{I_x-I_y}2\Bigr)^2+I_{xy}^2},\qquad\tan2\theta=\frac{2I_{xy}}{I_y-I_x}\ \text{ for their directions}.\]
+These \emph{principal axes} are perpendicular, and the product of area is zero for them.
+\end{theorem}
+\begin{proof}[Proof]
+The point $(x,y)$ has the distance $|x\sin\theta-y\cos\theta|$ from the axis. Square it and integrate to get $I(\theta)$. $J$ is symmetric, so it has two perpendicular eigenvectors, in whose directions it is diagonal, and its eigenvalues are the extreme values of $\vc u^{\mathsf T}J\vc u$ over unit vectors (Volume~M5, Chapter~5). The angle comes from $I'(\theta)=(I_y-I_x)\sin2\theta-2I_{xy}\cos2\theta=0$.
+\end{proof}
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+\textbf{A steel angle}\index{L-section} of $80\times60\times10$~mm has its centroid outside the metal, 26.5~mm from the back of the short leg and 16.5~mm from the back of the long one. The tool in the box at the end gives, in $10^6$~mm$^4$, $I_x=0.388$, $I_y=0.808$ and $I_{xy}=-0.323$. So $I_1=0.983$ about an axis at $61.5\dg$, and $I_2=0.212$ about one at $-28.5\dg$. The weakest axis is neither level nor upright. A column made of this angle buckles about axis~2, and as a beam it also moves sideways under a vertical load (Volume~P50, Chapter~4).
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[fig,scale=0.044]
+\draw[body](0,0)--(80,0)--(80,10)--(10,10)--(10,60)--(0,60)--cycle;
+\coordinate(G)at(26.538,16.538);
+\draw[helper]($(G)+(-32,0)$)--($(G)+(66,0)$)($(G)+(0,-24)$)--($(G)+(0,50)$);
+\draw[black!70,line width=0.5pt]($(G)+(66,0)$)node[anchor=west]{$x$}($(G)+(0,50)$)node[anchor=south]{$y$};
+\draw[main]($(G)+(61.51:-24)$)--($(G)+(61.51:54)$)node[anchor=south west,inner sep=1pt]{1};
+\draw[main]($(G)+(-28.49:-44)$)--($(G)+(-28.49:52)$)node[anchor=west,inner sep=2pt]{2};
+\node[dot]at(G){};
+\end{tikzpicture}
+\end{minipage}
+
+\quickq{A square with the side $a$: find $I$ about a diagonal.}
+
+\section{Inside a beam}
+
+\keyidea{Cut a member. Its two parts hold each other with a normal force $N$, a shear force $V$ and a bending moment $M$. Along the beam the load is minus the slope of $V$, and $V$ is the slope of $M$.}
+
+\begin{definition}{Internal forces}\label{def:p23NVM}\index{internal forces}
+Cut a member across at $x$ and look at the \emph{left} part. The right part acts on its cut face with the \term{normal force} $N$ (positive as a pull), the \term{shear force} $V$ (positive \emph{downward} on this face), and the \term{bending moment} $M$ (positive \emph{counterclockwise} on this face). On the right part all three point the other way.
+\end{definition}
+
+A positive $M$ stretches the lower side, so the beam sags like a bowl. To find $N$, $V$ and $M$, write the equations of balance for one of the two parts. Both give the same values.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[body](0,-0.22)rectangle(2.2,0.22);\draw[body](5.0,-0.22)rectangle(7.2,0.22);
+\foreach\x in{0.1,0.5,...,2.1,5.1,5.5,...,7.1}\draw[-{Latex[length=1.4mm]},mbblue,line width=0.5pt](\x,0.62)--(\x,0.24);
+\node[anchor=south]at(1.1,0.62){$w$};
+\draw[force](0.05,-0.85)--(0.05,-0.22);\draw[force](7.15,-0.85)--(7.15,-0.22);
+\draw[force](2.2,0)--(2.95,0)node[anchor=west,inner sep=1pt]{$N$};\draw[force](2.2,0)--(2.2,-0.8)node[anchor=north]{$V$};
+\draw[maparrow](2.42,-0.36)arc[start angle=-55,end angle=62,radius=0.42];\node[anchor=south]at(2.55,0.42){$M$};
+\draw[force](5.0,0)--(4.25,0)node[anchor=east,inner sep=1pt]{$N$};\draw[force](5.0,0)--(5.0,0.8)node[anchor=south]{$V$};
+\draw[maparrow](4.78,-0.36)arc[start angle=235,end angle=118,radius=0.42];\node[anchor=north]at(4.6,-0.4){$M$};
+\end{scope}
+\begin{scope}[xshift=11.2cm]
+\draw[body](-0.45,-0.22)rectangle(0.45,0.22);
+\foreach\x in{-0.35,-0.12,0.12,0.35}\draw[-{Latex[length=1.4mm]},mbblue,line width=0.5pt](\x,0.62)--(\x,0.24);
+\node[anchor=south]at(0.12,0.62){$w\,dx$};
+\draw[force](-0.45,0)--(-0.45,0.8)node[anchor=south]{$V$};\draw[force](0.45,0)--(0.45,-0.8)node[anchor=north]{$V+dV$};
+\draw[maparrow](-0.67,-0.36)arc[start angle=235,end angle=118,radius=0.42];\node[anchor=east]at(-0.9,0){$M$};
+\draw[maparrow](0.67,-0.36)arc[start angle=-55,end angle=62,radius=0.42];\node[anchor=west]at(0.92,0){$M+dM$};
+\draw[dim](-0.45,-0.42)--(0.42,-0.42);\node[anchor=north]at(-0.1,-0.42){$dx$};
+\end{scope}
+\end{tikzpicture}
+\caption{Positive internal forces on both sides of a cut, and on a thin slice.}\label{fig:p23cut}
+\end{figure}
+
+\begin{theorem}{Load, shear force and bending moment}\label{thm:p23VM}\index{shear force!and load}\index{bending moment!and shear force}
+A straight horizontal beam carries the load $w(x)$ downward. Where $w$ is continuous,
+\[\frac{dV}{dx}=-w,\qquad\frac{dM}{dx}=V.\]
+At a point force $P$ downward, $V$ falls by $P$ and $M$ has a corner. An upward force, such as a support, raises $V$. At a counterclockwise couple $C$, $M$ falls by $C$ and $V$ doesn't change.
+\end{theorem}
+\begin{proof}[Proof]
+On the slice, the vertical forces give $V-w\,dx-(V+dV)=0$. The moments about its right face give $-M-V\,dx+w\,dx\cdot\frac{dx}2+(M+dM)=0$. Divide by $dx$. The term with $dx^2$ vanishes in the limit. If the slice carries $P$ or $C$, let $dx$ go to 0 with $P$ or $C$ still on it.
+\end{proof}
+
+So between couples $M$ changes by the area under $V$. At a free end and at a pin at the end of the beam, $M=0$ if no couple acts there.
+
+\quickq{A diving board of 2.0~m is clamped at its left end, and a person of 70~kg stands at the right end. Leave out the weight of the board. Find $V$ and $M$ at the clamp and in the middle. Which side of the board is stretched?}
+
+\section{Shear and moment diagrams}
+
+\keyidea{Go along the beam from the left. $V$ jumps at each force and falls by the load that you pass. $M$ is the area under $V$ so far, and it is greatest where $V$ changes its sign.}
+
+Take a beam on end supports with the constant load $w$. Each support carries $\frac{wL}2$, so $V=w\left(\frac L2-x\right)$, and the area under it is $M=\frac w2x(L-x)$. The greatest moment is $\frac{wL^2}8$, in the middle. With 2~kN/m on 6~m that is 9~kN\,m. A single force $P$ in the middle gives $\frac{PL}4$.\index{bending moment!greatest}
+
+\begin{method}{Draw $V$ and $M$}\label{met:p23diag}\index{shear and moment diagrams}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Find the reactions of the whole beam. For this, replace each spread load by its resultant.
+\item Start left of the beam with $V=0$. Add each upward force, and subtract the load that you pass.
+\item $M$ also starts at 0 and grows by the area under $V$. A counterclockwise couple, also the one at a clamped end, makes it jump down. Look for the greatest $|M|$ where $V$ changes its sign, at couples, and at a clamped end.
+\item Behind the last force both must be back at 0. If not, a reaction is wrong.
+\end{enumerate}
+\end{method}
+
+\begin{minipage}[c]{82mm}\setlength{\parskip}{0.6em}
+\textbf{A loading platform.} A beam of 8~m lies on supports at 0 and 6~m. It carries 2~kN/m everywhere and a winch that pulls down with 4~kN at the free end. The spread load has the resultant 16~kN at 4~m. Moments about the left support give $6B=16\cdot4+4\cdot8$, so $B=16$~kN and $A=16+4-16=4$~kN.
+
+$V$ starts at 4~kN and falls by 2~kN on each meter. So it crosses zero at 2~m, and there $M=\frac12\cdot2\cdot4=4$~kN\,m. At 6~m it has reached $-8$~kN, and the area of the lower triangle, $\frac12\cdot4\cdot8=16$, brings $M$ down to $-12$~kN\,m. The support lifts $V$ to 8~kN. On the last 2~m the area is $\frac{8+4}2\cdot2=12$, so $M$ ends at 0, and the 4~kN bring $V$ to 0.
+
+So $|M|$ is greatest over the right support. The \emph{upper} side is stretched there, so a beam that is too weak cracks from above.
+\end{minipage}\hfill\begin{minipage}[c]{70mm}\centering
+\begin{tikzpicture}
+\begin{scope}[x=0.7cm,y=1cm,fig]
+\draw[body](0,0)rectangle(8,0.2);\foreach\x in{0.1,0.7,...,7.4}\draw[-{Latex[length=1.3mm]},mbblue,line width=0.5pt](\x,0.55)--(\x,0.22);
+\node[anchor=south]at(2.6,0.52){2 kN/m};
+\draw[force](0,-0.3)--(0,0)node[anchor=north west,yshift=-0.5mm]{4 kN};\draw[force](6,-1.2)--(6,0);\node[anchor=west]at(6.05,-0.6){16 kN};\draw[force](7.95,0.8)--(7.95,0.2);\node[anchor=south]at(7.9,0.76){4 kN};
+\end{scope}
+\begin{axis}[at={(0,-3.7cm)},anchor=origin,x=0.7cm,y=0.105cm,mbaxis,axis on top,grid=none,axis x line=middle,axis y line=left,xmin=0,xmax=8.7,ymin=-10,ymax=11,xtick=\empty,ytick={-8,4,8},xlabel={$x$},ylabel={$V$ (kN)}]
+\addplot[draw=none,fill=mbtint]coordinates{(0,0)(0,4)(6,-8)(6,8)(8,4)(8,0)}\closedcycle;
+\addplot[main,line width=1.2pt]coordinates{(0,0)(0,4)(6,-8)(6,8)(8,4)(8,0)};
+\node[font=\scriptsize,anchor=south west]at(axis cs:2,0){2};\node[font=\scriptsize,anchor=south east]at(axis cs:6,0){6};\node[font=\scriptsize,anchor=north]at(axis cs:8,0){8};
+\end{axis}
+\begin{axis}[at={(0,-6.3cm)},anchor=origin,x=0.7cm,y=0.105cm,mbaxis,axis on top,grid=none,axis x line=middle,axis y line=left,xmin=0,xmax=8.7,ymin=-14,ymax=7,xtick=\empty,ytick={-12,4},xlabel={$x$},ylabel={$M$ (kN\,m)}]
+\addplot[draw=none,fill=mbtint,domain=0:6,samples=40]{4*x-x^2}--(axis cs:6,0)\closedcycle;
+\addplot[draw=none,fill=mbtint,domain=6:8,samples=20]{-12+8*(x-6)-(x-6)^2}--(axis cs:6,0)\closedcycle;
+\addplot[main,line width=1.2pt,domain=0:6,samples=40]{4*x-x^2};\addplot[main,line width=1.2pt,domain=6:8,samples=20]{-12+8*(x-6)-(x-6)^2};
+\node[font=\scriptsize,anchor=north]at(axis cs:2,0){2};\node[font=\scriptsize,anchor=south west]at(axis cs:4,0){4};\node[font=\scriptsize,anchor=south]at(axis cs:6,0){6};\node[font=\scriptsize,anchor=south]at(axis cs:8,0){8};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{mistake}
+Replacing a spread load by its resultant \emph{before} the cut. That is allowed for the reactions. But one force $wL$ in the middle gives $M=\frac{wL^2}4$ there, twice the true moment. Cut first, then take the load that lies on the part you kept.
+\end{mistake}
+
+\quickq{The 4~kN winch of the example moves to $x=6$~m, right above the support. Find $M$ there and the new place of the greatest positive $M$.}
+
+\projectstep{The weight of a strip is a spread load. It bends the strip a little and gives half of itself to each of the two joints.}
+
+\section{Cables}
+
+\keyidea{A cable has no bending moment, and with vertical loads its horizontal pull $H$ is the same everywhere. $H$ times the depth of the cable is the moment that a beam would have at the same place.}
+
+\begin{theorem}{The cable theorem}\label{thm:p23cable}\index{cable}\index{cable theorem}
+A light flexible cable hangs between $A$ and $B$, a horizontal distance $L$ apart, and carries vertical loads. Let $y(x)$ be its depth below the line $AB$, and $M_0(x)$ the bending moment in a beam of the span $L$ on end supports with the same loads. Then the horizontal part $H$ of the tension is the same everywhere, and
+\[H\,y(x)=M_0(x).\]
+The tension is $T=\sqrt{H^2+V^2}=\frac H{\cos\theta}$, greatest where the cable is steepest.
+\end{theorem}
+\begin{proof}[Proof]
+No outside force on any piece of the cable is horizontal, so $H$ is the same at both ends of the piece. Let $A$ and $B$ be at the same height, and cut at $x$. The part from $A$ to the cut has the same loads and the same vertical reaction as the beam. In the beam $M_0$ balances their moment about the cut. The cable has no $M$, so the pull $H$ at $A$ must balance it, with the lever arm $y$. If $B$ is higher by $h$, the vertical force at $A$ is smaller by $\frac{Hh}L$, and at the cut the line $AB$ is higher than $A$ by $\frac{hx}L$. The two changes of the moment, $\frac{Hh}Lx$ each, cancel.
+\end{proof}
+
+So the chain lets its shape do what the plank must do with its fibers. Between point loads $M_0$ is straight, and the cable hangs as a polygon. Under a constant load per meter of \emph{span}, as from the roadway of a suspension bridge, it is a parabola with the \term{sag} $d$ in the middle:\index{cable!parabola}
+\begin{equation}\label{eq:p23par}
+H=\frac{wL^2}{8d},\qquad T_{\max}=\sqrt{H^2+\Bigl(\frac{wL}2\Bigr)^2}.
+\end{equation}
+A span of 100~m with 20~kN/m and 10~m sag has $H=2{,}500$~kN and $T_{\max}=2{,}693$~kN. Half the sag doubles $H$, and a cable without sag is impossible.
+
+\begin{property}{Catenary}\label{prop:p23cat}\index{catenary}
+A flexible cable with the weight $w_0$ per meter of its own \emph{length} hangs in the shape $y=a\cosh\frac xa$ with $a=\frac H{w_0}$. Here $y$ is a height, and the lowest point has $x=0$, $y=a$. The length from there is $s=a\sinh\frac xa$, and the tension is $T=w_0\,y$.
+\end{property}
+\begin{proof}[Proof]
+The piece from the lowest point to $x$ has the weight $w_0s$, the pull $H$ at its lower end and $T$ at its upper end. So $T\cos\theta=H$, $T\sin\theta=w_0s$ and $\frac{dy}{dx}=\tan\theta=\frac sa$. The length grows by $\frac{ds}{dx}=\sqrt{1+\left(\frac{dy}{dx}\right)^2}=\sqrt{1+\frac{s^2}{a^2}}$. Separate the variables, $\int_0^s\frac{du}{\sqrt{1+u^2/a^2}}=x$, which gives $a\operatorname{arsinh}\frac sa=x$. So $\frac{dy}{dx}=\sinh\frac xa$, and $y=a\cosh\frac xa$ has this slope. Last, $T^2=H^2+w_0^2s^2=w_0^2(a^2+s^2)=w_0^2y^2$.
+\end{proof}
+
+If the sag is small, a meter of cable covers nearly a meter of span, and the two curves agree. With a sag of 10\% of the span, the parabola's sag is 1.3\% too small for the same $H$.
+
+\quickq{A power line of 16~N/m spans 300~m and is pulled with $H=24$~kN. Find its sag and its greatest tension.}
+
+\section{Arches}
+
+\keyidea{A hanging cable turned over is an arch that is only pressed. For any other load the arch must bend, and its moment is that of the beam minus $H$ times its height.}
+
+\begin{minipage}[c]{86mm}\setlength{\parskip}{0.6em}
+With pins at both ends an arch has four reactions, but only three equations. A third hinge brings the fourth, $M=0$ there.
+
+\begin{theorem}{The three-hinged arch}\label{thm:p23arch}\index{arch!three-hinged}
+An arch has hinges at both ends, at the same height, and at a point $C$ at the height $f$ above them. For vertical loads, with $M_0$ from Theorem~\ref{thm:p23cable},
+\[H=\frac{M_0(C)}f,\qquad M(x)=M_0(x)-H\,y(x).\]
+Here $y(x)$ is the height of the arch, $H$ the horizontal push at the supports.
+\end{theorem}
+\end{minipage}\hfill\begin{minipage}[c]{66mm}\centering
+\begin{tikzpicture}[fig,x=0.122cm,y=0.122cm]
+% 40 m span, 8 m rise, 15 kN/m on the left half ; H = 187.5
+\foreach\x in{0.5,3.75,7,...,20}\draw[-{Latex[length=1.4mm]},mbblue,line width=0.5pt](\x,14)--(\x,11);
+\draw[mbblue,line width=0.5pt](0.5,14)--(20,14);\node[anchor=west]at(20.5,13){15 kN/m};
+\draw[main,line width=2.4pt,domain=0:40,samples=60]plot(\x,{0.8*\x-0.02*\x*\x});
+\draw[helper,domain=0:20,samples=40]plot(\x,{1.2*\x-0.04*\x*\x});\draw[helper](20,8)--(40,0);
+\foreach\p in{(0,0),(20,8),(40,0)}{\filldraw[fill=white,draw=black,line width=0.8pt]\p circle(0.55);}
+\draw[force](-6.4,0)--(-0.7,0);\draw[force](0,-7.5)--(0,-0.7);\draw[force](46.4,0)--(40.7,0);\draw[force](40,-2.97)--(40,-0.7);
+\node[anchor=west]at(0.3,-4.6){225 kN};\node[anchor=north]at(40,-3){75 kN};\node[anchor=north]at(20,-0.6){$H=187.5$ kN};
+\draw[dim](20,0)--(20,7.3);\node[anchor=west]at(20,3.4){$f$};\draw[helper](1,0)--(39,0);
+\end{tikzpicture}
+
+{\small Load on the left half. Dashed: the shape a cable would take, turned over.}
+\end{minipage}
+
+\begin{proof}[Proof]
+Take moments about one end. The two pushes $H$ act along the line through both hinges and have no moment, so the vertical reactions are those of the beam. Cut at $x$. The part on the left has the beam's forces and in addition the push $H$ at the depth $y$ below the cut, which turns the other way. So $M=M_0-Hy$, and $M=0$ at $C$ gives $H$.
+\end{proof}
+
+If $y$ is proportional to $M_0$, then $M=0$ everywhere. So a parabola is the right arch for an even load. An arch of 40~m span and 8~m rise under 15~kN/m has $H=\frac{15\cdot40^2}{8\cdot8}=375$~kN and doesn't bend. Now take away the load on the right half. The reactions are 225 and 75~kN, $M_0(C)=1{,}500$~kN\,m, and $H=187.5$~kN. At $x=10$~m, $M=225\cdot10-150\cdot5-187.5\cdot6=375$~kN\,m, and at 30~m it is $-375$~kN\,m. So the full load doesn't bend this arch, but half of it does. The dashed curve in the figure, $\frac{M_0}H$, runs 2~m above or below the arch there. It is the \term{line of thrust}. The joints of a stone arch can't pull, so this line has to stay inside the stone. Old stone bridges manage it with their great weight, against which a cart hardly counts. (An arch without the third hinge shares its load according to its stiffness, Volume~P50, Chapter~2.)
+
+\quickq{In Figure~\ref{fig:p23three}(c) the person walks to the middle of the left bar. Find $H$ and the bending moment under the feet.}
+
+\lab{A beam and a chain}{\cmd{fminsearch} finds a lowest value from a given start}
+
+\cmd{beamvm} (in \cmd{labs}) finds the reactions, $V$ and $M$ of any beam, here of the loading platform. Then the script fits a parabola and a catenary to 13 made-up points of a chain (errors: 3~mm).
+
+\labcode{labs/ch03_beam.m}
+\labout{labs/out/ch03_beam.txt}
+
+\begin{keepbox}{Area, centroid and second moments of any polygon}
+\cmd{s = polysection([0 0; 80 0; 80 10; 10 10; 10 60; 0 60])} gives \cmd{s.A}, \cmd{s.c}, \cmd{s.Ix}, \cmd{s.Iy}, \cmd{s.Ixy}, \cmd{s.I1}, \cmd{s.I2} and \cmd{s.theta} of the steel angle. For holes write \cmd{\{outer, hole\}}. The file adds up the triangles between the origin and each edge, with a sign.
+\end{keepbox}
+
+\textbf{Now you.} (a)~Read \cmd{help beamvm}. Draw $V$ and $M$ for the strip of wall in Section~3.1, with supports at the ground and 3~m above it. Where is $|M|$ greatest? (b)~Hang a chain from two nails so that it sags by about its span. Photograph it from the front, read off ten points, and fit both curves. What changes if it sags by a tenth of the span? (c)~Cut an uneven shape out of cardboard and type its corners into \cmd{polysection}. Hang it from a pin at one corner, then at another, and draw the vertical each time. The lines should cross within 2~mm of \cmd{s.c}.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.1}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Spread load & $R=\int w\,dx$ at $\bar x=\frac1R\int xw\,dx$ & for the whole body only\\
+Turned shapes & area $2\pi d\,s$, volume $2\pi d\,A$ & axis doesn't cut the shape\\
+Second moments & $I=I_c+Ad^2$; $I_{1,2}$ are eigenvalues of $J$ & $I_c$ through the centroid\\
+Beam & $V'=-w$, $\ M'=V$; $\ \frac{wL^2}8$, $\frac{PL}4$ in the middle & last two: end supports\\
+Cable & $Hy=M_0$, $H=\frac{wL^2}{8d}$; $y=a\cosh\frac xa$, $T=w_0y$ & vertical loads, no stiffness\\
+Arch, 3 hinges & $H=M_0(C)/f$, $\ M=M_0-Hy$ & vertical loads\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Find the resultant of each load and its place. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A brick wall puts 1.5~kN/m on a beam of 4~m.\item Sand rises evenly from 0 to 2.4~kN/m over 5~m.\item A load grows evenly from 2 to 5~kN/m over 3~m.\item $w=w_0\sin\frac{\pi x}L$ for $0\le x\le L$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A steel plate covers $0\le x\le300$, $0\le y\le200$ (in mm). It has a round hole with a radius of 40~mm around $(200,130)$. Find its centroid.
+\end{problem}
+\begin{problem}
+A $90\dg$ bend of steel pipe has an outer diameter of 114~mm and an inner one of 102~mm. Its center line has the radius 0.30~m. Find its mass with 7{,}850~kg/m$^3$, and the outer area that you must paint.
+\end{problem}
+\begin{problem}
+A steel tube has a rectangular section, 100~mm high and 60~mm wide outside, with walls 5~mm thick. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find both second moments about its axes of symmetry.\item A solid square bar contains the same metal. Find its second moment. How many times stiffer is the tube on edge, if stiffness goes with $I$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A light beam of 5~m rests on supports at its ends and carries 6~kN at 2~m from the left end. Find $V$ and $M$ at 1~m and at 4~m, each from the left part and from the right part.
+\end{problem}
+\begin{problem}
+A beam of 6~m on two end supports has $V=5$~kN for $0<x<2$~m. At 2~m $V$ jumps to $-1$~kN, and from there it falls evenly to $-4$~kN at 6~m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which loads does the beam carry?\item Find its greatest bending moment.\item How can you see from $V$ alone that no couple acts on it?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The centroid of a plate always lies on the plate.\item Of all level axes, the one through the centroid gives a section its smallest $I$.\item Where $M$ is greatest, $V=0$.\item For a square, $I_{xy}=0$ for every pair of perpendicular axes through its center.\item If you double every load on a light cable that doesn't stretch, it keeps its shape.\item A three-hinged arch in the shape of a parabola never has a bending moment.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A gate in a canal wall is 1.2~m wide and 1.5~m high. Its upper edge lies 2.0~m below the surface and is hinged. The lower edge leans against a stop. Behind the gate is air. Find the force of the water and where it acts, then the force on the stop and on the hinge.
+\end{problem}
+\begin{problem}
+\begin{minipage}[t]{104mm}
+A table top is L-shaped, as in the figure (in meters), and has 20~kg per square meter. Light legs stand at the corners $A$, $B$ and $C$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its centroid.\item Find the force on each leg.\item Somebody sits down on the corner $D$. From which mass on does the table tip over? About which line?\end{mbrow}
+\end{minipage}\hfill\begin{minipage}[t]{42mm}\vspace{-3mm}\centering
+\begin{tikzpicture}[fig,scale=1.35]
+\draw[body](0,0)--(1.6,0)--(1.6,0.8)--(0.8,0.8)--(0.8,1.6)--(0,1.6)--cycle;
+\foreach\p/\n/\a in{(0,0)/A/north east,(1.6,0)/B/north west,(0,1.6)/C/south east}{\fill\p circle(1.6pt);\node[anchor=\a,inner sep=1.5pt]at\p{$\n$};}
+\node[anchor=south west,inner sep=1.5pt]at(1.6,0.8){$D$};
+\draw[dim](0,-0.3)--(1.6,-0.3);\node[anchor=north,inner sep=2pt]at(0.8,-0.3){1.6};\draw[dim](-0.3,0)--(-0.3,1.6);\node[anchor=east,inner sep=2pt]at(-0.3,0.8){1.6};
+\draw[dim](0,1.78)--(0.8,1.78);\node[anchor=south,inner sep=2pt]at(0.4,1.78){0.8};\draw[dim](1.42,0)--(1.42,0.8);\node[anchor=east,inner sep=2pt]at(1.42,0.4){0.8};
+\end{tikzpicture}
+\end{minipage}
+\end{problem}
+\begin{problem}
+A bridge beam is welded from two flanges of $200\times15$~mm and a web between them, 270~mm high and 10~mm thick. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $I_x$ about the level axis through the centroid, and $I_y$.\item Which share of the metal is in the web, and which share of $I_x$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A Z-shaped steel rail consists of an upright web of $10\times120$~mm around the origin and two flanges of $40\times10$~mm. The upper flange has its center at $(25,55)$, the lower one at $(-25,-55)$. Find $I_x$, $I_y$, $I_{xy}$, the principal values and the angle of axis~1.
+\end{problem}
+\begin{problem}
+A weightlifter holds a bar at rest. It is 2.2~m long, weighs 20~kg (evenly spread), and carries 60~kg at 0.75~m on each side of the middle. The hands hold it 0.30~m on each side of the middle. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the force of each hand.\item Find $M$ at a hand and in the middle.\item Which side of the bar is stretched? Sketch $V$ and $M$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A slackline spans 25~m between two trees. A person of 70~kg stands in the middle, and the line sags by 1.4~m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its greatest tension.\item The person walks on and stops 5~m from one tree. The line doesn't stretch, and its own weight is small. How deep does it sag there, and what is the greatest tension now?\end{mbrow}
+\end{problem}
+\begin{problem}
+Each wing of an airplane is 12~m long and carries 98~kN of lift in steady flight. The lift per meter falls evenly from the body to 0 at the tip. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the bending moment where the wing meets the body. Which side of the wing is stretched?\item An engine of 1{,}500~kg hangs under each wing, 4.0~m from the body. How does it change this moment? What happens to it on the ground?\end{mbrow}
+\end{problem}
+\begin{problem}
+A power line with 12~N per meter spans 250~m and is pulled with $H=15$~kN. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its sag with the parabola and with the catenary.\item How much longer than the span is it?\item Ice adds 10~N per meter. The line hardly stretches. Find the new $H$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A material ropeway spans 60~m, and its right end is 12~m higher than its left one. Three buckets of 5.0~kN each hang at 15, 30 and 45~m. The middle one hangs 9.0~m below the line between the ends. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $H$.\item Find the depths of the other two.\item Where is the tension greatest, and how large is it?\end{mbrow}
+\end{problem}
+\begin{problem}
+A hall has a roof of two straight beams, joined by a hinge at the ridge and hinged to low walls at their feet. The span is 16~m and the ridge is 4.0~m above the feet. Snow lies on it with 3.0~kN per meter of span. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $H$ and the bending moment in the middle of a beam.\item Compare this moment with that of a level beam of 8~m. Why are they the same?\item The walls can't take the push. What do you add, and how large is the force in it?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Estimate to a power of ten the bending moment at the foot of a large tree in a storm of 30~m/s. Then estimate the pulls and pushes in the trunk there.
+\end{problem}
+\begin{problem}
+(Computer.) A shelf of 1.0~m carries 200~N/m. Its two supports stand at the distance $a$ from its ends. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use \cmd{beamvm} to find the $a$ for which the greatest $|M|$ is smallest. How much smaller is it than with supports at the ends?\item Which condition decides? Use it to find $a$ exactly.\end{mbrow}
+\end{problem}
+\begin{problem}
+A triangle has $I=\frac1{12}bh^3$ about its base $b$. You need $I$ about the line through its tip, parallel to the base. Kim adds $Ad^2$ with $d=h$ and gets $\frac7{12}bh^3$. Lee integrates and gets $\frac14bh^3$. Who is right? Find the mistake, and get the right result with the parallel axis theorem.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Suppose a shape has the same $I$ about three different axes through its centroid. Show that it has the same $I$ about all of them.\item Show that this is so for every regular polygon.\item It is possible without any symmetry. Take the steel angle of Section~3.4 and two disks with a radius of 10~mm, one on each side of the centroid on axis~1, at the same distance $c$. Find $c$ so that the three pieces together have the same $I$ about all axes through the centroid.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A truck with the axle loads $P_1$ and $P_2$, a distance $s$ apart, crosses a beam of the span $L$ on end supports. Let $R=P_1+P_2$, and let $e$ be the distance of $R$ from the axle $P_1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Why is the greatest moment always under an axle?\item With both axles on the beam, show that the moment under $P_1$ is greatest when the middle of the beam lies halfway between $P_1$ and $R$. Find this moment.\item Let $P_1=80$~kN, $P_2=40$~kN, $s=3.6$~m, $L=15$~m. Find the greatest moment of the whole crossing, and compare it with $P_1$ alone in the middle.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A cable of the weight $w_0$ per meter hangs between two points of the same height, the distance $L$ apart. Cut too short, it is nearly straight and the tension is huge. Cut too long, its own weight pulls hard. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write the tension at the ends as a function of $u=\frac L{2a}$, and find where it is smallest.\item How large are the sag and the tension then?\item A certain steel wire can just carry 20~km of itself, hanging straight down. How wide a gap can it span?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+A concrete dam (2{,}400~kg/m$^3$) has a triangular section with an upright face to the water, the height $h$ and the base $b$. The water reaches the top. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The ground presses upward on the base, and this pressure changes evenly from the heel (at the water) to the toe. Show that it is nowhere negative only if the resultant of weight and water force hits the base in its middle third.\item Which base does the dam need so that it isn't lifted at the heel? Calculate it for $h=40$~m.\item Water creeps under the base. There it presses upward, with the full pressure $\rho gh$ at the heel and 0 at the toe. Which base is needed now?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+An arch is a half circle of the radius $r$ with hinges at both feet and at the crown. It carries $w$ per meter of span. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $H$ and show that $M=-\frac w2\,y\,(r-y)$ at the height $y$.\item Where is $|M|$ greatest, and how large is it? How far does the line of thrust run from the arch there, measured vertically?\item For which load $w(x)$, with $w_0$ at the crown, would the half circle not bend at all? What does this say about old stone bridges, whose spaces beside the crown are filled with rubble?\end{mbrow}
+\end{starproblem}
+\countproblems
+
+\endgroup
