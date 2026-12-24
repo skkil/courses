@@ -1,0 +1,423 @@
+\chapter{Multiple Integrals}
+
+\begin{opening}
+How much rain fell on a county, and how much does a planet weigh?
+\end{opening}
+
+\bigpicture
+
+Lay a grid of squares over the rain map in Figure~\ref{fig:m63map}. In each square, multiply the depth of the rain by the area: 1~mm on 1~km$^2$ is 1{,}000~m$^3$ of water. Add all squares that belong to the county. In the lab this gives 16.6 million~m$^3$ on 686~km$^2$, or 24.2~mm on average. With smaller squares the sum approaches a number, the \emph{double integral} of the rainfall over the county. If there is a formula for the rainfall, add all squares of one thin strip first and then the strips. This makes two ordinary integrals out of the double one. In space the same sums give the mass of a body, its center and its resistance to turning.
+
+Squares don't fit a disk, a pipe or a planet. So take a grid that does, and correct for the size of its cells. A map that bends a grid, as on the right, multiplies areas near each point by one factor, a determinant of partial derivatives. With this factor the integral over a planet becomes one over a box, with constant limits. It even gives the area under the bell curve.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.13,yshift=5cm]
+\foreach\p in{{(6,22)}}\fill[mbblue!10]\p rectangle++(2,2);
+\foreach\p in{{(6,18)},{(6,20)},{(8,20)},{(8,22)},{(8,24)},{(10,24)}}\fill[mbblue!16]\p rectangle++(2,2);
+\foreach\p in{{(4,12)},{(4,14)},{(6,14)},{(6,16)},{(8,16)},{(8,18)},{(10,20)},{(10,22)},{(30,4)}}\fill[mbblue!21]\p rectangle++(2,2);
+\foreach\p in{{(4,10)},{(6,12)},{(8,14)},{(10,2)},{(10,16)},{(10,18)},{(12,2)},{(12,22)},{(12,24)},{(14,4)},{(16,4)},{(18,4)},{(20,4)},{(22,4)},{(24,4)},{(26,4)},{(28,4)},{(32,6)},{(34,8)}}\fill[mbblue!27]\p rectangle++(2,2);
+\foreach\p in{{(4,6)},{(4,8)},{(6,4)},{(6,10)},{(8,4)},{(8,12)},{(10,4)},{(10,14)},{(12,4)},{(12,16)},{(12,18)},{(12,20)},{(14,6)},{(16,6)},{(18,6)},{(20,6)},{(22,6)},{(24,6)},{(26,6)},{(28,6)},{(30,6)},{(32,8)},{(34,10)},{(36,24)}}\fill[mbblue!32]\p rectangle++(2,2);
+\foreach\p in{{(6,6)},{(6,8)},{(8,6)},{(8,8)},{(8,10)},{(10,6)},{(10,10)},{(10,12)},{(12,6)},{(12,8)},{(12,10)},{(12,12)},{(12,14)},{(14,8)},{(14,20)},{(14,22)},{(16,8)},{(18,8)},{(30,8)},{(36,22)}}\fill[mbblue!37]\p rectangle++(2,2);
+\foreach\p in{{(10,8)},{(14,10)},{(14,12)},{(14,14)},{(14,16)},{(14,18)},{(16,10)},{(20,8)},{(22,8)},{(24,8)},{(26,8)},{(28,8)},{(32,10)},{(34,12)},{(34,24)}}\fill[mbblue!43]\p rectangle++(2,2);
+\foreach\p in{{(16,12)},{(16,14)},{(16,20)},{(16,22)},{(18,10)},{(20,10)},{(30,10)},{(32,12)},{(32,24)},{(34,14)},{(34,16)},{(34,20)},{(34,22)}}\fill[mbblue!48]\p rectangle++(2,2);
+\foreach\p in{{(16,16)},{(16,18)},{(18,12)},{(22,10)},{(28,10)},{(28,26)},{(34,18)}}\fill[mbblue!54]\p rectangle++(2,2);
+\foreach\p in{{(18,14)},{(18,22)},{(20,12)},{(20,24)},{(24,10)},{(24,26)},{(26,10)},{(26,26)},{(30,12)},{(30,24)},{(32,14)},{(32,22)}}\fill[mbblue!59]\p rectangle++(2,2);
+\foreach\p in{{(18,16)},{(18,18)},{(18,20)},{(22,12)},{(22,24)},{(28,12)},{(28,24)},{(32,16)},{(32,18)},{(32,20)}}\fill[mbblue!64]\p rectangle++(2,2);
+\foreach\p in{{(20,14)},{(20,22)},{(24,12)},{(24,24)},{(26,12)},{(26,24)},{(30,14)},{(30,22)}}\fill[mbblue!70]\p rectangle++(2,2);
+\foreach\p in{{(20,16)},{(20,18)},{(20,20)},{(22,14)},{(22,22)},{(28,14)},{(28,22)},{(30,16)},{(30,18)},{(30,20)}}\fill[mbblue!75]\p rectangle++(2,2);
+\foreach\p in{{(22,16)},{(22,20)},{(24,14)},{(24,22)},{(26,14)},{(26,22)},{(28,16)},{(28,20)}}\fill[mbblue!81]\p rectangle++(2,2);
+\foreach\p in{{(22,18)},{(24,16)},{(24,20)},{(26,16)},{(26,20)},{(28,18)}}\fill[mbblue!86]\p rectangle++(2,2);
+\foreach\p in{{(24,18)},{(26,18)}}\fill[mbblue!91]\p rectangle++(2,2);
+\begin{scope}\clip(3,6)--(12,2)--(20,5)--(31,3)--(37,10)--(35,17)--(38,25)--(27,28)--(18,24)--(8,27)--(5,16)--cycle;\draw[white,line width=0.3pt,step=2](0,0)grid(40,30);\end{scope}
+\draw[main,line width=1pt](3,6)--(12,2)--(20,5)--(31,3)--(37,10)--(35,17)--(38,25)--(27,28)--(18,24)--(8,27)--(5,16)--cycle;
+\draw[latex-latex](0,-1.6)--node[anchor=north]{40 km}(40,-1.6);\draw[mbgrid](0,0)rectangle(40,30);
+\end{scope}
+\begin{scope}[xshift=52mm,yshift=1mm,scale=1.9]
+\fill[mbtint](1,1)rectangle(2,2);\fill[mbblue!50](1,1)rectangle(1.2,1.2);\fill[mbblue!50](1.8,1.8)rectangle(2,2);
+\foreach\k in{0,...,5}{\draw[mbblue!60](1+0.2*\k,1)--(1+0.2*\k,2)(1,1+0.2*\k)--(2,1+0.2*\k);}
+\draw[main](1,1)rectangle(2,2);
+\draw[-latex](0.8,0.82)--(2.25,0.82)node[anchor=west]{$u$};\draw[-latex](0.82,0.8)--(0.82,2.2)node[anchor=south]{$v$};
+\foreach\k in{1,2}{\node[anchor=north]at(\k,0.8){\k};\node[anchor=east]at(0.8,\k){\k};}
+\end{scope}
+\draw[maparrow](9.75,2.75)--node[anchor=south]{$T$}(10.65,2.75);
+\begin{scope}[xshift=126mm,yshift=-3mm,scale=0.5]
+\fill[mbtint]plot[domain=1:2,samples=20,variable=\t]({\t*\t-1},{2*\t})--plot[domain=1:2,samples=20,variable=\t]({4-\t*\t},{4*\t})--plot[domain=2:1,samples=20,variable=\t]({\t*\t-4},{4*\t})--plot[domain=2:1,samples=20,variable=\t]({1-\t*\t},{2*\t})--cycle;
+\foreach\a in{1,1.8}\fill[mbblue!50]plot[domain=\a:\a+0.2,samples=5,variable=\t]({\t*\t-\a*\a},{2*\a*\t})--plot[domain=\a:\a+0.2,samples=5,variable=\t]({(\a+0.2)^2-\t*\t},{2*(\a+0.2)*\t})--plot[domain=\a+0.2:\a,samples=5,variable=\t]({\t*\t-(\a+0.2)^2},{2*(\a+0.2)*\t})--plot[domain=\a+0.2:\a,samples=5,variable=\t]({\a*\a-\t*\t},{2*\a*\t})--cycle;
+\foreach\k in{1,1.2,...,2.01}{\draw[mbblue!60]plot[domain=1:2,samples=20,variable=\t]({\t*\t-\k*\k},{2*\k*\t});\draw[mbblue!60]plot[domain=1:2,samples=20,variable=\t]({\k*\k-\t*\t},{2*\k*\t});}
+\draw[main]plot[domain=1:2,samples=20,variable=\t]({\t*\t-1},{2*\t})--plot[domain=1:2,samples=20,variable=\t]({4-\t*\t},{4*\t})--plot[domain=2:1,samples=20,variable=\t]({\t*\t-4},{4*\t})--plot[domain=2:1,samples=20,variable=\t]({1-\t*\t},{2*\t})--cycle;
+\draw[-latex](-3.6,1.3)--(4.3,1.3)node[anchor=west]{$x$};\draw[-latex](-3.6,1.3)--(-3.6,8.7)node[anchor=south]{$y$};
+\foreach\k in{-3,0,3}\draw(\k,1.4)--(\k,1.2)node[anchor=north]{$\k$};\foreach\k in{2,8}\draw(-3.5,\k)--(-3.7,\k)node[anchor=east]{\k};
+\end{scope}
+\end{tikzpicture}
+\caption{Rain on a county, and the map $x=u^2-v^2$, $y=2uv$. It makes one dark cell three times as large as the other.}\label{fig:m63map}
+\end{figure}
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}
+\section{Adding over a region}
+
+\keyidea{Cut the region into small cells, multiply the area of each by a value of $f$ in it, and add. Do it strip by strip, and one double integral becomes two ordinary ones.}
+
+\begin{definition}{Double integral}\label{def:m63dbl}\index{double integral}
+Cut the rectangle $R$: $a\le x\le b$, $c\le y\le d$ into $mn$ equal cells of the area $\Delta A=\Delta x\,\Delta y$, and choose a point $\vc p_{ij}$ in each. If the sums $\sum_{i=1}^m\sum_{j=1}^nf(\vc p_{ij})\,\Delta A$ approach one number as $m,n\to\infty$, however the points are chosen, then $f$ is \emph{integrable} on $R$, and the number is the \term{double integral} $\iint_Rf\,dA$.
+
+For a bounded set $D$ take a rectangle $R$ around it and give $f$ the value 0 on the rest of $R$. The \emph{area} of $D$ is $A=\iint_D1\,dA$, and for $A>0$ the \emph{average} of $f$ on $D$ is $\frac1A\iint_Df\,dA$.\index{average value!over a region}
+\end{definition}
+
+\begin{theorem}{Existence, and Fubini's theorem}\label{thm:m63fub}\index{Fubini's theorem}\index{iterated integral}
+\begin{parts}
+\item Let $D$ be bounded and closed, and let its boundary consist of finitely many graphs $y=g(x)$ or $x=h(y)$ of continuous functions on closed intervals. We call such a set a \emph{region}. Every continuous function on $D$ is integrable on $D$.
+\item If $f$ is continuous on the rectangle $a\le x\le b$, $c\le y\le d$, then
+\[\iint_Rf\,dA=\int_a^b\left(\int_c^df(x,y)\,dy\right)dx=\int_c^d\left(\int_a^bf(x,y)\,dx\right)dy.\]
+\end{parts}
+\end{theorem}
+
+Volume~M15, Chapter~8 proves both, and Volume~M31, Chapter~5 proves (b) in full strength. The idea of (a) is that $f$ varies little in a small cell and that the cells on the boundary have a total area that goes to 0. For (b), think of a table of numbers, which you can add row by row or column by column. In these \emph{iterated integrals} the inner one treats the other variable as a constant.
+
+Where $f\ge0$, $\iint_Df\,dA$ is the volume between $D$ and the graph of $f$, and where $f<0$ it counts as negative. Sums, multiples and cutting $D$ in two work as for one variable. If $m\le f\le M$ on $D$, then $mA\le\iint_Df\,dA\le MA$.
+
+\textbf{Rain with a formula.} On a rectangle of 40 by 30~km the rainfall is $f(x,y)=50-\frac{x^2}{80}-\frac{y^2}{45}$ (in mm, with $x$ and $y$ in km). Hold $x$ fixed and integrate over $y$. This is the area $A(x)$ of one slice of the volume under the graph. Then add the slices:
+\[A(x)=\int_0^{30}\Bigl(50-\frac{x^2}{80}-\frac{y^2}{45}\Bigr)dy=1{,}300-\frac{3x^2}8,\qquad\int_0^{40}\Bigl(1{,}300-\frac{3x^2}8\Bigr)dx=44{,}000.\]
+The unit is mm$\,\cdot\,$km$^2$, so 44 million~m$^3$ fell, on average $\frac{44{,}000}{1{,}200}\approx36.7$~mm. For a product the double integral splits, since each integral treats the other factor as a constant: $\iint_Rg(x)h(y)\,dA=\int_a^bg(x)\,dx\cdot\int_c^dh(y)\,dy$.
+
+\quickq{Calculate $\iint_R6x^2y\,dA$ for $0\le x\le2$, $0\le y\le1$, and the average of $6x^2y$ on $R$.}
+
+\section{Limits and their order}
+
+\keyidea{The inner limits are curves that depend on the outer variable. The outer limits are numbers. If one order is impossible, draw the region and cut it in the other direction.}
+
+\begin{theorem}{Regions between two graphs}\label{thm:m63gen}\index{order of integration}
+Let $g_1\le g_2$ be continuous on $[a,b]$, and let $f$ be continuous on $D$: $a\le x\le b$, $g_1(x)\le y\le g_2(x)$. Then $\iint_Df\,dA=\int_a^b\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\,dx$. In the same way, $\iint_Df\,dA=\int_c^d\int_{h_1(y)}^{h_2(y)}f(x,y)\,dx\,dy$ for $D$: $c\le y\le d$, $h_1(y)\le x\le h_2(y)$.
+\end{theorem}
+
+(Proof: Volume~M15, Chapter~8.) For the limits, draw the region and \emph{one} strip in it. The curves where it ends are the inner limits. If other strips end on other curves, cut the region into parts.
+
+\begin{minipage}[c]{99mm}\setlength{\parskip}{0.6em}
+\textbf{Why both orders agree on a triangle.} Let $|f|\le M$ on $0\le y\le x\le a$. Fill the triangle with $n$ blocks of the width $\frac an$ (Figure~\ref{fig:m63tri}, left). On each block both orders agree by Theorem~\ref{thm:m63fub}. On every vertical and every horizontal line the blocks miss at most the length $\frac an$. So each order changes by at most $M\cdot\frac an\cdot a$, and the two differ by at most $\frac{2Ma^2}n$, for \emph{every} $n$. Hence they are equal:
+\[\int_0^a\!\int_0^xf(x,y)\,dy\,dx=\int_0^a\!\int_y^af(x,y)\,dx\,dy.\]
+\end{minipage}\hfill\begin{minipage}[c]{53mm}\centering\captionsetup{width=53mm}
+\begin{tikzpicture}[fig,scale=0.6]
+\begin{scope}
+\draw[main,fill=mbtint](0,0)--(3,0)--(3,3)--cycle;
+\foreach\k in{1,...,5}\draw[mbblue,fill=mbmid!75](0.5*\k,0)rectangle(0.5*\k+0.5,0.5*\k);\draw[main](0,0)--(3,0)--(3,3)--cycle;
+\draw[-latex](-0.2,0)--(3.5,0)node[anchor=north,inner sep=3pt]{$x$};\draw[-latex](0,-0.2)--(0,3.3)node[anchor=south]{$y$};\node[anchor=north]at(2.9,0){$a$};
+\end{scope}
+\begin{scope}[xshift=40mm]
+\draw[main,fill=mbtint](0,0)--(3,0)--(3,3)--cycle;\fill[mbblue!30](0.9,0)rectangle(1.1,1.0);\draw[-latex,line width=0.8pt](1.0,0.05)--(1.0,0.95);
+\fill[mbblue!30](1.8,1.6)rectangle(3,1.8);\draw[-latex,line width=0.8pt](1.75,1.7)--(2.95,1.7);\draw[main](0,0)--(3,0)--(3,3)--cycle;
+\draw[-latex](-0.2,0)--(3.5,0)node[anchor=north,inner sep=3pt]{$x$};\draw[-latex](0,-0.2)--(0,3.3)node[anchor=south]{$y$};\node[anchor=north]at(2.9,0){$a$};
+\node[anchor=south east,inner sep=1pt]at(2.05,2.1){$y=x$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Blocks, and one strip for each order.}\label{fig:m63tri}
+\end{minipage}
+
+\vspace{0.6em}
+This can make an impossible integral easy. In $\int_0^1\int_y^1e^{x^2}\,dx\,dy$ the inner one has no elementary antiderivative. But the region is the triangle $0\le y\le x\le1$, and in the other order the inner integral supplies the missing factor $x$:
+\[\int_0^1\int_y^1e^{x^2}\,dx\,dy=\int_0^1\int_0^xe^{x^2}\,dy\,dx=\int_0^1x\,e^{x^2}\,dx=\Bigl[\tfrac12e^{x^2}\Bigr]_0^1=\frac{e-1}2\approx0.859.\]
+
+\quickq{A pond lies between the shore $y=x^2$ and a straight wall $y=4$ (in m) and is $0.3+0.15y$ deep. How much water is in it? Set up both orders and take the easier one.}
+
+\section{Solids, balance and inertia}
+
+\keyidea{Cut a solid into small boxes and add them column by column or slice by slice. With the density you get its mass, its center and its resistance to turning.}
+
+The \term{triple integral} $\iiint_Ef\,dV$ is defined like the double one, with boxes of the volume $\Delta V=\Delta x\,\Delta y\,\Delta z$ in place of cells, and $\iiint_E1\,dV$ is the volume of $E$. Fubini's theorem holds too (Volume~M15, Chapter~8).
+
+\begin{property}{Columns and slices}\label{prop:m63tri}\index{Fubini's theorem!in space}
+Let $f$ be continuous on the solid $E$.
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=1pt]
+\item \textbf{Columns.} If $E$ lies over the region $D$ in the $xy$-plane, between the graphs of two continuous functions $g_1\le g_2$ on $D$, then $\iiint_Ef\,dV=\iint_D\left(\int_{g_1(x,y)}^{g_2(x,y)}f\,dz\right)dA$.
+\item \textbf{Slices.} If $E$ lies between $z=c$ and $z=d$, and every slice $E_z$ with $c<z<d$ is a region, then $\iiint_Ef\,dV=\int_c^d\left(\iint_{E_z}f\,dA\right)dz$.
+\end{itemize}
+\end{property}
+
+\begin{minipage}[c]{73mm}\setlength{\parskip}{0.6em}
+The variables can exchange their roles, so there are six orders. For $f=1$, slices are the volume formula of Volume~M4, Chapter~3. So every direction of slicing gives the same volume.
+
+For the solid between the coordinate planes and the plane $6x+3y+2z=6$, a column runs from $z=0$ up to $z=3-3x-\frac32y$. The plane meets the floor in the line $6x+3y=6$. So the shadow is $0\le x\le1$, $0\le y\le2-2x$.
+\end{minipage}\hfill\begin{minipage}[c]{80mm}\centering\captionsetup{width=78mm}
+\resizebox{78mm}{!}{\begin{tikzpicture}[fig,x={(-1.15cm,-0.6cm)},y={(0.95cm,-0.28cm)},z={(0cm,0.78cm)}]
+\begin{scope}
+\draw[mbmid,fill=mbtint](0,0,0)--(1,0,0)--(0,2,0)--cycle;
+\draw[helper](0,0,0)--(1,0,0)(0,0,0)--(0,2,0)(0,0,0)--(0,0,3);
+\draw[mbblue,fill=mbmid!90](0.4,0.55,0)--(0.4,0.75,0)--(0.4,0.75,0.675)--(0.4,0.55,0.975)--cycle;
+\draw[mbblue,fill=mbmid!55](0.3,0.75,0)--(0.4,0.75,0)--(0.4,0.75,0.675)--(0.3,0.75,0.975)--cycle;
+\draw[mbblue,fill=mbblue!70](0.3,0.55,1.275)--(0.4,0.55,0.975)--(0.4,0.75,0.675)--(0.3,0.75,0.975)--cycle;
+\draw[main](1,0,0)--(0,2,0)--(0,0,3)--cycle;
+\draw[-latex](1,0,0)--(1.4,0,0)node[anchor=north east,inner sep=1pt]{$x$};\draw[-latex](0,2,0)--(0,2.6,0)node[anchor=west]{$y$};\draw[-latex](0,0,3)--(0,0,3.5)node[anchor=south]{$z$};
+\node[anchor=south east,inner sep=2pt]at(1,0,0.05){1};\node[anchor=south west,inner sep=2pt]at(0,2,0){2};\node[anchor=east]at(0,0,3){3};
+\node[anchor=north]at(0.75,0.95,-0.1){$D$};\draw[black!60](0.72,0.93,-0.1)--(0.55,0.5,0);
+\end{scope}
+\begin{scope}[xshift=54mm]
+\draw[helper](0,0,0)--(1,0,0)(0,0,0)--(0,2,0)(0,0,0)--(0,0,3);
+\draw[mbblue,fill=mbmid!75](0,0,1.2)--(0.6,0,1.2)--(0,1.2,1.2)--cycle;
+\draw[main](1,0,0)--(0,2,0)--(0,0,3)--cycle;
+\draw[-latex](1,0,0)--(1.4,0,0)node[anchor=north east,inner sep=1pt]{$x$};\draw[-latex](0,2,0)--(0,2.6,0)node[anchor=west]{$y$};\draw[-latex](0,0,3)--(0,0,3.5)node[anchor=south]{$z$};
+\node[anchor=west]at(0,1.45,2.0){$E_z$};\draw[black!60](0,1.45,2.0)--(0.15,0.55,1.2);
+\end{scope}
+\end{tikzpicture}}
+\captionof{figure}{One solid in columns and in slices.}\label{fig:m63tet}
+\end{minipage}
+\[V=\int_0^1\int_0^{2-2x}\int_0^{3-3x-\frac32y}dz\,dy\,dx=\int_0^1\int_0^{2-2x}\Bigl(3-3x-\frac32y\Bigr)dy\,dx=\int_0^13(1-x)^2\,dx=1.\]
+
+\textbf{Mass and center.} Let a body fill $E$ with the continuous density $\delta\ge0$, in kg/m$^3$. A small box has the mass $\delta\,dV$. So the mass $M$ (not 0) and the \term{center of mass} $(\bar x,\bar y,\bar z)$ are
+\[M=\iiint_E\delta\,dV,\qquad\bar x=\frac1M\iiint_Ex\,\delta\,dV,\qquad\text{and in the same way }\bar y,\bar z.\]
+If $\delta$ is constant, it cancels, and the center is the \emph{centroid} of $E$. For a thin plate use $\iint_D$ and a density per area.
+
+\begin{theorem}{Centroid of a tetrahedron}\label{thm:m63cen}\index{centroid!of a tetrahedron}
+The centroid of a tetrahedron lies above each face at a quarter of the height over this face. It is the average of the four corners.
+\end{theorem}
+\begin{proof}
+Put one face, with the area $B$, into the plane $z=0$, and let $h$ be the height over it. The slice at the height $z$ is this face reduced by the factor $u=1-\frac zh$, so it has the area $Bu^2$. With $dz=-h\,du$,
+\[V=\int_0^1Bu^2\,h\,du=\frac{Bh}3,\qquad\iiint_Ez\,dV=\int_0^1h(1-u)\,Bu^2\,h\,du=Bh^2\left(\frac13-\frac14\right)=\frac{Bh^2}{12}.\]
+So $\bar z=\frac h4$. The average of the corners has the height $\frac{0+0+0+h}4$ too, and the same holds over every face. The heights over three faces determine a point, so the two points are equal.
+\end{proof}
+
+\textbf{Turning.} If a body turns with the angular speed $\omega$, a box at the distance $s$ from the axis has the speed $s\omega$. So the energy is $\frac12I\omega^2$ with the \term{moment of inertia}
+\[I=\iiint_Es^2\,\delta\,dV,\qquad\text{for the $z$-axis}\quad I=\iiint_E(x^2+y^2)\,\delta\,dV.\]
+
+\begin{theorem}{Parallel axes}\label{thm:m63par}\index{parallel axis theorem}
+Let $I_c$ be the moment of inertia of a body of the mass $M$ about an axis through its center of mass. About a parallel axis at the distance $d$ it is $I=I_c+Md^2$.
+\end{theorem}
+\begin{proof}
+Put the origin in the center of mass and the $z$-axis along the first axis. The other axis passes through $(p,q,0)$ with $p^2+q^2=d^2$. The squared distance from it is $(x-p)^2+(y-q)^2=(x^2+y^2)-2px-2qy+d^2$. Multiply by $\delta$ and integrate: $I=I_c-2pM\bar x-2qM\bar y+Md^2$, and $\bar x=\bar y=0$.
+\end{proof}
+
+\quickq{A thin rod of the mass $M$ and the length $L$ has $I_c=\frac1{12}ML^2$ about its middle. Find $I$ about one end, and again from the integral $\int_0^Lx^2\,\frac ML\,dx$.}
+
+\section{The area factor}
+
+\keyidea{Near each point a smooth map is almost linear, so it multiplies small areas by $|\det J|$. Write $f$ in the new variables, multiply by this factor, and integrate over the new region.}
+
+Let $T$ send $(u,v)$ to $(x,y)$, with continuous partial derivatives. By the linear approximation (Chapter~1) small steps $\Delta u$ and $\Delta v$ move the image by about $(x_u,y_u)\,\Delta u$ and $(x_v,y_v)\,\Delta v$. So a small cell becomes nearly the parallelogram between these two vectors. Its area is $|\det J|\,\Delta u\,\Delta v$ (Volume~M5, Chapter~2), with the Jacobian matrix $J$.
+
+\begin{definition}{Jacobian determinant}\label{def:m63jac}
+The \term{Jacobian determinant} of $(x,y)=T(u,v)$ is $\displaystyle\frac{\partial(x,y)}{\partial(u,v)}=\det J=x_uy_v-x_vy_u$. For three variables take the $3\times3$ determinant. Then $|\det J|$ is the factor for volumes.
+\end{definition}
+
+\begin{theorem}{Linear change of variables}\label{thm:m63lin}\index{change of variables!linear}
+Let the invertible $2\times2$ matrix $A$ send the region $D$ onto $A(D)$, and let $f$ be continuous on $A(D)$. Then
+\[\iint_{A(D)}f(\vc x)\,dA=|\det A|\iint_Df(A\vc u)\,du\,dv.\]
+In particular, every area is multiplied by $|\det A|$. The same holds in $n$ dimensions.
+\end{theorem}
+\begin{proof}
+Give $f$ the value 0 outside $A(D)$, so that both integrals run over the whole plane. If the formula holds for two matrices, it holds for their product, because determinants multiply. Every invertible matrix is a product of elementary ones (Volume~M5, Chapter~1), so three kinds of maps are enough. For an exchange $x=v$, $y=u$ the order of integration doesn't matter, and $|\det|=1$. For a stretch $x=ku$, $y=v$, substitution gives $\int f(x,y)\,dx=|k|\int f(ku,y)\,du$ for each $y$. A shear $x=u+cv$, $y=v$ only shifts the inner integral for each $y$, and $\det=1$.
+\end{proof}
+
+So $x=au$, $y=bv$ makes the unit disk into an ellipse with the half axes $a,b$ and the area $\pi ab$.
+
+The factor of a curved map changes from place to place. For the map in Figure~\ref{fig:m63map} it is $4(u^2+v^2)$: 8 at the lower left corner of the square and 32 at the upper right one. By the chain rule and $\det(AB)=\det A\,\det B$, the factors of two maps multiply if one follows the other. So the inverse map has the inverse factor, $\frac{\partial(x,y)}{\partial(u,v)}=1\big/\frac{\partial(u,v)}{\partial(x,y)}$.\index{Jacobian determinant!of the inverse map}
+
+\begin{theorem}{Change of variables}\label{thm:m63change}\index{change of variables}
+Let $D$ be a region, and let $T$ have continuous partial derivatives on an open set that contains $D$. Suppose that $T$ is one-to-one with $\det J\ne0$ inside $D$ (the edge may be an exception). If $f$ is continuous on $T(D)$, then
+\[\iint_{T(D)}f(x,y)\,dx\,dy=\iint_Df\bigl(x(u,v),y(u,v)\bigr)\,\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv.\]
+\end{theorem}
+
+The same holds in space. The idea is the linear theorem on each small cell, and Volume~M15, Chapter~8 proves that the errors together vanish. Note that $\det J\ne0$ makes $T$ one-to-one only \emph{near} each point: our map sends both $(1,1)$ and $(-1,-1)$ to $(0,2)$. In practice, choose $u$ and $v$ so that they are constant on the edges of the region. If you have them as functions of $x$ and $y$, find $\frac{\partial(u,v)}{\partial(x,y)}$ and invert it.
+
+\quickq{$D$ is bounded by the lines $2x+y=1$, $2x+y=4$, $x-y=0$ and $x-y=2$. Find its area.}
+
+\section{Polar coordinates and the bell curve}
+
+\keyidea{Cut with circles and rays. A small cell has the sides $dr$ and $r\,d\theta$, so $dA=r\,dr\,d\theta$.}
+
+\begin{theorem}{Double integral in polar coordinates}\label{thm:m63polar}\index{double integral!in polar coordinates}\index{polar coordinates!in double integrals}
+Let $D$ be the region $\alpha\le\theta\le\beta$, $g_1(\theta)\le r\le g_2(\theta)$ with $\beta-\alpha\le2\pi$ and continuous $0\le g_1\le g_2$. If $f$ is continuous on $D$, then
+\[\iint_Df(x,y)\,dA=\int_\alpha^\beta\int_{g_1(\theta)}^{g_2(\theta)}f(r\cos\theta,\,r\sin\theta)\;r\,dr\,d\theta.\]
+\end{theorem}
+\begin{proof}
+For $x=r\cos\theta$, $y=r\sin\theta$ the determinant is $\cos\theta\cdot r\cos\theta+r\sin\theta\cdot\sin\theta=r$. The map is one-to-one except where $r=0$ or where the rays $\theta=\alpha$ and $\theta=\beta$ meet, and these points are on the edge. So Theorem~\ref{thm:m63change} applies.
+\end{proof}
+
+For $f=1$ and $g_1=0$ the inner integral is $\frac12g_2(\theta)^2$, the area formula for polar curves of Volume~M4, Chapter~3. The factor $r$ does even more for $e^{-x^2}$, which has no elementary antiderivative. The \emph{square} of its integral is the volume of a round hill, and that is easy:
+
+\begin{theorem}{Gaussian integral}\label{thm:m63gauss}\index{Gaussian integral}
+$\displaystyle\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt\pi$.
+\end{theorem}
+\begin{proof}
+Let $I_R=\int_{-R}^Re^{-x^2}\,dx$, and let $S$ be the square $-R\le x,y\le R$. The integral of a product over a rectangle is a product, so $I_R^2=\iint_Se^{-x^2}e^{-y^2}\,dA=\iint_Se^{-(x^2+y^2)}\,dA$. Over the disk of radius $a$ the same function has the integral
+\[\int_0^{2\pi}\int_0^ae^{-r^2}\,r\,dr\,d\theta=2\pi\Bigl[-\tfrac12e^{-r^2}\Bigr]_0^a=\pi\bigl(1-e^{-a^2}\bigr).\]
+The square contains the disk of radius $R$ and lies in the one of radius $R\sqrt2$, and $e^{-r^2}>0$. Hence $\pi\bigl(1-e^{-R^2}\bigr)\le I_R^2\le\pi\bigl(1-e^{-2R^2}\bigr)$. Both ends tend to $\pi$, so $I_R\to\sqrt\pi$.
+\end{proof}
+
+With $u=\sqrt k\,x$ you get $\int_{-\infty}^\infty e^{-kx^2}\,dx=\sqrt{\frac\pi k}$ for $k>0$. For $k=\frac12$ it is $\sqrt{2\pi}$, so the area under the bell curve $\frac1{\sqrt{2\pi}}e^{-x^2/2}$ of probability (Volume~M10, Chapter~2) is 1.
+
+\quickq{In a tube of radius $R$ a liquid has the speed $v_0\bigl(1-\frac{r^2}{R^2}\bigr)$ at the distance $r$ from the middle. Find its average over the cross section, and along a radius.}
+
+\section{Cylinders and balls}
+
+\keyidea{About an axis, use polar coordinates and keep $z$. About a point, use the distance and two angles. The factors are $r$ and $\rho^2\sin\varphi$.}
+
+\begin{minipage}[c]{66mm}\setlength{\parskip}{0.6em}
+In \term{cylindrical coordinates} $(r,\theta,z)$ a point is $x=r\cos\theta$, $y=r\sin\theta$, $z=z$. Since $z$ doesn't change, the factor is $r$ again, and $dV=r\,dr\,d\theta\,dz$. The surface $r=a$ is a pipe, $z=r$ a cone and $z=cr^2$ a bowl. For example, a pipe with the radii $R_1<R_2$, the length $h$ and one density $\delta$ has about its axis
+\end{minipage}\hfill\begin{minipage}[c]{88mm}\centering\captionsetup{width=86mm}
+\resizebox{87mm}{!}{\begin{tikzpicture}[fig,x={(-0.5cm,-0.35cm)},y={(0.95cm,-0.15cm)},z={(0cm,1cm)}]
+\begin{scope}
+\draw[-latex](0,0,0)--(2.4,0,0)node[anchor=north east,inner sep=1pt]{$x$};\draw[-latex](0,0,0)--(0,3,0)node[anchor=west]{$y$};\draw[-latex](0,0,0)--(0,0,2.5)node[anchor=south]{$z$};
+\draw[helper](0,0,1.3)--({1.5*cos(48)},{1.5*sin(48)},1.3)(0,0,1.3)--({1.5*cos(84)},{1.5*sin(84)},1.3);
+\draw[helper](0,0,0)--({2.5*cos(48)},{2.5*sin(48)},0)--({2.5*cos(48)},{2.5*sin(48)},1.3)(0,0,0)--({2.5*cos(84)},{2.5*sin(84)},0)--({2.5*cos(84)},{2.5*sin(84)},1.3);
+\draw[helper]plot[domain=48:84,samples=10,variable=\t]({2.5*cos(\t)},{2.5*sin(\t)},0);
+\draw[main,fill=mbmid!75]plot[domain=48:84,samples=10,variable=\t]({2.5*cos(\t)},{2.5*sin(\t)},1.3)--plot[domain=84:48,samples=10,variable=\t]({2.5*cos(\t)},{2.5*sin(\t)},2.0)--cycle;
+\draw[main,fill=mbmid!35]plot[domain=48:84,samples=10,variable=\t]({2.5*cos(\t)},{2.5*sin(\t)},2.0)--plot[domain=84:48,samples=10,variable=\t]({1.5*cos(\t)},{1.5*sin(\t)},2.0)--cycle;
+\draw[main,fill=mbmid]({1.5*cos(48)},{1.5*sin(48)},1.3)--({2.5*cos(48)},{2.5*sin(48)},1.3)--({2.5*cos(48)},{2.5*sin(48)},2.0)--({1.5*cos(48)},{1.5*sin(48)},2.0)--cycle;
+\node[anchor=south west,inner sep=2pt]at({2.0*cos(84)},{2.0*sin(84)},2.0){$dr$};
+\node[anchor=west,inner sep=3pt]at({2.5*cos(84)},{2.5*sin(84)},1.65){$dz$};
+\node[anchor=north,inner sep=3pt]at({2.5*cos(66)},{2.5*sin(66)},1.3){$r\,d\theta$};
+\end{scope}
+\begin{scope}[xshift=50mm,scale=1.05,declare function={sx(\r,\p,\t)=\r*sin(\p)*cos(\t);sy(\r,\p,\t)=\r*sin(\p)*sin(\t);sz(\r,\p)=\r*cos(\p);}]
+\draw[-latex](0,0,0)--(2.4,0,0)node[anchor=north east,inner sep=1pt]{$x$};\draw[-latex](0,0,0)--(0,3,0)node[anchor=west]{$y$};\draw[-latex](0,0,0)--(0,0,2.5)node[anchor=south]{$z$};
+\draw[helper](0,0,0)--({sx(3.0,62,48)},{sy(3.0,62,48)},{sz(3.0,62)})--({sx(3.0,62,48)},{sy(3.0,62,48)},0)--cycle;
+\draw[helper](0,0,0)--({sx(3.0,62,84)},{sy(3.0,62,84)},{sz(3.0,62)})--({sx(3.0,62,84)},{sy(3.0,62,84)},0)--cycle;
+\draw[helper](0,0,0)--({sx(2.2,40,48)},{sy(2.2,40,48)},{sz(2.2,40)});
+\draw[mbblue]plot[domain=0:40,samples=12,variable=\p]({sx(1.0,\p,48)},{sy(1.0,\p,48)},{sz(1.0,\p)});\node at(0.28cm,1.13cm){$\varphi$};
+\draw[mbblue]plot[domain=0:48,samples=12,variable=\t]({0.95*cos(\t)},{0.95*sin(\t)},0);\node at(0cm,-0.58cm){$\theta$};
+\draw[main,fill=mbmid!75]plot[domain=48:84,samples=10,variable=\t]({sx(3.0,62,\t)},{sy(3.0,62,\t)},{sz(3.0,62)})--plot[domain=62:40,samples=10,variable=\p]({sx(3.0,\p,84)},{sy(3.0,\p,84)},{sz(3.0,\p)})--plot[domain=84:48,samples=10,variable=\t]({sx(3.0,40,\t)},{sy(3.0,40,\t)},{sz(3.0,40)})--plot[domain=40:62,samples=10,variable=\p]({sx(3.0,\p,48)},{sy(3.0,\p,48)},{sz(3.0,\p)})--cycle;
+\draw[main,fill=mbmid]({sx(2.2,40,48)},{sy(2.2,40,48)},{sz(2.2,40)})--plot[domain=40:62,samples=10,variable=\p]({sx(3.0,\p,48)},{sy(3.0,\p,48)},{sz(3.0,\p)})--plot[domain=62:40,samples=10,variable=\p]({sx(2.2,\p,48)},{sy(2.2,\p,48)},{sz(2.2,\p)})--cycle;
+\node[anchor=south east,inner sep=1pt]at({sx(2.6,40,48)},{sy(2.6,40,48)},{sz(2.6,40)}){$d\rho$};
+\node[anchor=south,inner sep=5pt]at({sx(3.0,40,72)},{sy(3.0,40,72)},{sz(3.0,40)}){$\rho\sin\varphi\,d\theta$};
+\node[anchor=west,inner sep=3pt]at({sx(3.0,51,84)},{sy(3.0,51,84)},{sz(3.0,51)}){$\rho\,d\varphi$};
+\end{scope}
+\end{tikzpicture}}
+\captionof{figure}{The small boxes and their edges.}\label{fig:m63cells}
+\end{minipage}
+\[I_c=\int_0^h\int_0^{2\pi}\int_{R_1}^{R_2}r^2\,\delta\;r\,dr\,d\theta\,dz=2\pi\delta h\cdot\frac{R_2^4-R_1^4}4=\tfrac12M\bigl(R_1^2+R_2^2\bigr),\quad M=\pi\delta h(R_2^2-R_1^2).\]
+A solid cylinder ($R_1=0$) has $\frac12MR_2^2$, a very thin pipe nearly $MR_2^2$. If a region $D$ of the half plane $r\ge0$ turns about the $z$-axis, the integral over $\theta$ gives $2\pi$:
+\begin{equation}V=\iint_D2\pi r\,dr\,dz=2\pi\bar r\cdot\text{area of }D.\label{eq:m63rev}\end{equation}
+With $z$ first, these are the shells of Volume~M4, Chapter~3, with $r$ first the washers. So the two agree for every profile. The last form is Pappus's theorem.\index{shell method}\index{Pappus's theorem}
+
+The point with the \term{spherical coordinates} $(\rho,\varphi,\theta)$ is $x=\rho\sin\varphi\cos\theta$, $y=\rho\sin\varphi\sin\theta$, $z=\rho\cos\varphi$. Here $\rho\ge0$ is the distance from the origin, $0\le\varphi\le\pi$ the angle \emph{from the positive $z$-axis}, and $0\le\theta\le2\pi$. The columns of the Jacobian matrix are orthogonal and have the lengths $1$, $\rho$ and $\rho\sin\varphi$. So a small cell is nearly a box (Figure~\ref{fig:m63cells}), and $dV=\rho^2\sin\varphi\;d\rho\,d\varphi\,d\theta$. Over both angles $\sin\varphi$ has the integral $2\pi\cdot2=4\pi$, so for balls one integral is left:
+
+\begin{theorem}{Integrals over a ball}\label{thm:m63ball}\index{ball!volume}
+If the continuous function $f$ depends only on the distance $\rho$ from the center of a ball of radius $R$, then $\iiint_{\rho\le R}f\,dV=\int_0^Rf(\rho)\,4\pi\rho^2\,d\rho$. For $f=1$ this is the volume $\frac43\pi R^3$.
+\end{theorem}
+
+\textbf{Weighing a planet.} A planet has the radius $R=6{,}371$~km, and its density falls evenly from $12{,}000$~kg/m$^3$ in the center to $3{,}000$ at the surface. So $\delta(\rho)=12{,}000-9{,}000\,\frac\rho R$, and
+\[M=\int_0^R\delta(\rho)\,4\pi\rho^2\,d\rho=4\pi R^3\Bigl(\frac{12{,}000}3-\frac{9{,}000}4\Bigr)=4\pi R^3\cdot1{,}750\approx5.69\cdot10^{24}\text{ kg}.\]
+Most of the volume lies far out, so the mean density is only 5{,}250. (Earth: $5.97\cdot10^{24}$~kg.)
+
+\quickq{What fraction of a ball lies in the cone $\varphi\le\frac\pi6$?}
+
+\lab{Rain on a crooked county}{\cmd{inpolygon}, \cmd{colorbar}, \cmd{integral2}, masks}
+
+Store a region as a \emph{mask}, a table with true or false for each cell, such as \cmd{X.\^{}2 + Y.\^{}2 <= 1}. Then \cmd{maskint} from the box below adds up the integral. Test it on $\iint x^2\,dA=\frac\pi4$ over the unit disk, with $n\times n$ squares and with $n\times n$ polar cells. \cmd{raindata} supplies invented rainfall on 1{,}200 cells of 1~km$^2$ and the corners of a border. \cmd{inpolygon} is true inside this border.
+
+\labcode{labs/ch03_rain.m}
+\mbneed{6\baselineskip}
+\labout{labs/out/ch03_rain.txt}
+
+The polar cells fit the edge of the disk, so with four times as many in each direction the error falls to a sixteenth. The squares cut the edge into steps, and their error falls slowly.
+
+\textbf{Now you.} (a)~Where in the county did at least 25~mm fall? The mask is \cmd{county \& R >= 25}. How many km$^2$ is this, and what part of the water? (b)~Find the center of mass of the rain with \cmd{maskint(X.*R, county, 1)} and the same for \cmd{Y}. (c)~\cmd{integral2(f, a, b, g1, g2)} is an iterated integral. The first input of \cmd{f} is the outer variable, and the inner limits \cmd{g1}, \cmd{g2} are functions of it. Try $e^{x^2}$ of Section~3.2 in both orders. (d)~Test the factor of spherical coordinates at $(2,1,0.5)$ with \cmd{stretch}, and find the area of the bent square in Figure~\ref{fig:m63map} exactly and in $10\times10$ cells.
+
+\begin{keepbox}{Integrals over any region, and the factor of any map}
+\labcode{labs/maskint.m}
+\cmd{stretch(T, p) = abs(det(jac(T, p)))} is $|\det J|$ at \cmd{p}, with \cmd{jac} from Chapter~1. With \cmd{T = @(p) [p(1)*cos(p(2)); p(1)*sin(p(2))]}, \cmd{stretch(T, [2; 1])} must be 2.
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{31mm}L{121mm}@{}}
+\toprule
+Double integral & limit of $\sum f\,\Delta A$; $\ \int_a^b\int_{g_1(x)}^{g_2(x)}f\,dy\,dx$: the inner limits are curves\\
+Triple integral & $\iint_D\int_{g_1}^{g_2}f\,dz\,dA$ over the shadow $D$, or $\int_c^d\iint_{E_z}f\,dA\,dz$\\
+Mass, inertia & $M=\iiint\delta\,dV$; $\ \bar x=\frac1M\iiint x\,\delta\,dV$; $\ I=\iiint s^2\delta\,dV=I_c+Md^2$\\
+New variables & $\iint_{T(D)}f\,dx\,dy=\iint_Df(T)\,|\det J|\,du\,dv$ with $\det J=x_uy_v-x_vy_u$\\
+Elements & $r\,dr\,d\theta$; $\ r\,dr\,d\theta\,dz$; $\ \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$ (angle $\varphi$ from the $z$-axis)\\
+Results & ellipse $\pi ab$; $\ $ball $\frac43\pi R^3$; $\ \int_{-\infty}^\infty e^{-kx^2}\,dx=\sqrt{\pi/k}$ for $k>0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\problems
+\problemgroup{Check the ideas}
+\endgroup
+\begin{problem}
+(a)~Cut $0\le x\le4$, $0\le y\le2$ into four cells of 2 by 1. Estimate $\iint x^2y\,dA$ with their midpoints, and compare with the exact value. (b)~Let $D$ be the disk $x^2+y^2\le9$. Find $\iint_D(5+x^3-y)\,dA$ and $\iint_D\sqrt{9-x^2-y^2}\,dA$ by volume and symmetry.
+\end{problem}
+\begin{problem}
+Sketch the region and change the order. Find the value in (c).
+\begin{rowparts}\item $\int_0^4\int_{\sqrt x}^2f\,dy\,dx$\item $\int_0^1\int_y^{2-y}f\,dx\,dy$\item $\int_0^1\int_x^1\frac1{1+y^4}\,dy\,dx$\end{rowparts}
+\end{problem}
+\begin{problem}
+$E$ is given by $x,y,z\ge0$ and $x+2y+3z\le6$. Write $\iiint_Ef\,dV$ in the orders $dz\,dy\,dx$ and $dx\,dy\,dz$. Find the volume and the centroid of $E$, and $\iiint_E(x+y+z)\,dV$, without integrating.
+\end{problem}
+\begin{problem}
+Find the Jacobian determinant. Where is it 0?
+\begin{rowparts}\item $x=u+v^2$, $y=v+u^2$\item $x=e^u\cos v$, $y=e^u\sin v$\item $x=u$, $y=uv$, $z=uvw$\end{rowparts}
+\end{problem}
+\begin{problem}
+(a)~The parallelogram $D$ has the corners $(0,0)$, $(3,1)$, $(4,4)$ and $(1,3)$. Find a linear map from the unit square onto $D$, and use it to calculate $\iint_D(x+y)\,dA$. Check the result with the centroid of $D$. (b)~Find the volume of $x^2+4y^2+9z^2\le36$.
+\end{problem}
+\begin{problem}
+Calculate, after a sketch in (a) and (b):
+\begin{mbrow}[itemjoin=\hspace{5mm}]\item $\iint_{x^2+y^2\le1}e^{x^2+y^2}\,dA$\item $\int_0^3\int_0^{\sqrt{9-x^2}}\frac{dy\,dx}{\sqrt{x^2+y^2}}$\item $\int_{-\infty}^\infty e^{-(x^2+2x)}\,dx$\item $\int_{-\infty}^\infty x^2e^{-x^2}\,dx$\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. (a)~On the triangle $0\le y\le x\le1$, $\iint g(x)h(y)\,dA=\int_0^1g\,dx\cdot\int_0^1h\,dy$. (b)~The center of mass of a body is a point of the body. (c)~Among parallel axes, the one through the center of mass has the smallest $I$. (d)~If $\det J\ne0$ everywhere, $T$ is one-to-one. (e)~The average distance of the points of a disk of radius 1 from its center is $\frac12$.
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A map of a small lake is covered with squares of 50 by 50~m. Each entry is the depth in m and, in parentheses, the fraction of the square that is water.
+\begin{center}\small\begin{tabular}{cccc}\toprule
+1.2 (0.3)&2.5 (0.8)&2.0 (0.7)&0.9 (0.2)\\
+2.1 (0.9)&4.8 (1.0)&5.1 (1.0)&2.2 (0.6)\\
+1.0 (0.4)&2.9 (0.9)&3.4 (0.8)&1.5 (0.3)\\\bottomrule\end{tabular}\end{center}
+Estimate the area, the amount of water and the average depth. Why isn't it the average of the twelve depths?
+\end{problem}
+\begin{problem}
+Show that the average of $f(x,y)=p+qx+sy$ over a region is the value of $f$ at its centroid. A pit has a triangular outline of 240~m$^2$ and a flat, tilted bottom. At the corners it is 1.2, 1.8 and 3.0~m deep. How much earth was dug out? (The centroid of a triangle is the average of its corners.)
+\end{problem}
+\begin{problem}
+Bus A comes every 10 minutes and bus B every 15 minutes, independently. You arrive at a random time, so the waiting times $(x,y)$ are equally likely everywhere in the rectangle $0\le x\le10$, $0\le y\le15$. How likely is it that A comes first? If both go your way, how long do you wait on average? (This is the average of the smaller of $x$ and $y$.)
+\end{problem}
+\begin{problem}
+(a)~Show that a uniform box with the edges $a,b,c$ has the moment of inertia $\frac M{12}(a^2+b^2)$ about the axis through its center parallel to $c$. (b)~A hammer has a handle of 0.25~kg, a thin rod 30~cm long, and a head of 0.60~kg, a box of 10 by 4 by 4~cm. The head sits crosswise on one end, with its center 32~cm from the other end. Find $I$ about the axis through this other end that is perpendicular to the handle and to the long side of the head. How wrong is it to treat the head as a point?
+\end{problem}
+\begin{problem}
+(World maps.) On a globe of radius 1 a point has the longitude $\lambda$ and the latitude $\varphi$, in radians. A small cell there has the area $\cos\varphi\,d\lambda\,d\varphi$. (a)~Mercator's map puts the point at $x=\lambda$, $y=\ln\left(\frac1{\cos\varphi}+\tan\varphi\right)$. Show that it makes areas larger by the factor $\frac1{\cos^2\varphi}$. How large is it at $72\dg$, in the middle of Greenland? (b)~Lambert described the map $x=\lambda$, $y=\sin\varphi$ in 1772. What is its factor? (c)~By how much does Lambert's map stretch lengths at $72\dg$ from west to east, and from south to north?
+\end{problem}
+\begin{problem}
+In an engine a gas runs through a loop in the plane of volume $V$ and pressure $p$, and the area inside the loop is the work of one round. In Carnot's ideal engine the four sides of the loop are $pV=2{,}000$ and $pV=3{,}000$ (in joules, at constant temperature) and $pV^{1.4}=k$ and $pV^{1.4}=1.5\,k$ (without heat flow). Use $s=pV$ and $t=pV^{1.4}$. Find the Jacobian determinant and the work of one round. Why doesn't $k$ matter?
+\end{problem}
+\begin{problem}
+An oval pond is 60~m long and 40~m wide, and its depth is $3\left(1-\frac{x^2}{30^2}-\frac{y^2}{20^2}\right)$~m, measured from the center. How much water does it hold? What part of its surface has water that is at least 1~m deep?
+\end{problem}
+\begin{problem}
+The region $r^2\le z\le2r$ in the half plane $r\ge0$ turns about the $z$-axis. Find the volume from equation~(\ref{eq:m63rev}) in both orders, and then the distance $\bar r$ of the region's centroid from the axis.
+\end{problem}
+\begin{problem}
+Water stands 20~cm deep in a tall round tank of radius 10~cm. The tank turns about its axis with $\omega$ radians per second, and by a law of physics the surface becomes the bowl $z=z_0+\frac{\omega^2r^2}{2g}$ with $g=9.8$~m/s$^2$. Show that a bowl $z\le cr^2$ in a cylinder fills exactly half of it. At which speed does the center of the bottom fall dry, and how high does the water stand at the wall then?
+\end{problem}
+\begin{problem}
+(What a spin tells about the inside.) (a)~Show that a ball whose density $\delta$ depends only on $\rho$ has the moment of inertia $I=\frac{8\pi}3\int_0^R\delta(\rho)\rho^4\,d\rho$ about an axis through its center. (By symmetry $x^2$, $y^2$, $z^2$ have equal integrals.) (b)~Calculate $\frac I{MR^2}$ for constant density and for the planet of Section~3.6. (c)~For the Earth this number is $0.331$. What does it say about the density inside?
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Integrate $x^2+y^2$ over the unit disk with \cmd{maskint} and $n\times n$ squares for $n=50,100,200,\dots,1600$, and print the errors. Then show that the circle meets at most about $4n$ squares, and deduce that the error is at most about $\frac{16}n$. Why are your errors so much smaller?
+\end{problem}
+\begin{problem}
+Two students are wrong. Find each mistake and the correct value. (a)~$\int_0^2\int_x^2e^{-y^2}\,dy\,dx=\int_x^2\int_0^2e^{-y^2}\,dx\,dy=2\int_x^2e^{-y^2}\,dy$. (b)~A cone has its tip at the origin, the height $h$ and the half angle $\frac\pi4$ around the $z$-axis, so its volume is $\int_0^{2\pi}\int_0^{\pi/4}\int_0^h\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$.
+\end{problem}
+\begin{problem}
+Use the map $x=u^2-v^2$, $y=2uv$ on the larger square $-1\le u,v\le1$. Calculate $\iint|\det J|\,du\,dv$. Then find the area of the image. (It is bounded by the images of the four sides, which lie on two parabolas.) Explain the difference, and say which condition of the theorem fails.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+In $n$ dimensions let $S_n(a)$ be the solid $x_1+\dots+x_n\le a$, all $x_i\ge0$. (a)~Show by induction that its volume, an $n$-fold integral, is $\frac{a^n}{n!}$. (b)~Find the centroid of $S_n(1)$, and compare with Theorem~\ref{thm:m63cen}. (c)~How likely is it that ten random numbers between 0 and 1 have a sum of at most 1?
+\end{starproblem}
+\begin{starproblem}
+(When the order matters.) Let $f(x,y)=\frac{x-y}{(x+y)^3}$ for $0\le x,y\le1$, without the origin. (a)~Show that $\frac{\partial}{\partial y}\,\frac y{(x+y)^2}=f(x,y)$, and calculate both iterated integrals over the square. (b)~Why doesn't this contradict Theorem~\ref{thm:m63fub}? Use the map $x=sq$, $y=s(1-q)$ to show that the integral of $|f|$ over $\varepsilon\le x+y\le1$, $x,y\ge0$ is $\frac12\ln\frac1\varepsilon$.
+\end{starproblem}
+\begin{starproblem}
+(Slanted bells.) (a)~Let $A$ be a symmetric positive definite $n\times n$ matrix. Use $A=QDQ^T$ (Volume~M5, Chapter~5) to show that the integral of $e^{-\vc x\cdot A\vc x}$ over all of space is $\pi^{n/2}/\sqrt{\det A}$. (b)~Find $\iint e^{-(x^2-2xy+5y^2)}\,dA$ over the plane. (c)~Show that for $n=2$ the ellipse $\vc x\cdot A\vc x\le1$ has the \emph{area} $\pi/\sqrt{\det A}$, the same number. Why is this no longer true for $n=3$?
+\end{starproblem}
+\begin{starproblem}
+(Balls in $n$ dimensions.) Let $c_n$ be the volume of the ball $x_1^2+\cdots+x_n^2\le1$. By Theorem~\ref{thm:m63lin} the ball of radius $r$ has the volume $c_nr^n$, so the shell between $r$ and $r+dr$ has $n\,c_nr^{n-1}\,dr$. (a)~Calculate the integral of $e^{-(x_1^2+\cdots+x_n^2)}$ over all of space twice, as a product and with shells, and deduce $c_n=\pi^{n/2}/\Gamma\left(\frac n2+1\right)$. (b)~Check $c_2$ and $c_3$. (c)~Show $c_n=\frac{2\pi}n\,c_{n-2}$. Which $c_n$ is the largest, and what is the limit of $c_n$? (d)~What part of a ball in 100 dimensions lies within 1\% of its radius from the surface?
+\end{starproblem}
+\begin{starproblem}
+(Why a planet pulls like a point.) The point $\vc p$ lies on the $z$-axis at the height $p>0$. (a)~Let $w=\sqrt{\rho^2+p^2-2\rho p\cos\varphi}$ be the distance from $\vc p$ to the point $(\rho,\varphi,\theta)$. Substitute $w$ for $\varphi$ to show that
+$\int_0^{2\pi}\int_0^\pi\frac{\rho^2\sin\varphi}w\,d\varphi\,d\theta$ is $\frac{4\pi\rho^2}p$ for $\rho\le p$ and $4\pi\rho$ for $\rho\ge p$. (b)~Deduce that for a ball of radius $R\le p$ whose density depends only on $\rho$ the integral $\iiint\frac\delta w\,dV$ equals $\frac Mp$, as if the whole mass $M$ were in the center. (c)~What does the case $\rho\ge p$ say about the pull inside a hollow shell? (The pull is a constant times the gradient of this integral.)
+\end{starproblem}
+\countproblems

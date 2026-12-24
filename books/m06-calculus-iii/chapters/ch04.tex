@@ -1,0 +1,424 @@
+\chapter{Vector Calculus}
+
+\begin{opening}
+Flow meters sit on the walls of a box full of water, and none inside. Can they find a hidden spring?
+\end{opening}
+
+\bigpicture
+
+They can tell how strong it is, though not where. Water can hardly be squeezed. So what leaves through the walls, minus what comes in, is what the spring adds.
+
+Now cut the box into tiny cells. What leaves one cell through an inner wall enters its neighbor, so all inner walls cancel and only the outer ones are left. In the same way a surveyor finds the area of a field by walking around it: cut it into tiles and walk around each. Every inner edge is walked twice, in opposite directions.
+
+So a derivative, added up over the inside, gives a sum over the boundary, just as $\int_a^bf'(x)\,dx=f(b)-f(a)$. This chapter has four such theorems: for a path, a plane region, a curved surface and a solid. And a balance that holds for \emph{every} box becomes an equation at every point. The laws for heat, water and electric fields are written that way.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.68]
+\foreach\i in{0,1,2}\foreach\j in{0,1,2}{\draw[mbmid,fill=mbtint](\i*1.05,\j*1.05)rectangle++(1.05,1.05);
+\draw[-latex,mbblue,line width=0.7pt](\i*1.05+0.525,\j*1.05+0.525)++(-60:0.3)arc[start angle=-60,end angle=230,radius=0.3];}
+\draw[main,line width=1.4pt](0,0)rectangle(3.15,3.15);
+\draw[-latex,main,line width=1.4pt](1.3,0)--(1.8,0);\draw[-latex,main,line width=1.4pt](3.15,1.3)--(3.15,1.8);\draw[-latex,main,line width=1.4pt](1.8,3.15)--(1.3,3.15);\draw[-latex,main,line width=1.4pt](0,1.8)--(0,1.3);
+\end{scope}
+\begin{scope}[xshift=57mm,yshift=10.7mm,scale=0.75]
+\draw[main,line width=1.2pt,fill=mbtint](0,0)ellipse(2.5 and 1.45);\draw[main,line width=1.2pt,fill=white](0,0)ellipse(0.85 and 0.6);
+\draw[helper](-2.5,0)--(-0.85,0)(0.85,0)--(2.5,0)(0,1.45)--(0,0.6)(0,-0.6)--(0,-1.45);
+\foreach\x in{-1.95,1.4}{\draw[-latex,line width=0.8pt](\x,0.13)--(\x+0.55,0.13);\draw[-latex,line width=0.8pt](\x+0.55,-0.13)--(\x,-0.13);}
+\foreach\y in{0.78,-1.28}{\draw[-latex,line width=0.8pt](0.13,\y+0.5)--(0.13,\y);\draw[-latex,line width=0.8pt](-0.13,\y)--(-0.13,\y+0.5);}
+\draw[-latex,main,line width=1.2pt]({2.5*cos(48)},{1.45*sin(48)})--({2.5*cos(54)},{1.45*sin(54)});
+\draw[-latex,main,line width=1.2pt]({2.5*cos(228)},{1.45*sin(228)})--({2.5*cos(234)},{1.45*sin(234)});
+\draw[-latex,main,line width=1.2pt]({0.85*cos(140)},{0.6*sin(140)})--({0.85*cos(118)},{0.6*sin(118)});
+\draw[-latex,main,line width=1.2pt]({0.85*cos(320)},{0.6*sin(320)})--({0.85*cos(298)},{0.6*sin(298)});
+\node at(0,0){hole};
+\end{scope}
+\begin{scope}[xshift=100mm,yshift=1.5mm,scale=0.85]
+\draw[main,fill=mbtint](0,0.9)to[out=90,in=170](1.5,2.3)to[out=-10,in=170](3.0,1.9)to[out=-10,in=90](4.8,1.1)to[out=-90,in=10](3.4,0)to[out=190,in=10](1.7,0.2)to[out=190,in=-90](0,0.9)--cycle;
+\draw[line width=1.2pt,black](2.4,2.02)--(2.4,0.08);
+\draw[-latex,line width=1.2pt,black](2.4,1.42)--++(0.75,0)node[anchor=west]{$\vc n_1$};\draw[-latex,line width=1.2pt,black](2.4,0.72)--++(-0.75,0)node[anchor=east]{$\vc n_2$};
+\node at(0.85,1.5){$E_1$};\node at(4.15,0.8){$E_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Every inner edge is walked in both directions, also if a region has a hole. On a cut through a solid, the outward directions of the two parts are opposite.}\label{fig:m64cancel}
+\end{figure}
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}
+\section{Fields and line integrals}
+
+\keyidea{A vector field puts an arrow at every point. A line integral follows a path and adds up, step by step, the part of the arrow that points along it.}
+
+A \term{vector field} gives a vector $\vc F(x,y)=\bigl(P(x,y),Q(x,y)\bigr)$ for every point of a region, in space $\vc F=(P,Q,R)$ with functions of $x,y,z$. Examples are the weight $(0,0,-mg)$ of a body, the velocity of wind or water, and the \term{gradient field} $\nabla f$ of a differentiable function. A \term{flow line} is a curve whose velocity is the field, $\vc r'(t)=\vc F(\vc r(t))$. For the last field in Figure~\ref{fig:m64flows}, a jet that hits a floor, this says $x'=x$ and $y'=-y$. So $x=ae^t$, $y=be^{-t}$, and the water follows the hyperbolas $xy=ab$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\foreach\n/\fx/\fy/\ta/\tb in{0/{\x}/{\y}/{$(x,\,y,\,0)$}/{div 2, curl $\vc0$},1/{-\y}/{\x}/{$(-y,\,x,\,0)$}/{div 0, curl $(0,0,2)$},2/{0}/{0.55*\x+0.88}/{$(0,\,1.6+x,\,0)$}/{div 0, curl $(0,0,1)$},3/{\x}/{-\y}/{$(x,\,-y,\,0)$}/{div 0, curl $\vc0$}}{
+\begin{scope}[xshift=\n*46mm]
+\draw[black!30](-1.6,-1.6)rectangle(1.6,1.6);
+\foreach\x in{-1.2,-0.6,0,0.6,1.2}\foreach\y in{-1.2,-0.6,0,0.6,1.2}{
+\pgfmathsetmacro\ax{0.36*(\fx)}\pgfmathsetmacro\ay{0.36*(\fy)}\pgfmathsetmacro\len{abs(\ax)+abs(\ay)}
+\ifdim\len pt<0.02pt\fill[mbblue](\x,\y)circle(1pt);\else\draw[-{Latex[length=1.5mm]},mbblue,line width=0.7pt](\x-\ax/2,\y-\ay/2)--(\x+\ax/2,\y+\ay/2);\fi}
+\node[anchor=north]at(0,-1.65){\ta};\node[anchor=north,font=\footnotesize]at(0,-2.15){\tb};
+\end{scope}}
+\end{tikzpicture}
+\caption{Four flows seen from above. Sections 4.3, 4.6 and 4.7 explain div and curl.}\label{fig:m64flows}
+\end{figure}
+
+A \emph{curve} is given by $\vc r(t)$, $a\le t\le b$, with a continuous derivative $\vc r'(t)\ne\vc0$. Finitely many corners are allowed: cut there and add the parts.
+
+\begin{definition}{Line integrals}\label{def:m64line}
+Let $f$ and $\vc F$ be continuous on the curve $C$. Their \term[line integral]{line integrals} along $C$ are
+\[\int_Cf\,ds=\int_a^bf(\vc r(t))\,|\vc r'(t)|\,dt,\qquad\int_C\vc F\cdot d\vc r=\int_a^b\vc F(\vc r(t))\cdot\vc r'(t)\,dt.\]
+\end{definition}
+
+They are the limits of the sums $\sum f\,|\Delta\vc r|$ and $\sum\vc F\cdot\Delta\vc r$ over short steps. For $f=1$ the first is the length of $C$. The second is also written $\int_CP\,dx+Q\,dy+R\,dz$. With the unit tangent $\vc T=\vc r'/|\vc r'|$ it is $\int_C\vc F\cdot\vc T\,ds$, and for a force $\vc F$ this is the \term{work} on a body that moves along $C$.
+
+\begin{example}{The steep path or the winding one?}\label{ex:m64sled}
+A sled of 100~kg is pulled slowly to a hut 120~m higher, on a path of 1.2~km or of 3~km, against a friction of 40~N. The weight is the field $(0,0,-mg)$. So $\vc F\cdot\vc r'=-mg\,z'(t)$, and its work is $-mg\,\bigl(z(b)-z(a)\bigr)$ on \emph{every} path, here $-100\cdot9.8\cdot120\approx-118$~kJ. Friction always points against the motion, $\vc F\cdot\vc T=-40$~N. So its work is $-40$~N times the length: $-48$~kJ on the short way and $-120$~kJ on the long one. You must supply 166~kJ or 238~kJ.
+\end{example}
+
+How fast you run through $C$ makes no difference. In another parametrization $\vc r(\tau(u))$ with $\tau'\ne0$ the chain rule brings a factor $\tau'(u)$, and the substitution $t=\tau(u)$ takes it away. Backward, $\int_C\vc F\cdot d\vc r$ changes its sign. $\int_Cf\,ds$ doesn't, because its factor is $|\tau'|$. If $C$ is a \term{closed curve}, one that ends where it begins, the integral is the \term{circulation} of $\vc F$ around $C$, written $\oint_C\vc F\cdot d\vc r$. In the plane the usual direction is counterclockwise.
+
+\quickq{Find $\int_Cy\,dx+x^2\,dy$ along $y=x^2$ from $(0,0)$ to $(2,4)$, and the circulation of $(-y,x)$ around the circle of radius $a$.}
+
+\section{Fields with a potential}
+
+\keyidea{For a gradient field only the ends of the path count, and no other field has this property. If a force is a gradient, energy is conserved.}
+
+The weight of the sled does the same work on every path, since it is the gradient of $-mgz$.
+
+\begin{theorem}{Fundamental theorem for line integrals}\label{thm:m64ftc}\index{fundamental theorem!for line integrals}\index{path independence}
+Let $\vc F$ be continuous on an open set $D$ in which any two points can be joined by a curve.
+\begin{parts}
+\item If $\vc F=\nabla f$ on $D$, then $\int_C\vc F\cdot d\vc r=f(B)-f(A)$ for every curve $C$ in $D$ from $A$ to $B$.
+\item These are equivalent: (1)~$\vc F=\nabla f$ on $D$ for some $f$. (2)~The integral has the same value on all curves in $D$ with the same first and last point. (3)~$\oint_C\vc F\cdot d\vc r=0$ for all closed curves in $D$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) By the chain rule $\nabla f(\vc r(t))\cdot\vc r'(t)=\frac d{dt}f(\vc r(t))$, and the integral of a derivative is the change of the function. At corners the values cancel.
+
+(b) (1)~gives (3) by (a) with $A=B$. (3)~gives (2): go to $B$ on one curve and back on another. The sum is 0. (2)~gives (1): fix a point $A$, and let $f(x,y)$ be the integral from $A$ to $(x,y)$ on any curve. To reach $(x+h,y)$ for a small $h$, go through $(x,y)$ and straight on. So $\frac{f(x+h,y)-f(x,y)}h=\frac1h\int_x^{x+h}P(s,y)\,ds$. For $h\to0$ this goes to $P(x,y)$, since $P$ is continuous. In the same way $f_y=Q$, and in space $f_z=R$.
+\end{proof}
+
+Then $f$ is a \term{potential} of $\vc F$, and $\vc F$ is a \term{conservative field}. Two potentials on $D$ differ by a constant, because by (a) their difference has the same value at both ends of every curve. 
+
+\textbf{Energy.}\index{conservation of energy} In mechanics $\vc F=-\nabla U$, and $U$ is called the \term{potential energy}. Near the ground $U=mgz$. Let a body move by Newton's law $m\,\vc r''=-\nabla U(\vc r)+\vc G$, where $\vc G$ is the sum of all other forces. Then the energy $E=\frac12m|\vc r'|^2+U(\vc r)$ has the derivative $m\,\vc r'\cdot\vc r''+\nabla U\cdot\vc r'=(m\,\vc r''+\nabla U)\cdot\vc r'=\vc G\cdot\vc r'$. So $E$ changes by the work of $\vc G$, and is constant for $\vc G=\vc0$.
+
+\quickq{A skier of 80~kg starts from rest, comes down 120~m in height on a slope 900~m long, and arrives with 25~m/s. How large was the force of friction and air on average?}
+
+\section{Curl in the plane, and a test}
+
+\keyidea{Walk around a tiny rectangle. The circulation per area is $Q_x-P_y$, the curl. If it is 0 on a whole box, the field has a potential.}
+
+If $P=f_x$ and $Q=f_y$ have continuous partial derivatives, then $P_y=f_{xy}=f_{yx}=Q_x$ (Chapter~1). So a field with $P_y\ne Q_x$, like $(-y,x)$, has no potential. Does $P_y=Q_x$ mean that there is one? A walk around a rectangle gives the answer.
+
+\begin{theorem}{Rectangles, and the test for a potential}\label{thm:m64rect}\index{conservative field!test}
+Let $\vc F=(P,Q)$ have continuous partial derivatives on an open set $D$.
+\begin{parts}
+\item The circulation around a rectangle $R$ that lies in $D$ is $\iint_R(Q_x-P_y)\,dA$.
+\item If $D$ is an open rectangle or the whole plane, and $P_y=Q_x$ on $D$, then $\vc F$ has a potential on $D$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) Let $R$ be $a\le x\le b$, $c\le y\le d$. Only $P$ counts on the horizontal sides and only $Q$ on the vertical ones:
+\[\int_c^d\bigl(Q(b,y)-Q(a,y)\bigr)dy-\int_a^b\bigl(P(x,d)-P(x,c)\bigr)dx=\int_c^d\!\int_a^bQ_x\,dx\,dy-\int_a^b\!\int_c^dP_y\,dy\,dx.\]
+(b) Fix a point $(a,b)$ of $D$. Two ways lead from $(a,b)$ to $(x,y)$ with one step in each direction, and by (a) they give the same number $f(x,y)$. On one of them the vertical step comes last. Then only $\int_b^yQ(x,t)\,dt$ contains $y$, so $f_y=Q$. On the other one the last step is $\int_a^xP(s,y)\,ds$, so $f_x=P$.
+\end{proof}
+
+In space the test has three equations, $P_y=Q_x$, $P_z=R_x$ and $Q_z=R_y$. On a box they are enough again: go along three edges. By (a) their order doesn't matter, so any of them can be the last.
+
+\textbf{Finding it.} For $(2xy,\ x^2+3y^2)$ both cross derivatives are $2x$, so there is a potential on the whole plane. Integrate $P$ over $x$. The ``constant'' may depend on $y$: $f=x^2y+g(y)$. Then $f_y=x^2+g'(y)$ must be $x^2+3y^2$, so $f=x^2y+y^3$.
+
+\textbf{Curl.} When $R$ shrinks to a point, circulation divided by area goes to the value of $\operatorname{curl}\vc F=Q_x-P_y$ there, the \term[curl!in the plane]{curl} of the plane field. Water that turns like a solid disk with angular velocity $\omega$ has $\vc F=(-\omega y,\omega x)$ and the curl $2\omega$. So a cork on the water turns with half the curl, counterclockwise if it is positive. In the third flow of Figure~\ref{fig:m64flows} all water moves straight ahead, and still the cork turns, because its right side is pushed more than its left.
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+\textbf{A hole.} The \term{angle field} $\displaystyle\vc A=\frac{(-y,\,x)}{x^2+y^2}$ on the plane without the origin passes the test: $P_y=\frac{y^2-x^2}{(x^2+y^2)^2}=Q_x$. But on the circle $(a\cos t,a\sin t)$ we have $\vc A\cdot\vc r'=1$, so the circulation is $2\pi$ for every radius, and there is no potential. For any curve $x=r\cos\theta$, $y=r\sin\theta$ with changing $r(t)$ and $\theta(t)$ you find $\vc A\cdot\vc r'=\frac{xy'-yx'}{x^2+y^2}=\theta'(t)$. So $\int_C\vc A\cdot d\vc r$ is the \emph{angle} by which you turn about the origin. After one round you are back, but the angle has grown by $2\pi$. So around a hole the test isn't enough: one loop around the hole must have the circulation 0 too. (More in Volume~M20, Chapter~5.)
+\end{minipage}\hfill\begin{minipage}[c]{50mm}\centering\captionsetup{width=48mm}
+\begin{tikzpicture}[fig,scale=0.78]
+\tikzset{fa/.style={-{Latex[length=1.4mm,width=1.1mm]},mbmid,line width=0.7pt}}
+\foreach\R/\L/\N in{1.2/0.36/30,1.9/0.24/22.5,2.6/0.18/18}{\pgfmathtruncatemacro\m{360/\N-1}\foreach\i in{0,...,\m}\draw[fa]({\R*cos(\i*\N)+\L*sin(\i*\N)},{\R*sin(\i*\N)-\L*cos(\i*\N)})--({\R*cos(\i*\N)-\L*sin(\i*\N)},{\R*sin(\i*\N)+\L*cos(\i*\N)});}
+\draw[mbblue,fill=white,line width=0.9pt](0,0)circle(2.6pt);
+\begin{scope}[line width=1.2pt,decoration={markings,mark=at position 0.3 with{\arrow{Latex[length=2.4mm]}}}]
+\draw[mbblue,postaction={decorate}]plot[smooth cycle,tension=0.8]coordinates{(0.8,0.25)(0.45,1.5)(-0.95,1.35)(-1.55,0.1)(-0.9,-1.5)(0.45,-0.85)};
+\draw[black,postaction={decorate}]plot[smooth cycle,tension=0.8]coordinates{(3.0,0.3)(2.55,1.7)(1.35,1.65)(1.5,0.35)};
+\end{scope}
+\node[fill=white,inner sep=1.5pt]at(-0.45,0.62){$2\pi$};\node[fill=white,inner sep=1.5pt]at(2.12,1.0){0};
+\end{tikzpicture}
+\captionof{figure}{The angle field and its circulation around two loops.}\label{fig:m64angle}
+\end{minipage}
+
+\quickq{Has $(3x^2y,\ x^3+y)$ a potential? And $(y^2,\,x)$?}
+
+\section{Green's theorem}
+
+\keyidea{The circulation around the edge of a region is the integral of the curl over the inside. So the edge alone gives the area.}
+
+A closed curve is \term[simple closed curve]{simple} if it doesn't meet itself. The \emph{positive direction} of an edge keeps the region on your left: counterclockwise outside, and clockwise around a hole.
+
+\begin{theorem}{Green's theorem}\label{thm:m64green}\index{Green's theorem}
+Let $D$ be a bounded region whose edge $\partial D$ consists of finitely many simple closed curves that don't meet, taken in the positive direction. If $P$ and $Q$ have continuous partial derivatives on an open set that contains $D$ and its edge, then
+\[\oint_{\partial D}P\,dx+Q\,dy=\iint_D\left(Q_x-P_y\right)dA.\]
+\end{theorem}
+\begin{proof}
+\emph{Between two graphs.} Let $D$ be $a\le x\le b$, $g_1(x)\le y\le g_2(x)$. The edge runs to the right below and to the left above, and on vertical sides $dx=0$. So $\oint_{\partial D}P\,dx=\int_a^b\bigl(P(x,g_1(x))-P(x,g_2(x))\bigr)dx=-\iint_DP_y\,dA$.
+If $D$ also lies between a left and a right graph, the same step gives $\oint_{\partial D}Q\,dy=\iint_DQ_x\,dA$. There the edge goes up on the right, so the sign is plus. Add the two. \emph{Cut into such parts:} add the formula for all parts. Each cut is walked in both directions and cancels, and the edge of $D$ is left (Figure~\ref{fig:m64cancel}).
+\end{proof}
+
+(Other regions: Volume~M57, Chapter~7.) The field must be defined on the \emph{whole} inside, so for the angle field and the unit circle the theorem says nothing. But cut the hole out: if the curl is 0 between two loops that run in the same direction, both have the \emph{same} circulation. For $\vc A$ it is $2\pi$ on every simple closed curve that runs counterclockwise around the origin.
+
+\begin{theorem}{Area from the edge}\label{thm:m64shoe}\index{shoelace formula}\index{area!of a polygon}
+A region $D$ as in Theorem~\ref{thm:m64green} has the area $\frac12\oint_{\partial D}(x\,dy-y\,dx)$. For a polygon whose edge doesn't cross itself, with the corners $(x_1,y_1),\dots,(x_n,y_n)$ in counterclockwise order, this is
+$\frac12\sum_{i=1}^n(x_iy_{i+1}-x_{i+1}y_i)$, where corner $n+1$ is corner 1. (Clockwise: minus the area.)
+\end{theorem}
+\begin{proof}
+The field $\frac12(-y,x)$ has the curl 1. On the side from corner 1 to corner 2 let $x=x_1+t\,\Delta x$, $y=y_1+t\,\Delta y$, $0\le t\le1$. In $x\,dy-y\,dx$ the terms with $t\,\Delta x\,\Delta y$ cancel, and $x_1\Delta y-y_1\Delta x=x_1y_2-x_2y_1$ is left.
+\end{proof}
+
+For the ellipse $(a\cos t,\,b\sin t)$ the area is $\frac12\int_0^{2\pi}ab\,(\cos^2t+\sin^2t)\,dt=\pi ab$. A field has the corners $(20,10)$, $(140,30)$, $(170,110)$, $(80,150)$ and $(10,90)$, in meters. The terms are $-800$ (from ${20\cdot30}-{140\cdot10}$), $10{,}300$, $16{,}700$, $5{,}700$, $-1{,}700$, so the area is $15{,}100$~m$^2$.
+
+\quickq{A simple closed curve runs counterclockwise around a region with the area 7. Find $\oint3y\,dx+5x\,dy$.}
+
+\section{Surfaces and flux}
+
+\keyidea{Give a surface by two parameters. The cross product $\vc r_u\times\vc r_v$ is perpendicular to it, and its length tells how much area a small cell gets.}
+
+\begin{definition}{Surface, area, flux}\label{def:m64surf}
+A \term{parametric surface} $S$ is a function $\vc r(u,v)$ into space on a bounded region $D$, with continuous partial derivatives. Different points of $D$ give different points of $S$, except perhaps on the edge of $D$. It is \emph{smooth} if $\vc r_u\times\vc r_v\ne\vc0$ inside $D$.
+\begin{parts}
+\item The \term{surface integral} of a continuous $f$ is $\iint_Sf\,dS=\iint_Df(\vc r(u,v))\,|\vc r_u\times\vc r_v|\,du\,dv$. For $f=1$ it is the \term{surface area}. Integral divided by area is the average of $f$.
+\item Let $\vc n$ be a unit normal that changes continuously over all of $S$, an \term[orientation of a surface]{orientation} of $S$. The \term{flux} of a continuous $\vc F$ through $S$ in the direction $\vc n$ is
+\[\iint_S\vc F\cdot\vc n\,dS=\iint_D\vc F(\vc r(u,v))\cdot(\vc r_u\times\vc r_v)\,du\,dv\]
+if $\vc r_u\times\vc r_v$ points to the side of $\vc n$. Otherwise change the sign.
+\end{parts}
+\end{definition}
+
+\begin{minipage}[c]{76mm}\setlength{\parskip}{0.6em}
+\textbf{Why.} For fixed $v$, $\vc r(u,v)$ draws a curve on $S$ with the velocity $\vc r_u$. So $\vc r_u$ and $\vc r_v$ are tangent to $S$, and a small cell $\Delta u\,\Delta v$ becomes nearly a parallelogram with the sides $\vc r_u\Delta u$ and $\vc r_v\Delta v$. Its area is $|\vc r_u\times\vc r_v|\,\Delta u\,\Delta v$.
+
+If water with the velocity $\vc v$ passes a flat frame of area $A$, then in one second a slanted box with the base $A$ and the height $\vc v\cdot\vc n$ goes through.
+\end{minipage}\hfill\begin{minipage}[c]{74mm}\centering\captionsetup{width=72mm}
+\begin{tikzpicture}[fig,scale=0.62]
+\begin{scope}
+\draw[mbmid,fill=mbtint](-0.6,0.35)..controls(0.8,-0.5)and(3.0,-0.7)..(4.9,-0.35)..controls(5.2,0.6)and(5.3,1.7)..(5.3,2.6)..controls(3.8,2.3)and(1.9,2.7)..(0.5,3.1)..controls(0.3,2.2)and(0,1.2)..cycle;
+\coordinate(P)at(1.2,0.55);
+\draw[main,fill=mbmid](P)..controls(2.1,0.30)and(3.0,0.25)..(3.75,0.45)..controls(4.0,1.0)and(4.1,1.55)..(4.15,2.0)..controls(3.3,1.85)and(2.6,1.92)..(1.75,2.15)..controls(1.6,1.55)and(1.45,1.05)..(P);
+\coordinate(U)at($(P)+(2.6,-0.72)$);\coordinate(V)at($(P)+(0.52,1.62)$);\coordinate(W)at($(U)+(0.52,1.62)$);
+\draw[helper,black!70](U)--(W)--(V);
+\draw[-latex,line width=1.2pt](P)--(U);\node[anchor=north,inner sep=3pt]at($(U)+(-0.3,-0.35)$){$\vc r_u\,\Delta u$};\draw[-latex,line width=1.2pt](P)--(V);\node[anchor=south,inner sep=2pt]at($(V)+(0.2,1.0)$){$\vc r_v\,\Delta v$};\draw[mbgrey]($(V)+(0.05,1.0)$)--($(V)+(0,0.1)$);\fill(P)circle(1.8pt);
+\end{scope}
+\begin{scope}[xshift=7.4cm,yshift=0.1cm]
+\coordinate(a)at(0,0);\coordinate(b)at(0.75,0.95);\coordinate(c)at(0.75,2.95);\coordinate(d)at(0,2.0);\coordinate(v)at(2.6,0.75);
+\draw[black!45,fill=mbtint](a)--($(a)+(v)$)--($(b)+(v)$)--($(c)+(v)$)--(c)--(d)--cycle;\draw[black!45,dashed]($(d)+(v)$)--(d)($(a)+(v)$)--($(d)+(v)$)--($(c)+(v)$);
+\draw[main,fill=mbmid](a)--(b)--(c)--(d)--cycle;\coordinate(m)at(0.375,1.475);
+\draw[-latex,line width=1.5pt](m)--++(v)node[anchor=south east,inner sep=3pt]{$\vc v$};\draw[-latex,line width=1.5pt,mbblue](m)--++(1.5,0)node[anchor=north,inner sep=4pt]{$\vc n$};
+\node[anchor=east]at(-0.05,1.0){$A$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{A cell of a surface, and the water that passes a frame in one second.}\label{fig:m64cell}
+\end{minipage}
+
+For a net and a changing velocity, do this for each small piece and add: this is the flux, in m$^3$/s. (In (b) the length of $\vc r_u\times\vc r_v$ in $dS$ cancels the one in $\vc n$.) Other parameters give the same integrals (Volume~M15, Chapter~8). For a closed surface $\vc n$ points outward. A \term[Mobius strip@M\"obius strip]{M\"obius strip}, a strip of paper glued together after half a turn, has only one side, so flux through it has no meaning. Four surfaces cover most cases:
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{19mm}L{54mm}L{44mm}L{26mm}@{}}\toprule
+Surface & Parametrization & Cross product & Its length\\\midrule
+graph of $f$ & $(x,\ y,\ f(x,y))$ & $(-f_x,\ -f_y,\ 1)$, upward & $\sqrt{1+f_x^2+f_y^2}$\\
+cylinder & $(a\cos\theta,\ a\sin\theta,\ z)$ & $(a\cos\theta,\ a\sin\theta,\ 0)$, outward & $a$\\
+sphere & $a(\sin\varphi\cos\theta,\ \sin\varphi\sin\theta,\ \cos\varphi)$ & $a\sin\varphi\;\vc r$, outward & $a^2\sin\varphi$\\
+revolution & $(R(t)\cos\theta,\ R(t)\sin\theta,\ z(t))$ & $R\,(z'\cos\theta,\ z'\sin\theta,\ -R')$ & $R\sqrt{R'^2+z'^2}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+So the sphere has the area\index{sphere!area} $\int_0^{2\pi}\int_0^\pi a^2\sin\varphi\,d\varphi\,d\theta=4\pi a^2$. With the height $z=a\cos\varphi$ as a parameter, $dz=-a\sin\varphi\,d\varphi$ and therefore $dS=a\,dz\,d\theta$: equal heights give equal areas.
+
+\begin{example}{Water through a net}\label{ex:m64net}
+A net has the shape $z=1-x^2-y^2$, $z\ge0$ (in m), and water rises through it with $\vc v=(0.3x,\,0.3y,\,0.5)$ in m/s. By the first line of the table the upward flux through a graph is
+\begin{equation}\label{eq:m64graph}\iint_D(-P f_x-Q f_y+R)\,dA.\end{equation}
+Here $-f_x=2x$ and $-f_y=2y$, so in polar coordinates $2\pi\int_0^1(0.6r^2+0.5)\,r\,dr=0.8\pi\approx2.5$~m$^3$ pass per second.
+\end{example}
+
+\quickq{Find the average of $z^2$ on the sphere of radius 6 around the origin, and the flux of $\vc F=(x,y,z)$ out of this sphere.}
+
+\section{Divergence}
+
+\keyidea{The divergence is the outflow per volume of a tiny box. Add it up over a solid, and you get the flux out through the surface.}
+
+\begin{theorem}{Divergence theorem (Gauss)}\label{thm:m64gauss}\index{divergence theorem}\index{Gauss's theorem|see{divergence theorem}}
+Let $\vc F=(P,Q,R)$ have continuous partial derivatives on an open set that contains the bounded solid $E$ and its surface $\partial E$, which consists of finitely many smooth pieces. Then
+\[\iint_{\partial E}\vc F\cdot\vc n\,dS=\iiint_E\operatorname{div}\vc F\,dV\qquad\text{with the \term{divergence}}\quad\operatorname{div}\vc F=P_x+Q_y+R_z.\]
+\end{theorem}
+\begin{proof}
+\emph{Between two graphs.} Let $E$ be $g_1(x,y)\le z\le g_2(x,y)$ over a region $D$, and look at the field $(0,0,R)$. Its flux through vertical side walls is 0. By (\ref{eq:m64graph}) the top gives $\iint_DR(x,y,g_2)\,dA$. The bottom, where $\vc n$ points down, gives $-\iint_DR(x,y,g_1)\,dA$. Together this is $\iint_D\int_{g_1}^{g_2}R_z\,dz\,dA=\iiint_ER_z\,dV$. If $E$ also lies between two graphs in the $x$- and in the $y$-direction, as a box or a ball does, $P$ and $Q$ work alike. Add the three. \emph{Cut into such parts:} add the formula for all parts. On each cut the outward normals are opposite, and the fluxes cancel (Figure~\ref{fig:m64cancel}). (Arbitrary solids: Volume~M57, Chapter~7.)
+\end{proof}
+
+Divide by the volume of $E$ and let $E$ shrink to a point. Then the right side goes to $\operatorname{div}\vc F$ there. So the divergence, also written $\nabla\cdot\vc F$, is outflow per volume: positive at a \term{source}, negative at a \term{sink}. In the plane the same steps give the \emph{flux form}\index{Green's theorem!flux form} of Green's theorem: the flux out of $D$ is $\oint_{\partial D}P\,dy-Q\,dx=\iint_D(P_x+Q_y)\,dA$, because $(dy,-dx)$ is a step $(dx,dy)$ turned to the right, out of the region.
+
+\textbf{The hidden spring.} A box in a lake is 3~m long (east), 2~m wide (north) and 1~m high. Its meters show the average of $\vc v\cdot\vc n$ in mm/s: west $-6.0$, east $8.5$, south $-1.2$, north $1.9$, bottom $0$, top $0.5$. On one square meter 1~mm/s is 1~liter per second. The pairs of walls have 2, 3 and 6~m$^2$ each, so $2\cdot2.5+3\cdot0.7+6\cdot0.5=10.1$~L/s more leave than enter. That is what springs inside must add.
+
+\textbf{Archimedes for every shape.}\index{Archimedes' principle} Under water the pressure at the height $z\le0$ is $p=p_0-\delta gz$, with the density $\delta$. It pushes on each piece of a body $E$ with $-p\,\vc n\,dS$. The upward part of the total force is the flux of $(0,0,-p)$, so it is $\iiint_E(-p_z)\,dV=\delta g\,V$, the weight of the displaced water. The horizontal parts are 0, since $p_x=p_y=0$.
+
+\textbf{A point source.}\index{point source} For $\vc r=(x,y,z)$ the field $\vc F=\frac{\vc r}{|\vc r|^3}$ has the divergence 0 wherever it is defined (Problem~6). But on a sphere of radius $a$ around the origin $\vc F\cdot\vc n=\frac1{a^2}$, so the flux is $4\pi$ for every $a$. Now cut a small ball out of a solid around the origin. What is left has divergence 0, so all that comes out of the ball leaves through the outer surface: the flux is $4\pi$ through \emph{every} closed surface around the origin, and 0 if the origin lies outside. For the field of a charge this is Gauss's law (Volume~P4, Chapter~2).
+
+\quickq{A field with $\operatorname{div}\vc F=2$ has the upward flux 10 through $z=1-x^2-y^2$, $z\ge0$. What is its upward flux through the floor, the unit disk in the plane $z=0$?}
+
+\section{Curl in space}
+
+\keyidea{In space the curl is a vector. Its component along $\vc n$ is the circulation per area of a tiny loop around $\vc n$. Added up over a surface, only the circulation around the edge is left.}
+
+The \term{curl} of a field $\vc F=(P,Q,R)$ is the field
+\[\operatorname{curl}\vc F=\left(R_y-Q_z,\ \ P_z-R_x,\ \ Q_x-P_y\right),\qquad\text{also written }\nabla\times\vc F.\]
+It has the pattern of a cross product with $\nabla=\bigl(\frac\partial{\partial x},\frac\partial{\partial y},\frac\partial{\partial z}\bigr)$ as the first factor. Its third component is the plane curl. If the second partial derivatives are continuous, then always\index{curl!of a gradient}\index{divergence!of a curl}
+\[\operatorname{curl}(\nabla f)=\vc0\qquad\text{and}\qquad\operatorname{div}(\operatorname{curl}\vc F)=0,\]
+because each mixed partial occurs twice, with opposite signs. The test of Section~4.3 now reads: on a box, $\vc F$ has a potential exactly if $\operatorname{curl}\vc F=\vc0$. A third combination, the \term{Laplacian} $\Delta f=\operatorname{div}(\nabla f)=f_{xx}+f_{yy}+f_{zz}$, isn't 0 in general.
+
+For a surface $S$ with the orientation $\vc n$, the \emph{positive direction} of the edge $\partial S$ is the one in which you walk, with your head along $\vc n$, so that the surface is on your left.
+
+\begin{theorem}{Stokes' theorem}\label{thm:m64stokes}\index{Stokes' theorem}
+Let $S$ be an oriented surface made of finitely many smooth pieces whose parametrizations have continuous second partial derivatives, on regions for Green's theorem. If $\vc F$ has continuous partial derivatives on an open set that contains $S$ and its edge, then
+\[\iint_S\operatorname{curl}\vc F\cdot\vc n\,dS=\oint_{\partial S}\vc F\cdot d\vc r.\]
+\end{theorem}
+\begin{proof}
+\emph{One piece} $\vc r(u,v)$ on $D$, one-to-one also on the edge, with $\vc n$ along $\vc r_u\times\vc r_v$. When $(u,v)$ runs around $D$, $\vc r$ runs around $S$ with $d\vc r=\vc r_u\,du+\vc r_v\,dv$. So Green's theorem in the $uv$-plane applies:
+\[\oint_{\partial S}\vc F\cdot d\vc r=\oint_{\partial D}(\vc F\cdot\vc r_u)\,du+(\vc F\cdot\vc r_v)\,dv=\iint_D(\vc F_u\cdot\vc r_v-\vc F_v\cdot\vc r_u)\,du\,dv.\]
+Here $\vc F_u$ is the derivative of $\vc F(\vc r(u,v))$, and the two terms with $\vc r_{uv}=\vc r_{vu}$ have canceled. By the chain rule $\vc F_u=J\vc r_u$ and $\vc F_v=J\vc r_v$, with the Jacobian matrix $J$ of $\vc F$. What remains is a fact about vectors: $(J\vc p)\cdot\vc q-(J\vc q)\cdot\vc p=\operatorname{curl}\vc F\cdot(\vc p\times\vc q)$ for all $\vc p,\vc q$. Both sides are linear in $\vc p$ and in $\vc q$ and change their sign when you exchange them. So it is enough to test pairs of unit vectors along the axes. For $\vc e_1,\vc e_2$ the left side is $\vc F_x\cdot\vc e_2-\vc F_y\cdot\vc e_1=Q_x-P_y$, the third component of the curl. The other two pairs give the other two components. \emph{Several pieces:} add them. On the seams the line integrals cancel.
+\end{proof}
+
+\textbf{A dome and its floor.} Let $\vc F=(-y,\ x+z^2,\ xz)$. What is the flux of $\operatorname{curl}\vc F$ upward through the hemisphere $x^2+y^2+z^2=4$, $z\ge0$? On its edge, the circle with $z=0$, the field is $(-y,x,0)$. It has the length 2 and points along the circle, so the circulation is $2\cdot4\pi=8\pi$, and this is the flux. Every surface with the same edge gives the same flux. On the flat disk $\operatorname{curl}\vc F=(-2z,-z,2)$ has the upward part 2, and $2\cdot4\pi=8\pi$ again. A closed surface has no edge, so it gives 0. And for a tiny disk with the normal $\vc n$, $\operatorname{curl}\vc F\cdot\vc n$ is the circulation per area.
+
+\quickq{Find the circulation of $\vc F=(-y,\,x,\,5z)$ around the circle $x^2+y^2=9$, $z=1$, counterclockwise as seen from above.}
+
+\section{Conservation laws}
+
+\keyidea{If nothing is made or destroyed, the amount in a region falls exactly by what flows out. At a point this says $\delta_t+\operatorname{div}\vc J=0$.}
+
+Let $\delta(x,y,z,t)$ be a density: water, charge, heat or cars per volume. The \term{flux density} $\vc J$ points along the flow, and $\vc J\cdot\vc n$ is the amount that crosses a surface per area and time. Stuff that moves with the velocity $\vc v$ has $\vc J=\delta\vc v$. Sources make the amount $s$ per volume and time.
+
+\begin{theorem}{Continuity equation}\label{thm:m64cont}\index{continuity equation}\index{conservation law}
+Let $\delta$ and $\vc J$ have continuous partial derivatives and let $s$ be continuous. The balance
+\[\frac d{dt}\iiint_E\delta\,dV=-\iint_{\partial E}\vc J\cdot\vc n\,dS+\iiint_Es\,dV\]
+holds for every box $E$ in an open region exactly if $\ \delta_t+\operatorname{div}\vc J=s\ $ at every point of it.
+\end{theorem}
+\begin{proof}
+The derivative may go under the integral (Volume~M14, Chapter~7). With the divergence theorem the balance becomes $\iiint_Eh\,dV=0$ for $h=\delta_t+\operatorname{div}\vc J-s$. This holds if $h=0$ everywhere. If $h$ were positive (or negative) at a point, it would be so on a small box around it, because it is continuous, and this box would break the balance.
+\end{proof}
+
+For water $\delta$ is nearly constant, so without sources $\operatorname{div}\vc v=0$. For heat, let $u$ be the temperature. Heat flows from warm to cold, $\vc J=-\lambda\nabla u$ with the conductivity $\lambda$ of the material, and one degree more needs the energy $C$ per volume. So $Cu_t+\operatorname{div}(-\lambda\nabla u)=s$. For constant $\lambda$, $C$ and $s=0$ this is the \term{heat equation} $u_t=\kappa\,\Delta u$ with $\kappa=\frac\lambda C$. Volume~M9, Chapter~1 solves it. An iron plate ($\kappa=0.23$~cm$^2$/s) with $u=50+0.2x^2-0.1y^2$ degrees, $x$ and $y$ in cm, has $\Delta u=0.4-0.2=0.2$, so it warms up by $0.23\cdot0.2=0.046$ degrees per second.
+
+\quickq{A pipe narrows from 6~cm$^2$ to 2~cm$^2$. Water flows steadily through the wide part with 0.5~m/s on average. How fast is it in the narrow part, and why?}
+
+\lab{What the edge knows}{arrays with three indices, \cmd{diff(U, 1, 2)}, \cmd{ind2sub}}
+
+A path in a computer is a list of points. \cmd{lineint} integrates along the straight sides between them, on each side with Simpson's rule (exact up to degree 3).
+\labcode{labs/lineint.m}
+
+With the corners of the field from Section~4.4 in two lists \cmd{X} and \cmd{Y}, and with \cmd{c = [1:5 1]} to come back to the first corner, \cmd{lineint(@(x,y) -y/2, @(x,y) x/2, X(c), Y(c))} gives 15100.
+
+The script fills a box with $20^3$ cells. \cmd{U(i,j,k)} is the flow through a wall that faces the $x$-direction, so there are $21\times20\times20$ of them. \cmd{V} and \cmd{W} work alike. \cmd{diff(V, 1, 2)} takes differences of neighbors along the second index. To get a flow without sources, write random numbers on the \emph{edges} of the cells and give each wall the circulation around it: then no cell adds anything, since $\operatorname{div}(\operatorname{curl}\vc F)=0$. In one cell we hide a spring, whose water leaves straight to the east. \cmd{max(D(:))} gives its place as one number \cmd{k}, and \cmd{ind2sub} turns \cmd{k} into three indices.
+\labcode[firstline=2]{labs/ch04_inside.m}
+\labout{labs/out/ch04_inside.txt}
+\textbf{Now you.} (a)~Put a drain of the same strength into cell $(3,3,3)$. What do the outer walls show, and what do the cells show? (b)~Each meter has an error: add \cmd{0.02*(rand(size(U)) - 0.5)} to \cmd{U}, and the same to \cmd{V} and \cmd{W}. How weak may the spring be if you still want to find it? (c)~By how many percent is the area of a circle wrong if you take 36 or 360 points on it? Then walk around a real field and note at least 8 corners from your phone. (One degree of latitude is 111{,}195~m, one of longitude that times the cosine of the latitude.) Compare your area with an online map.
+
+\begin{keepbox}{Two sides of one number}
+\cmd{W = lineint(P, Q, x, y)}: work, circulation, area and center (Problem~11) from points on the edge. In space, \cmd{[G, S] = bothsides(P, Q, R, a)}, a file in \cmd{labs}, finds both sides of the theorems of Gauss (ball of radius $a$) and Stokes (its upper half sphere) to three digits. Use it to check what you do by hand.
+\end{keepbox}
+
+\projectstep{Along your walk \cmd{lineint(hx, hy, x, y)}, with the partial derivatives of the height, must give the difference in height between its ends.}
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}L{25mm}L{57mm}L{66mm}@{}}\toprule
+Theorem & Inside $=$ boundary & Use it when\\\midrule
+Fundamental & $\int_C\nabla f\cdot d\vc r=f(B)-f(A)$ & the field has a potential (on a box: curl 0)\\
+Green & $\iint_D(Q_x-P_y)\,dA=\oint_{\partial D}\vc F\cdot d\vc r$ & a closed curve in the plane; an area\\
+Stokes & $\iint_S\operatorname{curl}\vc F\cdot\vc n\,dS=\oint_{\partial S}\vc F\cdot d\vc r$ & a closed curve in space; the flux of a \emph{curl}\\
+Gauss & $\iiint_E\operatorname{div}\vc F\,dV=\iint_{\partial E}\vc F\cdot\vc n\,dS$ & a \emph{closed} surface, or an open one with a lid\\\midrule
+Balance & $\delta_t+\operatorname{div}\vc J=s$ & something is conserved; heat: $u_t=\kappa\,\Delta u$\\\bottomrule
+\end{tabular}
+\end{center}
+Is the field defined at \emph{every} point inside? Check the units: for $\vc v$ in m/s, div and curl are in 1/s, a flux in m$^3$/s, a circulation in m$^2$/s. (One theorem contains all four: Volume~M57, Chapter~7.)
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{2\baselineskip}}\setlist[mbrow]{label=(\alph*),itemjoin={\hskip0.5em plus0.3em\relax}}\clearpage\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Find \begin{mbrow}\item $\int_Cy\,dx+2x\,dy$ along $y=x^3$ from $(0,0)$ to $(1,1)$, \item $\int_Cz\,dx+x\,dy+y\,dz$ along the helix $(\cos t,\,\sin t,\,t)$, $0\le t\le2\pi$, \item $\int_Cz\,ds$ along $(3\cos t,\,3\sin t,\,4t)$, $0\le t\le2\pi$, \item the flow line of $(1,x)$ through $(2,3)$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A runner circles a block, 1,000~m from west to east and 500~m from south to north. The wind blows to the east. At the distance $y$ from the southern street it pushes with $4+0.008y$ newtons. Find its work on one counterclockwise lap, side by side and with the curl. What if the wind is the same everywhere?
+\end{problem}
+\begin{problem}
+Which fields have a potential? Find it. \begin{mbrow}\item $(3x^2+2y,\ 2x-4y)$ \item $(xy,\ xy)$ \item $(e^y,\ xe^y+1)$ \item $(2xz,\ z^2,\ x^2+2yz)$. Integrate this one from $\vc0$ to $(1,2,3)$ along any curve.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}\item Find the area of the quadrilateral with the corners $(2,1)$, $(6,0)$, $(7,4)$, $(3,5)$. What happens to the sum if you add 100 to all $x$? Now use Green's theorem for \item $\oint(y+e^x)\,dx+(4x-\ln(1+y^2))\,dy$, counterclockwise around the circle $(x-1)^2+(y-2)^2=9$, \item $\oint xy\,dx+x^2\,dy$ around the triangle $(0,0)$, $(3,0)$, $(0,3)$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the area of \begin{mbrow}\item the surface $(u\cos v,\ u\sin v,\ 2u)$, $0\le u\le3$, $0\le v\le2\pi$ (what is it?), \item the part of the plane $z=4+2x-y$ above the disk $x^2+y^2\le9$, \item the part of the sphere of radius 5 around the origin with $1\le z\le3$.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}\item Find div and curl of $(xz,\,-yz,\,xy)$. \item Let $\vc F=\rho^k\,\vc r$ with $\vc r=(x,y,z)$ and $\rho=|\vc r|>0$. Show that $\operatorname{div}\vc F=(k+3)\rho^k$. For which $k$ is it 0? \item Find the flux of $(2x+z,\ 3y,\ x-z)$ out of a ball of radius 1.5. Why don't you need to know where it is?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}\item If you run through $C$ twice as fast, $\int_C\vc F\cdot d\vc r$ doubles. \item If the curl is 0 at every point of a closed curve, the circulation around it is 0. \item If you exchange the two sides of $S$, $\iint_Sf\,dS$ changes its sign. \item If the flux of $\vc F$ through $S$ is 0, $\vc F$ is tangent to $S$ everywhere. \item $\operatorname{curl}(\operatorname{div}\vc F)$ is always $\vc0$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+On a slope with the angle $\alpha$ friction is in fact $\mu mg\cos\alpha$. Take the sled of Example~\ref{ex:m64sled} with $\mu=0.05$. \begin{mbrow}\item Show that the work against friction is $\mu mg$ times the length of the path \emph{on the map}, for every path that never goes down. \item One path is 400~m long on the map, another 1,200~m. Compare the total work. \item Both slopes are constant. How large is the pulling force on each?\end{mbrow}
+\end{problem}
+\begin{problem}
+A long straight wire on the $z$-axis carries the current $I$. Around it the magnetic field is $\vc B=\frac{\mu_0I}{2\pi}\vc A$, with the angle field $\vc A$ and $\mu_0\approx4\pi\cdot10^{-7}$~T$\,$m/A. \begin{mbrow}\item How strong is it 3~cm from a wire with 15~A? (The field of the Earth has 30 to 60~µT at the ground.) \item A clamp meter closes a ring around a wire and measures the circulation of $\vc B$. Why doesn't it matter where in the ring the wire lies? \item What does it show if you clamp a lamp cord with both of its wires?\end{mbrow}
+\end{problem}
+\begin{problem}
+Springs hold a body of 0.5~kg on a smooth table. The force on it is $(-100x,\,-400y)$ in newtons, with $x,y$ in meters. \begin{mbrow}\item Does the force always point to the origin? Find $U$ with $U(0,0)=0$. \item The body starts at rest at $(0.3,\,0.2)$. Its path leads through $(0,\,-0.2)$. How fast is it there? \item Which points can it never reach?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}\item Find $\int_C(3x^2-2y)\,dx+(4x+e^{y^2})\,dy$ along the upper half $C$ of the circle $x^2+y^2=9$ from $(3,0)$ to $(-3,0)$. Close the curve with a segment and subtract its part. \item Show that a region $D$ of area $A$ has its centroid at $\bar x=\frac1{2A}\oint_{\partial D}x^2\,dy$, $\ \bar y=-\frac1{2A}\oint_{\partial D}y^2\,dx$. Find it for the half disk $x^2+y^2\le a^2$, $y\ge0$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Groundwater flows under a square field with sides of 300~m. It leaves the field in the east with 1.4 and in the south with 0.5~L/s, and enters in the west with 0.9 and in the north with 0.3~L/s. The amount in the ground stays the same. \begin{mbrow}\item How much rain must reach the groundwater, in mm per day? \item What does this say about the average of $P_x+Q_y$ over the field, if $\vc F=(P,Q)$ is the flow in m$^3$/s per meter of width?\end{mbrow}
+\end{problem}
+\begin{problem}
+A swim ring is swept out by a circle of radius $b$ that turns about the $z$-axis, with its center at the distance $c>b$. \begin{mbrow}\item Use the last line of the table in Section~4.5 with $R=c+b\cos t$, $z=b\sin t$ to show that its area is $4\pi^2bc$. \item Let $c=35$~cm and $b=10$~cm. How much plastic sheet is that, and how much of it lies on the inner half, where $R<c$?\end{mbrow}
+\end{problem}
+\begin{problem}
+Rain falls with 8~m/s, and a wind from the west carries it east with 3~m/s. One cubic meter of air holds 0.5~g of water. A square house, 10~m wide, has a ridge from north to south above its middle, and both halves of the roof slope at $30\dg$. \begin{mbrow}\item How many grams of water hit each half per second? \item Compare the sum with a flat roof, and explain with the divergence theorem. \item From which wind speed on does one half stay dry?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}\item Let $C$ run along the triangle from $(2,0,0)$ to $(0,3,0)$ to $(0,0,1)$ and back. Find $\oint_C\vc F\cdot d\vc r$ for $\vc F=(z,\,x,\,y)$ with Stokes' theorem. Check it along the three sides. \item The three points and the origin are the corners of a tetrahedron. What is the flux of $\operatorname{curl}\vc F$ out through the three faces that contain the origin, together?\end{mbrow}
+\end{problem}
+\begin{problem}
+A ball of compost with the radius $a$ makes heat evenly, $s$ watts per cubic meter, and its temperature no longer changes. \begin{mbrow}\item Use the balance for a ball of radius $\rho$ to show that $|\vc J|=\frac{s\rho}3$. \item The conductivity is $\lambda$. Show that the center is warmer than the surface by $\frac{sa^2}{6\lambda}$. \item Let $s=40$~W/m$^3$, $\lambda=0.3$~W/(m\,K). Compare $a=0.5$~m with $a=1.5$~m. What does this mean for a small heap?\end{mbrow}
+\end{problem}
+\begin{problem}
+Which theorem? Name it, say why, and find the value. \begin{mbrow}\item The flux of $\operatorname{curl}\vc F$ upward through a crumpled bag whose rim is the unit circle in the plane $z=0$, for $\vc F=(-y,\,x,\,e^{xyz})$. \item The work of $\nabla(xyz^2)$ along the helix $(\cos t,\sin t,t)$ from $t=0$ to $t=\frac\pi4$. \item The flux of $(y^2,z^2,x^2)$ out of a potato. \item $\oint-y^3\,dx+x^3\,dy$ around the unit circle.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Two wires with opposite currents give the field $\vc G(x,y)=\vc A(x-1,y)-\vc A(x+1,y)$. \begin{mbrow}\item Calculate its circulation with \cmd{lineint} around the circles with the center $(c,0)$ and the radius $q$, for $(c,q)=(1,1)$, $(-1,1)$, $(0,0.5)$ and $(0,2)$. \item Explain the four values. \item The circle with $(c,q)=(2,\,1.01)$ passes a wire at the distance $0.01$. How many points do you need for an error below 0.001?\end{mbrow}
+\end{problem}
+\begin{problem}
+A student writes: ``The function $f=\arctan\frac yx$ has $\nabla f=\vc A$. So $\vc A$ has a potential, and its circulation around the unit circle is 0.'' Check the first sentence. Where is the mistake? Follow $f$ once around the circle, and find the $2\pi$ in its jumps.
+\end{problem}
+\begin{problem}
+(Money around a loop.) One day a bank changes 1~dollar into 0.90~euros, 1~euro into 160~yen, and 1~yen into 0.0070~dollars (invented rates). \begin{mbrow}\item Take 1,000 dollars around the loop once. What do you have? \item Take the logarithm of each rate. What corresponds to a line integral, to a closed loop, and to a potential? \item Show: if every loop gives exactly the factor 1, each currency has a price such that all rates are quotients of prices.\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Whirls.) Let $\vc F=g(r)\,\vc e$ on the plane without the origin, where $r=\sqrt{x^2+y^2}$, $\vc e=\frac{(-y,x)}r$ is the unit vector around the origin and $g$ has a continuous derivative. \begin{mbrow}\item Show that $Q_x-P_y=\frac{(r\,g(r))'}r$. \item Which of these fields pass the test? \item Show that none of them but $\vc0$ has a potential on the plane without the origin. \item In which whirls does a cork always point north while it goes around? In which does it turn against the flow?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Area under a map.) A map $x(u,v)$, $y(u,v)$ with continuous second partial derivatives takes a region $D$ of the $uv$-plane one-to-one onto a region $T$ of the $xy$-plane, and the edge of $D$ to the edge of $T$, both counterclockwise. Write the area $\oint x\,dy$ of $T$ as a line integral around $D$, and show that it is $\iint_D(x_uy_v-x_vy_u)\,du\,dv$.
+Which formula of Chapter~3 is this? What happens if the edge of $T$ runs clockwise?
+\end{starproblem}
+\begin{starproblem}
+(The largest area for a given fence.)\index{isoperimetric inequality} A smooth simple closed curve of length $\ell$ encloses the area $A$. It lies between the lines $x=-r$ and $x=r$ and touches both. Let it run counterclockwise with its length $s$ as the parameter, so that $x'^2+y'^2=1$. On the way from the left line to the right one let $\eta=-\sqrt{r^2-x^2}$, and on the way back $\eta=+\sqrt{r^2-x^2}$. \begin{mbrow}\item Explain why $A=\int_0^\ell x\,y'\,ds$ and $\pi r^2=-\int_0^\ell\eta\,x'\,ds$. \item Show that $xy'-\eta x'\le r$, and conclude that $A+\pi r^2\le\ell r$. \item Deduce $4\pi A\le\ell^2$. Which curve gives equality? How much land can 400~m of fence enclose?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Gravity inside a planet.) The gravity field $\vc g$ satisfies $\operatorname{div}\vc g=-4\pi G\delta$, where $\delta$ is the density. In a round planet of radius $a$ let $\delta(\rho)$ depend only on the distance $\rho$ from the center. There $\vc g$ points to the center with a length $g(\rho)$. \begin{mbrow}\item Show that $g(\rho)=\frac{GM(\rho)}{\rho^2}$, where $M(\rho)$ is the mass within the distance $\rho$. What does the shell above you do? \item Let $\delta$ be constant. How does $g$ depend on $\rho$ inside and outside? \item Let $a=6371$~km, and let the density fall linearly from 12{,}000 at the center to 3{,}000~kg/m$^3$ at the surface. Find $g(\rho)$. At which depth is $g$ largest, and by how much does it exceed its value at the surface? ($G=6.674\cdot10^{-11}$ in SI units.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(One temperature only.)\index{Green's identities} Let $f$ and $g$ have continuous second partial derivatives on an open set that contains a solid $E$, in one piece, as in the divergence theorem. \begin{mbrow}\item Prove Green's identity
+$\iiint_E(\nabla f\cdot\nabla g+f\,\Delta g)\,dV=\iint_{\partial E}f\,\nabla g\cdot\vc n\,dS$.
+Exchange $f$ and $g$ and subtract. Which second identity do you get?
+\item Let $\Delta f=\Delta g=0$ in $E$ and $f=g$ on $\partial E$. Prove that $f=g$ in $E$. \item The walls of a room are kept at given temperatures. How many steady temperatures $u$ with $\Delta u=0$ can there be inside?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

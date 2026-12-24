@@ -1,0 +1,397 @@
+\chapter{Derivatives in Several Variables}
+
+\begin{opening}
+How does a flat hiking map show how steep a mountain is? And if you are lost in fog on it, which way is straight down?
+\end{opening}
+
+\bigpicture
+
+\begin{minipage}[t]{78mm}\setlength{\parskip}{0.6em}\vspace{0pt}
+By its contour lines. Each one joins points of the same height, and from one to the next the height changes by 100~m. Where the lines are close, you climb these 100~m within a short distance. On the path near $A$ this takes 530~m, a slope of 19\%. Behind the second summit it takes only 280~m, a slope of 36\%.
+
+In the fog you measure two slopes. Zoom in on smooth ground, and it looks like a tilted plane. Its slope to the east and its slope to the north, the \emph{partial derivatives}, fix this plane. Say the ground rises by 0.3~m for each meter to the east and by 0.5~m for each meter to the north.
+\end{minipage}\hfill\begin{minipage}[t]{74mm}\centering\vspace{-1mm}\captionsetup{width=73mm}
+\begin{tikzpicture}[fig,x=0.74cm,y=0.74cm]
+\clip(-4.4,-4.5)rectangle(5.6,2.6);
+\draw[black!50](-3.9,-2.35)rectangle(5.4,2.55);
+\begin{scope}\clip(-3.9,-2.35)rectangle(5.4,2.55);
+\draw[mbblue,line width=0.45pt]plot[smooth cycle]coordinates{(-0.42,-2.08)(-0.09,-2.10)(0.25,-2.09)(0.58,-2.06)(0.91,-2.00)(1.23,-1.91)(1.55,-1.79)(1.85,-1.64)(2.13,-1.46)(2.39,-1.26)(2.64,-1.03)(2.89,-0.80)(3.15,-0.60)(3.43,-0.41)(3.70,-0.21)(3.93,0.03)(4.12,0.30)(4.24,0.61)(4.29,0.94)(4.26,1.28)(4.14,1.59)(3.95,1.86)(3.69,2.08)(3.39,2.22)(3.07,2.29)(2.73,2.28)(2.41,2.21)(2.09,2.09)(1.78,1.98)(1.44,1.94)(1.11,1.97)(0.78,2.03)(0.45,2.07)(0.12,2.09)(-0.22,2.09)(-0.55,2.06)(-0.88,2.00)(-1.21,1.92)(-1.52,1.80)(-1.82,1.65)(-2.10,1.48)(-2.36,1.26)(-2.59,1.02)(-2.77,0.74)(-2.90,0.43)(-2.96,0.10)(-2.95,-0.23)(-2.86,-0.56)(-2.71,-0.85)(-2.51,-1.12)(-2.27,-1.35)(-2.00,-1.55)(-1.70,-1.72)(-1.40,-1.85)(-1.08,-1.95)(-0.75,-2.03)};
+\draw[mbblue,line width=0.45pt]plot[smooth cycle]coordinates{(-0.25,-1.73)(0.08,-1.73)(0.41,-1.71)(0.74,-1.65)(1.07,-1.56)(1.38,-1.44)(1.67,-1.27)(1.94,-1.07)(2.18,-0.85)(2.42,-0.61)(2.68,-0.40)(2.98,-0.25)(3.28,-0.10)(3.55,0.09)(3.78,0.34)(3.93,0.64)(3.98,0.97)(3.93,1.30)(3.78,1.59)(3.53,1.82)(3.23,1.96)(2.90,1.99)(2.57,1.93)(2.26,1.81)(1.96,1.65)(1.65,1.54)(1.32,1.54)(0.99,1.61)(0.66,1.67)(0.33,1.72)(-0.01,1.73)(-0.34,1.72)(-0.67,1.67)(-1.00,1.58)(-1.31,1.47)(-1.61,1.31)(-1.88,1.12)(-2.11,0.88)(-2.30,0.60)(-2.42,0.29)(-2.45,-0.04)(-2.40,-0.37)(-2.26,-0.68)(-2.06,-0.94)(-1.81,-1.17)(-1.53,-1.35)(-1.23,-1.50)(-0.91,-1.61)(-0.59,-1.68)};
+\draw[mbblue,line width=0.45pt]plot[smooth cycle]coordinates{(-0.21,-1.48)(0.13,-1.48)(0.46,-1.45)(0.79,-1.37)(1.11,-1.26)(1.40,-1.10)(1.67,-0.90)(1.91,-0.66)(2.13,-0.41)(2.38,-0.18)(2.68,-0.05)(3.00,0.06)(3.30,0.21)(3.55,0.43)(3.71,0.72)(3.75,1.05)(3.65,1.37)(3.42,1.62)(3.11,1.75)(2.78,1.75)(2.46,1.64)(2.18,1.46)(1.90,1.27)(1.57,1.20)(1.24,1.25)(0.92,1.35)(0.59,1.42)(0.26,1.47)(-0.07,1.48)(-0.41,1.45)(-0.74,1.39)(-1.06,1.28)(-1.36,1.13)(-1.63,0.93)(-1.86,0.69)(-2.02,0.39)(-2.09,0.07)(-2.06,-0.27)(-1.93,-0.58)(-1.73,-0.84)(-1.47,-1.06)(-1.18,-1.23)(-0.87,-1.35)(-0.54,-1.43)};
+\draw[mbblue,line width=0.45pt]plot[smooth cycle]coordinates{(-0.34,-1.25)(-0.01,-1.27)(0.33,-1.25)(0.66,-1.18)(0.98,-1.07)(1.28,-0.90)(1.53,-0.68)(1.74,-0.41)(1.92,-0.12)(2.12,0.14)(2.45,0.23)(2.79,0.26)(3.11,0.35)(3.38,0.56)(3.52,0.78)(3.49,1.19)(3.28,1.45)(2.96,1.55)(2.63,1.48)(2.35,1.29)(2.12,1.04)(1.86,0.83)(1.52,0.87)(1.21,1.00)(0.89,1.12)(0.57,1.21)(0.23,1.26)(-0.11,1.27)(-0.45,1.23)(-0.77,1.15)(-1.09,1.02)(-1.37,0.83)(-1.60,0.58)(-1.76,0.28)(-1.80,-0.05)(-1.72,-0.38)(-1.54,-0.66)(-1.29,-0.89)(-0.99,-1.06)(-0.68,-1.18)};
+\draw[mbblue,line width=0.9pt]plot[smooth cycle]coordinates{(-0.20,-1.08)(0.14,-1.08)(0.47,-1.03)(0.79,-0.93)(1.08,-0.77)(1.33,-0.55)(1.52,-0.27)(1.61,0.05)(1.55,0.38)(1.33,0.63)(1.05,0.82)(0.75,0.95)(0.42,1.04)(0.09,1.08)(-0.25,1.07)(-0.57,1.01)(-0.89,0.88)(-1.17,0.70)(-1.39,0.45)(-1.52,0.14)(-1.51,-0.19)(-1.37,-0.49)(-1.13,-0.73)(-0.85,-0.90)(-0.53,-1.02)};
+\draw[mbblue,line width=0.9pt]plot[smooth cycle]coordinates{(2.74,0.55)(2.92,0.56)(3.08,0.62)(3.21,0.74)(3.28,0.91)(3.26,1.08)(3.15,1.22)(2.99,1.29)(2.81,1.28)(2.65,1.21)(2.53,1.08)(2.46,0.92)(2.46,0.74)(2.57,0.61)};
+\draw[mbblue,line width=0.45pt]plot[smooth cycle]coordinates{(-0.04,-0.90)(0.30,-0.87)(0.64,-0.78)(0.94,-0.61)(1.17,-0.36)(1.30,-0.04)(1.24,0.29)(1.02,0.56)(0.73,0.74)(0.40,0.85)(0.06,0.90)(-0.28,0.88)(-0.62,0.79)(-0.92,0.62)(-1.16,0.37)(-1.27,0.05)(-1.21,-0.28)(-1.00,-0.56)(-0.71,-0.75)(-0.38,-0.86)};
+\draw[mbblue,line width=0.45pt]plot[smooth cycle]coordinates{(-0.16,-0.70)(0.18,-0.70)(0.51,-0.61)(0.79,-0.43)(0.98,-0.16)(0.98,0.18)(0.79,0.45)(0.49,0.62)(0.17,0.70)(-0.17,0.70)(-0.50,0.61)(-0.79,0.44)(-0.98,0.16)(-0.97,-0.17)(-0.78,-0.45)(-0.49,-0.62)};
+\draw[mbblue,line width=0.45pt]plot[smooth cycle]coordinates{(-0.14,-0.48)(0.12,-0.48)(0.38,-0.41)(0.59,-0.25)(0.69,-0.01)(0.60,0.24)(0.40,0.40)(0.14,0.47)(-0.12,0.48)(-0.38,0.41)(-0.59,0.25)(-0.69,0.01)(-0.60,-0.24)(-0.39,-0.40)};
+\end{scope}
+\draw[-{Latex[length=2.4mm]},line width=1.3pt](-1.36,-1.13)--++(-0.46,-0.77);\node[dot]at(-1.36,-1.13){};
+\draw[line width=1pt](-3.5,0.5)--(5.2,0.5);\node[anchor=south,inner sep=2pt]at(-3.5,0.5){$A$};\node[anchor=south,inner sep=2pt]at(5.15,0.5){$B$};
+\foreach\x/\y/\c in{0/-1.73/200,0/-2.1/100,0/-1.08/500,2.89/1.99/200,0/-0.709/700}\node[font=\tiny,fill=white,inner sep=0.6pt]at(\x,\y){\c};
+\draw[line width=1.1pt](4.25,1.95)--(5.25,1.95);\draw(4.25,1.88)--(4.25,2.02)(5.25,1.88)--(5.25,2.02);\node[anchor=south,inner sep=2pt]at(4.75,1.97){1 km};
+\draw[maparrow,black](-3.55,1.6)--(-3.55,2.35);\node[anchor=west,inner sep=2pt]at(-3.5,2.2){N};
+\begin{scope}[yshift=-3.33cm]
+\foreach\x/\z in{-2.88/100,-2.349/200,-1.974/300,-1.657/400,-1.361/500,-1.06/600,-0.711/700,0.719/700,1.091/600,1.47/500,3.326/400,3.607/300,3.874/200,4.207/100}{\draw[black!35,line width=0.3pt](\x,{\z*0.0018})--(\x,{0.5+3.33/0.74});\fill(\x,{0.5+3.33/0.74})circle(0.9pt);}
+\draw[main,fill=mbtint]plot[smooth]coordinates{(-3.50,0.067)(-3.35,0.087)(-3.20,0.110)(-3.05,0.140)(-2.90,0.174)(-2.75,0.216)(-2.60,0.263)(-2.45,0.319)(-2.30,0.381)(-2.15,0.450)(-2.00,0.526)(-1.85,0.608)(-1.70,0.694)(-1.55,0.784)(-1.40,0.875)(-1.25,0.967)(-1.10,1.056)(-0.95,1.141)(-0.80,1.218)(-0.65,1.286)(-0.50,1.343)(-0.35,1.387)(-0.20,1.415)(-0.05,1.429)(0.10,1.426)(0.25,1.408)(0.40,1.375)(0.55,1.327)(0.70,1.268)(0.85,1.200)(1.00,1.127)(1.15,1.050)(1.30,0.976)(1.45,0.909)(1.60,0.853)(1.75,0.812)(1.90,0.789)(2.05,0.785)(2.20,0.796)(2.35,0.819)(2.50,0.845)(2.65,0.866)(2.80,0.875)(2.95,0.863)(3.10,0.823)(3.25,0.760)(3.40,0.677)(3.55,0.579)(3.70,0.476)(3.85,0.376)(4.00,0.284)(4.15,0.206)(4.30,0.143)(4.45,0.096)(4.60,0.061)(4.75,0.038)(4.90,0.022)(5.05,0.013)(5.20,0.007)}--(5.2,0)--(-3.5,0)--cycle;
+\foreach\z in{0,400,800}{\draw(-3.58,{\z*0.0018})--(-3.5,{\z*0.0018});\node[anchor=east,font=\scriptsize]at(-3.56,{\z*0.0018}){\z};}\draw(-3.5,0)--(-3.5,1.62);\node[anchor=west,font=\scriptsize]at(-3.5,1.6){m};
+\end{scope}
+\node[anchor=west,font=\scriptsize,align=left,inner sep=1pt,fill=white]at(-3.85,-1.9){straight\\[-1mm]down};
+\end{tikzpicture}
+\captionof{figure}{A contour map, and below it the heights along the path from $A$ to $B$, enlarged.}\label{fig:m61map}
+\end{minipage}
+
+Then the vector $(0.3,\,0.5)$, the \emph{gradient}, points straight uphill, and its length 0.58 is the slope in that direction. Straight down is $(-0.3,-0.5)$, at a right angle to the contour line under your feet. So we need an exact definition of ``looks like a plane'' and an easy test for it. The rest is multiplication: other slopes are dot products, and the chain rule is a product of matrices.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}
+\section{Level sets and limits}
+
+\keyidea{You can draw $f(x,y)$ as a surface, or as a map of the curves on which $f$ is constant. A limit must be the same on every path to the point.}
+
+Points are written in bold: $\vc x=(x,y)$ in the plane, $\vc x=(x_1,\dots,x_n)$ in $\mathbb R^n$, the set of all lists of $n$ real numbers. Let $f$ give a number $f(\vc x)$ to each point $\vc x$ of a set $D$ in $\mathbb R^n$. For $n=2$ its \term[graph!of a function of two variables]{graph} is the surface of all points $(x,y,z)$ with $(x,y)$ in $D$ and $z=f(x,y)$. The \term{level set} for the number $c$ is the set of all $\vc x$ in $D$ with $f(\vc x)=c$. For $n=2$ it is called a \term{level curve} or \term{contour line}, for $n=3$ a \term{level surface}. Those of $x^2+y^2+z^2$ are spheres.
+
+\begin{minipage}[c]{78mm}
+The level curves of $x^2+3y^2$ are ellipses for $c>0$, one point for $c=0$ and empty for $c<0$. The graph is a bowl. That of $x^2-y^2$ rises along the $x$-axis and falls along the $y$-axis. Such a surface is called a \term[saddle point]{saddle}.
+\end{minipage}\hfill\begin{minipage}[c]{74mm}\centering\captionsetup{width=72mm}
+\begin{tikzpicture}[fig,scale=0.6]
+\begin{scope}
+\draw[-latex](-2.4,0)--(2.6,0)node[anchor=west]{$x$};\draw[-latex](0,-1.75)--(0,1.9)node[anchor=south]{$y$};
+\foreach\c in{1,...,5}\draw[main](0,0)ellipse({sqrt(\c)} and {sqrt(\c/3)});
+\foreach\c in{1,3,5}\node[font=\tiny,fill=white,inner sep=0.7pt]at({0.7071*sqrt(\c)},{0.7071*sqrt(\c/3)}){\c};
+\node[anchor=north]at(0,-1.75){$x^2+3y^2$};
+\end{scope}
+\begin{scope}[xshift=54mm]
+\draw[-latex](-1.9,0)--(2.1,0)node[anchor=west]{$x$};\draw[-latex](0,-1.75)--(0,1.9)node[anchor=south]{$y$};
+\draw[other](-1.6,-1.6)--(1.6,1.6)(-1.6,1.6)--(1.6,-1.6);
+\foreach\c in{0.5,1,1.5}{\foreach\s in{1,-1}{\draw[main]plot[domain=-{sqrt(2.6-\c)}:{sqrt(2.6-\c)},samples=25,smooth]({\s*sqrt(\c+\x*\x)},\x);\draw[main]plot[domain=-{sqrt(2.6-\c)}:{sqrt(2.6-\c)},samples=25,smooth](\x,{\s*sqrt(\c+\x*\x)});}}
+\node[font=\tiny,fill=white,inner sep=0.7pt]at(1.077,0.4){1};\node[font=\tiny,fill=white,inner sep=0.7pt]at(0.4,1.077){$-1$};\node[font=\tiny,fill=white,inner sep=0.7pt]at(-1.2,1.2){0};
+\node[anchor=north]at(0,-1.75){$x^2-y^2$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Level curves: bowl and saddle.}\label{fig:m61level}
+\end{minipage}
+
+To speak of limits, replace the interval around $a$ by a \term{ball}: $B_r(\vc a)$ is the set of all $\vc x$ with $|\vc x-\vc a|<r$, where $r>0$. In the plane it is a disk without its edge. A set is \term[open set]{open} if each of its points is the center of a ball that lies in the set.
+
+\begin{definition}{Limit and continuity}\label{def:m61limit}\index{limit!in several variables}\index{continuous function!of several variables}
+Let $f$ be defined on $D$, and let every ball around $\vc a$ contain a point of $D$ other than $\vc a$. Then $\displaystyle\lim_{\vc x\to\vc a}f(\vc x)=L$ means: for every $\varepsilon>0$ there is a $\delta>0$ with $|f(\vc x)-L|<\varepsilon$ for all $\vc x$ in $D$ with $0<|\vc x-\vc a|<\delta$. If $\vc a$ is in $D$ and $L=f(\vc a)$, then $f$ is continuous at $\vc a$.
+\end{definition}
+
+The rules for sums, products, quotients and compositions stay true, with the proofs of Volume~M3, Chapter~1. So every formula built from the usual functions is continuous wherever it has a meaning. The rest of this section is about points where it has none.
+
+\textbf{To disprove a limit,} find two paths with different results. On the line $y=mx$ the value of $\frac{xy}{x^2+y^2}$ is $\frac{mx^2}{x^2+m^2x^2}=\frac m{1+m^2}$ at every point: 0 on the $x$-axis, $\frac12$ on $y=x$. So there is no limit at the origin. Straight lines alone may deceive you. $\frac{x^2y}{x^4+y^2}$ goes to 0 along each of them, but on the parabola $y=x^2$ it is $\frac{x^4}{2x^4}=\frac12$.
+
+\textbf{To prove a limit $L$,} find a bound $|f(x,y)-L|\le g(r)$ that contains only the distance $r=\sqrt{x^2+y^2}$, with $g(r)\to0$ for $r\to0$. It covers all paths at once. For $f=\frac{x^2y}{x^2+y^2}$ use $x^2\le x^2+y^2$: then $|f|\le|y|\le r$, so $f\to0$.
+
+\quickq{Describe the level curves of $e^{y-x^2}$. For which $c$ do they exist? And which of $\dfrac{x^2}{x^2+y^2}$, $\dfrac{x^3}{x^2+y^2}$ has a limit at the origin?}
+
+\section{Partial derivatives and the tangent plane}
+
+\keyidea{Hold all variables but one fixed: that gives the slopes. If a plane with these slopes fits with an error that is small compared with the step, $f$ is differentiable.}
+
+Let $f$ be defined on a ball around $(a,b)$. Its \term[partial derivative]{partial derivatives} there are, if the limits exist,
+\[f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}h,\qquad f_y(a,b)=\lim_{k\to0}\frac{f(a,b+k)-f(a,b)}k.\]
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+One also writes $\frac{\partial f}{\partial x}$ and $\frac{\partial f}{\partial y}$. If $y$ keeps the value $b$, you walk along a \term{slice} of the surface, and $f_x(a,b)$ is its slope. To calculate $f_x$, treat every other letter as a constant: $f=x^3y+\sin(xy)$ has $f_x=3x^2y+y\cos(xy)$ and $f_y=x^3+x\cos(xy)$.
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering\captionsetup{width=62mm}
+\begin{tikzpicture}
+\begin{axis}[width=6.55cm,height=5.0cm,view={40}{27},xmin=0,xmax=2,ymin=0,ymax=2,zmin=0,zmax=3.4,xtick={0,1,2},ytick={0,1,2},ztick={0,1,2,3},ticklabel style={font=\scriptsize},xlabel={$x$},ylabel={$y$},zlabel={$z$},zlabel style={rotate=-90},label style={font=\small},axis lines=left,axis line style={-latex}]
+\addplot3[surf,shader=faceted,fill=mbtint,faceted color=mbmid,samples=13,domain=0:2,y domain=0:2]{3-x^2/2-y^2/4};
+\addplot3[draw=mbblue,fill=mbblue!45,fill opacity=0.35,line width=0.6pt]coordinates{(0.45,0.45,3.075)(1.55,0.45,1.975)(1.55,1.55,1.425)(0.45,1.55,2.525)}--cycle;
+\addplot3[main,line width=1.5pt,samples=30,samples y=0,domain=0:2]({x},{1},{2.75-x^2/2});
+\addplot3[black,line width=1.5pt,samples=30,samples y=0,domain=0:2]({1},{x},{2.5-x^2/4});
+\addplot3[only marks,mark=*,mark size=2.2pt,black]coordinates{(1,1,2.25)};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{At the point the slices have the slopes $f_x=-1$ (blue) and $f_y=-\frac12$ (black). The small square is part of the tangent plane.}\label{fig:m61plane}
+\end{minipage}
+
+\begin{definition}{Differentiable}\label{def:m61diff}
+Let $f$ be defined on a ball around $\vc a$ in $\mathbb R^n$. It is \term[differentiable!in several variables]{differentiable} at $\vc a$ if there is a vector $\vc L$ such that, for all small steps $\vc h$,
+\[f(\vc a+\vc h)=f(\vc a)+\vc L\cdot\vc h+E(\vc h),\qquad\frac{E(\vc h)}{|\vc h|}\to0\ \text{ for }\vc h\to\vc0.\]
+\end{definition}
+
+For $n=1$ this is the old derivative, since $\frac{E(h)}h$ is then the difference quotient minus $L$. For every $n$ it follows that $f$ is continuous at $\vc a$, because $|\vc L\cdot\vc h|\le|\vc L||\vc h|\to0$ and $E(\vc h)\to0$. And the step $\vc h=(h,0,\dots,0)$ gives
+\[\frac{f(\vc a+\vc h)-f(\vc a)}h=L_1+\frac{E(\vc h)}h\to L_1.\]
+So all partial derivatives exist, and $\vc L$ can only be the vector of these numbers.
+
+For $n=2$ the linear part is the \term{tangent plane} $\ z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$. It has the normal vector $(-f_x,-f_y,1)$ (Volume~M1). For $f=x^2+3y^2$ at $(1,1)$ the slopes are $2x=2$ and $6y=6$, and the plane is $z=4+2(x-1)+6(y-1)$. The definition holds: $f(1+h,1+k)=4+2h+6k+(h^2+3k^2)$, so $E\le3|\vc h|^2$ and $\frac E{|\vc h|}\le3|\vc h|\to0$.
+
+\begin{example}{Which matters more, frost or wind?}\label{ex:m61chill}
+The weather services of Canada and the USA use the wind chill $W=13.12+0.6215\,T+(0.3965\,T-11.37)\,v^{0.16}$, with the temperature $T\le0$ in $\dg$C and the wind $v\ge5$ in km/h. At $T=-10$, $v=30$ it is $-19.52$, $\ W_T=0.6215+0.3965\,v^{0.16}\approx1.305\ $ and $\ W_v=0.16\,(0.3965\,T-11.37)\,v^{-0.84}\approx-0.141$. So one degree less feels like 1.3 degrees less, and so does a wind that is 9~km/h stronger. For $T=-12$, $v=35$ add slope times step for each variable: $W\approx-19.52-2\cdot1.305-5\cdot0.141\approx-22.8$, as the formula says.
+\end{example}
+
+Leaving out $E$ in this way is the \term[linear approximation!in several variables]{linear approximation}. If $x$ and $y$ are measured with errors of at most $\Delta x$ and $\Delta y$, the result is off by at most about $|f_x|\,\Delta x+|f_y|\,\Delta y$.
+
+\quickq{At $(4,2)$ let $f=10$, $f_x=0.5$ and $f_y=-2$. Estimate $f(4.2,\,1.9)$.}
+
+\section{What continuous partial derivatives guarantee}
+
+\keyidea{Two slopes alone guarantee nothing. But if the partial derivatives are continuous, a tangent plane fits, and in second derivatives the order doesn't matter: $f_{xy}=f_{yx}$.}
+
+Take $f=\frac{xy}{x^2+y^2}$ with $f(0,0)=0$. It is 0 on both axes, so $f_x(0,0)=f_y(0,0)=0$, and yet it has no limit there. The slopes at one point see only the axes, so look at all points nearby.
+
+You can also differentiate again: $f_{xx}=(f_x)_x=\frac{\partial^2f}{\partial x^2}$, and $f_{xy}=(f_x)_y=\frac{\partial^2f}{\partial y\,\partial x}$, by $x$ first.\index{partial derivative!second} This \term[mixed partial derivative]{mixed} one tells how the slope to the east changes when you walk north.
+
+\begin{theorem}{Continuous partial derivatives}\label{thm:m61C1}
+(a) If $f_x$ and $f_y$ exist on a ball around $(a,b)$ and are continuous at $(a,b)$, then $f$ is differentiable at $(a,b)$.
+
+(b) If $f_{xy}$ and $f_{yx}$ exist there and are continuous at $(a,b)$, then $f_{xy}(a,b)=f_{yx}(a,b)$.
+
+Both hold in $\mathbb R^n$ too, (a) with all $n$ partial derivatives, (b) for any two of the variables.
+\end{theorem}
+\begin{proof}
+(a) Go from $(a,b)$ to $(a+h,b+k)$ in two steps, first north and then east. On each only one variable moves, so the mean value theorem (Volume~M3, Chapter~3) gives a $d$ between $b$ and $b+k$ and a $c$ between $a$ and $a+h$ with
+\[f(a+h,b+k)-f(a,b)=f_y(a,d)\,k+f_x(c,b+k)\,h.\]
+Subtract the linear part. What remains is $E=\bigl(f_x(c,b+k)-f_x(a,b)\bigr)h+\bigl(f_y(a,d)-f_y(a,b)\bigr)k$. Since $|h|,|k|\le|\vc h|$, $\frac{|E|}{|\vc h|}$ is at most the sum of the two brackets in size, and by continuity both go to 0. In $\mathbb R^n$ go in $n$ steps.
+
+(b) Combine the values at the corners of a small square with the side $t>0$:
+\[\Delta=f(a+t,b+t)-f(a+t,b)-f(a,b+t)+f(a,b).\]
+With $g(x)=f(x,b+t)-f(x,b)$ this is $g(a+t)-g(a)$. The mean value theorem, used twice, gives
+\[\Delta=t\,g'(c)=t\bigl(f_x(c,b+t)-f_x(c,b)\bigr)=t^2f_{xy}(c,d)\]
+at a point $(c,d)$ of the square. If $x$ and $y$ trade places, $\Delta$ stays the same, so also $\Delta=t^2f_{yx}(c',d')$. Hence $f_{xy}(c,d)=f_{yx}(c',d')$. For $t\to0$ both points go to $(a,b)$.
+\end{proof}
+
+A function whose partial derivatives exist and are continuous on an open set is \term{continuously differentiable} there, or $C^1$. If this holds for all partial derivatives up to order $k$, it is $C^k$.
+
+The condition in (b) is needed. For $f=xy\,\frac{x^2-y^2}{x^2+y^2}$ and $f(0,0)=0$ the definition gives $f_x(0,y)=\lim\limits_{h\to0}y\,\frac{h^2-y^2}{h^2+y^2}=-y$ and in the same way $f_y(x,0)=x$. So $f_{xy}(0,0)=-1$, but $f_{yx}(0,0)=1$. For a $C^k$ function only the number of times that you use each variable matters, so there are $\binom{n+k-1}k$ different partial derivatives of order $k$ (Volume~M2, Chapter~3).
+
+Part (b), Schwarz's theorem,\index{Schwarz's theorem}\index{Clairaut's theorem|see{Schwarz's theorem}} shows what is impossible: no function has $f_x=y$ and $f_y=-x$ on the plane, since then $f_{xy}=1$ and $f_{yx}=-1$. Chapter~4 makes this a test for force fields.
+
+\quickq{Is $f(x,y)=|x-1|\,y$ differentiable at $(1,0)$? At $(1,2)$? And how many different partial derivatives of order 3 does a $C^3$ function of 4 variables have?}
+
+\section{The gradient}
+
+\keyidea{The slope in the direction of a unit vector $\vc u$ is $\nabla f\cdot\vc u$. It is largest along the gradient $\nabla f$, where it equals $|\nabla f|$.}
+
+\begin{theorem}{Slope in any direction}\label{thm:m61dir}
+The \term{gradient} of $f$ at $\vc a$ is the vector $\nabla f=\left(\frac{\partial f}{\partial x_1},\dots,\frac{\partial f}{\partial x_n}\right)$ of its partial derivatives. The \term{directional derivative} is $D_{\vc u}f(\vc a)=\lim\limits_{t\to0}\frac{f(\vc a+t\vc u)-f(\vc a)}t$ for $|\vc u|=1$. If $f$ is differentiable,
+\[D_{\vc u}f(\vc a)=\nabla f(\vc a)\cdot\vc u=|\nabla f(\vc a)|\cos\theta\quad\text{with the angle $\theta$ between $\nabla f(\vc a)\ne\vc0$ and $\vc u$.}\]
+So the largest slope is $|\nabla f|$, in the direction of $\nabla f$, the smallest is $-|\nabla f|$, in the opposite direction, and the slope is 0 exactly for $\vc u\perp\nabla f$.
+\end{theorem}
+\begin{proof}
+Put the step $t\vc u$ into the definition of differentiable and divide by $t$: the quotient is $\nabla f(\vc a)\cdot\vc u+\frac{E(t\vc u)}t$. Since $|t\vc u|=|t|$, the last term goes to 0.
+\end{proof}
+
+On $f=x^2+3y^2$ at $(1,1)$ the gradient is $(2,6)$, and the steepest way down is $\frac{(-1,-3)}{\sqrt{10}}$. Always use a unit vector: for $\nabla f=(0.3,0.5)$ the slope to the northeast is $\frac{0.3+0.5}{\sqrt2}\approx0.57$, not 0.8.
+
+\begin{example}{A way down that is not too steep}\label{ex:m61walk}
+On the hill in the fog $\nabla f=(0.3,\,0.5)$. Straight down is $\arctan0.583\approx30\dg$ steep. You want at most $20\dg$. Turned away from straight down by the angle $\theta$, the ground falls with the slope $|\nabla f|\cos\theta$. Set this equal to $\tan20\dg\approx0.364$: $\cos\theta=\frac{0.364}{0.583}\approx0.624$, so $\theta\approx51\dg$, to the left or to the right. For 100~m of height you walk 275~m on the map in place of 171~m.
+\end{example}
+
+\quickq{Find the slope of $x^2y$ at $(1,2)$ in the direction of the vector $(3,-4)$.}
+
+\section{The chain rule}
+
+\keyidea{The derivative of a map with several outputs is a matrix, with one gradient in each row. The derivative of ``first $\vc g$, then $\vc f$'' is the product of the two matrices.}
+
+Let $\vc g$ give to each point $\vc x$ of an open set in $\mathbb R^n$ a point $\vc g(\vc x)=(g_1(\vc x),\dots,g_m(\vc x))$ of $\mathbb R^m$. Its \term{Jacobian matrix} $J_{\vc g}$ has the entry $\frac{\partial g_i}{\partial x_j}$ in row $i$ and column $j$.
+
+If all $g_i$ are differentiable at $\vc a$, so is $\vc g$, and the $m$ definitions together say, with $\vc h$ as a column,
+\[\vc g(\vc a+\vc h)=\vc g(\vc a)+J_{\vc g}(\vc a)\,\vc h+\vc E(\vc h),\qquad\frac{|\vc E(\vc h)|}{|\vc h|}\to0.\]
+
+\begin{theorem}{Chain rule}\label{thm:m61chain}\index{chain rule!for several variables}\index{chain rule!along a path}
+Let $\vc g$ be differentiable at $\vc a$ and $\vc f$ at $\vc b=\vc g(\vc a)$. Then $\vc f\circ\vc g$ is differentiable at $\vc a$, and $\ J_{\vc f\circ\vc g}(\vc a)=J_{\vc f}(\vc b)\,J_{\vc g}(\vc a)$. \\[1mm]Along a path $\vc r(t)$ with the velocity $\vc r'(t)$ this says $\ \dfrac d{dt}f(\vc r(t))=\nabla f(\vc r(t))\cdot\vc r'(t)$.
+\end{theorem}
+\begin{proof}
+Let $A=J_{\vc g}(\vc a)$ and $B=J_{\vc f}(\vc b)$. The step $\vc h$ causes the step $\vc k=\vc g(\vc a+\vc h)-\vc g(\vc a)=A\vc h+\vc E_1(\vc h)$, so
+\[\vc f(\vc g(\vc a+\vc h))=\vc f(\vc b)+B\vc k+\vc E_2(\vc k)=\vc f(\vc b)+BA\,\vc h+\bigl(B\,\vc E_1(\vc h)+\vc E_2(\vc k)\bigr).\]
+The bracket must be small compared with $|\vc h|$. A matrix makes a vector longer by at most a fixed factor, so $\frac{|B\vc E_1(\vc h)|}{|\vc h|}\to0$, and $|\vc k|\le C|\vc h|$ for small $\vc h$ with a fixed $C$. Hence $\frac{|\vc E_2(\vc k)|}{|\vc h|}\le C\,\frac{|\vc E_2(\vc k)|}{|\vc k|}\to0$ (for $\vc k=\vc0$ the error is 0). The linear part is unique (Section~1.2), so $BA$ is the Jacobian matrix. A path is the case with one input, where $J_{\vc r}$ is the column $\vc r'$. (More: Volume~M15, Chapter~6.)
+\end{proof}
+
+\textbf{Gradient and level set.} If a path stays on the level set $F=c$, then $F(\vc r(t))$ is constant, so $\nabla F\cdot\vc r'=0$: \emph{the gradient is orthogonal to the level set.} So the tangent line of a level curve, or the \textbf{tangent plane}\index{tangent plane!of a level surface} of a level surface, at a point $\vc p$ with $\nabla F(\vc p)\ne\vc0$ is $\nabla F(\vc p)\cdot(\vc x-\vc p)=0$. For $x^2+3y^2=4$ at $(1,1)$ it is $x+3y=4$.
+
+\textbf{Polar coordinates.}\index{polar coordinates!gradient} For $z=f(x,y)$ with $x=r\cos\theta$, $y=r\sin\theta$ a change of $r$ alone moves $x$ and $y$, and both move $z$. The product of $(f_x\ f_y)$ and the matrix of the coordinates gives
+\[f_r=f_x\frac{\partial x}{\partial r}+f_y\frac{\partial y}{\partial r}=f_x\cos\theta+f_y\sin\theta,\qquad\frac1r\,f_\theta=-f_x\sin\theta+f_y\cos\theta.\]
+These are the slopes away from the origin and around it (a turn by $\Delta\theta$ moves you by $r\,\Delta\theta$). The two directions are perpendicular, so $|\nabla f|^2=f_r^2+\frac1{r^2}f_\theta^2$.
+
+\mbneed{11\baselineskip}\begin{example}{The hand of a robot}\label{ex:m61arm}
+\begin{minipage}[t]{0.7\linewidth}\setlength{\parskip}{0.5em}
+An arm has two pieces of 0.4~m and 0.3~m. The hand is at
+\[x=0.4\cos\alpha+0.3\cos(\alpha+\beta),\quad y=0.4\sin\alpha+0.3\sin(\alpha+\beta).\]
+At $\alpha=30\dg$, $\beta=60\dg$ it must move straight up at 0.2~m/s. How fast do the joints turn? Differentiate and put in $\alpha+\beta=90\dg$:
+\[J=\begin{pmatrix}-0.4\sin\alpha-0.3&-0.3\\0.4\cos\alpha&0\end{pmatrix}=\begin{pmatrix}-0.5&-0.3\\0.346&0\end{pmatrix}.\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\linewidth}\centering\vspace{0pt}
+\begin{tikzpicture}[fig,scale=4.0]
+\path(0,0)coordinate(O)(0.3464,0.2)coordinate(K)(0.3464,0.5)coordinate(H)(0.3,0)coordinate(X)(0.52,0.3)coordinate(Y);
+\pic["$\alpha$",ang]{angle=X--O--K};\pic["$\beta$",ang,angle radius=4.5mm,angle eccentricity=1.6]{angle=Y--K--H};
+\draw[-latex](-0.05,0)--(0.6,0)node[anchor=north east,inner sep=2pt]{$x$};\draw[helper](K)--(Y);
+\draw[main,line width=2pt](O)--(K)--(H);\foreach\p in{O,K,H}\node[dot]at(\p){};\node[anchor=west]at(0.36,0.5){hand};
+\end{tikzpicture}
+\end{minipage}
+
+The velocity of the hand is $J$ times the column $(\alpha',\beta')$, and it must be $(0,\,0.2)$. The second row gives $\alpha'=\frac{0.2}{0.346}\approx0.58$, the first $\beta'=-\frac{0.5}{0.3}\,\alpha'\approx-0.96$, in radians per second. In any position $\det J=0.12\sin\beta$. For a stretched arm it is 0: the hand can't move outward.
+\end{example}
+
+\quickq{Find the tangent plane of the surface $x^2+yz=7$ at $(1,2,3)$. And for $w=f(x,y)$ with $x=st$ and $y=\frac st$ express $\frac{\partial w}{\partial t}$ by $f_x$ and $f_y$.}
+
+\section{Implicit functions}
+
+\keyidea{Near a point where $F_y\ne0$ the equation $F(x,y)=0$ defines $y$ as a function of $x$, even if you can't solve it. Its slope is $-\frac{F_x}{F_y}$.}
+
+\begin{theorem}{Implicit function theorem}\label{thm:m61implicit}\index{implicit function theorem}
+Let $F$ be $C^1$ near $(a,b)$ with $F(a,b)=0$ and $F_y(a,b)\ne0$. Then there are open intervals $I$ around $a$ and $K$ around $b$ such that for each $x$ in $I$ exactly one $y=g(x)$ in $K$ satisfies $F(x,y)=0$. The function $g$ is $C^1$, and $g'(x)=-\dfrac{F_x(x,g(x))}{F_y(x,g(x))}$.
+\end{theorem}
+
+That $g$ exists and is $C^1$ is proved in Volume~M15, Chapter~7. The slope is then the chain rule: $F(x,g(x))=0$ gives $F_x+F_y\,g'=0$. The circle $x^2+y^2=1$ shows why $F_y\ne0$ is needed. At $(1,0)$ we have $F_y=0$, and nearby there are two values of $y$ for $x<1$ and none for $x>1$.
+
+More variables change nothing: $F(x,y,z)=0$ with $F_z\ne0$ gives $z_x=-\frac{F_x}{F_z}$ and $z_y=-\frac{F_y}{F_z}$. For $m$ equations $\vc F(\vc x,\vc y)=\vc0$ with $m$ unknowns $\vc y$, the square matrix $J_{\vc y}$ of the derivatives by the unknowns must be invertible, and the solution has the Jacobian matrix $-J_{\vc y}^{-1}J_{\vc x}$.
+
+\quickq{Find the slope of the curve $x^3+y^3=9$ at $(1,2)$.}
+
+\section{Taylor's formula and steepest descent}
+
+\keyidea{Beyond the tangent plane, $f$ changes by about $\frac12\vc h^TH\vc h$, where $H$ is the matrix of second derivatives. This term decides how large a step downhill may be.}
+
+For a $C^2$ function the \term{Hessian matrix} $H$ has the entry $\frac{\partial^2f}{\partial x_i\,\partial x_j}$ in row $i$ and column $j$. By Theorem~\ref{thm:m61C1}(b) it is symmetric. For $\vc h=(h,k)$ we have $\vc h^TH\vc h=f_{xx}h^2+2f_{xy}hk+f_{yy}k^2$.
+
+\begin{theorem}{Taylor's formula of second order}\label{thm:m61taylor}\index{Taylor's theorem!in several variables}
+Let $f$ be $C^2$ on a ball around $\vc a$ that contains $\vc a+\vc h$. Then for some $c$ with $0<c<1$
+\[f(\vc a+\vc h)=f(\vc a)+\nabla f(\vc a)\cdot\vc h+\tfrac12\,\vc h^TH(\vc a+c\vc h)\,\vc h.\]
+With $H(\vc a)$ in place of $H(\vc a+c\vc h)$ there is an error $R(\vc h)$ with $\frac{R(\vc h)}{|\vc h|^2}\to0$ for $\vc h\to\vc0$.
+\end{theorem}
+\begin{proof}
+Walk straight from $\vc a$ to $\vc a+\vc h$: let $\varphi(t)=f(\vc a+t\vc h)$. The chain rule for a path, used for $f$ and then for its partial derivatives, gives
+\[\varphi'(t)=\nabla f(\vc a+t\vc h)\cdot\vc h=\sum_ih_i\,\frac{\partial f}{\partial x_i},\qquad\varphi''(t)=\sum_{i,j}h_ih_j\,\frac{\partial^2f}{\partial x_i\,\partial x_j}=\vc h^TH(\vc a+t\vc h)\,\vc h.\]
+Taylor's theorem in one variable (Volume~M4, Chapter~4) says $\varphi(1)=\varphi(0)+\varphi'(0)+\frac12\varphi''(c)$. This is the first claim. In the second, $R(\vc h)=\frac12\vc h^T\bigl(H(\vc a+c\vc h)-H(\vc a)\bigr)\vc h$. Here $|h_ih_j|\le|\vc h|^2$, and all entries of the difference go to 0, because the second derivatives are continuous.
+\end{proof}
+
+\textbf{Steepest descent.}\index{gradient descent} To find a low place of $f$, choose a start $\vc x_0$ and a \term{step size} $\eta>0$, and repeat $\ \vc x_{n+1}=\vc x_n-\eta\,\nabla f(\vc x_n)\ $ until $|\nabla f(\vc x_n)|$ is small enough. This is \emph{gradient descent}.
+
+\begin{minipage}[c]{84mm}\setlength{\parskip}{0.6em}
+To first order a step changes $f$ by $-\eta|\nabla f|^2<0$. The second-order term grows with $\eta^2$, so for a large step it can win, and $f$ goes up. In the valley $x^2+9y^2$ each step multiplies $x$ by $1-2\eta$ and $y$ by $1-18\eta$. With $\eta=0.1$ the walk jumps from side to side, with $\eta=0.03$ it crawls along the floor. For $\eta>\frac19$ the factor of $y$ is below $-1$, and the walk flies away. Machine learning works by this rule and calls $\eta$ the \emph{learning rate}\index{learning rate|see{step size}}.
+\end{minipage}\hfill\begin{minipage}[c]{68mm}\centering\captionsetup{width=66mm}
+\begin{tikzpicture}[fig,scale=0.48]
+\foreach\sx/\t/\pts in{0/{$\eta=0.1$}/{(6,1.5)(4.8,-1.2)(3.84,0.96)(3.072,-0.768)(2.458,0.614)(1.966,-0.492)(1.573,0.393)(1.258,-0.315)(1.007,0.252)(0.805,-0.201)(0.644,0.161)(0.515,-0.129)(0.412,0.103)},-4.6/{$\eta=0.03$}/{(6,1.5)(5.64,0.69)(5.302,0.317)(4.984,0.146)(4.684,0.067)(4.403,0.031)(4.139,0.014)(3.891,0.007)(3.657,0.003)(3.438,0.001)(3.232,0.001)(3.038,0)(2.856,0)}}{
+\begin{scope}[yshift=\sx cm]
+\foreach\k in{1.5,6,13.5,24,37.5}\draw[mbmid,line width=0.7pt](0,0)ellipse({sqrt(\k)} and {sqrt(\k)/3});
+\draw[main]plot[mark=*,mark size=1.5pt]coordinates{\pts};
+\node[anchor=west,inner sep=2pt]at(6.05,1.6){start};
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{Twelve steps in $x^2+9y^2$, with $\eta=0.1$ above and $\eta=0.03$ below.}\label{fig:m61descent}
+\end{minipage}
+
+\quickq{Find the terms up to second order of $e^y\cos x$ at $(0,0)$. For which $\eta$ does every walk tend to the minimum of $x^2+3y^2$?}
+
+\lab{A land with two valleys}{\cmd{meshgrid}, \cmd{surf}, \cmd{contour}, \cmd{gradient}, \cmd{quiver}}
+
+\cmd{[X, Y] = meshgrid(x, y)} makes two tables, the $x$ and the $y$ of all grid points, and \cmd{f(X, Y)} is the table of heights. \cmd{surf} draws the surface, \cmd{contour(X, Y, Z, levels)} the map. \cmd{[P, Q] = gradient(Z, h)} estimates both slopes from a table with the grid step \cmd{h}, and \cmd{quiver(X, Y, U, V)} draws the arrow $(U,V)$ at each grid point. For formulas use \cmd{jac}, which takes centered differences.
+
+\begin{keepbox}{Test every derivative you find by hand}
+\labcode{labs/jac.m}
+\end{keepbox}
+
+\labcode{labs/ch01_descent.m}
+\labout{labs/out/ch01_descent.txt}
+
+\textbf{Now you.} (a)~On the line $y=0$, where do the starts for the left valley end and those for the right valley begin? Find the border to three decimals by halving. (b)~Try the step sizes 0.3, 0.38 and 0.5 from $(2,-2)$, with a limit on the number of steps. What happens? (c)~Test the matrix $J$ of Example~\ref{ex:m61arm}. Then find the Jacobian matrix of $(r,\theta)\mapsto(r\cos\theta,r\sin\theta)$ and test it at $r=2$, $\theta=1$. (d)~The gap between $f$ and its tangent plane at \cmd{a = [1; 1]} is \cmd{gap = @(d) F(a + [d; d]) - F(a) - jac(F, a)*[d; d]}. By which factor does it shrink each time you halve \cmd{d = 0.2}, and why? Do the same for $\sqrt{x^2+y^2}$ at \cmd{a = [0; 0]}.
+
+\projectstep{The mountain is a measured table \cmd{Z}. \cmd{contour} and \cmd{gradient} turn it into a map and slopes, and Example~\ref{ex:m61walk} says how far to turn when straight down is too steep.}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{30mm}L{122mm}@{}}\toprule
+Differentiable & $f(\vc a+\vc h)=f(\vc a)+\nabla f\cdot\vc h+E(\vc h)$ with $\frac{E(\vc h)}{|\vc h|}\to0$ (sure for $C^1$)\\
+Slope along $\vc u$ & $\nabla f\cdot\vc u$ with $|\vc u|=1$; largest $|\nabla f|$, along $\nabla f$, orthogonal to the level set\\
+Chain rule & $J_{\vc f\circ\vc g}=J_{\vc f}\,J_{\vc g}$; $\ \frac d{dt}f(\vc r(t))=\nabla f\cdot\vc r'$; $\ \frac{dy}{dx}=-\frac{F_x}{F_y}$ on $F(x,y)=0$ if $F_y\ne0$\\
+Taylor & $f(\vc a+\vc h)\approx f(\vc a)+\nabla f(\vc a)\cdot\vc h+\frac12\vc h^TH(\vc a)\vc h$, with $f_{xy}=f_{yx}$ in $H$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\setlength{\parskip}{0.4em plus 0.2em}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the domains of $\sqrt{9-x^2-y^2}$ and $\ln(x+2y)$, and describe the level curves of the first for $c=0,2$ and of the second for $c=0,1$.\item Between which heights does the eastern summit of Figure~\ref{fig:m61map} lie? (Use the map, not the profile.) You walk from one summit to the other and want to lose as little height as possible. How low must you go?\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the limit at $(0,0)$, or show that there is none.
+\begin{rowparts}\item $\dfrac{x^2-2y^2}{x^2+y^2}$\item $\dfrac{x^3-y^3}{x^2+y^2}$\item $\dfrac{\sin(x^2+y^2)}{x^2+y^2}$\item $\dfrac{xy^2}{x^2+y^4}$\item $\dfrac{x^2y^2}{x^2+y^2}$\end{rowparts}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $f_x$ and $f_y$ for $x\,e^{xy}$, $\arctan\frac yx$ and $x^y$ with $x>0$.\item Find $\nabla f$, $H$ and the terms up to second order of $x^2y$ at $(1,2)$ and of $\ln(1+x+2y)$ at $(0,0)$.\item Is $u_{tt}=9\,u_{xx}$ for $u=\cos(x-3t)$?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the tangent plane of $z=\sqrt{x+2y}$ at $(5,2)$, use it to estimate $\sqrt{5.1+2\cdot2.1}$, and compare.\item Find the tangent line of $x^2+xy+2y^2=8$ at $(2,1)$.\item Find the tangent plane of $x^2y+yz^2=4$ at $(1,2,-1)$.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $f=x^2-3xy$. Find the slope at $(2,1)$ in the direction of the vector $(4,3)$, the largest slope, and the directions in which it is 0.\item In fog you walk 20~m to the east and climb 3~m. From the same place you walk 20~m to the northeast and climb 5~m. Take the ground as a plane. Find its gradient, and the direction and the angle of the steepest way down.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $\vc g(u,v)=(u+v,\,uv)$ and $\vc f(x,y)=(x^2-2y,\,y)$. Multiply their Jacobian matrices and compare with that of $\vc f\circ\vc g$.\item A cyclist gains 600~m of height per hour. The air is colder by $6.5\dg$C for each 1000~m of height, and at every fixed place the morning sun warms it by $1.5\dg$C per hour. What does the thermometer on the bicycle show, in degrees per hour?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If $f\to0$ along every straight line to the origin, then $f$ has the limit 0 there.\item If a hill rises with the slope 2 to the east and 1 to the north, it rises with the slope 2.2 in some direction.\item If $f_x(\vc a)=f_y(\vc a)=0$, then $f$ has a horizontal tangent plane at $\vc a$.\item Some function on the plane has $f_x=x+y$ and $f_y=y$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+\begin{minipage}[t]{0.64\linewidth}
+The table gives heights in m on a grid of 50~m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Estimate $\nabla f$ in the middle, from the neighbors on both sides. How steep is the ground, in degrees, and where does water run?\item Estimate the height 20~m west and 30~m north of the middle.\item Estimate $f_{xy}$ from the four corners as in the proof of Theorem~\ref{thm:m61C1}(b). What does its sign mean?\end{mbrow}
+\end{minipage}\hfill\begin{minipage}[t]{0.33\linewidth}\vspace{-1mm}\centering\small
+\setlength{\tabcolsep}{1.3mm}\begin{tabular}[t]{@{}lccc@{}}\toprule
+ & $x=0$ & $x=50$ & $x=100$\\\midrule
+$y=100$ & 231 & 246 & 257\\
+$y=50$ & 224 & 238 & 248\\
+$y=0$ & 219 & 231 & 240\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{problem}
+\begin{problem}
+Doctors dose some drugs by the area of the skin, for which they use $S=\sqrt{\frac{\ell m}{3600}}$, with the height $\ell$ in cm, the mass $m$ in kg and $S$ in m$^2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $S$ and its largest error for $\ell=170\pm1$ and $m=65\pm2$.\item Show that the relative error of $S$ is at most about half the sum of the relative errors of $\ell$ and $m$. Which measurement should you improve here?\end{mbrow}
+\end{problem}
+\begin{problem}
+Most slab avalanches start where the ground is between $30\dg$ and $50\dg$ steep. A map has the scale $1:25{,}000$ and a contour line every 20~m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How close are the lines on such ground?\item On a slope they are 2~mm apart. You climb it on skis with a slope of 15\%. Which angle does your track make with the contour lines?\end{mbrow}
+\end{problem}
+\begin{problem}
+A thin drop of ink spreads in a tube of water. At the distance $x$ after the time $t>0$ its concentration is proportional to $u(x,t)=\frac1{\sqrt t}\,e^{-x^2/(4Dt)}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $u_t=D\,u_{xx}$, the equation of diffusion.\item At which time is the ink densest at a fixed place $x\ne0$?\item Calculate this time for 1~mm and for 1~cm with $D=5\cdot10^{-10}$~m$^2$/s. Why does one stir?\end{mbrow}
+\end{problem}
+\begin{problem}
+Wind blows around a round pillar of radius 1. Far away its speed is 1, and at the distance $r\ge1$ from the axis its velocity is $\nabla\phi$ with $\phi=\bigl(r+\frac1r\bigr)\cos\theta$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\phi_r$ and $\frac1r\phi_\theta$. Which of them must be 0 on the pillar, and why?\item Where on the pillar is the wind strongest, how strong is it, and where does the air stand still?\end{mbrow}
+\end{problem}
+\begin{problem}
+A phone at $(x,y)$ measures its distances $r_1$ to a mast at $(0,0)$ and $r_2$ to a mast at $(10,0)$, in km. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the Jacobian matrix of $(x,y)\mapsto(r_1,r_2)$, and show that its rows are unit vectors.\item The phone is at $(6,8)$, but its $r_1$ is 0.1~km too large. By how much is the place wrong, to first order?\item Where is the determinant 0, and what does that mean?\end{mbrow}
+\end{problem}
+\begin{problem}
+The place of a planet on its orbit follows from Kepler's equation $E-e\sin E=M$, where $M$ grows evenly with time and $0\le e<1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the equation defines $E$ as a function of $M$ and $e$ near every solution, and find $\frac{\partial E}{\partial M}$ and $\frac{\partial E}{\partial e}$.\item For Mars, $e=0.0934$. For $M=1$ a computer finds $E\approx1.0825$. Estimate $E$ for $M=1.1$ without solving again.\end{mbrow}
+\end{problem}
+\begin{problem}
+A cut through both poles of the Earth is nearly the ellipse $\frac{x^2}{a^2}+\frac{z^2}{b^2}=1$ with $a=6378.1$~km and $b=6356.8$~km. A plumb line is perpendicular to the ground. The latitude $\varphi$ on a map is its angle with the plane of the equator. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the line from the place to the center makes the angle $\psi$ with the plane of the equator, where $\tan\psi=\frac{b^2}{a^2}\tan\varphi$.\item By how many kilometers does the plumb line miss the center at $\varphi=45\dg$?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item For which $c$ can there be a function with $f_x=3x^2y+cy^2+1$ and $f_y=x^3+4xy$? Find all of them. (Integrate $f_x$. The ``constant'' may depend on $y$.)\item Let $f$ be $C^2$ on the plane with $f_{xy}=0$ everywhere. Show that $f(x,y)=g(x)+h(y)$ with suitable $g$ and $h$.\end{mbrow}
+\end{problem}
+\begin{problem}
+The pressure, volume and temperature of a liquid or gas satisfy an equation $F(p,V,T)=0$. Let no partial derivative of $F$ be 0, so that each of the three is a function of the other two. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\frac{\partial p}{\partial V}\cdot\frac{\partial V}{\partial T}\cdot\frac{\partial T}{\partial p}=-1$. ``Canceling'' gives $+1$. Why is it wrong?\item At $20\dg$C and fixed pressure, water grows by the part $2.07\cdot10^{-4}$ of its volume per degree. At fixed temperature it shrinks by the part $4.59\cdot10^{-10}$ per pascal. By how many bar does the pressure in a stiff, closed and full pipe rise for each degree? (1~bar is $10^5$~Pa.) What does this mean for a heating system?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) A line $y=mx+c$ must fit the points $(1,\,2.1)$, $(2,\,2.9)$, $(3,\,4.2)$, $(4,\,4.8)$. The error is $f(m,c)=\sum(mx_i+c-y_i)^2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\nabla f$, and walk down from $(0,0)$ with $\eta=0.01$ until $|\nabla f|<10^{-6}$. Compare with \cmd{polyfit}.\item Find by trial how large $\eta$ may be.\item Replace $x_i$ by $x_i-2.5$. How many steps does it take now with $\eta=0.1$? Look at the contours of both functions and explain.\end{mbrow}
+\end{problem}
+\begin{problem}
+A student wants the tangent plane of $z=x^2y$ at $(2,1)$ and writes $z=4+2xy(x-2)+x^2(y-1)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How can you see at once that this isn't a plane? Correct it.\item At $(2.1,\,1.1)$ the student's formula misses the true value by about as much as the right plane does. Why is it useless all the same?\end{mbrow}
+\end{problem}
+\begin{problem}
+The kinetic energy of a body with the mass $m$, the speed $v$ and the momentum $p=mv$ is $K=\frac12mv^2=\frac{p^2}{2m}$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\frac{\partial K}{\partial m}$ from the first and from the second formula, and write both with $m$ and $v$.\item They have opposite signs. Describe an experiment for each. What must one add to the symbol $\frac{\partial K}{\partial m}$?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Let $f_x$ and $f_y$ exist on a ball around $\vc a$, with $|f_x|\le M$ and $|f_y|\le M$ there. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Prove that $f$ is continuous at $\vc a$.\item Now let $f(x,y)=\frac{x^3}{x^2+y^2}$ and $f(0,0)=0$. Show that its partial derivatives are bounded on the plane, and that $D_{\vc u}f(0,0)$ exists for every unit vector $\vc u$.\item Is this $f$ differentiable at the origin?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+Let $f$ be differentiable at all points of $\mathbb R^n$ except perhaps $\vc0$, and let $k$ be a real number. Prove that $f(t\vc x)=t^kf(\vc x)$ holds for all $\vc x\ne\vc0$ and $t>0$ if and only if $\vc x\cdot\nabla f(\vc x)=k\,f(\vc x)$ for all $\vc x\ne\vc0$. (For the way back, differentiate $t^{-k}f(t\vc x)$.)
+\end{starproblem}
+\begin{starproblem}
+Let $f$ be a $C^2$ function on the plane, and let $\Delta f=f_{xx}+f_{yy}$, the Laplacian of $f$.\index{Laplacian} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $g(\vc x)=f(Q\vc x)$, where $Q$ is a rotation matrix. Show that the Hessian matrices satisfy $H_g(\vc x)=Q^TH_f(Q\vc x)\,Q$, and conclude that $\Delta g(\vc x)=(\Delta f)(Q\vc x)$. (You may use $\operatorname{tr}(AB)=\operatorname{tr}(BA)$, where the trace $\operatorname{tr}$ is the sum of the diagonal entries.)\item Now let $f(\vc x)=u(r)$ depend only on $r=|\vc x|$, for $r>0$. Show that $\Delta f=u''+\frac1ru'$, and find all such $f$ with $\Delta f=0$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(When descent is sure to go down.) Let $f$ be $C^2$ on $\mathbb R^n$ with $\vc v^TH(\vc x)\vc v\le M|\vc v|^2$ for all $\vc x$ and $\vc v$, where $M>0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $f(\vc x-\eta\nabla f(\vc x))\le f(\vc x)-\eta\bigl(1-\frac{M\eta}2\bigr)|\nabla f(\vc x)|^2$. Which $\eta$ makes this bound best?\item Let also $f\ge m$ everywhere. Show that with $\eta=\frac1M$ one of the first $N$ points $\vc x_0,\dots,\vc x_{N-1}$ satisfies $|\nabla f|^2\le\frac{2M(f(\vc x_0)-m)}N$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The mean value theorem for maps.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $\vc g(t)=(\cos t,\sin t)$. Show that no $c$ satisfies $\vc g(2\pi)-\vc g(0)=2\pi\,\vc g'(c)$.\item Let $\vc g\colon\mathbb R^n\to\mathbb R^m$ be $C^1$ with $|J_{\vc g}(\vc x)\vc v|\le K|\vc v|$ for all $\vc x$ and $\vc v$. Prove $|\vc g(\vc b)-\vc g(\vc a)|\le K|\vc b-\vc a|$. (Let $\vc w=\vc g(\vc b)-\vc g(\vc a)$, and use $\varphi(t)=\vc w\cdot\vc g(\vc a+t(\vc b-\vc a))$.)\item Start at two points and use $\vc g(x,y)=\frac12(\cos y,\,\sin x)$ again and again. What follows?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

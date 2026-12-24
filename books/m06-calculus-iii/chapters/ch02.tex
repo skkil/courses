@@ -1,0 +1,326 @@
+\chapter{Highest and Lowest Points}
+
+\begin{opening}
+Where is the highest point of a trail that never reaches the summit?
+\end{opening}
+
+\bigpicture
+
+\begin{minipage}[t]{76mm}\setlength{\parskip}{0.6em}\vspace{0pt}
+Look at the trail on a map. Where it crosses a contour line, it goes up on one side and down on the other, so you can still get higher. At its highest point it only \emph{touches} the contour line.
+
+This becomes an equation. The gradient of the height $f$ is orthogonal to the contour lines. If the trail is $g(x,y)=c$, the gradient of $g$ is orthogonal to the trail. Where the two curves touch, both gradients lie on one line: $\nabla f=\lambda\nabla g$ with some number $\lambda$. This number tells how much height you gain if the trail is moved a little.
+\end{minipage}\hfill\begin{minipage}[t]{75mm}\centering\vspace{0pt}\captionsetup{width=74mm}
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=1.06,LV/.style={black!45,line width=0.5pt}]
+\draw[LV]plot[smooth cycle]coordinates{(1.20,-1.50)(1.47,-1.49)(1.74,-1.44)(2.00,-1.36)(2.24,-1.23)(2.47,-1.08)(2.67,-0.89)(2.84,-0.68)(2.98,-0.44)(3.08,-0.19)(3.13,0.08)(3.12,0.35)(3.06,0.62)(2.93,0.86)(2.75,1.07)(2.53,1.22)(2.27,1.33)(2.01,1.39)(1.73,1.40)(1.46,1.37)(1.19,1.31)(0.93,1.24)(0.66,1.19)(0.40,1.24)(0.17,1.39)(-0.06,1.55)(-0.29,1.69)(-0.54,1.80)(-0.81,1.88)(-1.08,1.92)(-1.35,1.94)(-1.62,1.92)(-1.89,1.88)(-2.15,1.80)(-2.40,1.69)(-2.64,1.54)(-2.85,1.37)(-3.02,1.16)(-3.16,0.93)(-3.26,0.67)(-3.30,0.40)(-3.28,0.12)(-3.20,-0.14)(-3.08,-0.38)(-2.91,-0.60)(-2.71,-0.79)(-2.49,-0.94)(-2.24,-1.06)(-1.98,-1.15)(-1.72,-1.21)(-1.44,-1.24)(-1.17,-1.23)(-0.90,-1.20)(-0.63,-1.15)(-0.36,-1.09)(-0.09,-1.08)(0.17,-1.15)(0.42,-1.27)(0.67,-1.39)(0.93,-1.46)};
+\draw[LV]plot[smooth cycle]coordinates{(1.26,-1.19)(1.53,-1.18)(1.80,-1.12)(2.05,-1.01)(2.28,-0.85)(2.48,-0.66)(2.64,-0.44)(2.75,-0.19)(2.79,0.08)(2.77,0.36)(2.67,0.61)(2.50,0.82)(2.27,0.98)(2.01,1.07)(1.74,1.09)(1.47,1.07)(1.20,1.00)(0.94,0.90)(0.69,0.79)(0.42,0.76)(0.18,0.89)(-0.01,1.08)(-0.22,1.26)(-0.45,1.41)(-0.70,1.52)(-0.96,1.60)(-1.24,1.64)(-1.51,1.63)(-1.78,1.59)(-2.05,1.51)(-2.29,1.38)(-2.51,1.22)(-2.70,1.02)(-2.84,0.78)(-2.91,0.52)(-2.92,0.25)(-2.86,-0.02)(-2.74,-0.27)(-2.56,-0.48)(-2.35,-0.65)(-2.11,-0.78)(-1.85,-0.87)(-1.58,-0.93)(-1.30,-0.94)(-1.03,-0.91)(-0.76,-0.86)(-0.50,-0.77)(-0.24,-0.68)(0.03,-0.63)(0.28,-0.73)(0.50,-0.90)(0.73,-1.05)(0.99,-1.15)};
+\draw[LV]plot[smooth cycle]coordinates{(1.34,-0.75)(1.62,-0.73)(1.87,-0.63)(2.09,-0.46)(2.24,-0.23)(2.31,0.04)(2.26,0.30)(2.09,0.52)(1.84,0.63)(1.57,0.65)(1.30,0.58)(1.06,0.44)(0.86,0.25)(0.73,0.01)(0.73,-0.26)(0.86,-0.51)(1.08,-0.67)};
+\draw[LV]plot[smooth cycle]coordinates{(-1.43,-0.53)(-1.16,-0.52)(-0.90,-0.46)(-0.66,-0.34)(-0.44,-0.17)(-0.29,0.05)(-0.23,0.31)(-0.28,0.57)(-0.42,0.81)(-0.61,0.99)(-0.85,1.13)(-1.10,1.21)(-1.37,1.23)(-1.64,1.20)(-1.90,1.11)(-2.12,0.96)(-2.30,0.76)(-2.41,0.51)(-2.42,0.24)(-2.33,-0.01)(-2.17,-0.22)(-1.95,-0.38)(-1.70,-0.48)};
+\draw[LV]plot[smooth cycle]coordinates{(1.40,-0.46)(1.67,-0.43)(1.89,-0.26)(2.00,-0.01)(1.92,0.25)(1.67,0.36)(1.40,0.32)(1.18,0.16)(1.07,-0.09)(1.16,-0.34)};
+\draw[LV]plot[smooth cycle]coordinates{(-1.43,-0.30)(-1.16,-0.29)(-0.91,-0.20)(-0.69,-0.04)(-0.55,0.19)(-0.55,0.46)(-0.67,0.70)(-0.87,0.88)(-1.12,0.98)(-1.39,1.01)(-1.66,0.96)(-1.90,0.83)(-2.08,0.63)(-2.16,0.37)(-2.10,0.11)(-1.93,-0.11)(-1.70,-0.24)};
+\draw[LV]plot[smooth cycle]coordinates{(-1.39,-0.05)(-1.11,-0.00)(-0.90,0.18)(-0.87,0.45)(-1.04,0.67)(-1.31,0.75)(-1.59,0.70)(-1.80,0.52)(-1.83,0.25)(-1.65,0.03)};
+\draw[LV]plot[smooth]coordinates{(0.23,0.06)(0.32,-0.13)(0.41,-0.31)(0.51,-0.49)(0.64,-0.65)(0.80,-0.78)(0.98,-0.88)(1.17,-0.94)(1.38,-0.96)(1.58,-0.94)(1.78,-0.89)(1.97,-0.80)(2.13,-0.69)(2.28,-0.55)(2.40,-0.38)(2.49,-0.20)(2.54,0.00)(2.54,0.21)(2.48,0.41)(2.37,0.58)(2.22,0.72)(2.04,0.81)(1.84,0.85)(1.63,0.86)(1.43,0.83)(1.23,0.77)(1.05,0.68)(0.87,0.58)(0.70,0.46)(0.54,0.33)(0.39,0.20)(0.23,0.06)};
+\draw[LV]plot[smooth]coordinates{(0.23,0.06)(0.16,0.25)(0.08,0.43)(-0.01,0.61)(-0.11,0.78)(-0.24,0.94)(-0.38,1.08)(-0.54,1.20)(-0.72,1.29)(-0.91,1.36)(-1.10,1.40)(-1.30,1.42)(-1.50,1.41)(-1.70,1.38)(-1.89,1.32)(-2.07,1.24)(-2.24,1.13)(-2.39,1.00)(-2.51,0.84)(-2.60,0.66)(-2.65,0.47)(-2.66,0.27)(-2.62,0.07)(-2.53,-0.11)(-2.42,-0.27)(-2.27,-0.41)(-2.11,-0.52)(-1.93,-0.61)(-1.74,-0.67)(-1.54,-0.71)(-1.34,-0.72)(-1.14,-0.71)(-0.94,-0.67)(-0.75,-0.61)(-0.57,-0.53)(-0.39,-0.44)(-0.23,-0.32)(-0.07,-0.20)(0.09,-0.07)(0.23,0.06)};
+\draw[mbblue,line width=1.5pt]plot[smooth]coordinates{(-3.40,-0.99)(-3.12,-0.90)(-2.83,-0.80)(-2.55,-0.69)(-2.27,-0.59)(-1.98,-0.49)(-1.70,-0.40)(-1.42,-0.33)(-1.13,-0.29)(-0.85,-0.28)(-0.57,-0.30)(-0.28,-0.35)(0.00,-0.43)(0.28,-0.52)(0.57,-0.62)(0.85,-0.73)(1.13,-0.83)(1.42,-0.93)(1.70,-1.03)(1.98,-1.11)(2.27,-1.19)(2.55,-1.26)(2.83,-1.32)(3.12,-1.38)(3.40,-1.43)};
+\node[dot]at(-1.35,0.35){};\node[dot]at(1.54,-0.05){};\node[dot]at(0.235,0.06){};\node[dot]at(-1.22,-0.30){};
+\node[anchor=west,inner sep=3pt]at(-1.35,0.35){1};\node[anchor=west,inner sep=3pt]at(1.54,-0.05){1};\node[anchor=south,inner sep=5pt]at(0.235,0.06){2};\node[fill=white,inner sep=0.8pt]at(-1.22,-0.56){3};
+\node[mbblue,anchor=north,inner sep=3pt]at(3.1,-1.42){trail};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Two summits (1), a pass (2), and the top of a trail (3). The contour lines through 2 and 3 are drawn too.}\label{fig:m62map}
+\end{minipage}
+\medskip
+
+If you may leave the trail, go to the summit. There the ground is level, $\nabla f=\vc0$. It is also level at the bottom of a valley and on a mountain pass, and the second derivatives tell the three apart. In a region with an edge, compare the level points inside with the best points of the edge.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{7\baselineskip}}
+\section{Level ground and the Hessian test}
+
+\keyidea{At a highest or lowest point inside the domain all partial derivatives are 0, if they exist. Near such a point the Hessian matrix gives the shape: a bowl, a dome or a saddle.}
+
+A point $\vc p$ of a set $D$ in $\mathbb R^n$ is an \term{interior point} of $D$ if some ball around it lies in $D$. An interior point $\vc p$ of the domain of $f$ is a \term{critical point} of $f$ if $\nabla f(\vc p)=\vc0$ or a partial derivative doesn't exist at $\vc p$.
+
+\begin{definition}{Local extremes and saddle points}\label{def:m62crit}
+Let $f$ be defined on $D$, and let $\vc p$ be a point of $D$.
+\begin{parts}
+\item $f$ has a \term{local maximum} at $\vc p$ if $f(\vc p)\ge f(\vc x)$ for all points $\vc x$ of $D$ in some ball around $\vc p$. It is \emph{strict} if $f(\vc p)>f(\vc x)$ for all these $\vc x\ne\vc p$. For a \term{local minimum} turn the signs around.
+\item Let $\nabla f(\vc p)=\vc0$. If every ball around $\vc p$ contains points with larger and points with smaller values than $f(\vc p)$, then $\vc p$ is a \term{saddle point}.
+\end{parts}
+\end{definition}
+
+\emph{Every local extreme at an interior point is a critical point.} For if only $x$ moves, $f$ is a function of one variable with a local extreme at $\vc p$. So $f_x(\vc p)=0$ if it exists (Volume~M3, Chapter~3), and the same holds for the other variables.
+
+The candidates solve a system, one equation for each variable. For $f=x^3-3xy+y^3$ it is $3x^2-3y=0$, $3y^2-3x=0$. The first says $y=x^2$, and then the second says $x^4=x$. So the critical points are $(0,0)$ and $(1,1)$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=1.05,yshift=0.2cm,LV/.style={black!50,line width=0.5pt}]
+\begin{scope}\clip(-1.1,-1.1)rectangle(1.9,1.9);
+\draw[LV]plot coordinates{(-1.30,0.05)(-0.95,-0.38)(-0.68,-0.68)(-0.38,-0.95)(0.05,-1.30)};
+\draw[LV]plot coordinates{(-1.30,0.32)(-0.47,-0.48)(0.32,-1.30)};
+\draw[LV]plot coordinates{(0.85,0.78)(0.80,0.81)(0.78,0.84)(0.78,0.88)(0.80,0.97)(0.85,1.06)(0.93,1.14)(1.02,1.19)(1.10,1.20)(1.16,1.18)(1.20,1.13)(1.20,1.07)(1.18,1.00)(1.13,0.92)(1.07,0.86)(0.99,0.81)(0.92,0.78)(0.85,0.78)};
+\draw[LV]plot coordinates{(-1.30,0.39)(-0.62,-0.19)(-0.40,-0.40)(-0.19,-0.62)(0.39,-1.30)};
+\draw[LV]plot coordinates{(0.66,0.52)(0.60,0.54)(0.55,0.59)(0.52,0.65)(0.51,0.72)(0.53,0.81)(0.56,0.90)(0.61,1.00)(0.67,1.09)(0.75,1.17)(0.84,1.25)(0.93,1.31)(1.02,1.35)(1.11,1.38)(1.19,1.39)(1.26,1.37)(1.32,1.34)(1.35,1.30)(1.38,1.25)(1.39,1.19)(1.38,1.12)(1.36,1.04)(1.33,0.97)(1.23,0.81)(1.10,0.68)(0.95,0.58)(0.87,0.54)(0.79,0.52)(0.72,0.51)(0.66,0.52)};
+\draw[LV]plot coordinates{(-1.30,0.46)(-0.96,0.20)(-0.45,-0.15)(-0.29,-0.29)(-0.15,-0.45)(0.20,-0.96)(0.46,-1.30)};
+\draw[LV]plot coordinates{(0.52,0.30)(0.43,0.32)(0.36,0.37)(0.32,0.44)(0.30,0.54)(0.31,0.66)(0.35,0.79)(0.42,0.93)(0.51,1.06)(0.61,1.18)(0.73,1.29)(0.85,1.37)(0.98,1.44)(1.10,1.48)(1.22,1.50)(1.32,1.49)(1.40,1.45)(1.45,1.40)(1.48,1.33)(1.50,1.25)(1.50,1.16)(1.47,1.06)(1.43,0.96)(1.38,0.86)(1.31,0.76)(1.23,0.67)(1.13,0.57)(0.93,0.42)(0.82,0.37)(0.71,0.33)(0.61,0.30)(0.52,0.30)};
+\draw[LV]plot coordinates{(-1.30,0.59)(-1.02,0.42)(-0.77,0.31)(-0.66,0.29)(-0.55,0.27)(-0.46,0.27)(-0.37,0.29)(-0.26,0.35)(-0.16,0.45)(0.17,0.91)(0.37,1.15)(0.55,1.32)(0.73,1.46)(0.86,1.54)(0.98,1.59)(1.10,1.63)(1.21,1.66)(1.32,1.66)(1.41,1.65)(1.49,1.61)(1.56,1.56)(1.61,1.50)(1.65,1.41)(1.66,1.32)(1.66,1.21)(1.63,1.10)(1.59,0.98)(1.54,0.86)(1.46,0.73)(1.32,0.55)(1.15,0.37)(0.91,0.17)(0.45,-0.16)(0.35,-0.26)(0.29,-0.37)(0.27,-0.46)(0.27,-0.55)(0.29,-0.66)(0.31,-0.77)(0.42,-1.02)(0.59,-1.30)};
+\draw[LV]plot coordinates{(-1.30,0.72)(-1.08,0.62)(-0.89,0.57)(-0.71,0.56)(-0.55,0.59)(-0.43,0.64)(-0.30,0.72)(-0.15,0.85)(0.23,1.22)(0.40,1.37)(0.63,1.54)(0.85,1.67)(0.98,1.72)(1.10,1.76)(1.22,1.79)(1.33,1.80)(1.43,1.79)(1.53,1.77)(1.61,1.73)(1.68,1.68)(1.73,1.61)(1.77,1.53)(1.79,1.44)(1.80,1.34)(1.79,1.23)(1.77,1.11)(1.72,0.98)(1.67,0.85)(1.54,0.63)(1.37,0.40)(1.22,0.23)(0.85,-0.15)(0.72,-0.30)(0.64,-0.43)(0.59,-0.55)(0.56,-0.71)(0.57,-0.89)(0.62,-1.08)(0.72,-1.30)};
+\draw[LV]plot coordinates{(-1.30,0.97)(-1.11,0.92)(-0.93,0.91)(-0.75,0.94)(-0.58,0.99)(-0.45,1.05)(-0.30,1.14)(0.27,1.55)(0.55,1.73)(0.83,1.88)(1.09,1.97)(1.33,2.02)(1.44,2.02)(1.54,2.01)(1.64,1.99)(1.72,1.96)(1.79,1.92)(1.86,1.86)(1.91,1.80)(1.96,1.72)(1.99,1.64)(2.01,1.54)(2.02,1.44)(2.02,1.33)(1.97,1.09)(1.88,0.83)(1.73,0.55)(1.55,0.27)(1.14,-0.30)(1.05,-0.45)(0.99,-0.58)(0.94,-0.75)(0.91,-0.93)(0.92,-1.11)(0.97,-1.30)};
+\draw[mbblue,thick]plot[domain=0:12,samples=120,variable=\t]({3*\t/(1+\t^3)},{3*\t*\t/(1+\t^3)})plot[domain=0:0.33,samples=20,variable=\t]({3*\t*\t/(1+\t^3)},{3*\t/(1+\t^3)});
+\draw[mbblue,thick]plot[domain=-0.75:0,samples=60,variable=\t]({3*\t/(1+\t^3)},{3*\t*\t/(1+\t^3)})plot[domain=-0.75:0,samples=60,variable=\t]({3*\t*\t/(1+\t^3)},{3*\t/(1+\t^3)});
+\end{scope}
+\draw[-latex](-1.1,-1.1)--(2.05,-1.1)node[anchor=west]{$x$};\draw[-latex](-1.1,-1.1)--(-1.1,2.05)node[anchor=south]{$y$};
+\foreach\q in{-1,0,1}{\draw(\q,-1.1)--(\q,-1.16)node[anchor=north,font=\scriptsize]{$\q$};\draw(-1.1,\q)--(-1.16,\q)node[anchor=east,font=\scriptsize]{$\q$};}
+\node[dot]at(0,0){};\node[dot]at(1,1){};
+\end{scope}
+\pgfplotsset{sf/.style={width=4.5cm,height=4.1cm,hide axis,view={30}{28},colormap={mb}{color=(mbtint) color=(mbmid)},samples=8,samples y=21,domain=0:1,y domain=0:360,trig format plots=deg}}
+\begin{axis}[sf,xshift=3.0cm,yshift=-0.7cm,zmin=-0.5,zmax=1.6]\addplot3[surf,faceted color=mbblue!55,line width=0.25pt]({x*cos(y)},{x*sin(y)},{x^2});\end{axis}
+\begin{axis}[sf,xshift=6.6cm,yshift=-0.7cm,zmin=-1.6,zmax=0.5]\addplot3[surf,z buffer=sort,faceted color=mbblue!55,line width=0.25pt]({x*cos(y)},{x*sin(y)},{-x^2});\end{axis}
+\begin{axis}[sf,xshift=10.2cm,yshift=-0.7cm,zmin=-1.05,zmax=1.05]\addplot3[surf,faceted color=mbblue!55,line width=0.25pt]({x*cos(y)},{x*sin(y)},{0.9*x^2*cos(2*y)});\end{axis}
+\node[align=center]at(4.45,-1.2){bowl\\$D>0$, $f_{xx}>0$};\node[align=center]at(8.05,-1.2){dome\\$D>0$, $f_{xx}<0$};\node[align=center]at(11.65,-1.2){saddle\\$D<0$};
+\end{tikzpicture}
+\caption{Left: contour lines of $x^3-3xy+y^3$. The blue one, at the height 0, crosses itself at $(0,0)$. Right: the three shapes that the Hessian test finds.}\label{fig:m62cub}
+\end{figure}
+
+\begin{theorem}{Hessian test}\label{thm:m62hess}\index{Hessian test}\index{second derivative test}
+Let $f$ be $C^2$ near $\vc p$, let $\nabla f(\vc p)=\vc0$, and let $H$ be the Hessian matrix at $\vc p$.
+\begin{parts}
+\item If all eigenvalues of $H$ are positive, $f$ has a strict local minimum at $\vc p$. If all are negative, it has a strict local maximum. If at least one is positive and one negative, $\vc p$ is a saddle point. Otherwise the test decides nothing.
+\item For two variables let $D=\det H=f_{xx}f_{yy}-f_{xy}^2$ at $\vc p$. Then $D>0$ and $f_{xx}>0$ give a minimum, $D>0$ and $f_{xx}<0$ a maximum, and $D<0$ a saddle.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) In Taylor's formula (Section~1.7) the linear term is 0, so $f(\vc p+\vc h)=f(\vc p)+\frac12\,\vc h^TH\vc h+R(\vc h)$ with $\frac{R(\vc h)}{|\vc h|^2}\to0$. Let all eigenvalues be positive, and let $m$ be the smallest. $H$ is symmetric, so $\vc h^TH\vc h\ge m|\vc h|^2$ (Volume~M5, Chapter~5), and
+\[f(\vc p+\vc h)-f(\vc p)\ge|\vc h|^2\left(\frac m2+\frac{R(\vc h)}{|\vc h|^2}\right)>0\quad\text{for small }\vc h\ne\vc0.\]
+If all are negative, use $-f$. For mixed signs let $\vc u$ be a unit eigenvector of an eigenvalue $q$. Then $f(\vc p+t\vc u)-f(\vc p)=t^2\bigl(\frac q2+\frac{R(t\vc u)}{t^2}\bigr)$ has the sign of $q$ for small $t\ne0$, so both signs occur.
+
+(b) $D$ is the product of the two eigenvalues. If $D<0$, their signs differ. If $D>0$, they agree, and $f_{xx}=\vc e_1^TH\vc e_1$ has the same sign.
+\end{proof}
+
+For $x^3-3xy+y^3$ you get $f_{xx}=6x$, $f_{xy}=-3$, $f_{yy}=6y$ and $D=36xy-9$. At $(0,0)$ $D=-9$, a saddle. At $(1,1)$ $D=27$ and $f_{xx}=6$, a local minimum with the value $-1$. It isn't the lowest value of all, since $f(x,0)=x^3$.
+
+If $D=0$, everything can happen: $x^4+y^4$ has a minimum at $(0,0)$ and $x^4-y^4$ a saddle, both with $H=0$. For more variables remember that the eigenvalues are all positive exactly if the leading determinants of $H$ are (Volume~M5, Chapter~5).
+
+\quickq{(a) Find and classify the critical points of $x^2+xy+y^2-6x$. (b) For $f=x^2+3xy+y^2$ both $f_{xx}$ and $f_{yy}$ are 2. Is $(0,0)$ a minimum? (c) At a critical point $f_{xx}=-3$, $f_{yy}=-2$ and $f_{xy}=2$. What is it?}
+
+\section{Regions with an edge}
+
+\keyidea{On a closed and bounded region a continuous function has a highest and a lowest value. List the critical points inside, the candidates on the edges and the corners, and compare.}
+
+A \term{boundary point} of a set $D$ is a point such that every ball around it contains points of $D$ and points outside $D$. $D$ is \term[closed set]{closed} if it contains all its boundary points, and \term[bounded set]{bounded} if it fits into some ball. The disk $x^2+y^2\le1$ is both. Without its circle it isn't closed. The half plane $y\ge0$ isn't bounded.
+
+\begin{theorem}{Extreme values in several variables}\label{thm:m62evt}\index{extreme value theorem!in several variables}
+Let $D$ be a closed and bounded set that isn't empty, and let $f$ be continuous on $D$. Then $f$ has a maximum and a minimum on $D$.
+\end{theorem}
+
+The proof is in Volume~M15, Chapter~2. So the largest value on a finite list is the maximum, and you don't need the Hessian test.
+
+\begin{example}{The varnish is short}\label{ex:m62shop}
+A workshop sells $x$ chairs and $y$ stools a week. The more it offers, the lower the price, and its weekly profit is $P=60x+48y-x^2-xy-y^2$ dollars. The varnish is enough for 30 pieces. What is the best plan?
+
+\textbf{Inside.} $60-2x-y=0$ and $48-x-2y=0$ give only $(24,12)$ with $P=1{,}008$. But these are 36 pieces, a point outside.
+
+\begin{minipage}[c]{0.61\linewidth}\setlength{\parskip}{0.5em}
+\textbf{Edges.} For $x=0$, $P=48y-y^2$ is largest at 24. For $y=0$, $P=60x-x^2$ rises up to 30. On the slanted edge $y=30-x$, $P=540+42x-x^2$ is largest at 21.
+
+\textbf{Compare.} $P(0,24)=576$, $P(21,9)=981$, and at the corners 0, 900 and 540. So 21 chairs and 9 stools are best.
+\end{minipage}\hfill\begin{minipage}[c]{0.37\linewidth}\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[scale=0.105]
+\fill[mbtint](0,0)--(30,0)--(0,30)--cycle;
+\begin{scope}\clip(0,0)rectangle(37,31.5);\foreach\d in{8,27,75,148,250}\draw[black!50,line width=0.55pt,rotate around={-45:(24,12)}](24,12)ellipse({sqrt(2*\d)} and {sqrt(2*\d/3)});\end{scope}
+\draw[-latex](0,0)--(38.5,0)node[anchor=west]{$x$};\draw[-latex](0,0)--(0,33)node[anchor=south]{$y$};
+\draw[main,line width=1.2pt](0,0)--(30,0)--(0,30)--cycle;
+\draw[-{Latex[length=2mm]},line width=1pt](21,9)--(28.4,16.4);\node[anchor=west,fill=white,inner sep=1pt]at(28.6,16.9){$\nabla P$};
+\draw[-{Latex[length=2mm]},line width=1pt](10,20)--(20,19);\node[anchor=south,fill=white,inner sep=1pt]at(17.5,20.4){$\nabla P$};
+\node[dot]at(21,9){};\node[dot]at(10,20){};\node[dot,fill=black!60]at(24,12){};
+\foreach\q in{15,30}{\draw(\q,0)--(\q,-0.7)node[anchor=north,font=\scriptsize]{\q};\draw(0,\q)--(-0.7,\q)node[anchor=east,font=\scriptsize]{\q};}
+\end{scope}
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{Contour lines of $P$.}\label{fig:m62shop}
+\end{minipage}
+\end{example}
+
+If the region isn't closed and bounded, show that far away all values are worse than one that you know. Then only a closed and bounded part is left (Example~\ref{ex:m62box}).
+
+\quickq{Find the extreme values of $x^2+2y^2$ on the disk $x^2+y^2\le9$.}
+
+\section{Lagrange multipliers}
+
+\keyidea{At the best point of a curve or surface $g=c$ the two gradients are parallel: $\nabla f=\lambda\nabla g$. This gives as many equations as unknowns.}
+
+In Figure~\ref{fig:m62shop} the gradient at $(10,20)$ has a part along the edge, so you gain by moving along it. At $(21,9)$ it is orthogonal to the edge $x+y=30$, like the gradient of $x+y$.
+
+\begin{theorem}{Lagrange multipliers}\label{thm:m62lag}\index{Lagrange multiplier}\index{constraint}\index{constraint!two}
+Let $f$, $g$ and $h$ be $C^1$ near $\vc p$.
+\begin{parts}
+\item Let $f$, restricted to the set $g=c$, have a local extreme at $\vc p$, and let $\nabla g(\vc p)\ne\vc0$. Then $\ \nabla f(\vc p)=\lambda\,\nabla g(\vc p)\ $ with some number $\lambda$, the \textbf{Lagrange multiplier}.
+\item If this holds on the set where $g=c$ and $h=d$, and $\nabla g(\vc p)$, $\nabla h(\vc p)$ are linearly independent, then $\ \nabla f(\vc p)=\lambda\,\nabla g(\vc p)+\mu\,\nabla h(\vc p)\ $ with some numbers $\lambda$ and $\mu$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) Take three variables. One partial derivative of $g$ isn't 0 at $\vc p$, say $g_z$. By the implicit function theorem (Section~1.6) the set $g=c$ is near $\vc p$ the graph of a $C^1$ function $z=\varphi(x,y)$. So $F(x,y)=f(x,y,\varphi(x,y))$ has an ordinary local extreme, and $g(x,y,\varphi(x,y))$ is constant. The chain rule gives, at $\vc p$,
+\[0=F_x=f_x+f_z\varphi_x,\qquad0=g_x+g_z\varphi_x.\]
+Put $\lambda=\frac{f_z}{g_z}$. Then $f_z=\lambda g_z$ and $f_x=-f_z\varphi_x=-\lambda g_z\varphi_x=\lambda g_x$, and in the same way $f_y=\lambda g_y$. Any other number of variables works the same way.
+\end{proof}
+
+For (b), think of two surfaces that meet in a curve. All three gradients are orthogonal to it, so $\nabla f$ lies in the plane that the other two span. (Proof: Volume~M15, Chapter~7.)
+
+The theorem gives candidates, not answers. Points with $\nabla g=\vc0$ are candidates too, and so are the ends of a curve. And you need a reason why a best value exists.
+
+Now the opening question. Let a mountain have the height $900-20x^2-40y^2$ (in m, with $x$ and $y$ in km), and let the trail be the line $x+2y=6$. Then $(-40x,-80y)=\lambda(1,2)$, so $x=y$, and the trail gives $x=y=2$ and $\lambda=-80$. The highest point of the trail is at 660~m. It exists, since far out on the line the height goes to $-\infty$.
+
+\begin{example}{The best box}\label{ex:m62box}
+A closed box has the surface area 6~m$^2$. How large can its volume be? Maximize $V=xyz$ under $2(xy+yz+zx)=6$ with $x,y,z>0$:
+\[yz=2\lambda(y+z),\qquad xz=2\lambda(x+z),\qquad xy=2\lambda(x+y).\]
+Multiply the first by $x$ and the second by $y$. The left sides agree, so $\lambda(xy+xz)=\lambda(xy+yz)$. Since $\lambda\ne0$, $x=y$. By symmetry all edges are equal, $6x^2=6$, and the box is the unit cube with $V=1$. From $1=4\lambda$ follows $\lambda=\frac14$.
+
+A largest box exists: $xy$ and $xz$ are below 3, so $V=\frac{(xy)(xz)}x<\frac9x$, which is at most 1 if an edge is 9~m or longer. Edges from 0 to 9~m give a closed and bounded set, so $V$ has a maximum there. It is at least 1. So no edge is 0 or 9, and the equations hold.
+\end{example}
+
+\begin{example}{A chimney through a roof}\label{ex:m62pipe}
+A round chimney $x^2+y^2=1$ passes through a slanted roof $x+y+z=1$ (units of 10~cm). Find the highest and the lowest point of the edge of the hole. Here $f=z$, and $(0,0,1)=\lambda(1,1,1)+\mu(2x,2y,0)$. So $\lambda=1$ and $2\mu x=2\mu y=-1$, hence $x=y=\pm\frac1{\sqrt2}$ and $z=1-2x$. The highest point has $z=1+\sqrt2\approx2.41$, the lowest $z=1-\sqrt2\approx-0.41$. They differ by 28~cm. Both exist, since the edge is closed and bounded, and the two gradients are independent on all of it, so no candidate was lost.
+\end{example}
+
+\quickq{(a) Find the largest value of $x+3y$ on the circle $x^2+y^2=10$. (b) Which point of the line $x+y+z=3$, $x-y=1$ is closest to the origin?}
+
+\section{The multiplier as a price}
+
+\keyidea{$\lambda$ is the rate at which the best value changes when the constraint is moved. If the constraint is a budget or a stock, $\lambda$ is what one more unit is worth.}
+
+The unit of $\lambda$ is the unit of $f$ divided by the unit of $g$.
+
+\begin{theorem}{Price formula}\label{thm:m62price}\index{Lagrange multiplier!as a price}\index{shadow price}
+For $c$ in an open interval let $F(c)$ be the largest (or smallest) value of $f$ on the set $g=c$. Let it be taken at a point $\vc p(c)$ that depends differentiably on $c$, with $\nabla f=\lambda\nabla g$ at $\vc p(c)$, where $f$ and $g$ are differentiable. Then $F'(c)=\lambda$.
+\end{theorem}
+\begin{proof}
+$F(c)=f(\vc p(c))$ and $g(\vc p(c))=c$. By the chain rule
+$F'(c)=\nabla f\cdot\vc p'(c)=\lambda\,\nabla g\cdot\vc p'(c)=\lambda\,\frac d{dc}\,g(\vc p(c))=\lambda.$
+\end{proof}
+
+For the box $\lambda=\frac14$~m$^3$ per m$^2$: 1~dm$^2$ more metal brings about 2.5 liters. (Check: with the surface $c$ the best volume is $F(c)=\left(\frac c6\right)^{3/2}$, and $F'(6)=\frac32\cdot\frac16$.) The top of the trail $x+2y=6.1$ is about 8~m lower.
+
+What should the workshop of Example~\ref{ex:m62shop} pay for varnish for one more piece? With $x+y=c$ the equations are $60-2x-y=\lambda$ and $48-x-2y=\lambda$, and at $(21,9)$ both give $\lambda=9$. So varnish for one more piece a week is worth up to about 9 dollars, its \emph{shadow price}. For any $c$ the equations give $x-y=12$ and $\lambda=54-\frac32c$, which is 0 at $c=36$, on the summit.
+
+For an inequality like $x+y\le c$ the maximum lies inside, where $\nabla f=\vc0$, or on the edge, and there $\lambda\ge0$: with $\lambda<0$ you would gain by moving inward. (Volume~M27, Chapter~4 builds a method on this.)
+
+\quickq{The least cost of 500 parts is 12{,}000 dollars, and $\lambda=18$ dollars per part. About what do 505 parts cost? Should 5 more be made, if they sell at 20 dollars?}
+
+\lab{Every valley, and the top of a trail}{\cmd{fminsearch}, \cmd{rcond}, \cmd{hypot}, \cmd{sortrows}}
+
+\cmd{fminsearch(F, p)} walks downhill from the column \cmd{p} until it can't get lower. It finds \emph{a} valley, not the deepest one. So start it from 100 places on a landscape and list the different results. Then find the top of the trail $x^2+2y^2=6$ and test $\nabla f=\lambda\nabla g$ with \cmd{jac} from Chapter~1. (A plot of \cmd{F(r(t))} gave the interval for \cmd{t}.)
+
+\labcode{labs/ch02_valleys.m}
+\labout{labs/out/ch02_valleys.txt}
+
+No search of this kind finds a pass. The next function solves $\nabla f=\vc0$ by Newton's method: the gradient $\vc G$ has the Jacobian matrix $H$, so the step is $-H^{-1}\vc G$. \cmd{rcond(H)} is near 0 for an almost singular $H$, \cmd{hypot(a, b)} is $\sqrt{a^2+b^2}$, and \cmd{sortrows(M, 3)} sorts $M$ by column 3.
+
+\begin{keepbox}{Find, sort and rank critical points}
+\labcode{labs/critpts.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Run \cmd{critpts} on the landscape with 10 starts in each direction on $[-3,3]$. How many points of each kind are there? (b)~The deepest valley fills with water. At which height does it flow over, and into which valley? (c)~Change \cmd{c} to 6.1. Does the top rise by $0.1\,\lambda$?
+
+\projectstep{A walk downhill can end in a hollow, a local minimum above the valley.}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{30mm}L{122mm}@{}}\toprule
+Critical point & interior point with $\nabla f=\vc0$, or where a partial derivative is missing\\
+Hessian test & eigenvalues of $H$ all $>0$: minimum; all $<0$: maximum; mixed: saddle\\
+ & two variables: $D=f_{xx}f_{yy}-f_{xy}^2>0$: see $f_{xx}$; $D<0$: saddle\\
+Region & closed and bounded: extremes exist; compare inside, edges, corners\\
+Lagrange & $\nabla f=\lambda\nabla g$ and $g=c$, or $\nabla g=\vc0$; with a second constraint $+\,\mu\nabla h$\\
+Price & $F'(c)=\lambda$ for the best value $F(c)$ on $g=c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\setlength{\parskip}{0.4em plus 0.2em}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Find the critical points and classify them:
+\begin{rowparts}\item $x^2+2xy+3y^2-4x$\item $y^3-3y-x^2$\item $xy+\frac8x+\frac1y$\item $e^x(x-y^2)$\end{rowparts}
+\end{problem}
+\begin{problem}
+What kind of point is $(0,0)$ for
+\begin{rowparts}\item $2x^2-2xy+y^2$\item $x^2-6xy+8y^2$\item $-x^2+2xy-3y^2$\item $x^2+2xy+y^2$?\end{rowparts}
+\end{problem}
+\begin{problem}
+At a critical point of $f(x,y,z)$ the Hessian matrix is $\bigl(\begin{smallmatrix}2&1&0\\1&3&1\\0&1&k\end{smallmatrix}\bigr)$. For which $k$ does the test show a minimum? What does it say otherwise?
+\end{problem}
+\begin{problem}
+Find the extreme values of $2x^2-2xy+y^2-2x$ on the rectangle $0\le x\le2$, $0\le y\le3$.
+\end{problem}
+\begin{problem}
+Find \begin{mbrow}[itemjoin=\hspace{0.6em}]\item the extreme values of $2x+y$ on $x^2+y^2=20$,\item the least value of $x^2+3y^2$ on $x+y=8$,\item the largest value of $xy^2$ on $x+y=9$ with $x,y\ge0$.\end{mbrow}
+\end{problem}
+\begin{problem}
+At the point $\vc p$ of the curve $g=c$ you know $\nabla g(\vc p)=(1,2)$. Can $f$ have a local extreme on the curve at $\vc p$ if $\nabla f(\vc p)$ is \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $(-3,-6)$\item $(4,1)$\item $(0,0)$?\end{mbrow}
+If not, in which direction along the curve does $f$ grow?
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. In (a) and (b) the second partial derivatives of $f$ are continuous. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If $f_{xx}$ and $f_{yy}$ have different signs at a critical point, it is a saddle point.\item At a strict local minimum all eigenvalues of the Hessian matrix are positive.\item A continuous function on the half plane $y\ge0$ has a minimum there.\item If $\nabla f=\lambda\nabla g$ holds with $\lambda=0$ at $\vc p$, then $\vc p$ is a critical point of $f$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A reaction that runs $10u$ kelvins hotter and $10v$ minutes longer than usual has the yield $Y=70+5u+6v-u^2-uv-2v^2$ in percent. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the best setting, and show that no other is as good.\item The glass allows only $u\le1$. What is best now?\end{mbrow}
+\end{problem}
+\begin{problem}
+A shelter leans on a wall. It has a flat roof, a front and two sides, but no back and no floor. It must hold 16~m$^3$ and is $x$ wide along the wall, $y$ deep and $z$ high. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which shape needs the least cloth, and how much?\item Find $\lambda$ with its unit. Estimate the cloth for 17~m$^3$ and compare with the exact value.\end{mbrow}
+\end{problem}
+\begin{problem}
+Three generators deliver $p_1,p_2,p_3$ megawatts. In dollars an hour they cost $20p_1+0.05p_1^2$, $\;24p_2+0.03p_2^2$ and $30p_3+0.02p_3^2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The town needs 510~MW. How should they share it? What does the multiplier say, with its unit?\item At night the town needs 150~MW. What goes wrong with the same equations, and what is the best plan?\end{mbrow}
+\end{problem}
+\begin{problem}
+A point inside a triangle with the sides $a,b,c$ and the area $S$ has the distances $x,y,z$ from them. Show that $ax+by+cz=2S$. Which areas do the triangles between the point and the sides have when $xyz$ is largest?
+\end{problem}
+\begin{problem}
+The plane $x+y+z=0$ cuts the sphere $x^2+y^2+z^2=9$ in a circle. The temperature is $T=20+x+2y$. Find the warmest and the coldest point of the circle.
+\end{problem}
+\begin{problem}
+Two small magnets can slide by $x$ and $y$. Their energy is $U=x^2+y^2+kxy+x^4+y^4$ with a number $k\ge0$. A position is stable if $U$ has a strict local minimum there. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item For which $k$ is $(0,0)$ stable? Decide the case $D=0$ too.\item Find the stable positions for $k=4$ and their energy.\end{mbrow}
+\end{problem}
+\begin{problem}
+Around the pass at $(0,0)$ the ground has the height $h=400+60xy$ (in m, with $x,y$ in km). A path runs around the pass along $x^2+4y^2=8$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the highest and the lowest points of the path.\item How does the greatest height on $x^2+4y^2=c$ depend on $c$? Compare with $\lambda$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A survey asks $n_i$ people in district $i$ of a city. The variance of the estimated average is $\frac{5^2}{n_1}+\frac{6^2}{n_2}+\frac{7^2}{n_3}$, where 5, 6, 7 come from the size and the spread of each district. There is money for 180 interviews. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the best $n_1,n_2,n_3$.\item In proportion to their inhabitants the districts would get 90, 54 and 36. How much larger is the variance?\end{mbrow}
+\end{problem}
+\begin{problem}
+A flow of 55 liters a second splits into three parallel pipes. A pipe that carries $q$ liters a second has the pressure loss $kq^2$ (in Pa) and loses the power $kq^3$ (in mW), with $k=1,4,9$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the flows with the least total loss of power, and compare with three equal flows.\item Find the pressure loss of each pipe. Why does the water do this by itself?\end{mbrow}
+\end{problem}
+\begin{problem}
+Let $f(x,y)=x^2+(1-xy)^2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $(0,0)$ is the only critical point, and that it is a saddle point.\item Show that $f>0$ everywhere, and that $f$ takes values as close to 0 as you like. So it has no minimum. Which condition of Theorem~\ref{thm:m62evt} fails?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Let $f(x,y)=x^4+y^4-4xy+kx$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find and sort the critical points for $k=1$ with \cmd{critpts}. The higher valley fills with water. At which height does the water run over?\item Raise $k$ up to 3. What happens to the higher valley and the pass?\item A valley can only disappear where $D=0$. Use this and $\nabla f=\vc0$ to find the $k$ at which it does (with $x,y>0$), and test it.\end{mbrow}
+\end{problem}
+\begin{problem}
+A student looks for the point of the curve $(x-1)^3=y^2$ that is closest to the origin. The equations are $2x=3\lambda(x-1)^2$ and $2y=-2\lambda y$ (with $f=x^2+y^2$, $g=(x-1)^3-y^2$). They have no solution, and the student concludes: ``There is no closest point.'' \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the equations really have no solution on the curve.\item Why must a closest point exist? Find it. What did the student forget?\end{mbrow}
+\end{problem}
+\begin{problem}
+On a map one contour line crosses itself at $P$, like an X. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Use Section~1.6 to explain why $\nabla f(P)=\vc0$.\item Must $P$ be a pass? Compare $x^2-y^2$ and $(x^2-y^2)^2$.\item Find a height $f$ and a trail that touches a contour line at a point which is neither the highest nor the lowest one nearby. What does this say about $\nabla f=\lambda\nabla g$?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Let $A$ be a real $n\times n$ matrix whose columns $\vc a_1,\dots,\vc a_n$ all have length 1. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Why does $\det A$ have a largest value $M$ among all such matrices, and why is $M\ge1$?\item Fix all columns but $\vc a_j$. Then $\det A=\vc a_j\cdot\vc c_j$, where $\vc c_j$ holds the cofactors of column $j$. Use a multiplier to show that at the maximum $\vc a_j$ is parallel to $\vc c_j$, and deduce that $\vc a_j\cdot\vc a_k=0$ for $k\ne j$.\item Conclude that $|\det A|\le1$, and find all matrices with equality.\item What follows for $|\det B|$ if the columns of $B$ have the lengths $l_1,\dots,l_n$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A Hessian test on a curve.) Let $f$ and $g$ be $C^2$ in the plane. At $\vc p$ let $g=c$, $\nabla g\ne\vc0$ and $\nabla f=\lambda\nabla g$. Let the $C^2$ path $\vc r(t)$ stay on $g=c$, with $\vc r(0)=\vc p$ and $\vc r'(0)=\vc u\ne\vc0$. Put $L=f-\lambda g$ with this $\lambda$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\frac{d^2}{dt^2}f(\vc r(t))$ at $t=0$ equals $\vc u^TH_L\vc u$, where $H_L$ is the Hessian matrix of $L$ at $\vc p$.\item Deduce a test for local minima and maxima of $f$ on the curve.\item For which $a$ is the vertex of the parabola $y=x^2$ a local minimum of the distance to $(0,a)$, for which a maximum? Decide the last case too.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Two valleys and no pass.) A differentiable function of \emph{one} variable with two strict local minima has a local maximum between them. Now let $f(x,y)=(x^2-1)^2+(x^2y-x-1)^2$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Prove this. Then show that $(1,2)$ and $(-1,0)$ are the only critical points of $f$, both minima.\item Every way from one to the other crosses the line $x=0$. How large is $f$ there?\item Show that for every $\varepsilon>0$ there is a way on which $f$ stays below $2+\varepsilon$. (Follow $x^2y=x+1$ until $y$ is very large.) Where is the pass?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Least heat.) The wire between the nodes $i$ and $j$ of a network has the resistance $R_{ij}>0$ and carries the current $I_{ij}=-I_{ji}$ from $i$ to $j$. A current $I$ enters at $A$ and leaves at $B$, and at every other node as much flows in as out. The heat is $Q=\sum R_{ij}I_{ij}^2$, one term for each wire. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Suppose that $R_{ij}I_{ij}=V_i-V_j$ in every wire, with one number $V_i$ for each node. Let $I_{ij}+J_{ij}$ be other currents that obey the same rules at the nodes. Show that $\sum R_{ij}I_{ij}J_{ij}=0$, and deduce that the currents $I_{ij}$ make the least heat.\item The wires $AC$, $CD$, $DB$ have 1~ohm and $AD$, $CB$ have 2~ohms. Find the five currents for $I=5$~A, the heat, and the resistance between $A$ and $B$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The most even distribution.) Let $S=-\sum p_i\ln p_i$ for probabilities $p_1,\dots,p_n>0$ with $\sum p_i=1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $S$ has only one candidate under this constraint, $p_i=\frac1n$.\item Now the mean $\sum p_iE_i=m$ is given too. The $E_i$ aren't all equal. Show that a candidate has the form $p_i=\frac1Ze^{-\beta E_i}$ with $Z=\sum e^{-\beta E_i}$.\item Prove that such a candidate is the maximum. (For other $q_i$ with the same mean use $\ln t\le t-1$ with $t=\frac{p_i}{q_i}$.)\item A die shows 4 on average instead of 3.5. Compute $\beta$ and the $p_i$ of (b).\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

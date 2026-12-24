@@ -1,0 +1,95 @@
+\chapter*{Project: The Safest Walk\\Down a Mountain}
+\addcontentsline{toc}{chapter}{Project: The Safest Walk Down a Mountain}
+\markboth{Project: the safest walk down a mountain}{}
+
+\begingroup\renewcommand{\Needspace}[1]{\par\needspace{4\baselineskip}}\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}
+
+\textbf{What you will make.} A route from the top of a real mountain to the road in the valley. A script reads 308{,}000 heights, calculates the gradient, and walks toward the goal, but turns aside whenever the ground ahead is too steep. It prints the length, the descent and the steepest place, and draws the route on a contour map.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.9mm,y=0.9mm,line join=round]
+\input{chapters/project_map}
+\end{tikzpicture}
+\caption*{Mount Washington, contours every 100~m, the lines for 1{,}000 and 1{,}500~m darker. Black: straight for the goal. Blue: with four stops on the way. No step of either walk falls by more than $20\dg$.}
+\end{figure}
+
+\textbf{Tools.} MATLAB or Octave. \textbf{Chapters used.} 1 (contour lines, gradient, steepest descent), 2 (hollows are minima) and 4 (line integral of a gradient). \textbf{Time.} About six hours: two for Steps 1 to 3, three for Steps 4 and 5, one for Step 6.
+
+\textbf{The data.} The file \cmd{heights.mat} shows Mount Washington in New Hampshire, the highest mountain in the northeastern United States. The matrix \cmd{Z} has 440 rows and 700 columns of heights in meters. Neighbors are 10~m apart, \cmd{x} counts the meters to the east and \cmd{y} to the north. The heights come from the US Geological Survey (3D Elevation Program) and are in the public domain. For another place in the USA get them from \cmd{apps.nationalmap.gov/downloader}. For the rest of the world there is the free Copernicus model GLO-30 with 30~m between points (\cmd{dataspace.copernicus.eu}, with an account). QGIS, a free map program, turns such files into a grid in meters.
+
+\textbf{Safety.} A calculated route isn't a hiking guide. The program knows nothing of snow, brooks, boulders or fog. On a real mountain follow marked trails.
+
+\section*{Step 1: look at the mountain}
+
+\cmd{load} brings the variables of a file into memory. The top is at $(2560,2190)$, and the goal, the road in Pinkham Notch, at $(6540,610)$.
+\begin{code}
+load heights.mat
+contour(x, y, Z, 700:100:1900);  axis equal;  hold on
+plot([2560 6540], [2190 610], 'ko')
+h = interp2(x, y, Z, 2565, 2193)              % height between the grid points
+\end{code}
+\cmd{interp2} does for a table of heights what \cmd{interp1} (Volume~M3, Chapter~1) does for a list. Find the place on the straight line from the top to the goal where the contours are closest. How far apart are the lines for 1{,}200 and 1{,}100~m there, and what slope does this give in degrees?
+
+\section*{Step 2: the gradient}
+
+There is no formula for the mountain, so use centered differences, as \cmd{jac} in Chapter~1 does. With the neighbors to the east and west, $f_x\approx\frac{z_\text{east}-z_\text{west}}{20\text{ m}}$. \cmd{gradient} does this for the whole table, and $\arctan|\nabla f|$ is the steepness of the ground.
+\begin{code}
+[Gx, Gy] = gradient(Z, 10);
+steep = atand(sqrt(Gx.^2 + Gy.^2));           % atand: arctangent in degrees
+\end{code}
+\begin{minipage}[c]{98mm}\setlength{\parskip}{0.5em}
+On the right you see nine heights around the point $(3000,1390)$. Calculate its gradient by hand, the steepness in degrees, and the direction in which water would run. Compare with \cmd{Gx}, \cmd{Gy} and \cmd{steep}. Then find what fraction of the map is steeper than $30\dg$, and where the steepest place is.
+\end{minipage}\hfill\begin{minipage}[c]{50mm}\centering
+\begin{tikzpicture}[fig,x=14mm,y=8mm]
+\foreach\x in{0,1,2}\draw[mbgrid](\x,0)--(\x,2);\foreach\y in{0,1,2}\draw[mbgrid](0,\y)--(2,\y);
+\foreach\x/\y/\v in{0/2/1494.0,1/2/1482.8,2/2/1475.4,0/1/1482.1,1/1/1473.3,2/1/1467.4,0/0/1476.8,1/0/1468.0,2/0/1460.7}\node[fill=white,inner sep=1.5pt,font=\footnotesize]at(\x,\y){\v};
+\draw[latex-latex](0,-0.5)--(1,-0.5)node[midway,anchor=north]{10 m};
+\draw[maparrow,black](2.62,0.55)--(2.62,1.45);\node[anchor=south,inner sep=1pt]at(2.62,1.48){N};
+\end{tikzpicture}
+\end{minipage}
+
+\section*{Step 3: straight down}
+
+Write \cmd{downhill.m}. From a start it makes steps of 5~m in the direction $-\nabla f/|\nabla f|$, with \cmd{interp2} for the gradient between the grid points, until it leaves the map or goes around in a hollow. (Stop when the last 40 steps have brought it less than 25~m farther.) Start 30~m east of the top, then 30~m north and 20~m south of it. Where do the three walks end? How steep is the steepest ground on each? Such a walk ends up in a brook, and nobody should follow it.
+
+\section*{Step 4: turn away from the steepest direction}
+
+On ground with the gradient $\nabla f$ a step in the direction $\vc u$ has the slope $\nabla f\cdot\vc u$. So on a steep face you can still choose a $\vc u$ with a small slope, as a path with hairpin bends does. For a descent of exactly $20\dg$ turn away from the steepest way down, to the left or to the right, by the angle $\beta$ with $\cos\beta=\frac{\tan20\dg}{|\nabla f|}$ (Chapter~1). Where the ground is flatter than $20\dg$ no turn is needed.
+
+Our program uses this idea with a goal. It looks toward the goal first, then $5\dg$ to the left and to the right, then $10\dg$, and takes the first direction whose step neither falls nor climbs too steeply. It measures the slope of the step itself, so the limit holds exactly and not only to first order.
+\labcode{project/walk.m}
+\cmd{find(..., 1)} gives the first place where the condition is true. Test \cmd{walk} on a mountain that you understand, the plane \cmd{Z = 1000 - 0.8*X} with $X$ from \cmd{meshgrid}, with a goal straight down the slope. The path must zigzag, and every step must fall by $20\dg$ at most.
+
+\section*{Step 5: the walk, and its test}
+
+Walk from the top to the goal with \cmd{fall = 20} and \cmd{climb = 5}. Then write \cmd{walkdata.m}, which returns these numbers for a list of points \cmd{T}:
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item the length on the map and the difference of height between start and end;
+\item the integral of $-\nabla f\cdot d\vc r$ along the walk, by adding the mean gradient of each step times the step, or with \cmd{lineint} from Chapter~4 and \cmd{hx = @(u,v) interp2(x, y, Gx, u, v)}. By the fundamental theorem for line integrals it must equal the difference of height;
+\item the steepest step, the steepest \emph{ground} on the way, and the meters on ground above $30\dg$.
+\end{enumerate}
+You will find that the walk keeps its limit and still crosses ground with more than $50\dg$. One slip there is dangerous, whichever way you go. A rule that sees only the next step can't avoid this, but you can. Read three to five stops off the contour map that lead along ridges, where the lines are far apart, and let the program walk from stop to stop.
+
+Then break the program on purpose. Turn the map upside down with \cmd{Z = flipud(Z)}, and in a second try exchange the two components of the gradient in the integral. Which of your numbers notices it?
+
+\textbf{Done when} the walk ends within 10~m of the goal, no step is steeper than $20\dg$, the integral agrees with the difference of height within 1 percent, and less than 300~m lie on ground above $30\dg$.
+
+\section*{Step 6: explain it}
+
+Write one page with your map, the numbers of your walk and the answers to these questions.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item In which two directions could you leave the point $(3000,1390)$ to descend with exactly $20\dg$?
+\item Set the limit to 30, 15 and 10 degrees, without stops. How do the length and the meters on steep ground change? Why is a stricter limit not safer here?
+\item A hiker of 70~kg walks down the direct and the safe way. What is the work of gravity on each? What does your answer have to do with test 2?
+\item Take only every ninth height, \cmd{Z(1:9:end, 1:9:end)}, a grid of 90~m. What happens to the steepest place of the map? What may your 10~m grid hide?
+\end{enumerate}
+
+\section*{Going further}
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Which valley?} Let \cmd{downhill} start from ten places on a circle of 100~m around the top. Mark each start with a color for the valley that it reaches.
+\item \textbf{The best of all ways.} Give each meter the cost $2^{\text{steepness}/5}$, treat the grid as a network in which every point has eight neighbors, and look for the cheapest way through it. Look up Dijkstra's algorithm.
+\end{itemize}
+
+Our files are in the folder \cmd{project}. Look at them when your own route is done.
+\endgroup
