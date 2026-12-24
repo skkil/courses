@@ -1,0 +1,39 @@
+% corebook.sty : additions to mathbook.sty for the month-sized volumes M1, M2, ... (labs, code, tools to keep, project steps).
+% Load after mathbook: \usepackage{../style/mathbook}\usepackage{../style/corebook}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{corebook}[2026/12/24 Labs and projects]
+\RequirePackage{listings}
+\newfontfamily\mbcode{lmmonolt10-regular.otf}[Scale=0.95,ItalicFont=lmmonolt10-oblique.otf,BoldFont=lmmonolt10-bold.otf]
+\renewcommand{\bookseries}{Mathematics}
+
+% ---- cover: \corecover{M1}{Title}{Subtitle}
+\newcommand{\corecover}[3]{\begin{titlepage}\color{mbblue}\vspace*{35mm}
+  {\sffamily\bfseries\large VOLUME #1\par}\vspace{6mm}{\fontsize{34}{40}\selectfont\bfseries\raggedright #2\par}\vspace{5mm}
+  {\color{mbblue}\rule{\textwidth}{1.2pt}}\par\vspace{5mm}{\Large\color{black}#3\par}\vfill
+  {\sffamily\color{mbgrey}\bookseries\par\medskip One month: eight chapters, eight labs and a project\par}\end{titlepage}}
+
+% ---- code. \labcode{labs/ch01_root.m} prints a file that really runs; \labout{labs/out/ch01_root.txt} prints what it wrote.
+\lstdefinelanguage{mbmatlab}{morekeywords={for,while,if,else,elseif,end,function,return,break,continue,switch,case,otherwise},
+  sensitive=true,morecomment=[l]\%,morestring=[m]'}
+\lstset{language=mbmatlab,basicstyle=\mbcode\small,keywordstyle=\bfseries\color{mbblue},commentstyle=\color{mbgrey}\itshape,stringstyle=\color{black!70},
+  columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,breakindent=8mm,upquote=true,
+  aboveskip=2mm,belowskip=2mm,xleftmargin=3mm,frame=leftline,framerule=0.8pt,rulecolor=\color{mbmid},framexleftmargin=1.5mm}
+\newcommand{\labcode}[2][]{\lstinputlisting[#1]{#2}}
+\lstdefinestyle{mbout}{language={},basicstyle=\mbcode\small,frame=none,backgroundcolor=\color{black!4},framexleftmargin=0mm,xleftmargin=3mm}
+\newcommand{\labout}[2][]{\lstinputlisting[style=mbout,#1]{#2}}
+\lstnewenvironment{code}[1][]{\lstset{#1}}{}
+\newcommand{\cmd}[1]{{\mbcode #1}}
+
+% ---- the lab of a chapter: \lab{Title}{new commands} opens a section, text and code follow
+\newcommand{\lab}[2]{\section*{Lab: #1}\addcontentsline{toc}{section}{Lab: #1}%
+  {\small\sffamily\color{mbgrey}About an hour.\ifx&#2&\else\enspace New commands: #2.\fi\par}\nopagebreak}
+
+% ---- what the reader keeps from the chapter
+\newtcolorbox{keepbox}[1]{mbframe=mbmid,colback=mbtint,before upper={\setlength{\parskip}{0.5em}\mblabel{Keep this}\enspace\textbf{#1}\par}}
+
+% ---- one line that carries the volume's project forward
+\newcommand{\projectstep}[1]{\par\medskip{\leftskip=4.5mm\rightskip=4.5mm\relax\mblabel{For the project}\enspace #1\par}\medskip}
+
+% ---- a shorter table of contents: sections and labs only
+\renewenvironment{chaptersummary}{\section*{Summary}}{}
+\renewcommand{\problems}{\Needspace{15\baselineskip}\section*{Problems}}

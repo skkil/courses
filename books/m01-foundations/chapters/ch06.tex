@@ -1,0 +1,364 @@
+\chapter{Identities and Triangles}
+
+\begin{opening}
+Headphones can silence the noise of an engine by adding more sound. How is that possible?
+\end{opening}
+
+\bigpicture
+
+An engine hums at 200~Hz. At your ear the air pressure goes up and down like $\cos\omega t$, where $\omega=2\pi\cdot200$ per second is the angular speed of Chapter~5. A small loudspeaker plays the same tone, but late by the time $\tau$. If the delay is half a period, 2.5~ms, then every crest meets a trough, and
+\[\cos\omega t+\cos(\omega t-\pi)=\cos\omega t-\cos\omega t=0.\]
+
+With a shift of 3 instead of $\pi$ a little sound is left: $\cos\omega t+\cos(\omega t-3)$ is again a wave of the same frequency, with the amplitude 0.14. To see this you need one new tool, a formula for the cosine of a difference. All other formulas of the chapter follow from it.
+
+Such a formula is called an \term{identity}: an equation that is true for every value for which both sides have a meaning. An equation like $\cos x=\frac12$ asks for the values that make it true, and to solve it we need inverse functions. At the end the cosine turns the Pythagorean theorem into a law for every triangle, and with it you can measure distances to places you can't reach.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\foreach\s/\x/\l in{0.7854/0/{delay $\frac18$ period},2.0944/51/{delay $\frac13$ period},3.1416/102/{delay $\frac12$ period}}{\begin{axis}[xshift=\x mm,width=56mm,height=38mm,axis lines=middle,xtick=\empty,ytick=\empty,xmin=0,xmax=13.4,ymin=-2.2,ymax=2.3,axis line style={-latex},trig format plots=rad,samples=100,title={\small\l},title style={yshift=-2mm}]
+\addplot[other,domain=0:12.9]{cos(x)};\addplot[helper,semithick,domain=0:12.9]{cos(x-\s)};\addplot[main,very thick,domain=0:12.9]{cos(x)+cos(x-\s)};\end{axis}}
+\end{tikzpicture}
+\caption{The engine (thin), the loudspeaker (dashed) and their sum (thick). More sound can mean more noise or none.}\label{fig:m16cancel}
+\end{figure}
+
+\section{The addition formulas}\index{addition formulas}
+
+\keyidea{Turning the unit circle doesn't change any distance. From this one fact you get the cosine and the sine of every sum and difference.}
+
+$\cos(a-b)$ isn't $\cos a-\cos b$: for $a=b$ the first is 1 and the second 0. The correct formula uses all four coordinates.
+
+\begin{theorem}{Addition formulas}\label{thm:m16add}
+For all real $a$ and $b$,
+\begin{align*}
+\cos(a-b)&=\cos a\cos b+\sin a\sin b,&\cos(a+b)&=\cos a\cos b-\sin a\sin b,\\
+\sin(a+b)&=\sin a\cos b+\cos a\sin b,&\sin(a-b)&=\sin a\cos b-\cos a\sin b.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Let $A=(\cos a,\sin a)$ and $B=(\cos b,\sin b)$. Multiply out the square of their distance and use $\cos^2+\sin^2=1$ twice:
+\[|AB|^2=(\cos a-\cos b)^2+(\sin a-\sin b)^2=2-2(\cos a\cos b+\sin a\sin b).\]
+Now turn the circle by $-b$. $B$ goes to $(1,0)$, and $A$ goes to the point at the angle $a-b$. Their distance is the same as before, and it is
+\[\bigl(\cos(a-b)-1\bigr)^2+\sin^2(a-b)=2-2\cos(a-b).\]
+Compare. This is the first formula, and nothing in the proof limits $a$ and $b$.
+
+For the second, put $-b$ for $b$. Next, $a=\frac\pi2$ in the first formula gives $\cos(\frac\pi2-b)=\sin b$, and then also $\sin(\frac\pi2-b)=\cos b$. So
+\[\sin(a+b)=\cos\bigl((\tfrac\pi2-a)-b\bigr)=\cos(\tfrac\pi2-a)\cos b+\sin(\tfrac\pi2-a)\sin b=\sin a\cos b+\cos a\sin b.\]
+Put $-b$ for $b$ once more for the last one.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[fig,scale=1.15]
+\begin{scope}\draw[helper](0,0)circle(1);\draw[-latex](-1.2,0)--(1.45,0);\draw[-latex](0,-1.15)--(0,1.3);\coordinate(O)at(0,0);\coordinate(E)at(1,0);\coordinate(A)at(150:1);\coordinate(B)at(35:1);
+\draw[other](O)--(A)(O)--(B);\draw[main,very thick](A)--(B);\node[anchor=west,font=\scriptsize]at(80:0.42){};\pic[draw=mbblue,angle radius=3.6mm]{angle=B--O--A};
+\node[dot]at(A){};\node[dot]at(B){};\node[anchor=south east]at(A){$A$};\node[anchor=south west]at(B){$B$};\end{scope}
+\draw[-latex,mbblue,thick](1.75,0.35)--node[anchor=south,black]{turn by $-b$}(2.75,0.35);
+\begin{scope}[xshift=4.5cm]\draw[helper](0,0)circle(1);\draw[-latex](-1.2,0)--(1.45,0);\draw[-latex](0,-1.15)--(0,1.3);\coordinate(O)at(0,0);\coordinate(A)at(115:1);\coordinate(B)at(0:1);
+\draw[other](O)--(A);\draw[main,very thick](A)--(B);\pic[draw=mbblue,angle radius=3.6mm]{angle=B--O--A};\node[dot]at(A){};\node[dot]at(B){};\node[anchor=south east]at(A){$A$};\node[anchor=north west]at(B){$(1,0)$};\end{scope}
+\end{tikzpicture}
+\caption{The same chord $AB$, calculated in two positions. The marked angle is $a-b$.}\label{fig:m16chord}
+\end{figure}
+
+New exact values come out as well, for example $\sin15\dg=\sin(45\dg-30\dg)=\frac{\sqrt6-\sqrt2}4$. Divide the formula for $\sin(a+b)$ by the one for $\cos(a+b)$, and then top and bottom by $\cos a\cos b$. Wherever the three tangents exist,
+\[\tan(a+b)=\frac{\tan a+\tan b}{1-\tan a\tan b}.\]
+
+The formulas also turn any point of the plane. A point at the distance $r$ in the direction $b$ is $(x,y)=(r\cos b,r\sin b)$. Turn it about the origin by $a$, and its new coordinates are $r\cos(a+b)$ and $r\sin(a+b)$, which means
+\begin{equation}\label{eq:m16turn}
+(x,y)\ \longrightarrow\ (x\cos a-y\sin a,\ x\sin a+y\cos a).
+\end{equation}
+
+\projectstep{Turn a building about its vertical axis: use (\ref{eq:m16turn}) for $x$ and $y$ of every corner and leave $z$ alone. After 36 turns of $10\dg$ every corner must be back.}
+
+\quickq{Simplify $\sin(x+\pi)$ and $\cos(x+\frac{3\pi}2)$.}
+
+\section{Double angles and products}
+
+\keyidea{Put $a=b$, and you get $\sin2a$ and $\cos2a$. Read backward, the same formulas turn squares and products into plain sums.}
+
+\begin{property}{Double angles, squares and products}\label{prop:m16prod}
+For all real $a$ and $b$,
+\begin{gather*}
+\sin2a=2\sin a\cos a,\qquad\cos2a=\cos^2a-\sin^2a=2\cos^2a-1=1-2\sin^2a,\\
+\cos^2a=\tfrac12(1+\cos2a),\qquad\sin^2a=\tfrac12(1-\cos2a),\\
+\cos a\cos b=\tfrac12\bigl(\cos(a-b)+\cos(a+b)\bigr),\qquad\sin a\sin b=\tfrac12\bigl(\cos(a-b)-\cos(a+b)\bigr),\\
+\sin a\cos b=\tfrac12\bigl(\sin(a+b)+\sin(a-b)\bigr).
+\end{gather*}
+\end{property}
+
+The second line is the first one solved for the squares. With $\frac a2$ in place of $a$ it gives half angles: $\cos\frac a2=\pm\sqrt{\frac{1+\cos a}2}$, with the sign that belongs to the quadrant of $\frac a2$. For the third line, add the formulas for $\cos(a-b)$ and $\cos(a+b)$, and the sine terms cancel. Subtract them, and the cosine terms cancel. The last line comes from the two sine formulas in the same way.
+
+\begin{example}{The power of a wall socket}
+The voltage is $V=325\sin\omega t$ volts with $\omega=2\pi\cdot50$ per second. A heater of $R=50$ ohms takes the power $\frac{V^2}R$. What is its mean, and how fast does it vary?
+
+\solution
+$\frac{V^2}R=2112.5\sin^2\omega t=1056.25-1056.25\cos2\omega t$ watts. The mean is about 1056~W, half of the largest value, and the power swings 100 times per second, not 50. A steady voltage with the same heating effect is $\frac{325}{\sqrt2}\approx230$~V, and that is the number printed on the device.
+\end{example}
+
+\quickq{$\cos x=\frac14$. Find $\cos2x$.}
+
+\section{Two waves become one}
+
+\keyidea{A cosine and a sine of the same frequency add up to a single wave of this frequency. Their amplitudes are the legs of a right triangle, and the new amplitude is its hypotenuse.}
+
+\begin{theorem}{One wave from two}\label{thm:m16one}
+Let $a$ and $b$ be real, not both 0. Let $R=\sqrt{a^2+b^2}$, and let $\varphi$ be the angle at which the point $(a,b)$ is seen from the origin. Then for all $x$
+\[a\cos x+b\sin x=R\cos(x-\varphi).\]
+\end{theorem}
+\begin{proof}
+The point $(a,b)$ has the distance $R$ from the origin, so $a=R\cos\varphi$ and $b=R\sin\varphi$. Therefore the left side is $R(\cos x\cos\varphi+\sin x\sin\varphi)=R\cos(x-\varphi)$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{scope}[xshift=-42mm,yshift=3mm,scale=0.62,font=\small]\draw[-latex](-0.5,0)--(4.2,0)node[anchor=west]{$a$};\draw[-latex](0,-0.5)--(0,4.7)node[anchor=south]{$b$};\coordinate(O)at(0,0);\coordinate(E)at(1,0);\coordinate(P)at(3,4);\draw[main](O)--(P);\node[anchor=west,fill=white,inner sep=1pt]at(1.75,2.0){$5$};\draw[helper](3,0)--(P);\pic[draw=mbblue,angle radius=6mm]{angle=E--O--P};\node at(26:1.45){$\varphi$};\node[dot]at(P){};\node[anchor=south]at(P){$(3,4)$};\end{scope}
+\begin{axis}[mbaxis,width=98mm,height=52mm,xmin=-0.3,xmax=7,ymin=-5.8,ymax=6,xtick={0.9273,3.1416,6.2832},xticklabels={$\varphi$,$\pi$,$2\pi$},ytick={-5,5},trig format plots=rad,samples=140,ylabel={}]
+\addplot[helper,semithick,domain=-0.2:6.7]{3*cos(x)};\addplot[other,domain=-0.2:6.7]{4*sin(x)};\addplot[main,very thick,domain=-0.2:6.7]{3*cos(x)+4*sin(x)};\node[dot]at(axis cs:0.9273,5){};
+\end{axis}
+\end{tikzpicture}
+\caption{$3\cos x$ (dashed) and $4\sin x$ (thin) add up to $5\cos(x-\varphi)$ with $\varphi\approx0.927$.}\label{fig:m16one}
+\end{figure}
+
+Waves with other shifts split into a cosine and a sine first, so waves of the same frequency always add up to one wave of this frequency, or to 0. For two equal waves it is easier. Since $\cos u+\cos v=2\cos\frac{u-v}2\cos\frac{u+v}2$ (Property~\ref{prop:m16prod} from right to left), a delay of $\tau$ gives
+\begin{equation}\label{eq:m16delay}
+\cos\omega t+\cos\omega(t-\tau)=2\cos\frac{\omega\tau}2\cdot\cos\Bigl(\omega t-\frac{\omega\tau}2\Bigr).
+\end{equation}
+The amplitude is $2\left|\cos\frac{\omega\tau}2\right|$, and it is 0 exactly for $\omega\tau=\pi,3\pi,\ldots$
+
+\begin{example}{How exact must the headphones be?}\label{ex:m16error}
+The second wave should cancel the first, but it is 0.1~ms late. What is left at 200~Hz and at 2000~Hz?
+
+\solution
+\step{The error as an angle} $0.1$~ms of a period of 5~ms is $\delta=2\pi\cdot0.02\approx0.126$. With $\omega\tau=\pi+\delta$ the amplitude is $2\left|\cos\left(\frac\pi2+\frac\delta2\right)\right|=2\sin\frac\delta2\approx0.126$. So 13\% of the amplitude is left. The intensity grows with the square of the amplitude, so the level changes by $10\log_{10}0.126^2\approx-18$~dB (Chapter~4).
+
+\step{Ten times the frequency} Now $\delta=2\pi\cdot0.2$ and $2\sin\frac\delta2\approx1.18$. The tone is \emph{louder} than without headphones. This is why adding sound works against the hum of an engine, but high tones are kept out by the cushion around your ear.
+\end{example}
+
+Two tones of \emph{different} frequencies $f_1$ and $f_2$ drift in and out of step. The same formula gives
+\[\cos2\pi f_1t+\cos2\pi f_2t=2\cos\bigl(2\pi\tfrac{f_1-f_2}2t\bigr)\cos\bigl(2\pi\tfrac{f_1+f_2}2t\bigr).\]
+If they are close, you hear one tone in the middle, and the slow first factor makes it swell and fade. These are \term{beats}. The slow factor is at full size twice in its period, at the values 1 and $-1$, so there are $|f_1-f_2|$ beats per second.
+
+\quickq{Find the largest value of $\sin x+\cos x$, and an $x$ where it occurs.}
+
+\section{Inverse trigonometric functions}
+
+\keyidea{Sine, cosine and tangent take each value infinitely often. To undo them we choose one piece of each on which every value occurs once.}
+
+\begin{definition}{Arcsine, arccosine, arctangent}\label{def:m16arc}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+$y=\arcsin x$ means $\sin y=x$ and $-\frac\pi2\le y\le\frac\pi2$,&for $-1\le x\le1$;\\
+$y=\arccos x$ means $\cos y=x$ and $0\le y\le\pi$,&for $-1\le x\le1$;\\
+$y=\arctan x$ means $\tan y=x$ and $-\frac\pi2<y<\frac\pi2$,&for every real $x$.
+\end{tabular}
+\end{center}
+\end{definition}
+
+\index{arcsine}\index{arccosine}\index{arctangent}
+On its piece, each function runs only up or only down, so by Chapter~2 it has an inverse. Calculators write $\sin^{-1}$, and that isn't $\frac1{\sin}$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=43mm,height=46mm,xmin=-1.5,xmax=1.6,ymin=-2,ymax=3.7,xtick={-1,1},ytick={-1.5708,1.5708},yticklabels={$-\frac\pi2$,$\frac\pi2$},ylabel={},title style={yshift=-1mm},title={\small $\arcsin x$},trig format plots=rad]\addplot[main,very thick,domain=-1.5708:1.5708]({sin(x)},{x});\end{axis}
+\begin{axis}[mbaxis,xshift=41mm,width=43mm,height=46mm,xmin=-1.5,xmax=1.6,ymin=-2,ymax=3.7,xtick={-1,1},ytick={3.1416},yticklabels={$\pi$},ylabel={},title style={yshift=-1mm},title={\small $\arccos x$},trig format plots=rad]\addplot[main,very thick,domain=0:3.1416]({cos(x)},{x});\node[anchor=south west,font=\scriptsize,inner sep=2pt]at(axis cs:0,1.5708){$\frac\pi2$};\end{axis}
+\begin{axis}[mbaxis,xshift=82mm,width=72mm,height=46mm,xmin=-6,xmax=6.4,ymin=-2,ymax=3.7,xtick={-5,5},ytick=\empty,ylabel={},title style={yshift=-1mm},title={\small $\arctan x$},trig format plots=rad]\addplot[main,very thick,domain=-1.408:1.408]({tan(x)},{x});\addplot[helper,domain=-6:6]{1.5708};\addplot[helper,domain=-6:6]{-1.5708};\node[anchor=south east,font=\scriptsize,inner sep=2pt]at(axis cs:0,1.5708){$\frac\pi2$};\node[anchor=north east,font=\scriptsize,inner sep=1pt]at(axis cs:0,-1.2){};\end{axis}
+\end{tikzpicture}
+\caption{The three inverse functions. The arctangent never reaches $\pm\frac\pi2$.}\label{fig:m16arc}
+\end{figure}
+
+Always $\sin(\arcsin x)=x$. The other order works only on the chosen piece: $\arcsin(\sin\frac{5\pi}6)=\arcsin\frac12=\frac\pi6$.
+
+The choice causes trouble when you want the direction of a point $(x,y)$, because $(-x,-y)$ has the same tangent. Say a drone is 300~m west and 400~m north of you, at $(-300,400)$ if $x$ points east. A calculator says $\arctan\frac{400}{-300}\approx-53.1\dg$, which is southeast, exactly the wrong way. Therefore programs have a function that takes both coordinates, $y$ first: \term[atan2]{$\operatorname{atan2}(y,x)$} is the angle of the point $(x,y)\ne(0,0)$, in $(-\pi,\pi]$. For $x>0$ it equals $\arctan\frac yx$. For $x<0$ add $\pi$ if $y\ge0$, and subtract $\pi$ if $y<0$. For $x=0$ it is $\pm\frac\pi2$, with the sign of $y$. Here $\operatorname{atan2}(400,-300)\approx126.9\dg$. The angle in Theorem~\ref{thm:m16one} is $\varphi=\operatorname{atan2}(b,a)$.
+
+\quickq{Find $\arccos(\cos5)$ exactly. (5 radians is a little less than a full turn.)}
+
+\section{Trigonometric equations}
+
+\keyidea{Find the solutions in one turn, usually two, and then add all full turns.}
+
+On the unit circle, the two points with the first coordinate $c$ are mirror images in the horizontal axis. The two with the second coordinate $c$ are mirror images in the vertical one.
+
+\begin{method}{The three basic equations}\label{met:m16eq}
+Here $k$ runs through all whole numbers, and $-1\le c\le1$ in the first two lines.
+\[\begin{array}{ll}
+\cos x=c:&x=\pm\arccos c+2\pi k\\
+\sin x=c:&x=\arcsin c+2\pi k\quad\text{or}\quad x=\pi-\arcsin c+2\pi k\\
+\tan x=c:&x=\arctan c+\pi k
+\end{array}\]
+\end{method}
+
+Bring everything else to this form. If different angles occur, such as $2x$ and $x$, use identities until only one is left, and then factor. If you see $a\cos x+b\sin x=c$, write the left side as one wave.
+
+Take $\sin2x=\cos x$ on $[0,2\pi)$. It becomes $2\sin x\cos x-\cos x=0$, or $\cos x\,(2\sin x-1)=0$. Either $\cos x=0$, which gives $\frac\pi2$ and $\frac{3\pi}2$, or $\sin x=\frac12$, which gives $\frac\pi6$ and $\frac{5\pi}6$. If you divide by $\cos x$ at the start, you lose the first two.
+
+\begin{example}{The steepest ramp}
+On a slope with the angle $\theta$, a robot of weight $W$ needs the force $W\sin\theta$ against gravity and $0.1\,W\cos\theta$ against rolling friction. Its motors can push with $0.5\,W$. How steep may the ramp be?
+
+\solution
+\step{One wave} At the limit $0.1\cos\theta+\sin\theta=0.5$. Here $R=\sqrt{1.01}\approx1.0050$ and $\varphi=\operatorname{atan2}(1,0.1)\approx84.29\dg$, so $\cos(\theta-\varphi)=\frac{0.5}{1.0050}\approx0.4975$.
+
+\step{Two solutions} $\theta-\varphi\approx\pm60.16\dg$, which gives $24.1\dg$ and $144.5\dg$. Only the first is a ramp. Below $24.1\dg$ the robot climbs.
+\end{example}
+
+\begin{mistake}
+In $\cos3x=\frac12$ add the full turns to $3x$ \emph{before} you divide by 3: $3x=\pm\frac\pi3+2\pi k$, so $x=\pm\frac\pi9+\frac{2\pi}3k$. That makes six solutions in $[0,2\pi)$. If you add $2\pi k$ at the end, you find only two of them.
+\end{mistake}
+
+\quickq{Find all solutions of $\tan2x=1$.}
+
+\section{The laws of sines and cosines}
+
+\keyidea{Three suitable measurements fix a triangle, and two laws give the rest.}
+
+\begin{theorem}{Laws of cosines and sines}\label{thm:m16laws}
+In every triangle with the sides $a,b,c$ opposite the angles $A,B,C$,
+\[c^2=a^2+b^2-2ab\cos C,\qquad\frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C},\qquad\text{area}=\tfrac12ab\sin C.\]
+\end{theorem}
+\begin{proof}
+Put the corner $C$ at the origin and $B$ at $(a,0)$. Then $A$ is $(b\cos C,b\sin C)$, whether the angle $C$ is acute or obtuse, and the squared distance from $A$ to $B$ is
+\[c^2=(b\cos C-a)^2+b^2\sin^2C=a^2+b^2-2ab\cos C.\]
+The height of $A$ over the side $a$ is $b\sin C$, which gives the area $\frac12ab\sin C$. The two other sides give the same area: $\frac12ab\sin C=\frac12bc\sin A=\frac12ca\sin B$. Divide by $\frac12abc$ and turn the fractions over.
+\end{proof}
+\index{law of cosines}\index{law of sines}
+
+For $C=\frac\pi2$ the first law is the Pythagorean theorem. Use it if you know three sides, or two sides and the angle between them. If you know two angles, find the third from $A+B+C=\pi$ and use the law of sines. In \term{triangulation} you measure one length, and all the rest are angles.
+
+\begin{example}{A target across the bay}\label{ex:m16target}
+Two stations $A$ and $B$ stand 500~m apart. They see a target $C$ at angles of $62\dg$ and $71\dg$ to the baseline. How far is it from each, and from the baseline?
+
+\solution
+$C=180\dg-62\dg-71\dg=47\dg$. The law of sines gives $|AC|=\frac{500\sin71\dg}{\sin47\dg}\approx646.4$~m and $|BC|=\frac{500\sin62\dg}{\sin47\dg}\approx603.6$~m. The distance from the baseline is $646.4\cdot\sin62\dg\approx570.8$~m.
+\end{example}
+
+\begin{minipage}[t]{0.55\linewidth}\setlength{\parskip}{0.6em}
+Two sides and an angle that is \emph{not} between them can fit two triangles. Say $A=35\dg$, $b=10$ and $a=7$. The side $a$ hangs at the corner $C$ and swings. The base line is $b\sin A\approx5.74$ away, so $a$ reaches it in two places. The law of sines says $\sin B=\frac{5.74}7\approx0.8194$, and so $B\approx55.0\dg$ or $B\approx125.0\dg$. If $a<5.74$ there is no triangle. If $a=5.74$ or $a\ge b$ there is one. For an angle, the law of cosines leaves no such doubt: the arccosine tells acute from obtuse.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\centering\vspace{0pt}
+\begin{tikzpicture}[fig,scale=0.40]
+\coordinate(A)at(0,0);\coordinate(C)at(8.1915,5.7358);\coordinate(B1)at(12.2042,0);\coordinate(B2)at(4.1788,0);
+\draw[shape fill](A)--(B2)--(C)--cycle;\draw[thick](A)--(13.6,0);\draw[main](C)--(B1);\draw[helper](C)++(228:7)arc(232:308:7);\draw[helper](C)--(8.1915,0);
+\coordinate(X)at(1,0);\pic[draw=mbblue,angle radius=13.5mm]{angle=X--A--C};\node[font=\scriptsize]at(17:2.45){$35\dg$};
+\node[anchor=south]at(C){$C$};\node[anchor=east]at(A){$A$};\node[anchor=north,yshift=-1mm]at(B1){$B$};\node[anchor=north,yshift=-1mm]at(B2){$B'$};\node[anchor=south east]at(4.0,2.9){10};\node[anchor=west]at(10.4,3.0){7};\node[anchor=west]at(6.05,2.6){7};\node[anchor=west,font=\scriptsize]at(8.2,1.0){5.74};
+\end{tikzpicture}
+\captionsetup{width=\linewidth}\captionof{figure}{The side 7 reaches the base line at $B$ and $B'$.}\label{fig:m16amb}
+\end{minipage}
+
+\quickq{A triangle has the sides 5, 7 and 8. Find the angle opposite 7.}
+
+\lab{Test identities, then hear silence}{function files, \cmd{rand}, \cmd{if}, \cmd{sound}, \cmd{pause}}
+
+One number is enough to disprove an identity, and a computer can try a thousand at once. We need this often, so we write a \emph{function file}. Save these lines as \cmd{check.m}. The first line names the result, the function and its inputs, and the file must have the same name as the function. From then on \cmd{check} is a command like \cmd{sqrt}, as long as the file is in your current folder. \cmd{rand(1, 1000)} makes a row of 1000 random numbers between 0 and 1.
+
+\labcode{labs/check.m}
+
+This script tests eight pairs of formulas; \cmd{asin} is the arcsine. The lines after \cmd{if} run only when its condition is true. We ask for less than $10^{-12}$, not for 0, because the computer rounds.
+
+\labcode{labs/ch06_identities.m}
+\labout{labs/out/ch06_identities.txt}
+
+To pass isn't a proof, but it tells you which formulas deserve one. The second script delays a tone. \cmd{0:1/fs:1} is the row $0,\frac1{f_s},\frac2{f_s},\ldots,1$, the moments at which the sound is stored.
+
+\labcode{labs/ch06_tones.m}
+\labout{labs/out/ch06_tones.txt}
+
+At 2.5~ms only rounding errors are left. To listen, remove the first \cmd{\%} in the last line of the loop. \cmd{sound(s, fs)} plays the numbers in \cmd{s}, which must lie between $-1$ and 1, and \cmd{pause} waits. Small loudspeakers hardly play 200~Hz, so use headphones. Without sound, \cmd{plot} the first 1000 values of each \cmd{s}.
+
+\textbf{Now you.} (a)~Four formulas failed. Repair them and test them again. (b)~Test $\frac{\sin2x}{1+\cos2x}=\tan x$ on $[0,1.5]$ and then on $[0,3]$. Why is the difference so much larger the second time, although this \emph{is} an identity? (c)~Leave the delay at 2.5~ms and change the tone to 400~Hz. Predict the result first. (d)~Add tones of 200 and 203~Hz over three seconds. Count the beats, by ear or in a plot.
+
+\begin{keepbox}{Is it an identity?}
+\cmd{check(f, g, a, b)} returns the largest difference of two formulas on $[a,b]$. Write \cmd{f} and \cmd{g} with \cmd{.*}, \cmd{./} and \cmd{.\textasciicircum}, and stay away from points where a side has no meaning. Use it on every formula you derive, before you build on it.
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}L{38mm}L{112mm}@{}}
+\toprule
+Addition & $\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b$, $\ \sin(a\pm b)=\sin a\cos b\pm\cos a\sin b$\\
+Double angle & $\sin2a=2\sin a\cos a$; $\ \cos2a=2\cos^2a-1=1-2\sin^2a$\\
+One wave & $a\cos x+b\sin x=R\cos(x-\varphi)$, $R=\sqrt{a^2+b^2}$, $\varphi=\operatorname{atan2}(b,a)$\\
+Ranges & arcsin: $[-\frac\pi2,\frac\pi2]$; $\ $ arccos: $[0,\pi]$; $\ $ arctan: $(-\frac\pi2,\frac\pi2)$; $\ $ atan2: $(-\pi,\pi]$\\
+Triangle & $c^2=a^2+b^2-2ab\cos C$; $\ \frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C}$; $\ $ area $\frac12ab\sin C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Find exactly: \begin{mbrow}\item $\cos\frac{7\pi}{12}$\item $\tan\frac\pi{12}$\item $\sin\frac\pi8$\end{mbrow}
+\end{problem}
+\begin{problem}
+Write with a single sine or cosine: \begin{rowparts}\item $\sin20\dg\cos25\dg+\cos20\dg\sin25\dg$\item $\cos^2\frac\pi{12}-\sin^2\frac\pi{12}$\item $\sin x\cos x\cos2x$\item $\cos\left(x+\frac\pi3\right)+\cos\left(x-\frac\pi3\right)$\end{rowparts}
+\end{problem}
+\begin{problem}
+$\sin a=\frac35$ and $\frac\pi2<a<\pi$. Find $\cos a$, $\sin2a$, $\cos2a$ and $\tan\left(a+\frac\pi4\right)$.
+\end{problem}
+\begin{problem}
+Write as $R\cos(x-\varphi)$ with $-\pi<\varphi\le\pi$: \begin{mbrow}\item $\cos x-\sin x$\item $-8\cos x+15\sin x$\item $-2\sin x$\end{mbrow}
+\end{problem}
+\begin{problem}
+Evaluate without a computer: \begin{rowparts}\item $\arcsin(-\frac12)$\item $\arccos(-\frac{\sqrt3}2)$\item $\arctan(\tan\frac{3\pi}4)$\item $\cos(\arctan2)$\end{rowparts}
+\end{problem}
+\begin{problem}
+Find all real solutions: \begin{mbrow}\item $2\sin x=\sqrt3$\item $\cos^2x=\cos x$\item $\tan3x=-1$\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. \begin{mbrow}\item $\arcsin x=\frac1{\sin x}$ for $0<x\le1$.\item $\arcsin x+\arccos x=\frac\pi2$ for $-1\le x\le1$.\item Two waves of the amplitudes 3 and 4 and the same frequency can add up to a wave of the amplitude 6.\item If $c^2>a^2+b^2$, then the angle $C$ is obtuse.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+In a three-phase supply the wires carry $\cos x$, $\cos\left(x-\frac{2\pi}3\right)$ and $\cos\left(x+\frac{2\pi}3\right)$, times 325~V. \begin{mbrow}[itemjoin=\enspace]\item Show that the three add up to 0 at every moment.\item Find the amplitude of the voltage \emph{between} the first two wires, which is their difference.\end{mbrow}
+\end{problem}
+\begin{problem}
+Water leaves a hose at the speed $v$ and the angle $\theta$ and lands at the same height at the distance $\frac{2v^2\sin\theta\cos\theta}{9.8}$ meters (no air resistance). For $v=14$~m/s: what is the largest distance, and which two angles hit a flower bed 15~m away?
+\end{problem}
+\begin{problem}
+Two points $P$ and $Q$ lie across a river. From $A$ and $B$ on your side, 200~m apart, you measure $\angle BAP=95\dg$, $\angle BAQ=48\dg$, $\angle ABP=41\dg$ and $\angle ABQ=88\dg$. How far apart are $P$ and $Q$?
+\end{problem}
+\begin{problem}
+From a point on flat ground a mountain top appears $18\dg$ above the horizon. After you walk 1000~m straight toward it, it appears at $25\dg$. How high is the mountain above the ground? Give the answer first as a formula with three sines.
+\end{problem}
+\begin{problem}
+A robot arm has two links of 40~cm and 30~cm. Its shoulder is at the origin, and the hand must reach $(50,20)$. \begin{mbrow}[itemjoin=\enspace]\item Find the angle inside the arm at the elbow.\item Find the two possible directions of the upper link.\item Which points can the hand reach at all?\end{mbrow}
+\end{problem}
+\begin{problem}
+A tuning fork gives 440~Hz. Together with a guitar string you hear 3 beats per second. \begin{mbrow}[itemjoin=\enspace]\item Which frequencies can the string have?\item You tighten the string a little, which raises its tone, and the beats slow down. What was its frequency?\item How long is it from one silence to the next in the first case?\end{mbrow}
+\end{problem}
+\begin{problem}
+Solve on $[0,2\pi)$: \begin{mbrow}\item $\cos2x=\sin x$\item $\sin3x+\sin x=0$\item $5\cos x-12\sin x=6.5$\end{mbrow}
+\end{problem}
+\begin{problem}
+A police radar sends $\cos2\pi ft$ with $f=24$~GHz. The echo from a car that comes closer at the speed $v$ has the frequency $f+\frac{2vf}c$, where $c=3.0\cdot10^8$~m/s. The device multiplies the echo by the wave it sends. \begin{mbrow}[itemjoin=\enspace]\item Which two frequencies does the product contain?\item The lower one is measured as 3.2~kHz. How fast is the car?\item Why is it useful to multiply, instead of measuring the frequency of the echo directly?\end{mbrow}
+\end{problem}
+\begin{problem}
+A ship is 12~km from a lighthouse. Its captain sees the lighthouse and a buoy at an angle of $30\dg$ to each other. The buoy is known to lie 8~km from the lighthouse. How far is the ship from the buoy? Find all answers, and say what further observation would decide between them.
+\end{problem}
+\begin{problem}
+The tide in Harbor~A follows $1.6\cos x$ and in a bay behind it $0.9\cos(x-1.2)$, both in meters around the mean, where $x$ grows by $2\pi$ in 12.4~hours. The current in the channel between them depends on the \emph{difference}, harbor minus bay. Write the difference as one wave. How long before or after high water in the harbor is it largest?
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) \begin{mbrow}[itemjoin=\enspace]\item Take 1000 random $x$ in $[0,2\pi]$ and fit a polynomial of degree 3 in $s=\sin x$ to $\sin3x$ with \cmd{polyfit}. Which identity do you read off? Prove it.\item Do the same for $\sin5x$ with degree 5.\item Try $\sin2x$ with degree 5. Why can't any polynomial in $\sin x$ work? (Compare $x$ and $\pi-x$.)\end{mbrow}
+\end{problem}
+\begin{problem}
+Two students solve $\sin x+\cos x=1$ on $[0,2\pi)$. Mira squares and gets $1+\sin2x=1$, so $x=0,\frac\pi2,\pi,\frac{3\pi}2$. Jon writes $\sin x=1-\cos x$, turns this into $2\sin\frac x2\cos\frac x2=2\sin^2\frac x2$ and then $\tan\frac x2=1$, so $x=\frac\pi2$. Explain what each of them did wrong, and solve the equation in a third way that has neither danger.
+\end{problem}
+\begin{problem}
+Noise with the amplitude 1 is met by an opposite wave with the amplitude $B$ and the phase error $\delta$, so $\cos x-B\cos(x-\delta)$ is left. \begin{mbrow}[itemjoin=\enspace]\item Show that the amplitude of the rest is $\sqrt{1+B^2-2B\cos\delta}$, and draw a triangle in which this is a side.\item Which is worse, an amplitude that is 10\% too small or a phase that is $10\dg$ off?\item With $B=1$ and a fixed time error of 0.1~ms, up to which frequency does the second wave help at all? Explain with your triangle.\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+\begin{parts}\item Show that $\cos(n+1)t=2\cos t\cos nt-\cos(n-1)t$.\item Deduce that for $n=1,2,3,\ldots$ there is a polynomial $T_n$ of degree $n$ with $\cos nt=T_n(\cos t)$ for all $t$, and find its leading coefficient. Write down $T_2$, $T_3$ and $T_4$.\item Find all $n$ roots of $T_n$, and explain why there are no others.\end{parts}
+\end{starproblem}
+\begin{starproblem}
+$n$ antennas in a row send the same wave, each one delayed by the phase $\delta$ against its neighbor. Far away you receive $S=\sum_{k=0}^{n-1}\cos(x-k\delta)$. \begin{parts}\item Multiply $S$ by $2\sin\frac\delta2$ and use Property~\ref{prop:m16prod} so that almost all terms cancel. Show that for $\sin\frac\delta2\ne0$ the amplitude of $S$ is $\left|\dfrac{\sin\frac{n\delta}2}{\sin\frac\delta2}\right|$.\item What is the amplitude for $\delta=0$? For which $\delta$ between 0 and $2\pi$ do 8 antennas send nothing in your direction?\end{parts}
+\end{starproblem}
+\begin{starproblem}
+A triangle has the sides $a,b,c$ and the area $F$. Let $s=\frac{a+b+c}2$. \begin{parts}\item Start from $16F^2=4a^2b^2-(2ab\cos C)^2$ and show that $F=\sqrt{s(s-a)(s-b)(s-c)}$.\item Use the inequality of the means for three numbers (Chapter~1, Problem~21) to show that among all triangles with the same perimeter the equilateral one has the largest area.\end{parts}
+\end{starproblem}
+\begin{starproblem}
+For which real $c$ does the equation $\sin x+\cos x+\sin x\cos x=c$ have a solution? (Put $u=\sin x+\cos x$. Which values can $u$ take?) Solve it completely for $c=1$.
+\end{starproblem}
+\begin{starproblem}
+\begin{parts}\item Let $x,y>0$ and $xy<1$. Prove that $\arctan x+\arctan y=\arctan\dfrac{x+y}{1-xy}$. What must be changed for $xy>1$?\item Find $\arctan1+\arctan2+\arctan3$ exactly.\item Show that $\arctan\dfrac1{k^2+k+1}=\arctan(k+1)-\arctan k$ for $k\ge0$. Find a formula for the sum of these numbers from $k=0$ to $n$, and the value it approaches as $n$ grows.\end{parts}
+\end{starproblem}
+\countproblems

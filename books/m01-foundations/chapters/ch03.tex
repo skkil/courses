@@ -1,0 +1,367 @@
+\chapter{Polynomials and Rational Functions}
+
+\begin{opening}
+A vault opens with the number $p(0)$ for a secret parabola $p$. Each guard knows one point on it. How many guards must meet?
+\end{opening}
+
+\bigpicture
+
+Three. A parabola $p(x)=ax^2+bx+c$ has three unknown numbers, and each point gives one equation. Guard~1 knows $p(1)=6$, guard~2 knows $p(2)=11$, guard~3 knows $p(3)=18$. Only $p(x)=x^2+2x+3$ fits all three, and the vault opens with $p(0)=3$.
+
+Two guards learn nothing at all. Whatever number they guess for $p(0)$, some curve $y=ax^2+bx+c$ goes through it and through their two points, as in the figure. (For the guess 1 it is a line, so we allow $a=0$ too.) Adi Shamir proposed this way of sharing a secret in 1979. The practical version calculates with remainders, which Volume~M2, Chapter~6 explains, but the idea is the one in the picture.
+
+Why is there exactly one such curve through three points, and what is the rule for higher degrees? The answer rests on one fact: \emph{a polynomial of degree $n$ has at most $n$ roots}. We get it by dividing polynomials with remainder, as you divide whole numbers. Quotients of polynomials come next. They describe lenses, costs and circuits, and you can draw them, estimate them and split them into simple parts.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,width=92mm,height=50mm,xmin=0,xmax=3.6,ymin=0,ymax=25,xtick={1,2,3},ytick={3,6,8,11,18},ylabel={$p(x)$}]
+\addplot[helper,domain=0:3.3]{-0.5*x^2+6.5*x};\addplot[helper,domain=0:3.05]{3.5*x^2-5.5*x+8};\addplot[main,very thick,domain=0:3.45]{x^2+2*x+3};
+\addplot[only marks,mark=*,mbblue]coordinates{(1,6)(2,11)(3,18)};\addplot[only marks,mark=o,black]coordinates{(0,3)(0,8)(0,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{The points of guards 1 and 2 allow every secret: here 0, 3 and 8. The point of guard 3 leaves only one curve.}\label{fig:m13vault}
+\end{figure}
+
+\section{Division with remainder}\index{division with remainder}
+
+\keyidea{Polynomials divide like whole numbers. The remainder has a smaller degree than the divisor, and there is only one result.}
+
+A \term{polynomial} of \term[degree of a polynomial]{degree} $n$ is a function $p(x)=a_nx^n+\cdots+a_1x+a_0$ with $a_n\ne0$. We write $\deg p=n$. The number $a_n$ is the leading coefficient. The zero polynomial has no degree. When you multiply two polynomials, their leading terms multiply, so the degrees add.
+
+\begin{theorem}{Division with remainder}\label{thm:m13div}
+Let $p$ and $d$ be polynomials and $d$ not zero. There are polynomials $q$ and $r$ with
+\[p(x)=d(x)\,q(x)+r(x),\qquad r=0\ \text{ or }\ \deg r<\deg d,\]
+and only one pair $q,r$ like that.
+\end{theorem}
+\begin{proof}
+If $\deg p\ge\deg d$, subtract the multiple of $d$ that has the same leading term as $p$. The degree falls. Repeat with what is left until its degree is below that of $d$. This is $r$, and the multiples add up to $dq$. Now suppose $dq+r=dq'+r'$. Then $d(q-q')=r'-r$. If $q\ne q'$, the left side has at least the degree of $d$, and the right side has less. So $q=q'$ and $r=r'$.
+\end{proof}
+
+Divide $x^3-3x^2+x-3$ by $x^2-4x+3$. Subtract $x(x^2-4x+3)$, and $x^2-2x-3$ is left. Subtract $1\cdot(x^2-4x+3)$, and $2x-6$ is left. So
+\[x^3-3x^2+x-3=(x^2-4x+3)(x+1)+(2x-6).\]
+
+\quickq{Divide $x^3+2x-5$ by $x^2+1$.}
+
+\section{Roots and multiplicity}
+
+\keyidea{Every root $a$ splits off a factor $x-a$. So a polynomial of degree $n$ has at most $n$ roots.}
+
+Divide $p$ by $x-a$, and the remainder is a constant. You can say which one without dividing.
+
+\begin{theorem}{Remainders, factors and the number of roots}\label{thm:m13roots}
+\begin{parts}
+\item The remainder of $p(x)$ after division by $x-a$ is $p(a)$.
+\item $x-a$ is a factor of $p$ exactly if $p(a)=0$.
+\item A polynomial of degree $n\ge0$ has at most $n$ different roots.
+\item If two polynomials of degree at most $n$ agree at $n+1$ different numbers, they are the same, coefficient by coefficient.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) The remainder is a constant $r$, so $p(x)=(x-a)q(x)+r$. Put in $x=a$. (b) is the case $r=0$. (c) If $a$ is a root, $p(x)=(x-a)q(x)$, and every other root of $p$ is a root of $q$, whose degree is $n-1$. Each root uses up one degree. After at most $n$ of them only a constant that isn't 0 is left, and it has no roots. (d) The difference has at least $n+1$ roots. By (c) it can't have a degree, so it is zero.
+\end{proof}
+
+For the divisor $x-a$ there is a short scheme. To divide $2x^3-7x^2+5$ by $x-3$, write down all coefficients, the 0 of the missing term too. Bring the first one down. Then again and again multiply by 3 and add to the next coefficient:
+\[\begin{array}{r|rrrr}
+3\;&\;2&-7&0&5\\
+&&6&-3&-9\\\hline
+&\;2&-1&-3&\mathbf{-4}
+\end{array}\qquad
+2x^3-7x^2+5=(x-3)(2x^2-x-3)-4.\]
+By (a) the last number is $p(3)$. So the scheme is also a fast way to calculate a value.
+
+Where do you look for a first root? If the coefficients are whole numbers and a fraction $\frac st$ in lowest terms is a root, then $s$ divides $a_0$ and $t$ divides $a_n$. To see it for $t$, multiply $p\left(\frac st\right)=0$ by $t^n$. All terms except $a_ns^n$ contain the factor $t$, so $t$ divides $a_ns^n$ too, and it has no factor in common with $s$.
+
+\begin{example}{Two boxes with the same volume}\label{ex:m13box}
+You cut squares of side $x$ from the corners of a sheet of 30~cm by 24~cm and fold up the sides. For which $x$ does the box hold 1296~cm$^3$?
+
+\solution
+$x(30-2x)(24-2x)=1296$ becomes $x^3-27x^2+180x-324=0$ after division by 4. Whole roots must divide 324. 1 and 2 fail, but $27-243+540-324=0$. Split off 3:
+\[(x-3)(x^2-24x+108)=(x-3)(x-6)(x-18)=0.\]
+Squares of 3~cm give a flat box and squares of 6~cm a high one. The root 18 is impossible on this sheet.
+\end{example}
+
+The root $a$ has the \term[multiplicity of a root]{multiplicity} $k$ if $p(x)=(x-a)^kq(x)$ with $q(a)\ne0$. Close to $a$ the factor $q(x)$ is nearly the constant $q(a)$, so the graph looks like $q(a)(x-a)^k$. For odd $k$ the sign changes and the graph crosses the axis. For even $k$ it touches the axis and turns back.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\foreach\k/\s in{1/0,2/50,3/100}{
+\begin{axis}[mbaxis,xshift=\s mm,width=46mm,height=34mm,xmin=-1.4,xmax=1.6,ymin=-1.3,ymax=1.5,xtick=\empty,ytick=\empty,grid=none,axis y line=none,title={$k=\k$},title style={yshift=-2mm,font=\small}]
+\addplot[main,very thick,domain=-1.08:1.08]{x^\k};\addplot[only marks,mark=*,mbblue]coordinates{(0,0)};\node[anchor=north west,inner sep=3pt]at(axis cs:0,0){$a$};\end{axis}}
+\end{tikzpicture}
+\caption{A root $a$ of multiplicity 1, 2 and 3, for $q(a)>0$.}\label{fig:m13mult}
+\end{figure}
+
+There can be fewer roots than the degree: $x^2+1$ has none. But every real polynomial splits into linear factors and quadratic ones without real roots. Volume~M21, Chapter~3 proves it.
+
+\quickq{Find $k$ so that $x-2$ is a factor of $x^3+kx-10$.}
+
+\section{The polynomial through given points}\index{interpolation}
+
+\keyidea{Through $n+1$ points with different $x$ goes exactly one polynomial of degree at most $n$, and you can write it down at once.}
+
+Build one piece for each point. The piece $\frac{(x-2)(x-3)}{(1-2)(1-3)}$ is 1 at $x=1$ and 0 at $x=2$ and $x=3$. Multiply it by 6, and it takes care of the point $(1,6)$ without disturbing the other two.
+
+\begin{theorem}{Interpolation}\label{thm:m13lagrange}
+Let $x_0,x_1,\ldots,x_n$ be different numbers and $y_0,\ldots,y_n$ any numbers. Exactly one polynomial $p$ of degree at most $n$ satisfies $p(x_i)=y_i$ for all $i$. It is
+\[p(x)=y_0L_0(x)+y_1L_1(x)+\cdots+y_nL_n(x),\]
+where $L_i(x)$ is the product of the $n$ fractions $\dfrac{x-x_j}{x_i-x_j}$ for all $j\ne i$.
+\end{theorem}
+\begin{proof}
+$L_i$ is 1 at $x_i$ and 0 at every other $x_j$. So the sum has the value $y_i$ at $x_i$, and its degree is at most $n$. By Theorem~\ref{thm:m13roots}(d) there is no second one.
+\end{proof}
+
+This is the \term{Lagrange form} of the polynomial. You can use it without multiplying out.
+
+\begin{example}{Opening the vault}\label{ex:m13open}
+The guards know $(1,6)$, $(2,11)$ and $(3,18)$. Find $p(0)$. What do guards 1 and 2 know without guard 3?
+
+\solution
+\[p(0)=6\cdot\frac{(0-2)(0-3)}{(1-2)(1-3)}+11\cdot\frac{(0-1)(0-3)}{(2-1)(2-3)}+18\cdot\frac{(0-1)(0-2)}{(3-1)(3-2)}=18-33+18=3.\]
+Without guard 3, take any number $s$. By the theorem one polynomial of degree at most 2 goes through $(0,s)$, $(1,6)$ and $(2,11)$. So every secret fits the two shares equally well.
+\end{example}
+
+\begin{mistake}
+A polynomial through all the data isn't always a good description of the data. Take eleven points that lie on a line except for small errors. The polynomial of degree 10 hits them all, swings between them, and runs away just outside (Problem~18). For measured data use a simple curve that misses each point a little.
+\end{mistake}
+
+\quickq{Find the polynomial of degree at most 2 that is 0 at $x=0$ and at $x=4$, and 8 at $x=2$.}
+
+\section{Rational functions}
+
+\keyidea{A quotient of polynomials runs off to infinity where only the bottom is zero. Far out it behaves like the quotient of the leading terms.}
+
+A \term{rational function} is a quotient $f(x)=\frac{p(x)}{d(x)}$ of polynomials. It is defined where $d(x)\ne0$.
+
+\begin{property}{What the graph does}\label{prop:m13asym}
+\begin{parts}
+\item Cancel all common factors. If a zero $a$ of $d$ is then gone from the bottom, the graph has a \term[hole in a graph]{hole} at $x=a$. If it is still there, $|f(x)|$ grows beyond every bound as $x$ comes near $a$, and the line $x=a$ is a \term{vertical asymptote}.
+\item Divide: $f=q+\frac rd$. For large $|x|$ the fraction $\frac rd$ comes close to 0, and the graph comes close to that of $q$. If $q$ is a constant, this is a \term{horizontal asymptote}, and if $q$ has degree 1, a \term{slant asymptote}.
+\end{parts}
+\end{property}
+
+To see (b), divide top and bottom of $\frac{2x-6}{x^2-4x+3}$ by $x^2$. For large $|x|$ the top $\frac2x-\frac6{x^2}$ is close to 0 and the bottom is close to 1. This fraction comes from the division in Section~3.1. With $x^2-4x+3=(x-1)(x-3)$ and $2x-6=2(x-3)$,
+\[f(x)=\frac{x^3-3x^2+x-3}{x^2-4x+3}=x+1+\frac{2(x-3)}{(x-1)(x-3)}=x+1+\frac2{x-1}\qquad(x\ne3).\]
+The last form shows the slant asymptote $y=x+1$, the vertical one at 1, and a hole at $(3,5)$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{axis}[mbaxis,width=92mm,height=54mm,xmin=-4.3,xmax=6.3,ymin=-5.5,ymax=9,xtick={-4,-2,2,4,6},xticklabels={$-4$,,2,4,6},ytick={-4,-2,2,4,6,8}]
+\addplot[helper,domain=-4.2:6.2]{x+1};\draw[helper](axis cs:1,-5.5)--(axis cs:1,9);
+\addplot[main,very thick,domain=-4.2:0.655,samples=120]{x+1+2/(x-1)};\addplot[main,very thick,domain=1.3:6.1,samples=140]{x+1+2/(x-1)};
+\addplot[only marks,mark=*,mark options={fill=white,draw=mbblue,line width=0.8pt},mark size=2.2pt]coordinates{(3,5)};
+\node[anchor=north west,fill=white,inner sep=2pt]at(axis cs:4.6,4.6){$y=x+1$};\node[anchor=west,fill=white,inner sep=1.5pt]at(axis cs:1.12,-4.7){$x=1$};\node[anchor=south,inner sep=2pt]at(axis cs:3.05,5.6){$(3,5)$};
+\end{axis}
+\end{tikzpicture}
+\caption{The function $f$ with its two asymptotes and the hole at $x=3$.}\label{fig:m13asym}
+\end{figure}
+
+\begin{example}{A camera lens}\label{ex:m13lens}
+A lens with the focal length 50~mm makes a sharp image at the distance $b$ behind it if the object is at the distance $a$ in front, where $\frac1a+\frac1b=\frac1{50}$. What do the asymptotes of $b$ mean?
+
+\solution
+Solve for $b$ and divide:
+\[b(a)=\frac{50a}{a-50}=50+\frac{2500}{a-50}.\]
+The horizontal asymptote $b=50$ says that the image of a very distant object lies 50~mm behind the lens. At $a=2000$~mm it is $50+\frac{2500}{1950}\approx51.3$~mm, so from far away to 2~m the lens moves only 1.3~mm. The vertical asymptote $a=50$ says that an object at the focal length has its image at infinity: the light leaves the lens as a parallel beam.
+\end{example}
+
+\quickq{Find all asymptotes and holes of $\dfrac{2x^2-2}{x^2+x}$.}
+
+\section{Sign charts}\index{sign chart}
+
+\keyidea{A rational function can change its sign only at a zero of the top or the bottom. So a few points on the number line decide every inequality.}
+
+Between two neighboring zeros every factor keeps its sign. At a zero $a$ only the factor $(x-a)^k$ can change it, and it does so exactly for odd $k$.
+
+\begin{method}{Solving $f(x)\ge0$, $f(x)<0$ and so on}\label{met:m13sign}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Bring everything to one side and write it as one fraction. Factor and cancel.
+\item Mark the zeros of top and bottom. The leading terms give the sign far to the right.
+\item Go left. Change the sign at zeros of odd multiplicity, keep it at the others.
+\item Read off the solution. Zeros of the top belong to $\ge$ and $\le$, zeros of the bottom never, not even those that canceled.
+\end{enumerate}
+\end{method}
+
+For $\frac{(x+2)(x-1)^2}{x-4}\le0$ the chart is below, and the solution is $[-2,4)$. With $<$ in place of $\le$ the points $-2$ and 1 are left out.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=1.15cm]
+\draw[mbblue,line width=2.2pt](-2,0)--(4,0);\draw[-latex](-4.2,0)--(6.4,0)node[anchor=west]{$x$};
+\foreach\x in{-2,1,4}\node[anchor=north]at(\x,-0.12){$\x$};
+\node[dot]at(-2,0){};\node[dot]at(1,0){};\draw[mbblue,fill=white,thick](4,0)circle(2.2pt);
+\foreach\x/\s in{-3.2/+,-0.5/-,2.5/-,5.2/+}\node[anchor=south]at(\x,0.08){$\s$};
+\node[anchor=south,font=\scriptsize]at(-2,0.42){changes};\node[anchor=south,font=\scriptsize]at(1,0.42){double, no change};\node[anchor=south,font=\scriptsize]at(4,0.42){changes};
+\end{tikzpicture}
+\caption{The signs of $\frac{(x+2)(x-1)^2}{x-4}$. The heavy part solves $\ldots\le0$.}\label{fig:m13chart}
+\end{figure}
+
+The lens of Example~\ref{ex:m13lens} can move until it is 55~mm from the sensor. So it focuses on the distances $a>50$ with $\frac{50a}{a-50}\le55$. On one side this is $\frac{2750-5a}{a-50}\le0$. The sign is plus between 50 and 550 and minus beyond, so everything that is 55~cm away or more can be sharp.
+
+\quickq{Solve $\dfrac{x-3}{x+5}\ge0$.}
+
+\section{Partial fractions}\index{partial fractions}
+\enlargethispage{2\baselineskip}
+
+\keyidea{A fraction with a factored bottom is a sum of simple fractions, one for each factor. The simple ones are easy to add up, to estimate and, later, to integrate.}
+
+You can add $\frac2{x-1}+\frac1{x+3}=\frac{3x+5}{(x-1)(x+3)}$. To go back, call the tops $A$ and $B$ and clear the fractions:
+\[3x+5=A(x+3)+B(x-1).\]
+Put in the two roots. $x=1$ gives $8=4A$, so $A=2$, and $x=-3$ gives $-4=-4B$, so $B=1$. The fraction isn't defined there, but polynomials that agree for all other $x$ are the same (Theorem~\ref{thm:m13roots}(d)).
+
+\begin{method}{Partial fractions}\label{met:m13pf}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item If the top doesn't have the smaller degree, divide first and split $\frac rd$.
+\item Factor the bottom. Write down
+\begin{center}
+\begin{tabular}{@{}l@{\quad for\quad}l@{}}
+$\dfrac A{x-a}$ & a simple factor $x-a$,\\[3mm]
+$\dfrac{A_1}{x-a}+\dfrac{A_2}{(x-a)^2}+\cdots+\dfrac{A_k}{(x-a)^k}$ & a factor $(x-a)^k$,\\[3mm]
+$\dfrac{Ax+B}{x^2+bx+c}$ & a quadratic factor without real roots.
+\end{tabular}
+\end{center}
+\item Multiply by the bottom. Put in roots, or compare the coefficients of equal powers.
+\end{enumerate}
+\end{method}
+
+If a quadratic factor is repeated, take one such term for each of its powers. The method always works, but we don't prove it here. Volume~M18, Chapter~2 does.
+
+\begin{example}{All kinds of factors at once}\label{ex:m13pf}
+Split $\dfrac{6x^2-6x+4}{(x-1)^2(x^2+1)}$.
+
+\solution
+\step{Set up} $\dfrac A{x-1}+\dfrac B{(x-1)^2}+\dfrac{Cx+D}{x^2+1}$, so
+\[6x^2-6x+4=A(x-1)(x^2+1)+B(x^2+1)+(Cx+D)(x-1)^2.\]
+
+\step{Put in the root} $x=1$: $4=2B$, so $B=2$.
+
+\step{Compare coefficients} The left side has no $x^3$, so $A+C=0$. The constants give $4=-A+B+D$, so $D=A+2$. For $x^2$: $6=-A+B-2C+D=4+2A$, so $A=1$, $C=-1$, $D=3$. The result is
+\[\frac1{x-1}+\frac2{(x-1)^2}+\frac{3-x}{x^2+1}.\]
+\checkit At $x=0$ the original is 4, and the pieces give $-1+2+3=4$.
+\end{example}
+
+\quickq{Split $\frac{x+7}{x^2-x-2}$.}
+
+\lab{Sharing a secret}{\cmd{polyfit}, \cmd{polyval}, \cmd{conv}, \cmd{roots}, \cmd{residue}, \cmd{numel}}
+
+MATLAB stores a polynomial as the list of its coefficients, the highest power first: \cmd{[5 -8 42]} is $5x^2-8x+42$. A missing power needs its 0.
+
+\begin{tabular}{@{}L{42mm}L{108mm}@{}}
+\cmd{polyval(p, x)} & the value $p(x)$, also for a list \cmd{x}\\
+\cmd{polyfit(x, y, n)} & the polynomial of degree at most $n$ through $n+1$ points\\
+\cmd{conv(p, q)} & the product of two polynomials\\
+\cmd{roots(p)} & the roots, as decimals
+\end{tabular}
+
+The script gives five guards the shares of the secret 42 and lets three groups of three find it again. Then guards 1 and 2 try it alone. \cmd{y(k)} with the list \cmd{k = [1 3 5]} picks the numbers 1, 3 and 5 out of \cmd{y}, and \cmd{a(3)} is the last of three coefficients, which is $p(0)$.
+
+\labcode{labs/ch03_secret.m}
+\labout{labs/out/ch03_secret.txt}
+
+Three guards find 42 each time. Two guards find a parabola for every secret they try.
+
+\cmd{residue} finds partial fractions: \cmd{[r, a] = residue([3 5], conv([1 -1], [1 3]))} gives \cmd{r} with $1,2$ and \cmd{a} with $-3,1$. This means $\frac1{x+3}+\frac2{x-1}$. And \cmd{roots([1 -27 180 -324])} gives the $18,6,3$ of Example~\ref{ex:m13box}. (For $x^2+1$ it shows numbers with an \cmd{i}. They come in Chapter~8.)
+
+\textbf{Now you.} (a)~Share a secret of your own among six guards so that any four can open the vault, but no three. (b)~Fit a polynomial of degree 3 to \emph{four} shares of the parabola. What is its first coefficient, and why? (c)~Check Example~\ref{ex:m13pf} at $x=3$ and $x=-2$ with \cmd{polyval}, once with the original fraction (get its bottom with \cmd{conv}) and once with the pieces.
+
+\begin{keepbox}{The polynomial through your points}
+Run this file once. \cmd{through(x, y)} then gives the coefficients of the polynomial through all points, and \cmd{misses(x, y)} how far it passes from each. If these numbers aren't tiny, the degree is too high for the computer's 16 digits. \cmd{numel(x)} is the number of entries in \cmd{x}.
+\labcode{labs/ch03_through.m}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}L{38mm}L{108mm}@{}}
+\toprule
+Division & $p=dq+r$ with $\deg r<\deg d$ or $r=0$; $\ x-a$ leaves $p(a)$\\
+Roots & at most $n$ in degree $n$; odd multiplicity crosses, even touches\\
+Interpolation & exactly one polynomial of degree $\le n$ through $n+1$ points\\
+Rational function & bottom zero that stays: vertical asymptote; far out: like $q$\\
+Inequality & one side 0, factor, sign chart\\
+Partial fractions & one term for each factor and each of its powers\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Divide with remainder: \begin{mbrow}\item $x^3-4x+7$ by $x+2$\item $2x^4+x^2-1$ by $x^2+x+1$\end{mbrow}
+\end{problem}
+\begin{problem}
+Without dividing, find the remainder of $x^{20}-3x+1$ after division by \begin{mbrow}\item $x-1$\item $x+1$\item $x^2-1$ (it has the form $ax+b$)\end{mbrow}
+\end{problem}
+\begin{problem}
+Sketch $p(x)=(x+2)^2(x-1)^3(4-x)$ from its roots, the leading term and $p(0)$.
+\end{problem}
+\begin{problem}
+\begin{mbrow}\item Factor $2x^3-3x^2-11x+6$.\item Show that $x^3-3x-1$ has no rational root, but has a root between 1 and 2.\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the polynomial of degree at most 2 through the points \begin{rowparts}\item $(0,1)$, $(1,0)$, $(3,4)$\item $(0,1)$, $(1,3)$, $(2,5)$\end{rowparts}
+\end{problem}
+\begin{problem}
+Find all holes and asymptotes: \begin{mbrow}\item $\dfrac{x^2-x-6}{x^2-9}$\item $\dfrac{2x^2-3x+4}{x-1}$\item $\dfrac{3x}{x^2+4}$\end{mbrow}
+\end{problem}
+\begin{problem}
+Split into partial fractions: \begin{mbrow}\item $\dfrac{5x-1}{x^2-1}$\item $\dfrac1{x^2(x+1)}$\item $\dfrac{x^3}{x^2-1}$\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A gas tank is a cylinder 4.0~m long with a half-ball of the same radius $r$ at each end. It must hold $13.5\pi$~m$^3$. Show that $8r^3+24r^2-81=0$, find a rational root, and show that no other radius works.
+\end{problem}
+\begin{problem}
+Any three guards can open a vault with a parabola. Guards 2, 5 and 6 bring the shares 21, 72 and 97. Find the secret $p(0)$ with the Lagrange form. Then guard 8 brings the share 160. What do the four of them know now? How can a fifth guard help?
+\end{problem}
+\begin{problem}
+Making $x$ chairs a week costs $0.02x^2+6x+800$ dollars. Write the average cost $K(x)$ of one chair. Find its two asymptotes, and explain what each part of $K$ means. For which $x$ is a chair cheapest? (Use the inequality of the means.)
+\end{problem}
+\begin{problem}
+Solve: \begin{mbrow}\item $\dfrac{x^2(x-5)}{x+1}\ge0$\item $x^3>4x$\item $\dfrac1x<x$\end{mbrow}
+\end{problem}
+\begin{problem}
+A tank of 500 liters holds 100 liters of water with 2~kg of salt. From $t=0$ on, 10 liters of salt water with 0.05~kg of salt per liter flow in every minute, and nothing flows out. Find the concentration $c(t)$ and its horizontal asymptote. For which $t$ is the concentration at least $0.04$~kg per liter, until the tank is full?
+\end{problem}
+\begin{problem}
+Split $\dfrac1{(x-1)(x+1)}$, and use it to find the exact value of $\dfrac1{1\cdot3}+\dfrac1{3\cdot5}+\dfrac1{5\cdot7}+\cdots+\dfrac1{99\cdot101}$. What does the sum come close to if you never stop?
+\end{problem}
+\begin{problem}
+In control engineering the answer of a damped system to a sudden push leads to $\frac{10}{s(s^2+2s+5)}$. Split it into partial fractions. Why can't you split the quadratic factor further with real numbers?
+\end{problem}
+\begin{problem}
+A ramp for wheelchairs starts at $x=0$ at the height 0 and ends at $x=100$ at the height 5, all in decimeters. It is flat at both ends: with $p(x)$ for the height, $p$ has a double root at 0, and $p-5$ has a double root at 100. Find the polynomial $p$ of degree 3. How high is the ramp in the middle?
+\end{problem}
+\begin{problem}
+Let $S(n)=1^2+2^2+\cdots+n^2$ and $S(0)=0$. Find the polynomial $P$ of degree at most 3 with $P(n)=S(n)$ for $n=0,1,2,3$. Four points prove nothing about $n=4$. So show that $P(x)-P(x-1)=x^2$ for every $x$, and deduce that $P(n)=S(n)$ for all $n$. How many balls are in a square pyramid with 24 layers?
+\end{problem}
+\begin{problem}
+A thermocouple of type J gives a voltage that depends on the temperature. The tables say 0~mV at 0~$^\circ$C, 5.269~mV at 100~$^\circ$C and 10.779~mV at 200~$^\circ$C. Find the parabola through these three points and calculate its values at 150 and 400~$^\circ$C. The tables say 8.010 and 21.848~mV. What do you conclude?
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) The values $3.1,\,4.9,\,7.1,\,9.1,\,10.9,\,13.1,\,14.9,\,16.9,\,19.1,\,20.9,\,23.1$ were measured at $x=0,1,\ldots,10$. They lie on $y=2x+3$ with errors of $\pm0.1$. \begin{parts}\item Plot the polynomial of degree 10 through all points with the functions of the lab, using many values of $x$. Compare it with the line $y=2x+3$ at $x=0.5$, $9.5$ and $11$.\item \cmd{polyfit(x, y, 1)} gives a line that lies close to all points. Which of the two would you use to predict the next value, and why?\end{parts}
+\end{problem}
+\begin{problem}
+A student writes $\frac{x^2+1}{x^2-1}=\frac A{x-1}+\frac B{x+1}$ and finds $A=1$ and $B=-1$ by putting in the roots. Test the result at $x=0$. Where is the mistake, and why did the calculation give no warning? Correct it.
+\end{problem}
+\begin{problem}
+``A graph never crosses its asymptotes.'' For which kinds of asymptotes is this true? Give a reason or an example for each kind. Then invent a rational function that crosses its slant asymptote $y=x$ exactly once, at $x=2$.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+\begin{parts}\item A polynomial of degree $n$ has rational values at $n+1$ different rational numbers. Show that all its coefficients are rational.\item Show with an example that $n$ such numbers aren't enough.\item Is the statement still true with ``whole'' in place of ``rational''?\end{parts}
+\end{starproblem}
+\begin{starproblem}
+Let $p$ be a polynomial whose coefficients are whole numbers. \begin{parts}\item Show that $p(m)-p(a)$ is a multiple of $m-a$ for all whole numbers $m\ne a$.\item Suppose $p$ has the value 3 at four different whole numbers. Show that for every whole number $m$ either $p(m)=3$ or $|p(m)-3|\ge4$. Can the difference 4 occur?\end{parts}
+\end{starproblem}
+\begin{starproblem}
+Let $a,b,c$ be different numbers and $p$ a polynomial of degree at most 2. \begin{parts}\item Use the Lagrange form to show that
+\[\frac{p(x)}{(x-a)(x-b)(x-c)}=\frac{A}{x-a}+\frac B{x-b}+\frac C{x-c}\quad\text{with}\quad A=\frac{p(a)}{(a-b)(a-c)},\]
+and give $B$ and $C$. So for simple roots partial fractions always exist.\item Prove that $\dfrac{a^2}{(a-b)(a-c)}+\dfrac{b^2}{(b-a)(b-c)}+\dfrac{c^2}{(c-a)(c-b)}=1$.\item What is the sum if you replace the tops $a^2,b^2,c^2$ by $a,b,c$? And by $1,1,1$?\end{parts}
+\end{starproblem}
+\begin{starproblem}
+A line \emph{touches} the graph of a polynomial $p$ at $x=u$ if the difference of $p$ and the line has a root of multiplicity at least 2 at $u$. \begin{parts}\item Find the line that touches $y=x^4-2x^3-3x^2+7x+1$ at two different points. (What does the difference look like when it is factored?)\item For which $a$ and $b$ does the graph of $x^4+ax^3+bx^2+cx+d$ have such a line? Why don't $c$ and $d$ matter?\end{parts}
+\end{starproblem}
+\begin{starproblem}
+A careless bank shares a secret $s$ with a parabola $p(x)=ax^2+bx+s$ whose coefficients are \emph{whole} numbers, $a\ge1$ and $b,s\ge0$. Guard $k$ knows $p(k)$. \begin{parts}\item Guards 1 and 2 have the shares 6 and 11, as in the opening example. Show that they can now find $s$ without a third guard.\item Show that guard 2 alone can tell whether $s$ is even. What does guard $k$ know?\item The bank takes $a$, $b$ and $s$ from 0 to 9 and gives somebody the number 10. What does this guard know?\end{parts}
+\end{starproblem}
+\countproblems

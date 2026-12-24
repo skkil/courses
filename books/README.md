@@ -14,6 +14,17 @@ books/
     volNN-<title>.pdf       the finished book
 ```
 
+## The math book: volumes M1, M2, ...
+
+The folders `mNN-<title>/` hold the new math book, which replaces the mathematics in the older `volNN` series. A volume is one month of work: 8 chapters of about an hour's reading, each with a lab and 25 problems, and one project. They use `style/corebook.sty` on top of `mathbook.sty` and add two things:
+
+```text
+  mNN-<title>/
+    labs/                   the lab files, for MATLAB or Octave
+    labs/out/               what they print, as shown in the book
+    SOURCES.md              outside facts and data, and where they were checked
+```
+
 Building needs XeLaTeX and latexmk (TeX Live with the Latin Modern fonts, TikZ, pgfplots and tcolorbox). The build stops with an error if a chapter doesn't have exactly 25 problems with 5 starred, or if its answers are incomplete.
 
 Commits that touch only this folder carry `[skip ci]`, so that they don't redeploy the site.

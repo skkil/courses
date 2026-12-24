@@ -1,0 +1,338 @@
+\chapter{Exponentials and Logarithms}
+
+\begin{opening}
+A bone holds 30 percent of the carbon-14 of a living one. How old is it?
+\end{opening}
+
+\bigpicture
+
+While an animal lives, it takes in carbon-14 with its food. After its death the carbon-14 decays, and every 5,730 years half of what is left disappears. So after $t$ years the fraction $\left(\frac12\right)^{t/5730}$ remains, and we need the $t$ with
+\[\Bigl(\frac12\Bigr)^{t/5730}=0.3.\]
+After 5,730 years 50\% is left and after 11,460 years 25\%. The answer lies between them, closer to the second. The unknown stands in the exponent, where none of the steps of Chapter~1 reach it. The function that brings it down is the \emph{logarithm}, the inverse of the exponential function. It gives $t=5730\log_2\frac1{0.3}\approx9{,}950$ years.
+
+A quantity that changes by the same \emph{factor} in equal times is exponential, whether it is carbon, a debt, a colony of bacteria or the light deep in a lake. Under a logarithm, equal factors become equal steps. That solves equations, and it also turns curved data into straight lines, so that you can read a law from measurements with a ruler. The lab does this for the planets.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=118mm,height=56mm,xmin=0,xmax=21500,ymin=0,ymax=1.12,xtick={5730,11460,17190},xticklabels={5{,}730,11{,}460,17{,}190},ytick={0.125,0.25,0.5,1},yticklabels={1/8,1/4,1/2,1},scaled x ticks=false,xlabel={years},ylabel={fraction left},grid=none]
+\addplot[main,domain=0:20500]{0.5^(x/5730)};
+\draw[helper](axis cs:0,0.5)-|(axis cs:5730,0);\draw[helper](axis cs:0,0.25)-|(axis cs:11460,0);\draw[helper](axis cs:0,0.125)-|(axis cs:17190,0);
+\draw[black,semithick,-latex](axis cs:9953,0.72)--(axis cs:9953,0.33);\node[font=\small,anchor=south]at(axis cs:9953,0.72){30\% left};
+\addplot[only marks,mark=*,mbblue]coordinates{(0,1)(5730,0.5)(9953,0.3)(11460,0.25)(17190,0.125)};
+\end{axis}
+\end{tikzpicture}
+\caption{Every 5,730 years the curve falls to half its height.}\label{fig:m14decay}
+\end{figure}
+
+\section{Geometric sums}\index{geometric sum}
+
+\keyidea{If each term is $r$ times the one before, multiply the whole sum by $r$. Nearly everything cancels, and a sum of a thousand terms becomes one fraction.}
+
+Long sums are written with a capital sigma. The letter below it counts from the lower number to the upper one:
+\[\sum_{k=1}^{4}k^2=1+4+9+16=30,\qquad\sum_{k=0}^{n}r^k=1+r+r^2+\cdots+r^n.\]
+
+\begin{theorem}{Geometric sum}\label{thm:m14geo}
+For $r\ne1$ and every whole number $n\ge0$,
+\[\sum_{k=0}^{n}r^k=\frac{1-r^{n+1}}{1-r}.\]
+If $|r|<1$, the sums come as close as you like to $\dfrac1{1-r}$ when $n$ grows. One writes $\displaystyle\sum_{k=0}^{\infty}r^k=\frac1{1-r}$.
+\end{theorem}
+\begin{proof}
+Let $S=1+r+\cdots+r^n$. Then $rS=r+\cdots+r^n+r^{n+1}$, and the difference is $S-rS=1-r^{n+1}$. Divide by $1-r$. For $|r|<1$ the sum misses $\frac1{1-r}$ by $\frac{r^{n+1}}{1-r}$, and the powers of such an $r$ shrink below every bound (Problem~22).
+\end{proof}
+
+So $1+\frac12+\frac14+\cdots=2$, and $0.999\ldots=\frac9{10}\cdot\frac1{1-1/10}=1$. The sum is a single number, not something that is still on its way.
+
+\begin{example}{What does a loan cost?}\label{ex:m14loan}
+You borrow \$300{,}000 at 0.4\% interest a month and pay it back in 360 equal payments, the first one after a month. How large is each payment?
+
+\solution
+\step{Value today} Money grows by the factor $q=1.004$ a month. So a payment $P$ after $k$ months has the value $P/q^k$ today.
+
+\step{Add up} All payments together must be worth the loan $L$:
+\[L=\frac Pq\Bigl(1+\frac1q+\cdots+\frac1{q^{n-1}}\Bigr)=\frac Pq\cdot\frac{1-q^{-n}}{1-q^{-1}}=P\,\frac{1-q^{-n}}{q-1}.\]
+
+\step{Solve} $P=\dfrac{L(q-1)}{1-q^{-n}}=\dfrac{1200}{1-1.004^{-360}}\approx1{,}574.00$ dollars. That makes \$566{,}639 in all. The first payment consists of 1{,}200 dollars of interest and only 374 dollars of debt.
+\end{example}
+
+\quickq{Find $3+\frac34+\frac3{16}+\cdots\,$.}
+
+\section{Exponential functions}
+
+\keyidea{A line adds the same amount in every step. An exponential function multiplies by the same factor in every step.}
+
+For a fraction $x=\frac mn$ you know $a^x=\sqrt[n]{a^m}$. What is $2^{\sqrt2}$? It must lie between $2^{1.41}\approx2.657$ and $2^{1.42}\approx2.676$, also between $2^{1.414}\approx2.6647$ and $2^{1.415}\approx2.6666$, and so on. Only one number, $2.6651\ldots$, passes all these tests. That there is such a number for every real exponent, and that the rules of powers survive, isn't proved here. Volume~M4, Chapter~2 does it.
+
+\begin{definition}{Exponential function}
+Let $a>0$ and $a\ne1$. An \term{exponential function} is $f(x)=C\,a^x$ with $C\ne0$. Its domain is $\mathbb R$. For $C>0$ its range is $(0,\infty)$, and it is strictly increasing for $a>1$ and strictly decreasing for $a<1$.
+\end{definition}
+
+Always $f(x+h)=a^h\,f(x)$: the ratio depends only on the step $h$, not on the place $x$. So test a table with equal steps by dividing neighbors. The \term{half-life} $H$ of a decay is the step with the ratio $\frac12$. It gives the formula at once: $f(t)=C\cdot2^{-t/H}$. In the same way $C\cdot2^{t/D}$ grows with the \term{doubling time} $D$.
+
+\begin{example}{A tablet every eight hours}\label{ex:m14dose}
+A drug has a half-life of 6 hours in the body. A patient takes 400~mg every 8 hours. How much is in the body in the long run, directly after a tablet?
+
+\solution
+In 8 hours the factor is $r=2^{-8/6}\approx0.397$. After many tablets you find the last one in full, $r$ times the one before, $r^2$ times the one before that, and so on. That is $400(1+r+r^2+\cdots)=\frac{400}{1-r}\approx663$~mg. Just before the next tablet it is $663-400=263$~mg.
+\end{example}
+
+\quickq{$f(2)=12$ and $f(5)=96$ for an exponential function. Find $f(3)$.}
+
+\section{The number \texorpdfstring{$e$}{e}}\index{e@$e$, the number}
+
+\keyidea{Pay the interest in ever smaller and more frequent parts. The yearly factor doesn't grow without limit. It approaches powers of one number, $e=2.71828\ldots$}
+
+A bank pays 100\% interest a year, so \$1 becomes \$2. If it pays 50\% twice, the second payment also earns interest on the first, and you get $1.5^2=2.25$. With $n$ payments of $\frac1n$ the factor is $\left(1+\frac1n\right)^n$:
+
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}\toprule
+$n$ & 1 & 2 & 4 & 12 & 365 & 10{,}000 & 1{,}000{,}000\\\midrule
+$\left(1+\frac1n\right)^n$ & 2 & 2.25 & 2.4414 & 2.6130 & 2.7146 & 2.71815 & 2.71828\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{definition}{The number $e$}
+$e=2.718281828\ldots$ is the number that $\left(1+\frac1n\right)^n$ approaches when $n$ grows.
+\end{definition}
+
+That the values rise and yet never pass 3 is Problem~22. For another rate $r>0$, write $n=mr$. ($m$ needn't be whole, but the limit is the same.) Then
+\[\Bigl(1+\frac rn\Bigr)^n=\biggl[\Bigl(1+\frac1m\Bigr)^m\biggr]^r,\qquad\text{which approaches }e^r.\]
+So a quantity that grows all the time, at the rate $r$ per unit of time, follows $Ce^{rt}$. A negative $r$ means decay, and the formula holds for it too. Every base can be written in this form, since $a^x=e^{kx}$ with the right $k$. In calculus $e^x$ is the convenient choice, because it is the exponential function with the slope 1 at $x=0$ (Volume~M3, Chapter~5).
+
+A credit card that charges ``18\% a year'' and adds the interest every day multiplies a debt by $\left(1+\frac{0.18}{365}\right)^{365}\approx1.1972$ in a year. So you really pay almost 20\%. The simple formula $e^{0.18}$ differs by only 5 cents on \$1{,}000.
+
+\quickq{A colony grows continuously at the rate 0.3 per hour. By what factor does it grow in 10 hours?}
+
+\section{Logarithms}
+
+\keyidea{$\log_bx$ is the exponent that turns $b$ into $x$. So every rule for exponents is also a rule for logarithms: products become sums.}
+
+The function $b^x$ is strictly increasing or strictly decreasing, so it has an inverse (Chapter~2). The range $(0,\infty)$ becomes its domain.
+
+\begin{definition}{Logarithm}
+Let $b>0$, $b\ne1$ and $x>0$. The \term{logarithm} $\log_bx$ is the number $y$ with $b^y=x$. For the base $e$ it is the \term{natural logarithm} $\ln x$.
+\end{definition}
+
+So $\log_28=3$, $\log_{10}0.01=-2$ and $\log_b1=0$. The definition says that $b^{\log_bx}=x$ for $x>0$, and $\log_b(b^y)=y$ for every $y$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbsquare,width=68mm,xmin=-3.4,xmax=6.4,ymin=-1.9,ymax=3.9,xtick={-2,1,2.718,4,6},xticklabels={$-2$,1,$e$,4,6},ytick={1,2.718},yticklabels={1,$e$},grid=none]
+\addplot[main,domain=-3.2:1.33]{exp(x)};\addplot[other,domain=-1.8:1.8]({exp(x)},{x});\addplot[helper,domain=-1.8:3.7]{x};
+\addplot[only marks,mark=*,mbblue]coordinates{(0,1)(1,2.718)(1,0)(2.718,1)};
+\node[font=\small,anchor=east]at(axis cs:1.05,3.35){$e^x$};\node[font=\small,anchor=north west]at(axis cs:4.6,1.45){$\ln x$};\node[font=\small,anchor=north west]at(axis cs:3.4,3.3){$y=x$};
+\end{axis}
+\end{tikzpicture}
+\caption{$\ln x$ is $e^x$ mirrored in $y=x$. It reaches 20 only near $x=485$ million.}\label{fig:m14ln}
+\end{figure}
+
+\begin{theorem}{Laws of logarithms}\label{thm:m14laws}
+For $x,y>0$ and real $p$:
+\[\log_b(xy)=\log_bx+\log_by,\quad\log_b\frac xy=\log_bx-\log_by,\quad\log_b(x^p)=p\log_bx,\quad\log_bx=\frac{\ln x}{\ln b}.\]
+\end{theorem}
+\begin{proof}
+Let $u=\log_bx$ and $v=\log_by$, so $x=b^u$ and $y=b^v$. Then $xy=b^{u+v}$, $\frac xy=b^{u-v}$ and $x^p=b^{pu}$. Read off the exponents. For the last law take $\ln$ of $x=b^u$: $\ln x=u\ln b$.
+\end{proof}
+
+By the last law, all logarithms are the same function up to a factor, and a calculator with $\ln$ is enough. It also gives $b^x=e^{x\ln b}$. If the unknown is in an exponent, take $\ln$ of both sides. For the bone, $-\frac t{5730}\ln2=\ln0.3$, and $t=5730\,\frac{\ln(1/0.3)}{\ln2}\approx9{,}953$.
+
+\begin{example}{How much faster with 2,000 a month?}
+The loan of Example~\ref{ex:m14loan} is paid back with \$2{,}000 a month. How long does it take?
+
+\solution
+From $L=P\frac{1-q^{-n}}{q-1}$ we get $q^{-n}=1-\frac{L(q-1)}P=1-\frac{1200}{2000}=0.4$. Take logarithms: $-n\ln1.004=\ln0.4$, so $n=\frac{\ln2.5}{\ln1.004}\approx229.5$. After 230 months the debt is gone, almost 11 years earlier, and you pay less than \$460{,}000 in all. If $P$ is \$1{,}200 or less, $1-\frac{1200}P$ has no logarithm, and the debt never ends.
+\end{example}
+
+\begin{mistake}
+$\ln(x+y)$ isn't $\ln x+\ln y$, and there is no rule for it. Also watch the domain. If you join $\ln x+\ln(x-3)=\ln10$ to $\ln(x^2-3x)=\ln10$, you get $x=5$ and $x=-2$. The second has no logarithm. Joining logarithms can add solutions, so test them.
+\end{mistake}
+
+\quickq{Solve $5\cdot3^x=100$, exactly and to two decimals.}
+
+\section{Growth and decay from measurements}
+
+\keyidea{Two readings fix the law $Ce^{kt}$: the rate $k$ is the difference of the logarithms divided by the time between them. A third reading tests the law.}
+
+If $y_1=Ce^{kt_1}$ and $y_2=Ce^{kt_2}$, divide, and $C$ disappears: $\frac{y_2}{y_1}=e^{k(t_2-t_1)}$.
+
+\begin{property}{The rate from two readings}\label{prop:m14rate}
+If $y=Ce^{kt}$ with $C>0$, then $\displaystyle k=\frac{\ln y_2-\ln y_1}{t_2-t_1}$. For $k>0$ the doubling time is $\frac{\ln2}k$, and for $k<0$ the half-life is $\frac{\ln2}{|k|}$.
+\end{property}
+
+\begin{example}{When can you drink the coffee?}
+A cup of coffee stands in a room at 21~$\dg$C. It has 84~$\dg$C at first and 63~$\dg$C after 10 minutes. When does it reach 45~$\dg$C?
+
+\solution
+\step{The part that decays} The temperature itself levels off at 21~$\dg$C, but its \emph{difference} to the room decays exponentially. (Volume~M7, Chapter~2 derives this.) It falls from 63 to 42 degrees.
+
+\step{Rate} $k=\frac1{10}\ln\frac{42}{63}\approx-0.0405$ per minute.
+
+\step{Time} $24=63\,e^{kt}$ gives $t=\frac{\ln(24/63)}k\approx23.8$ minutes.
+\end{example}
+
+Every such law ends somewhere. In a rich broth the bacterium \emph{E.~coli} can divide every 20 minutes. In a day, after 72 divisions, one cell of $10^{-12}$~g would become $2^{72}\cdot10^{-12}$~g, about 4,700 metric tons. The food runs out long before. So give the time range together with the law.
+
+The constants have errors too. The half-life of carbon-14 accepted today is $5{,}700\pm30$ years, and 5,730 is an older value still in wide use. With 5,700 our bone is 52 years younger.
+
+\quickq{A battery loses charge exponentially, from 100\% to 80\% in 9 days. What is left after 27 days? (You don't need $k$.)}
+
+\section{Log scales}
+
+\keyidea{Plot $\ln y$ against $x$, and an exponential function becomes a line. Plot $\ln y$ against $\ln x$, and a power becomes a line, with the exponent as its slope.}
+
+On a \term{logarithmic scale} equal distances mean equal factors: from 1 to 10 is as far as from 10 to 100. There is no 0 on it. A plot is \term[semilog plot]{semilog} if only the $y$-axis has such a scale, and \term[log-log plot]{log-log} if both have.
+
+\begin{theorem}{Two laws that become straight}\label{thm:m14straight}
+Let $C>0$, and let $x>0$ in (b).\\
+(a) $y=Ce^{kx}$ exactly if $\ln y=\ln C+kx$: a line on semilog axes, with slope $k$ in $\ln y$.\\
+(b) $y=Cx^p$ exactly if $\ln y=\ln C+p\ln x$: a line on log-log axes, with slope $p$.
+\end{theorem}
+\begin{proof}
+Take $\ln$ of both sides and use Theorem~\ref{thm:m14laws}. Applying $e^x$ to both sides leads back, so the steps are reversible.
+\end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\pgfplotsset{lg/.style={width=68mm,height=50mm,grid=major,grid style={mbgrid},ticklabel style={font=\scriptsize},samples=60,axis line style={black!60},title style={font=\small,yshift=-1mm},ymin=2,ymax=400}}
+\begin{axis}[lg,ymode=log,xmin=1,xmax=10,xtick={1,2,4,6,8,10},title={semilog axes}]
+\addplot[main,domain=1:10]{2*1.6^x};\addplot[other,domain=1:10]{3*x^2};
+\node[font=\small,anchor=north west,fill=white,inner sep=1.5pt]at(axis cs:6.1,27){$2\cdot1.6^x$};\node[font=\small,anchor=south east,fill=white,inner sep=1.5pt]at(axis cs:3.8,62){$3x^2$};
+\end{axis}
+\begin{axis}[lg,xshift=74mm,ymode=log,xmode=log,xmin=1,xmax=10,xtick={1,2,4,6,10},xticklabels={1,2,4,6,10},title={log-log axes}]
+\addplot[main,domain=1:10]{2*1.6^x};\addplot[other,domain=1:10]{3*x^2};
+\node[font=\small,anchor=north west,fill=white,inner sep=1.5pt]at(axis cs:5.1,16){$2\cdot1.6^x$};\node[font=\small,anchor=south east,fill=white,inner sep=1.5pt]at(axis cs:2.6,26){$3x^2$};
+\end{axis}
+\end{tikzpicture}
+\caption{The same two functions twice. On the left the exponential function is straight, on the right the power is.}\label{fig:m14scales}
+\end{figure}
+
+Log scales also serve for quantities that range over many powers of ten. The \term[decibel]{sound level} in decibels is
+\[L=10\log_{10}\frac I{I_0},\qquad I_0=10^{-12}\text{ W/m}^2,\]
+where $I$ is the intensity and $I_0$ about the faintest that people hear. A conversation at 60~dB has a million times the intensity $I_0$. Intensities add, levels don't. Two machines of 80~dB have the intensity $2I$ and the level $80+10\log_{10}2\approx83$~dB, and it takes ten of them to make 90~dB.
+
+\quickq{On log-log axes a law is a line through $(1,5)$ and $(100,5000)$. What is the law?}
+
+\lab{Which law is it?}{\cmd{for}, \cmd{sum}, \cmd{1:8}, \cmd{exp}, \cmd{log}, \cmd{semilogy}, \cmd{loglog}}
+
+The lines between \cmd{for k = [...]} and \cmd{end} are repeated, once for every number in the list, with \cmd{k} equal to that number. In MATLAB \cmd{exp(x)} means $e^x$, \cmd{log(x)} is the \emph{natural} logarithm, and \cmd{log10} has the base 10. \cmd{sum} adds up a list, and \cmd{1:8} is the list $1,2,\ldots,8$.
+
+The second part finds the law behind a table. It fits a line to $(x,y)$, to $(x,\ln y)$ and to $(\ln x,\ln y)$, goes back to $y$, and reports by how many percent the fit misses on average. The smallest miss wins. The planets are data from NASA, with the distance and the year of the Earth as units. The other two tables are invented.
+
+\labcode{labs/ch04_laws.m}
+\labout{labs/out/ch04_laws.txt}
+
+The planets follow $T=a^{3/2}$, Kepler's third law. The drug decays exponentially, and the taxi charges by the kilometer. But the values of $e$ go wrong from $n=10^{12}$ on. A computer stores a number to about 16 digits. Of $1+10^{-15}$ it keeps only $1+1.11\cdot10^{-15}$, and the power multiplies this error by $10^{15}$. For $n=10^{16}$ it rounds $1+\frac1n$ to exactly 1, and $1^n=1$. (More in Volume~M13, Chapter~1.)
+
+\textbf{Now you.} (a)~Print the slope and the constant for the drug and the taxi too. What is the half-life of the drug, and what are the fixed charge and the price per kilometer? (b)~Look at the drug with \cmd{semilogy(t, c, 'o')} and with \cmd{plot(t, c, 'o')}. In which plot can you judge the law by eye? (c)~Add the payments of Example~\ref{ex:m14loan} with a loop: start with \cmd{s = 0}, and let \cmd{k} run through \cmd{1:360} with \cmd{s = s + 1.004\textasciicircum(-k)}. Then print \cmd{300000/s}.
+
+\begin{keepbox}{Which law fits?}
+The five lines from \cmd{fit} to \cmd{loglg} work for any table with positive \cmd{x} and \cmd{y}. Compare \cmd{lin(x,y)}, \cmd{semi(x,y)} and \cmd{loglg(x,y)}, and take the smallest.
+
+\begin{tabular}{@{}L{0.25\linewidth}@{\enspace}L{0.24\linewidth}@{\enspace}L{0.44\linewidth}@{}}
+\textbf{Straight on} & \textbf{Law} & \textbf{In words}\\[1mm]
+ordinary axes & $y=mx+b$ & equal steps in $x$ add equal amounts\\
+semilog axes & $y=Ce^{kx}$ & equal steps in $x$ give equal factors\\
+log-log axes & $y=Cx^p$ & equal factors in $x$ give equal factors
+\end{tabular}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}L{42mm}L{104mm}@{}}
+\toprule
+Geometric sum & $\sum_{k=0}^nr^k=\frac{1-r^{n+1}}{1-r}$ for $r\ne1$; $\ \sum_{k=0}^\infty r^k=\frac1{1-r}$ for $|r|<1$\\
+Exponential function & $Ca^x=Ce^{kx}$ with $k=\ln a$; half-life $H$: $C\cdot2^{-t/H}$\\
+The number $e$ & $\left(1+\frac rn\right)^n$ approaches $e^r$\\
+Logarithm & $y=\log_bx$ means $b^y=x$, $x>0$; $\ \log_bx=\frac{\ln x}{\ln b}$\\
+Laws & $\ln xy=\ln x+\ln y$; $\ \ln\frac xy=\ln x-\ln y$; $\ \ln x^p=p\ln x$\\
+Two readings of $Ce^{kt}$ & $k=\frac{\ln y_2-\ln y_1}{t_2-t_1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Calculate (a) $\displaystyle\sum_{k=1}^{5}(2k-1)$ and (b) $\displaystyle\sum_{k=0}^{6}3^k$. (c) Write $\frac23-\frac49+\frac8{27}-\cdots$ with a sigma sign and find its value.
+\end{problem}
+\begin{problem}
+Without a computer: \begin{mbrow}\item $\log_2\frac1{32}$\item $\log_927$\item $\ln\frac1{\sqrt e}$\item $\log_49\cdot\log_38$\end{mbrow}
+\end{problem}
+\begin{problem}
+Write as one logarithm, for $x>1$: \begin{mbrow}\item $2\ln x-\frac12\ln(x+1)$\item $\ln(x^2-1)-\ln(x-1)$\item $1+\log_{10}x$\end{mbrow}
+\end{problem}
+\begin{problem}
+Solve exactly, then to three decimals: \begin{mbrow}\item $2^{x+1}=3^{x}$\item $e^{2x}-5e^x+6=0$\item $\log_2(x+6)-\log_2x=2$\end{mbrow}
+\end{problem}
+\begin{problem}
+Solve $\ln(x-1)+\ln(x+2)=\ln(3x+1)$. Which candidate do you have to reject, and where did it come in?
+\end{problem}
+\begin{problem}
+An exponential function has $f(1)=12$ and $f(3)=3$. Find the formula, $f(0)$ and the half-life. Is there a second exponential function $C\,a^x$ through these points?
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. \begin{mbrow}\item $\ln x^2=2\ln x$ for every $x\ne0$.\item If a quantity loses 10\% ten times, nothing is left.\item $\log_{10}$ of a positive whole number with $n$ digits lies in $[n-1,n)$.\item The graphs of $a^x$ and $\left(\frac1a\right)^x$ are mirror images in the $y$-axis.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A ball falls from 2~m and rises after each bounce to 80\% of the height before. How far does it travel in all, up and down? After how many bounces does it stay below 1~cm?
+\end{problem}
+\begin{problem}
+A fund is to pay a scholarship of \$5{,}000 at the end of every year, forever. It earns 4\% a year. \begin{mbrow}\item How much money must be in it now?\item How much if the payment is to grow by 1.5\% each year after the first?\end{mbrow}
+\end{problem}
+\begin{problem}
+You save \$250 at the end of every month and earn 0.3\% a month. Show that you have $250\cdot\frac{1.003^n-1}{0.003}$ dollars after $n$ payments. How much is it after 20 years, and how much of that is interest? After how many months do you have \$100{,}000?
+\end{problem}
+\begin{problem}
+A piece of wood is 40{,}000 years old. By accident the sample contains modern carbon: 1\% of its carbon is new. Which age does the laboratory find with the half-life 5{,}730 years? Do the same for wood of 2{,}000 years, and explain why old samples are so delicate.
+\end{problem}
+\begin{problem}
+In a lake 10\% of the light is left at a depth of 6~m. \begin{mbrow}\item Without a computer: how much is left at 12~m and at 3~m?\item Write the law as $e^{-kx}$. At which depth is half of the light left?\item In another lake 1\% is left at 20~m. What is its $k$?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}\item One pump makes 72~dB. How loud are five?\item How loud are a machine of 80~dB and one of 70~dB together?\item The intensity falls with the square of the distance. By how many decibels does the level fall when you go twice as far away?\end{mbrow}
+\end{problem}
+\begin{problem}
+One step on the magnitude scale of earthquakes means about 32 times the energy. Compare the energies of magnitudes 7.8 and 6.0. Which difference in magnitude means twice the energy? Someone says that a magnitude of 8 is ``a third stronger than 6''. What would you answer?
+\end{problem}
+\begin{problem}
+The United States had 3.93 million people in 1790 and 31.4 million in 1860. \begin{mbrow}\item Find the rate $k$ and the doubling time.\item What does the law predict for 1910 and 2020? The counts were 92.2 and 331.4 million.\item What was the rate from 1910 to 2020? What do you conclude?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two tables of measurements:
+\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule
+$x$ & 5 & 10 & 20 & 40\\$y$ & 1.1 & 4.5 & 17.4 & 71\\\bottomrule\end{tabular}\qquad
+\begin{tabular}{@{}lcccc@{}}\toprule
+$x$ & 0 & 2 & 4 & 6\\$y$ & 5.0 & 7.2 & 10.4 & 15.0\\\bottomrule\end{tabular}\end{center}
+One belongs to the drag on a car at speed $x$, the other to a growing colony. Decide by ratios alone which is a power and which is exponential, and find both formulas.
+\end{problem}
+\begin{problem}
+To find a name in a sorted list, a program looks at the middle entry and throws away the half that can't contain the name. How many looks are enough for a list of 1 million names, and for 8 billion? What changes when the list doubles? A second program goes through the list from the start and needs 1 microsecond per name. How long can it take for 8 billion?
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) Compare $x^{10}$ with $1.1^x$. \begin{parts}\item At $x=100$ the power is far ahead. By which factor?\item Calculate both for $x=10{,}000$. Why does one fail, and why does it help to compare $10\ln x$ with $x\ln1.1$?\item From which whole number on is $1.1^x$ larger?\item Replace the exponent 10 by 100. Does $1.1^x$ still win?\end{parts}
+\end{problem}
+\begin{problem}
+A student writes: ``After 2 hours 64\% of the drug is left. So the body removes 18\% an hour, and after 5.6 hours everything is gone.'' Find the mistake, give the correct loss per hour, and say how much is really left after 5.6 hours. For which times is the student's line a fair approximation?
+\end{problem}
+\begin{problem}
+\begin{parts}\item On a logarithmic scale, which number lies exactly halfway between 10 and 1{,}000? Between $a$ and $b$?\item What does Chapter~1 say about this number compared with $\frac{a+b}2$?\item A newspaper shows the users of two apps on a semilog plot. The curves are parallel lines. A reader says: ``The distance stays the same, so the small one always has the same number of users less.'' Explain what stays the same.\end{parts}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+Let $n$ be a positive whole number. Prove that $\log_{10}n$ is a fraction only if $n$ is a power of 10 (with $1=10^0$). You may use that every whole number larger than 1 is a product of primes in exactly one way. (Volume~M2, Chapter~6 proves this.)
+\end{starproblem}
+\begin{starproblem}
+\begin{parts}\item Use the geometric sum to show $a^n\ge1+n(a-1)$ for every $a>0$ and every whole number $n\ge1$.\item Let $0<|r|<1$. Deduce that $|r|^n$ falls below every positive number when $n$ grows.\item Let $x_n=\left(1+\frac1n\right)^n$ and $y_n=\left(1+\frac1n\right)^{n+1}$. Show that $x_{n-1}\le x_n$ and $y_n\le y_{n-1}$ for $n\ge2$. (Look at the quotients and use (a).)\item Why does this trap exactly one number, and for which $n$ do you know it with an error below 0.01? (One such $n$ is enough.) Find a whole number $m$ for which $y_m<3$.\end{parts}
+\end{starproblem}
+\begin{starproblem}
+\begin{parts}\item Let $r\ne1$ and $S=1+2r+3r^2+\cdots+nr^{n-1}$. Use the trick of Theorem~\ref{thm:m14geo} to find a formula for $S$ without a long sum.\item What is $1+2r+3r^2+\cdots$ for $|r|<1$? (You may use that $nr^n$ then becomes as small as you like.)\item A contract pays \$1{,}000 after one year, \$2{,}000 after two years, and so on forever. What is it worth today at 5\% interest a year?\end{parts}
+\end{starproblem}
+\begin{starproblem}
+A function $f$ is defined for all real numbers, is not 0 everywhere, and satisfies $f(x+y)=f(x)f(y)$ for all $x$ and $y$. \begin{parts}\item Show that $f(0)=1$ and $f(x)>0$ for every $x$.\item Let $a=f(1)$. Show that $f(r)=a^r$ for every rational $r$.\item Suppose that $f$ is strictly increasing. Show that $f(x)=a^x$ for every real $x$.\end{parts}
+\end{starproblem}
+\begin{starproblem}
+A loan $L$ is paid back in $n$ equal payments with the monthly factor $q>1$. \begin{parts}\item Show that after $m$ payments the debt is $D_m=L\,\dfrac{q^n-q^m}{q^n-1}$.\item Show that after half of the time more than half of the loan is still owed, for every $q>1$ and every even $n$. How much is it for the loan of Example~\ref{ex:m14loan}?\item After how many payments of that loan is half of it paid back?\end{parts}
+\end{starproblem}
+\countproblems

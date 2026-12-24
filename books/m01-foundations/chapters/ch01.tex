@@ -1,0 +1,330 @@
+\chapter{Numbers, Algebra and Inequalities}
+
+\begin{opening}
+Cut a sheet of A4 paper in half. The half has the same shape as the whole sheet. What must the ratio of its sides be?
+\end{opening}
+
+\bigpicture
+
+Call the short side 1 and the long side $x$. Half the sheet has the sides $\frac x2$ and 1. Same shape means same ratio of long to short:
+\[\frac x1=\frac{1}{x/2},\qquad\text{so}\quad x^2=2\quad\text{and}\quad x=\sqrt2\approx1.414.\]
+Three lines, and all of this chapter is in them. The answer is a number that no fraction can write exactly, so we need to say what \emph{numbers} are. We rearranged an \emph{equation}, and each step has to be safe, or we get answers that are false. And we threw away $x=-\sqrt2$, because a length obeys the \emph{inequality} $x>0$.
+
+Inequalities will do more work than you expect. They say how far an approximation can be from the truth, and in this book that question comes up in every chapter. In the lab you will turn one of them into a program that finds $\sqrt2$ to eleven decimals in four steps.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=5.6cm,y=5.6cm]
+\draw[shape fill](0,0)rectangle(1.4142,1);
+\draw[mbblue,thick](0.7071,0)--(0.7071,1)(0.7071,0.5)--(1.4142,0.5)(1.0607,0)--(1.0607,0.5)(0.7071,0.25)--(1.0607,0.25);
+\node at(0.3535,0.5){A1};\node at(1.0607,0.75){A2};\node at(1.2374,0.25){A3};\node at(0.8839,0.375){A4};\node[font=\scriptsize]at(0.8839,0.125){A5 and so on};
+\draw[latex-latex](0,-0.06)--node[anchor=north]{$\sqrt2$}(1.4142,-0.06);\draw[latex-latex](-0.06,0)--node[anchor=east]{$1$}(-0.06,1);
+\end{tikzpicture}
+\caption{Every cut makes two sheets of the same shape. The ratio $\sqrt2:1$ is the only one with this property.}\label{fig:m11paper}
+\end{figure}
+
+\section{The real line}
+
+\keyidea{Real numbers are the points of a line. Fractions lie everywhere on it, but they miss most of the points.}
+
+A \term{rational number} is a fraction $\frac mn$ of whole numbers with $n\ne0$. Its decimals stop or repeat, as in $\frac14=0.25$ and $\frac{3}{11}=0.272727\ldots$ The \term[real number]{real numbers} $\mathbb R$ are all decimals, repeating or not. A real number that isn't rational is called \term[irrational number]{irrational}. $\sqrt2$ is irrational. (Volume~M2, Chapter~2 proves it.)
+
+Between any two different real numbers there is a fraction: go far enough along the decimals, and one that stops fits between them. So on a computer, or with a ruler, you never notice that $\sqrt2$ isn't a fraction. In a proof you do. The curve $y=x^2-2$ passes from below zero to above zero at $\sqrt2$, and with fractions alone it would slip through a hole there. That the real line has no holes is taken for granted here. (Volume~M3, Chapter~2 makes it precise.)
+
+You know the rules of arithmetic. They all follow from a few: $a+b=b+a$, $ab=ba$, $a(b+c)=ab+ac$, and the existence of $-a$ and, for $a\ne0$, of $\frac1a$. Division by 0 has no meaning, because no number $x$ solves $0\cdot x=1$.
+
+An \term{interval} is an unbroken piece of the line. A square bracket includes the endpoint and a round one leaves it out:
+\[[a,b]:\ a\le x\le b,\qquad(a,b):\ a<x<b,\qquad[a,\infty):\ x\ge a.\]
+The symbol $\infty$ isn't a number. It says that the interval doesn't end.
+
+\quickq{Write $0.1\overline{6}=0.1666\ldots$ as a fraction. (Subtract a tenth of the number, or multiply by 10 and subtract.)}
+
+\section{Exponents and roots}
+
+\keyidea{Most rules for powers follow from one: $a^{m+n}=a^m a^n$. It also decides what $a^0$, $a^{-n}$ and $a^{1/n}$ have to mean.}
+
+For a whole number $n\ge1$, $a^n$ is a product of $n$ factors. If the rule $a^{m+n}=a^ma^n$ is to hold for \emph{every} exponent, there is no choice left:
+\[a^0\cdot a^n=a^n\ \Rightarrow\ a^0=1,\qquad a^{-n}\cdot a^n=1\ \Rightarrow\ a^{-n}=\frac1{a^n},\qquad\bigl(a^{1/n}\bigr)^n=a\ \Rightarrow\ a^{1/n}=\sqrt[n]a.\]
+
+\begin{property}{Powers}\label{prop:m11powers}
+For $a,b>0$ and rational exponents $r,s$:
+\[a^{r+s}=a^ra^s,\qquad a^{r-s}=\frac{a^r}{a^s},\qquad(a^r)^s=a^{rs},\qquad(ab)^r=a^rb^r,\qquad a^{m/n}=\sqrt[n]{a^m}.\]
+\end{property}
+
+The condition $a>0$ matters: $\bigl((-1)^2\bigr)^{1/2}=1$, but $(-1)^{2\cdot1/2}=-1$. The reason is that $\sqrt a$ stands for the root that is \emph{not negative}, so $\sqrt9=3$ and never $-3$. The equation $x^2=9$ has two solutions, and you write them $\pm\sqrt9$. So
+\[\sqrt{x^2}=|x|,\]
+where $|x|$, the \term{absolute value}, is $x$ for $x\ge0$ and $-x$ for $x<0$. Try $x=-5$.
+
+A root in a denominator is easier to handle on top. Multiply by the \term{conjugate}, the same expression with the other sign, and use $(u-v)(u+v)=u^2-v^2$:
+\[\frac1{\sqrt{x+1}-\sqrt x}=\frac{\sqrt{x+1}+\sqrt x}{(x+1)-x}=\sqrt{x+1}+\sqrt x.\]
+This isn't only for beauty. On a computer, $\sqrt{x+1}-\sqrt x$ for $x=10^{15}$ is the difference of two nearly equal numbers, and most of the stored digits cancel. The form $\frac1{\sqrt{x+1}+\sqrt x}$ keeps them all.
+
+\begin{example}{The size of a sheet of A0}\label{ex:m11a0}
+A sheet of A0 has the area 1~m$^2$ and sides in the ratio $\sqrt2:1$. How long are they?
+
+\solution
+Let the short side be $s$. Then $s\cdot\sqrt2\,s=1$, so $s^2=2^{-1/2}$ and
+\[s=2^{-1/4}\approx0.841\text{ m},\qquad\sqrt2\,s=2^{1/2-1/4}=2^{1/4}\approx1.189\text{ m}.\]
+Four cuts later you have A4. Each cut divides the area by 2 and so every length by $\sqrt2$, which gives $2^{-1/4}\cdot2^{-2}\approx0.210$ m for the short side. Measure one.
+\end{example}
+
+\quickq{Simplify $\dfrac{(8x^6)^{1/3}}{x^{-1}}$ for $x>0$.}
+
+\section{The quadratic equation}\index{quadratic formula}
+
+\keyidea{Complete the square, and every quadratic equation becomes $(\text{something})^2=\text{number}$.}
+
+$x^2+6x$ is a square of side $x$ with two strips of width 3. The corner that is missing has the area $3^2=9$, so $x^2+6x=(x+3)^2-9$. In general
+\[x^2+px=\Bigl(x+\frac p2\Bigr)^2-\frac{p^2}4.\]
+
+\begin{theorem}{Quadratic formula}\label{thm:m11quad}
+Let $a\ne0$. The real solutions of $ax^2+bx+c=0$ are
+\[x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.\]
+There are two if the \term{discriminant} $D=b^2-4ac$ is positive, one if $D=0$, and none if $D<0$.
+\end{theorem}
+\begin{proof}
+Divide by $a$ and complete the square:
+\[x^2+\frac bax+\frac ca=0\iff\Bigl(x+\frac b{2a}\Bigr)^2=\frac{b^2}{4a^2}-\frac ca=\frac{b^2-4ac}{4a^2}.\]
+A square can't be negative, so there is no solution for $D<0$. Otherwise $x+\frac b{2a}=\pm\frac{\sqrt D}{2|a|}$, and since both signs occur, $|a|$ may be replaced by $a$.
+\end{proof}
+
+If the solutions are $x_1$ and $x_2$ (equal when $D=0$), then
+\[ax^2+bx+c=a(x-x_1)(x-x_2),\qquad x_1+x_2=-\frac ba,\qquad x_1x_2=\frac ca.\]
+Multiply out the product to see it. These relations check a solution in seconds. They also give a second root from the first one: if $x_1=2$ solves $3x^2-5x-2=0$, then $x_1x_2=-\frac23$ and so $x_2=-\frac13$.
+
+\begin{example}{How deep is the well?}
+You drop a stone into a well and hear the splash after $T=3.0$~s. Sound travels at 340~m/s, and a stone falls $4.9t^2$ meters in $t$ seconds. How deep is the water?
+
+\solution
+\step{Equation} The stone falls for $t$ seconds, and the sound comes up in the remaining $3-t$. Both cover the depth: $4.9t^2=340(3-t)$, or $4.9t^2+340t-1020=0$.
+
+\step{Solve} $t=\frac{-340+\sqrt{340^2+4\cdot4.9\cdot1020}}{9.8}\approx2.8804$. The other solution is negative and has no meaning here.
+
+\step{Depth} $4.9\cdot2.8804^2\approx40.7$ m. Without the time for the sound you would have said 44.1~m.
+\end{example}
+
+\quickq{For which numbers $k$ does $x^2+kx+9=0$ have exactly one solution?}
+
+\section{Equations without false solutions}
+
+\keyidea{Some steps can be undone and some can't. A step that can't be undone may add false solutions, so test the candidates. A step that divides may lose true ones.}
+
+Two equations are \term[equivalent equations]{equivalent}, written $\iff$, if they have the same solutions. Adding the same number to both sides is a reversible step, and so is multiplying by a number that isn't 0. Squaring runs only one way, written $\Rightarrow$: from $u=v$ follows $u^2=v^2$, but from $u^2=v^2$ follows only $u=v$ \emph{or} $u=-v$.
+
+\begin{example}{A root equation}
+Solve $\sqrt{x+7}=x-5$.
+
+\solution
+\step{Square} $\Rightarrow\ x+7=x^2-10x+25$, so $x^2-11x+18=0$, and $(x-9)(x-2)=0$. The candidates are 9 and 2.
+
+\step{Test} $x=9$: $\sqrt{16}=4=9-5$, true. $x=2$: $\sqrt9=3$, but $2-5=-3$, false. The only solution is 9. The candidate 2 solves $-\sqrt{x+7}=x-5$, which has the same square.
+\end{example}
+
+\begin{mistake}
+To solve $x^2=5x$, don't divide by $x$. You would get $x=5$ and lose $x=0$. Move everything to one side and factor: $x(x-5)=0$. A product is 0 exactly when at least one factor is 0, and so you see both solutions.
+\end{mistake}
+
+\quickq{Solve $\sqrt{2x+3}=x$.}
+
+\section{Absolute value and inequalities}\index{triangle inequality}
+
+\keyidea{$|x-a|$ is the distance between $x$ and $a$. So $|x-a|<d$ says that $x$ is closer to $a$ than $d$, and this is how we will write ``the error is less than $d$''.}
+
+For inequalities two rules are enough. You may add any number to both sides. You may multiply both sides by a \emph{positive} number, but if you multiply by a negative one, turn the sign around: $2<3$, but $-2>-3$. So never multiply by an expression like $x-1$ whose sign you don't know.
+
+Read as a distance,
+\[|x-a|<d\iff a-d<x<a+d.\]
+A shaft of $20\pm0.05$~mm has a diameter $x$ with $|x-20|\le0.05$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=1.1cm]
+\draw[-latex](-4.6,0)--(4.8,0);
+\draw[mbblue,line width=2.2pt](-2.5,0)--(2.5,0);
+\foreach\x/\l in{-2.5/{$a-d$},0/{$a$},2.5/{$a+d$}}{\draw(\x,0.09)--(\x,-0.09);\node[anchor=north]at(\x,-0.12){\l};}
+\draw[mbblue,fill=white,thick](-2.5,0)circle(2pt)(2.5,0)circle(2pt);\node[dot]at(0,0){};\node[dot]at(1.3,0){};\node[anchor=north]at(1.3,-0.12){$x$};
+\draw[latex-latex](0,0.32)--node[anchor=south]{$|x-a|$}(1.3,0.32);
+\end{tikzpicture}
+\caption{The inequality $|x-a|<d$ describes the open interval around $a$ of radius $d$.}\label{fig:m11abs}
+\end{figure}
+
+\begin{theorem}{Triangle inequality}\label{thm:m11tri}
+For all real $a$ and $b$, $\quad|a+b|\le|a|+|b|$.
+\end{theorem}
+\begin{proof}
+Always $a\le|a|$ and $b\le|b|$, so $a+b\le|a|+|b|$. In the same way $-(a+b)\le|a|+|b|$. And $|a+b|$ is one of the two numbers $a+b$ and $-(a+b)$.
+\end{proof}
+
+\begin{example}{Errors add up at most}\label{ex:m11err}
+Two parts are $50$ mm and $30$ mm long, each with an error of at most $0.2$ mm. What can you say about the total length?
+
+\solution
+Write the true lengths as $50+u$ and $30+v$ with $|u|\le0.2$ and $|v|\le0.2$. Then the total differs from 80 by $|u+v|\le|u|+|v|\le0.4$. The errors may cancel in part, but you can't count on it.
+\end{example}
+
+\quickq{Write the interval $(2,8)$ as an inequality $|x-a|<d$.}
+
+\section{The inequality of the means}\index{inequality of the means}
+
+\keyidea{A square can't be negative. This one fact shows that the geometric mean $\sqrt{ab}$ is never larger than the arithmetic mean $\frac{a+b}2$.}
+
+\begin{theorem}{Arithmetic and geometric mean}\label{thm:m11amgm}
+For $a,b\ge0$,
+\[\sqrt{ab}\le\frac{a+b}2,\]
+with equality only for $a=b$.
+\end{theorem}
+\begin{proof}
+$0\le\bigl(\sqrt a-\sqrt b\bigr)^2=a-2\sqrt{ab}+b$. Bring $2\sqrt{ab}$ to the other side and divide by 2. Equality means $\sqrt a=\sqrt b$.
+\end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=0.95cm,y=0.95cm]
+\draw[mbblue,thick](0,0)arc(180:0:2.5);\draw[thick](0,0)--(5,0);
+\draw[main,very thick](4,0)--node[anchor=east]{$\sqrt{ab}$}(4,2);\draw[other](2.5,0)--node[anchor=east,pos=0.74]{$\frac{a+b}2$}(2.5,2.5);
+\draw[helper](0,0)--(4,2)--(5,0);
+\path(0,0)coordinate(A)(4,2)coordinate(H)(5,0)coordinate(B)(4,0)coordinate(F);\pic[rt]{right angle=H--F--A};\pic[rt]{right angle=A--H--B};
+\draw[latex-latex](0,-0.28)--node[anchor=north]{$a$}(4,-0.28);\draw[latex-latex](4,-0.28)--node[anchor=north]{$b$}(5,-0.28);
+\end{tikzpicture}
+\caption{In a half-circle over $a+b$ the height at the meeting point is $\sqrt{ab}$ (Problem~20). It can't be longer than the radius.}\label{fig:m11amgm}
+\end{figure}
+
+This solves many problems about the best shape without any calculus. If a sum is fixed, the product is largest when the two parts are equal. If a product is fixed, the sum is smallest when they are equal.
+
+\begin{example}{The best rectangle}
+You have 60 m of fence. Which rectangle encloses the largest area? And which one, if a straight wall serves as one side?
+
+\solution
+\step{No wall} The sides satisfy $a+b=30$, so $ab\le\left(\frac{30}2\right)^2=225$ m$^2$, reached only by the square with $a=b=15$.
+
+\step{With a wall} Now $2a+b=60$, where $b$ runs along the wall. Use the theorem for the numbers $2a$ and $b$: $2a\cdot b\le30^2$, so $ab\le450$ m$^2$. Equality needs $2a=b=30$. The best plot is 15~m deep and 30~m wide, twice the area of the square.
+\end{example}
+
+\quickq{How small can $x+\frac{16}x$ be for $x>0$, and where?}
+
+\lab{A square root in four steps}{variables, \cmd{format}, \cmd{fprintf}, \cmd{sqrt}, \cmd{abs}, script files}
+
+If $x$ is larger than $\sqrt2$, then $\frac2x$ is smaller, and the other way round. So $\sqrt2$ lies between them, and their mean should be a better guess than $x$. The rule is
+\[x_{\text{new}}=\frac12\Bigl(x+\frac2x\Bigr).\]
+Start MATLAB, or the free program GNU Octave. Type \cmd{x = 1} and press Enter. The computer stores the number under the name \cmd{x} and shows it. A semicolon at the end hides the result. The equals sign isn't an equation here. It is an order: calculate the right side and store it under the name on the left. So \cmd{x = (x + 2/x)/2} is meaningful, and you can repeat it.
+
+Commands that you want to keep go into a file, a \emph{script}. Save these lines as \cmd{ch01\_root.m} and run them by typing \cmd{ch01\_root}. Everything after \% is a note for the reader. \cmd{format long} shows about 15 digits in place of 5. \cmd{fprintf} prints a text with numbers in it: \cmd{\%.12f} stands for a number with 12 decimals, \cmd{\%.4e} for one with a power of ten, and \cmd{\textbackslash n} starts a new line.
+
+\labcode{labs/ch01_root.m}
+\labout{labs/out/ch01_root.txt}
+
+The number \cmd{8.5786e-02} means $8.5786\cdot10^{-2}$. Look at the errors: each is roughly the square of the one before, times a third. That can be proved in one line. If $x=\sqrt2+e$, then
+\[\frac12\Bigl(x+\frac2x\Bigr)-\sqrt2=\frac{x^2-2\sqrt2\,x+2}{2x}=\frac{(x-\sqrt2)^2}{2x}=\frac{e^2}{2x}.\]
+So the number of correct digits doubles at every step, and after the first step $x$ is never below $\sqrt2$, which is again the inequality of the means.
+
+\textbf{Now you.} (a)~Start with $x=100$ and then with $x=-1$. What happens? (b)~Change the script so that it finds $\sqrt{10}$. (c)~Calculate $\sqrt{10^{15}+1}-\sqrt{10^{15}}$ in the two ways of Section~1.2:
+\cmd{sqrt(1e15 + 1) - sqrt(1e15)} and \cmd{1/(sqrt(1e15 + 1) + sqrt(1e15))}. Which result do you trust, and how large is the other one's error in percent?
+
+\begin{keepbox}{Is this step safe?}
+\begin{tabular}{@{}L{0.53\linewidth}@{\enspace}L{0.42\linewidth}@{}}
+\textbf{Step} & \textbf{Danger}\\[1mm]
+Add a number, multiply by a number $\ne0$ & none\\
+Square, or multiply by an expression with $x$ & may add solutions: test them\\
+Divide by an expression with $x$ & may lose solutions: factor instead\\
+Take the root of both sides & write $\sqrt{u^2}=|u|$, or $\pm$\\
+Multiply an inequality by a negative number & turn the sign around
+\end{tabular}
+\end{keepbox}
+
+\begingroup\renewcommand{\Needspace}[1]{}
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{42mm}L{104mm}@{}}
+\toprule
+Powers & $a^{r+s}=a^ra^s$ for $a>0$; $\ a^{-r}=\frac1{a^r}$; $\ a^{m/n}=\sqrt[n]{a^m}$; $\ \sqrt{x^2}=|x|$\\
+Quadratic equation & $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$; sum of roots $-\frac ba$, product $\frac ca$\\
+Distance & $|x-a|<d\iff a-d<x<a+d$\\
+Triangle inequality & $|a+b|\le|a|+|b|$\\
+Means & $\sqrt{ab}\le\frac{a+b}2$ for $a,b\ge0$, equality only for $a=b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+\endgroup
+
+\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Which of these numbers are rational? Write the rational ones as fractions.
+\begin{rowparts}\item $0.\overline{36}$\item $\sqrt{0.09}$\item $\sqrt{18}-3\sqrt2$\item $\sqrt2+1$\end{rowparts}
+(You may use that $\sqrt2$ is irrational.)
+\end{problem}
+\begin{problem}
+Calculate without a computer:
+\begin{rowparts}\item $27^{2/3}$\item $16^{-3/4}$\item $\bigl(\tfrac49\bigr)^{-1/2}$\item $\dfrac{2^{10}\cdot4^{-3}}{8}$\end{rowparts}
+\end{problem}
+\begin{problem}
+Remove the root from the denominator: \begin{mbrow}\item $\dfrac6{\sqrt3}$\item $\dfrac{1}{3-\sqrt7}$\item $\dfrac{x-4}{\sqrt x-2}$ for $x\ge0$, $x\ne4$\end{mbrow}
+\end{problem}
+\begin{problem}
+Solve by completing the square: \begin{mbrow}\item $x^2-8x+3=0$\item $2x^2+6x+5=0$\end{mbrow}
+\end{problem}
+\begin{problem}
+Write as an interval, or as two: \begin{mbrow}\item $|x-3|\le5$\item $|2x+1|<7$\item $|x|>4$\end{mbrow}
+\end{problem}
+\begin{problem}
+Solve, and say which steps you couldn't undo: \begin{mbrow}\item $\sqrt{5x-4}=x$\item $\sqrt{x+2}=-3$\item $3x^3=12x$\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. \begin{mbrow}\item $\sqrt{a^2+b^2}=a+b$ for $a,b\ge0$.\item If $a<b$, then $a^2<b^2$.\item If $0<a<b$, then $\frac1a>\frac1b$.\item $|a-b|\ge|a|-|b|$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+One root of $5x^2+bx-6=0$ is $x=2$. Find $b$ and the other root without the quadratic formula.
+\end{problem}
+\begin{problem}
+Paper in the B series also halves to the same shape. The short side of B0 is 1~m. Find both sides of B5 in millimeters.
+\end{problem}
+\begin{problem}
+A phone screen has the diagonal 16.0~cm and the sides in the ratio $20:9$. Find its width, height and area. Then find the area of a square screen with the same diagonal. Why do the sellers prefer to quote the diagonal?
+\end{problem}
+\begin{problem}
+You ride to a friend at $u$ km/h and return the same way at $v$ km/h. Show that the average speed for the whole trip is $\frac{2uv}{u+v}$, and that it is never larger than $\frac{u+v}2$.
+\end{problem}
+\begin{problem}
+A resistor of $R_1$ ohms in parallel with one of $R_2$ ohms has the total resistance $R$ with $\frac1R=\frac1{R_1}+\frac1{R_2}$. One of them is 30 ohms larger than the other, and $R=20$ ohms. Find both.
+\end{problem}
+\begin{problem}
+Solve \begin{mbrow}\item $\dfrac x{x-2}+\dfrac1{x+2}=\dfrac8{x^2-4}$\item $x^4-5x^2+4=0$\item $x-5\sqrt x+6=0$\end{mbrow}
+\end{problem}
+\begin{problem}
+For which $x$ is $\dfrac{x+1}{x-3}\ge2$? (Don't multiply by $x-3$ before you know its sign.)
+\end{problem}
+\begin{problem}
+A box without a lid has a square base of side $x$ and holds 4 liters, all lengths in decimeters. Show that its surface is $x^2+\frac{16}x$. Calculate it for $x=1,2,3$, and then use the inequality of the means for \emph{three} numbers, $\sqrt[3]{abc}\le\frac{a+b+c}3$, with $x^2,\frac8x,\frac8x$ to find the smallest possible surface. (Problem~21 proves that inequality.)
+\end{problem}
+\begin{problem}
+You measure the sides of a rectangle as 40.0~cm and 25.0~cm, each with an error of at most 0.1~cm. Show that the error of the area is at most $6.51$~cm$^2$. Which side contributes more, and why?
+\end{problem}
+\begin{problem}
+Simplify $\sqrt{3+2\sqrt2}$ to the form $p+\sqrt q$ with whole numbers $p$ and $q$. Then find $\sqrt{11-6\sqrt2}$.
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+(Computer.) \begin{parts}\item Use the rule $x_{\text{new}}=\frac12(x+\frac cx)$ for $c=3$, $30$ and $3000$, always from $x=1$. How many steps does each take until the error is below $10^{-10}$?\item For large $x$ the rule nearly halves $x$. Use this to explain the difference.\item Suggest a better first guess than 1 for a number $c=m\cdot4^k$ with $1\le m<4$.\end{parts}
+\end{problem}
+\begin{problem}
+A student ``proves'' that $1=2$. Let $a=b\ne0$. Then $a^2=ab$, so $a^2-b^2=ab-b^2$, so $(a-b)(a+b)=b(a-b)$, so $a+b=b$, so $2b=b$ and $2=1$. Find the step that fails and explain it with the list at the end of the lab. Then invent a false ``proof'' of your own that uses a square root.
+\end{problem}
+\begin{problem}
+In Figure~\ref{fig:m11amgm} the two dashed lines meet at a right angle on the circle (Chapter~5 shows why). Use the Pythagorean theorem in the three right triangles to show that the height is $\sqrt{ab}$. Where in the figure do you see that equality needs $a=b$?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+\begin{parts}\item Prove $\sqrt[4]{abcd}\le\frac{a+b+c+d}4$ for $a,b,c,d\ge0$. (Use the theorem for two numbers three times.)\item Now let $a,b,c\ge0$ and put $d=\frac{a+b+c}3$. Deduce $\sqrt[3]{abc}\le\frac{a+b+c}3$.\item When does equality hold?\end{parts}
+\end{starproblem}
+\begin{starproblem}
+Let $p$ and $q$ be positive whole numbers. \begin{parts}\item Show that $\left|\frac pq-\sqrt2\right|=\dfrac{|p^2-2q^2|}{q^2\left(\frac pq+\sqrt2\right)}$.\item Deduce that $\left|\frac pq-\sqrt2\right|>\frac1{4q^2}$ if $\frac pq<2$. (Why is $p^2-2q^2$ not 0?) So a fraction with a small denominator can't come very close.\item Show that with $\frac pq$ also $\frac{p+2q}{p+q}$ approximates $\sqrt2$, and that $|p^2-2q^2|$ keeps its value. Start at $\frac11$ and find a fraction that misses $\sqrt2$ by less than $10^{-5}$.\end{parts}
+\end{starproblem}
+\begin{starproblem}
+For which real $m$ does $\sqrt{x+m}=x$ have two, one or no real solutions? Draw a picture that explains the answer.
+\end{starproblem}
+\begin{starproblem}
+Prove for all real $x,y,z$: \begin{parts}\item $x^2+y^2+z^2\ge xy+yz+zx$. When does equality hold?\item $\bigl||x|-|y|\bigr|\le|x-y|$.\item If $x,y,z>0$ and $x+y+z=1$, then $\frac1x+\frac1y+\frac1z\ge9$.\end{parts}
+\end{starproblem}
+\begin{starproblem}
+Two trains start at the same time, one from $A$ to $B$ and one from $B$ to $A$, each at its own constant speed. After they meet, the first needs 4 more hours and the second 9 more hours to arrive. \begin{parts}\item How long do they travel before they meet? \item Show that for the remaining times $s$ and $t$ the answer is always $\sqrt{st}$, and that the ratio of the speeds is $\sqrt{t}:\sqrt s$.\end{parts}
+\end{starproblem}
+\countproblems
