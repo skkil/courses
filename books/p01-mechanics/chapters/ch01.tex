@@ -1,0 +1,482 @@
+\chapter{Motion and Newton's Laws}
+
+\begin{opening}
+Can you find a car's whole journey from nothing but the push of the seat in your back? And how far off are you after a minute?
+\end{opening}
+
+\bigpicture
+
+You can, if you know where the car was at the start and how fast it was moving. Suppose the seat pushes your 80~kg forward with 160~N. Newton's second law turns the push into an acceleration, $\frac{160}{80}=2.0$~m/s$^2$. Add up the acceleration and you have the velocity. Add up the velocity and you have the position (Figure~\ref{fig:p11trip}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=middle,axis y line=left,width=5.4cm,height=3.5cm,xmin=0,xmax=20,ymin=-3.6,ymax=3.2,xtick={6,14,18},xticklabels={,,},ytick={-3,2},xlabel={},ylabel={$a$ (m/s$^2$)}]
+\addplot[main,line width=1.2pt]coordinates{(0,2)(6,2)(6,0)(14,0)(14,-3)(18,-3)(18,0)(19,0)};
+\node[font=\scriptsize,anchor=north]at(axis cs:6,0){6};\node[font=\scriptsize,anchor=south]at(axis cs:14,0){14};\node[font=\scriptsize,anchor=south]at(axis cs:18,0){18};
+\end{axis}
+\begin{axis}[xshift=5.15cm,mbaxis,axis x line=bottom,axis y line=left,width=5.4cm,height=3.5cm,xmin=0,xmax=20,ymin=0,ymax=15,xtick={6,14,18},ytick={6,12},xlabel={$t$ (s)},ylabel={$v$ (m/s)}]
+\addplot[draw=none,fill=mbtint]coordinates{(0,0)(6,12)(14,12)(18,0)}\closedcycle;
+\addplot[main,line width=1.2pt]coordinates{(0,0)(6,12)(14,12)(18,0)(19,0)};
+\node[font=\scriptsize]at(axis cs:10,5.5){area 156 m};
+\end{axis}
+\begin{axis}[xshift=10.2cm,mbaxis,axis x line=bottom,axis y line=left,width=5.1cm,height=3.5cm,xmin=0,xmax=20,ymin=0,ymax=200,xtick={6,14,18},ytick={50,100,150},xlabel={$t$ (s)},ylabel={$x$ (m)}]
+\addplot[helper,domain=0:6,samples=20]{x^2+0.05*x^2};
+\addplot[helper,domain=6:14,samples=20]{36+12*(x-6)+0.05*x^2};
+\addplot[helper,domain=14:18,samples=20]{132+12*(x-14)-1.5*(x-14)^2+0.05*x^2};
+\addplot[main,line width=1.2pt,domain=0:6,samples=20]{x^2};
+\addplot[main,line width=1.2pt,domain=6:14,samples=2]{36+12*(x-6)};
+\addplot[main,line width=1.2pt,domain=14:18,samples=20]{132+12*(x-14)-1.5*(x-14)^2};
+\end{axis}
+\end{tikzpicture}
+\caption{A car from one traffic light to the next. Each graph is the integral of the one before. Dashed: what a sensor finds that always reads 0.1~m/s$^2$ too much.}\label{fig:p11trip}
+\end{figure}
+
+But errors add up too. If the sensor reads only 0.02~m/s$^2$ too much, you are wrong by 36~m after one minute and by 144~m after two.
+
+The way from force to motion is always the same: find all forces on the body, divide by its mass, integrate twice. If no formula comes out, the computer adds up small steps. The same way explains why a mouse walks away from a fall that kills a horse.
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Numbers you can trust}
+
+\keyidea{A measured value is a number, a unit and an uncertainty. Units catch wrong formulas, a rough estimate catches wrong results, and independent uncertainties add in squares.}
+
+\textbf{Units.}\index{units} The SI measures length in meters, mass in kilograms and time in seconds. The other units of mechanics are products of these: 1~N~=~1~kg\,m/s$^2$ for a force, 1~J~=~1~N\,m for energy, 1~W~=~1~J/s for power. (Since 2019 the units rest on fixed natural constants, the meter for example on the speed of light.) All terms of a sum and both sides of an equation must have the same unit.\index{dimensional consistency} So a braking distance that depends on the speed $v$ and the deceleration $a$ must be a number times $\frac{v^2}a$, the only length you can make from them. At twice the speed it is four times as long.
+
+\textbf{Estimates.}\index{estimate} Find the power of ten before you calculate. A car tire loses about 6~mm of rubber in 40{,}000~km. It is about 2~m around, so it makes $2\cdot10^7$ turns, and each turn takes off $3\cdot10^{-10}$~m, the size of an atom.
+
+\textbf{Uncertainty.} Measure the same thing $n$ times. The readings $x_i$ scatter around their mean $\bar x$ with the \term{standard deviation} $s=\sqrt{\frac1{n-1}\sum(x_i-\bar x)^2}$. This is the typical error of \emph{one} reading. The mean is better, with the \term[uncertainty]{uncertainty} $\Delta x=\frac s{\sqrt n}$. The \term[relative uncertainty]{relative uncertainty} is $\frac{\Delta x}x$.
+
+\begin{property}{Independent uncertainties add in squares}\label{prop:p11err}\index{uncertainty!combining}
+Let $x$ and $y$ have small, independent uncertainties $\Delta x$ and $\Delta y$.
+\begin{parts}
+\item For $q=x+y$ and $q=x-y$: $\ (\Delta q)^2=(\Delta x)^2+(\Delta y)^2$.
+\item For $q=C\,x^m\,y^n$: $\ \left(\dfrac{\Delta q}q\right)^2=\left(m\,\dfrac{\Delta x}x\right)^2+\left(n\,\dfrac{\Delta y}y\right)^2$.
+\end{parts}
+\end{property}
+
+\textbf{Why.} If the errors are $\delta x$ and $\delta y$, the sum is wrong by $\delta x+\delta y$, and the square of this is $\delta x^2+\delta y^2+2\,\delta x\,\delta y$. Independent errors have the same sign as often as opposite signs, so on average the last term vanishes. For (b), $(x+\delta x)^m\approx x^m\bigl(1+m\frac{\delta x}x\bigr)$, so the \emph{relative} errors add, with the factors $m$ and $n$. Then use (a). By (a) the sum of $n$ readings is uncertain by $\sqrt n\,s$, so the mean by $\frac{\sqrt n\,s}n$. (Full proof: Volume~M10, Chapter~3.)
+
+You drop a ball from $h=2.00\pm0.01$~m and stop the time: 0.63, 0.66, 0.62, 0.65, 0.64~s. The mean is 0.640~s with $s=0.016$~s, so $\Delta t=0.007$~s. Then $g=\frac{2h}{t^2}=9.77$~m/s$^2$, and $\frac{\Delta g}g=\sqrt{(0.5\%)^2+(2\cdot1.1\%)^2}=2.3\%$. So $g=9.8\pm0.2$~m/s$^2$. The time enters twice, so get a better clock, not a better ruler.
+
+\quickq{(a) The speed of long waves on deep water depends on $g$ and the wavelength $\lambda$. Which combination is a speed? (b) A floor measures $4.00\pm0.02$~m by $5.00\pm0.02$~m. Find its area with the uncertainty.}
+
+\section{Velocity and acceleration}
+
+\keyidea{Velocity is the derivative of the position, acceleration the derivative of the velocity. On the way back you integrate, and you need two starting values. A constant error $b$ of the acceleration grows to $\frac12bt^2$ in the position.}
+
+Let $\vc r=(x,y,z)$ be the position. A dot means the derivative with respect to \emph{time}:\index{dot notation}
+\[\text{\term{velocity}}\ \ \vc v=\dot{\vc r}=(\dot x,\dot y,\dot z),\qquad\text{\term{acceleration}}\ \ \vc a=\dot{\vc v}=\ddot{\vc r}.\]
+The \term{speed} is the number $v=|\vc v|$. If you have only measured positions, $h$ seconds apart, take the slope between the neighbors: $\dot x(t)\approx\frac{x(t+h)-x(t-h)}{2h}$.
+
+\begin{theorem}{From acceleration to position}\label{thm:p11back}\index{initial values}
+Let $\vc a(t)$ be continuous, or jump only at a few moments, and let $\vc r_0$, $\vc v_0$ be the values at $t=0$. Then
+\[\vc v(t)=\vc v_0+\int_0^t\vc a(s)\,ds,\qquad\vc r(t)=\vc r_0+\int_0^t\vc v(s)\,ds,\]
+and no other motion has this acceleration and this start. On a line with \textbf{constant} $a$ this gives
+\[v=v_0+at,\qquad x=x_0+v_0t+\tfrac12at^2,\qquad v^2=v_0^2+2a\,(x-x_0).\]
+\end{theorem}
+
+The last formula comes from $x-x_0=\frac{v_0+v}2\,t$ and $t=\frac{v-v_0}a$. In Figure~\ref{fig:p11trip} the car brakes from 12~m/s with 3~m/s$^2$, so it needs $\frac{12^2}{2\cdot3}=24$~m.
+
+\textbf{How sure is the position?}\index{inertial navigation}\index{sensor bias} Suppose the sensor shows $a+b$ with a constant error, a \emph{bias} $b$. Then the velocity is wrong by $bt$ and the position by $\frac12bt^2$. With $b=0.02$~m/s$^2$ this makes 36~m after a minute and 3.6~km after ten. Noise that is up as often as down mostly cancels. So measure the bias while the car stands still, and subtract it.
+
+\quickq{A tram starts from rest with $a=1.5-0.25\,t$ (in m/s$^2$, $t$ in s) and stops accelerating at $t=6$~s. How fast is it then, and how far has it gone?}
+
+\section{Throws and moving observers}
+
+\keyidea{Each component moves by itself, so a thrown body moves evenly to the side and falls at the same time. To see a motion from a moving place, subtract the velocity of the place.}
+
+Without air every body near the ground has the same acceleration, $g=9.81$~m/s$^2$ downward.\par\smallskip
+
+\begin{minipage}[c]{86mm}
+\begin{theorem}{Projectile without air}\label{thm:p11proj}\index{projectile}
+A body starts at the origin with the speed $v_0$ at the angle $\theta$ above the horizontal. Then
+\[x=v_0\cos\theta\;t,\qquad y=v_0\sin\theta\;t-\tfrac12gt^2.\]
+It rises to $\dfrac{v_0^2\sin^2\theta}{2g}$ and is back at the starting height after the time $\dfrac{2v_0\sin\theta}g$, at the distance (\emph{range})
+\[R=\frac{v_0^2\sin2\theta}g.\]
+\end{theorem}
+\end{minipage}\hfill\begin{minipage}[c]{66mm}\centering
+\begin{tikzpicture}[fig,scale=0.72]
+% v0 = 12 m/s, 60 deg, 1 unit = 2 m ; R = 12.71 m, H = 5.505 m
+\ground{(-0.5,0)}{(7.2,0)}
+\draw[main,domain=0:2.1186,samples=60]plot({3*\x},{5.19615*\x-2.4525*\x*\x});
+\draw[helper,domain=0:1.22317,samples=60]plot({5.19615*\x},{3*\x-2.4525*\x*\x});
+% velocity arrows at t = 0, 1.0593 (top), 1.7 ; 1 m/s = 0.16
+\draw[velo](0,0)--++(0.96,1.6628)node[anchor=east,xshift=-1mm]{$\vc v_0$};
+\coordinate(T)at(3.1780,2.7523);\draw[velo](T)--++(0.96,0);
+\coordinate(S)at(5.1,1.7457);\draw[velo](S)--++(0.96,-1.0056)node[anchor=west]{$\vc v$};
+\draw[accel](T)--++(0,-0.95)node[anchor=west,black]{$\vc g$};\draw[accel](S)--++(0,-0.95);
+\fill[mbblue](T)circle(2.2pt)(S)circle(2.2pt);
+\coordinate(O)at(0,0);\coordinate(A)at(1,0);\coordinate(B)at(60:1);\pic[ang,angle radius=4.5mm,"$\theta$",angle eccentricity=1.55]{angle=A--O--B};
+\end{tikzpicture}
+
+{\small Thrown at $60\dg$. The dashed throw at $30\dg$ has the same range.}
+\end{minipage}
+
+\begin{proof}[Proof]
+Here $\vc a=(0,-g)$. Integrate twice from $\vc v_0=(v_0\cos\theta,v_0\sin\theta)$. At the top $\dot y=0$, so $t=\frac{v_0\sin\theta}g$. And $y=0$ holds at $t=0$ and at twice this time, when $x=\frac{2v_0^2\cos\theta\sin\theta}g$.
+\end{proof}
+
+The range is largest at $45\dg$, and $\theta$ and $90\dg-\theta$ give the same one. So a tape is enough to measure a garden hose. At $45\dg$ its jet lands 3.2~m away at the same height, so the water leaves with $v_0=\sqrt{gR}=5.6$~m/s, and an opening of 8~mm (50~mm$^2$) gives 0.28~L each second. (Air can take a third off the range of a fast ball.)
+
+\textbf{Moving observers.}\index{relative velocity}\index{Galilean transformation} A train or the air moves with the velocity $\vc u$. Seen from it, a body has the velocity $\vc v'$. Positions add like arrows, and so do their derivatives: $\vc v=\vc u+\vc v'$ and $\vc a=\dot{\vc u}+\vc a'$. If $\vc u$ is constant, both observers find the same acceleration. For example, a small plane flies at 70~m/s through the air, and the wind blows with 20~m/s from the west. To fly north, it must point west of north by $\theta$ with $70\sin\theta=20$, so $\theta=16.6\dg$. Over the ground it makes $70\cos\theta=67$~m/s. (Near the speed of light this fails, Volume~P17, Chapter~1.)
+
+\quickq{Rain falls straight down at 8~m/s. You ride a bicycle at 5~m/s. From which direction do the drops hit you, and how fast?}
+
+\section{Newton's laws}
+
+\keyidea{A net force changes the velocity: $\vc F=m\vc a$. Forces come in pairs that act on two different bodies. A scale or a sensor feels the push of what holds it, never gravity itself.}
+
+\begin{law}{Newton's laws of motion}\label{law:p11newton}\index{Newton's laws}\index{inertial frame}
+\begin{parts}
+\item There are \emph{inertial} frames, in which a body without a net force keeps its velocity.
+\item In them a body of constant mass $m$ has $\,m\vc a=\vc F$, where $\vc F$ is the sum of all forces.
+\item If $A$ exerts the force $\vc F$ on $B$, then $B$ exerts $-\vc F$ on $A$ at the same moment.
+\end{parts}
+Found by experiment. They fail near the speed of light and for single atoms.
+\end{law}
+
+A frame that moves evenly past an inertial one is inertial too. The ground is nearly inertial (its rotation adds at most 0.034~m/s$^2$, Section~1.7), a braking bus isn't. The \term{mass} says how hard it is to change the velocity of a body. The \term{weight} is a force, $mg$, the pull of the Earth.
+
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.6em}
+\textbf{What a scale shows.}\index{apparent weight} A person of 70~kg stands on a scale in an elevator that accelerates upward with $a=1.2$~m/s$^2$. Only two forces act on the person: the weight $mg$ and the push $N$ of the scale. So
+\[N-mg=ma,\qquad N=m(g+a)=771\text{ N}.\]
+The scale divides by $g$ and shows 78.6~kg. In free fall $a=-g$, and it shows 0.
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[fig,scale=0.9]
+% 1 cm = 490 N : mg 687 N -> 1.40, N 771 N -> 1.57
+\begin{scope}
+\draw[line width=0.8pt,fill=black!4](-0.75,-0.25)rectangle(0.75,2.15);\draw[rope](0,2.15)--(0,2.75);
+\draw[body](-0.4,-0.25)rectangle(0.4,-0.08);
+\draw[line width=2pt,black!60](0,0.55)--(0,1.2)(0,0.55)--(-0.17,-0.06)(0,0.55)--(0.17,-0.06)(0,1.1)--(-0.27,0.65)(0,1.1)--(0.27,0.65);\fill[black!60](0,1.42)circle(0.16);
+\draw[accel](1.05,0.6)--(1.05,1.5)node[anchor=south,black]{$a$};
+\end{scope}
+\begin{scope}[xshift=26mm]
+\draw[line width=2pt,black!60](0,0.55)--(0,1.2)(0,0.55)--(-0.17,-0.06)(0,0.55)--(0.17,-0.06)(0,1.1)--(-0.27,0.65)(0,1.1)--(0.27,0.65);\fill[black!60](0,1.42)circle(0.16);
+\draw[force](0.17,-0.06)--++(0,1.57)node[anchor=west]{$N$};\draw[force](0,0.75)--++(0,-1.40)node[anchor=west]{$mg$};
+\node at(0.05,-1.3){person};
+\end{scope}
+\begin{scope}[xshift=44mm]
+\draw[body](-0.4,0.4)rectangle(0.4,0.57);
+\draw[force](0.17,0.57)--++(0,-1.57)node[anchor=west,yshift=1mm]{$N$};\draw[force](-0.17,0.4)--++(0,1.57)node[anchor=east]{$S$};
+\node at(0.05,-1.3){scale};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+A push like $N$, at a right angle to the surface, is a \term{normal force}. It is as large as it must be, and in general not $mg$. (On the light scale $N$ pushes down, and the floor pushes up with $S=N$.) An \term{accelerometer} is a very small scale of this kind. It shows $\frac Nm=g+a$, so a phone on a table reads 9.81~m/s$^2$ upward. Subtract this reading at rest, and don't tilt the phone: $1\dg$ puts $g\sin1\dg=0.17$~m/s$^2$ on a level axis.
+
+\begin{mistake}
+``$N$ and $mg$ are action and reaction.'' They act on the same body and can differ. The partner of $N$ is the push of the feet \emph{on the scale}. Partners never act on the same body, so they never cancel.
+\end{mistake}
+
+\quickq{A magnet of 50~g and an iron block of 500~g lie on smooth ice and attract each other. Compare the forces on them, and compare their accelerations.}
+
+\section{The free-body method}
+
+\keyidea{Choose a body, draw every force on it from outside, and write one equation for each direction. What is missing comes from geometry, such as the fixed length of a rope.}
+
+\begin{method}{Free-body checklist}\label{met:p11fbd}\index{free-body diagram}
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item Choose the body, one block or several. Forces inside the system cancel in pairs.
+\item Draw it alone. Add its weight, and one force (or two, normal and friction) for \emph{each} thing that touches it. Leave out $m\vc a$. It isn't a force.
+\item Write $\vc F=m\vc a$ along and across the acceleration. Missing equations come from \emph{constraints} (fixed length, given track), differentiated twice, or from a force law.
+\item Solve with letters. Check units, a limit that you know, and signs. A rope only pulls, a surface only pushes. If $T<0$ or $N<0$ comes out, the contact is lost. Start again without it.
+\end{enumerate}
+\end{method}
+
+The \term{tension} $T$ of a rope is the force with which the parts on both sides of a cut pull each other. A piece of rope of the mass $\Delta m$ has $T_2-T_1=\Delta m\,a$ between its ends (plus its weight, if it hangs). For a \emph{light} rope this is nearly 0, so $T$ is the same all along it. A light pulley that turns freely doesn't change $T$ either (Chapter~3).
+
+\begin{minipage}[c]{88mm}
+\begin{theorem}{Two masses over a pulley}\label{thm:p11atwood}\index{Atwood machine}
+$m_1>m_2$ hang at the ends of a light rope over a light, smooth, fixed pulley. Then $m_1$ sinks with
+\[a=\frac{m_1-m_2}{m_1+m_2}\,g,\qquad T=\frac{2m_1m_2}{m_1+m_2}\,g.\]
+\end{theorem}
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+% 1 cm = 20 N : 29.4 -> 1.47, 19.6 -> 0.98, T 23.5 -> 1.18
+\begin{scope}
+\fill[pattern=north east lines,pattern color=mbgrey](-0.8,3.3)rectangle(0.8,3.48);\draw[line width=0.8pt](-0.8,3.3)--(0.8,3.3);
+\draw[line width=0.8pt](0,3.3)--(0,2.75);\draw[body](0,2.75)circle(0.42);\fill(0,2.75)circle(1.3pt);
+\draw[rope](-0.42,2.75)--(-0.42,0.9)(0.42,2.75)--(0.42,1.6);
+\draw[body](-0.79,0.2)rectangle(-0.05,0.9);\node[font=\scriptsize]at(-0.42,0.55){3 kg};
+\draw[body](0.12,1.0)rectangle(0.72,1.6);\node[font=\scriptsize]at(0.42,1.3){2 kg};
+\draw[accel](-1.1,0.9)--(-1.1,0.2)node[anchor=north,black]{$a$};\draw[accel](1.05,1.0)--(1.05,1.6)node[anchor=south,black]{$a$};
+\end{scope}
+\begin{scope}[xshift=22mm,yshift=10mm]
+\draw[body](-0.37,-0.35)rectangle(0.37,0.35);\draw[force](0,0.35)--++(0,1.18)node[anchor=south]{23.5 N};\draw[force](0,0)--++(0,-1.47)node[anchor=north]{29.4 N};
+\end{scope}
+\begin{scope}[xshift=38mm,yshift=10mm]
+\draw[body](-0.3,-0.3)rectangle(0.3,0.3);\draw[force](0,0.3)--++(0,1.18)node[anchor=south]{23.5 N};\draw[force](0,0)--++(0,-0.98)node[anchor=north]{19.6 N};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}\smallskip
+
+\begin{proof}[Proof]
+Let $x_1,x_2$ be the depths of the masses below the pulley. The rope has a fixed length, so $x_1+x_2$ is constant and $\ddot x_2=-\ddot x_1=-a$. Downward is positive:
+\[m_1g-T=m_1a,\qquad m_2g-T=-m_2a.\]
+Subtract the two for $a$, and put it back for $T$.
+\end{proof}
+
+For 3 and 2~kg this gives $a=\frac g5=1.96$~m/s$^2$ and $T=23.5$~N, between the two weights. Elevators use this.\index{counterweight} A full cabin of 1{,}200~kg hangs against a counterweight of 1{,}000~kg, and to lift it at a steady speed the motor adds only 1.96~kN in place of 11.8~kN.
+
+\quickq{A load of 40~kg hangs from a light pulley that sits in a loop of rope. One end of the rope is tied to the ceiling, and you pull the other end up. How hard must you pull to hold the load, and how much rope must you pull in to lift it by 1~m?}
+
+\section{Friction}
+
+\keyidea{Static friction takes the value that prevents sliding, up to $\mu_sN$. Once a body slides, friction is $\mu_kN$ against the sliding. So first assume that it sticks, and check.}
+
+\begin{law}{Dry friction}\label{law:p11fric}\index{friction!static}\index{friction!kinetic}\index{coefficient of friction}
+Two dry surfaces press on each other with the normal force $N$. Then the friction is
+\[f\le\mu_sN\ \text{ without sliding},\qquad f=\mu_kN\ \text{ with sliding, against the relative velocity}.\]
+The pure numbers $\mu_s$ and $\mu_k\le\mu_s$ depend on the two materials, and hardly on the contact area or the speed. The rule is measured, good to 10 or 20\%. Typical values are 1.0 and 0.7 for rubber on dry concrete, 0.7 and 0.5 on wet concrete, 0.5 and 0.3 for wood on wood.
+\end{law}
+
+\begin{minipage}[c]{82mm}\setlength{\parskip}{0.6em}
+\textbf{On a ramp} (a) take axes along and across the slope. Across, nothing moves, so $N=mg\cos\alpha$. Along it, rest needs $f=mg\sin\alpha$, and this is possible only for $\tan\alpha\le\mu_s$. So tilt a board until a block on it slips, and the tangent of the angle is $\mu_s$.\index{angle of slip} Once it slides, $a=g(\sin\alpha-\mu_k\cos\alpha)$.
+\end{minipage}\hfill\begin{minipage}[c]{70mm}\centering
+\begin{tikzpicture}[fig,scale=0.86]
+% (a): ramp 20 deg, mg = 1.3, N = 1.2216, f = 0.4446
+\begin{scope}
+\coordinate(A)at(0,0);\coordinate(B)at(3.1,0);\coordinate(C)at(3.1,1.1283);
+\draw[line width=0.8pt,fill=black!6](A)--(B)--(C)--cycle;\pic[ang,angle radius=8mm,"$\alpha$",angle eccentricity=1.35]{angle=B--A--C};
+\begin{scope}[shift={(20:1.95)},rotate=20]
+\draw[body](-0.4,0)rectangle(0.4,0.56);\coordinate(M)at(0,0.28);\coordinate(K)at(-0.1019,0);
+\draw[force](K)--++(0,1.2216)node[anchor=south]{$N$};\draw[force](K)--++(0.4446,0)coordinate(F);
+\end{scope}
+\draw[force](M)--++(0,-1.3)node[anchor=west]{$mg$};\node[mbblue]at($(F)+(0.12,-0.24)$){$f$};
+\node at(1.5,-0.85){(a) at rest};
+\end{scope}
+% (b): crate on truck accelerating to the right, mg = 1.1, f = 0.4 mg = 0.44
+\begin{scope}[xshift=39mm]
+\ground{(-0.3,0)}{(4.1,0)}
+\draw[fill=black!6,line width=0.8pt](0,0.4)rectangle(2.5,0.55);\draw[fill=black!6,line width=0.8pt](2.5,0.4)--(2.5,1.45)--(3.1,1.45)--(3.45,0.95)--(3.45,0.4)--cycle;
+\foreach\x in{0.5,1.9,2.95}{\draw[line width=0.8pt,fill=white](\x,0.22)circle(0.22);}
+\draw[body](0.75,0.55)rectangle(1.55,1.15);
+\draw[force](1.03,0.55)--++(0,1.1)node[anchor=south]{$N$};\draw[force](1.03,0.55)--++(0.44,0)node[anchor=west,xshift=1mm,yshift=2mm]{$f$};\draw[force](1.15,0.85)--++(0,-1.1)node[anchor=north,yshift=-0.5mm,fill=white,inner sep=0.5pt]{$mg$};
+\draw[accel](2.6,1.8)--(3.3,1.8)node[anchor=west,black]{$a$};
+\node at(2.2,-0.85){(b) speeding up};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}\smallskip
+
+\textbf{On a truck} (b) friction is the only level force on the crate, so it is what speeds it up: $f=ma$. With $\mu_s=0.5$ the crate stays put up to $a=\mu_sg=4.9$~m/s$^2$.
+
+\textbf{Braking.}\index{braking distance} The tires of a rolling wheel don't slide on the road, so static friction stops the car, with $a\le\mu_sg$. Locked wheels slide, and only $\mu_kg$ is left. From 100~km/h (27.8~m/s) on a wet road the distance $\frac{v^2}{2a}$ is 56~m or 79~m. And since sliding friction points against the sliding, locked wheels can't steer. This is why cars have antilock brakes.
+
+\quickq{A crate of 30~kg stands on a floor with $\mu_s=0.5$ and $\mu_k=0.3$. You push it horizontally with 100~N, then with 160~N. Find the friction each time. What happens?}
+
+\section{Curved paths}
+
+\keyidea{On a circle of radius $R$ the acceleration has the part $\frac{v^2}R$ toward the center, also at constant speed, and the part $\dot v$ along the path. Real forces must add up to $m$ times both.}
+
+\begin{theorem}{Acceleration on a circle}\label{thm:p11circ}\index{circular motion}\index{acceleration!radial and tangential}
+Let a body move on a circle of radius $R$, at the angle $\theta(t)$ in radians. With the \term{angular velocity} $\omega=\dot\theta$ it has the speed $v=R\,|\omega|$, and its acceleration has two perpendicular parts:
+\[\text{toward the center}\quad a_r=\frac{v^2}R=R\omega^2,\qquad\text{along the circle}\quad a_t=\dot v=R\dot\omega\ \ (\text{for }\omega>0).\]
+\end{theorem}
+
+\begin{proof}[Proof]
+Put the center at the origin. Differentiate $\vc r=R\,(\cos\theta,\sin\theta)$ twice by the chain rule:
+\[\dot{\vc r}=R\dot\theta\,(-\sin\theta,\cos\theta),\qquad\ddot{\vc r}=R\ddot\theta\,(-\sin\theta,\cos\theta)-R\dot\theta^2\,(\cos\theta,\sin\theta).\]
+$(\cos\theta,\sin\theta)$ is the unit vector away from the center, so the last term points toward it. $(-\sin\theta,\cos\theta)$ is the unit vector along the circle.
+\end{proof}
+
+Every smooth path looks like a circle near each of its points, so the theorem holds there with the radius of the circle that fits best. The part of $\vc a$ across $\vc v$ turns the direction, and only the part along $\vc v$ changes the speed: $\frac d{dt}v^2=\frac d{dt}(\vc v\cdot\vc v)=2\,\vc v\cdot\vc a$. A point on the equator goes around in 86{,}164~s with $R=6{,}378$~km. So $v=465$~m/s, but $\frac{v^2}R$ is only 0.034~m/s$^2$.
+
+\textbf{A banked road.}\index{banked curve} At which angle $\beta$ does a car need no friction to take a curve (Figure~\ref{fig:p11curve}b)? The acceleration is level, so use level and vertical axes: $N\cos\beta=mg$ and $N\sin\beta=\frac{mv^2}R$. Divide, and $\tan\beta=\frac{v^2}{gR}$. For 25~m/s and $R=200$~m this is $17.7\dg$. On a level road friction alone would have to give $\frac{v^2}{gR}=0.32$ of the weight.
+
+\textbf{A loop.}\index{loop} At the top $mg+N=\frac{mv^2}R$ (Figure~\ref{fig:p11curve}c). A track only pushes, so $N\ge0$, and the body keeps contact there only for $v\ge\sqrt{gR}$. For a bucket of water swung on an arm of 1.0~m that is 3.1~m/s, one turn in 2~s. Any slower, and the water leaves the bucket.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\draw[helper](0,1.4)circle(1.4);\draw[main,line width=1.2pt](0,1.4)++(-140:1.4)arc(-140:-10:1.4);
+\coordinate(P)at($(0,1.4)+(-70:1.4)$);\fill(0,1.4)circle(1.3pt);\draw[black!60](0,1.4)--node[anchor=south east,inner sep=1pt]{$R$}($(0,1.4)+(-130:1.4)$);
+\draw[velo](P)--++(20:1.6)node[anchor=west]{$\vc v$};
+\draw[accel](P)--++(110:0.8)node[anchor=west,black,xshift=0.7mm,yshift=0.5mm]{$\frac{v^2}R$};\draw[accel](P)--++(20:0.7);\node[black]at($(P)+(20:0.5)+(-70:0.28)$){$\dot v$};\fill[mbblue](P)circle(2.2pt);
+\node at(0,-0.95){(a) getting faster in a bend};
+\end{scope}
+% (b) bank 17.67 deg, mg = 1.5, N = 1.574
+\begin{scope}[xshift=39mm,yshift=2mm]
+\coordinate(A)at(0,0);\coordinate(B)at(3.6,0);\coordinate(C)at(3.6,1.147);
+\draw[line width=0.8pt,fill=black!6](A)--(B)--(C)--cycle;\pic[ang,angle radius=10mm,"$\beta$",angle eccentricity=1.25]{angle=B--A--C};
+\begin{scope}[shift={(17.67:2.1)},rotate=17.67]\draw[body,rounded corners=1pt](-0.42,0.12)rectangle(0.42,0.5);\fill[black!70](-0.27,0.09)circle(0.09)(0.27,0.09)circle(0.09);\coordinate(Q)at(0,0.33);\end{scope}
+\draw[force](Q)--++(107.67:1.574)node[anchor=east]{$N$};\draw[force](Q)--++(0,-1.5)node[anchor=west]{$mg$};\draw[accel](1.1,1.5)--(0.35,1.5)node[anchor=east,black]{$\frac{v^2}R$};
+\node at(1.8,-1.15){(b) banked curve, from behind};
+\end{scope}
+\begin{scope}[xshift=112mm]
+\draw[line width=0.8pt](0,1.3)circle(1.3);\fill(0,1.3)circle(1.3pt);\draw[black!60](0,1.3)--node[anchor=north east,inner sep=1pt]{$R$}($(0,1.3)+(-30:1.3)$);
+\end{scope}
+\begin{scope}[xshift=112mm]
+\draw[body](0,2.42)circle(0.18);\draw[velo](-0.18,2.42)--++(-0.9,0)node[anchor=east]{$\vc v$};
+\draw[force](-0.08,2.6)--++(0,-0.7)node[anchor=east]{$N$};\draw[force](0.08,2.42)--++(0,-1.0)node[anchor=west]{$mg$};
+\node at(0,-0.95){(c) top of a loop};
+\end{scope}
+\end{tikzpicture}
+\caption{Two parts of an acceleration, and two bodies on which only $N$ and $mg$ act.}\label{fig:p11curve}
+\end{figure}
+
+In both cases $\frac{mv^2}R$ is the right side of $\vc F=m\vc a$, never one more force in the diagram. Nothing pulls outward either. When you feel pressed against the car door, the door pushes you inward.
+
+\quickq{The drum of a washing machine has $R=0.25$~m and makes 1{,}200 turns a minute. How many $g$ is this? Which force keeps a shirt on the circle, and why does the water leave?}
+
+\section{Drag and terminal speed}
+
+\keyidea{The drag of the air grows like $v^2$. A falling body speeds up until drag balances its weight. Small bodies have much area for their mass, so this happens at a low speed.}
+
+\begin{law}{Drag at everyday speeds}\label{law:p11drag}\index{drag}\index{drag coefficient}
+A body with the speed $v$ relative to a fluid of density $\rho$ feels a force against this velocity:
+\[D=\tfrac12\rho\,C_dA\,v^2=kv^2.\]
+$A$ is the front area. The \term{drag coefficient} $C_d$ is measured for each shape, about 0.3 for a car, 0.5 for a ball and 1.0 for a person standing upright. (For fog droplets $D$ grows like $v$ instead, Volume~P13, Chapter~4.)
+\end{law}
+
+For air near the ground $\rho\approx1.2$~kg/m$^3$. With $v$ downward, a falling body has $m\dot v=mg-kv^2$.
+
+\begin{theorem}{Falling from rest with drag}\label{thm:p11fall}\index{terminal speed}
+With the \term{terminal speed} $v_t=\sqrt{\dfrac{mg}k}$, the speed and the depth after the time $t$ are
+\[v=v_t\tanh\frac{gt}{v_t},\qquad s=\frac{v_t^2}g\ln\cosh\frac{gt}{v_t}.\]
+After falling the distance $s$ the body has $\ v=v_t\sqrt{1-e^{-2gs/v_t^2}}$.
+\end{theorem}
+
+\begin{proof}[Proof]
+Since $\frac km=\frac g{v_t^2}$, the equation is $\dot v=g\bigl(1-\frac{v^2}{v_t^2}\bigr)$. The right side contains $v$ itself, so divide by the bracket, and integrate from the start. With $u=\frac v{v_t}$ and partial fractions,
+\[gt=\int_0^v\frac{dw}{1-w^2/v_t^2}=v_t\int_0^{u}\frac{dq}{1-q^2}=\frac{v_t}2\ln\frac{1+u}{1-u}.\]
+Solve for $u$: $\frac{1+u}{1-u}=e^{2gt/v_t}$, so $u=\frac{e^{gt/v_t}-e^{-gt/v_t}}{e^{gt/v_t}+e^{-gt/v_t}}=\tanh\frac{gt}{v_t}$. Integrating once more gives $s$. Then $\cosh^2\frac{gt}{v_t}=e^{2gs/v_t^2}$ and $\tanh^2=1-\frac1{\cosh^2}$ give the last formula. Early on $\tanh q\approx q$ and $v\approx gt$, as without air.
+\end{proof}
+
+\smallskip\begin{minipage}[c]{84mm}\setlength{\parskip}{0.6em}
+\textbf{Mouse and horse.}\index{scaling} Take rough values for $m$ and $A$, and $C_d=1$:
+
+{\small\begin{tabular}{@{}lccc@{}}\toprule
+&mouse&person&horse\\\midrule
+$m$ (kg), $A$ (m$^2$)&0.02, 0.0033&80, 0.7&500, 2.4\\
+$v_t$ (m/s)&10&43&58\\
+after 50~m (m/s)&10&28&29\\\bottomrule
+\end{tabular}}
+
+For the mouse, a fall from any height ends as gently as one of 5~m without air, since $\frac{v_t^2}{2g}=5.0$~m. For bodies of the same shape and the length $L$ the mass grows like $L^3$ and the area like $L^2$, so $v_t$ grows like $\sqrt L$.
+\end{minipage}\hfill\begin{minipage}[c]{68mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=6.7cm,height=4.8cm,xmin=0,xmax=10.6,ymin=0,ymax=66,xtick={2,4,...,10},ytick={10,20,...,60},xlabel={$t$ (s)},ylabel={$v$ (m/s)},domain=0:10]
+\addplot[helper,domain=0:6.2,samples=2]{9.81*x};
+\addplot[black!55,line width=1pt]{58.36*tanh(9.81*x/58.36)};
+\addplot[black,line width=1pt]{43.23*tanh(9.81*x/43.23)};
+\addplot[main,line width=1.2pt]{9.95*(1-2/(exp(1.97186*x)+1))};
+\node[font=\scriptsize,fill=white,inner sep=1pt]at(axis cs:8.3,14.5){mouse};\node[font=\scriptsize,fill=white,inner sep=1pt]at(axis cs:8.3,36.5){person};\node[font=\scriptsize,fill=white,inner sep=1pt]at(axis cs:8.6,58.5){horse};\node[font=\scriptsize,fill=white,inner sep=1pt,anchor=east]at(axis cs:4.4,54){no air};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\smallskip
+
+The landing is also harder on a large body. To stop within the distance $d$ takes a mean force of about $\frac{mv^2}{2d}$, carried by bones with a cross-section that grows like $L^2$. So the load per area grows like $\frac{Lv^2}d$. Longer legs give a longer $d$. If $d$ grows like $L$, only $v^2$ is left, and after 50~m the load is still about 8.6 times as large for the horse as for the mouse.
+
+\quickq{Two skydivers have the same shape and area, but one has twice the mass. Compare their terminal speeds and the drag at these speeds.}
+
+\lab{Three falls, step by step}{\cmd{load}, \cmd{cumtrapz}}
+
+Most forces allow no formula like $\tanh$. But for a short time $h$ any force is nearly constant. So let $a=\frac Fm$ change the velocity by $ah$, let the new velocity move the body by $vh$, and repeat. The script compares this with Theorem~\ref{thm:p11fall}. Halving $h$ should halve the error. (\cmd{ode45} is a ready-made solver with a better rule, Volume~M7, Chapter~2.)
+
+\labcode{labs/ch01_fall.m}
+\labout{labs/out/ch01_fall.txt}
+
+\begin{keepbox}{A step loop for any force, also for the orbits of Chapter~4}
+\labcode{labs/stepforce.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~The person opens a parachute with $k=30$~kg/m at $t=12$~s. (Write $F$ with \cmd{(t > 12)}.) How fast do they fall at $t=20$~s? Take 2{,}000 steps, then 40. What goes wrong with 40? (b)~The file \cmd{ch01\_elevator.txt} holds a made-up phone record of an elevator ride, with $t$ in the first column and the upward reading $\frac Nm$ in the second. The first 3~s are at rest. Read it with \cmd{D = load('ch01\_elevator.txt')}, subtract the mean at rest, and integrate twice. (\cmd{v = cumtrapz(t, a)} is the integral from the start to every time in \cmd{t}.) How many floors of 3.1~m is it, and how many if you subtract 9.81 instead? (c)~Record your own ride with a sensor app such as phyphox (acceleration \emph{with} $g$), the phone flat on the floor, from 5~s before to 5~s after it. The last $v$ should be 0. What you get instead tells you how wrong the height is, often a meter or so.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{@{}L{29mm}L{69mm}L{50mm}@{}}\toprule
+Uncertainties & add in squares, for $x^my^n$ with $m\frac{\Delta x}x$, $n\frac{\Delta y}y$ & small, independent errors\\
+Motion & $\vc v=\vc v_0+\int\vc a\,dt$, $\ \vc r=\vc r_0+\int\vc v\,dt$ & a bias $b$ grows to $\frac12bt^2$\\
+Range & $v_0^2\sin2\theta/g$ & same height, no air\\
+Newton & $m\vc a=\vc F$, forces in pairs on two bodies & inertial frame, $v$ far below light\\
+Friction & rest $f\le\mu_sN$, sliding $f=\mu_kN$ & dry surfaces; slips at $\tan\alpha=\mu_s$\\
+Circle & $\frac{v^2}R=R\omega^2$ to the center, $\dot v$ along the path & any smooth path, fitting circle\\
+Fall with drag & $v=v_t\tanh\frac{gt}{v_t}$, $\ v_t=\sqrt{mg/k}$, $\ k=\frac12\rho C_dA$ & from rest, drag $kv^2$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Which of these can't be right, whatever the letters stand for in detail? ($P$ is a power, $s$ and $h$ are lengths, $\tau$ is a time.) \begin{mbrow}[itemjoin=\hspace{0.7em}]\item $s=vt+\frac12at$\item $P=\frac12\rho Av^3$\item $v=v_0e^{-t}$\item $h=\frac{v^2}{2g}$\item $v=g\tau\,(1-e^{-t/\tau})$\end{mbrow}
+\end{problem}
+\begin{problem}
+A small metal cube has sides of $2.00\pm0.01$~cm and the mass $21.6\pm0.1$~g. Find its density with the uncertainty. Which measurement would you improve first?
+\end{problem}
+\begin{problem}
+A robot arm moves along a rail with $x=6t^2-t^3$ (in m, $t$ in s). \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find $v$ and $a$ at $t=1$~s.\item When and where does it turn around?\item How far has it traveled in 5~s, and how far is it from the start then?\end{mbrow}
+\end{problem}
+\begin{problem}
+A cyclist's speed rises evenly from 0 to 8~m/s in 10~s, stays constant for 20~s and falls evenly to 0 in 5~s. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Sketch $a(t)$ and find the distance.\item A phone in the pocket reads 0.05~m/s$^2$ too much all the time. Which final speed and which distance does it calculate?\end{mbrow}
+\end{problem}
+\begin{problem}
+A drone has $\vc r=(2t,\,t^2)$ (in m, $t$ in s). Find $\vc v$, $\vc a$ and the speed at $t=1$~s. Split $\vc a$ into its parts along and across $\vc v$. How fast does the speed grow at this moment?
+\end{problem}
+\begin{problem}
+A lamp of 2.0~kg hangs from a cord in an elevator. Find the tension \begin{mbrow}[itemjoin=\hspace{0.7em}]\item at rest,\item going up at a steady 3~m/s,\item going up and slowing down with 1.5~m/s$^2$,\item in free fall.\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A body with a net force on it moves in the direction of the force.\item At the top of its flight a ball has no acceleration.\item The friction on a crate at rest is $\mu_sN$.\item A car that goes around a bend at constant speed has no net force on it.\item A heavier skydiver of the same shape and size falls faster in the end.\item Two people pull on the ends of a light rope with 100~N each, so its tension is 200~N.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+You drive at 30~m/s and see a truck 30~m ahead that goes at 15~m/s. After 0.8~s you brake with 5.0~m/s$^2$. Look at everything from the truck. Do you hit it? If so, how fast are you relative to it at that moment?
+\end{problem}
+\begin{problem}
+Firefighters stand 15~m from a building. Water leaves the hose at 25~m/s from the height of the ground. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Eliminate $t$ from Theorem~\ref{thm:p11proj} to get $y=x\tan\theta-\frac{gx^2}{2v_0^2}(1+\tan^2\theta)$.\item At which two angles does the water reach a window 18~m up?\item Which one do you choose, and why?\end{mbrow}
+\end{problem}
+\begin{problem}
+Estimate, to a power of ten, the mean force of the ground on your feet when you jump down from 0.5~m (don't try it). \begin{mbrow}[itemjoin=\hspace{0.7em}]\item You land with stiff legs and stop within 1~cm.\item You bend your knees and stop within 50~cm.\end{mbrow} Choose your numbers, and compare with your weight.
+\end{problem}
+\begin{problem}
+A mine cable with 5.0~kg per meter lifts a cage of 4{,}000~kg. When 600~m of it hang down, the cage accelerates upward with 0.80~m/s$^2$. Find the tension at the lower and at the upper end. At which height above the cage is it 60~kN? \emph{Hint}: take the cage and part of the cable as one body.
+\end{problem}
+\begin{problem}
+A sled of 4.0~kg stands on a level table, $\mu_s=0.40$ and $\mu_k=0.30$. A light cord runs from it over a light pulley at the edge to a hanging bucket. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item You pour sand into the bucket slowly. At which mass of the bucket does the sled start?\item Someone puts a bucket of 2.0~kg there at once. Find the acceleration and the tension.\end{mbrow}
+\end{problem}
+\begin{problem}
+You drag a box of 25~kg over a floor with $\mu_k=0.35$ at a steady speed. The rope rises at the angle $\theta$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Show that the force is $F=\frac{\mu_kmg}{\cos\theta+\mu_k\sin\theta}$.\item Which angle needs the least force, and how large is it?\item Now you push with a stick that points \emph{down} at the angle $\varphi$, and the box is at rest with $\mu_s=0.45$. From which $\varphi$ on can't you move it, however hard you push?\end{mbrow}
+\end{problem}
+\begin{problem}
+A car goes around a level curve of $R=60$~m on a wet road, $\mu_s=0.70$. The friction vector can point anywhere along the road but not be longer than $\mu_sN$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find the highest steady speed.\item The driver brakes with 4.0~m/s$^2$ in the curve. Up to which speed does the car hold the road?\end{mbrow}
+\end{problem}
+\begin{problem}
+A space station is a ring of radius 50~m. It turns so that people on the inside of the rim feel $g$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item How long does a turn take?\item By how many percent is the acceleration smaller at the head, 1.8~m above the floor?\item Somebody runs along the rim at 4~m/s relative to the floor. Which acceleration do they feel, in $g$, with the rotation and against it?\end{mbrow}
+\end{problem}
+\begin{problem}
+A parachutist of 90~kg wants to land at 5.5~m/s. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Which area does the canopy need if $C_d=1.4$?\item From which height without air would the landing be the same?\item Suppose the canopy opened at once at 50~m/s. Find the deceleration in $g$. What do you conclude for the design?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A ball of 0.15~kg with the front area 43~cm$^2$ and $C_d=0.40$ is thrown at 40~m/s and $40\dg$. Use \cmd{stepforce} with rows, $\vc F=(0,-mg)-k\,|\vc v|\,\vc v$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find the range without and with air.\item Which angle goes farthest with air?\item Now the wind blows from behind at 10~m/s. Drag depends on the velocity relative to the air. Repeat (a) and (b).\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+A phone lies level on the seat of a car and integrates its forward acceleration, with the reading at rest subtracted correctly. While the car brakes for 4.0~s, the whole car tilts forward by $3\dg$. Then it stands level again. Explain why the phone still thinks that the car is moving, although the tilt is gone. In which direction, how fast, and how far off is the position one minute after the braking began?
+\end{problem}
+\begin{problem}
+Paper cupcake cups fall at their terminal speed after a short distance. With 1, 2, 3, 4 and 6 cups inside each other, a video gives 1.6, 2.3, 2.7, 3.2 and 3.9~m/s (made-up values, about 5\% uncertain). \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Which power of $m$ do you expect for $v_t$ if the drag is $kv^2$, and which if it is $bv$?\item Which one fits? Use a log-log plot or \cmd{polyfit}.\item Do it yourself from 2~m. Why should you time only the lower half of the fall?\end{mbrow}
+\end{problem}
+\begin{problem}
+A cart of 3.0~kg rolls without friction on a table. Ana pulls its cord over the edge pulley with a steady 20~N of her hand. Ben hangs a weight of 20~N on the cord instead. Ben says that both carts must accelerate equally, since both cords are pulled with 20~N. Find both accelerations, and explain his mistake with a free-body diagram.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Everything a hose can reach.) Water leaves a nozzle on the ground with the fixed speed $v_0$, at any angle. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Use the formula of Problem~9 as a quadratic equation for $\tan\theta$. Show that the points that can be hit are those with $y\le\frac{v_0^2}{2g}-\frac{gx^2}{2v_0^2}$.\item Show that the least speed that reaches the top of a wall of height $h$ at the distance $d$ is $v_0=\sqrt{g\,(h+\sqrt{h^2+d^2})}$, at the angle with $\tan\theta=\frac{v_0^2}{gd}$.\item Find both for $h=6$~m and $d=8$~m. Show that in general this direction halves the angle between the vertical and the line to the target.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A chain leaves the table.) A chain of the length $L$ and mass $M$ lies straight on a smooth table, and the piece $x_0$ hangs over the smooth edge, which guides it downward. It is let go at rest. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Show that $\ddot x=\frac gLx$ for the hanging length $x$.\item Check that $x=x_0\cosh(\sqrt{g/L}\,t)$ solves it with the right start. When does the last link leave the table?\item Find the speed then.\item Find the tension at the edge as a function of $x$. Where is it largest?\item On a real table with $\mu_s=0.4$, how much of a chain can hang over before it slides?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The coast-down test.) To find the drag of a car, engineers let it roll out of gear on a level road. Rolling resistance is a constant force $f$, so $m\dot v=-(f+kv^2)$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item A car of 1{,}400~kg loses 0.36~m/s$^2$ at 30~m/s and 0.13~m/s$^2$ at 10~m/s. Find $f$, $k$ and $C_dA$.\item Show that it stops from the speed $v_0$ after the time $\frac m{\sqrt{fk}}\arctan\bigl(v_0\sqrt{k/f}\bigr)$.\item Use $\dot v=v\frac{dv}{dx}$ to find the distance. Calculate both for $v_0=30$~m/s.\item Without drag, how far would it roll? Why does it still stop at all with drag, while the drag alone would never stop it?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A bank with friction.) A curve of the radius $R$ is banked at the angle $\beta$, and the tires have $\mu_s=\tan\varphi$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Show that the total force of the road, $\vc N$ and friction together, can lean away from the normal by at most $\varphi$.\item Conclude that the car holds the road exactly for $\tan(\beta-\varphi)\le\frac{v^2}{gR}\le\tan(\beta+\varphi)$ if $\beta+\varphi<90\dg$. What happens for $\beta\le\varphi$, and what for $\beta+\varphi\ge90\dg$?\item Let $R=300$~m and $\beta=20\dg$. Find the speeds for $\mu_s=0.70$ and on ice with $\mu_s=0.10$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Noise against bias.) A sensor reads the acceleration every $h$ seconds, and each reading has an independent random error of the size $\sigma$. The position is the sum of steps as in the lab. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Show with Property~\ref{prop:p11err} that after $n$ steps the velocity is uncertain by $\sigma h\sqrt n=\sigma\sqrt{ht}$.\item The error of reading $i$ moves the final position by about $(t-ih)\,h$ times itself. Show that the position is uncertain by about $\sigma\sqrt{\frac{h\,t^3}3}$.\item Let $\sigma=0.03$~m/s$^2$ and $h=0.01$~s. Compare the result after 60~s with that of the bias $b=0.02$~m/s$^2$.\item You remove the bias by averaging the reading at rest for 10~s. How well do you know it now, and what remains after 60~s of driving?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

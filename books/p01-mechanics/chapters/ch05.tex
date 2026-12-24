@@ -1,0 +1,320 @@
+\chapter{Oscillations}
+
+\begin{opening}
+Why are soldiers told to break step on a bridge?
+\end{opening}
+
+\bigpicture
+
+On April 12, 1831, a troop of 74 soldiers marched in step over a suspension bridge at Broughton in England, and it came down. A badly made bolt had broken, shaken by the steps. After this the British army ordered its troops to break step on bridges.
+
+A footbridge gives way under a load and springs back. So it has its own rhythm, say 2.0 swings a second, and that is also the rhythm of walking. In Figure~\ref{fig:p15bridge} the steps of 20 people push with 250~N each. A steady push of this size would bend the bridge by less than 1~mm. But if they walk in step and in the bridge's rhythm, it swings by 40~mm. Out of step it is about 9~mm, and in step at 1.7 steps a second only 3~mm.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.92]
+\begin{scope}[yshift=12mm]
+\draw[line width=0.8pt,fill=black!6](-0.35,-0.1)rectangle(0,1.05)(5.0,-0.1)rectangle(5.35,1.05);
+\draw[body](0,0.95)..controls(1.6,0.80)and(3.4,0.80)..(5.0,0.95)--(5.0,1.08)..controls(3.4,0.93)and(1.6,0.93)..(0,1.08)--cycle;
+\foreach\x/\y in{1.75,2.2,2.65,3.1}{\draw[line width=1.3pt,black!60](\x,1.30)--(\x,1.62)(\x,1.30)--(\x-0.13,0.97)(\x,1.30)--(\x+0.13,0.97);\fill[black!60](\x,1.74)circle(0.085);}
+\draw[force](2.42,0.93)--++(0,-0.85)node[anchor=west]{$F$};
+\draw[velo](3.45,1.45)--++(0.7,0);
+\end{scope}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=7.9cm,height=4.1cm,xmin=1.45,xmax=2.62,ymin=0,ymax=46,xtick={1.6,1.8,2,2.2,2.4},ytick={10,20,30,40},xlabel={steps/s},ylabel={swing (mm)}]
+\addplot[main,line width=1.2pt,domain=1.5:2.5,samples=301]{0.791572/sqrt((1-(x/2)^2)^2+(x/100)^2)};
+\addplot[black,line width=0.9pt,domain=1.5:2.5,samples=301]{0.177001/sqrt((1-(x/2)^2)^2+(x/100)^2)};
+\node[font=\scriptsize,mbblue,anchor=west]at(axis cs:2.04,30){in step};\node[font=\scriptsize,anchor=west]at(axis cs:2.08,9){out of step};
+\end{axis}
+\end{tikzpicture}
+\caption{Twenty people on a footbridge that moves like 40~t on a spring. How far it swings depends on the rhythm of the steps.}\label{fig:p15bridge}
+\end{figure}
+
+This chapter finds the rhythm of any body near a point of rest, then adds friction, and then a push with a rhythm of its own. One number, the quality factor $Q$ (here 50), says how long a swing lasts, how high the peak is and how narrow.
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Small motion near an equilibrium}
+
+\keyidea{Near the bottom of almost every energy valley the force is like that of a spring with the constant $U''$. So small swings all take the same time, whatever their size.}
+
+Let $U(x)$ have a minimum at $x_0$. Taylor's formula says $U(x)\approx U(x_0)+\frac12U''(x_0)(x-x_0)^2$, because $U'(x_0)=0$. This is the energy of a spring, with the period $2\pi\sqrt{m/k}$ (Section~2.3).
+
+\begin{theorem}{Small oscillations}\label{thm:p15small}\index{small oscillations}
+Let a body of mass $m$ move on a line with $U(x)$, let $U'(x_0)=0$ and $k=U''(x_0)>0$, with $U''$ continuous. If the amplitude goes to 0, the period goes to
+\[T_0=2\pi\sqrt{\frac mk}=\frac{2\pi}{\omega_0},\qquad\omega_0=\sqrt{\frac{U''(x_0)}m}.\]
+\end{theorem}
+
+\begin{proof}[Proof]
+Measure $x$ from $x_0$ and take $U(x_0)=0$. Define a new coordinate $s$ with the sign of $x$ by $\frac12ks^2=U(x)$. For small $x$ Taylor's formula gives $\frac sx\to1$, and from $ks\,\frac{ds}{dx}=U'(x)\approx kx$ also $\frac{ds}{dx}\to1$. The body turns where $\frac12ks^2=E$, at $s=\pm A$. By Property~2.5
+\[T=2\int\frac{dx}{\sqrt{\frac2m(E-U)}}=2\int_{-A}^A\frac{dx}{ds}\cdot\frac{ds}{\sqrt{\frac km(A^2-s^2)}}.\]
+If $\frac{dx}{ds}$ lies between $1-\eta$ and $1+\eta$ on the way, then $T$ lies between $(1-\eta)T_0$ and $(1+\eta)T_0$, since the integral without this factor is the one of the spring. For $A\to0$ also $\eta\to0$.
+\end{proof}
+
+For $U=x^4-2x^2$ and $m=1$~kg, $U''(1)=12-4=8$, so $\omega_0=\sqrt8$~s$^{-1}$ and $T_0=2.22$~s, as in the lab of Chapter~2. If $U''(x_0)=0$, as in $U=x^4$, the theorem says nothing.
+
+\quickq{A body of 0.5~kg has $U(x)=x+\frac4x$ (in J, $x>0$ in m). Where does it rest, and how long does a small swing take?}
+
+\section{Harmonic motion}
+
+\keyidea{The motion is a cosine. The body and the spring set its frequency, the start sets its amplitude and phase.}
+
+Newton's second law near the equilibrium is $m\ddot x=-kx$, or
+\begin{equation}\label{eq:p15shm}
+\ddot x+\omega_0^2x=0.
+\end{equation}
+
+\begin{theorem}{Free motion without friction}\label{thm:p15free}\index{harmonic motion}
+For each start $x(0)=x_0$, $\dot x(0)=v_0$ the motion is
+\[x(t)=x_0\cos\omega_0t+\frac{v_0}{\omega_0}\sin\omega_0t=A\cos(\omega_0t+\varphi),\qquad A=\sqrt{x_0^2+\frac{v_0^2}{\omega_0^2}},\]
+with the \term{amplitude} $A$ and the \term{phase} $\varphi$, where $\cos\varphi=\frac{x_0}A$ and $\sin\varphi=-\frac{v_0}{\omega_0A}$.
+\end{theorem}
+
+\begin{proof}[Proof]
+Differentiate twice, and compare the values at $t=0$. For the second form use $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$. No other motion has the same start. If $d$ were the difference of two, $\frac12\dot d^2+\frac12\omega_0^2d^2$ would be constant by (\ref{eq:p15shm}) and 0 at the start, so $d=0$ always.
+\end{proof}
+
+$\omega_0$ is the \term{natural frequency} in radians per second, and $f_0=\frac{\omega_0}{2\pi}$ counts the swings per second, in hertz (Hz). With friction it is easier to calculate with $x=\operatorname{Re}(Ce^{i\omega_0t})$, $C=Ae^{i\varphi}$, because a derivative is then only a factor $i\omega_0$.
+
+\textbf{Energy.}\index{energy!of an oscillation} With $u=\omega_0t+\varphi$ and $k=m\omega_0^2$ the two parts are $U=\frac12kA^2\cos^2u$ and $K=\frac12kA^2\sin^2u$. So $E=\frac12kA^2$, and on average each part has one half of it. The largest speed is $\omega_0A$. You can also go the other way. If the position of a system is given by one number $q$ and its energy is
+\[E=\tfrac12M\dot q^2+\tfrac12\kappa q^2+\text{constant},\qquad\text{then}\quad\omega_0=\sqrt{\frac\kappa M},\]
+because $0=\dot E=\dot q\,(M\ddot q+\kappa q)$. ($\kappa$ is a stiffness, not a kinetic energy.)
+
+\begin{minipage}[c]{108mm}\setlength{\parskip}{0.6em}
+\textbf{Water in a U.}\index{U-tube} A bent tube with the cross-section $S$ holds a column of water of the length $L=0.80$~m. When one side stands $q$ higher and the other $q$ lower, all the water has the speed $|\dot q|$, so $M=\rho SL$. A piece of the length $q$ has been lifted by $q$, which costs $\rho Sq\cdot g\cdot q$, so $\kappa=2\rho Sg$. Hence $\omega_0=\sqrt{2g/L}$ and $T_0=1.27$~s, for every tube and every liquid with little friction.
+\end{minipage}\hfill\begin{minipage}[c]{44mm}\centering
+\begin{tikzpicture}[fig,scale=0.85]
+\fill[mbtint](0,1.9)--(0,0.9)arc(180:360:1.1)--(2.2,1.3)--(1.75,1.3)--(1.75,0.9)arc(360:180:0.65)--(0.45,1.9)--cycle;
+\draw[line width=0.8pt](0,2.4)--(0,0.9)arc(180:360:1.1)--(2.2,2.4)(0.45,2.4)--(0.45,0.9)arc(180:360:0.65)--(1.75,2.4);
+\draw[mbblue,line width=0.9pt](0,1.9)--(0.45,1.9)(1.75,1.3)--(2.2,1.3);\draw[helper](-0.35,1.6)--(2.55,1.6);
+\draw[dim](-0.25,1.6)--(-0.25,1.9)node[midway,anchor=east,black]{$q$};\draw[dim](2.45,1.3)--(2.45,1.6)node[midway,anchor=west,black]{$q$};
+\end{tikzpicture}
+\end{minipage}\smallskip
+
+\quickq{At which distance from the middle is $K$ three times as large as $U$?}
+
+\section{The pendulum}
+
+\keyidea{For small angles a pendulum has $\omega_0=\sqrt{g/L}$, whatever its mass. Larger swings take longer, by the factor $1+\frac{A^2}{16}$ to first order.}
+
+Let $\theta$ be the angle of a small ball on a light rod of length $L$. It stands $L(1-\cos\theta)$ above its lowest point and has the speed $L\dot\theta$, so
+\[E=\tfrac12mL^2\dot\theta^2+mgL(1-\cos\theta),\qquad1-\cos\theta\approx\tfrac12\theta^2.\]
+This has the form from above with $q=\theta$, $M=mL^2$ and $\kappa=mgL$.
+
+\begin{property}{Period of a pendulum}\label{prop:p15pend}\index{pendulum}
+With the amplitude $A$, in radians,
+\[T=2\pi\sqrt{\frac Lg}\left(1+\frac{A^2}{16}+\dots\right).\]
+A body that turns about an axis at the distance $d$ from its center of mass has $\frac I{md}$ in place of $L$ (Section~3.3).
+\end{property}
+
+Problem~21 derives the correction. The left-out terms start with $A^4$:
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+amplitude & $10\dg$ & $30\dg$ & $60\dg$ & $90\dg$\\\midrule
+exact $T/T_0$ & 1.0019 & 1.0174 & 1.0732 & 1.1803\\
+$1+A^2/16$ & 1.0019 & 1.0171 & 1.0685 & 1.1542\\\bottomrule
+\end{tabular}
+\end{center}
+A clock pendulum that swings $3\dg$ to each side is slowed by $\frac{A^2}{16}=0.017\%$. That is 15~s a day. A clockmaker can correct for it if the amplitude never changes.
+
+\quickq{How long is a pendulum with $T_0=2.00$~s? How does $T_0$ change if you double the length, and if you double the mass?}
+
+\section{Damping}
+
+\keyidea{Friction proportional to the velocity makes the amplitude fall by the same share in each swing. The quality factor $Q$ is $\pi$ times the number of swings in which it falls to 37\%.}
+
+Add a drag $-c\dot x$, as in oil or in the damper of a car: $m\ddot x+c\dot x+kx=0$. Divide by $m$:
+\[\ddot x+2\zeta\omega_0\dot x+\omega_0^2x=0,\qquad\zeta=\frac c{2\sqrt{mk}},\qquad Q=\frac1{2\zeta}.\]
+The \term{damping ratio} $\zeta$ and the \term{quality factor} $Q$ are pure numbers.
+
+\begin{theorem}{Damped motion}\label{thm:p15damp}\index{damping}\index{critical damping}
+\begin{parts}
+\item $\zeta<1$: $\ x=Ae^{-\zeta\omega_0t}\cos(\omega_dt+\varphi)$ with $\omega_d=\omega_0\sqrt{1-\zeta^2}$. The body swings inside the envelope $\pm Ae^{-\zeta\omega_0t}$.
+\item $\zeta=1$, critical: $\ x=(C_1+C_2t)\,e^{-\omega_0t}$.
+\item $\zeta>1$: $\ x=C_1e^{r_1t}+C_2e^{r_2t}$ with $r_{1,2}=\omega_0(-\zeta\pm\sqrt{\zeta^2-1})<0$. In (b) and (c) nothing swings.
+\end{parts}
+\end{theorem}
+
+\begin{proof}[Proof]
+Try $x=e^{rt}$. Each derivative gives a factor $r$, so $r^2+2\zeta\omega_0r+\omega_0^2=0$ and $r=\omega_0(-\zeta\pm\sqrt{\zeta^2-1})$. For $\zeta<1$ this is $-\zeta\omega_0\pm i\omega_d$. The equation is linear with real coefficients, so the real part of $Ce^{rt}$ is a solution, and with $C=Ae^{i\varphi}$ it is (a). For $\zeta=1$ there is only one $r$, and you can check that $te^{-\omega_0t}$ works too. Two free constants fit any start. (That there are no other solutions is proved in Volume~M7, Chapter~3.)
+\end{proof}
+
+\begin{minipage}[c]{86mm}\setlength{\parskip}{0.6em}
+For weak damping a swing takes about $\frac{2\pi}{\omega_0}$ and multiplies the amplitude by $e^{-2\pi\zeta}=e^{-\pi/Q}$. The energy, proportional to $A^2$, loses the share $\frac{2\pi}Q$. To find $Q$, count the swings $n$ until the amplitude is halved:
+\[Q=\frac{\pi n}{\ln2}=4.5\,n.\]
+A child on a swing who loses half in 10 swings has $Q=45$. A good bell needs 500 and has $Q\approx2{,}300$. A car wheel with $\zeta=0.3$ has $Q=1.7$ and keeps 14\% after one swing.
+\end{minipage}\hfill\begin{minipage}[c]{66mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=6.0cm,height=4.5cm,xmin=0,xmax=26,ymin=-1.05,ymax=1.2,xtick={6.2832,12.566,18.85,25.13},xticklabels={1,2,3,4},ytick={-1,-0.5,0.5,1},xlabel={swings},ylabel={$x$},samples=160,domain=0:25.5]
+\addplot[helper]{exp(-0.1*x)};\addplot[helper]{-exp(-0.1*x)};
+\addplot[main,line width=1pt]{exp(-0.1*x)*(cos(57.0077*x)+0.1005*sin(57.0077*x))};
+\addplot[black,line width=0.9pt]{(1+x)*exp(-x)};
+\node[font=\scriptsize,mbblue,anchor=south west,fill=white,inner sep=1pt]at(axis cs:13.4,0.36){$Q=5$};\node[font=\scriptsize,anchor=west,fill=white,inner sep=1pt]at(axis cs:3.2,0.98){critical, $Q=\frac12$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\smallskip
+
+\begin{mistake}
+``More friction always brings a body to rest sooner.'' For $\zeta>1$ the slow part is $r_1=-\omega_0/(\zeta+\sqrt{\zeta^2-1})$, and it comes \emph{closer} to 0 as $\zeta$ grows. A door closer that is set too tight lets the door creep for a minute.
+\end{mistake}
+
+\quickq{A body swings twice a second, and its amplitude falls to one half in 7~s. Find $Q$ and $\zeta$.}
+
+\section{A push with its own rhythm}
+
+\keyidea{After a while the body swings with the frequency of the push, not with its own. Slow pushes move it like a steady force, fast ones hardly at all, and in between it answers strongly.}
+
+Now a force $F\cos\omega t$ acts in addition: $m\ddot x+c\dot x+kx=F\cos\omega t$. The frequency $\omega$ belongs to the push and has nothing to do with $\omega_0$. A steady force $F$ would move the body by $\frac Fk$, so compare with this.
+
+\begin{theorem}{Steady swing}\label{thm:p15drive}\index{driven oscillation}\index{steady state}
+Let $c>0$. Whatever the start, the motion becomes
+\[x=\frac Fk\,M\cos(\omega t-\delta),\qquad M=\frac1{\sqrt{(1-u^2)^2+(u/Q)^2}},\qquad u=\frac\omega{\omega_0}.\]
+The lag $\delta$, between 0 and $\pi$, is the angle of the complex number $1-u^2+i\,\frac uQ$.
+\end{theorem}
+
+\begin{proof}[Proof]
+$F\cos\omega t$ is the real part of $Fe^{i\omega t}$. So try $z=Ce^{i\omega t}$ and take the real part at the end:
+\[(k-m\omega^2+ic\omega)\,C=F,\qquad C=\frac Fk\cdot\frac1{1-u^2+iu/Q},\]
+because $\frac{m\omega^2}k=u^2$ and $\frac{c\omega}k=\frac uQ$. The denominator has the length $\frac1M$ and the angle $\delta$, so $C=\frac FkMe^{-i\delta}$. If $x$ is any other solution, its difference from this one solves the equation \emph{without} the push. By Theorem~\ref{thm:p15damp} it dies out.
+\end{proof}
+
+Hang a small weight from a rubber band and move your hand up and down. When the hand is $y$ higher, the band pulls with $ky$ more, so your hand is a push with $\frac Fk=y$. If you do it slowly, the weight follows: $M\approx1$, $\delta\approx0$. At its own frequency it lags a quarter of a swing behind, with $M=Q$. If you move fast, it stays nearly at rest and goes against your hand: $M\approx\frac1{u^2}$, $\delta\approx\pi$.
+
+\quickq{A steady force moves a body with weak damping by 2~mm. The same force now swings with ten times the natural frequency. How far does the body move, and in which direction compared with the force?}
+
+\section{Resonance}
+
+\keyidea{At $\omega=\omega_0$ the push always goes with the velocity, so it feeds in energy during the whole swing. The peak is $Q$ times as high as the answer to a steady push, its width is $\frac{\omega_0}Q$, and after $\frac Q\pi$ swings it has reached 63\% of its height.}
+
+For $\delta=\frac\pi2$ we have $x\sim\sin\omega t$ and $\dot x\sim\cos\omega t$, exactly in step with $F\cos\omega t$. The power $F\dot x$ is then never negative. At other frequencies the push works against the motion during a part of each swing.
+
+\begin{theorem}{Height and width of the peak}\label{thm:p15res}\index{resonance}\index{resonance!width}
+In the steady swing the push gives the average power
+\[\overline P=\frac{F^2}{2c}\cdot\frac1{1+Q^2\left(\dfrac1u-u\right)^2}.\]
+It is largest exactly at $\omega=\omega_0$, where the amplitude is $Q\frac Fk$. It is half as large at two frequencies that lie $\frac{\omega_0}Q$ apart, for every $Q$.
+\end{theorem}
+
+\begin{proof}[Proof]
+In a steady swing the push supplies what friction takes, $c\dot x^2$. The average of $\sin^2$ is $\frac12$, so $\overline P=\frac12c\,\omega^2\left(\frac FkM\right)^2$. Put in $M$, divide above and below by $\left(\frac uQ\right)^2$, and use $\frac{c\omega_0}k=\frac1Q$. The half value belongs to $Q\left|\frac1u-u\right|=1$, so to $u^2\pm\frac uQ-1=0$. The positive solutions are $\sqrt{1+\frac1{4Q^2}}\mp\frac1{2Q}$, and they differ by $\frac1Q$.
+\end{proof}
+
+The peak doesn't appear at once. Started from rest at $\omega=\omega_0$ with weak damping, the free motion must first cancel the steady one, and then it dies out:
+\[x\approx Q\,\frac Fk\left(1-e^{-\zeta\omega_0t}\right)\sin\omega_0t,\qquad\zeta\omega_0t=\frac\pi Q\cdot(\text{number of swings}).\]
+After $\frac Q\pi$ swings the bracket is $1-e^{-1}=63\%$.
+
+\textbf{Back to the bridge.}\index{soldiers on a bridge}\index{bridge!footbridge} The middle of the footbridge moves like $m=40{,}000$~kg on a spring with $f_0=2.0$~Hz, so $k=m\omega_0^2=6.3\cdot10^6$~N/m. A walker pushes with $F=250$~N in the rhythm of the steps, a steady deflection of 0.040~mm. With $Q=50$, one walker in the bridge's rhythm makes 2.0~mm, and 20 in step make 40~mm. After $\frac Q\pi=16$ steps, only 8~s, 63\% of this is there. Out of step, the 20 pushes come at random moments of the swing, and by Property~1.1 their sum is typically $\sqrt{20}$ and not 20 times one push: 9~mm. At 1.7 steps a second $u=0.85$ and $M=3.6$ in place of 50.
+
+So break step, or change the pace. An engineer can also make the bridge stiffer, so that $f_0$ is far above 2~Hz, or add dampers and lower $Q$. London's Millennium Bridge had to get dampers in this way. People who balance on a swaying floor push it further in the direction in which it moves, which acts like friction with the wrong sign (Problem~22).
+
+\quickq{A radio circuit with $f_0=100$~MHz should let through a band of 0.2~MHz. Which $Q$ does it need? How long does it take to answer, in swings?}
+
+\lab{A swing that dies out, measured twice}{\cmd{min} of a table with \cmd{E(:)}}
+
+The file \cmd{ch05\_band.txt} is a made-up record of a phone that bobs on a rubber band: 30~s of $\frac Nm$, 20 readings a second. The function in the box looks for the frequency and the decay that leave the smallest sum of squared errors, on a grid that gets finer and finer. (For each pair, \cmd{B\textbackslash a} gives the best cosine, sine and constant, Volume~M5, Chapter~4.) The curvature of the error at the minimum gives the uncertainties. The second way doesn't fit anything. It asks how strongly the record goes with a push of each frequency, and Theorem~\ref{thm:p15res} predicts the width of this peak, $\frac{f_0}Q$.
+
+\labcode{labs/ch05_band.m}
+\labout{labs/out/ch05_band.txt}
+
+\begin{keepbox}{Frequency, $Q$ and their uncertainties from a record}
+\labcode{labs/fitdecay.m}
+\end{keepbox}
+
+Both ways agree within 2\%, about as well as the noise allows.
+
+\textbf{Now you.} (a)~Plot the record and count the swings $n$ in which the amplitude halves. Which $Q$ do you get by hand? (b)~Use only the first 5~s, \cmd{i = t < 5}. What happens to the uncertainties and to the width of the peak, and why? (c)~Put your phone in a light bag, hang it from two or three rubber bands over a cushion, pull it down by 3~cm and record the acceleration for 30~s. Leave out the first second. How well does a cosine with an exponential envelope fit, and what does that tell you about the friction?
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{@{}L{29mm}L{73mm}L{46mm}@{}}\toprule
+Small swings & $\omega_0=\sqrt{U''(x_0)/m}$; from the energy $\sqrt{\kappa/M}$ & small amplitude, $U''(x_0)>0$\\
+Free motion & $A\cos(\omega_0t+\varphi)$, $\ E=\frac12kA^2$ & no friction\\
+Pendulum & $T=2\pi\sqrt{L/g}\,(1+\frac{A^2}{16})$ & $A$ below about 1~rad\\
+Damping & $Ae^{-\zeta\omega_0t}\cos(\omega_dt+\varphi)$, $\ Q=\frac1{2\zeta}=4.5\,n$ & friction $c\dot x$, $\zeta<1$\\
+Push & $\frac Fk\,M\cos(\omega t-\delta)$, $\ \frac1M=|1-u^2+iu/Q|$ & after the free motion has died out\\
+Resonance & amplitude $Q\frac Fk$, half-power width $\frac{\omega_0}Q$ & 63\% after $\frac Q\pi$ swings\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+A body of 0.40~kg hangs on a spring with $k=40$~N/m. At $t=0$ it is 3.0~cm above its rest position and moves down with 0.40~m/s. Find the amplitude, the phase, the greatest speed, and the moment when it first passes the rest position.
+\end{problem}
+\begin{problem}
+A body of 1.0~kg has the potential energy $U$ (SI units). Find a stable equilibrium and $\omega_0$ for small swings, if possible: \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $2x^2-x^3$\item $1-\cos3x$\item $x^4$\item $\frac1{x^2}-\frac2x$ for $x>0$\end{mbrow}
+\end{problem}
+\begin{problem}
+A body swings with the amplitude $A$ and the period $T_0$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item What fraction of the energy is kinetic at $x=\frac A3$?\item How long does it take from the middle to $x=\frac A2$, and from there to $A$?\item You double the amplitude. What happens to the energy, the greatest speed, the greatest acceleration and the period?\end{mbrow}
+\end{problem}
+\begin{problem}
+A clock pendulum of steel makes one swing in exactly 2~s. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item How long would a simple pendulum with this period be?\item Steel gets longer by the share $1.2\cdot10^{-5}$ for each degree. How many seconds a day does the clock lose if the room gets 10 degrees warmer?\end{mbrow}
+\end{problem}
+\begin{problem}
+Neighboring peaks of a dying swing are 8.0, 6.0 and 4.5~cm, each 2.0~s after the one before. Find $\zeta$, $Q$ and $\omega_0$. How high is the peak after 20~s?
+\end{problem}
+\begin{problem}
+A body with $m=0.50$~kg, $k=50$~N/m and $c=1.0$~N\,s/m is pushed with $2.0\cos\omega t$ newtons. Find $\omega_0$, $Q$ and the amplitude of the steady swing for $\omega=5$, 10 and 20~s$^{-1}$.
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item At the turning points of a free swing the acceleration is 0.\item In a car, a heavier load makes the body swing more slowly.\item With $\zeta=2$ a body comes back to rest sooner than with $\zeta=1$.\item In the steady swing a body moves with its own frequency.\item A high $Q$ means a narrow peak and a long wait.\item Without friction the push at resonance would do no work.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+The bond of a hydrogen chloride molecule has $U=D\left(1-e^{-a(r-r_0)}\right)^2$ with $D=7.40\cdot10^{-19}$~J and $a=1.87\cdot10^{10}$~m$^{-1}$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find the spring constant for small vibrations.\item Both atoms move, so take the reduced mass (H: $1.67\cdot10^{-27}$~kg, Cl: 35 times as heavy). Find the frequency in Hz. The spectrum gives $8.97\cdot10^{13}$~Hz.\item By which factor does it change with deuterium, twice as heavy as H?\end{mbrow}
+\end{problem}
+\begin{problem}
+In orbit a scale shows nothing. An astronaut sits in a chair on springs with $k=600$~N/m. The empty chair swings with the period $1.20\pm0.01$~s, with the astronaut it is $2.30\pm0.01$~s. Find the astronaut's mass with its uncertainty. Which measurement should be better?
+\end{problem}
+\begin{problem}
+(A heavy spring.) A spring with the mass $m_s$ holds a body of mass $m$, and the other end is fixed. The velocity of the spring grows evenly from 0 at the fixed end to $\dot x$ at the body. Find its kinetic energy by an integral, and conclude that $\omega_0=\sqrt{k/(m+m_s/3)}$.
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.7em}]\item A load makes a spring sink by $s$. Show that the loaded spring swings with $f_0=\frac1{2\pi}\sqrt{g/s}$, whatever $m$ and $k$ are.\item Four people get into a car. Estimate how far it sinks, and from this the frequency with which the car bounces.\item A tall buoy floats upright and reaches 1.2~m deep into the water. It bobs up and down. Find its period. (The water pushes up with the weight of the water that the buoy displaces.)\end{mbrow}
+\end{problem}
+\begin{problem}
+The front fork of a mountain bike carries 40~kg on a spring of 9{,}000~N/m. After a bump it should swing past the rest position by only 10\% of the first displacement. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Show that a swing from rest reaches the other side with the factor $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$. (There $\dot x=0$ again after half a period $\frac\pi{\omega_d}$.)\item Find $\zeta$ and $c$.\item A heavier rider puts 50~kg on the fork. What are $\zeta$ and the overshoot now?\end{mbrow}
+\end{problem}
+\begin{problem}
+A trailer bounces with $f_0=1.5$~Hz and has worn dampers. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item On a road of concrete slabs, 10~m long, there is a dip at every joint. At which speed does it bounce most?\item On a dirt road the ripples are 0.60~m apart. At which speed is it worst there?\item Why does this road feel smoother at 40~km/h than at 5~km/h? Estimate how far the trailer moves compared with the height of the ripples, if you leave out the damper.\end{mbrow}
+\end{problem}
+\begin{problem}
+A loudspeaker near a wine glass plays a tone of constant strength. The glass takes up the most power at 660.0~Hz and half as much at 659.2 and 660.8~Hz. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find $Q$.\item You tap the glass. After how many swings is the amplitude halved, and how long does that take?\item How exactly must a singer hit the note? Compare with the step to the next key on a piano, 6\%.\end{mbrow}
+\end{problem}
+\begin{problem}
+A child of 25~kg swings on ropes of 2.5~m with the amplitude $30\dg$. Nobody pushes, and after 10 swings it is $15\dg$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Which share of the energy is lost in each swing? How many joules are that at $30\dg$?\item Which average power keeps the swing at $30\dg$?\item Air drag grows like $v^2$, not like $v$. Would the next 10 swings bring $7.5\dg$?\end{mbrow}
+\end{problem}
+\begin{problem}
+You measure $g$ with a pendulum of $L=1.500\pm0.002$~m. With the amplitude $10\dg$, 20 swings take $49.2\pm0.2$~s. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find $g$ and its uncertainty from $T=2\pi\sqrt{L/g}$.\item Correct for the amplitude. Was that necessary?\item What would you do to be ten times better?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Twenty soldiers march in step over the footbridge of Section~5.6 for 30~s and then stop. Use \cmd{stepforce} from Chapter~1 with $F=-kx-c\dot x+5{,}000\cos\omega t$, up to $t=60$~s. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Plot $x(t)$ for 2.0 steps a second. How far does the bridge swing after 8 and after 30~s?\item When is it below 1~mm after they stop?\item Now 1.9 steps a second. What is the largest swing, and why is it larger than the steady one?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+An engineer finds that a footbridge swings too much and doubles the damping, from $Q=50$ to 25. ``Now it will swing half as much, whatever people do.'' Check this for steps at $u=1$ and at $u=0.85$. Where does damping help, and what helps in the other case?
+\end{problem}
+\begin{problem}
+Clamp a ruler to a table and let the free end swing. A slow-motion video gives 80, 36, 20, 13 and 9 swings a second for the free lengths 10, 15, 20, 25 and 30~cm (made-up values). \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Which power law fits?\item The end of a clamped strip acts like a spring with $k$ proportional to $\frac1{L^3}$ (Volume~P3, Chapter~4). Explain the power with this.\item Try it with your own ruler. How does the tone change if you stick a coin to the end?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two clocks go to the Moon, where $g=1.62$~m/s$^2$. One has a pendulum, the other a wheel on a spiral spring. How does each run there? Which one could work in a space station? A body also hangs on a long spring and bobs. What changes for it on the Moon, and what doesn't?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(The exact pendulum.) \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Use the time integral of Section~2.3 and $1-\cos\theta=2\sin^2\frac\theta2$ to show that $T=2\sqrt{\dfrac Lg}\displaystyle\int_0^A\frac{d\theta}{\sqrt{q^2-\sin^2\frac\theta2}}$ with $q=\sin\frac A2$.\item Substitute $\sin\frac\theta2=q\sin s$ to get $T=4\sqrt{\dfrac Lg}\displaystyle\int_0^{\pi/2}\frac{ds}{\sqrt{1-q^2\sin^2s}}$.\item Expand the root in powers of $q^2$ and integrate term by term: $\frac T{T_0}=1+\frac{q^2}4+\frac{9q^4}{64}+\dots$\item Conclude that $\frac T{T_0}=1+\frac{A^2}{16}+\frac{11A^4}{3072}+\dots$, and test it at $90\dg$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A crowd as negative friction.) The sideways swing of a footbridge moves like a body of 130{,}000~kg with $f_0=1.0$~Hz and $\zeta=0.007$. Suppose that each walker, in keeping balance, pushes on average with $c'\dot x$ in the direction of the motion, $c'=75$~N\,s/m. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item From which number of walkers on does the swing grow?\item With 200 walkers, how long does it take from 1~mm to 50~mm?\item Which $\zeta$ do dampers have to give if 2{,}000 people should be safe?\item How does this differ from resonance? Look at what sets the rhythm, and at the number of people.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A small mass that calms a large one.) A tower acts like a mass $M$ on a spring $K$ and is pushed with $F\cos\omega t$. On its top a small mass $m$ is fixed with a spring $k$. Leave out friction. $X$ and $x$ are the displacements. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Write Newton's law for both. Put in $X=B\cos\omega t$ and $x=b\cos\omega t$ and show that $B=\dfrac{F\,(k-m\omega^2)}{(K+k-M\omega^2)(k-m\omega^2)-k^2}$.\item At which $\omega$ does the tower stand still? What does the small mass do then?\item Let $\frac km=\frac KM=\omega_0^2$ and $m=0.05M$. At which two frequencies does the tower now have its resonances?\item Why do real towers need friction at the small mass as well?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How to push a swing.) A lightly damped swing keeps the share $q=e^{-\pi/Q}$ of its amplitude in each period. Each time it passes the lowest point forward, you give it a short push that adds $v$ to its speed. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item It starts from rest. Show that just after push number $n$ its speed is $v\,\frac{1-q^n}{1-q}$, and that the limit is about $\frac{Qv}\pi$.\item A child of 25~kg on ropes of 2.5~m, $Q=45$, should reach $30\dg$. Which impulse does each push need? After how many pushes is 90\% of the final speed reached?\item What do you get if you push at every second passage forward, and what if you push in the \emph{same} direction at every passage, forward and backward?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Handing over the swing.) Two equal pendulums, $L=1.00$~m and $m=0.50$~kg, hang side by side. A weak spring with $k=0.50$~N/m connects the balls. For small displacements $m\ddot x_1=-\frac{mg}Lx_1-k(x_1-x_2)$, and the same with 1 and 2 exchanged. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Add and subtract the equations. Find the frequencies $\omega_1$ and $\omega_2$ of the two motions in which both balls swing together or against each other.\item Only the first ball is pulled aside by $a$ and let go. Show that $x_1=a\cos\frac{(\omega_2-\omega_1)t}2\cos\frac{(\omega_1+\omega_2)t}2$, and find $x_2$.\item When does the first ball stand still for the first time? Where is the energy then?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

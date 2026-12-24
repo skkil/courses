@@ -1,0 +1,385 @@
+\chapter{Energy and Momentum}
+
+\begin{opening}
+How can a rocket push itself forward when there is nothing behind it to push against?
+\end{opening}
+
+\bigpicture
+
+It pushes against its own gas. You can feel the same on ice. A skater of 60~kg at rest throws a stone of 2.0~kg forward at 9.0~m/s and glides backward at 0.30~m/s. During the throw the hand pushes the stone, and the stone pushes the hand just as hard for just as long. So both get the same \emph{momentum} $mv$, 18~kg\,m/s, in opposite directions. The sum stays 0. A rocket throws gas all the time and needs no air behind it.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}
+\ground{(-2.4,0)}{(3.2,0)}
+\draw[line width=2.2pt,black!60](-1.2,0.62)--(-1.2,1.35)(-1.2,0.62)--(-1.4,0)(-1.2,0.62)--(-1.0,0)(-1.2,1.22)--(-0.7,1.05)(-1.2,1.22)--(-1.6,0.85);\fill[black!60](-1.2,1.58)circle(0.17);
+\draw[body](0.6,1.05)circle(0.15);
+\draw[velo](-1.75,1.2)--++(-0.45,0)node[anchor=south,xshift=1mm]{0.30 m/s};\draw[velo](0.75,1.05)--++(1.9,0)node[anchor=south,xshift=-6mm]{9.0 m/s};
+\node at(-1.2,-0.45){60 kg};\node at(0.75,0.6){2.0 kg};
+\end{scope}
+\begin{scope}[xshift=53mm]
+\node[anchor=west]at(-0.1,1.75){momentum (kg\,m/s)};
+\draw[fill=mbmid,draw=mbblue](1.4,1.0)rectangle(0.5,1.4);\draw[fill=mbtint,draw=mbblue](1.4,0.3)rectangle(2.3,0.7);\draw(1.4,0.1)--(1.4,1.5);
+\node[anchor=west]at(1.45,1.2){$-18$, skater};\node[anchor=east]at(1.35,0.5){stone, $+18$};
+\end{scope}
+\begin{scope}[xshift=95mm]
+\node[anchor=west]at(-0.1,1.75){kinetic energy (J)};
+\draw[fill=mbmid,draw=mbblue](0,1.0)rectangle(0.1,1.4);\draw[fill=mbtint,draw=mbblue](0,0.3)rectangle(3.0,0.7);\draw(0,0.1)--(0,1.5);
+\node[anchor=west]at(0.2,1.2){2.7, skater};\node at(1.5,0.5){81, stone};
+\end{scope}
+\end{tikzpicture}
+\caption{One push, two sums. Both bodies get the same amount of momentum, but the stone gets 30 times the energy.}\label{fig:p12skater}
+\end{figure}
+
+The \emph{energy} is shared differently. Force summed over the time gives momentum, and the time is the same for both. Force summed over the distance gives energy, and the stone moves 30 times as far during the push. This chapter is about these two sums. They often tell you without a step loop how a motion ends: how fast after the slope, how far apart after the crash, how much fuel to orbit.
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Work and kinetic energy}
+
+\keyidea{The work of a force is the sum of its part along the path times the distance. The work of all forces together is the change of $\frac12mv^2$.}
+
+On a short piece $\Delta\vc r$ of the path the force hardly changes, and only its part along the path counts, so the work is $\vc F\cdot\Delta\vc r\approx\vc F\cdot\vc v\,\Delta t$. Add up the pieces.
+
+\begin{definition}{Work and kinetic energy}\label{def:p12work}
+A body moves from $A$ to $B$ between $t_1$ and $t_2$. The \term{work} of a force on it, in joules, and its \term{kinetic energy} are
+\[W=\int_A^B\vc F\cdot d\vc r=\int_{t_1}^{t_2}\vc F\cdot\vc v\,dt,\qquad K=\tfrac12mv^2.\]
+For motion along the $x$-axis this is $W=\int_a^bF(x)\,dx$, the area under the graph of the force.
+\end{definition}
+
+A constant force does the work $\vc F\cdot(\vc r_B-\vc r_A)$ on every path from $A$ to $B$. A force of constant size against the motion does $-F$ times the length of the path. A force at a right angle to the motion, such as $N$ on a fixed track, does no work.
+
+\begin{theorem}{Work and kinetic energy}\label{thm:p12wk}\index{work-energy theorem}
+The work of \emph{all} forces on a body of constant mass is the change of its kinetic energy: $W_{\text{all}}=K_2-K_1$.
+\end{theorem}
+
+\begin{proof}[Proof]
+By the product rule $\frac{dK}{dt}=\frac m2\,\frac d{dt}(\vc v\cdot\vc v)=m\vc a\cdot\vc v=\vc F_{\text{all}}\cdot\vc v$, with Newton's second law in the last step. Integrate over the time.
+\end{proof}
+
+So if you know the force at each \emph{place}, one integral gives the speed. Next to steep roads there are beds of deep gravel for trucks whose brakes have failed.\index{runaway truck ramp} A truck of 30~t drives in at 25~m/s, and the gravel holds it back with $F=60{,}000+1{,}500\,x$ (in N, $x$ in m), more and more as it sinks in. It stops after the distance $d$ with
+\[60{,}000\,d+750\,d^2=\tfrac12\cdot30{,}000\cdot25^2=9.4\cdot10^6,\qquad\text{so}\quad d=79\text{ m}.\]
+
+\quickq{You carry a box of 10~kg at a steady speed 20~m along a level floor and then up to a shelf 1.5~m higher. How much work do you do on the box? How much does gravity do?}
+
+\section{Potential energy}
+
+\keyidea{If the work of a force depends only on the end points, you can store it as potential energy $U$. The force is minus the slope of $U$, and $K+U$ stays constant.}
+
+Lift a stone and put it back, and gravity has done no work in total. Push a box over the floor and back, and friction has taken energy on both ways.
+
+\begin{definition}{Conservative force, potential energy}\label{def:p12pot}
+A force is \term[conservative force]{conservative} if its work from one point to another is the same for every path. Then its \term{potential energy} at $\vc r$ is $U(\vc r)=-W$ for the way from a fixed point $\vc r_0$ to $\vc r$. On a line
+\[U(x)=-\int_{x_0}^xF(s)\,ds,\qquad F(x)=-\frac{dU}{dx}.\]
+\end{definition}
+
+A different $\vc r_0$ adds a constant to $U$ and changes no force. Three cases cover most of mechanics:
+\begin{center}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{@{}lll@{}}\toprule
+weight near the ground & $F=mg$ downward & $U=mgy$, with the height $y$\\
+spring, stretched by $x$ (Hooke's law)\index{Hooke's law}\index{spring constant} & $F=-kx$ & $U=\frac12kx^2$\\
+inverse square, attraction to a center & $F=-C/r^2$ & $U=-C/r$, with $U=0$ far away\\\bottomrule
+\end{tabular}
+\end{center}
+Every continuous $F(x)$ on a line is conservative, because on the way back each piece undoes its work. So is every force that points to or from a fixed center with a size $f(r)$. Differentiate $r^2=\vc r\cdot\vc r$ to get $r\dot r=\vc r\cdot\vc v$. The force is $f(r)\frac{\vc r}r$, so its power is $\vc F\cdot\vc v=f(r)\,\dot r$, and the work is $\int f(r)\,dr$ between the two distances, whatever the path. (A test for other forces in space is in Volume~M6, Chapter~4.)
+
+\begin{theorem}{Conservation of energy}\label{thm:p12energy}\index{conservation of energy}
+If all forces that do work are conservative, $E=K+U$ is constant, with the sum $U$ of their potential energies. Any other force $\vc F'$ changes $E$ by its work: $E_2-E_1=W'$.
+\end{theorem}
+
+\begin{proof}[Proof]
+$K_2-K_1=W+W'$, and the conservative part is $W=U_1-U_2$.
+\end{proof}
+
+\textbf{How high must a loop start?}\index{loop} A small body slides without friction from the height $h$ into a loop of radius $R$. At the top, $2R$ high, it has $\frac12mv^2=mg(h-2R)$. To keep contact it needs $v^2\ge gR$ there (Section~1.7). So $h\ge\frac52R$. A start at $2R$, as high as the top, isn't enough.
+
+\quickq{Let $U=3x^2-x^3$ (in J, $x$ in m). Find the force at $x=1$~m. Where is it 0?}
+
+\section{Reading an energy graph}
+
+\keyidea{Draw the level $E$ across the graph of $U$. The gap between them is $K$, the crossings are turning points, and the body is pushed downhill. The gap also gives the time.}
+
+Let a body move on a line with $U(x)$ alone. Since $K\ge0$, it stays where $U\le E$. Its speed is $v=\sqrt{\frac2m(E-U)}$. Where $U=E$ and the slope isn't 0, it stops and turns back, so this is a \term{turning point}. Where $U'=0$, no force acts and the body can rest, so this is an \term{equilibrium}. For $U''>0$ it is \emph{stable}: a small push leaves the body between two walls. For $U''<0$ it is \emph{unstable}, a hilltop.
+
+\begin{minipage}[c]{84mm}\setlength{\parskip}{0.6em}
+The figure shows $U=x^4-2x^2$. From $U'=4x\,\mbox{$(x^2-1)$}$ and $U''=12x^2-4$ you get two valleys at $x=\pm1$ and a barrier of 1~J between them. A light switch works like this.
+
+With $E=-0.36$~J the body stays in one valley. $x^4-2x^2=-0.36$ gives $x^2=0.2$ or 1.8, so it swings between 0.45 and 1.34~m, fastest at $x=1$. With 0.44~J it passes over the hill and swings between $\pm1.48$~m.
+\end{minipage}\hfill\begin{minipage}[c]{68mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=7.0cm,height=5.2cm,xmin=-1.85,xmax=1.95,ymin=-1.2,ymax=1.25,xtick={-1,1},ytick={-1,1},xlabel={$x$ (m)},ylabel={$U$ (J)},yticklabel style={fill=white,inner sep=1pt},samples=120]
+\addplot[main,line width=1.2pt,domain=-1.61:1.61]{x^4-2*x^2};
+\addplot[black,semithick]coordinates{(0.4472,-0.36)(1.3416,-0.36)};\addplot[black,semithick]coordinates{(-1.4832,0.44)(1.4832,0.44)};
+\draw[dim](axis cs:1,-0.98)--(axis cs:1,-0.38);\node[font=\scriptsize,anchor=west,inner sep=1.5pt]at(axis cs:1,-0.62){$K$};
+\node[font=\scriptsize,anchor=west]at(axis cs:1.36,-0.36){$-0.36$};\node[font=\scriptsize,anchor=south,fill=white,inner sep=1pt]at(axis cs:0.6,0.49){$E=0.44$};
+\addplot[only marks,mark=*,mark size=1.6pt,mark options={fill=white,draw=mbblue}]coordinates{(0.4472,-0.36)(1.3416,-0.36)(-1.4832,0.44)(1.4832,0.44)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\smallskip
+
+\begin{property}{Time from the energy graph}\label{prop:p12time}\index{period!from the energy}
+While a body moves from $x_1$ to $x_2>x_1$ without turning, the time that passes is
+\[t=\int_{x_1}^{x_2}\frac{dx}{\sqrt{\frac2m\bigl(E-U(x)\bigr)}}.\]
+Between two turning points $a<b$ the motion repeats with the \term{period} $T=2t$.
+\end{property}
+
+This is $dt=\frac{dx}v$ with the speed from above. The integral converges at the ends, although $v=0$, if the slope of $U$ isn't 0 there. For a spring, $E=\frac12kA^2$ and
+\[T=2\sqrt{\frac mk}\int_{-A}^A\frac{dx}{\sqrt{A^2-x^2}}=2\sqrt{\frac mk}\left[\arcsin\frac xA\right]_{-A}^A=2\pi\sqrt{\frac mk}.\]
+The amplitude $A$ cancels, but in most other valleys it doesn't, as the lab shows.
+
+\begin{mistake}
+Reading the height of the graph as the force. The force is minus the \emph{slope}. On a hilltop it is 0, however high the hill. At a turning point the speed is 0 but the force isn't, so the body doesn't stay.
+\end{mistake}
+
+\quickq{In the figure a body of 2~kg rests at $x=1$~m. Which speed must a kick give it to reach the other valley? Does the direction of the kick matter?}
+
+\section{Power and losses}
+
+\keyidea{The power of a force is $\vc F\cdot\vc v$. Against drag it grows like $v^3$, and the energy for each meter is the force itself.}
+
+The \term{power} is the work per time, $P=\frac{dW}{dt}=\vc F\cdot\vc v$, in watts. Take a car of 1{,}500~kg with a rolling resistance of $f=150$~N and the drag $kv^2$, $k=0.40$~kg/m. At a steady speed the wheels must give
+\[P=(f+kv^2+mg\sin\alpha)\,v\]
+on a road that rises at the angle $\alpha$. On the level that is 15~kW at 30~m/s and 32~kW at 40~m/s. The energy for 100~km is the force times $10^5$~m. The 510~N at 30~m/s make $5.1\cdot10^7$~J, or 14~kWh. An electric car takes about 16~kWh from its battery for this, because its \term{efficiency}, the useful energy divided by the energy put in, is about 0.9.
+
+Friction and drag turn mechanical energy into heat. On the energy graph the level $E$ sinks by the force times the length of the path, and the body ends in one of the valleys. (Total energy isn't lost, Volume~P7, Chapter~1.) The brakes of this car turn 675~kJ into heat in a stop from 30~m/s, unless a generator puts most of it back into the battery.
+
+\quickq{A cyclist needs 200~W at 10~m/s on the level. Estimate the power at 12~m/s if nearly all of it goes into the air.}
+
+\section{Impulse and the center of mass}
+
+\keyidea{Inner forces cancel in pairs, so only forces from outside change the total momentum. The center of mass moves as if all mass and all outside forces were there.}
+
+The \term{momentum} of a body is $\vc p=m\vc v$. Newton's second law says $\dot{\vc p}=\vc F$. Integrated over a blow it gives the \term{impulse}
+\[\vc J=\int_{t_1}^{t_2}\vc F\,dt=\vc p_2-\vc p_1.\]
+
+\begin{minipage}[c]{94mm}\setlength{\parskip}{0.6em}
+The same impulse can come from a large force for a short time or a small force for a long one. In a crash at 15~m/s (54~km/h) the head, 5~kg, must lose 75~N\,s. On a hard dashboard this takes 10~ms, so the mean force is $\frac{75}{0.010}=7.5$~kN. An airbag stretches it to 60~ms, and 1.3~kN are left.\index{airbag}
+\end{minipage}\hfill\begin{minipage}[c]{58mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=6.0cm,height=3.5cm,xmin=0,xmax=78,ymin=0,ymax=11.5,xtick={20,40,60},ytick=\empty,xlabel={$t$ (ms)},ylabel={$F$},samples=60]
+% equal areas: 10 ms wide with height 9, 60 ms wide with height 1.5 (time stretched for the short one)
+\addplot[draw=mbblue,fill=mbmid,line width=0.9pt,domain=0:10]{9*sin(18*x)};
+\addplot[draw=mbblue,fill=mbtint,line width=0.9pt,domain=12:72]{1.5*sin(3*(x-12))};
+\node[font=\scriptsize,anchor=west]at(axis cs:10,8){hard, 10 ms};\node[font=\scriptsize,anchor=south]at(axis cs:46,1.6){soft, 60 ms: same area $J$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\smallskip
+
+For a \term{system} of bodies $m_i$ at $\vc r_i$ with the total mass $M$, the \term{center of mass} is
+\[\vc R=\frac1M\sum m_i\vc r_i,\qquad\text{or for a solid body}\quad\vc R=\frac1M\int\vc r\,dm.\]
+
+\begin{theorem}{Motion of a system}\label{thm:p12com}\index{center of mass!motion of}\index{conservation of momentum}
+Let $\vc F_{\text{out}}$ be the sum of the forces that act on the parts from outside the system. The total momentum is $\vc P=\sum m_i\vc v_i=M\dot{\vc R}$, and
+\[\dot{\vc P}=M\ddot{\vc R}=\vc F_{\text{out}}.\]
+If a component of $\vc F_{\text{out}}$ is 0 all the time, this component of $\vc P$ is \textbf{conserved}.
+\end{theorem}
+
+\begin{proof}[Proof]
+Differentiate $M\vc R=\sum m_i\vc r_i$ once for $\vc P$ and again for $M\ddot{\vc R}=\sum m_i\ddot{\vc r}_i$. This is the sum of all forces on all parts. If part 1 pulls part 2 with $\vc F$, part 2 pulls part 1 with $-\vc F$, and both are in the sum.
+\end{proof}
+
+So you can treat a car as a point although its wheels turn. When a firework bursts, the center of mass of the pieces stays on the old parabola until the first piece lands, if air doesn't matter. Between moving charges the third law can fail. Momentum is still conserved there, if you also count the momentum of the fields and of light. The deeper reason is a symmetry of space (Volume~P28, Chapter~4).
+
+\textbf{Finding the center by integration.} Take a flat triangle of the height $h$ on the base $b$, for example a sail. At the distance $x$ below the tip it is $\frac{bx}h$ wide, so $X=\int_0^hx\,\frac{bx}h\,dx\Big/\int_0^h\frac{bx}h\,dx=\frac{h^3/3}{h^2/2}=\frac23h$. This is one third of the height above the base.
+
+\quickq{A person of 60~kg walks 2.5~m along a boat of 90~kg that floats at rest beside a pier. How far does the boat move? (Leave out the drag of the water.)}
+
+\section{Collisions}
+
+\keyidea{In a short blow the momentum of the system is conserved, in every kind of collision. Kinetic energy is conserved only if the collision is elastic. If the bodies stick together, the most is lost.}
+
+During a blow the inner forces are so large that weight and friction add almost no impulse. So $\vc P$ before equals $\vc P$ after. Choose the system, and check each direction. A lump of clay that falls into a rolling cart shares its \emph{level} momentum with the cart, but the floor takes the vertical one.
+
+On a line, let $m_1$ and $m_2$ have the velocities $v_1>v_2$ before and $v_1'$, $v_2'$ after. One measured number says how much they bounce, the \term{coefficient of restitution}
+\[e=\frac{v_2'-v_1'}{v_1-v_2},\qquad\text{usually between 0 and 1}.\]
+
+\begin{theorem}{Collision on a line}\label{thm:p12coll}\index{collision}\index{collision!elastic}
+With the velocity $V=\dfrac{m_1v_1+m_2v_2}{m_1+m_2}$ of the center of mass,
+\[v_1'=V-e\,\frac{m_2}{m_1+m_2}(v_1-v_2),\qquad v_2'=V+e\,\frac{m_1}{m_1+m_2}(v_1-v_2).\]
+The collision conserves kinetic energy (it is \emph{elastic}) exactly for $e=1$. For $e=0$ the bodies stay together with the velocity $V$.
+\end{theorem}
+
+\begin{proof}[Proof]
+The difference of the two formulas is $e(v_1-v_2)$, and $m_1v_1'+m_2v_2'=(m_1+m_2)V$. Two linear equations for $v_1',v_2'$ have only this solution. For the energy, write both conservation laws as
+\[m_1(v_1-v_1')=m_2(v_2'-v_2),\qquad m_1(v_1^2-v_1'^2)=m_2(v_2'^2-v_2^2).\]
+The blow changes $v_1$, so $v_1'\ne v_1$, and you can divide the second by the first: $v_1+v_1'=v_2'+v_2$, so $v_2'-v_1'=v_1-v_2$ and $e=1$. The steps can be read backward too.
+\end{proof}
+
+If 2~kg at 3~m/s hit 1~kg at rest, then $V=2$~m/s. Elastic: 1 and 4~m/s. Sticking: both 2~m/s, and 3 of the 9~J are gone.
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+\textbf{How fast is a bullet?}\index{ballistic pendulum} It has 8.0~g and gets stuck in a block of 2.0~kg on long cords, which then swings up by $H=5.0$~cm. Go backward. \emph{After} the blow energy is conserved: $V=\sqrt{2gH}=0.99$~m/s. \emph{During} the blow momentum is conserved: $0.0080\,v=2.008\,V$, so $v=249$~m/s.
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}[fig,scale=0.95]
+\fill[pattern=north east lines,pattern color=mbgrey](-0.2,2.3)rectangle(3.2,2.48);\draw[line width=0.8pt](-0.2,2.3)--(3.2,2.3);
+\draw[rope](0.7,2.3)--(0.7,0.62)(1.5,2.3)--(1.5,0.62);\draw[body](0.55,0.12)rectangle(1.65,0.62);
+\draw[helper](0.7,2.3)--(1.5,0.823)(1.5,2.3)--(2.3,0.823);\draw[draw=mbgrey,densely dashed](1.35,0.323)rectangle(2.45,0.823);
+\draw[fill=black!70](-0.75,0.33)rectangle(-0.5,0.41);\draw[velo](-0.45,0.37)--++(0.75,0)node[midway,anchor=south]{$v$};
+\draw[velo](0.75,0.37)--++(0.5,0);\node at(0.95,0.52)[anchor=south,yshift=0.5mm]{$V$};
+\draw[dim](2.75,0.12)--(2.75,0.323)node[anchor=west,black,yshift=-1mm]{$H$};\draw[mbgrey,line width=0.4pt](1.65,0.12)--(2.85,0.12)(2.45,0.323)--(2.85,0.323);
+\end{tikzpicture}
+\end{minipage}\smallskip
+
+\begin{mistake}
+Setting $\frac12mv^2$ of the bullet equal to $(m+M)gH$. The bullet brings 247~J, and the block rises with 0.98~J. The other 99.6\% goes into splinters and heat during the blow. Before you use energy across a collision, ask whether it was elastic.
+\end{mistake}
+
+\quickq{A ball falls on a stone floor from 1.00~m and bounces back to 0.64~m. Find $e$. How high does the second bounce go?}
+
+\section{Seen from the center of mass}
+
+\keyidea{Kinetic energy splits into that of the center of mass and that of the motion around it. A collision can only use the second part.}
+
+\begin{theorem}{Splitting the kinetic energy}\label{thm:p12split}\index{center-of-mass frame}\index{kinetic energy!splitting}
+Let $\vc V$ be the velocity of the center of mass and $\vc w_i=\vc v_i-\vc V$. Then
+\[K=\tfrac12MV^2+K_{\text{in}},\qquad K_{\text{in}}=\sum\tfrac12m_iw_i^2.\]
+For two bodies $K_{\text{in}}=\frac12\mu\,|\vc v_1-\vc v_2|^2$, with the \term{reduced mass} $\mu=\dfrac{m_1m_2}{m_1+m_2}$.
+\end{theorem}
+
+\begin{proof}[Proof]
+$\sum m_i\vc w_i=\sum m_i\vc v_i-M\vc V=\vc 0$. So in $\sum\frac12m_i(\vc V+\vc w_i)\cdot(\vc V+\vc w_i)$ the mixed terms add up to $\vc V\cdot\sum m_i\vc w_i=0$. For two bodies put in $\vc w_1=\frac{m_2}M(\vc v_1-\vc v_2)$ and $\vc w_2=-\frac{m_1}M(\vc v_1-\vc v_2)$.
+\end{proof}
+
+No inner force changes $\vc V$, so a collision can lose at most $K_{\text{in}}$. With $e$ on a line it loses $(1-e^2)\,K_{\text{in}}$. A car of 1{,}500~kg that hits an equal parked car at 30~m/s has 675~kJ, but only $\frac12\cdot750\cdot30^2=338$~kJ can bend metal. If both drive at 30~m/s toward each other, all of the 1{,}350~kJ can. Particle colliders shoot beams at each other for the same reason.
+
+\quickq{Two equal lumps of clay fly at each other with $v$ and stick together. Seen from a train that moves along with one of them, the other comes with $2v$. Which loss of kinetic energy does each observer find?}
+
+\section{Rockets}
+
+\keyidea{A rocket gains speed with the logarithm of its mass ratio. High speeds need far more fuel, and it helps to drop empty stages.}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+A rocket of the mass $m(t)$ throws its gas backward with the constant speed $u$, measured from the rocket. The rocket alone isn't a system with constant mass. So take the rocket \emph{and} the gas that it throws out in the next moment $dt$.
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\begin{scope}\draw[body](0,-0.28)--(1.7,-0.28)--(2.3,0)--(1.7,0.28)--(0,0.28)--cycle;\node at(0.95,0){$m$};\draw[velo](2.4,0)--++(0.9,0)node[anchor=west]{$v$};\node[anchor=west]at(4.6,0){time $t$};\end{scope}
+\begin{scope}[yshift=-12mm]\draw[body](0.2,-0.28)--(1.9,-0.28)--(2.5,0)--(1.9,0.28)--(0.2,0.28)--cycle;\node at(1.1,0){$m-\delta$};\draw[velo](2.6,0)--++(1.05,0)node[anchor=west]{$v+dv$};
+\foreach\a/\b in{-0.35/0.08,-0.5/-0.08,-0.2/-0.1,-0.65/0.07,-0.42/0.0}\fill[black!50](\a,\b)circle(1.6pt);\node at(-0.42,0.32){$\delta$};
+\draw[velo](-0.75,0)--++(-0.8,0)node[anchor=north,xshift=2mm]{$u-v$};\end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{theorem}{Rocket equation}\label{thm:p12rocket}\index{rocket equation}\index{thrust}
+Along the line of flight a rocket with the outside force $F$ has $\ m\dot v=F+u\,|\dot m|$. The second term is the \term{thrust}. While its mass falls from $m_0$ to $m_1$, it gains
+\[\Delta v=u\ln\frac{m_0}{m_1}\ \text{ in empty space,}\qquad\Delta v=u\ln\frac{m_0}{m_1}-gT\ \text{ straight up in the time }T.\]
+\end{theorem}
+
+\begin{proof}[Proof]
+Before, the momentum is $mv$. After $dt$ it is $(m-\delta)(v+dv)+\delta(v-u)$. The difference is $m\,dv-\delta u$, without the tiny product $\delta\,dv$, and it equals $F\,dt$. With $\delta=|\dot m|\,dt=-\dot m\,dt$ this is the first formula. Divide by $m$: $\dot v=\frac Fm-u\frac{\dot m}m$, and integrate, with $F=0$ or $F=-mg$.
+\end{proof}
+
+$\Delta v$ can be larger than $u$. Seen from the ground, the last gas then flies forward too.
+
+\textbf{Stages.}\index{rocket!stages} A rocket of 100~t carries a load of 1~t. Its gas leaves with $u=3.0$~km/s, and the empty structure makes up 10\% of each stage. A single stage of 99~t ends with 10.9~t: $\Delta v=3.0\ln\frac{100}{10.9}=6.6$~km/s. Now split it into 90~t and 9~t. The first stage burns 81~t and is dropped, then the second burns 8.1 of the 10~t that are left. Together that makes $3.0\ln\frac{100}{19}+3.0\ln\frac{10}{1.9}=10.0$~km/s. A low orbit takes more than 9~km/s with all losses, so the first rocket can't reach it. Even without a load, one stage ends at $3.0\ln10=6.9$~km/s.
+
+\quickq{A probe of 1{,}000~kg must gain 2.65~km/s at Mars, with $u=3.1$~km/s. How much fuel does it need?}
+
+\lab{The period of any valley}{\cmd{fprintf} with \cmd{\%g}}
+
+The function in the box finds the turning points and does the integral of Property~\ref{prop:p12time} for any $U$. At the ends the integrand is infinite, so it puts $x=\frac{a+b}2+\frac{b-a}2\sin s$. Then $dx$ goes to 0 there as fast as $v$ does, and midpoints never touch the ends.
+
+\labcode{labs/ch02_valleys.m}
+\labout{labs/out/ch02_valleys.txt}
+
+\begin{keepbox}{Turning points and period from a drawing}
+\labcode{labs/period.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Small swings take 2.2214~s, whatever their size. Where do the periods grow, and why do they jump by a factor of 2 at $E=0$? (b)~Test the function on a spring and on $U=x^4$ with $E=1$, 16 and 81~J. How does $T$ depend on the amplitude? (c)~A pendulum of 1.0~m and 1.0~kg has $U=mgL\,(1-\cos\frac xL)$, with $x$ along the arc. Find $T$ for amplitudes of $10\dg$, $60\dg$ and $170\dg$.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{@{}L{29mm}L{75mm}L{44mm}@{}}\toprule
+Work, energy & $W_{\text{all}}=\Delta(\frac12mv^2)$, $\ W=\int\vc F\cdot d\vc r$ & always, constant mass\\
+Potential energy & $F=-U'$, $\ mgy$, $\frac12kx^2$, $-\frac Cr$; $\ K+U$ constant & other forces do no work\\
+Energy graph & turns where $U=E$; $\ T=2\int_a^b dx/v$ & motion on a line\\
+Power & $P=\vc F\cdot\vc v$; against drag $kv^3$ & steady speed\\
+System & $\dot{\vc P}=M\ddot{\vc R}=\vc F_{\text{out}}$, $\ \vc J=\int\vc F\,dt$ & conserved where $\vc F_{\text{out}}=\vc 0$\\
+Collision & $v_2'-v_1'=e\,(v_1-v_2)$, momentum conserved & loses $(1-e^2)\cdot\frac12\mu(v_1-v_2)^2$\\
+Rocket & $\Delta v=u\ln\frac{m_0}{m_1}$, thrust $u|\dot m|$ & empty space, constant $u$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+A body of 4.0~kg moves along the $x$-axis and has 3.0~m/s at $x=0$. The total force is $F=12x-3x^2$ (in N, $x$ in m). Find its work up to $x=4$~m, and the speed there. Where is the body fastest?
+\end{problem}
+\begin{problem}
+Find $U(x)$ with $U(0)=0$, or $F(x)$ (SI units): \begin{mbrow}[itemjoin=\hspace{0.9em}]\item $F=-5$\item $F=-8x+4x^3$\item $U=\frac6x$ for $x>0$\item $U=3\cos2x$.\end{mbrow} In which of these is $x=0$ a stable equilibrium?
+\end{problem}
+\begin{problem}
+A body of 2.0~kg has $U=6x^2-x^3$ (in J, $x$ in m). \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Sketch $U$ and find the equilibria.\item The body is kicked at $x=0$. Which speed takes it over the hill to the right?\item It is kicked to the left with 5.0~m/s instead. Does it ever escape?\end{mbrow}
+\end{problem}
+\begin{problem}
+A chairlift carries 1{,}200 people an hour, 75~kg each, up a height of 250~m. Which power goes into lifting them? The motor takes 75~kW. How large is the efficiency, and where does the rest go?
+\end{problem}
+\begin{problem}
+Three small bodies of 1.0, 2.0 and 5.0~kg are at $(0,0)$, $(4,0)$ and $(0,8)$ (in m) with the velocities $(8,0)$, $(0,4)$ and $(0,0)$ (in m/s). Find the center of mass, its velocity, and the total kinetic energy. How much of it is $K_{\text{in}}$?
+\end{problem}
+\begin{problem}
+A cart of 3.0~kg with 4.0~m/s meets a cart of 1.0~kg with $-2.0$~m/s. Find both velocities afterward and the energy lost for \begin{mbrow}[itemjoin=\hspace{0.7em}]\item $e=1$,\item $e=0.5$,\item $e=0$.\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If the total work on a body is 0, no force acts on it.\item Static friction from the road does work on a car that speeds up without slipping tires.\item A system can have momentum 0 and kinetic energy.\item A system can have kinetic energy 0 and momentum.\item In an inelastic collision the total momentum gets smaller.\item At twice the speed a car needs four times the energy for the same trip, if only drag counts.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A climber of 80~kg falls freely for 4.0~m before the rope pulls. It acts like a spring with $k=2{,}000$~N/m. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item How far does the rope stretch, and how large is the greatest force, in multiples of the weight?\item Where during the fall is the climber fastest?\item With twice the length of fall on twice the rope, $k$ is halved. Show that the greatest force stays the same.\end{mbrow}
+\end{problem}
+\begin{problem}
+A skier starts from rest and glides down to a short level edge. Behind the edge the snow curves down in an arc with the radius $R=20$~m. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Show that without friction the skier leaves the snow right at the edge if the start is more than $\frac R2$ higher.\item The way down is a slope of $25\dg$ with $\mu_k=0.05$. How much higher must the start be now?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two atoms at the distance $r$ have $U=4\varepsilon\left(\left(\frac\sigma r\right)^{12}-\left(\frac\sigma r\right)^6\right)$ (Lennard-Jones). \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find the distance with the lowest $U$ and the value there.\item Suppose $\varepsilon=1.65\cdot10^{-21}$~J, $\sigma=0.34$~nm and atoms of $6.6\cdot10^{-26}$~kg, about right for argon. Which relative speed at the lowest point is enough to separate a pair? Use the reduced mass.\item At room temperature argon atoms move at some 400~m/s. What do you conclude?\end{mbrow}
+\end{problem}
+\begin{problem}
+The car of Section~2.4 has 60~kW at the wheels. Find its top speed \begin{mbrow}[itemjoin=\hspace{0.7em}]\item on a level road and\item on a slope of 5\% ($\tan\alpha=0.05$). A calculator or \cmd{fzero} solves the equations.\item How much energy does it need for 100~km at each of these speeds?\end{mbrow}
+\end{problem}
+\begin{problem}
+Before a speed bump a car brakes from 50 to 20~km/h, and then it speeds up again. Estimate, to a power of ten, how many liters of gasoline the bumps in a city of a million people cost each year. A liter holds 34~MJ, and an engine turns about a quarter of it into work. Which numbers did you have to guess?
+\end{problem}
+\begin{problem}
+A drone of 0.90~kg hovers. Its rotors take in air at rest from above and push it down, 1.5~kg each second, at the speed $w$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Find $w$ from the momentum of the air.\item Which power goes into the air?\item Larger rotors move twice as much air. What happens to $w$ and to the power? Why do helicopters have such large rotors?\end{mbrow}
+\end{problem}
+\begin{problem}
+A car of 1{,}200~kg hits a parked car of 1{,}600~kg from behind. The cars lock together and slide 9.0~m with blocked wheels, $\mu_k=0.70$. How fast was the first car? Which share of its kinetic energy was gone right after the crash?
+\end{problem}
+\begin{problem}
+Grain falls straight down onto a conveyor belt, 50~kg each second. The belt runs at 2.0~m/s. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Which extra force must the motor give?\item Compare its power with the kinetic energy that the grain gains each second.\item Look at the grain from the belt to explain the difference. Why doesn't it depend on $\mu_k$?\end{mbrow}
+\end{problem}
+\begin{problem}
+In a reactor fast neutrons must be slowed down. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item A neutron (mass 1) hits a nucleus of the mass $A$ at rest, head-on and elastically. Show that it keeps the share $\left(\frac{A-1}{A+1}\right)^2$ of its energy.\item How many such collisions with carbon ($A=12$) bring it from 2~MeV to 0.025~eV?\item And with hydrogen? Why do real neutrons need more?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Write a function \cmd{dv = stages(m0, p, s, u, M)} for a rocket with the start mass $m_0$, the payload $p$, the structure share $s$ and the gas speed $u$. The vector $M$ holds the masses of the stages, first one first. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Test it with the two rockets of Section~2.8.\item Plot $\Delta v$ against the mass of the first of two stages. Where is the maximum?\item Three stages with equal ratios: which $\Delta v$ do they reach? And what is the limit for very many stages?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+In a train at 40~m/s a passenger throws a ball of 0.15~kg forward at 20~m/s (relative to the train). Seen from the train the ball gets 30~J, from the ground 150~J. The passenger's muscles did 30~J. Where do the other 120~J come from? Calculate them from the force on the passenger's feet.
+\end{problem}
+\begin{problem}
+Drop a table tennis ball on a hard floor and record the sound of its bounces. A recording gives 0.71, 0.60, 0.51 and 0.43~s between one bounce and the next (made-up values). \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Show that $e$ is the ratio of neighboring times, and find it.\item From which height was the ball dropped?\item In theory it bounces infinitely often. After which time does it lie still all the same?\item Do it with your own ball. Which effect makes $e$ seem smaller for the high bounces?\end{mbrow}
+\end{problem}
+\begin{problem}
+Five equal steel balls hang in a row and touch. You let two of them swing into the others with the speed $v$, and two leave on the other side with $v$. A friend asks why not \emph{one} ball with $2v$, since momentum would be conserved. What do you answer? What would happen to your two balls if all five were made of clay ($e=0$)?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Period and amplitude.) A body moves in the valley $U=k|x|^n$ with $k,n>0$ and the amplitude $A$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Substitute $x=As$ in the time integral and show that $T=C\sqrt{\frac mk}\,A^{1-n/2}$ with a number $C$ that depends only on $n$.\item For which $n$ is the period the same for all amplitudes, and when do larger swings take less time?\item Find $C$ for the straight valley $n=1$, and explain the result with a falling ball.\item Test $n=4$ with \cmd{period}.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The hill that is never reached.) A body of 1~kg in $U=x^4-2x^2$ is let go from rest at $x=\sqrt2$~m, so $E=0$, exactly the height of the barrier. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Show that $x(t)=\dfrac{\sqrt2}{\cosh2t}$, and that it never arrives at $x=0$.\item For $E=-\delta$ with a small $\delta>0$ the body turns at $x\approx\sqrt{\delta/2}$. Use (a) to show that the period grows by about $\frac12\ln10=1.15$~s each time $\delta$ becomes ten times smaller. Compare with the lab.\item How long does a body of 1~kg take from $x=1$~mm to $x=1$~m if it starts from rest at $x=1$~mm?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A heavy ball can't turn back.) A ball $m_1$ hits a ball $m_2<m_1$ at rest elastically, not necessarily head-on. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Show that in the center-of-mass frame both balls keep their speeds, so only the direction changes.\item Draw $\vc v_1'=\vc V+\vc w_1'$. All possible tips lie on a circle. Conclude that $m_1$ is turned by at most $\theta$ with $\sin\theta=\frac{m_2}{m_1}$.\item An alpha particle is 7{,}294 times as heavy as an electron. By which angle can an electron turn it?\item For $m_1=m_2$ show that the balls leave at a right angle, unless the hit is head-on.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Brake late.) An empty rocket stage of 30~t falls straight down at 250~m/s and is to land softly with its engine, $u=2.8$~km/s. Leave out the air, and let the engine keep the deceleration constant at the value $a$. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item How long and how high above the ground does the braking last?\item Show that it needs the $\Delta v$ of $v_0\left(1+\frac ga\right)$.\item Find the fuel for $a=g$ and for $a=3g$, and the thrust at the start of the braking. What would be the least fuel in theory?\item At $a=3g$ the engine starts 0.5~s late. How fast does the stage hit the ground?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The best stages.) A rocket of the mass $M$ carries the payload $p$ with two stages, both with the structure share $s$, but with different gas speeds $u_1$ and $u_2$. Let $y$ be the mass that is left when the first stage has been dropped. \begin{mbrow}[itemjoin=\hspace{0.7em}]\item Show that $\Delta v=u_1\ln\dfrac M{sM+(1-s)y}+u_2\ln\dfrac y{sy+(1-s)p}$.\item Set the derivative to 0 and find $u_1sy^2+(1-s)(u_1-u_2)py-u_2spM=0$.\item For $u_1=u_2$ show that $y=\sqrt{pM}$, so both stages have the same mass ratio.\item Let $M=100$~t, $p=1$~t, $s=0.1$, $u_1=2.7$ and $u_2=4.4$~km/s. Find the best $y$ and $\Delta v$, and compare with $y=10$~t.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

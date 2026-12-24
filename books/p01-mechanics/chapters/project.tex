@@ -1,0 +1,114 @@
+\chapter*{Project: Fly to Mars}
+\addcontentsline{toc}{chapter}{Project: Fly to Mars}
+\markboth{Project: fly to Mars}{}
+
+\begingroup\renewcommand{\Needspace}[1]{\par\penalty-50}\titlespacing*{\section}{0pt}{4mm plus 2mm}{1.2mm}
+
+\textbf{What you will make.} A program that flies a spacecraft from the Earth's orbit to that of Mars, with the real distances and the measured pull of the Sun. It watches its own energy and angular momentum, and it finds the flight without being told the formulas of Chapter~4. Then you let things go wrong: a late start and a bad burn, a correction on the way, and the fuel that all this takes.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{scope}[scale=1.28]
+\draw[black!55,line width=0.7pt](0,0)circle(1);\draw[black!55,line width=0.7pt](0,0)circle(1.5237);
+\draw[black!45,line width=0.9pt,densely dashed]plot[smooth]coordinates{(1.000,0.000)(0.981,0.225)(0.920,0.442)(0.823,0.642)(0.694,0.819)(0.541,0.968)(0.370,1.087)(0.188,1.175)(0.001,1.234)(-0.186,1.264)(-0.370,1.269)(-0.547,1.250)(-0.716,1.210)(-0.874,1.151)(-1.019,1.076)(-1.151,0.986)(-1.270,0.884)(-1.373,0.772)(-1.462,0.651)(-1.536,0.524)(-1.594,0.391)(-1.637,0.254)};
+\draw[main,line width=1.4pt]plot[domain=0:180,samples=90,variable=\t]({\t}:{1.20751/(1+0.20751*cos(\t))});
+\fill(0,0)circle(2.4pt);\node[font=\small,anchor=north]at(0,-0.05){Sun};
+\foreach\x/\y in{0.881/0.522,0.567/0.931,0.144/1.169,-0.303/1.234,-0.716/1.152,-1.060/0.956,-1.315/0.680,-1.471/0.353}\fill[mbblue](\x,\y)circle(1.1pt);
+\fill[mbblue](1,0)circle(1.9pt);\node[font=\small,anchor=east,inner sep=3pt]at(1,0){start};
+\fill[black!65](44.35:1.5237)circle(1.9pt);\node[font=\small,anchor=south west,inner sep=2pt,align=left]at(44.35:1.56){Mars at\\the start};
+\fill[black!65](-1.5237,0)circle(1.9pt);\node[font=\small,anchor=east,inner sep=3pt]at(-1.5237,0){arrival};
+\end{scope}
+\begin{scope}[xshift=42mm,yshift=-17mm]
+\begin{loglogaxis}[mbaxis,axis x line=bottom,axis y line=left,width=9.6cm,height=5.6cm,xmin=22,xmax=30000,ymin=5,ymax=8e8,xtick={100,1000,10000},ytick={10,1000,100000,10000000},xlabel={steps},ylabel={miss (km)},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-9pt},every axis y label/.style={at={(0,1)},anchor=south west,xshift=-2mm},grid=major]
+\addplot[black!55,line width=1pt,mark=*,mark size=1.2pt]coordinates{(32,1.88e+08)(65,1.1e+08)(130,6.09e+07)(259,3.25e+07)(518,1.68e+07)(1036,8.53e+06)(2072,4.3e+06)(4144,2.16e+06)(8288,1.08e+06)(16576,5.42e+05)};
+\addplot[black,line width=1pt,mark=*,mark size=1.2pt]coordinates{(32,3.93e+07)(65,2.15e+07)(130,1.13e+07)(259,5.78e+06)(518,2.92e+06)(1036,1.47e+06)(2072,7.36e+05)(4144,3.69e+05)(8288,1.84e+05)(16576,9.23e+04)};
+\addplot[main,line width=1.3pt,mark=*,mark size=1.2pt]coordinates{(32,4.23e+06)(65,1.03e+06)(130,2.57e+05)(259,6.48e+04)(518,1.62e+04)(1036,4.05e+03)(2072,1.01e+03)(4144,253)(8288,63.3)(16576,15.8)};
+\addplot[helper,domain=22:28000,samples=2]{3390};
+\node[font=\small,anchor=south west,black!60,fill=white,inner sep=1pt]at(axis cs:1200,1.9e7){rule 1, Euler};\node[font=\small,anchor=north east,fill=white,inner sep=1pt]at(axis cs:8000,1.1e5){rule 2};\node[font=\small,mbblue,anchor=west,fill=white,inner sep=1pt]at(axis cs:3300,900){rule 3};
+\node[font=\scriptsize,anchor=south west,fill=white,inner sep=1pt]at(axis cs:26,4300){radius of Mars};
+\end{loglogaxis}
+\end{scope}
+\end{tikzpicture}
+\caption*{Left: the flight, to scale, with a dot every 29 days. Dashed: what Euler's rule makes of it with 518 steps. Right: by how much each rule misses the end point.}
+\end{figure}
+
+\textbf{Tools.} MATLAB or Octave, \cmd{ode45}, \cmd{fzero}. \textbf{Chapters used.} 1 (step loop), 2 (rocket equation), 3 (angular momentum), 4 (orbits, transfers). \textbf{Time.} About six hours: one for Step~1, two for Steps 2 and 3, one for Step~4, two for Steps 5 and 6. \textbf{The model.} Only the Sun pulls the ship. The engines burn so briefly that the velocity seems to jump. Earth and Mars move on circles in one plane, with the radii 1 and 1.5237~AU.
+
+\section*{Step 1: units and a plan by hand}
+
+Measure lengths in AU and times in years. The Earth then has $a=1$ and $T=1$, and $T^2=\frac{4\pi^2}{GM}a^3$ says that the Sun has $GM=4\pi^2$. One year is 365.256~days and 1~AU is 149.6~million~km, so the unit of speed, 1~AU per year, is 4.740~km/s.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt,series=mars]
+\item Turn $4\pi^2$ back into km$^3$/s$^2$ and compare it with the measured value for the Sun, \mbox{$1.3271\cdot10^{11}$}.
+\item Write \cmd{plan.m}. With Method~\ref{met:p14hoh} it calculates the start speed $v_1$, both burns in km/s, the flight time $T$ in days, and the angle by which Mars must be ahead at the start. The other scripts begin with the line \cmd{plan}. Then they know \cmd{GM}, \cmd{r2}, \cmd{v1}, \cmd{T}.
+\end{enumerate}
+
+\section*{Step 2: three rules for one step}
+
+Write \cmd{[t, r, v, E, h] = fly(r0, v0, T, n, rule)}. It makes \cmd{n} steps of the length $dt$, with one row of \cmd{r} and \cmd{v} for each time, and returns the energy $\frac12v^2-\frac{GM}r$ and $h=xv_y-yv_x$ for each row. Let $\vc a(\vc r)=-GM\,\vc r/r^3$, and program these rules yourself:
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}\toprule
+rule 1 (Euler) & $\vc r'=\vc r+\vc v\,dt$ & $\vc v'=\vc v+\vc a(\vc r)\,dt$, all from the old values\\
+rule 2 (Chapter 1) & $\vc v'=\vc v+\vc a(\vc r)\,dt$ & $\vc r'=\vc r+\vc v'\,dt$\\
+rule 3 (half kicks) & $\vc u=\vc v+\vc a(\vc r)\frac{dt}2$, $\ \vc r'=\vc r+\vc u\,dt$ & $\vc v'=\vc u+\vc a(\vc r')\frac{dt}2$\\\bottomrule
+\end{tabular}
+\end{center}
+Test it before you trust it. A planet that starts at $(1,0)$ with the speed $2\pi$ must be back after one year, up to an error that shrinks with more steps. Rule 2 must give the same numbers as \cmd{orbit} from Chapter~4. (The last digits may differ.) And with \cmd{GM = 0} every rule must fly straight.
+
+\section*{Step 3: which rule can you trust?}
+
+Start at $(1,0)$ with the velocity $(0,v_1)$ and fly for the time $T$. The ship should arrive at $(-1.5237,0)$.
+\begin{enumerate}[resume*=mars]
+\item For each rule and 259, 518 and 2{,}072 steps print the miss in km, the largest relative change of the energy, and that of $h$. 259 steps are about one a day.
+\item By which factor does the miss fall if you double the steps? How many steps does each rule need to miss by less than the radius of Mars, 3{,}390~km?
+\item Why do rules 2 and 3 keep $h$ exactly, apart from rounding (Chapter~4, lab)? What does Euler's rule do to $E$ and $h$?
+\item How many steps does rule 3 need, so that the energy moves by less than $10^{-6}$?
+\item Let all three fly ten whole turns (the time $20\,T$) with 518 steps a turn. Which error grows with every turn, and which one stays?
+\end{enumerate}
+
+\section*{Step 4: the program finds the flight}
+
+So far the program got $v_1$ and $T$ from you. Now it must find them. \cmd{ode45} chooses its own steps, short where the pull changes quickly:
+\labcode{project/coast.m}
+Write a function \cmd{[d, t, w] = farthest(v1)} that starts at $(1,0)$ with the speed \cmd{v1}, coasts for one year with 20{,}000 output times, and finds the row that is farthest from the Sun with \cmd{[d, k] = max(...)}. It returns this distance, the time and the speed there. Then let
+\begin{center}\cmd{v1 = fzero(@(v) farthest(v) - r2, [6.5 7.5])}\end{center}
+search for the start speed that just reaches Mars.
+\begin{enumerate}[resume*=mars]
+\item Print both burns, the flight time and the change of the energy. Compare with your plan. Which formulas of Chapter~4 has the program used?
+\end{enumerate}
+
+\textbf{Done when} the flight time agrees with the plan of about 259~days within 1\%, the two burns agree with 2.94 and 2.65~km/s within 1\%, and the energy moves by less than $10^{-6}$ of its size.
+
+\section*{Step 5: things go wrong}
+
+For a repair you must know which velocity leads from here to a given place in a given time. \cmd{aim} finds it with Newton's method. It flies three times, once with the guess \cmd{v} and twice with a small change of it, and solves two linear equations for a better \cmd{v}.
+\labcode{project/aim.m}
+\begin{enumerate}[resume*=mars]
+\item \textbf{One day late.} The ship leaves with the old push, in the direction in which the Earth then moves. By how many km does it miss Mars on the planned day? (Turn the whole ellipse by the angle that the Earth covers in a day.) Check the size by hand.
+\item Now aim again, so that the ship still arrives on the planned day. What does the first burn cost after 1, 10, 30 and 60 days of delay?
+\item \textbf{10~m/s too fast.} The start is on time, but the burn was 0.3\% too long. By how much does the ship miss? How many radii of Mars is this?
+\item \textbf{The correction.} Let this ship fly for 5, 20, 100, 200 or 250 days. Then \cmd{aim} from there with the time that is left, and subtract the velocity that it has. How large is the correction on each day?
+\item No engine is perfect. Let each correction come out 2\% too large. How far does the ship miss now? Explain the result.
+\end{enumerate}
+
+\section*{Step 6: the fuel, and a report}
+
+The ship starts from a circle 300~km above the Earth, so its first burn is 3.59~km/s and not 2.94 (Section~4.5). The gas leaves the engine with 4.4~km/s. At Mars ($GM=42{,}828$~km$^3$/s$^2$, radius 3{,}390~km) it brakes into a circle 300~km up.
+
+Write one or two pages with your pictures, the numbers of Steps 3 to 5, and answers to these questions.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item How much is left of 100~tons after the first burn, and how much in the orbit around Mars? Which free brake does Mars offer?
+\item You saw three methods, \cmd{fly} with rule 3, \cmd{ode45}, and the plan by hand. What does it prove that they agree, and which mistakes could all three share?
+\item On which day would you correct the course, and why more than once?
+\item NASA's Curiosity started on November 26, 2011 and landed on August 6, 2012. How many days is that? Name two things that your model leaves out, and say how much each could change.
+\end{enumerate}
+
+\section*{Going further: the next launch window}
+
+The real orbits are ellipses. Our \cmd{planet.m} gives the place of the Earth and of Mars for every day between 1800 and 2050, from mean orbital elements published by NASA's Jet Propulsion Laboratory. It leaves out the tilt of $1.85\dg$ between the orbits.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Which days?} Go through all days from 2010 to 2036 and print those on which Mars is as far ahead as your plan asks. How long is it from one to the next? Compare with these starts of NASA missions: November 26, 2011; November 18, 2013; May 5, 2018. Why are they off by weeks?
+\item \textbf{A map of flights.} Use \cmd{aim} for each start day from October 1, 2028 on, in steps of 10 days, and for flights of 180 to 360 days. Draw the level curves of the first burn with \cmd{contour}. (It takes a minute.) Engineers call such a map a \emph{porkchop plot}, after its shape. Where is the best flight, and what does it cost? Try other windows. Which one is cheap, and where is Mars on its ellipse then?
+\end{itemize}
+
+Our files are in the folder \cmd{project}. Look at them when yours work.
+\endgroup

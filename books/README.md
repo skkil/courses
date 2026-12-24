@@ -25,6 +25,10 @@ The folders `mNN-<title>/` hold the new math book, which replaces the mathematic
     SOURCES.md              outside facts and data, and where they were checked
 ```
 
+## The physics and engineering book: volumes P1, P2, ...
+
+The folders `pNN-<title>/` hold the physics and engineering book, in the same form as the math volumes: 4 or 5 chapters, each with a lab and 25 problems, and one project. They load `style/physbook.sty` after `corebook.sty` (arrows for forces, springs, circuits).
+
 Building needs XeLaTeX and latexmk (TeX Live with the Latin Modern fonts, TikZ, pgfplots and tcolorbox). The build stops with an error if a chapter doesn't have exactly 25 problems with 5 starred, or if its answers are incomplete.
 
 Commits that touch only this folder carry `[skip ci]`, so that they don't redeploy the site.

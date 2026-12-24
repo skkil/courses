@@ -1,0 +1,25 @@
+% physbook.sty : additions for the volumes P1, P2, ... of the Physics and Engineering book.
+% Load after mathbook and corebook. Option circuits loads circuitikz.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{physbook}[2026/12/24 Physics and engineering]
+\DeclareOption{circuits}{\AtEndOfPackage{\RequirePackage[american]{circuitikz}}}
+\ProcessOptions\relax
+\usetikzlibrary{decorations.pathmorphing}
+\renewcommand{\bookseries}{Physics and Engineering}
+% ---- arrows: force (blue, heavy), velo (black), accel (gray, double line), pull = component or distant force (blue, thin)
+\tikzset{force/.style={-{Latex[length=2.4mm,width=1.9mm]},mbblue,line width=1.3pt},
+  pull/.style={-{Latex[length=2mm]},mbblue,line width=0.7pt,densely dashed},
+  velo/.style={-{Latex[length=2.2mm]},black,line width=0.9pt},
+  accel/.style={-{Implies[length=1.6mm]},double,double distance=0.9pt,mbgrey,line width=0.7pt},
+  dim/.style={{Latex[length=1.5mm]}-{Latex[length=1.5mm]},mbgrey,line width=0.4pt},
+  body/.style={fill=mbtint,draw=mbblue,line width=0.8pt},
+  rope/.style={black,line width=0.8pt},
+  axisline/.style={-{Latex[length=1.8mm]},black!70,line width=0.5pt},
+  spring/.style={decorate,decoration={zigzag,segment length=2mm,amplitude=1.3mm,pre length=2mm,post length=2mm},line width=0.8pt},
+  coilspring/.style={decorate,decoration={coil,segment length=1.8mm,amplitude=1.5mm,aspect=0.5,pre length=2mm,post length=2mm},line width=0.8pt}}
+% \ground{(x1,y)}{(x2,y)} : a floor with hatching below (draw left to right)
+\newcommand{\ground}[2]{\fill[pattern=north east lines,pattern color=mbgrey]#1 rectangle ($#2+(0,-0.18)$);\draw[line width=0.8pt]#1--#2;}
+% ---- units: \un{m/s} is a thin unbreakable space and an upright unit, in text and math
+\newcommand{\un}[1]{\ensuremath{~\mathrm{#1}}}
+% ---- the point of a section; \leavevmode keeps the heading on the same page
+\renewcommand{\keyidea}[1]{\par\nopagebreak{\large\itshape\leavevmode\color{mbblue}#1\par}\nopagebreak\vspace{1mm}}

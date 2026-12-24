@@ -1,0 +1,430 @@
+\chapter{Rotation and Angular Momentum}
+
+\begin{opening}
+Why does a spinning top not fall over?
+\end{opening}
+
+\bigpicture
+
+Gravity pulls a leaning top over whether it spins or not. Without spin it falls. With spin the same pull makes the axis go slowly around the vertical, and the tilt stays (Figure~\ref{fig:p13top}).
+
+The explanation needs one new quantity, the angular momentum $\vc L$. For a top that spins fast it is a long arrow along the axis. A torque, the turning effect of a force, adds a small arrow to it in each moment, just as a force adds a small arrow to the momentum. For a leaning top this small arrow is horizontal and at right angles to the axis. So $\vc L$ hardly gets longer. It turns sideways, and the axis goes with it.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,topbody/.pic={\draw[body](0,0)--(-0.72,1.0)arc[start angle=180,end angle=360,x radius=0.72,y radius=0.17]--cycle;\draw[body,fill=mbmid!55](0,1.0)ellipse[x radius=0.72,y radius=0.17];\draw[mbblue,line width=1.6pt](0,1.0)--(0,1.65);}]
+\begin{scope}
+\ground{(-1.0,0)}{(2.2,0)}\pic[rotate=-28]at(0,0){topbody};
+\draw[maparrow](58:1.9)arc[start angle=58,end angle=20,radius=1.9];
+\node[anchor=north]at(0.6,-0.25){no spin: it tips over};
+\end{scope}
+\begin{scope}[xshift=5.0cm]
+\ground{(-1.4,0)}{(1.8,0)}\draw[helper](0,0)--(0,2.1);\pic[rotate=-28]at(0,0){topbody};
+\draw[maparrow](0.775,1.457)arc[start angle=0,end angle=325,x radius=0.775,y radius=0.2];
+\node[anchor=north]at(0.2,-0.25){spin: the axis goes around};
+\end{scope}
+\begin{scope}[xshift=10.1cm,yshift=1.05cm]
+\draw[helper](0,0)circle(1.05);\fill(0,0)circle(1.6pt);
+\draw[force](0,0)--(-15:1.05);\node[anchor=north]at(-30:0.62){$\vc L$};
+\draw[force,black!65](-15:1.05)--++(75:0.55);\node[anchor=west]at($(-15:1.05)+(75:0.32)+(0.08,0)$){torque times $dt$};
+\node[anchor=north]at(0.5,-1.3){the spinning top from above};
+\end{scope}
+\end{tikzpicture}
+\caption{The torque of the weight adds a small sideways piece to $\vc L$.}\label{fig:p13top}
+\end{figure}
+
+First the axis stays fixed. Then everything about motion on a line comes back, with an angle for the position, torque for force and moment of inertia for mass. After that the axis is free, and $\vc L$ explains skaters, falling cats, the push of a door hinge, and the top.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{One angle, one number}
+
+\keyidea{A rigid body that turns about a fixed axis has one angular velocity $\omega$ and the kinetic energy $\frac12I\omega^2$. The moment of inertia $I$ is the integral of $r^2$ over the mass.}
+
+A \term{rigid body} keeps all its distances. If it turns about a fixed axis by the angle $\theta(t)$, in radians, all its points have the same angular velocity $\omega=\dot\theta$ and \term{angular acceleration} $\alpha=\ddot\theta$. These are connected like $x,v,a$ in Chapter~1. A point at the distance $r$ from the axis has covered the arc $r\theta$, so
+\[v=r\omega,\qquad a_t=r\alpha\ \text{ along the circle},\qquad a_r=r\omega^2\ \text{ toward the axis}.\]
+
+\begin{definition}{Moment of inertia}\label{def:p13I}
+Let a body consist of pieces $m_i$ at the distances $r_i$ from an axis. Its \term{moment of inertia} about this axis is $I=\sum m_ir_i^2$, or $I=\int r^2\,dm$ for spread-out mass, in kg\,m$^2$. If it turns with $\omega$, its kinetic energy is $K=\sum\frac12m_i(r_i\omega)^2=\frac12I\omega^2$.
+\end{definition}
+
+\begin{minipage}[c]{98mm}\setlength{\parskip}{0.6em}
+To integrate, cut the body into slices whose mass has the same distance from the axis, or whose $I$ you know. A uniform rod of length $L$ has about its middle $I=\int_{-L/2}^{L/2}x^2\,\frac ML\,dx=\frac1{12}ML^2$. A disk consists of rings with the mass $\frac M{\pi R^2}\,2\pi r\,dr$, so $I=\frac{2M}{R^2}\int_0^Rr^3\,dr=\frac12MR^2$. A ball is a stack of disks with the squared radius $R^2-z^2$ and the mass $\rho\pi(R^2-z^2)\,dz$.
+\end{minipage}\hfill\begin{minipage}[c]{54mm}\centering
+\begin{tikzpicture}[fig,scale=0.78]
+\draw[body](0,0)circle(1.2);\draw[body,fill=mbmid](0,0)circle(0.85);\draw[body](0,0)circle(0.68);\fill(0,0)circle(1.6pt);
+\draw[axisline](0,0)--(35:0.74);\node at(0.08,0.33){$r$};\node at(0,-1.6){disk};
+\begin{scope}[xshift=3.2cm]
+\draw[body](0,0)circle(1.2);
+\begin{scope}\clip(0,0)circle(1.2);\fill[mbmid](-1.3,0.5)rectangle(1.3,0.68);\end{scope}\draw[main](0,0)circle(1.2);
+\draw[main](-1.091,0.5)--(1.091,0.5)(-0.989,0.68)--(0.989,0.68);
+\draw[helper](0,-1.3)--(0,1.45);\draw[axisline](0,0)--(1.05,0.56)node[midway,anchor=north west,inner sep=1.5pt]{$R$};\node[anchor=east]at(0,0.24){$z$};\node at(0,-1.6){ball};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\[I_{\text{ball}}=\tfrac12\rho\pi\int_{-R}^R(R^2-z^2)^2\,dz=\tfrac12\rho\pi\cdot\tfrac{16}{15}R^5=\tfrac25MR^2,\qquad\text{since }M=\tfrac43\pi R^3\rho.\]
+For round bodies write $I=cMR^2$. The number $c$ depends only on the shape.
+
+\begin{theorem}{Parallel axes}\label{thm:p13par}\index{parallel axis theorem}
+If a body of mass $M$ has the moment of inertia $I_c$ about an axis through its center of mass, it has $I=I_c+Md^2$ about a parallel axis at the distance $d$.
+\end{theorem}
+\begin{proof}[Proof]
+Look along the axes, with the origin at the center of mass. Let $\vc r_i$ be the place of $m_i$ in this plane and $\vc d$ that of the new axis. Then $\sum m_i|\vc r_i-\vc d|^2=\sum m_ir_i^2-2\vc d\cdot\sum m_i\vc r_i+Md^2$. The middle sum is $M$ times the place of the center of mass, which is $\vc0$.
+\end{proof}
+
+For a rod about its end $d=\frac L2$. The values to know:\index{moment of inertia!table}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cccccc@{}}\toprule
+hoop, thin tube & disk, cylinder & solid ball & thin hollow ball & rod, middle & rod, end\\\midrule
+$MR^2$ & $\frac12MR^2$ & $\frac25MR^2$ & $\frac23MR^2$ & $\frac1{12}ML^2$ & $\frac13ML^2$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\quickq{Two small balls of 3~kg are joined by a light rod of 1~m. Find $I$ about its middle and about one ball, both axes perpendicular to the rod, and check with the theorem.}
+
+\section{Torque about a fixed axis}
+
+\keyidea{Torque is the part of a force along the circle times the distance from the axis. The total outside torque is $I\alpha$, and its power is $\tau\omega$.}
+
+Only the part $F_t$ of a force along the circle speeds the body up. The \term{torque} of the force about the axis is $\tau=rF_t=rF\sin\varphi$, where $\varphi$ is the angle between the force and the line from the axis. This is also $F$ times its \term{lever arm}, the distance from the axis to the line along which the force acts. Torque counts as positive if it turns the body counterclockwise.
+
+\begin{theorem}{Rotation about a fixed axis}\label{thm:p13tau}\index{torque!and angular acceleration}
+Let $\tau$ be the sum of the torques of all outside forces on a rigid body about its fixed axis. Then $\tau=I\alpha$. Its power is $\tau\omega$, and its work $\int\tau\,d\theta$ is the change of $\frac12I\omega^2$.
+\end{theorem}
+\begin{proof}[Proof]
+Newton's law along the circle gives the piece $m_i$ the force $m_ir_i\alpha$, with the torque $m_ir_i^2\alpha$. The sum over all pieces is $I\alpha$. The torques of the forces between the pieces cancel in pairs (Section~3.4), and the outside torques remain. A force $F_t$ at the speed $r\omega$ has the power $F_tr\omega=\tau\omega$. And $\tau\omega=I\omega\dot\omega$ is the derivative of $\frac12I\omega^2$.
+\end{proof}
+
+The weight acts on every piece. If $x_i$ is the horizontal distance of $m_i$ from the axis, $\sum m_igx_i=MgX$: for the torque, the whole weight acts at the center of mass.\vspace{1mm}
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+\textbf{An anchor runs out.} An anchor of $m=40$~kg hangs on a light line around a drum, a solid cylinder of $M=60$~kg and $R=20$~cm. The brake fails. How fast is the anchor after 10~m, and how large is the tension $T$? Draw each body alone. (The drum's weight and bearing give no torque and aren't drawn.) Down and clockwise are positive:
+\[mg-T=ma,\qquad TR=\tfrac12MR^2\alpha,\qquad a=R\alpha,\]
+the last because the line doesn't slip. So $T=\frac12Ma$ and $a=\frac{mg}{m+M/2}=5.61$~m/s$^2$. The tension is 168~N, and after 10~m the speed is $\sqrt{2\cdot5.61\cdot10}=10.6$~m/s. The radius has dropped out. The drum acts like an extra mass $\frac12M$.
+\end{minipage}\hfill\begin{minipage}[c]{52mm}\centering
+\begin{tikzpicture}[fig]
+\draw[body](0,0)circle(0.85);\fill(0,0)circle(2pt);\node[anchor=east]at(-0.05,-0.25){$M$};
+\draw[axisline](0,0)--(150:0.85)node[midway,anchor=south west,inner sep=1pt]{$R$};
+\draw[force](0.85,0)--(0.85,-0.60)node[anchor=west]{$T=168$ N};
+\draw[maparrow](60:1.1)arc[start angle=60,end angle=8,radius=1.1];\node at(35:1.35){$\alpha$};
+\begin{scope}[xshift=-0.1cm,yshift=0.0cm]
+\draw[body,fill=mbmid](0.6,-2.05)--(1.3,-2.05)--(1.45,-1.5)--(0.45,-1.5)--cycle;\node at(0.95,-1.78){$m$};
+\draw[force](0.95,-1.5)--(0.95,-0.90);
+\draw[force](0.95,-2.05)--(0.95,-3.45)node[anchor=west,yshift=2mm]{$mg=392$ N};
+\draw[accel](0.0,-1.4)--(0.0,-2.2)node[midway,anchor=east]{$a$};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}\vspace{1.5mm}
+
+In the 1950s a few towns ran buses on a flywheel\index{flywheel} that was brought up to 3{,}000 turns a minute at some of the stops. A steel disk of 1{,}500~kg and 0.80~m radius then holds $\frac12\cdot480\cdot314^2=2.4\cdot10^7$~J, or 6.6~kWh. At half speed it has given away three quarters.
+
+\begin{mistake}
+The line doesn't pull on the drum with the weight $mg$. If it did, no force would be left to accelerate the anchor. A rope over a heavy pulley that speeds up even has two tensions, $(T_1-T_2)R=I\alpha$.
+\end{mistake}
+
+\quickq{An engine gives 200~N\,m at 3{,}000 turns a minute. Find its power, and the torque at the wheels if they turn 9 times more slowly and nothing is lost.}
+
+\section{Rolling and swinging}
+
+\keyidea{On a slope only the shape decides how fast a body rolls, neither its mass nor its size. And every hanging body swings like a ball on a string of the length $\frac I{Md}$.}
+
+A wheel that doesn't slip covers its circumference in one turn, so its center moves by $x=R\theta$, with $v=R\omega$ and $a=R\alpha$. This is \term{rolling without slipping}. Each point has the velocity of the center plus that of the turning, and at the ground they cancel (Figure~\ref{fig:p13roll}). The energy splits too. By Chapter~2 it is $\frac12Mv^2$ plus the energy seen from the center of mass, a rotation:
+\begin{equation}\label{eq:p13roll}
+K=\tfrac12Mv^2+\tfrac12I_c\omega^2=\tfrac12(1+c)Mv^2\qquad\text{with }I_c=cMR^2.
+\end{equation}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,scale=0.76]
+\begin{scope}
+\draw[body](0,0)circle(1);\ground{(-1.3,-1)}{(1.5,-1)}
+\foreach\y in{1,0,-1}\draw[velo](0,\y)--(1.0,\y);\node[anchor=north]at(0.1,-1.25){center: $v$};\node at(2.05,0){\Large$+$};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\draw[body](0,0)circle(1);\ground{(-1.3,-1)}{(1.5,-1)}\fill(0,0)circle(1.6pt);
+\draw[velo](0,1)--(1.0,1);\draw[velo](0,-1)--(-1.0,-1);\node[anchor=north]at(0.1,-1.25){turning: $R\omega=v$};\node at(2.05,0){\Large$=$};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\draw[body](0,0)circle(1);\ground{(-1.3,-1)}{(2.1,-1)}\draw[helper](0,-1)--(2.0,1);\draw[helper](0,-1)--(0,1);
+\draw[velo](0,1)--(2.0,1)node[anchor=west]{$2v$};\draw[velo](0,0)--(1.0,0);\node[anchor=south]at(0.5,-0.02){$v$};\fill(0,-1)circle(2.2pt);\node[anchor=north]at(0.3,-1.25){rolling: at rest below};
+\end{scope}
+\begin{scope}[xshift=14.6cm,yshift=0cm,rotate=-30,scale=1.12]
+\draw[body](0,0)circle(0.9);\ground{(-1.5,-0.9)}{(1.6,-0.9)}\fill(0,0)circle(1.6pt);
+\draw[force](0,-0.9)--(-0.44,-0.9);\node[anchor=south]at(-0.8,-0.92){$f$};
+\draw[force](0,0)--++(-60:1.75)node[anchor=east]{$Mg$};
+\draw[force](0.07,-0.9)--(0.07,0.616);\node at(-0.27,0.4){$N$};
+\end{scope}
+\end{tikzpicture}
+\caption{The velocities of a rolling wheel, and the forces on a hoop on a slope.}\label{fig:p13roll}
+\end{figure}
+
+\begin{theorem}{Rolling down a slope}\label{thm:p13race}\index{rolling!down a slope}
+A round body with $I_c=cMR^2$ rolls without slipping down a slope with the angle $\beta$. Its center has the acceleration $a=\dfrac{g\sin\beta}{1+c}$. This takes static friction, $f=\frac c{1+c}Mg\sin\beta$, so $\mu_s\ge\frac c{1+c}\tan\beta$.
+\end{theorem}
+\begin{proof}[Proof]
+The static friction acts at a point that is at rest, so it does no work. After the distance $s$ from rest, $\frac12(1+c)Mv^2=Mgs\sin\beta$. Differentiate with respect to $t$ and divide by $Mv$: $(1+c)a=g\sin\beta$. Newton's law for the center, $Mg\sin\beta-f=Ma$, gives $f$, which can't be larger than $\mu_sMg\cos\beta$.
+\end{proof}
+
+On a board of 2.0~m at $10\dg$ a block without friction needs $\sqrt{2s/(g\sin\beta)}=1.53$~s. Rolling bodies need $\sqrt{1+c}$ times as long: a solid ball 1.81~s, a disk 1.88~s, a hoop 2.17~s, whether heavy or light. (Real wheels lose a little more, because they flatten at the ground.)
+
+\textbf{Swinging.} A \term{physical pendulum}\index{pendulum!physical} is a rigid body that turns freely about a horizontal axis at the distance $d$ above its center of mass. At the angle $\theta$ from the rest position the weight has the lever arm $d\sin\theta$ and turns the body back. So $I\ddot\theta=-Mgd\sin\theta\approx-Mgd\,\theta$ for small angles. This is satisfied by $\theta=\theta_0\cos\omega_0t$ with $\omega_0^2=\frac{Mgd}I$. ($\omega_0$ says how often the body swings. It isn't its angular velocity $\dot\theta$.) So the period of small swings is
+\begin{equation}\label{eq:p13pend}
+T_0=\frac{2\pi}{\omega_0}=2\pi\sqrt{\frac I{Mgd}}=2\pi\sqrt{\frac\ell g},\qquad\ell=\frac I{Md}.
+\end{equation}
+A small ball on a light string has $\ell=d$. A meter stick that hangs from its end has $\ell=\frac23$~m and $T_0=1.64$~s. And a stopwatch measures $I$. Hang a bicycle wheel of 2.0~kg with the inside of its rim on a nail, $d=0.31$~m from its center. If 20 small swings take 32.6~s, then $I=Mgd\,\frac{T_0^2}{4\pi^2}=0.409$~kg\,m$^2$ about the nail and $I_c=I-Md^2=0.217$~kg\,m$^2$ about the axle.
+
+\quickq{(a) A hollow ball, a solid ball and a disk roll down together. In which order do they arrive? (b)~A uniform ladder hangs from its top rung and makes 10 small swings in 26~s. How long is it?}
+
+\section{Angular momentum}
+
+\keyidea{Angular momentum is $\vc r\times\vc p$, and torque is the rate at which it changes. In a system only the torques from outside count.}
+
+Now nothing holds the axis. The cross product (Volume~M1) gives torque the direction of the axis about which the force would turn the body, by the right-hand rule.
+
+\begin{definition}{Angular momentum and torque}\label{def:p13L}\index{torque!as a vector}
+Measure $\vc r$ from a chosen point $O$. A body with the momentum $\vc p=m\vc v$ at $\vc r$ has the \term{angular momentum} $\vc L=\vc r\times\vc p$ about $O$, in kg\,m$^2$/s, and a force $\vc F$ on it has the torque $\boldsymbol\tau=\vc r\times\vc F$, in N\,m.
+\end{definition}
+
+\begin{minipage}[c]{100mm}\setlength{\parskip}{0.6em}
+The size is $L=mvb$ with the distance $b$ from $O$ to the line of the motion, so even a body that flies past in a straight line has it. In the $xy$-plane only $L_z=m(xv_y-yv_x)$ is left. On a circle around the $z$-axis this is $mr^2\omega$, and a body that turns about the axis has $L_z=I\omega$.
+\end{minipage}\hfill\begin{minipage}[c]{52mm}\centering
+\begin{tikzpicture}[fig]
+\coordinate(O)at(0,0);\coordinate(P)at(2.4,1.0);
+\draw[helper](-0.4,1.0)--(4.2,1.0);\draw[axisline](O)--(P)node[pos=0.55,anchor=north west,inner sep=1.5pt]{$\vc r$};
+\draw[velo](P)--++(1.2,0)node[anchor=south]{$\vc p$};\node[dot]at(P){};
+\draw[dim](O)--(0,1.0)node[midway,anchor=east]{$b$};
+\fill(O)circle(1.7pt)node[anchor=north]{$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{theorem}{Torque changes angular momentum}\label{thm:p13L}\index{angular momentum!and torque}\index{center of mass!angular momentum about}
+Let $\vc L=\sum\vc r_i\times m_i\vc v_i$ be the angular momentum of a system whose parts act on each other with opposite forces along the lines between them.
+\begin{parts}
+\item About a fixed point, $\dot{\vc L}=\boldsymbol\tau$, the sum of the torques of the \emph{outside} forces.
+\item $\vc L=\vc R\times\vc P+\vc L_c$, with the center of mass $\vc R$, the total momentum $\vc P$, and the angular momentum $\vc L_c$ about the center of mass, seen from there.
+\item $\dot{\vc L}_c=\boldsymbol\tau_c$ with the outside torques about the center of mass, however it moves.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) For one body, $\frac d{dt}(\vc r\times m\vc v)=\vc v\times m\vc v+\vc r\times m\vc a=\vc0+\vc r\times\vc F$. Add over all parts. If part 2 acts on part 1 with $\vc f$, then 1 acts on 2 with $-\vc f$. Both torques together are $(\vc r_1-\vc r_2)\times\vc f=\vc0$, because $\vc f$ is parallel to $\vc r_1-\vc r_2$.
+
+(b) Put in $\vc r_i=\vc R+\vc r_i'$ and $\vc v_i=\dot{\vc R}+\vc v_i'$. The mixed terms contain $\sum m_i\vc r_i'$ or $\sum m_i\vc v_i'$, both $\vc0$.
+
+(c) $\dot{\vc L}_c=\sum\vc r_i'\times m_i(\vc a_i-\ddot{\vc R})=\sum\vc r_i'\times m_i\vc a_i-\bigl(\sum m_i\vc r_i'\bigr)\times\ddot{\vc R}$. The last sum is $\vc0$, $m_i\vc a_i$ is the force on part $i$, and the inner torques cancel as in (a).
+\end{proof}
+
+For the Earth the \emph{orbital} part $\vc R\times\vc P$ is $2.7\cdot10^{40}$~kg\,m$^2$/s about the Sun, and the \emph{spin} $\vc L_c$ only $5.9\cdot10^{33}$. By (c), $\tau_c=I_c\alpha$ holds about the center of a rolling ball even if it is accelerated. And uniform gravity has no torque about the center of mass, $\sum\vc r_i'\times m_i\vc g=\vc0$, so a diver in the air keeps $\vc L_c$.
+
+\quickq{A car of 1{,}200~kg passes 15~m from a tree at 20~m/s on a straight road. Find its angular momentum about the tree. Does it change on the way?}
+
+\section{When no torque acts}
+
+\keyidea{Without an outside torque $\vc L$ keeps its size and direction. A body that pulls in its mass then turns faster, and one with $L=0$ can still turn itself around.}
+
+If the outside torque along an axis is zero, $L=I\omega$ stays the same even while the body changes its shape:
+\begin{equation}\label{eq:p13skate}
+\omega_2=\frac{I_1}{I_2}\,\omega_1\qquad\text{and}\qquad K=\tfrac12I\omega^2=\frac{L^2}{2I}.
+\end{equation}
+A skater\index{skater} who pulls in the arms, so that $I$ falls from 3.0 to 1.2~kg\,m$^2$, goes from 1.5 to 3.75 turns a second. The energy grows by the same factor, from 133 to 333~J. The arms supply it: they pull each mass $m$ inward with $m\omega^2r=\frac{L^2}{mr^3}$, and the work of pulling it in slowly, $\int_{r_2}^{r_1}\frac{L^2}{mr^3}\,dr=\frac{L^2}{2mr_2^2}-\frac{L^2}{2mr_1^2}$, is just the growth of $\frac{L^2}{2I}$.
+
+\textbf{Aim a telescope.}\index{reaction wheel} A space telescope with $I=80{,}000$~kg\,m$^2$ floats at rest. Inside, a motor brings a wheel with $I_w=0.80$~kg\,m$^2$ to $\omega_w=157$~rad/s, or 1{,}500 turns a minute. $I\Omega+I_w\omega_w$ stays 0, so the telescope turns the other way with $\Omega=-1.57\cdot10^{-3}$~rad/s, or $0.090\dg$ a second. After 1{,}000~s it has turned by $90\dg$. The motor stops the wheel, and the telescope stops too, in its new direction. Hubble turns with such \emph{reaction wheels}.
+
+\textbf{The cat.}\index{cat, falling} A cat that is dropped with its feet up has $L=0$, but it isn't rigid. Say its front half has $I=a$ with the legs pulled in, and its rear half $9a$ with the legs stretched out. The front turns by $90\dg$ and the rear turns back by only $10\dg$. Then the halves change roles, and the whole cat has turned by $80\dg$. (A real cat also bends in the middle.)
+
+A force toward a fixed center has no torque about it. So every orbit keeps $\vc L$ (Chapter~4).
+
+\projectstep{A simulated flight around the Sun must keep $xv_y-yv_x$, or it is wrong.}
+
+\quickq{You sit at rest on an office chair and hold a wheel with a vertical axle. You spin it counterclockwise, and later you stop it. What does the chair do?}
+
+\section{Collisions with rotation}
+
+\keyidea{If a body turns about an axis, use the angular momentum about this axis. The axis pushes with a force you don't know, but it has no lever arm there.}
+
+Integrate $\dot L=\tau$ over the short time of a blow. An impulse $J$ (Chapter~2) with the lever arm $x$ changes $L$ by $xJ$. What survives a collision depends on the forces from outside:
+\begin{center}\small\renewcommand{\arraystretch}{1.15}\index{collision!conserved quantities}
+\begin{tabular}{@{}lccc@{}}\toprule
+Collision of & momentum $\vc P$ & $L$ & kinetic energy\\\midrule
+free bodies & yes & yes, about any fixed point & only if elastic\\
+a free body with one on a hinge or axle & no & yes, about the axis only & only if elastic\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{A ball hits a gate.} A gate of 25~kg and 1.2~m width stands open and turns freely. A soccer ball of 0.43~kg hits it at a right angle with 14~m/s, 1.0~m from the hinges, and flies straight back with 5.0~m/s. Seen from above, the gate is a rod that turns about its end, with $I=\frac13\cdot25\cdot1.2^2=12$~kg\,m$^2$. So $0.43\cdot14\cdot1.0=12\,\omega-0.43\cdot5.0\cdot1.0$ and $\omega=0.68$~rad/s. The center of the gate moves with $0.60\,\omega$. So the total momentum was 6.0~N\,s before, and $25\cdot0.60\,\omega-0.43\cdot5.0=8.1$~N\,s after. The hinges have pushed the gate \emph{forward}, with 2.0~N\,s.\vspace{1mm}
+
+\begin{minipage}[c]{88mm}\setlength{\parskip}{0.6em}
+\begin{property}{Center of percussion}\label{prop:p13perc}\index{sweet spot}
+A flat body hangs at rest from an axis perpendicular to it, at the distance $d$ above its center of mass. A horizontal blow $J$ in its plane hits it at the distance $x$ below the axis. Then the axis gives the impulse $J\left(\frac x\ell-1\right)$ in the direction of $J$, with $\ell=\frac I{Md}$. It is zero for $x=\ell$, the \term{center of percussion}.
+\end{property}
+\end{minipage}\hfill\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}[fig,scale=0.72]
+\newcommand{\rod}[4]{\begin{scope}[xshift=#1cm]
+\draw[mbblue,line width=3pt](0,0)--(0,-3);\fill(0,0)circle(3.2pt);
+\draw[force](-1.12,-#2)--(-0.08,-#2);\node[anchor=south]at(-0.8,-#2){$J$};
+#3
+\node[anchor=north]at(0,-3.1){#4};\end{scope}}
+\rod{0}{0.9}{\draw[pull](0.67,0)--(0.1,0);\node[anchor=south]at(0.45,0.05){axis};}{$x<\ell$}
+\rod{3.0}{2.0}{\draw[helper](0,-2)--(0.75,-2)(0,0)--(0.75,0);\draw[dim](0.55,0)--(0.55,-2)node[midway,anchor=west]{$\ell$};}{$x=\ell$}
+\rod{6.3}{2.85}{\draw[pull](-0.54,0)--(-0.1,0);\node[anchor=south]at(-0.4,0.05){axis};}{$x>\ell$}
+\end{tikzpicture}
+
+{\small Dashed: the push of the axis.}
+\end{minipage}
+\begin{proof}[Proof]
+About the axis $I\omega=xJ$. For the center of mass $Md\omega=J+J_{\text{axis}}$. Eliminate $\omega$.
+\end{proof}
+
+This is the $\ell$ of the pendulum in (\ref{eq:p13pend}). So let a bat or a hammer swing from where the hands hold it, measure $T_0$, and hit with the point at $\ell=gT_0^2/(4\pi^2)$. For a door it is at $\frac23$ of the width. A doorstop belongs there.
+
+\quickq{A rod of 1.5~m hangs from its upper end. Where do you hit it so that the axis feels nothing? What does the axis do if you hit the lower end with 6~N\,s?}
+
+\section{The gyroscope}
+
+\keyidea{The weight of a spinning top turns its angular momentum sideways. The axis goes around the vertical at the rate $\Omega=\frac{Mgd}{I\omega}$, more slowly the faster the top spins.}
+
+A body that is symmetric about its axis and spins about it with $\omega$ has $\vc L$ along the axis, $L=I\omega$. Without a torque the axis keeps its direction in space. With one, $d\vc L=\boldsymbol\tau\,dt$: the tip of $\vc L$ moves in the direction of the torque, at right angles to the push. The turning of the axis that follows is called \term{precession}.
+
+\begin{theorem}{Precession of a fast gyroscope}\label{thm:p13prec}\index{gyroscope}\index{top}
+A symmetric body of mass $M$ spins with $\omega$ about its axis. One point $O$ of the axis is fixed without friction, at the distance $d$ from the center of mass. Then the axis can go around the vertical at a constant tilt $\theta$, $0<\theta<180\dg$, with
+\[\Omega=\frac{Mgd}{I\omega},\qquad\text{as long as $\Omega$ is much smaller than }\omega.\]
+\end{theorem}
+\begin{proof}[Proof]
+If $\Omega\ll\omega$, the slow turning adds little to $\vc L$, which stays along the axis with the size $I\omega$. The weight has the torque $Mgd\sin\theta$ about $O$, horizontal and perpendicular to the axis. So the tip of $\vc L$ runs on a horizontal circle with the radius $L\sin\theta$ and the speed $\Omega L\sin\theta=|\dot{\vc L}|=Mgd\sin\theta$. The tilt drops out.
+\end{proof}
+
+\begin{minipage}[c]{76mm}\setlength{\parskip}{0.6em}
+\textbf{The wheel on a string.} Spin the bicycle wheel of Section~3.3, with $I=0.217$~kg\,m$^2$, at 5.0 turns a second and hold only one end of the axle, by a string 10~cm from the center. It doesn't drop. The string holds the weight, and the axle goes around with $\Omega=\frac{2.0\cdot9.81\cdot0.10}{0.217\cdot31.4}=0.288$~rad/s, once in 22~s. 
+\end{minipage}\hfill\begin{minipage}[c]{76mm}\centering
+\begin{tikzpicture}[fig,scale=0.9]
+\begin{scope}
+\draw[rope](0,0)--(0,1.35);\fill[pattern=north east lines,pattern color=mbgrey](-0.5,1.35)rectangle(0.5,1.5);\draw[line width=0.8pt](-0.5,1.35)--(0.5,1.35);
+\draw[mbblue,line width=1.8pt](0,0)--(1.25,0);\draw[body](0.94,0)ellipse[x radius=0.16,y radius=1.1];
+\fill(0,0)circle(2pt)node[anchor=north east]{$O$};
+\draw[force,black!65](1.25,0)--(2.75,0)node[anchor=south]{$\vc L$};
+\draw[force](0.94,0)--(0.94,-1.6)node[anchor=west]{$Mg$};
+\draw[dim](0,-0.5)--(0.94,-0.5);\node[anchor=north]at(0.38,-0.5){$d$};
+\node at(0.8,-2.05){from the side};
+\end{scope}
+\begin{scope}[xshift=4.5cm,yshift=-0.35cm]
+\draw[helper](2.4,0)arc[start angle=0,end angle=75,radius=2.4];
+\draw[mbblue,line width=1.8pt](0,0)--(1.25,0);\draw[body](0.86,-0.85)rectangle(1.02,0.85);\fill(0,0)circle(2pt)node[anchor=north east]{$O$};
+\draw[force,black!65](1.25,0)--(2.4,0)node[anchor=north,xshift=-3mm]{$\vc L$};
+\draw[force](2.4,0)--(2.4,0.7)node[midway,anchor=west]{$\boldsymbol\tau\,dt$};
+\draw[pull,black!65](0,0)--(16.26:2.44);
+\draw[maparrow](48:2.0)arc[start angle=48,end angle=72,radius=2.0];\node at(60:1.65){$\Omega$};
+\node at(1.2,-1.7){from above};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}\vspace{1.5mm}
+
+If you just let go, the axle first sinks a little and nods on its way. Volume~P28, Chapter~7 solves this, and rotation about a tilted axis, for which one number $I$ isn't enough. The Earth is a top too: the Moon and the Sun pull on its bulge at the equator, and its axis goes around once in about 25{,}800 years.
+
+\quickq{A top makes 40 turns a second, and its axis goes around once in 5~s. How long does one round take when friction has slowed the top to 20 turns a second?}
+
+\lab{Look into a can with a stopwatch}{\cmd{load} reads a table of numbers from a file}
+
+Two closed cans look alike. One is full of a stiff paste, the other is empty. A sloping board tells you which is which. By Theorem~\ref{thm:p13race} $t^2=\frac{2(1+c)}{g\sin\beta}\,s$, so the slope of a line of $t^2$ against $s$ gives $c$. The times in \cmd{ch03\_cans.txt} are made up.
+
+\labcode{labs/ch03_cans.m}
+\labout{labs/out/ch03_cans.txt}
+
+\begin{keepbox}{The moment of inertia of any round body}
+\labcode{labs/inertia.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Use your own board and two cans. Take the mean of five runs for each of five distances, and measure the raised height to 2~mm. Your reaction time adds an error of about 0.1~s to each run. (b)~Now a bottle of water. Why is its $c$ below $\frac12$? (c)~\cmd{ch03\_gyro.txt} has made-up data for the wheel on a string: turns per second, and the seconds for one round of the axle. Fit a line to $\Omega$ against $\frac1\omega$ and compare its slope with $Mgd/I$. (d)~Find $c$ with \cmd{inertia} for a solid cone, and check it with an integral.
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{31mm}L{72mm}L{45mm}@{}}\toprule
+Fixed axis & $\tau=I\alpha$, $K=\frac12I\omega^2$, $P=\tau\omega$, $I=I_c+Md^2$ & rigid body\\
+Rolling & $v=R\omega$, $\ a=g\sin\beta/(1+c)$ & no slip: $\mu_s\ge\frac c{1+c}\tan\beta$\\
+Pendulum & $T_0=2\pi\sqrt{\ell/g}$, $\ \ell=I/(Md)$ & small angles\\
+Any motion & $\vc L=\vc r\times\vc p$, $\ \dot{\vc L}=\boldsymbol\tau$, $\ \vc L=\vc R\times\vc P+\vc L_c$ & fixed point, center of mass\\
+No torque & $I_1\omega_1=I_2\omega_2$, $\ K=L^2/(2I)$ & also if the shape changes\\
+Gyroscope & $\Omega=Mgd/(I\omega)$ & $\Omega\ll\omega$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+The blade of a circular saw has a radius of 95~mm and reaches 4{,}500 turns a minute 1.5~s after the start, with constant $\alpha$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\alpha$ and the number of turns in this time.\item How large are $a_t$ and $a_r$ at the teeth just before full speed?\end{mbrow}
+\end{problem}
+\begin{problem}
+Find $I$ of \begin{mbrow}[itemjoin=\hspace{0.6em}]\item a solid steel ball of 4.0~kg and radius 5.0~cm about its center, and about a line that touches it,\item a hoop about an axis through a point of its rim, parallel to its own axis,\item a T of two thin rods, each of 1.0~kg and 0.60~m, about the point where they meet, perpendicular to the T.\end{mbrow}
+\end{problem}
+\begin{problem}
+A machine wheel with $I=12$~kg\,m$^2$ makes 300 turns a minute when the motor is switched off. A brake then acts with 30~N\,m. When does the wheel stop, after how many turns, and how much heat does the brake take up?
+\end{problem}
+\begin{problem}
+A marble, a coin on its edge and a wedding ring roll down a glass plate at $5.0\dg$. Find the three accelerations. How large must $\mu_s$ be, so that none of them slips?
+\end{problem}
+\begin{problem}
+A body of 2.0~kg is at $\vc r=(1,2,0)$~m, has the velocity $\vc v=(3,0,-1)$~m/s, and feels the force $\vc F=(0,4,0)$~N. Find $\vc L$ and $\boldsymbol\tau$ about the origin. What is $\vc L$ about the point $(1,2,0)$~m?
+\end{problem}
+\begin{problem}
+By which factor does the precession rate of a top change if \begin{mbrow}[itemjoin=\hspace{0.6em}]\item it spins three times as fast,\item it is made of a metal that is three times as dense,\item all its lengths are doubled at the same spin,\item it is taken to the Moon, where $g$ is $\frac16$ as large?\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A force that isn't zero can have zero torque.\item If the outside forces on a system add to zero, its angular momentum is constant.\item Friction slows a ball that rolls down a slope without slipping, and turns its energy into heat.\item Two bodies with the same mass and the same $I_c$ have the same shape.\item If $\vc L=\vc0$ about one fixed point and $\vc P=\vc0$, then $\vc L=\vc0$ about every fixed point.\item A precessing top speeds up, because a torque acts on it.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+An elevator cabin of 800~kg and a counterweight of 1{,}000~kg hang on a cable over a pulley, a solid disk of 200~kg and radius 0.40~m. The brake fails, and the motor doesn't act. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the acceleration and both tensions.\item Check your tensions with the angular acceleration of the pulley.\end{mbrow}
+\end{problem}
+\begin{problem}
+A trapdoor of 20~kg and 1.0~m width is held level and let go. It turns about the hinge at one edge without friction. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the acceleration of the free edge at the first moment. Why can it be more than $g$?\item Which force does the hinge exert then?\item How fast is the free edge when the door hangs straight down, and which force does the hinge exert in this position?\end{mbrow}
+\end{problem}
+\begin{problem}
+A cable is wound on a reel, a solid cylinder of 200~kg and radius 0.50~m that stands on the ground on its rim. You pull the cable off at the top, horizontally, with 100~N, and the reel rolls. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its acceleration.\item Which way does the friction act, and how large is it?\item For $\mu_s=0.20$, how hard can you pull before it slips?\end{mbrow}
+\end{problem}
+\begin{problem}
+A connecting rod of 0.60~kg from an engine hangs on a knife edge, first through its large hole and then through the small one. The two edges are 15.0~cm apart, on opposite sides of the center of mass. 50 small swings take 33.5~s and 36.7~s. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $I_c=M\kappa^2$. Show that $\ell=d+\frac{\kappa^2}d$ for an axis at the distance $d$.\item Find the center of mass and $I_c$.\end{mbrow}
+\end{problem}
+\begin{problem}
+A merry-go-round on a playground is a disk of 120~kg and radius 1.5~m and is at rest. A child of 30~kg runs at 4.0~m/s along a line that touches the rim and jumps on. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How fast does it turn, and how much kinetic energy is lost?\item The child walks in to 0.50~m from the axis. How fast does it turn now?\item How much work does the child do on this walk?\end{mbrow}
+\end{problem}
+\begin{problem}
+A satellite with $I=2{,}500$~kg\,m$^2$ is to turn by $30\dg$ in 5.0 minutes. Its reaction wheel has $I_w=0.050$~kg\,m$^2$. A constant torque speeds the satellite up for half of the time and stops it in the other half. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the torque.\item How many turns a minute must the wheel gain?\item What is the largest power of its motor, if the wheel starts from rest?\end{mbrow}
+\end{problem}
+\begin{problem}
+A door of 30~kg and 0.90~m width swings at 2.0~rad/s against a doorstop and is at rest after the blow. Find the impulses of the stop and of the hinges if the stop is \begin{mbrow}[itemjoin=\hspace{0.8em}]\item 0.30~m,\item 0.60~m,\item 0.90~m from the hinges.\end{mbrow} Which screws suffer in each case?
+\end{problem}
+\begin{problem}
+A wooden meter stick of 0.12~kg hangs from its upper end. A ball of 50~g hits the lower end horizontally at 5.0~m/s, and the collision is elastic. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the speeds of the ball and of the lower end just after the hit.\item How far does the stick swing up?\item Which impulse does the axis give?\end{mbrow}
+\end{problem}
+\begin{problem}
+The front wheel of a motorcycle has a radius of 0.30~m and $I=0.60$~kg\,m$^2$. At 25~m/s the rider turns the handlebar to the \emph{left} with 0.50~rad/s. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item In which direction does $\vc L$ of the wheel point?\item Which torque, in size and direction, does the wheel need for this turn?\item The wheel acts on the motorcycle with the opposite torque. To which side does it lean the motorcycle? (The tires do the same, and more strongly.)\end{mbrow}
+\end{problem}
+\begin{problem}
+A toy top is a disk of 40~g and radius 2.5~cm on a light pin, with the disk 3.0~cm above the tip. Its axis goes around once in 2.0~s. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How fast does it spin?\item Is the formula allowed here?\item At which spin has $\Omega$ grown to a tenth of $\omega$? What will you see around then?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Suppose that all people start to run east at the same moment. Estimate to a power of ten by how much the day gets longer or shorter. Which numbers do you need, and which of them is the most uncertain? What happens when they stop?
+\end{problem}
+\begin{problem}
+(Computer.) Let the wheel on the string step through time. Its angular momentum starts as $\vc L=I\omega(\sin\theta,0,\cos\theta)$ with the values of Section~3.7. In each step $dt=0.001$~s let $\vc e=\vc L/|\vc L|$ and add $dt\;(d\,\vc e)\times(0,0,-Mg)$ to $\vc L$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Measure the time of one round for $\theta=90\dg$ and $30\dg$. What do the tilt and $|\vc L|$ do?\item Now friction in the axle takes away 2\% of $|\vc L|$ a second. How long does the first round take? Check it with an integral.\item What does this program assume, so that it can't show a top that falls over?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Find the errors.) Two students calculate the gate of Section~3.6. Emma: ``Momentum is conserved, so $0.43\cdot14=25\cdot0.60\,\omega-0.43\cdot5.0$, and $\omega=0.54$~rad/s.'' Noah: ``Energy is conserved, so $\frac12\cdot0.43\cdot14^2=\frac12\cdot0.43\cdot5.0^2+\frac12\cdot12\,\omega^2$, and $\omega=2.5$~rad/s.'' What is wrong in each? Which number shows that the collision wasn't elastic?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(From sliding to rolling.) A ball or a disk with $I_c=cMR^2$ is thrown along a level floor with the speed $v_0$, without spin. The coefficient of kinetic friction is $\mu$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $v(t)$ and $\omega(t)$. When does it begin to roll, and how fast is it then?\item Which share of the energy is lost? Why does it depend neither on $\mu$ nor on $v_0$?\item Get the final speed in one line from the angular momentum about a point of the floor on the path.\item Now it starts with \emph{backspin} $\omega_b$. For which $\omega_b$ does it come back? Find the condition for a solid ball.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A blow on ice.) A uniform rod of mass $M$ and length $L$ lies at rest on ice, without friction. A blow $J$ at a right angle hits it at the distance $b$ from its center. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the motion of the center and the angular velocity.\item Which point of the rod starts at rest? For which $b$ is there such a point on the rod?\item How far does the center move during one full turn?\item Compare the kinetic energy with that after a blow of the same size at the center. Where does the difference come from, if the impulse is the same?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Why a falling chimney breaks.) A tall brick chimney tips over about its foot. Take it as a uniform rod with the mass $\mu$ per meter, the length $L$ and the angle $\theta$ to the vertical. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\alpha$. From which height on is the acceleration at right angles to the chimney larger than the part of $g$ in this direction?\item Think of a cut at the distance $s$ from the top. Show that the lower part must act on the upper part with the torque $B=\frac{\mu g\sin\theta}{4L}\,s^2(L-s)$ about the cut.\item At which height is the chimney bent most? Brick can hardly be pulled. On which side does it open?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How to stop a satellite without fuel.) A satellite with the radius $R$ spins with $\omega_0$. Two small weights $m$ sit on opposite sides of its rim, each on a light cord that is wound around the satellite. Now they are let go, and the cords unwind. $I$ is the moment of inertia of the satellite without the weights. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which two quantities are conserved, and what are they at the start?\item Suppose that at some moment the satellite doesn't turn at all. The cords leave it along tangents and have the free length $\lambda$. Explain why each weight then moves at a right angle to its cord, and find its angular momentum and its energy from its speed $u$.\item Show that $\lambda=\sqrt{R^2+\frac I{2m}}$. What is surprising in this result?\item Find $\lambda$ for $I=12$~kg\,m$^2$, $R=0.30$~m and $m=0.50$~kg. The cords come off at this moment. Where is the energy now?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The circle of a rolling coin.) A hoop, a coin or a wheel ($I_c=cMa^2$, radius $a$) rolls with the speed $v$ and leans to the left by a small constant angle $\varphi$. So it runs on a circle of the radius $\rho$, much larger than $a$, and its axis turns with $\Omega=\frac v\rho$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The ground pushes up with $N$ and to the side with $F$. Find both.\item Find the torque about the center of mass, and conclude that $\rho\approx(1+c)\frac{v^2}{g\varphi}$.\item What does the spin change, compared with a skater who leans in the same way? Find $\rho$ for a coin at 0.50~m/s and $\varphi=10\dg$.\item The coin loses speed slowly, and $\varphi$ grows. Describe its path.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems
