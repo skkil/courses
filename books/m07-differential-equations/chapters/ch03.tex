@@ -1,0 +1,346 @@
+\chapter{Second-Order Equations and Resonance}
+
+\begin{opening}
+How can small pushes send a swing so high, and why does it stop getting higher?
+\end{opening}
+
+\bigpicture
+
+A child of 25~kg sits on a swing with ropes of 2.5~m. A steady push of 5~N, the weight of half a liter of water, holds the swing 5~cm to the side. Now push with the same 5~N back and forth. In the rhythm in which the swing moves by itself, the push takes it more and more to the side, in the end 1.27~m. In a rhythm that is 20\% faster it never gets farther than 20~cm (Figure~\ref{fig:m73swing}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=15.0cm,height=4.9cm,xmin=0,xmax=124,ymin=-1.45,ymax=1.6,xtick={20,40,...,120},ytick={-1,0,1},xlabel={$t$ (s)},ylabel={$y$ (m)}]
+\addplot[main,line width=0.6pt,domain=0:120,samples=1100]{1.2742*(sin(113.4977*x)-exp(-0.039618*x)*1.0002*sin(113.4750*x))};
+\addplot[black,line width=0.6pt,domain=0:120,samples=1100]{-0.11447*cos(136.1973*x)+0.012488*sin(136.1973*x)+exp(-0.039618*x)*(0.11447*cos(113.4750*x)-0.012699*sin(113.4750*x))};
+\addplot[helper,domain=0:120,samples=2]{1.2742};
+\node[fill=white,inner sep=1.5pt,font=\small,anchor=west]at(axis cs:1,1.36){in the rhythm of the swing};
+\end{axis}
+\end{tikzpicture}
+\caption{The same 5~N back and forth: in the swing's own rhythm (blue) and 20\% faster (black).}\label{fig:m73swing}
+\end{figure}
+
+One equation, $my''+cy'+ky=F(t)$, explains the picture. The numbers $m$ and $k$ set the swing's own rhythm, and the friction $c$ takes away a fixed share of each swing. In the right rhythm every push adds a little, until friction takes as much per swing as the push brings. The same equation holds for a car after a bump, a building in the wind and the circuit that tunes a radio.
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5.5\baselineskip}}\predisplaypenalty=100
+\section{Position and velocity decide the rest}
+
+\keyidea{A second-order equation needs two starting values. If it is linear, solutions add up, and all solutions are one of them plus the free motions.}
+
+Let $y$ be the displacement of a mass $m$ from its rest position. A spring pulls it back with $-ky$, a damper slows it with $-cy'$, and there may be an outside force $F(t)$. Newton's law gives
+\[my''+cy'+ky=F(t),\]
+with $k$ in N/m and $c$ in N\,s/m. A pendulum of the length $l$ belongs here too. For a small angle $\theta$, gravity pulls the ball back with $mg\sin\theta\approx mg\theta=\frac{mg}l\,y$, so $k=\frac{mg}l$. After division by $m$ these are examples of the general \term[linear differential equation!second order]{linear equation of second order}
+\[y''+p(t)\,y'+q(t)\,y=g(t).\]
+It is \term[homogeneous linear equation]{homogeneous} if $g=0$ (the word has nothing to do with $y'=g(\frac yt)$ in Chapter~1). Then its solutions are the \emph{free motions}.
+
+\begin{theorem}{Two starting values, and sums}\label{thm:m73lin}\index{existence and uniqueness!second order}\index{superposition}
+Let $p$, $q$ and $g$ be continuous on an open interval $I$ that contains $t_0$.
+\begin{parts}
+\item For all $y_0$ and $v_0$ exactly one solution on $I$ has $y(t_0)=y_0$ and $y'(t_0)=v_0$.
+\item If $y_1$ and $y_2$ solve the homogeneous equation, so does every $C_1y_1+C_2y_2$.
+\item If $y_p$ is one solution, then all solutions are $y_p$ plus the solutions with $g=0$.
+\end{parts}
+\end{theorem}
+
+Part (a) isn't proved here (Volume~M15, Chapter~3 near $t_0$, and Volume~M29, Chapter~1 on all of $I$). The other parts hold because $L[y]=y''+py'+qy$ is a linear map (Volume~M5, Chapter~1): $L[C_1y_1+C_2y_2]=C_1L[y_1]+C_2L[y_2]$, and $L[y]=L[y_p]=g$ exactly if $L[y-y_p]=0$. So first find the free motions, then one solution with the force.
+
+\quickq{$y_1$ and $y_2$ solve $y''+4y=t$. What do $y_1-y_2$ and $y_1+y_2$ solve?}
+
+\section{The characteristic equation}
+
+\keyidea{Try $e^{rt}$. The differential equation becomes a quadratic equation for $r$. Real roots mean growth or decay, complex ones mean swinging.}
+
+Let $p$ and $q$ be real constants and $P(r)=r^2+pr+q$. For every function $u$ and every number $k$, real or complex, the product rule gives
+\begin{equation}\label{eq:m73shift}
+L\bigl[e^{kt}u\bigr]=e^{kt}\bigl(u''+P'(k)\,u'+P(k)\,u\bigr),\qquad P'(k)=2k+p.
+\end{equation}
+With $u=1$ you see that $e^{rt}$ solves $y''+py'+qy=0$ exactly if $P(r)=0$. This is the \term{characteristic equation}.
+
+\begin{theorem}{All free motions with constant coefficients}\label{thm:m73char}\index{characteristic equation!three cases}
+Let $r_1,r_2$ be the roots of $r^2+pr+q=0$. These are all real solutions of $y''+py'+qy=0$:
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+$r_1\ne r_2$ real & $y=C_1e^{r_1t}+C_2e^{r_2t}$\\
+$r_1=r_2$ & $y=(C_1+C_2t)\,e^{r_1t}$\\
+$r_{1,2}=\alpha\pm\beta i$, $\beta>0$ & $y=e^{\alpha t}(C_1\cos\beta t+C_2\sin\beta t)=Re^{\alpha t}\cos(\beta t-\varphi)$
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}[Proof]
+Write any solution as $y=e^{r_1t}u$. Here $P(r_1)=0$, and $P'(r_1)=2r_1+p=r_1-r_2$ because $r_1+r_2=-p$. So by (\ref{eq:m73shift}) $u''=(r_2-r_1)u'$. This is a first-order equation for $u'$ with the solutions $u'=Ce^{(r_2-r_1)t}$. For $r_1=r_2$ integration gives $u=C_1+C_2t$, and otherwise $u=C_1+C_2e^{(r_2-r_1)t}$. Multiply by $e^{r_1t}$. For complex roots this gives the complex solutions $C_1e^{(\alpha+\beta i)t}+C_2e^{(\alpha-\beta i)t}$. By Euler's formula they are the combinations of $e^{\alpha t}\cos\beta t$ and $e^{\alpha t}\sin\beta t$, and real ones have real constants. With $C_1=R\cos\varphi$, $C_2=R\sin\varphi$ you get the form with one cosine.
+\end{proof}
+
+The same trick works for non-constant $p$ and $q$ if you know \emph{one} solution $y_1$. Put $y=y_1u$, and an equation of first order for $u'$ remains. This is \term{reduction of order} (Problem~12).
+
+For $y''+2y'+5y=0$ with $y(0)=1$, $y'(0)=0$ the roots are $-1\pm2i$. So $y=e^{-t}(C_1\cos2t+C_2\sin2t)$. The start gives $C_1=1$ and $-C_1+2C_2=0$, so $C_2=\frac12$, and $y=\frac{\sqrt5}2e^{-t}\cos(2t-0.464)$.
+
+\quickq{Find all solutions of (a)~$y''+y'-6y=0$ and (b)~$y''+6y'+9y=0$.}
+
+\section{Damping}
+
+\keyidea{One number, the damping ratio $\zeta$, tells you whether a body swings. A lightly damped one loses the share $2\pi\zeta$ of its amplitude in each swing.}
+
+Divide $my''+cy'+ky=0$ by $m$ and use two constants that you can see in the motion:
+\[y''+2\zeta\omega_0y'+\omega_0^2y=0,\qquad\omega_0=\sqrt{\frac km},\qquad\zeta=\frac c{2\sqrt{mk}}.\]
+$\omega_0$ is the \term{natural frequency} (without friction), in radians per second. The \term{damping ratio} $\zeta$ is a pure number. The roots are $-\zeta\omega_0\pm\omega_0\sqrt{\zeta^2-1}$, so compare $\zeta$ with 1.\enlargethispage{1.5\baselineskip}
+
+\begin{property}{Three kinds of damping}\label{prop:m73damp}\index{critical damping}\index{overdamped}\index{underdamped}
+\begin{parts}
+\item $0<\zeta<1$, \emph{underdamped}: $y=Re^{-\zeta\omega_0t}\cos(\omega_dt-\varphi)$ with $\omega_d=\omega_0\sqrt{1-\zeta^2}$. The body swings between the envelopes $\pm Re^{-\zeta\omega_0t}$, and each full swing multiplies the amplitude by $e^{-2\pi\zeta/\sqrt{1-\zeta^2}}\approx e^{-2\pi\zeta}$.
+\item $\zeta=1$, \emph{critically damped}: $y=(C_1+C_2t)e^{-\omega_0t}$. $\quad$ (c) $\zeta>1$, \emph{overdamped}: two real negative roots. In (b) and (c) the body passes $y=0$ at most once.
+\end{parts}
+\end{property}
+
+\begin{minipage}[c]{93mm}\setlength{\parskip}{0.6em}
+How fast does the motion die out? For $\zeta<1$ like $e^{-\zeta\omega_0t}$. For $\zeta>1$ the root nearer to 0 decides, and it is $-\omega_0/(\zeta+\sqrt{\zeta^2-1})$, so \emph{more} friction makes it slower. The fastest decay belongs to $\zeta=1$. A door closer is set near this value: with less it swings back, with more it takes too long.
+
+To find a small $\zeta$, count the swings $n$ in which the amplitude halves. Then $2\pi\zeta n\approx\ln2$, so $\zeta\approx\frac{0.11}n$. A bell that loses half in 500 swings has $\zeta\approx0.00022$.
+\end{minipage}\hfill\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,width=5.9cm,height=4.9cm,xmin=0,xmax=15.5,ymin=-0.95,ymax=1.2,axis x line=bottom,axis y line=left,xtick={5,10,15},ytick={-0.5,0,0.5,1},xlabel={$\omega_0t$},ylabel={$y$},samples=140,domain=0:15]
+\addplot[helper]{exp(-0.1*x)};\addplot[helper]{-exp(-0.1*x)};
+\addplot[main]{exp(-0.1*x)*(cos(57.0077*x)+0.1005*sin(57.0077*x))};
+\addplot[line width=1pt,black]{(1+x)*exp(-x)};
+\addplot[black!55,line width=1pt]{1.0303*exp(-0.17157*x)-0.0303*exp(-5.8284*x)};
+\node[font=\scriptsize,anchor=west,fill=white,inner sep=1pt]at(axis cs:5.2,1.0){$\zeta=$ \textcolor{mbblue}{0.1} (blue), 1, \textcolor{black!55}{3} (gray)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{A car after a bump.} One wheel carries $m=300$~kg on a spring with $k=20{,}000$~N/m. So $\omega_0=8.16$~s$^{-1}$, and critical damping needs $c=2\sqrt{mk}=4{,}899$~N\,s/m. A usual damper has $\zeta=0.3$ or so. Then each swing of 0.81~s keeps only 14\% of the amplitude, and you hardly notice the second bounce. Suppose an old damper has $\zeta=0.05$. Each swing keeps 73\%, and the car needs $\frac{\ln50}{\zeta\omega_0}=9.6$~s, or 12 bounces, until 2\% is left.
+
+\quickq{You load the car, and $m$ doubles. What happens to $\omega_0$ and to $\zeta$?}
+
+\section{Two solutions give all of them}
+
+\keyidea{The free motions form a vector space of dimension 2, or $n$ for order $n$, even if the coefficients depend on $t$. The Wronskian tells you whether two of them are a basis.}
+
+\begin{theorem}{Wronskian and basis}\label{thm:m73wron}\index{Abel's formula}\index{linear differential equation!solution space}
+Let $p,q$ be continuous on an open interval $I$ and let $y_1,y_2$ solve $y''+p(t)y'+q(t)y=0$ there. Their \term{Wronskian} is $W=y_1y_2'-y_1'y_2$.
+\begin{parts}
+\item (Abel) $W'=-pW$, so $W(t)=W(t_0)\,e^{-\int_{t_0}^tp(s)\,ds}$. Hence $W$ is 0 everywhere on $I$ or nowhere.
+\item If $W\ne0$, every solution is $C_1y_1+C_2y_2$ with exactly one pair $C_1,C_2$. If $W=0$, then $y_1$ and $y_2$ are linearly dependent.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof]
+(a) $W'=y_1y_2''-y_1''y_2=y_1(-py_2'-qy_2)-(-py_1'-qy_1)y_2=-pW$.
+
+(b) Let $y$ be a solution and $t_0$ in $I$. The two equations $C_1y_1(t_0)+C_2y_2(t_0)=y(t_0)$ and $C_1y_1'(t_0)+C_2y_2'(t_0)=y'(t_0)$ have the determinant $W(t_0)$. If it isn't 0, there is exactly one pair $C_1,C_2$. Then $C_1y_1+C_2y_2$ and $y$ are two solutions with the same starting values, so they are equal by Theorem~\ref{thm:m73lin}(a). If $W(t_0)=0$, then some pair $(C_1,C_2)\ne(0,0)$ gives $C_1y_1+C_2y_2$ the starting values 0 and 0. But the solution with these values is 0 everywhere.
+\end{proof}
+
+The same reasoning gives a basis of $n$ solutions for the order $n$. With constant coefficients the characteristic polynomial has the degree $n$. A root $r$ of multiplicity $m$ gives the $m$ solutions $e^{rt},te^{rt},\dots,t^{m-1}e^{rt}$, and complex pairs give cosines and sines as before (Problem~23 proves it). For a beam, $EI\,y''''=w$ has the free part $C_1+C_2x+C_3x^2+C_4x^3$ (Problem~13).
+
+\quickq{(a) Solve $y'''+4y'=0$. (b) Can two independent solutions of the equation in the theorem be 0 at the same moment?}
+
+\section{A solution with a force}
+
+\keyidea{Try a function of the same kind as the force. If no guess works, let the constants of the free motion vary.}
+
+For $g(t)=Fe^{kt}$ formula (\ref{eq:m73shift}) does the work. A constant $u$ solves the equation if $P(k)\,u=F$. If $P(k)=0$, use $u=Ct$, and if $P'(k)=0$ too, use $u=Ct^2$:
+
+\begin{method}{Undetermined coefficients}\label{met:m73undet}\index{undetermined coefficients}
+For constant $p,q$ and $g=Fe^{kt}$, one solution is
+\[\frac{F}{P(k)}e^{kt}\ \text{ if }P(k)\ne0,\quad\ \frac{F}{P'(k)}te^{kt}\ \text{ if $k$ is a simple root of }P,\quad\ \frac F2t^2e^{kt}\ \text{ if a double one.}\]
+For $F\cos\omega t$ put $k=i\omega$ and take the real part, for $F\sin\omega t$ the imaginary part. If $g$ is a polynomial of degree $d$ times $e^{at}\cos bt$ or $e^{at}\sin bt$, try $t^se^{at}(A(t)\cos bt+B(t)\sin bt)$ with polynomials $A,B$ of degree $d$, where $s$ is the multiplicity of $a+bi$ as a root of $P$. Compare coefficients. For a sum of forces add the solutions.
+\end{method}
+
+For $y''+4y=\cos2t$ we get $P(2i)=0$ and $P'(2i)=4i$. The real part of $\frac1{4i}te^{2it}$ is $\frac14t\sin2t$, which grows for ever. For $y''+4y=\cos3t$ it is $\frac{\cos3t}{-9+4}=-\frac15\cos3t$, which doesn't. The next method also works for other forces and for non-constant $p$ and $q$.
+
+\begin{theorem}{Variation of parameters}\label{thm:m73var}\index{variation of parameters}
+Let $y_1,y_2$ be a basis of the solutions of $y''+p(t)y'+q(t)y=0$ with the Wronskian $W$, and let $g$ be continuous. Then one solution of $y''+p(t)y'+q(t)y=g(t)$ is
+\[y=-y_1\int\frac{y_2\,g}W\,dt+y_2\int\frac{y_1\,g}W\,dt.\]
+\end{theorem}
+\begin{proof}[Proof]
+Try $y=u_1y_1+u_2y_2$ with functions $u_1,u_2$, and ask in addition that $u_1'y_1+u_2'y_2=0$. Then $y'=u_1y_1'+u_2y_2'$ and $y''=u_1y_1''+u_2y_2''+u_1'y_1'+u_2'y_2'$. In $L[y]$ all terms with $u_1$ and $u_2$ themselves cancel, and $u_1'y_1'+u_2'y_2'=g$ remains. The two conditions are a linear system for $u_1',u_2'$ with the determinant $W$. Its solution is $u_1'=-\frac{y_2g}W$, $u_2'=\frac{y_1g}W$.
+\end{proof}
+
+For $y''+\omega_0^2y=g(t)$ take $\cos\omega_0t$, $\sin\omega_0t$ and $W=\omega_0$, and integrate from 0. The two integrals join to
+\begin{equation}\label{eq:m73echo}
+y=\frac1{\omega_0}\int_0^t\sin\bigl(\omega_0(t-s)\bigr)\,g(s)\,ds,
+\end{equation}
+the solution that starts from rest at 0. You can read it as a sum of echoes. The push $g(s)\,ds$ at time $s$ gives the velocity $g(s)\,ds$, and this alone would start the swing $\frac{g(s)ds}{\omega_0}\sin(\omega_0(t-s))$. (Volume~M8, Chapter~1 builds on this.) If a \emph{constant} $g$ sets in suddenly, $y=\frac g{\omega_0^2}(1-\cos\omega_0t)$. The body goes to twice the distance at which the force can hold it. So never drop a load into a crane rope.
+
+\quickq{Which form do you try for $y''+4y'+4y=g$ if $g$ is (a)~$t^2$, (b)~$5e^{-2t}$, (c)~$\cos2t$?}
+
+\section{Beats and resonance}
+
+\keyidea{Near its own frequency, an undamped body answers with slow swells. At its own frequency the swell never ends, and the amplitude grows like $t$.}
+
+Let $y''+\omega_0^2y=f\cos\omega t$ start from rest at 0. For $\omega\ne\omega_0$ the solution is
+\[y=\frac f{\omega_0^2-\omega^2}(\cos\omega t-\cos\omega_0t)=\frac{2f}{\omega_0^2-\omega^2}\,\sin\frac{(\omega_0-\omega)t}2\,\sin\frac{(\omega_0+\omega)t}2.\]
+
+\begin{minipage}[c]{84mm}\setlength{\parskip}{0.6em}
+If $\omega$ is near $\omega_0$, the last factor swings with nearly the frequency $\omega_0$ inside a slow envelope, the factor before it. These swells are \term{beats}. One takes the time $\frac{2\pi}{|\omega_0-\omega|}$: two tones of 440 and 442~Hz swell twice a second. For $\omega\to\omega_0$ the first swell gets longer and higher, and in the limit $y=\frac f{2\omega_0}\,t\sin\omega_0t$. This growth is \term{resonance}. The force almost always pushes in the direction in which the body moves.
+\end{minipage}\hfill\begin{minipage}[c]{68mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=6.7cm,height=4.4cm,xmin=0,xmax=66,ymin=-23,ymax=26,xtick={20,40,60},ytick={-20,0,20},xlabel={$\omega_0t$},ylabel={$y$},domain=0:62.5]
+\addplot[black!45,line width=0.6pt,samples=400,domain=0:42]{0.5*x*sin(57.29578*x)};
+\addplot[main,line width=0.8pt,samples=420]{10.526*sin(2.86479*x)*sin(54.431*x)};
+\addplot[helper,samples=80]{10.526*sin(2.86479*x)};\addplot[helper,samples=80]{-10.526*sin(2.86479*x)};
+\node[font=\scriptsize,black!60,anchor=west,fill=white,inner sep=1pt]at(axis cs:43,20){$\omega=\omega_0$};
+\node[font=\scriptsize,mbblue,anchor=west,fill=white,inner sep=1pt]at(axis cs:47,12.7){$\omega=0.9\,\omega_0$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\quickq{A guitar string and a tuning fork of 220~Hz sound together, and the tone swells 3 times a second. What do you know about the string?}
+
+\section{The response to every frequency}
+
+\keyidea{With damping, only a steady swing with the frequency of the force survives. At resonance it is about $\frac1{2\zeta}$ times as large as the distance at which a steady force holds the body.}
+
+The free motions die out, for $\zeta<1$ like $e^{-\zeta\omega_0t}$. So in the long run every start leads to the same \term[steady state!of a driven oscillator]{steady state}. The method above finds it.
+
+\begin{theorem}{Amplitude, phase and peak}\label{thm:m73freq}\index{frequency response}\index{resonance!peak}
+Let $m,c,k,\omega>0$ and $u=\frac\omega{\omega_0}$. The steady state of $my''+cy'+ky=F\cos\omega t$ is
+\[y=\frac Fk\,M\cos(\omega t-\delta),\qquad M=\frac1{\sqrt{(1-u^2)^2+(2\zeta u)^2}},\]
+where $\delta$ in $(0,\pi)$ is the angle of the complex number $1-u^2+2\zeta u\,i$. For $\zeta<\frac1{\sqrt2}$ the factor $M$ is largest at $u=\sqrt{1-2\zeta^2}$, with the value $\frac1{2\zeta\sqrt{1-\zeta^2}}$. For $\zeta\ge\frac1{\sqrt2}$ it only falls.
+\end{theorem}
+\begin{proof}[Proof]
+For the force $Fe^{i\omega t}$ the solution is $\dfrac{F}{k-m\omega^2+ic\omega}\,e^{i\omega t}=\dfrac Fk\cdot\dfrac{e^{i\omega t}}{1-u^2+2\zeta u\,i}$, since $\frac{m\omega^2}k=u^2$ and $\frac{c\omega}k=2\zeta u$. The number below has the length $\frac1M$ and the angle $\delta$. Take the real part. With $v=u^2$ the square of this length is $(1-v)^2+4\zeta^2v$, a parabola with its lowest point at $v=1-2\zeta^2$, where it is $4\zeta^2(1-\zeta^2)$. For $\zeta\ge\frac1{\sqrt2}$ this point isn't at a positive $v$.
+\end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,axis x line=bottom,axis y line=left,width=8.8cm,height=5.0cm,xmin=0,xmax=2.6,ymin=0,ymax=5.7,xtick={0.5,1,1.5,2,2.5},ytick={1,2,...,5},xlabel={$u$},ylabel={$M$},samples=161,domain=0:2.5]
+\addplot[main]{1/sqrt((1-x^2)^2+(0.2*x)^2)};
+\addplot[black,line width=0.9pt]{1/sqrt((1-x^2)^2+(0.5*x)^2)};
+\addplot[black!55,line width=0.9pt]{1/sqrt((1-x^2)^2+(1.41421*x)^2)};
+\node[font=\scriptsize,mbblue,anchor=west]at(axis cs:1.1,4.6){$\zeta=0.1$};\node[font=\scriptsize,anchor=west]at(axis cs:1.24,1.75){$0.25$};\node[font=\scriptsize,anchor=east]at(axis cs:0.62,0.62){$0.71$};
+\end{axis}
+\begin{axis}[xshift=8.6cm,mbaxis,axis x line=bottom,axis y line=left,width=7.2cm,height=5.0cm,xmin=0,xmax=2.6,ymin=0,ymax=205,xtick={0.5,1,1.5,2,2.5},ytick={90,180},yticklabels={$90\dg$,$180\dg$},xlabel={$u$},ylabel={$\delta$},samples=161,domain=0:2.5]
+\addplot[main]{atan2(0.2*x,1-x^2)};
+\addplot[black,line width=0.9pt]{atan2(0.5*x,1-x^2)};
+\addplot[black!55,line width=0.9pt]{atan2(1.41421*x,1-x^2)};
+\end{axis}
+\end{tikzpicture}
+\caption{How far a force moves the body, compared with a steady force of the same size, and by which angle the body lags behind it.}\label{fig:m73resp}
+\end{figure}
+
+Slow forces move the body as a steady one would. Fast ones ($u$ much larger than 1) hardly move it, and against their own direction. In between lies the peak. For small $\zeta$ its height is about $Q=\frac1{2\zeta}$, the \term{quality factor}, and $M$ is above $\frac1{\sqrt2}$ of the peak only for $u$ between about $1-\zeta$ and $1+\zeta$. This is the \term{bandwidth}, $2\zeta\omega_0$.\index{resonance!bandwidth} So a body that answers strongly also chooses its frequency sharply. The child's swing in Figure~\ref{fig:m73swing} has $\zeta=0.02$, so $Q=25$, and $25\cdot5.1$~cm are the 1.27~m. But it takes about $Q$ swings until the free motion has died out.
+
+\quickq{A bridge has $\zeta=0.01$, and the wind pushes it up and down at its own frequency. A steady force of this size would bend it by 2~mm. Find the amplitude, also for a frequency 10\% higher.}
+
+\section{Radios, machines and bridges}
+
+\keyidea{A coil is a mass, a capacitor a spring. And to keep the shaking of a machine out of the floor, make its springs so soft that it runs far above resonance.}
+
+\textbf{Circuits.}\index{circuit!as an oscillator} In a circuit with a coil $L$, a resistor $R$ and a capacitor $C$ in a row, the charge $q$ satisfies $Lq''+Rq'+\frac1Cq=V(t)$. This is our equation with $L,R,\frac1C$ in place of $m,c,k$, so $\omega_0=\frac1{\sqrt{LC}}$ and $\zeta=\frac R2\sqrt{\frac CL}$. A coil of 10~mH and a capacitor of 100~nF resonate at $\frac{\omega_0}{2\pi}=5{,}033$~Hz. The knob of an old radio changes $C$ until $\omega_0$ fits the station. The other stations push too, but off the peak.
+
+\textbf{Machines on springs.}\index{vibration isolation} A machine with a wheel that isn't balanced pushes with $F\cos\omega t$. The floor feels the spring and the damper, $ky+cy'$. In complex form this is $k(1+2\zeta u\,i)$ times $y$, so the share of the force that reaches the floor is $T=M\sqrt{1+(2\zeta u)^2}$. This is below 1 exactly if $(1-u^2)^2>1$, so if $u>\sqrt2$, whatever the damping. For $u=4$ and $\zeta=0.1$ only 8.5\% gets through. Above $\sqrt2$ damping makes $T$ \emph{larger}. You need some all the same, because on its way up to speed the machine passes through resonance.
+
+\textbf{Bridges.}\index{Tacoma Narrows bridge} The Tacoma Narrows bridge, which broke in the wind in November 1940, is often shown as a case of resonance. But its last, twisting motion followed no outside rhythm. The motion itself steered the forces of the wind, which then acted like damping with the wrong sign. That is nonlinear (Chapter~4 has the simplest example, and Volume~M29, Chapter~5 the theory).
+
+\quickq{A washing machine shakes the floor when it spins at 1{,}200 turns a minute. Would you put it on harder or on softer feet?}
+
+\lab{Ring it, then drive it}{\cmd{audiorecorder}, \cmd{audioread}}
+
+A glass that you tap makes a free motion. On a semilog scale its peaks lie on a line with the slope $-\zeta\omega_0$, and their distance gives $\omega_d$. The script tests this on a known tone, 440~Hz with the decay 3 per second. Then it takes the body of \cmd{vibrate} (in the box) with $\zeta=0.05$, drives it at 18 frequencies with \cmd{ode45}, waits until the free motion is gone, and compares the amplitudes with the theorem.
+
+\labcode{labs/ch03_ring.m}
+\labout{labs/out/ch03_ring.txt}
+
+\begin{keepbox}{Everything about one oscillator}
+\labcode{labs/vibrate.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~What do you get from 20~s on in place of 200~s, and why? (b)~Record a glass or a pot lid: \cmd{r = audiorecorder(44100, 16, 1); recordblocking(r, 3); x = getaudiodata(r);} or read a file with \cmd{[x, fs] = audioread('glass.wav')}. Keep a stretch in which one tone rules. How large is $\zeta$, and how many swings halve the amplitude? (c)~Plot \cmd{y(t)} for the car of Section~3.3, new and with the old damper, after a bump that gives it 0.5~m/s at $y=0$. How far does it go in both cases?
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{34mm}L{114mm}@{}}\toprule
+Free motion & $r^2+pr+q=0$: $\ e^{r_1t},e^{r_2t}$; $\ e^{rt},te^{rt}$; $\ e^{\alpha t}\cos\beta t,e^{\alpha t}\sin\beta t$\\
+Damping & $\omega_0=\sqrt{k/m}$, $\ \zeta=c/(2\sqrt{mk})$; swings for $\zeta<1$, each keeps $\approx e^{-2\pi\zeta}$\\
+Wronskian & $W=y_1y_2'-y_1'y_2$, $\ W'=-pW$; a basis exactly if $W\ne0$\\
+With a force & $\frac{F}{P(k)}e^{kt}$, times $t$ at a root; variation of parameters for all other cases\\
+Frequency response & $\frac Fk\cdot\frac1{1-u^2+2\zeta ui}$; peak $\approx\frac1{2\zeta}$ near $u=1$, width $2\zeta$; isolation for $u>\sqrt2$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+Find all real solutions: \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $y''+3y'-10y=0$\item $9y''-6y'+y=0$\item $y''+4y'+13y=0$\item $y'''+9y'=0$\end{mbrow}
+\end{problem}
+\begin{problem}
+Solve $y''+6y'+25y=0$ with $y(0)=4$ and $y'(0)=0$. Write the solution with one cosine. When is $y=0$ for the first time?
+\end{problem}
+\begin{problem}
+Find an equation $y''+py'+qy=g$ with these solutions: \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $C_1e^t+C_2e^{-4t}$\item $(C_1+C_2t)e^{-3t}$\item $e^{-2t}(C_1\cos t+C_2\sin t)$\item $C_1+C_2e^{3t}+5t$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find one solution: \begin{mbrow}[itemjoin=\hspace{0.8em}]\item $y''-y'-6y=12e^t$\item $y''-y'-6y=10e^{3t}$\item $y''-y'-6y=18t$\item $y''+2y'+5y=10\sin t$\end{mbrow}
+\end{problem}
+\begin{problem}
+Find $\omega_0$ and $\zeta$, and say whether the body swings. If so, how long is a swing? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $m=2$, $c=12$, $k=18$\item $m=2$, $c=4$, $k=34$\item $m=0.5$, $c=5$, $k=8$ (kg, N\,s/m, N/m)\end{mbrow}
+\end{problem}
+\begin{problem}
+An undamped body rests until a force $F\cos\omega t$ sets in. It then swings quickly, once every 0.2~s, and its amplitude swells and fades every 4~s. The force is faster than the body's own rhythm. Find both frequencies in Hz.
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If $y_1$ and $y_2$ solve $y''+y^2=0$, so does $y_1+y_2$.\item For $m,c,k>0$ every solution of $my''+cy'+ky=0$ goes to 0.\item If you double $c$, the motion always dies out sooner.\item The Wronskian of two solutions of $y''+ty'+y=0$ can be 0 at $t=1$ and 3 at $t=2$.\item Every solution of $y''+y=\sin2t$ is bounded.\item If you double the force, the peak of $M$ stays where it is.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+After a gust a tall building sways 0.20 times a second, and in one minute the amplitude falls from 40 to 10~mm. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\zeta$.\item When is the amplitude below 1~mm?\item Wind pushes the building in its own rhythm, with a force that would hold it 3~mm to the side if it were steady. How far does it sway in the end?\end{mbrow}
+\end{problem}
+\begin{problem}
+The pan of a kitchen scale has the mass 0.25~kg and rests on a spring with $k=1{,}000$~N/m. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which $c$ makes the empty pan critically damped?\item With this $c$, you put 1.0~kg of flour on the pan at $t=0$. Find $\zeta$.\item By how many percent does the pointer first go past its final value, and when is it farthest?\end{mbrow}
+\end{problem}
+\begin{problem}
+A capacitor of 10~$\mu$F discharges through a coil of 36~mH and a resistor $R$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item From which $R$ on does the charge no longer swing?\item Let $R=24$~$\Omega$. Find $\zeta$ and the frequency in Hz. When has the envelope fallen to 1\%?\item Now a voltage $V_0\cos\omega t$ drives this circuit at $\omega=\omega_0$. How large is the charge, compared with that for a steady $V_0$?\end{mbrow}
+\end{problem}
+\begin{problem}
+A rod of the length $l$ stands on its lower end and tips over. For small angles $\theta''=\frac{3g}{2l}\,\theta$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Solve this for a start at rest with the angle $\theta_0$.\item How long does it take from $1\dg$ to $10\dg$ for a broomstick of 1.2~m and for a pencil of 18~cm?\item How much time do you win if you start ten times as straight? Which of the two can you balance on a finger?\end{mbrow}
+\end{problem}
+\begin{problem}
+One solution of $(1+t^2)y''-2ty'+2y=0$ is $y_1=t$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Put $y=tu$ for $t>0$ and find a second one.\item Check that both solve it for all $t$, and calculate $W$ in two ways.\item $W(0)$ isn't 0, though $y_1(0)=0$. Solve it with $y(0)=1$, $y'(0)=3$.\end{mbrow}
+\end{problem}
+\begin{problem}
+The sag $y(x)$ of a board under an even load of $w$ newtons per meter satisfies $EI\,y''''=w$, where the stiffness $EI$ depends on the wood and the cross section. A shelf of the length $l$ lies on supports at both ends, so $y=y''=0$ at $x=0$ and $x=l$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $y=\frac w{24EI}\,(x^4-2lx^3+l^3x)$.\item How far does the middle sag for $l=80$~cm, $w=300$~N/m of books and $EI=1{,}670$~N\,m$^2$?\item And for $l=1.2$~m? Which power of $l$ is at work?\end{mbrow}
+\end{problem}
+\begin{problem}
+A wire of the radius $a$ produces the heat $h$ per second and unit of volume. In the steady state its temperature at the distance $r$ from the axis satisfies $T''+\frac1rT'=-\frac h\kappa$ with the conductivity $\kappa$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find a basis of the solutions for $h=0$ and its Wronskian.\item Find one solution with variation of parameters.\item Which solution stays finite at $r=0$ and has the value $T_a$ at $r=a$?\item A copper wire ($\kappa=400$~W/(K\,m)) produces 4.8~W per meter of its length. How much warmer is the axis than the surface?\end{mbrow}
+\end{problem}
+\begin{problem}
+A radio has a coil of 200~$\mu$H. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which capacitors tune it to 540~kHz and to 1{,}600~kHz?\item At 1{,}000~kHz, it should receive a station with a bandwidth of 10~kHz. Find $\zeta$, $Q$ and $R$.\item Another station sends at 1{,}010~kHz with the same strength. How strong is it in the circuit, compared with the first?\end{mbrow}
+\end{problem}
+\begin{problem}
+A ship at rest in the water rolls with the period 5.5~s and $\zeta=\frac1{16}$. Waves arrive from the side every 5.0~s. If they were very slow, the ship would lean with their slope, up to $4.0\dg$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How far does it roll in the steady state?\item At first the free motion joins in. How long is one swell?\item The captain changes course, and now the waves meet the ship every 8.0~s. How far does it roll?\end{mbrow}
+\end{problem}
+\begin{problem}
+A load hangs from the trolley of a crane on a rope of 10~m. Its small displacement $y$ against the trolley satisfies $y''+\omega_0^2y=-a(t)$ with $\omega_0^2=\frac gl$, where $a(t)$ is the acceleration of the trolley. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The trolley accelerates from rest with the constant $a$ for the time $\tau$ and then keeps its speed. Use (\ref{eq:m73echo}) to show that the load then swings with the amplitude $\frac{2a}{\omega_0^2}\left|\sin\frac{\omega_0\tau}2\right|$.\item For which $\tau$ does it hang still afterwards?\item The trolley must reach 2.0~m/s without a swing. Find the shortest $\tau$, the acceleration and the largest angle of the rope.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Two bodies on springs are pulled aside and let go. These are their largest displacements, left and right in turn, in mm:
+\begin{center}\small\begin{tabular}{@{}lccccc@{}}\toprule body A&48&36&27&20.3&15.2\\body B&48&41&34&27&20\\\bottomrule\end{tabular}\end{center}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which of them satisfies $my''+cy'+ky=0$? Find its $\zeta$.\item The other one rubs on a dry floor, with a constant force $f$ against its motion. Show that each half swing then loses $\frac{2f}k$.\item Continue both rows until the bodies rest. What is different?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two students solve $y''+4y=8\cos2t$ with $y(0)=1$, $y'(0)=0$. Emma tries $y=A\cos2t+B\sin2t$, gets $0=8\cos2t$ and says that there is no solution. Noah finds the free motion with the right starting values, $\cos2t$. Then he adds a solution with the force and hands in $\cos2t+2t\sin2t$. He is right, but his method isn't. Explain both mistakes. What would Noah's method give for $y''+4y=6\cos t$?
+\end{problem}
+\begin{problem}
+(Computer.) Plot the share $T=M\sqrt{1+(2\zeta u)^2}$ of a shaking force that reaches the floor for $\zeta=0.05$, 0.2, 0.5 and 1 and $0\le u\le5$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item All curves meet in one point besides $u=0$. Which one, and why?\item Where is damping good, and where is it bad?\item The drum of a washing machine runs at 1{,}200 turns a minute, and its feet give it the natural frequency 4~Hz. Read off the largest $T$ on the way up and the $T$ at full speed for each $\zeta$. Which would you choose?\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Zeros take turns.)\index{Sturm separation theorem} Let $y_1,y_2$ be independent solutions of $y''+p(t)y'+q(t)y=0$ with continuous $p,q$, and let $s<t$ be neighboring zeros of $y_1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $y_2(s)$ and $y_2(t)$ aren't 0, and that $y_1'(s)$ and $y_1'(t)$ have opposite signs.\item Use $W$ to show that $y_2$ has exactly one zero between $s$ and $t$.\item What does this say about $\cos t$ and $\sin t$? And about two overdamped motions?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Design review.) A machine of 200~kg runs at 1{,}500 turns a minute. At this speed at most 10\% of its shaking force may reach the floor, and while it starts, at most 4 times the force. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that for small $\zeta$ the largest $T$ is about $\sqrt{1+\frac1{4\zeta^2}}$. Which $\zeta$ do you need?\item Choose $\zeta=0.15$, and find the largest $k$, and with it $c$.\item How far do the springs sink under the weight?\item Someone bolts a block of concrete of 400~kg to the machine and makes $k$ and $c$ three times as large. What changes, and what doesn't? What is this good for?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Order $n$.) Let $P(r)=(r-r_1)^{m_1}\cdots(r-r_j)^{m_j}$ with different complex $r_i$ and $n=m_1+\dots+m_j$. Write $D$ for the derivative and $P(D)$ for the operator with these coefficients, for example $(D-r)y=y'-ry$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $(D-r)(e^{rt}v)=e^{rt}v'$. Conclude that $(D-r)^my=0$ exactly if $y=e^{rt}v$ with a polynomial $v$ of degree below $m$.\item Let $s\ne r$ and let $f$ be a polynomial of degree $d$. Show that $(D-r)(e^{st}v)=e^{st}f$ for some polynomial $v$ of degree $d$.\item Show by induction on $j$ that every solution of $P(D)y=0$ is a sum $e^{r_1t}v_1+\dots+e^{r_jt}v_j$ with polynomials $v_i$ of degree below $m_i$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(What a push brings.) A body with $my''+m\omega_0^2y=F(t)$ rests until a force acts on it for some time. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $z=y'+i\omega_0y$. Show that $z'-i\omega_0z=\frac{F(t)}m$ and that the energy is $\frac12m|z|^2$.\item Conclude that the energy at the end is $E=\frac1{2m}\left|\int F(t)e^{-i\omega_0t}\,dt\right|^2$.\item Calculate $E$ for a constant force $F_0$ of the duration $\tau$. Which durations are best, which are useless?\item Now $F=F_0\cos\omega_0t$ for $n$ full swings. How does $E$ grow with $n$? Compare with the amplitude in Section~3.6.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The fastest way to rest.) A pointer with $\omega_0=1$ starts at $y=1$ at rest. Let $\tau$ be the time after which $|y|\le\varepsilon$ for good, with $0<\varepsilon<1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $\zeta<1$. Show that $|y|$ has its first peak on the other side at $t=\pi/\sqrt{1-\zeta^2}$, with the height $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, and that this is $\varepsilon$ for $\zeta^*=\dfrac{|\ln\varepsilon|}{\sqrt{\pi^2+(\ln\varepsilon)^2}}$.\item Find $\zeta^*$ for 5\% and for 2\%.\item For 5\% a computer finds $\tau\approx2.86$ at $\zeta^*$ and $4.74$ at $\zeta=1$. Show that $\tau>\pi$ for every $\zeta<\zeta^*$. Why is no larger $\zeta$ better? (You may use that $y$ falls to $\varepsilon$ later if $\zeta$ is larger.) Why do many instruments have $\zeta\approx0.7$?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

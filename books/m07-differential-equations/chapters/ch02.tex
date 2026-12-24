@@ -1,0 +1,297 @@
+\chapter{Numerical Solutions}
+
+\begin{opening}
+How do you predict the future of an equation that nobody can solve?
+\end{opening}
+
+\bigpicture
+
+Let the fleet of Chapter~1 fish more in some months than in others:
+\[y'=0.8\,y\Bigl(1-\frac y{10}\Bigr)-1.8\,(1+\sin2\pi t),\qquad y(0)=10.\]
+No method of Chapter~1 gives a formula for this. But the equation tells you the slope at the point where you stand. Go a short way in that direction, look at the slope again, and go on. A computer does this a thousand times in a moment, and the picture below is the answer.
+
+The rest is judgment. If you look at the slope once per step, half the step size gives half the error. If you look four times and take a good average, half the step gives a sixteenth. Then 80 steps give five digits for ten years. For some equations the computed values explode unless the steps are tiny, even where the solution is almost a straight line. And since the computer prints a number in any case, you need tests that a wrong number would fail.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=13.6cm,height=4.6cm,xmin=0,xmax=5.3,ymin=6,ymax=10.6,xtick={1,...,5},ytick={7,8,9,10},xlabel={$t$},ylabel={$y$}]
+\addplot[main,line width=1.3pt,smooth]coordinates{(0.000,10.000)(0.125,9.705)(0.250,9.323)(0.375,8.974)(0.500,8.766)(0.625,8.735)(0.750,8.821)(0.875,8.899)(1.000,8.856)(1.125,8.655)(1.250,8.355)(1.375,8.074)(1.500,7.926)(1.625,7.949)(1.750,8.086)(1.875,8.214)(2.000,8.219)(2.125,8.060)(2.250,7.797)(2.375,7.548)(2.500,7.428)(2.625,7.477)(2.750,7.640)(2.875,7.793)(3.000,7.822)(3.125,7.687)(3.250,7.443)(3.375,7.212)(3.500,7.107)(3.625,7.171)(3.750,7.347)(3.875,7.515)(4.000,7.559)(4.125,7.437)(4.250,7.206)(4.375,6.984)(4.500,6.888)(4.625,6.961)(4.750,7.146)(4.875,7.324)(5.000,7.377)};
+\addplot[black,semithick,mark=*,mark size=1.1pt]coordinates{(0.00,10.000)(0.25,9.550)(0.50,8.736)(0.75,8.507)(1.00,8.761)(1.25,8.528)(1.50,7.879)(1.75,7.763)(2.00,8.111)(2.25,7.967)(2.50,7.391)(2.75,7.327)(3.00,7.718)(3.25,7.621)(3.50,7.083)(3.75,7.046)(4.00,7.463)(4.25,7.391)(4.50,6.877)(4.75,6.857)(5.00,7.288)};
+\addplot[only marks,mark=o,mark size=2pt,mbblue,thick]coordinates{(0.25,9.322)(0.50,8.765)(0.75,8.820)(1.00,8.856)(1.25,8.354)(1.50,7.925)(1.75,8.085)(2.00,8.219)(2.25,7.796)(2.50,7.427)(2.75,7.639)(3.00,7.822)(3.25,7.443)(3.50,7.106)(3.75,7.347)(4.00,7.559)(4.25,7.205)(4.50,6.887)(4.75,7.146)(5.00,7.377)};
+\node[anchor=west,font=\small](a)at(axis cs:0.85,9.75){one look per step (Euler)};\draw[black!60,line width=0.4pt](a.west)--(axis cs:0.3,9.42);
+\node[anchor=west,font=\small,mbblue](b)at(axis cs:2.55,9.0){four looks per step (Runge-Kutta)};\draw[mbblue!70,line width=0.4pt](b.west)--(axis cs:2.05,8.32);
+\end{axis}
+\end{tikzpicture}
+\caption{The stock (in thousand tons) over five years. Both methods use steps of $\frac14$ year. The rings lie on the true curve, within 0.002.}\label{fig:m72season}
+\end{figure}
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5\baselineskip}}
+\mbneed{10\baselineskip}
+\section{Euler's method}
+
+\keyidea{Keep the slope at the start of the step for the whole step. This needs no formula for the solution, and it works for a list of unknowns as well.}
+
+\begin{method}{Euler's method}\label{me:m72euler}\index{Euler's method}
+For $y'=f(t,y)$, $y(t_0)=y_0$ choose a \term{step size} $h>0$ and repeat
+\[y_{n+1}=y_n+h\,f(t_n,y_n),\qquad t_{n+1}=t_n+h.\]
+\end{method}
+
+Keep $y_n$ and $y(t_n)$ apart: the first is what the computer has, the second is what you want. Take $y'=y-t$ with $y(0)=\frac12$, where we know $y=t+1-\frac12e^t$ (Chapter~1), and $h=\frac12$. The first slope is $\frac12$, so $y_1=0.5+0.5\cdot0.5=0.75$. At $(0.5,\,0.75)$ the slope is 0.25, so $y_2=0.875$. The true value is $y(1)=0.6409$. In Figure~\ref{fig:m72two}, left, you see why the error grows. After one step you stand on a \emph{neighboring} solution, whose slope you now follow, and here the neighbors run apart.
+
+\textbf{Several unknowns.}\index{system of differential equations!numerical solution} Collect all unknowns in one vector $\vc y$, the \emph{state}, with $\vc y'=\vc f(t,\vc y)$. The method stays the same, letter by letter. An equation of higher order becomes such a system if you give the derivatives names of their own. A ball that flies with a drag of the size $k|\vc v|^2$ has the state $(x,y,u,w)$ with $u=x'$ and $w=y'$:
+\[x'=u,\qquad y'=w,\qquad u'=-k\sqrt{u^2+w^2}\;u,\qquad w'=-g-k\sqrt{u^2+w^2}\;w.\]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,width=6.6cm,height=5.2cm,xmin=0,xmax=2.2,ymin=-1.1,ymax=1.4,xtick={0.5,1,1.5,2},ytick={-1,1},xlabel={$t$},xticklabel style={fill=white,inner sep=1pt}]
+\addplot[mbmid,line width=0.7pt,domain=0:2.0]{x+1-0.4549*exp(x)};\addplot[mbmid,line width=0.7pt,domain=0:2.0]{x+1-0.4139*exp(x)};\addplot[mbmid,line width=0.7pt,domain=0:2.0]{x+1-0.3765*exp(x)};
+\addplot[main,line width=1.3pt,domain=0:2]{x+1-0.5*exp(x)};
+\addplot[black,semithick,mark=*,mark size=1.6pt]coordinates{(0,0.5)(0.5,0.75)(1,0.875)(1.5,0.8125)(2,0.46875)};
+\node[font=\small,anchor=north,mbblue]at(axis cs:0.75,0.46){exact};\node[font=\small,anchor=west,align=left](a)at(axis cs:2.02,0.75){Euler,\\$h=\frac12$};\draw[black!60,line width=0.4pt](a.west)--(axis cs:1.85,0.58);
+\end{axis}
+\end{tikzpicture}\hspace{4mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[width=8.0cm,height=5.2cm,xmode=log,ymode=log,axis lines=left,axis line style={-latex},grid=major,grid style={mbgrid},xmin=8e-5,xmax=1.6,ymin=2e-16,ymax=30,every axis y label/.style={at={(0,1.02)},anchor=south west},ylabel={error at $t=2$},every axis x label/.style={at={(1.02,0)},anchor=west},xlabel={$h$},ticklabel style={font=\scriptsize},ytick={1e-15,1e-12,1e-9,1e-6,1e-3,1},xtick={1e-4,1e-3,1e-2,1e-1,1}]
+\addplot[black,semithick,mark=*,mark size=1.2pt]coordinates{(1,1.695)(0.5,1.163)(0.25,0.7143)(0.125,0.4029)(0.0625,0.2152)(0.03125,0.1114)(0.015625,0.05669)(0.0078125,0.0286)(0.001953,0.007199)(0.000488,0.001803)(0.000122,0.000451)};
+\addplot[black,semithick,densely dashed,mark=*,mark size=1.2pt,mark options={solid}]coordinates{(1,0.5695)(0.5,0.2081)(0.25,0.0634)(0.125,0.01749)(0.0625,0.004588)(0.03125,0.001175)(0.015625,0.0002971)(0.0078125,7.473e-05)(0.001953,4.691e-06)(0.000488,2.935e-07)(0.000122,1.835e-08)};
+\addplot[main,line width=1.1pt,mark=*,mark size=1.2pt]coordinates{(1,0.02699)(0.5,0.002543)(0.25,0.0001954)(0.125,1.355e-05)(0.0625,8.919e-07)(0.03125,5.721e-08)(0.015625,3.623e-09)(0.0078125,2.279e-10)(0.001953,8.91e-13)(0.000488,5.773e-15)(0.000122,2.442e-15)};
+\node[font=\small,anchor=south]at(axis cs:1.6e-3,0.09){Euler, slope 1};
+\node[font=\small,anchor=west]at(axis cs:1.6e-4,2e-10){midpoint,};\node[font=\small,anchor=west]at(axis cs:1.6e-4,3e-12){slope 2};\node[font=\small,anchor=west,text=mbblue]at(axis cs:2.6e-2,3e-11){RK4, slope 4};
+\end{axis}
+\end{tikzpicture}
+\caption{$y'=y-t$, $y(0)=\frac12$. Left: each Euler step follows a neighboring solution (light). Right: errors (Section~2.3). On logarithmic axes $C\,h^p$ is a line with the slope $p$.}\label{fig:m72two}
+\end{figure}
+
+\quickq{Do two Euler steps with $h=0.1$ for $y'=y^2-t$, $y(0)=1$. Write $\theta''=-20\sin\theta$ as a system.}
+
+\section{How large is the error?}
+
+\keyidea{Each Euler step adds an error of the size $h^2$, and old errors may grow. At a fixed time the error is about proportional to $h$, and halving $h$ shows how large it is.}
+
+For $y'=y$, $y(0)=1$ Euler with $n$ steps gives $\bigl(1+\frac1n\bigr)^n$ at $t=1$, in place of $e=2.71828$. The errors are 0.1245 for $n=10$, 0.0135 for $n=100$ and 0.00136 for $n=1{,}000$. One more digit costs ten times the work, and this holds in general.
+
+\begin{theorem}{Error of Euler's method}\label{thm:m72err}\index{Euler's method!error bound}\index{local error}\index{global error}
+Let $y$ solve $y'=f(t,y)$ on $[t_0,T]$ with $|y''|\le M$, and let $\left|\frac{\partial f}{\partial y}\right|\le L$ for these $t$ and all $y$, with $L>0$. Then for all $t_n\le T$
+\[|y_n-y(t_n)|\le\frac{hM}{2L}\left(e^{L(t_n-t_0)}-1\right).\]
+\end{theorem}
+\begin{proof}
+Let $e_n=|y_n-y(t_n)|$. By Taylor's theorem $y(t_{n+1})=y(t_n)+h\,f(t_n,y(t_n))+\frac{h^2}2y''(c)$. The last term is the \emph{local} error, that of one step from the true curve. By the mean value theorem $f(t_n,y_n)$ and $f(t_n,y(t_n))$ differ by at most $L\,e_n$. Subtract from Euler's step:
+\[e_{n+1}\le(1+hL)\,e_n+\frac{h^2M}2.\]
+The old error grows at most by the factor $1+hL\le e^{hL}$, and a new one is added. From $e_0=0$ we get the geometric sum
+\[e_n\le\frac{h^2M}2\cdot\frac{(1+hL)^n-1}{hL}\le\frac{hM}{2L}\left(e^{nhL}-1\right).\qedhere\]
+\end{proof}
+
+So $\frac{T-t_0}h$ local errors of the size $h^2$ make a \emph{global} error of the size $h$. The bound is often too large, but the factor $e^{LT}$ is real if neighbors run apart.
+
+\begin{definition}{Order of a method}\label{def:m72order}\index{order!of a numerical method}
+A method has the \textbf{order} $p$ if, for smooth $f$ and a fixed end $T$, its global error is at most $C\,h^p$ for all small $h$, and this fails for a larger exponent. $C$ depends on the equation and on $T$, not on $h$.
+\end{definition}
+
+\begin{method}{Error by halving}\label{me:m72half}\index{step size!halving}
+Calculate the same value with $h$, $\frac h2$ and $\frac h4$. Call the results $A_1,A_2,A_3$.
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+\item $\dfrac{A_1-A_2}{A_2-A_3}$ should be near $2^p$. If it isn't, $h$ is too large (or so small that only rounding is left), $f$ has a jump, or the program has a mistake.
+\item If it is, the true value is about $A_3+\dfrac{A_3-A_2}{2^p-1}$. The last term is the error of $A_3$.
+\end{enumerate}
+\end{method}
+
+For $A\approx\text{true}+C\,h^p$ the two differences are $C\,h^p\,(1-2^{-p})$ and the same divided by $2^p$.
+
+\quickq{A program gives 2.1384 with $h$, 2.1096 with $\frac h2$ and 2.1024 with $\frac h4$. Find the order and a better value.}
+
+\section{More looks per step}
+
+\keyidea{Test the slope inside the step first. Two looks give order 2, a good average of four gives order 4. A good program compares two results in each step and chooses $h$ itself.}
+
+The exact step is $y(t+h)=y(t)+h\cdot(\text{average slope on the step})$. Euler takes the slope at the left end. The one in the middle is a better guess, and half an Euler step leads there.
+
+\begin{method}{Midpoint method and Runge-Kutta method (RK4)}\label{me:m72rk}\index{midpoint method}\index{Runge-Kutta method}\index{RK4|see{Runge-Kutta method}}
+With $t=t_n$ and $y=y_n$ calculate the slopes
+\begin{align*}
+k_1&=f(t,\ y)&k_2&=f\bigl(t+\tfrac h2,\ y+\tfrac h2k_1\bigr)\\
+k_3&=f\bigl(t+\tfrac h2,\ y+\tfrac h2k_2\bigr)&k_4&=f(t+h,\ y+hk_3)
+\end{align*}
+\textbf{Midpoint}, order 2: $\ y_{n+1}=y+hk_2$.\quad\textbf{RK4}, order 4: $\ y_{n+1}=y+\frac h6\,(k_1+2k_2+2k_3+k_4)$.
+\end{method}
+
+If $f$ depends on $t$ alone, RK4 is Simpson's rule (Volume~M4, Chapter~2). Problem~21 proves the order 2. The order 4 isn't proved here (Volume~M38, Chapter~1).
+
+\begin{example}{Four looks, three methods}\label{ex:m72cost}
+Find $y(1)=0.6409$ for $y'=y-t$, $y(0)=\frac12$ with four slopes in all. \emph{RK4, one step:} $k_1=0.5$, $\ k_2=0.75-0.5=0.25$, $\ k_3=0.625-0.5=0.125$, $\ k_4=0.625-1=-0.375$. The average slope is $\frac{0.5+0.5+0.25-0.375}6=0.1458$, so $y_1=0.6458$ with the error 0.005. \emph{Midpoint, two steps} give 0.6797, with the error 0.039. \emph{Euler, four steps} give 0.7793, with the error 0.138.
+\end{example}
+
+For the season of the fleet, RK4 with 80, 160 and 320 steps gives $y(10)=6.9872911$, $6.9873094$ and $6.9873106$. The changes have the ratio 14.9, near 16, so the last error is about $10^{-7}$.
+
+\textbf{Who chooses $h$?}\index{adaptive step size}\index{tolerance} A solution may be calm for a long time and then change quickly, so a fixed step wastes work. \cmd{ode45} calculates each step with two formulas, of the orders 4 and 5, which share their slopes. Their difference $E$ is an estimate of the local error. The step is accepted if
+\[E\le\text{tol}=\max(\text{\cmd{RelTol}}\cdot|y|,\ \text{\cmd{AbsTol}}).\]
+Otherwise it is repeated with a smaller $h$. In both cases the next step is about $0.9\,h\,\bigl(\frac{\text{tol}}E\bigr)^{1/5}$, because the local error behaves like $h^5$. The default values are $10^{-3}$ and $10^{-6}$. For more than a first look set your own. They limit the error of \emph{one step}, not the one at the end.
+
+\quickq{A step with $h=0.2$ has $E=3.2\cdot10^{-5}$, and the tolerance is $10^{-6}$. What does \cmd{ode45} do?}
+
+\section{Stiff equations}
+
+\keyidea{A very fast decay forces the methods so far to take tiny steps, even long after it has died out. A method that uses the slope at the end of the step doesn't have this limit.}
+
+\begin{minipage}[c]{90mm}\setlength{\parskip}{0.6em}
+A small sensor follows its surroundings within milliseconds: $y'=-1000\,(y-\cos t)$ with $y(0)=0$. After 0.01~s it is practically $\cos t$, and steps of 0.1 look reasonable. But Euler explodes already for $h=0.0021$. Each step jumps across the curve and lands farther away on the other side.
+
+The \term{test equation} $y'=-ky$ with $k>0$ shows why. Its solutions decay. An Euler step multiplies $y$ by $1-hk$, and this is smaller than 1 in size only if $hk<2$. The remedy is the slope at the \emph{end} of the step.
+\end{minipage}\hfill\begin{minipage}[c]{62mm}\centering\captionsetup{width=60mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,width=6.6cm,height=5.0cm,xmin=0,xmax=0.0245,ymin=-1.9,ymax=4.3,xtick={0.01,0.02},xticklabels={0.01,0.02},scaled x ticks=false,ytick={1,3},xlabel={$t$}]
+\addplot[main,line width=1.3pt,domain=0:0.0235,samples=120]{1-exp(-1000*x)};
+\addplot[black,semithick,mark=*,mark size=1.2pt]coordinates{(0,0)(0.0021,2.1)(0.0042,-0.21)(0.0063,2.331)(0.0084,-0.464)(0.0105,2.61)(0.0126,-0.772)(0.0147,2.949)(0.0168,-1.144)(0.0189,3.358)(0.021,-1.594)(0.0231,3.853)};
+\addplot[black!65,semithick,densely dashed,mark=*,mark size=1pt,mark options={solid}]coordinates{(0,0)(0.0015,1.5)(0.003,0.75)(0.0045,1.125)(0.006,0.937)(0.0075,1.031)(0.009,0.984)(0.0105,1.008)(0.012,0.996)};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The solution (thick) and Euler with $h=0.0021$ (solid) and $h=0.0015$ (dashed)}\label{fig:m72stiff}
+\end{minipage}
+
+\begin{theorem}{Limits for the step size}\label{thm:m72stab}\index{Euler's method!backward}\index{stability!of a numerical method}\index{implicit method}
+The \textbf{backward Euler method} is $\ y_{n+1}=y_n+h\,f(t_{n+1},y_{n+1})$. For $y'=-ky$ with $k>0$ the numbers $y_n$ go to 0
+\begin{parts}
+\item with Euler's method exactly for $h<\frac2k$,
+\item with the backward Euler method for every $h>0$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) $y_n=(1-hk)^ny_0$, and $|1-hk|<1$ means $0<hk<2$. (b) $y_{n+1}=y_n-hk\,y_{n+1}$ gives $y_{n+1}=\frac{y_n}{1+hk}$, and $\frac1{1+hk}<1$ always.
+\end{proof}
+
+RK4 multiplies by $1-hk+\frac{(hk)^2}2-\frac{(hk)^3}6+\frac{(hk)^4}{24}$, and its limit is $h<\frac{2.785}k$, hardly better. Backward Euler is \emph{implicit}: the unknown $y_{n+1}$ stands on both sides, and each step means solving an equation, if needed by Newton's method. Here it is linear:
+\[y_{n+1}=\frac{y_n+1000\,h\cos t_{n+1}}{1+1000\,h}.\]
+Ten steps of 0.1 give $y(1)=0.54111$ (exact: $0.54114$). Euler would need more than 500 steps.
+
+An equation is \term[stiff equation]{stiff} if such a limit, and not the accuracy, dictates the step size. With several unknowns the fastest decay sets the limit for all of them. This is common in chemistry, in circuits and for the flow of heat. For stiff equations use \cmd{ode15s}, which has the same form as \cmd{ode45}. It is implicit and has a higher order than backward Euler. (Volumes~M13, Chapter~4, and M38, Chapter~2, have the theory.)
+
+\quickq{A drug leaves the blood with the rate 12 per hour and the fat with 0.02 per hour. You want to simulate a week. Which steps does Euler allow?}
+
+\section{Trusting an answer}
+
+\keyidea{A program answers even if it is wrong. Believe the answer after it has passed tests that a wrong one would fail.}
+
+\textbf{What must stay constant?}\index{conserved quantity!as a test} A frictionless spring, $x'=v$, $v'=-x$, keeps $x^2+v^2$, twice its energy, forever: $(x^2+v^2)'=2xv-2vx=0$. One Euler step gives
+\[x_{n+1}^2+v_{n+1}^2=(x+hv)^2+(v-hx)^2=(1+h^2)(x^2+v^2).\]
+So the energy grows in every step, for every $h$. With $h=0.1$ it has become 517 times as large after ten swings. RK4 with the same $h$ loses 0.0009\%.
+
+\textbf{How much does the start matter?}\index{sensitivity to the start} For $y'=y-t$ the starts 1 and 1.001 are $0.001\,e^t$ apart, which is 22 at $t=10$. If you know the start only to 0.001, no method can predict $y(10)$. Smaller steps improve the solution of the \emph{equation}, not your knowledge of the start.
+
+\begin{mistake}
+``The computer gave a value, so there is a solution.'' For $y'=y^2$, $y(0)=1$ the solution ends at $t=1$ (Chapter~1). Euler with $h=0.1$ gives 6.13 at $t=1$ and 19.66 at $t=1.2$, without a warning. With $h=0.05$ it gives 9.55 at $t=1$, and with $h=0.025$ it gives 15.4. Values that keep growing as you halve $h$ are the sign.
+\end{mistake}
+
+\quickq{A simulated planet comes a little farther from its star on every turn. What do you suspect, and what do you try?}
+
+\lab{A ball in the air}{\cmd{find} with \cmd{'last'}, \cmd{ode15s}}
+
+The function \cmd{odefix} below does $n$ equal steps of a method. The script tests its orders on $y'=y-t$. Then it throws a ball with 40~m/s at an angle of $35\dg$, without drag and with $k=0.005$ per meter (Section~2.1). Without drag you know the range: $\frac{40^2\sin70\dg}{9.8}=153.42$~m.
+
+\labcode{labs/ch02_ball.m}
+\mbneed{6\baselineskip}
+\labout{labs/out/ch02_ball.txt}
+
+\begin{keepbox}{A solver with fixed steps, and a checklist}
+\labcode[belowskip=1mm]{labs/odefix.m}
+Before you report a computed solution: (1)~run a case that you can solve; (2)~halve $h$, or divide the tolerances by 100, and keep the digits that stay; (3)~test what must be constant, positive or bounded; (4)~change start and constants by as much as they are uncertain; (5)~report method, tolerance and the error you estimate.
+\end{keepbox}
+
+\textbf{Now you.} (a)~Which angle gives the longest throw with drag? (b)~The drag constant is known to 10\% and the speed to 1~m/s. How many digits of 101.802 would you report? (c)~From which start does the stock of the opening example survive 100 years? (With the steady catch 1.8 it was 3.42.) (d)~Solve $y'=-1000\,(y-\cos t)$ on $[0,10]$ from $y(0)=1$ with \cmd{ode45} and with \cmd{ode15s}. Compare \cmd{numel(t)}.
+
+\projectstep{\cmd{ode45} can already run an outbreak with a list of unknowns (Problem~12), and a smaller tolerance tells you which digits of the peak are real.}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{30mm}L{121.5mm}@{}}\toprule
+Euler & $y_{n+1}=y_n+hf(t_n,y_n)$; $\ $ global error $\le\frac{hM}{2L}\bigl(e^{L(t_n-t_0)}-1\bigr)$, order 1\\
+RK4 & $y_{n+1}=y_n+\frac h6(k_1+2k_2+2k_3+k_4)$, order 4\\
+Order $p$ & halving $h$ divides the error by $2^p$; $\ $ error of $A_3$ about $\frac{A_3-A_2}{2^p-1}$\\
+Tolerance & bounds the error of one step, $\max(\text{\cmd{RelTol}}\cdot|y|,\,\text{\cmd{AbsTol}})$\\
+Stiff & $y'=-ky$: Euler needs $h<\frac2k$, backward Euler no limit; use \cmd{ode15s}\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\setlength{\parskip}{0.4em plus 0.2em}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Let $y'=t-2y$, $y(0)=1$. Find $y(0.4)$ with two Euler steps and with one midpoint step. Compare with the exact solution (Chapter~1).
+\end{problem}
+\begin{problem}
+Do one RK4 step with $h=1$ for $y'=-\frac12y$, $y(0)=8$. Show that for $y'=-ky$ the factor of a step is the Taylor polynomial of $e^{-hk}$ of degree 4.
+\end{problem}
+\begin{problem}
+Three methods have these errors for $h=0.2$, 0.1 and 0.05. Find the orders. Which error do you expect for $h=0.01$?
+\begin{rowparts}\item 0.0412, 0.0105, 0.00264\item 0.31, 0.162, 0.083\item 0.0024, 0.00031, 0.000039\end{rowparts}
+\end{problem}
+\begin{problem}
+A pendulum with friction follows $\theta''=-20\sin\theta-0.5\,\theta'$. Write it as a system. Do two Euler steps with $h=0.05$ from $\theta=1$ at rest.
+\end{problem}
+\begin{problem}
+For $y'=-50\,(y-\sin t)$ find the largest possible step size of Euler's method and of RK4. Write the backward Euler step in the form $y_{n+1}=\dots$
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item If $y''>0$, one Euler step from the true curve lands below it.\item With \cmd{RelTol} $=10^{-6}$ the first six digits at the end are right.\item If a method has order 2, a third of the step size gives about a ninth of the error.\item Backward Euler is stable for every $h$, so it is accurate for every $h$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Write one Euler step for the system $x'=x-xy$, $y'=xy-2y$ from $(3,1)$ with $h=0.1$. At which points does the numerical solution not move at all?
+\end{problem}
+\mbneed{7\baselineskip}
+\problemgroup{Use them}
+\begin{problem}
+1{,}000 dollars grow at the rate 5\% per year, $y'=0.05y$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that Euler's method with $h=1$ and with $h=\frac1{12}$ year is what a bank does that pays interest once a year or every month.\item Compare both with the exact value after 10 years. What does Theorem~\ref{thm:m72err} say?\end{mbrow}
+\end{problem}
+\begin{problem}
+For a certain problem Euler has the error 0.01 with 1{,}000 steps, and RK4 has it with 10 steps. One slope costs a millisecond. How long does each method take for an error of $10^{-6}$?
+\end{problem}
+\begin{problem}
+Let $y'=\cos y$, $y(0)=0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find numbers $L$ and $M$ for Theorem~\ref{thm:m72err}.\item How small must $h$ be so that the error at $t=1$ is surely below 0.001?\item (Computer.) The exact solution is $y=2\arctan(e^t)-\frac\pi2$. Compare the bound for $h=0.01$ with the true error.\end{mbrow}
+\end{problem}
+\begin{problem}
+Build a simple step control: calculate one Euler and one midpoint step, and let $E$ be the size of their difference. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $E=h\,|k_2-k_1|$.\item For which power of $h$ is this a multiple, if $h$ is small? Conclude that the next step should be $0.9\,h\,\bigl(\frac{\text{tol}}E\bigr)^{1/2}$.\item Take $y'=y-t$ at $t=0$, $y=0.5$ with $h=0.4$ and the tolerance 0.01. Is the step accepted? What is the next $h$?\end{mbrow}
+\end{problem}
+\begin{problem}
+In an outbreak $S$ people can still fall ill, $I$ are ill and $R$ are immune: $S'=-\beta\frac{SI}N$, $\ I'=\beta\frac{SI}N-\gamma I$, $\ R'=\gamma I$ with $N=S+I+R$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $N$ is constant, and that Euler's method keeps it exactly, for every $h$.\item Do two steps with $h=1$~day for $N=763$, $\beta=1.6$, $\gamma=0.4$ from $S=762$, $I=1$, $R=0$.\item Can $S$ become negative in a step? What does that say about $h$?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A satellite follows $\vc r''=-\frac{\vc r}{|\vc r|^3}$. The start $\vc r=(1,0)$, $\vc r'=(0,1)$ gives a circle with the period $2\pi$. Run ten turns with Euler and ten with RK4, each in 1{,}000 steps altogether. Find the distance from the center and the energy $\frac12|\vc r'|^2-\frac1{|\vc r|}$ at the end. What should they be?
+\end{problem}
+\begin{problem}
+(Computer.) On October 14, 2012 Felix Baumgartner jumped from a height of 38{,}969~m and reached 377~m/s, more than the speed of sound. The air is thinner up there, so take $z'=-v$, $v'=9.8-0.0033\,e^{-z/7000}v^2$ for the height $z$ in meters. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the largest speed, and when and where it is reached.\item Estimate the numerical error by changing the tolerance. Is it the reason for the difference to 377?\end{mbrow}
+\end{problem}
+\begin{problem}
+A thermometer has $k=0.5$ per second, and over the day the air changes as $T(t)=20+5\sin\frac{2\pi t}{86{,}400}$ ($t$ in seconds): $y'=-0.5\,(y-T(t))$, $\,y(0)=30$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How many steps does Euler need for a day at least?\item Do two backward Euler steps with $h=900$~s. The true values are 20.3263 and 20.6519.\end{mbrow}
+\end{problem}
+\begin{problem}
+One RK4 step for $y'=e^{-t^2}$, $y(0)=0$ with $h=1$ is an old rule for an integral. Which one? Calculate it, and also with two steps. The true value is 0.746824. By which factor does the error shrink, and why isn't it 16?
+\end{problem}
+\begin{problem}
+(Computer.) Take the chapter's fleet with its season, $y(0)=10$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $y(1.5)$ with Euler and $h=\frac1{40}$, $\frac1{80}$, $\frac1{160}$. Find the order and estimate the error.\item Find $y(10)$ with Euler and $h=\frac18$, $\frac1{16}$, $\frac1{32}$. Someone concludes from the ratio that Euler has the order 2. What do you answer?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+A pump gives a drug at the rate 5 until $t=1.3$ and then stops: $y'=5-y$ for $t<1.3$ and $y'=-y$ afterward. A student solves this with RK4 and $h=0.1$, 0.05, 0.025 up to $t=3$ and finds that halving doesn't divide the error by 16. Yet 1.3 is always the end of a step. Which slope is wrong, and in which step? How do you get order 4 back?
+\end{problem}
+\begin{problem}
+A student solves $y'=y-t$, $y(0)=1$ up to $t=40$ with \cmd{ode45} and a tolerance of $10^{-10}$. The exact solution is the line $y=t+1$. Near the end the computed curve leaves the line and shoots away. Explain this. Would a smaller tolerance help? (A computer keeps about 16 digits, and $e^{40}\approx2.4\cdot10^{17}$.)
+\end{problem}
+\begin{problem}
+Your computer needs 30~seconds for a simulation with \cmd{ode45} that looks very smooth, and 0.1~seconds with \cmd{ode15s}. A friend says that \cmd{ode15s} is the better program and should always be used. Explain what happened, and what \cmd{ode15s} pays in every step.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Two bad results make a good one.)\index{Richardson extrapolation} From $(t,y)$ do one Euler step of the size $h$, with the result $A$, and two of the size $\frac h2$, with the result $B$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Why does $2B-A$ cancel the leading error? Show that it is exactly the midpoint method.\item Let $f$ have continuous second partial derivatives. Show with Taylor's theorem that the local error of $2B-A$ is at most $C\,h^3$ for small $h$.\item Let $\bigl|\frac{\partial f}{\partial y}\bigr|\le L$ everywhere. Conclude as in Theorem~\ref{thm:m72err} that the global error is at most $C'h^2$.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The mean of both ends.) The trapezoidal method is $y_{n+1}=y_n+\frac h2\bigl(f(t_n,y_n)+f(t_{n+1},y_{n+1})\bigr)$.\index{trapezoidal method} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its factor for $y'=-ky$. Show that it is stable for every $h>0$, and that it agrees with $e^{-hk}$ up to the power $h^2$.\item What happens for very large $hk$? Compare with backward Euler for $hk=100$ and explain which you prefer for the first steps of a stiff problem.\item Show that for $x'=v$, $v'=-x$ it keeps $x^2+v^2$ exactly.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(One letter that saves the energy.) For $x'=v$, $v'=-x$ use the \emph{new} speed for the place: $v_{n+1}=v_n-hx_n$, $\ x_{n+1}=x_n+hv_{n+1}$.\index{Euler's method!with the new speed} \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $Q=x^2+v^2-hxv$ has the same value after each step.\item Conclude for $0<h<2$ that $x^2+v^2$ stays between $\frac{2Q}{2+h}$ and $\frac{2Q}{2-h}$ forever. Compare with Euler's method.\item By how many percent can the energy vary for $h=0.1$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Too small a step.) In $n=\frac Th$ steps each rounding adds an error of up to $\delta$. So let the total error be at most $g(h)=C\,h^p+\frac{T\delta}h$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the best $h$. Show that there $\,g=(p+1)\,C\,h^p$.\item Take $C=T=1$ and $\delta=10^{-16}$. Find the best $h$ and the smallest error for $p=1$, 2 and 4.\item Why does a computer with fewer digits speak for a method of high order? Compare with Figure~\ref{fig:m72two}, right.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Remember the last slope.)\index{Adams-Bashforth method} Euler and RK4 forget everything after each step. Let $f_n=f(t_n,y_n)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Put a line through the points $(t_{n-1},f_{n-1})$ and $(t_n,f_n)$ and integrate it from $t_n$ to $t_{n+1}$. Show that this gives $y_{n+1}=y_n+\frac h2(3f_n-f_{n-1})$.\item Let $y$ have three continuous derivatives. Show that the local error is $\frac5{12}h^3y'''(t_n)$, up to an error that is small compared with $h^3$.\item What does a step cost, compared with the midpoint method? How do you start?\item Do it for $y'=y-t$, $y(0)=0.5$ with $h=0.5$ up to $t=1$. Use a midpoint step to start.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

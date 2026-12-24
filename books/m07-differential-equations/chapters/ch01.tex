@@ -1,0 +1,465 @@
+\chapter{First-Order Equations and Models}
+
+\begin{opening}
+A fleet takes the same catch from a full sea every year. Why can all go well for years, and then the fish are gone at once?
+\end{opening}
+
+\bigpicture
+
+A stock grows slowly when it is small, because there are few parents, and slowly when it is large, because food runs short. In between, the growth has a greatest value. If the fleet takes less than that, the stock settles where growth and catch are equal. If it takes a little more, there is no such place, and the stock must fall to zero. On the way down it passes sizes where the growth almost covers the catch, and there it hardly moves for years.
+
+We know this without a formula for the stock. We only wrote down its \emph{rate of change}, as a rule: $y'=\text{growth}(y)-\text{catch}$. Such a rule is a differential equation, and there are three ways to get the future out of it. You can draw it, since it gives a direction at every point. You can solve it, if it has one of a few special forms. Or you ask only where it goes in the end, and then the zeros of the right side are enough.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,width=7.0cm,height=4.9cm,xmin=0,xmax=11.3,ymin=0,ymax=2.75,xtick={3.42,6.58,10},xticklabels={3.42,6.58,10},ytick={1.8,2.2},xlabel={$y$},ylabel={per year},samples=100]
+\addplot[main,line width=1.2pt,domain=0:10]{0.8*x*(1-x/10)};
+\addplot[other]coordinates{(0,1.8)(10.6,1.8)};\addplot[other,densely dotted,line width=1pt]coordinates{(0,2.2)(10.6,2.2)};
+\addplot[helper]coordinates{(3.419,1.8)(3.419,0)};\addplot[helper]coordinates{(6.581,1.8)(6.581,0)};
+\fill[mbblue](axis cs:6.581,1.8)circle(2.3pt);\draw[mbblue,thick,fill=white](axis cs:3.419,1.8)circle(2.3pt);
+\node[font=\small,mbblue]at(axis cs:5,0.9){growth};\node[anchor=south,font=\small]at(axis cs:8.8,2.18){catch 2.2};\node[anchor=north,font=\small]at(axis cs:9.6,1.79){catch 1.8};
+\end{axis}
+\end{tikzpicture}\hspace{4mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,width=8.0cm,height=4.9cm,xmin=0,xmax=27,ymin=0,ymax=11.4,xtick={5,10,15,20,25},ytick={3.42,6.58,10},xlabel={$t$},ylabel={$y$},samples=120]
+\addplot[helper]coordinates{(0,6.581)(26,6.581)};\addplot[helper]coordinates{(0,3.419)(26,3.419)};
+\addplot[main,line width=1.2pt,domain=0:26]{5+1.58114/tanh(0.126491*x+0.32745)};
+\addplot[black,line width=1.2pt,densely dotted,domain=0:19.99]{5-1.58114*tan(deg(0.126491*x-1.264519))};
+\addplot[mbblue!60,line width=1pt,domain=0:5.89]{5-1.58114/tanh(1.07295-0.126491*x)};
+\node[anchor=south,font=\small]at(axis cs:21,6.7){catch 1.8};\node[anchor=west,font=\small]at(axis cs:19.2,2.1){catch 2.2};
+\end{axis}
+\end{tikzpicture}
+\caption{A stock (in thousand tons) under two catches per year. Left: growth and catch. Right: a full stock over the years. A stock that starts at 3 (light) dies out even with the smaller catch.}\label{fig:m71fish}
+\end{figure}
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{5\baselineskip}}
+\section{A rule for the rate}
+
+\keyidea{Say what comes in and what goes out per unit of time. The difference is $y'$. The rule gives a slope at every point, and a solution is a curve that follows the slopes.}
+
+\begin{definition}{Differential equation, solution, initial value problem}\label{def:m71de}
+A \term{differential equation} is an equation for an unknown function that contains at least one of its derivatives. The \term[order!of a differential equation]{order} is that of the highest derivative. A \term[solution!of a differential equation]{solution} on an interval is a function that satisfies the equation at \emph{every} point of the interval. Together with a starting value, an equation of first order is an \term{initial value problem}
+\[y'=f(t,y),\qquad y(t_0)=y_0.\]
+\end{definition}
+
+An equation of order $n$ needs $n$ starting values, $y(t_0),\dots,y^{(n-1)}(t_0)$. All terms have the same unit. (Equations with several variables are called \emph{partial}, Volume~M9, all others \emph{ordinary}.)
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}\toprule
+What changes & Rule & Constants\\\midrule
+temperature of a cup & $T'=-k(T-A)$ & $k$ in 1/min, room temperature $A$\\
+speed of a fall with drag & $v'=g-cv^2$ & $c$ in 1/m\\
+salt in a stirred tank, in g & $y'=q\,c_{\text{in}}-q\,\frac yV$ & flow $q$ in L/min, volume $V$, $c_{\text{in}}$ in g/L\\
+stock of fish & $y'=ry\bigl(1-\frac yK\bigr)-h$ & $r$ in 1/year, full sea $K$, yearly catch $h$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Draw it.} Short lines with the slope $f(t,y)$ at many points $(t,y)$ make a \term{slope field}. By hand, look for curves $f(t,y)=c$, on which all lines are parallel. For $y'=y-t$ these are the lines $y=t+c$ (Figure~\ref{fig:m71field}, left). On $y=t+1$ the slope is 1, which is also the slope of the line itself, so this line is a solution.
+
+\textbf{Check it.} Someone claims that the solutions of $y'=y-t$ are $y=t+1+Ce^t$. Put this in: the left side is $1+Ce^t$, and so is the right side. A starting value picks one member of the family. For $y(0)=\frac12$ we get $C=-\frac12$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\begin{scope}[x=11mm,y=5.4mm]
+\begin{scope}\clip(0,-2)rectangle(4,4);
+\foreach\x in{0.2,0.6,...,3.9}\foreach\y in{-1.75,-1.25,...,3.9}{\pgfmathsetmacro\m{(\y-\x)*5.4/11}\pgfmathsetmacro\h{1.35/sqrt(1+\m*\m)}\pgfmathsetmacro\q{\h*\m}\draw[mbmid,line width=0.6pt](\x,\y)++(-\h mm,-\q mm)--++(2*\h mm,2*\q mm);}
+\foreach\c in{0.1,-0.2,-1.5}\draw[main,line width=0.7pt]plot[domain=0:4,samples=60,variable=\t](\t,{\t+1+(\c)*exp(\t)});
+\draw[main,line width=1.3pt]plot[domain=0:3,samples=60,variable=\t](\t,{\t+1-0.5*exp(\t)});
+\draw[black,line width=1.1pt](0,1)--(3,4);\end{scope}
+\draw[mbgrey](0,-2)rectangle(4,4);\foreach\k in{0,...,4}\node[anchor=north,font=\scriptsize]at(\k,-2.05){$\k$};\foreach\k in{-2,0,2,4}\node[anchor=east,font=\scriptsize]at(-0.03,\k){$\k$};
+\node[dot]at(0,0.5){};\node[anchor=south]at(2,4.05){$y'=y-t$};
+\end{scope}
+\begin{scope}[xshift=63mm,x=11mm,y=5.4mm]
+\begin{scope}\clip(-1,-2)rectangle(3,4);
+\foreach\x in{-0.8,-0.4,...,2.9}\foreach\y in{-1.75,-1.25,...,3.9}{\pgfmathsetmacro\m{3*abs(\y)^0.6667*5.4/11}\pgfmathsetmacro\h{1.35/sqrt(1+\m*\m)}\pgfmathsetmacro\q{\h*\m}\draw[mbmid,line width=0.6pt](\x,\y)++(-\h mm,-\q mm)--++(2*\h mm,2*\q mm);}
+\foreach\c in{0,0.6,1.2}\draw[main,line width=1.1pt]plot[domain=\c:\c+1.6,samples=40,variable=\t](\t,{(\t-\c)^3});
+\draw[main,line width=1.3pt](-1,0)--(3,0);\end{scope}
+\draw[mbgrey](-1,-2)rectangle(3,4);\foreach\k in{-1,...,3}\node[anchor=north,font=\scriptsize]at(\k,-2.05){$\k$};
+\node[dot]at(0,0){};\node[anchor=south]at(1,4.05){$y'=3y^{2/3}$};
+\end{scope}
+\begin{scope}[xshift=104mm,x=14.7mm,y=5.4mm]
+\begin{scope}\clip(0,-2)rectangle(3,4);
+\foreach\x in{0.15,0.45,...,2.9}\foreach\y in{-1.75,-1.25,...,3.9}{\pgfmathsetmacro\m{\y*\y*5.4/14.7}\pgfmathsetmacro\h{1.35/sqrt(1+\m*\m)}\pgfmathsetmacro\q{\h*\m}\draw[mbmid,line width=0.6pt](\x,\y)++(-\h mm,-\q mm)--++(2*\h mm,2*\q mm);}
+\draw[helper](1,-2)--(1,4)(2,-2)--(2,4);
+\draw[main,line width=1.1pt]plot[domain=0:0.77,samples=50,variable=\t](\t,{1/(1-\t)});
+\draw[main,line width=1.1pt]plot[domain=0:1.77,samples=50,variable=\t](\t,{1/(2-\t)});
+\draw[main,line width=1.1pt](0,0)--(3,0);
+\draw[main,line width=1.1pt]plot[domain=0:3,samples=50,variable=\t](\t,{-1/(1+\t)});\end{scope}
+\draw[mbgrey](0,-2)rectangle(3,4);\foreach\k in{0,...,3}\node[anchor=north,font=\scriptsize]at(\k,-2.05){$\k$};
+\foreach\y in{0,-1,0.5,1}\node[dot]at(0,\y){};\node[anchor=south]at(1.5,4.05){$y'=y^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Three slope fields with solutions. On the right, two of them have an end.}\label{fig:m71field}
+\end{figure}
+
+\quickq{For which $k$ is $y=e^{-t^2}$ a solution of $y'=k\,t\,y$? Where in the slope field of $y'=y-t^2$ are the lines horizontal?}
+
+\section{One start, one future}
+
+\keyidea{If neighboring slopes don't differ too much, exactly one solution starts at each point, and solution curves never meet. But a solution may end after a short time.}
+
+\begin{theorem}{Existence and uniqueness}\label{thm:m71eu}\index{existence and uniqueness}
+Let $f$ and $\frac{\partial f}{\partial y}$ be continuous on an open rectangle $D$ that contains $(t_0,y_0)$.
+\begin{parts}
+\item The problem $y'=f(t,y)$, $y(t_0)=y_0$ has a solution on some open interval around $t_0$.
+\item Two solutions of it are equal on every interval around $t_0$ on which both exist and stay in $D$.
+\end{parts}
+\end{theorem}
+\begin{proof}[Proof of (b)]
+Let $y$ and $z$ be the two solutions, and suppose first that there is a number $L$ with $|f(t,y)-f(t,z)|\le L|y-z|$. Look at $w=(y-z)^2\ge0$. Then $w(t_0)=0$ and
+\[w'=2(y-z)\bigl(f(t,y)-f(t,z)\bigr)\le2L\,w,\qquad\text{so}\qquad\bigl(w\,e^{-2Lt}\bigr)'=(w'-2Lw)\,e^{-2Lt}\le0.\]
+So $w\,e^{-2Lt}$ can't rise after $t_0$. It starts at 0 and is never negative, so it stays 0, and $y=z$. Before $t_0$ use $w'\ge-2Lw$ in the same way. Near each point there is such an $L$: by the mean value theorem any bound of $\bigl|\frac{\partial f}{\partial y}\bigr|$ will do. So there is no first moment at which the two solutions part.
+\end{proof}
+
+Part (a) isn't proved here. The idea is to follow the slopes in shorter and shorter steps (Volume~M15, Chapter~3). From (b) we get what we need all the time: \emph{in $D$ two different solution curves never meet}. Look at what happens without the conditions, and at how little (a) promises.
+
+\textbf{Many futures.} The problem $y'=3y^{2/3}$, $y(0)=0$ is solved by $y=0$ and by $y=t^3$. You can also wait at 0 until any time $c\ge0$ and then follow $(t-c)^3$. Here $f$ is continuous, but $\frac{\partial f}{\partial y}=2y^{-1/3}$ has no bound near $y=0$.
+
+\textbf{A sudden end.} For $y'=y^2$, $y(0)=1$ the right side is as smooth as you like. $y=\frac1{1-t}$ is a solution for $t<1$, and by (b) the only one. It grows beyond every bound as $t\to1$. So there is no solution on $[0,1]$, and nothing in the equation warns you.\index{blow-up in finite time} The formula also has values for $t>1$, but they belong to a different solution.
+
+\quickq{Does the solution of $y'=y^2$, $y(0)=-1$ end too? And the one with $y(0)=0.01$?}
+
+\section{Separable equations}
+
+\keyidea{If the right side is a product $g(t)\,h(y)$, bring all $y$ to one side and integrate both sides. First write down the constant solutions, because the division loses them.}
+
+\begin{method}{Separation of variables}\label{me:m71sep}\index{separable equation}
+For $y'=g(t)\,h(y)$ with continuous $g$ and $h'$:
+\begin{enumerate}[itemsep=0pt,topsep=0pt]
+\item Every zero $y^*$ of $h$ gives a constant solution $y=y^*$.
+\item All others satisfy $\ \int\frac{dy}{h(y)}=\int g(t)\,dt+C$. Put in the start.
+\item If you can, solve for $y$. If not, you have an \term{implicit solution}.
+\end{enumerate}
+\end{method}
+\begin{proof}
+By uniqueness a solution that isn't constant never meets a zero of $h$. So we may divide. If $H'=\frac1h$, the chain rule gives $\frac d{dt}H(y(t))=\frac{y'}{h(y)}=g(t)$. So $H(y(t))$ is an antiderivative of $g$.
+\end{proof}
+
+In the \term{logistic equation} (P.~F.~Verhulst, 1838) the growth per head, $\frac{y'}y$, falls in a straight line from $r$ to 0 while a population $y$ fills its space $K$.
+
+\begin{theorem}{Logistic growth}\label{thm:m71log}\index{carrying capacity}
+For $r,K>0$ the solution of $\ y'=ry\left(1-\frac yK\right)$, $\ y(0)=y_0>0\ $ is, for $t\ge0$,
+\[y=\frac K{1+Ce^{-rt}},\qquad C=\frac{K-y_0}{y_0}.\]
+It tends to the \textbf{carrying capacity} $K$. The greatest growth is $\frac{rK}4$, at $y=\frac K2$.
+\end{theorem}
+\begin{proof}
+The constant solutions are 0 and $K$. Otherwise separate. By partial fractions $\frac K{y(K-y)}=\frac1y+\frac1{K-y}$, so
+\[\ln\left|\frac y{K-y}\right|=rt+c,\qquad\text{which means}\qquad\frac{K-y}y=Ce^{-rt}\quad(C\ne0).\]
+Solve for $y$, and find $C$ from $t=0$. For $y_0=K$ use $C=0$. Since $C>-1$, the denominator is never 0 for $t\ge0$. The growth is a parabola in $y$ with its top halfway between the zeros 0 and $K$.
+\end{proof}
+
+Take $r=0.8$ per year and $K=10$ thousand tons. A stock that was fished down to 0.5 has $C=19$. If all fishing stops, it is back at 5 when $19e^{-0.8t}=1$, after $\frac{\ln19}{0.8}\approx3.7$ years.
+
+\begin{mistake}
+``From $y'=2y$ follows $\ln|y|=2t+C$, so $y=e^{2t}+C$.'' No: $y=\pm e^Ce^{2t}$. The constant belongs to the line in which you integrate, and here it becomes a \emph{factor}. And the division has lost $y=0$.
+\end{mistake}
+
+\quickq{Solve $y'=t\,(y-3)$. Which solution did the division hide?}
+
+\section{Linear equations}
+
+\keyidea{Multiply $y'+p(t)y=q(t)$ by $\mu=e^{\int p\,dt}$. Then the left side is $(\mu y)'$, and one integration finishes the work. If $p$ stays above a positive number, the start fades, and what $q$ demands remains.}
+
+An equation is \term[linear differential equation!first order]{linear} if $y$ and $y'$ appear only to the first power, with factors that depend on $t$ alone. Divide by the factor of $y'$, and it has the form in the theorem.
+
+\begin{theorem}{Linear equations of first order}\label{thm:m71lin}\index{integrating factor}
+Let $p$ and $q$ be continuous on an interval $I$ that contains $t_0$. Then $y'+p(t)\,y=q(t)$, $\,y(t_0)=y_0$ has exactly one solution, and it exists on all of $I$. With the \textbf{integrating factor} $\mu(t)=e^{\int_{t_0}^tp(s)\,ds}$ it is
+\[y(t)=\frac1{\mu(t)}\left(y_0+\int_{t_0}^t\mu(s)\,q(s)\,ds\right).\]
+\end{theorem}
+\begin{proof}
+$\mu'=p\mu$, so $(\mu y)'=\mu y'+p\mu y=\mu\,(y'+py)$. Since $\mu$ is never 0, the equation holds exactly if $(\mu y)'=\mu q$. Integrate from $t_0$ to $t$, where $\mu(t_0)=1$. This leaves one function $y$ and no other.
+\end{proof}
+
+So nothing ends suddenly here. In practice any $\mu$ with $\mu'=p\mu$ will do.
+
+\textbf{One equation, three machines.} Cooling, mixing with constant volume, and charging a capacitor through a resistor ($RI+y=E$ with the current $I=Cy'$) all have the form
+\[\tau\,y'=E(t)-y,\qquad\tau=\tfrac1k,\quad\tfrac Vq,\quad\text{or }RC.\]
+The inside $y$ runs after the outside $E$. For constant $E$ the solution is $y=E+(y_0-E)\,e^{-t/\tau}$. The first part is \emph{steady}, and the second, the \term{transient}, fades. After one \term{time constant} $\tau$ the gap has shrunk to $e^{-1}=37\%$, so 63\% of the way is done, and after $5\tau$ more than 99\%. Coffee of $90\dg$C in a cold room of $5\dg$C with $k=0.04$ per minute has $T=5+85e^{-0.04t}$. It reaches $60\dg$C after $25\ln\frac{85}{55}\approx10.9$ minutes. (\index{Newton's law of cooling}Newton's law of cooling is an approximation from measurements, good for small differences or moving air.)
+
+\begin{example}{A tank that fills up}\label{ex:m71tank}
+A tank for 1{,}000~L holds 500~L of pure water. Salt water with 30~g/L flows in at 10~L/min, and the stirred mixture leaves at 5~L/min. How salty is it when the tank is full?
+
+The volume is $500+5t$, so it is full at $t=100$. For the salt $y$ in grams
+\[y'=\underbrace{10\cdot30}_{\text{in}}-\underbrace{5\cdot\frac y{500+5t}}_{\text{out}}=300-\frac y{100+t},\qquad y(0)=0.\]
+Here $p=\frac1{100+t}$, so $\mu=e^{\ln(100+t)}=100+t$. Then $\bigl((100+t)\,y\bigr)'=300\,(100+t)$, and
+\[(100+t)\,y=150\,(100+t)^2+C,\quad C=-150\cdot100^2,\qquad y=150\,(100+t)-\frac{1{,}500{,}000}{100+t}.\]
+At $t=100$ this is $30{,}000-7{,}500=22{,}500$~g in 1{,}000~L, or 22.5~g/L. The transient is the last term. It fades like $\frac1t$ here, because the outflow matters less and less.
+\end{example}
+
+\quickq{Solve $t\,y'+2y=4t^2$ for $t>0$ with $y(1)=3$.}
+
+\section{Exact equations, substitutions, and how to choose}
+
+\keyidea{Some equations say that a function $F(t,y)$ stays constant. Others become separable or linear with a new unknown. Look at the form first, and calculate afterward.}
+
+By the chain rule $\frac d{dt}F(t,y(t))=F_t+F_y\,y'$. So if $P+Q\,y'=0$ and we find an $F$ with $F_t=P$ and $F_y=Q$, the solutions run along the level curves $F=C$. In Volume~M6, Chapter~4, such an $F$ was a potential of the field $(P,Q)$, and there we also proved the test.
+
+\begin{theorem}{Exact equations}\label{thm:m71exact}\index{exact equation}
+Let $P(t,y)$ and $Q(t,y)$ have continuous partial derivatives on an open rectangle $D$. There is an $F$ with $F_t=P$ and $F_y=Q$ on $D$ exactly if $P_y=Q_t$ on $D$. Then $P+Q\,y'=0$ (also written $P\,dt+Q\,dy=0$) is called \textbf{exact}, and a differentiable $y$ with its graph in $D$ solves it exactly if $F(t,y(t))$ is constant.
+\end{theorem}
+
+For $(2t+y)+(t+2y)\,y'=0$ with $y(0)=2$ we have $P_y=1=Q_t$. Integrate $P$ over $t$: $F=t^2+ty+g(y)$. Then $F_y=t+g'(y)$ must be $t+2y$, so $g=y^2$. The solution lies on $t^2+ty+y^2=4$, that is, $y=\frac12\bigl(-t+\sqrt{16-3t^2}\bigr)$. It ends at $t=\pm\frac4{\sqrt3}$, where the ellipse is vertical and $Q=0$.
+
+\begin{method}{Which method?}\label{me:m71which}\index{Bernoulli equation}\index{homogeneous equation, $y'=g(y/t)$}\index{reduction of order}\index{substitution!in a differential equation}
+\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{@{}L{39.5mm}L{56mm}L{40.5mm}@{}}
+$y'=g(t)\,h(y)$ & separate & zeros of $h$ are solutions\\
+$y'+p(t)\,y=q(t)$ & multiply by $\mu=e^{\int p\,dt}$ & the factor of $y'$ must be 1\\
+$P+Q\,y'=0$ & if $P_y=Q_t$, find $F$ with $F=C$ & solutions end where $Q=0$\\
+$y'=g\bigl(\frac yt\bigr)$ (homogeneous) & $y=tv$ gives $t\,v'=g(v)-v$ & if $g(v)=v$, the line $y=vt$\\
+$y'+py=qy^n$ (Bernoulli) & $u=y^{1-n}$: $u'+(1-n)pu=(1-n)q$ & $y=0$ for $n>0$\\
+order 2 without $y$ & $v=y'$ has order 1 & integrate once more\\
+$y'=f(y)$ & often no formula needed & Section~1.6\\
+nothing fits & slope field, computer & Chapter~2
+\end{tabular}
+\end{method}
+
+The substitutions are the product and the chain rule: $(tv)'=v+tv'$, and for $u=y^{1-n}$ with $n\ne0,1$ and $y>0$ we get $u'=(1-n)\,y^{-n}y'=(1-n)(q-pu)$. The logistic equation is of Bernoulli's kind with $n=2$, so $u=\frac1y$ satisfies the linear equation $u'=-ru+\frac rK$. If several rows fit, take the shortest way. At the end put the result into the equation.
+
+\quickq{Which rows fit? (a) $y'=t^2y+1$, (b) $y'=\frac{t^2+y^2}{ty}$, (c) $y'=ty^3-y$, (d) $y'=e^{t-y}$, (e) $y'=t^2+y^2$.}
+
+\section{Where does it go?}
+
+\keyidea{If $t$ doesn't appear in the rule, the zeros of $f$ are the places of rest, and the sign of $f$ shows the way between them. The slope of $f$ at a zero says whether it attracts or repels.}
+
+A rule $y'=f(y)$ without $t$ is called \term[autonomous equation]{autonomous}. A number $y^*$ with $f(y^*)=0$ is an \term{equilibrium}: the constant function $y=y^*$ is a solution. Mark the equilibria on the $y$-axis and draw arrows between them, up where $f>0$ and down where $f<0$. This is the \term{phase line}.
+
+\begin{theorem}{What solutions can do}\label{thm:m71phase}
+Let $f$ have a continuous derivative, and let $y'=f(y)$ with $y$ not constant.
+\begin{parts}
+\item $y$ never reaches an equilibrium. It always rises or always falls.
+\item If there is an equilibrium in the direction in which it moves, it tends to the nearest one as $t\to\infty$. If not, $|y|$ grows beyond every bound, perhaps in finite time.
+\end{parts}
+\end{theorem}
+
+Part (a) is uniqueness: an equilibrium is a solution, and solution curves don't meet. So $f(y(t))$ is never 0 and keeps its sign. For (b), a rising solution with a bound has a limit, and there its speed must fade to 0 (Problem~22). We use without proof that a solution can't end while it stays bounded (Volume~M29, Chapter~1).
+
+An equilibrium is \term[stable equilibrium]{stable} if every solution that starts close enough to it, on either side, tends to it. Otherwise it is \term[unstable equilibrium]{unstable}. (With several unknowns this is called asymptotically stable, Chapter~4.)
+
+\begin{theorem}{Stability test}\label{thm:m71stab}\index{stability!of an equilibrium}\index{linearization!at an equilibrium}
+Let $f$ have a continuous derivative and $f(y^*)=0$. If $f'(y^*)<0$, then $y^*$ is stable. If $f'(y^*)>0$, it is unstable. If $f'(y^*)=0$, look at the signs of $f$ on both sides.
+
+As long as the distance $z=y-y^*$ is small, it changes about like $z_0\,e^{f'(y^*)\,t}$.
+\end{theorem}
+\begin{proof}
+If $f'(y^*)<0$, then $f$ is positive just below $y^*$ and negative just above, so both arrows point to $y^*$. If $f'(y^*)>0$, both point away. For the last sentence replace $f$ by its tangent: $z'=f(y^*+z)\approx f'(y^*)\,z$.
+\end{proof}
+
+So $\frac1{|f'(y^*)|}$ is the time scale near $y^*$. For a fall with drag, $v'=g-cv^2$, the derivative at $v^*=\sqrt{g/c}$ is $-2\sqrt{gc}<0$, and every start with $v\ge0$ leads to this final speed.
+
+\begin{example}{A colony that needs company}\label{ex:m71allee}\index{Allee effect}
+In a small colony of sea birds, gulls take most of the chicks. With $y$ birds and $t$ in years let
+\[y'=f(y)=0.3\,y\left(1-\frac y{1{,}000}\right)\left(\frac y{200}-1\right).\]
+\begin{minipage}[c]{92mm}\setlength{\parskip}{0.55em}
+The equilibria are 0, 200 and 1{,}000. For $0<y<200$ only the last bracket is negative, so $f<0$. From 200 to 1{,}000 all factors are positive, and above that $f<0$. The slopes are $f'(0)=-0.3$, $f'(200)=0.24$ and $f'(1{,}000)=-1.2$: stable, unstable, stable. So 190 birds die out, and 210 birds become 1{,}000. At first the colonies look alike, because the distance from 200 grows only like $e^{0.24t}$. After five years they have 170 and 236 birds.
+\end{minipage}\hfill\begin{minipage}[c]{56mm}\centering
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=6.0cm,height=4.3cm,xmin=-40,xmax=1240,ymin=-190,ymax=330,xtick=\empty,ytick=\empty,xlabel={$y$},ylabel={$f(y)$},samples=120]
+\addplot[main,line width=1.2pt,domain=0:1115]{0.3*x*(1-x/1000)*(x/200-1)};
+\draw[-{Latex[length=2.6mm]},mbblue,line width=1.3pt](axis cs:160,0)--(axis cs:50,0);
+\draw[-{Latex[length=2.6mm]},mbblue,line width=1.3pt](axis cs:480,0)--(axis cs:660,0);
+\draw[-{Latex[length=2.6mm]},mbblue,line width=1.3pt](axis cs:1190,0)--(axis cs:1060,0);
+\fill[mbblue](axis cs:0,0)circle(2.4pt)(axis cs:1000,0)circle(2.4pt);\draw[mbblue,thick,fill=white](axis cs:200,0)circle(2.4pt);
+\node[anchor=north,font=\small]at(axis cs:225,-22){200};\node[anchor=south west,font=\small]at(axis cs:960,16){1,000};
+\end{axis}
+\end{tikzpicture}
+
+{\small Filled: stable}
+\end{minipage}
+\end{example}
+
+\quickq{Find the equilibria of $y'=y^2-9$ and their stability. Where does the solution go that starts at 2.9?}
+
+\section{Harvesting, and a sudden end}
+
+\keyidea{A constant catch leaves a stable stock and a threshold, until at $\frac{rK}4$ the two meet and vanish. A catch that is a fixed share of the stock falls with it, and there is no threshold.}
+
+\begin{theorem}{Constant catch}\label{thm:m71catch}\index{harvesting!constant catch}\index{maximum sustainable yield}\index{fishery}
+Let $r,K>0$ and $h_c=\frac{rK}4$. While $y>0$, the equation $\,y'=ry\left(1-\frac yK\right)-h\,$ has
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item for $0<h<h_c$ the equilibria $y_\pm=\frac K2\left(1\pm\sqrt{1-\frac h{h_c}}\right)$, $y_+$ stable and $y_-$ unstable,
+\item for $h=h_c$ only $\frac K2$, unstable: it attracts from above and repels below,
+\item for $h>h_c$ none, and every stock reaches 0 in finite time.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Complete the square: $\ y'=(h_c-h)-\frac rK\left(y-\frac K2\right)^2$. This is positive between $y_-$ and $y_+$ and negative outside. For $h>h_c$ it is at most $h_c-h<0$, and $y$ falls at least this fast.
+\end{proof}
+
+With $r=0.8$ and $K=10$ the largest lasting catch is 2.0 thousand tons a year. A catch of 1.8 has the equilibria $5\,(1\pm\sqrt{0.1})$, 6.58 and 3.42. If a bad year pushes the stock below 3.42 and the catch goes on, the fish die out. A catch of 2.2 empties a full sea in 20 years. For 9 of them the stock lies between 6 and 4 and seems almost at rest (Figure~\ref{fig:m71fish}, right, and Problem~23). Off Newfoundland the catch, mostly cod, peaked at 810{,}000 tons in 1968. In 1992 about 1\% of the largest stock of adult cod was left, and Canada stopped the fishing.
+
+\textbf{A fixed share.}\index{harvesting!constant effort} A fleet of fixed size catches the share $E$ each year: $y'=ry\left(1-\frac yK\right)-Ey$. For $E<r$ this is a logistic equation with $r-E$ in place of $r$. So the stock goes to $K\left(1-\frac Er\right)$, a stable equilibrium. The yearly catch $EK\left(1-\frac Er\right)$ is a parabola in $E$ with its top at $E=\frac r2$, and there it is $\frac{rK}4$ once more. For $E\ge r$ the stock fades to 0.
+
+A \term{bifurcation} is a change in the number or the stability of the equilibria when a parameter passes a value. By the implicit function theorem (Volume~M6, Chapter~1) an equilibrium with $\frac{\partial f}{\partial y}\ne0$ only shifts a little. So a bifurcation needs \emph{both} $f=0$ and $\frac{\partial f}{\partial y}=0$. The two fleets show the two common kinds. In Figure~\ref{fig:m71bif}, left, a stable and an unstable equilibrium meet and vanish, a \term{saddle-node bifurcation}. On the right two equilibria cross and swap their stability, a \term{transcritical bifurcation}. (Volume~M29, Chapter~6, has the full list.)
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,width=7.6cm,height=4.2cm,xmin=0,xmax=2.75,ymin=0,ymax=11.4,xtick={0.5,1,1.5,2,2.5},ytick={5,10},xlabel={$h$},ylabel={$y^*$},samples=80]
+\addplot[main,line width=1.3pt,domain=5:10,variable=\y]({0.8*\y*(1-\y/10)},{\y});
+\addplot[main,line width=1.3pt,densely dashed,domain=0:5,variable=\y]({0.8*\y*(1-\y/10)},{\y});
+\addplot[only marks,mark=o,mark size=2pt,black,thick]coordinates{(0,10)(0.4,9.472)(0.8,8.873)(1.2,8.162)(1.6,7.236)(2,5.191)(2.4,0)};
+\end{axis}
+\end{tikzpicture}\hspace{5mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,width=7.2cm,height=4.2cm,xmin=0,xmax=1.12,ymin=0,ymax=11.4,xtick={0.4,0.8},ytick={5,10},xlabel={$E$},ylabel={$y^*$},samples=2]
+\addplot[main,line width=1.3pt,domain=0:0.8]{10*(1-x/0.8)};
+\addplot[main,line width=1.6pt]coordinates{(0.8,0)(1.03,0)};\addplot[white,line width=2.4pt]coordinates{(0,0)(0.78,0)};\addplot[main,line width=1.5pt,densely dashed]coordinates{(0,0)(0.8,0)};
+\addplot[only marks,mark=o,mark size=2pt,black,thick]coordinates{(0,10)(0.1333,8.333)(0.2667,6.667)(0.4,5)(0.5333,3.333)(0.6667,1.667)(0.8,0.185)};
+\end{axis}
+\end{tikzpicture}
+\caption{Bifurcation diagrams for a constant catch $h$ (left) and a fixed share $E$ (right). Dashed: unstable. Circles: the lab.}\label{fig:m71bif}
+\end{figure}
+
+\quickq{For which $\mu$ does $y'=\mu y-y^3$ have a bifurcation? How many equilibria are there before and after?}
+
+\section{Can you believe the model?}
+
+\keyidea{Remove the units to see which numbers really matter. Fit the constants to a part of the data, and test on the rest. A curve that fits well doesn't prove its assumptions.}
+
+\textbf{Fewer numbers.}\index{dimensionless variables} Measure the stock in units of $K$ and the time in units of $\frac1r$: $u=\frac yK$ and $s=rt$. Then $\frac{du}{ds}=\frac1{rK}\,y'$, and the fishery with constant catch becomes
+\[\frac{du}{ds}=u(1-u)-q,\qquad q=\frac h{rK}.\]
+Three constants have become one, and every such fishery collapses at the same $q=\frac14$.
+
+\textbf{Fit and hold back.}\index{model!testing}\index{population!of the United States} The United States had 3.93, 23.19 and 92.23 million people in 1790, 1850 and 1910. For logistic growth $\frac1y=\frac1K+\frac CKe^{-rt}$. The constant $\frac1K$ cancels in differences, and in 60 years these shrink by the factor
+\[e^{-60r}=\frac{\frac1{23.19}-\frac1{92.23}}{\frac1{3.93}-\frac1{23.19}}=0.1527,\qquad\text{so}\qquad r=0.0313\text{ per year}.\]
+
+\begin{minipage}[c]{86mm}\setlength{\parskip}{0.6em}
+Then $\frac CK=0.2494$ and $K=199$ million. The other years weren't used, so they are a test. Up to 1950 the curve misses every census by less than 4\%, and four of these counts lay in the future of 1910. For 2020 it gives 192 million. The census counted 331.
+
+The model says that the growth per head, $\frac{y'}y$, falls along a straight line as $y$ grows. After 1940 it jumped up, because more children were born, people lived longer, and millions came from abroad.
+\end{minipage}\hfill\begin{minipage}[c]{66mm}\centering\captionsetup{width=64mm}
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,width=6.9cm,height=4.7cm,axis x line=bottom,axis y line=left,xmin=1785,xmax=2035,ymin=0,ymax=375,xtick={1800,1850,1900,1950,2000},xticklabel style={/pgf/number format/1000 sep=},ytick={100,199,300},xlabel={},ylabel={million},samples=80]
+\addplot[helper]coordinates{(1785,199.1)(2030,199.1)};
+\addplot[main,line width=1.2pt,domain=1790:2030]{199.08/(1+49.657*exp(-0.0313165*(x-1790)))};
+\addplot[only marks,mark=*,mark size=1.2pt,black]coordinates{(1800,5.31)(1810,7.24)(1820,9.64)(1830,12.86)(1840,17.06)(1860,31.44)(1870,38.56)(1880,50.19)(1890,62.98)(1900,76.21)(1920,106.02)(1930,123.2)(1940,132.16)(1950,151.33)(1960,179.32)(1970,203.21)(1980,226.55)(1990,248.71)(2000,281.42)(2010,308.75)(2020,331.45)};
+\addplot[only marks,mark=o,mark size=2.2pt,black,thick]coordinates{(1790,3.93)(1850,23.19)(1910,92.23)};
+\node[anchor=south,font=\small]at(axis cs:1825,201){$K$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Census numbers and the logistic curve through three of them (rings)}\label{fig:m71us}
+\end{minipage}
+
+\vspace{1.5mm}
+A least-squares fit to the years up to 1860 gives no usable $K$ at all, since that part of the curve hasn't bent yet. So plot the errors, the \emph{residuals}\index{residual}, and look for a pattern. And say beforehand which observation would make you give up the model.
+
+\quickq{Which units of $v$ and $t$ remove both constants from $v'=g-cv^2$?}
+
+\lab{Fish until the sea is empty}{\cmd{ode45}, \cmd{odeset}}
+
+\cmd{[t, y] = ode45(f, [a b], y0, opts)} follows the slopes of $y'=f(t,y)$ in small steps and returns columns of times and values. \cmd{odeset} says how large an error each step may make (Chapter~2). First test it where you know the answer. Then let the catch rise every 60 years, once as a constant catch and once as a share. The factor \cmd{(y > 0)} stops everything when no fish are left.
+
+\labcode{labs/ch01_fishery.m}
+\mbneed{6\baselineskip}
+\labout{labs/out/ch01_fishery.txt}
+
+With a constant catch the boats notice nothing. A share falls long before the stock is gone.
+
+\begin{keepbox}{The slope field with solutions, and the equilibria}
+\labcode[belowskip=0mm]{labs/slopefield.m}
+\labcode[belowskip=0mm]{labs/equil.m}
+\end{keepbox}
+
+\textbf{Now you.} (a)~Sketch the solution of $y'=y-t$ from $y(0)=\frac12$ by hand, then run \cmd{slopefield(@(t, y) y - t, [0 4 -2 4], [0 0 0; 0.5 1 1.1])}. What separates the starts? (b)~Use \cmd{equil} in a loop over $h$ from 0 to 2 to draw Figure~\ref{fig:m71bif}, left. (c)~After the collapse some fish come back, so the stock is 0.5. Below which constant catch does it recover? Try, then find a formula. (d)~Good and bad decades: let $r=0.8+0.4\sin\frac{2\pi t}{20}$. Which constant catches (try steps of 0.05) does a full stock survive for 100 years?
+
+\projectstep{An illness without immunity is a fishery with a fixed share: new cases are the growth, recovery is the fishing (Problem~15). In Chapter~4 people become immune.}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{30mm}L{121.5mm}@{}}\toprule
+One future & $f$ and $\frac{\partial f}{\partial y}$ continuous: solution curves never meet, but a solution may end\\
+Separable & $\int\frac{dy}{h(y)}=\int g(t)\,dt+C$, and the zeros of $h$\\
+Linear & $(\mu y)'=\mu q$ with $\mu=e^{\int p\,dt}$; $\ \tau y'=E-y$ closes 63\% of the gap in $\tau$\\
+Exact & $P_y=Q_t$; $\ F_t=P$, $F_y=Q$; $\ F=C$\\
+Equilibria & $f(y^*)=0$; stable for $f'(y^*)<0$, unstable for $f'(y^*)>0$\\
+Fishery & largest lasting catch $\frac{rK}4$ at the stock $\frac K2$; bifurcation: $f=0$ and $\frac{\partial f}{\partial y}=0$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}\setlength{\parskip}{0.4em plus 0.2em}\problems
+\problemgroup{Check the ideas}
+\begin{problem}
+Give the order, and all rows of Method~\ref{me:m71which} that fit. Don't solve.
+\begin{mbrow}[itemjoin=\hspace{6mm}]\item $y'=ty$\item $y'=t+y$\item $y'=ty^2$\item $y'=t+y^2$\item $(1+t^2)\,y'+ty=\cos t$\item $y''=1+(y')^2$\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Check that $y=\frac t2+\frac Ct$ solves $ty'+y=t$ for $t>0$ and every $C$. Which solution has $y(2)=3$?\item For which $r$ does $e^{rt}$ solve $y''+y'-6y=0$?\item In $y'=3-by^2$ let $y$ be in mg and $t$ in hours. Which units have 3 and $b$?\end{mbrow}
+\end{problem}
+\begin{problem}
+Solve, and give the largest interval on which the solution exists.
+\begin{rowparts}\item $y'=-\frac ty$, $\,y(0)=-3$\item $y'=2t\,(1+y)$, $\,y(0)=-1$\item $y'=\frac{2y^2}{t^2}$, $\,y(1)=1$\end{rowparts}
+\end{problem}
+\begin{problem}
+Solve. \begin{mbrow}[itemjoin=\hspace{6mm}]\item $y'+3y=6$, $\,y(0)=5$\item $y'-y=e^{2t}$\item $ty'+y=\cos t$ for $t>0$\end{mbrow}\\ Which parts of (a) and of (b) are the transient?
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Is $(2ty+3)+(t^2-4y)\,y'=0$ exact? Solve it in implicit form.\item Solve $y'+\frac yt=ty^2$ with $y(1)=\frac12$. Where does the solution end?\item Solve $ty''+y'=4t$ for $t>0$.\end{mbrow}
+\end{problem}
+\begin{problem}
+Find the equilibria and their stability.
+\begin{rowparts}\item $y'=3y-y^2$\item $y'=\sin y$\item $y'=y^2(1-y)$\item $y'=(y-1)(4-y)$\end{rowparts}
+Where do the solutions of (c) and (d) go that start at 0.5?
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Every solution of $y'=1+y^2$ rises.\item Every solution of $y'=1+y^2$ exists for all $t$.\item If $y$ and $z$ solve $y'+p(t)y=q(t)$, then $y-z$ solves $y'+p(t)y=0$.\item The graphs of two different solutions of $y'=\sin(ty)$ can cross.\item If $f'(y^*)=0$, the equilibrium $y^*$ of $y'=f(y)$ is unstable.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A car engine has $90\dg$C when it is switched off, and $60\dg$C an hour later. The air has $-5\dg$C. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $k$ in Newton's law of cooling. When does the engine have $20\dg$C?\item Now let the air get colder by $2\dg$C every hour, starting at $-5\dg$C, with the same $k$. Find $T(t)$, and compare the two cases after 4 hours.\end{mbrow}
+\end{problem}
+\begin{problem}
+A classroom holds 180~m$^3$ of air. The 30 people in it breathe out 0.6~m$^3$ of carbon dioxide per hour in all. The ventilation exchanges 300~m$^3$ of air per hour with outside air, which has 420~ppm (millionths) of it, and the lesson begins with 420~ppm. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find an equation for the concentration $c(t)$ in ppm, its time constant and its solution.\item When does $c$ pass 1{,}400~ppm?\item Which ventilation keeps $c$ below 1{,}000~ppm forever?\end{mbrow}
+\end{problem}
+\begin{problem}
+A capacitor of 500~microfarads is charged through 2{,}000~ohms. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item The source has 9~V, and the capacitor is empty at first. When does it have 8~V?\item Now the source rises steadily, $E=2t$ (in volts and seconds). Find the voltage of the capacitor. By how much, and by how many seconds, is it behind in the long run?\end{mbrow}
+\end{problem}
+\begin{problem}
+Outside a house the temperature is $10+8\cos\omega t$ (in $\dg$C) with a period of 24~hours. Nobody heats, so the inside follows $\tau y'=E(t)-y$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $y=10+\frac8{\sqrt{1+\omega^2\tau^2}}\cos(\omega t-\varphi)$ with $\tan\varphi=\omega\tau$, $0<\varphi<\frac\pi2$, is a solution. What do all the others do?\item Find the size and the delay (in hours) of the swings inside for a stone house with $\tau=36$~h and a wooden cabin with $\tau=3$~h.\end{mbrow}
+\end{problem}
+\begin{problem}
+A skydiver falls with $v'=9.8-0.0033\,v^2$ (in m/s and s). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the final speed and the time scale near it. What are both if an open parachute changes 0.0033 into 0.3?\item Solve the equation for $v(0)=0$. When does the diver have 95\% of the final speed?\item The equation has a second equilibrium. What is wrong with it?\end{mbrow}
+\end{problem}
+\begin{problem}
+The liver removes some drugs at a limited rate, since its enzymes are all busy. In a model with the dose $R$ in mg per day, spread evenly, the concentration $c$ (in mg/L) follows $c'=\frac1{40}\bigl(R-\frac{500\,c}{4+c}\bigr)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the equilibrium and its time scale for the doses 300, 400 and 450.\item What happens from 500 on?\item A doctor raises the dose from 300 to 450 and tests the blood after a week. Why is the test misleading?\end{mbrow}
+\end{problem}
+\begin{problem}
+Take the fishery of this chapter, $r=0.8$ and $K=10$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the stock and the yearly catch for the shares $E=0.2$, 0.4 and 0.6.\item Two of them bring the same catch. Which is better?\item The stock rests at 5, and a bad year cuts it to 4. Compare what follows with the share 0.4 and with the constant catch 2.0. Give formulas for $y(t)$.\end{mbrow}
+\end{problem}
+\begin{problem}
+In a town of $N$ people an illness spreads without leaving immunity. One ill person would infect $\beta$ others per day if all of them were healthy, and ill people recover at the rate $\gamma$: $\ I'=\beta I\bigl(1-\frac IN\bigr)-\gamma I$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the equilibria and their stability. Where is the bifurcation, and of which kind is it?\item Let $N=20{,}000$ and $\gamma=0.25$. How many are ill in the long run for $\beta=0.6$? And if people cut their contacts by 40\%?\item They cut them by 60\%. About how long does it take until few cases have become a tenth as many?\end{mbrow}
+\end{problem}
+\begin{problem}
+A drone starts 1~km east of a radio mast. It always flies in a direction $45\dg$ to the left of the one that leads straight away from the mast. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Put the mast at the origin and show that the path $y(x)$ satisfies $y'=\frac{x+y}{x-y}$ as long as $x>y$.\item Solve it with $y=xv$, and write the result with the polar coordinates $r$ and $\theta$.\item How far is the drone from the mast when it is exactly north of it?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) In the fishery with $r=0.8$ and $K=10$ the catch rises every year a little: $h(t)=1.2+0.02t$. The stock starts at the stable equilibrium for $h=1.2$. Use \cmd{ode45}, with the factor \cmd{(y > 0)}. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which stock is left when the catch passes the limit 2.0?\item When is the stock empty?\item When the stock has fallen to 4, the catch is cut at once and then kept constant. Which catches save it? Answer without a computer.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Measure the temperature of hot water in a cup every 2~minutes for 20~minutes, and that of the room. Or use this table (invented) with a room of $21\dg$C: $84.5$, 79, 74, 69.5, 65.5, 62, 58.5, 55.5, 53, 50, $48\dg$C. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which quantity must lie on a line, against $t$? Fit it with \cmd{polyfit} and find $k$.\item Predict when the water has $40\dg$C. If you measure yourself, wait and see: aim at an error below 2 minutes.\item In real cups the first points often lie above the line. What does this say about the cooling, and which assumption fails?\end{mbrow}
+\end{problem}
+\begin{problem}
+``We have caught 2{,}200 tons in each of the last 14 years, always with the same ease. So the stock is healthy.'' Use the fishery of this chapter to explain what is wrong. What should be measured to see the trouble early? And why would a fleet that catches a fixed share have been warned?
+\end{problem}
+\begin{problem}
+The cases of an illness have doubled every three days, from 20 to about 200 in ten days. A friend fits a logistic curve and says, ``It will stop at 12{,}000.'' \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Calculate the number after ten days for $K=12{,}000$, for $K=120{,}000$ and for pure exponential growth, with $r=\frac{\ln2}3$.\item Explain why no counting can tell these apart, and what you would wait for.\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(The empty bucket.) Water leaves a bucket through a hole in the bottom. Its height follows $h'=-c\sqrt h$ with $c>0$, as long as $h\ge0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item At $t=0$ you find the bucket empty. Show that infinitely many solutions on $(-\infty,\infty)$ fit this.\item Which condition of Theorem~\ref{thm:m71eu} fails, and where?\item Show that the \emph{future} is certain all the same: two solutions that are equal at $t_0$ are equal for all $t\ge t_0$. (Look at the square of their difference.)\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(No way back.) Let $f$ have a continuous derivative, and let $y$ be a solution of $y'=f(y)$ for all $t\ge0$ that isn't constant. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $y'$ is never 0 and never changes its sign.\item Let $y$ be bounded. Show that $y$ has a limit $L$ and that $f(L)=0$. Conclude Theorem~\ref{thm:m71phase}(b) for such solutions.\item $x''=-x$ has solutions that rise and fall forever. Why isn't this a contradiction?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The last years.) In Theorem~\ref{thm:m71catch} let the catch be a little too large, $h=h_c+\varepsilon$ with $\varepsilon>0$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that a full stock lasts for the time $T=\frac2{\sqrt{r\varepsilon/K}}\arctan\Bigl(\frac K2\sqrt{\frac r{K\varepsilon}}\Bigr)$.\item Find $T$ for $r=0.8$, $K=10$ and catches 1\%, 4\% and 10\% above the limit.\item Show that $T$ stays below $\frac\pi{\sqrt{r\varepsilon/K}}$ and comes close to it for small $\varepsilon$. What does a cut of $\varepsilon$ to a quarter do to $T$? In which years is most of this time spent?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The rhythm wins.) Let $k>0$, and let $q$ be continuous with the period $P$, that is, $q(t+P)=q(t)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $y'+ky=q(t)$ has exactly one solution with the period $P$, and that all other solutions approach it.\item A pump gives a patient 5~mg of a drug per hour for 8~hours, then pauses for 16, and so on every day. The body removes the drug with $k=0.1$ per hour. In the long run, what are the smallest and the largest amount in the body? (Here $q$ jumps. Solve piece by piece and let $y$ be continuous.)\item Show that the average of $y$ over a day is $\frac1k$ times the average of $q$, and calculate it.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Insects and birds.) A number $N$ of insects in a forest follows $N'=RN\bigl(1-\frac NQ\bigr)-\frac{BN^2}{A^2+N^2}$. The birds eat few when insects are rare, and at most $B$ per day. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find units in which this becomes $u'=ru\bigl(1-\frac uk\bigr)-\frac{u^2}{1+u^2}$.\item Show that $u=0$ is unstable, and that the other equilibria are the solutions of $r\bigl(1-\frac uk\bigr)=\frac u{1+u^2}$.\item Two of them meet when also the slopes of both sides are equal. Show that this happens on the curve $k=\frac{2u^3}{u^2-1}$, $\,r=\frac{2u^3}{(1+u^2)^2}$ with $u>1$. Inside it there are two stable levels. Where does the curve have its tip?\item For $k=10$ this gives $0.384<r<0.560$. Let $r$ rise slowly from 0.3 to 0.6 as the forest grows, and then fall again. What do the insects do?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems
