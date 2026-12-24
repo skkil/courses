@@ -1,0 +1,350 @@
+\chapter{Random Variables}
+
+\begin{opening}
+A bus comes every ten minutes on average, but at random times. Why do you wait ten minutes on average, and not five?
+\end{opening}
+
+\bigpicture
+
+With an exact timetable you would wait five minutes: sometimes nearly ten, sometimes none, always half a gap on average. With irregular gaps you are more likely to arrive in a long gap than in a short one, because long gaps fill more of the day. Figure~\ref{fig:m10-2saw} shows this for two lines with ten buses in 100 minutes. The height of a sawtooth is the time that is left until the next bus. Its average height is the total area divided by the length. A gap of $g$ minutes adds a triangle of the area $\frac{g^2}2$, so long gaps count by their \emph{square}.
+
+If the gaps vary as much as pure chance makes them, the square doubles your wait. To see this we need three things: a description of a number that depends on chance (its \emph{law}), its average, and a measure of its spread. They work in the same way for hats, card collections, failures and waiting times.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,x=0.68mm,y=0.72mm]
+\foreach\a in{0,10,...,90}{\fill[mbtint](\a,0)--(\a,10)--(\a+10,0)--cycle;\draw[main](\a,0)--(\a,10)--(\a+10,0);}
+\draw(0,0)--(100,0);\draw[helper](0,5)--(100,5);\node[anchor=west,font=\footnotesize]at(100,5){5};\node[anchor=north]at(50,-0.5){even gaps};
+\begin{scope}[shift={(112,0)}]
+\foreach\a/\g in{0/3,3/22,25/8,33/1,34/16,50/5,55/25,80/2,82/12,94/6}{\fill[mbtint](\a,0)--(\a,\g)--(\a+\g,0)--cycle;\draw[main](\a,0)--(\a,\g)--(\a+\g,0);}
+\draw(0,0)--(100,0);\draw[helper](0,8.24)--(100,8.24);\node[anchor=west,font=\footnotesize]at(100,8.24){8.2};\node[anchor=north]at(50,-0.5){random gaps};
+\end{scope}
+\end{tikzpicture}
+\caption{Minutes until the next bus, for ten buses in 100 minutes. Dashed: the average.}\label{fig:m10-2saw}
+\end{figure}
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6.5\baselineskip}}
+\section{A number that depends on chance}
+
+\keyidea{A random variable is a function on the outcomes. Its distribution function $F(x)=\mathrm P(X\le x)$ says everything about its chances.}
+
+Flip three coins. The outcomes are words such as HTH, but often only the number of heads matters. So give each outcome a number, $X(\text{HTH})=2$.
+
+\begin{definition}{Random variable, law, density}\label{def:m10-2rv}\index{probability mass function|see{law of a random variable}}\index{distribution function}
+A \term{random variable} is a function $X:\Omega\to\mathbb R$ for which every $\{X\le x\}$ is an event. Its \textbf{distribution function} is $F(x)=\mathrm P(X\le x)$.
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item $X$ is \term[discrete random variable]{discrete} if it takes only finitely or countably many values. Its \term[law of a random variable]{law} is $p(x)=\mathrm P(X=x)$, and these numbers add to 1.
+\item $X$ is \term[continuous random variable]{continuous} if it has a \term{density}: a function $f\ge0$ with $F(x)=\int_{-\infty}^xf(t)\,dt$. Then the whole area under $f$ is 1, and $f=F'$ wherever $f$ is continuous.
+\end{itemize}
+\end{definition}
+
+We write $\{X\le x\}$ for the set of outcomes $\omega$ with $X(\omega)\le x$. Always $\mathrm P(a<X\le b)=F(b)-F(a)$. $F$ never falls, runs from 0 to 1 and is continuous from the right, and at $x$ it jumps by $\mathrm P(X=x)$ (this is the continuity theorem of Section~1.3). For a continuous $X$ there are no jumps: $\mathrm P(X=x)=0$ for every single $x$, and $f(x)$ itself is \emph{not} a probability but probability per unit of $x$. It can be larger than 1. For small $h$, $\mathrm P(x<X\le x+h)\approx f(x)\,h$. (There are laws with neither point masses nor a density: Volume~M31, Chapter~2.)
+
+The \term[quantile]{$q$-quantile} is the smallest $x$ with $F(x)\ge q$, for $0<q<1$. For $q=\frac12$ it is the \term{median}. If $T$ has the density $f(t)=\frac1{10}e^{-t/10}$ for $t\ge0$, then $F(t)=1-e^{-t/10}$, and the median is $10\ln2\approx6.9$ (Figure~\ref{fig:m10-2F}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,width=4.6cm,height=3.7cm,xmin=-0.6,xmax=3.9,ymin=0,ymax=0.46,xtick={0,1,2,3},ytick={0.125,0.375},yticklabels={$\frac18$,$\frac38$},xlabel={},ylabel={$p$}]
+\addplot[ycomb,mbblue,line width=2.5pt]coordinates{(0,0.125)(1,0.375)(2,0.375)(3,0.125)};
+\end{axis}
+\end{tikzpicture}\hspace{1mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,width=4.6cm,height=3.7cm,xmin=-0.6,xmax=3.9,ymin=0,ymax=1.15,xtick={0,1,2,3},ytick={0.125,0.5,1},yticklabels={$\frac18$,$\frac12$,1},xlabel={},ylabel={$F$}]
+\addplot[main]coordinates{(0,0.125)(1,0.125)};\addplot[main]coordinates{(1,0.5)(2,0.5)};\addplot[main]coordinates{(2,0.875)(3,0.875)};\addplot[main]coordinates{(3,1)(3.8,1)};
+\addplot[only marks,mark=*,mark size=1.6pt,mbblue]coordinates{(0,0.125)(1,0.5)(2,0.875)(3,1)};
+\end{axis}
+\end{tikzpicture}\hspace{1mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,width=4.6cm,height=3.7cm,xmin=0,xmax=36,ymin=0,ymax=0.115,xtick={6.93,20,30},xticklabels={6.9,20,30},ytick={0.1},yticklabels={0.1},scaled y ticks=false,xlabel={},ylabel={$f$}]
+\addplot[draw=none,fill=mbmid!60,domain=0:6.93]{0.1*exp(-x/10)}\closedcycle;
+\addplot[main,domain=0:34]{0.1*exp(-x/10)};\node[font=\small]at(axis cs:3.4,0.03){$\frac12$};
+\end{axis}
+\end{tikzpicture}\hspace{1mm}
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[mbaxis,grid=none,width=4.6cm,height=3.7cm,xmin=0,xmax=36,ymin=0,ymax=1.15,xtick={6.93,20,30},xticklabels={6.9,20,30},ytick={0.5,1},yticklabels={$\frac12$,1},xlabel={},ylabel={$F$}]
+\addplot[helper]coordinates{(0,1)(35,1)};\addplot[helper]coordinates{(0,0.5)(6.93,0.5)(6.93,0)};
+\addplot[main,domain=0:34]{1-exp(-x/10)};
+\end{axis}
+\end{tikzpicture}
+\caption{Law and distribution function: heads in three flips (left), a wait with the mean 10 minutes (right).}\label{fig:m10-2F}
+\end{figure}
+
+$X$ and $Y$ are \term[independent random variables]{independent} if $\{X\in A\}$ and $\{Y\in B\}$ are independent events for all intervals $A$ and $B$, and in the same way for more variables. Independent variables with the same law are called \term[independent copies]{independent copies}.
+
+\quickq{$M$ is the larger number of two dice. Find $F(m)$ first, then $\mathrm P(M=5)$.}
+
+\section{Averages}
+
+\keyidea{The expected value weighs each value with its probability. Expected values of sums add, whether or not the variables are independent.}
+
+In 1{,}000 rounds of a game, the prize $x$ comes about $1{,}000\,p(x)$ times. So the average prize per round is about $\sum x\,p(x)$.
+
+\begin{definition}{Expected value}\label{def:m10-2mean}\index{expected value}\index{mean|see{expected value}}
+The \textbf{expected value} or \textbf{mean} of $X$ is $\ \mathrm E\,X=\sum\limits_xx\,p(x)\ $ or $\ \mathrm E\,X=\int_{-\infty}^\infty x\,f(x)\,dx$, provided that the sum or the integral converges absolutely. It is often called $\mu$.
+\end{definition}
+
+\begin{theorem}{Rules for expected values}\label{thm:m10-2mean}\index{linearity!of the expected value}\index{tail formula}
+If the sums and integrals converge absolutely,
+\begin{parts}
+\item $\mathrm E\,g(X)=\sum\limits_xg(x)\,p(x)$ or $\int g(x)f(x)\,dx$, so you don't need the law of $g(X)$,
+\item $\mathrm E(aX+bY+c)=a\,\mathrm E\,X+b\,\mathrm E\,Y+c$ for all $X$ and $Y$, dependent ones too,
+\item $\mathrm E\,XY=\mathrm E\,X\cdot\mathrm E\,Y$ for \emph{independent} $X$ and $Y$,
+\item for $X\ge0$, $\mathrm E\,X=\int_0^\infty\mathrm P(X>t)\,dt$. If $X$ takes only whole values, this is $\sum_{k\ge0}\mathrm P(X>k)$.
+\end{parts}
+\end{theorem}
+\begin{proof}
+For countable $\Omega$, $\mathrm E\,X=\sum_\omega X(\omega)\,\mathrm P(\omega)$: group the outcomes by the value of $X$. Grouped by the value of $X$ again, $\sum_\omega g(X(\omega))\,\mathrm P(\omega)$ gives (a), and (b) adds two series. For (c), $\sum_{x,y}xy\,\mathrm P(X=x)\,\mathrm P(Y=y)$ is a product of two sums. (With densities, (b) and (c) follow in Chapter~3. Volume~M31, Chapter~3, proves all this for every law.)
+
+(d) $\int_0^\infty\mathrm P(X>t)\,dt=\int_0^\infty\int_t^\infty f(x)\,dx\,dt$ is an integral over the region $0<t<x$. In the other order it is $\int_0^\infty\int_0^xf(x)\,dt\,dx=\int_0^\infty x\,f(x)\,dx$. With sums in place of the integrals over $x$ it is the same.
+\end{proof}
+
+Throw a die until the first six comes, at throw $T$. Then $\mathrm P(T>k)=\bigl(\frac56\bigr)^k$, and by (d) $\mathrm E\,T=\sum_k\bigl(\frac56\bigr)^k=6$. In the same way a trial that succeeds with probability $p$ needs $\frac1p$ attempts on average.
+
+\textbf{A mean can be missing.}\index{St.\ Petersburg game} A casino flips a coin until the first head. If it comes at flip $k$, you get $2^k$ dollars. The mean $\sum_k2^k\cdot2^{-k}=1+1+\cdots$ is infinite. But nobody should pay a million to play, since half of all games bring 2 dollars. If the casino can pay at most $2^{20}$ dollars, about a million, the mean is only $20+1=21$ dollars.
+
+\quickq{$X$ is uniform on $[0,1]$, so $f=1$ there. Find $\mathrm E\,X$, $\mathrm E\,X^2$ and $\mathrm E\,\frac1X$.}
+
+\section{Counting with indicators}
+
+\keyidea{Write a count as a sum of variables that are 0 or 1. The mean of each is a probability, and the means add.}
+
+The \term[indicator]{indicator} $1_A$ of an event is 1 if $A$ happens and 0 if not. So $\mathrm E\,1_A=\mathrm P(A)$.
+
+\begin{example}{Hats, boxes and a full set}\label{ex:m10-2count}\index{matching problem}\index{collecting a full set}
+\step{(a) Hats} $n$ people take their hats back at random. Let $A_i$ be ``person $i$ gets their own''. The number of matches is $X=1_{A_1}+\cdots+1_{A_n}$, and $\mathrm P(A_i)=\frac1n$. So $\mathrm E\,X=n\cdot\frac1n=1$, for 3 people as for 100. The $A_i$ depend on each other, and it doesn't matter.
+
+\step{(b) Empty boxes} Drop $m$ balls into $n$ boxes at random. Box $i$ stays empty with $\bigl(1-\frac1n\bigr)^m$, so on average $n\bigl(1-\frac1n\bigr)^m\approx n\,e^{-m/n}$ boxes are empty.
+
+\step{(c) A full set} Each pack holds one of $n$ cards at random. How many packs until you have all? With $j$ cards still missing, a pack brings a new one with $\frac jn$, so this takes $\frac nj$ packs on average. Together
+\[\mathrm E\,N=n\left(1+\tfrac12+\tfrac13+\cdots+\tfrac1n\right).\]
+For $n=50$ it is 225.0. The last card alone costs 50 packs.
+\end{example}
+
+\quickq{A fair coin is flipped 20 times. What is the mean number of runs (blocks of equal results, so HHTH has 3)?}
+
+\section{Variance}
+
+\keyidea{The variance is the mean squared distance from the mean. For independent variables variances add, so the spread of a sum of $n$ copies grows only like $\sqrt n$.}
+
+\begin{definition}{Variance and covariance}\label{def:m10-2var}\index{variance}\index{covariance}\index{standard deviation}
+Let $\mathrm E\,X=\mu$ and $\mathrm E\,X^2<\infty$. The \textbf{variance} is $\operatorname{Var}X=\mathrm E(X-\mu)^2$, and the \textbf{standard deviation} is $\sigma=\sqrt{\operatorname{Var}X}$. For two such variables the \textbf{covariance} is $\operatorname{Cov}(X,Y)=\mathrm E\bigl((X-\mathrm E\,X)(Y-\mathrm E\,Y)\bigr)$.
+\end{definition}
+
+\begin{theorem}{Rules for variances}\label{thm:m10-2var}
+\begin{parts}
+\item $\operatorname{Var}X=\mathrm E\,X^2-\mu^2$, $\ \operatorname{Cov}(X,Y)=\mathrm E\,XY-\mathrm E\,X\,\mathrm E\,Y$, $\ \operatorname{Var}(aX+b)=a^2\operatorname{Var}X$.
+\item $\operatorname{Var}(X_1+\cdots+X_n)=\sum_i\operatorname{Var}X_i+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)$.
+\item If each two of the $X_i$ are independent, all covariances are 0 and the variances add.
+\end{parts}
+\end{theorem}
+\begin{proof}
+Multiply out and use linearity: $\mathrm E(X^2-2\mu X+\mu^2)=\mathrm E\,X^2-2\mu^2+\mu^2$. In (b), $\bigl(\sum(X_i-\mu_i)\bigr)^2$ has the squares and each mixed product twice. (c) is Theorem~\ref{thm:m10-2mean}(c).
+\end{proof}
+
+An indicator has $\mathrm E\,1_A^2=\mathrm P(A)=p$, so its variance is $p-p^2=p(1-p)$. The share of successes in $N$ independent trials then has the variance $\frac1{N^2}\cdot Np(1-p)$ and the standard deviation $\sqrt{p(1-p)/N}$. This is the typical error we used in the lab of Chapter~1.
+
+For the hats the terms aren't independent. But $X^2=\sum_i1_{A_i}+\sum_{i\ne j}1_{A_i\cap A_j}$, and two given people both get their own hats with $\frac1{n(n-1)}$. So $\mathrm E\,X^2=1+n(n-1)\cdot\frac1{n(n-1)}=2$, and the variance is 1 for every $n\ge2$.
+
+\begin{mistake}
+``$\operatorname{Var}(X-Y)=\operatorname{Var}X-\operatorname{Var}Y$.'' For independent variables it is the \emph{sum}: the factor $-1$ is squared. The spread of a difference is as large as that of a sum.
+\end{mistake}
+
+\quickq{Ten resistors of 100 ohms are in series. Each has the standard deviation 2 ohms. Find that of the total if they are independent, and if all ten come out equal.}
+
+\section{Coin flips and rare events}
+
+\keyidea{Independent trials with the same probability $p$ lead to a handful of laws. If there are many trials and success is rare, only the mean number $\lambda=np$ matters.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}L{49mm}lll@{}}\toprule
+$X$ is the number of & $\mathrm P(X=k)$, $\ q=1-p$ & mean & variance\\\midrule
+successes in $n$ trials: \term[binomial law]{binomial} & $\binom nkp^kq^{n-k}$ & $np$ & $npq$\\
+trials until the first success: \term[geometric law]{geometric} & $q^{k-1}p$, $\ k\ge1$ & $\frac1p$ & $\frac q{p^2}$\\
+trials until success number $r$: \term[negative binomial law]{negative binomial} & $\binom{k-1}{r-1}p^rq^{k-r}$, $\ k\ge r$ & $\frac rp$ & $\frac{rq}{p^2}$\\
+good ones among $n$ drawn from $M$, of which $K$ are good, none put back: \term[hypergeometric law]{hypergeometric} & $\binom Kk\binom{M-K}{n-k}\big/\binom Mn$ & $n\frac KM$ & $n\frac KM\bigl(1-\frac KM\bigr)\frac{M-n}{M-1}$\\
+rare events: \term[Poisson law]{Poisson} & $e^{-\lambda}\frac{\lambda^k}{k!}$, $\ k\ge0$ & $\lambda$ & $\lambda$\\\bottomrule
+\end{tabular}
+\end{center}
+
+A given order with $k$ successes has the probability $p^kq^{n-k}$, and there are $\binom nk$ orders. Means and variances come from sums: a binomial variable is a sum of $n$ independent indicators, and trials until success number $r$ are $r$ independent geometric waits. (Problems~3 and~13 do the rest.) With \cmd{q = 1 - p}, these lines make $N$ random numbers of each kind:\index{random numbers!discrete laws}
+\begin{code}
+sum(rand(N, n) < p, 2)                              % binomial
+ceil(log(rand(N, 1))/log(q))                        % geometric
+[s, P] = sort(rand(N, M), 2);  sum(P(:, 1:n) <= K, 2)   % hypergeometric
+sum(cumprod(rand(N, 50), 2) > exp(-lambda), 2)      % Poisson, lambda <= 20
+\end{code}
+
+\begin{theorem}{Poisson limit}\label{thm:m10-2poisson}\index{Poisson limit}
+If $n\to\infty$ and $np_n\to\lambda$, then $\binom nkp_n^k(1-p_n)^{n-k}\to e^{-\lambda}\frac{\lambda^k}{k!}$ for each $k$.
+\end{theorem}
+\begin{proof}
+Let $\lambda_n=np_n$. The left side is $\frac{\lambda_n^k}{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}\cdot(1-p_n)^{-k}\cdot\bigl(1-\frac{\lambda_n}n\bigr)^n$. The first factor tends to $\frac{\lambda^k}{k!}$, the next two to 1, and the last to $e^{-\lambda}$, since $n\ln\bigl(1-\frac{\lambda_n}n\bigr)\to-\lambda$.
+\end{proof}
+
+If 1{,}000 chips are faulty with 0.003 each, all are good with $0.997^{1000}=0.0496$, and the Poisson law with $\lambda=3$ says $e^{-3}=0.0498$. The trials may even depend on each other a little: hats that find their owner are rare for each person, and their number is close to Poisson with $\lambda=1$ (Problem~21 of Chapter~1). Volume~M66, Chapter~3, proves a bound for such cases.
+
+\textbf{Add and thin out.}\index{Poisson law!sum and selection} If $X$ and $Y$ are independent and Poisson with means $\lambda$ and $\mu$, then $X+Y$ is Poisson with the mean $\lambda+\mu$, because $\sum_je^{-\lambda}\frac{\lambda^j}{j!}e^{-\mu}\frac{\mu^{k-j}}{(k-j)!}=e^{-(\lambda+\mu)}\frac{(\lambda+\mu)^k}{k!}$ by the binomial theorem. If each of the $X$ events is noticed independently with probability $p$, the noticed ones are Poisson with the mean $p\lambda$, independent of the missed ones (Problem~22).
+
+\quickq{A page has 0.4 typing errors on average. How likely is at most one error in 10 pages?}
+
+\section{Waiting without memory}
+
+\keyidea{A wait without memory has an exponential law. A visitor who comes at a random time meets long gaps, and waits $\frac{\mathrm E\,G^2}{2\,\mathrm E\,G}$ on average.}
+
+$T$ is \term[exponential law]{exponential} with the rate $\lambda>0$ if $\mathrm P(T>t)=e^{-\lambda t}$ for $t\ge0$. The density is $\lambda e^{-\lambda t}$. By the tail formula $\mathrm E\,T=\frac1\lambda$, and by parts $\mathrm E\,T^2=\frac2{\lambda^2}$, so $\sigma=\frac1\lambda$ as well.
+
+\begin{theorem}{No memory}\label{thm:m10-2memory}\index{no memory}
+Let $T>0$ satisfy $\mathrm P(T>s+t\mid T>s)=\mathrm P(T>t)$ for all $s,t>0$, with $\mathrm P(T>s)>0$ for every $s$. Then $T$ is exponential. If $T$ takes only the values $1,2,3,\dots$ and this holds for whole $s,t$, it is geometric. Both laws do have this property.
+\end{theorem}
+\begin{proof}
+Let $R(t)=\mathrm P(T>t)$. The condition says $R(s+t)=R(s)\,R(t)$, and $q^t$ and $e^{-\lambda t}$ satisfy this. Conversely, it gives $R(n)=R(1)^n$ for whole $n$. In the discrete case this is the geometric law with $q=R(1)$. For a fraction, $R\bigl(\frac mn\bigr)^n=R(m)=R(1)^m$, so $R(r)=R(1)^r$ for all fractions $r>0$. $R$ never rises, and any $t$ lies between fractions as close to it as we like, so $R(t)=R(1)^t$. Since $R(t)\to0$, we have $R(1)<1$, and $R(t)=e^{-\lambda t}$ with $\lambda=-\ln R(1)>0$.
+\end{proof}
+
+In general the \term{hazard} $h(t)=\frac{f(t)}{1-F(t)}$ is the failure rate of those that have lasted until $t$. From $h=-\frac d{dt}\ln(1-F)$ we get $1-F(t)=e^{-\int_0^th(s)\,ds}$. Exponential means constant hazard: no aging. If independent parts fail with the rates $\lambda_1,\dots,\lambda_n$, the first failure comes after more than $t$ with $e^{-\lambda_1t}\cdots e^{-\lambda_nt}$. So it is exponential too, with the rate $\lambda_1+\cdots+\lambda_n$.
+
+\textbf{The random visitor.}\index{random visitor}\index{inspection paradox} Let the gaps between buses be independent copies of $G$. After $n$ buses the sawtooth of Figure~\ref{fig:m10-2saw} has the average height $\frac{\frac12(G_1^2+\cdots+G_n^2)}{G_1+\cdots+G_n}$. For large $n$ averages come close to means (Chapter~4), so the mean wait is
+\[\frac{\mathrm E\,G^2}{2\,\mathrm E\,G}=\frac\mu2\left(1+\frac{\sigma^2}{\mu^2}\right).\]
+Half a gap is the least, and irregularity is what you pay on top. For exponential gaps $\sigma=\mu$, and you wait a full $\mu=10$ minutes. You can also see this from the lack of memory: whenever you come, the rest of the gap has the same law as a new one. Gaps of this kind make a \term{Poisson process}: the number of buses in a time $t$ has the Poisson law with the mean $\lambda t$, and the numbers in separate time spans are independent (proved in Volume~M28, Chapter~5). This is how the Poisson line of the last section works: the gaps $-\ln U_i$ add up to less than $\lambda$ as long as $U_1\cdots U_k>e^{-\lambda}$.
+
+\quickq{Half of the gaps are 2 minutes, half are 18, at random. Find the mean wait.}
+
+\section{The normal law, and new variables from old}
+
+\keyidea{Every normal variable is $\mu+\sigma Z$ with one standard $Z$. The density of $h(X)$ follows from $F$ by the chain rule, and $F^{-1}$ turns uniform random numbers into any law you want.}
+
+\begin{definition}{Normal law}\label{def:m10-2normal}\index{normal law}\index{standard normal law}
+$Z$ is \textbf{standard normal} if it has the density $\varphi(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}$. Its distribution function is $\Phi(z)=\frac12\bigl(1+\operatorname{erf}\frac z{\sqrt2}\bigr)$. For $\sigma>0$ the law of $X=\mu+\sigma Z$ is called $N(\mu,\sigma^2)$. The second entry is the \emph{variance}.
+\end{definition}
+
+The area is 1 by Volume~M6, Chapter~3. $\mathrm E\,Z=0$ by symmetry, and by parts $\operatorname{Var}Z=\int z\cdot z\varphi(z)\,dz=\int\varphi(z)\,dz=1$. So $X$ has the mean $\mu$ and the variance $\sigma^2$. To find a probability, \term[standardizing]{standardize}: $\mathrm P(X\le x)=\Phi\bigl(\frac{x-\mu}\sigma\bigr)$. $X$ lies within 1, 2 and 3 standard deviations of $\mu$ with 68.3\%, 95.4\% and 99.7\%. If a machine fills bags with $N(1005,4^2)$ grams, a bag holds less than 1{,}000~g with $\Phi(-1.25)\approx10.6\%$. Chapter~4 shows why sums of many small effects follow this law.
+
+\begin{theorem}{Change of variable}\label{thm:m10-2change}\index{change of variable!for a density}\index{inverse method}
+\begin{parts}
+\item Let $X$ have the density $f$ and its values in an open interval $I$, on which $h$ is differentiable with $h'>0$ or $h'<0$ throughout. Then for $y$ in $h(I)$, $Y=h(X)$ has the density $f\bigl(h^{-1}(y)\bigr)\,\bigl|(h^{-1})'(y)\bigr|$.
+\item Let $F$ be continuous, and strictly increasing where $0<F<1$. If $U$ is uniform on $[0,1]$, then $F^{-1}(U)$ has the distribution function $F$. If $X$ has it, $F(X)$ is uniform.
+\end{parts}
+\end{theorem}
+\begin{proof}
+(a) For $h'>0$, $\mathrm P(Y\le y)=\mathrm P(X\le h^{-1}(y))=F(h^{-1}(y))$. Differentiate. For $h'<0$ it is $1-F(h^{-1}(y))$, and the minus sign makes the factor positive. (b) $\mathrm P(F^{-1}(U)\le x)=\mathrm P(U\le F(x))=F(x)$, and $\mathrm P(F(X)\le u)=\mathrm P(X\le F^{-1}(u))=u$.
+\end{proof}
+
+If $h$ isn't monotone, start from the distribution function. For $Y=Z^2$, $\mathrm P(Y\le y)=\Phi(\sqrt y)-\Phi(-\sqrt y)=2\Phi(\sqrt y)-1$, so the density is $\frac1{\sqrt y}\,\varphi(\sqrt y)=\frac1{\sqrt{2\pi y}}e^{-y/2}$ for $y>0$. Volume~M11 builds its tests on this law. For an exponential law, solve $u=1-e^{-\lambda t}$: the number $-\frac1\lambda\ln(1-U)$ is an exponential wait.
+
+\quickq{$U$ is uniform on $[0,1]$. Find the density of $V=U^2$. Which $h(U)$ has the density $2x$ on $[0,1]$?}
+
+\lab{Waiting for a bus}{\cmd{interp1}}
+
+\cmd{simlaw(Finv, n)}, printed below, makes $n$ random numbers from $F^{-1}$. It prints their mean and variance with nearly exact values in brackets: averages over 100{,}000 even steps of $u$ in $F^{-1}(u)$.
+
+The script lets 100{,}000 buses run with fixed, uniform and exponential gaps, all with the mean 10, and sends 100{,}000 passengers at random times. \cmd{interp1(T, T, v, 'next')} finds for each entry of \cmd{v} the next entry of the list \cmd{T}, and \cmd{'previous'} the one before.
+
+\labcode{labs/ch02_bus.m}
+\labout{labs/out/ch02_bus.txt}
+
+The gap that a passenger meets has the mean $\frac{\mathrm E\,G^2}{\mathrm E\,G}$. Expect errors of about 0.1 in the last row.
+
+\textbf{Now you.} (a)~\cmd{[s, P] = sort(rand(1e4, n), 2)} puts a random order of $1,\dots,n$ into each row of \cmd{P}. Check the mean and the variance of the number of matches for $n=5$ and $n=100$. (b)~Collect 50 cards until the set is complete, 1{,}000 times. Compare with 225.0, and look at the spread. (c)~Compare the binomial law with $n=1{,}000$, $p=0.003$ and the Poisson law with $\lambda=3$ for $k=0,\dots,8$, by formula. (d)~Bunching: a third of the gaps are 1 minute, the rest 14.5. Predict the mean wait, then simulate.
+
+\begin{keepbox}{Random numbers with any law}
+\labcode{labs/simlaw.m}
+\end{keepbox}
+
+\projectstep{Fit a law to the gaps between arrivals by its mean: exponential, or geometric in one-second slots.}
+
+\begin{chaptersummary}
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}L{31mm}L{118mm}@{}}\toprule
+Law & $F(x)=\mathrm P(X\le x)$; $\ p(x)=\mathrm P(X=x)$, or a density $f=F'$\\
+Mean & $\mathrm E\,g(X)=\sum g\,p$ or $\int gf$; always $\mathrm E(X+Y)=\mathrm E\,X+\mathrm E\,Y$\\
+Variance & $\mathrm E\,X^2-\mu^2$; $\ \operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y+2\operatorname{Cov}(X,Y)$\\
+Uniform on $[a,b]$ & density $\frac1{b-a}$, mean $\frac{a+b}2$, variance $\frac{(b-a)^2}{12}$; \ \cmd{a + (b-a)*rand(n,1)}\\
+Exponential & $\mathrm P(T>t)=e^{-\lambda t}$, mean and $\sigma$ $\frac1\lambda$; \ \cmd{-log(1 - rand(n,1))/lam}\\
+Normal $N(\mu,\sigma^2)$ & $\mathrm P(X\le x)=\Phi\bigl(\frac{x-\mu}\sigma\bigr)$; \ \cmd{mu + s*randn(n,1)}\\
+Random visitor & mean wait $\frac{\mathrm E\,G^2}{2\,\mathrm E\,G}$\\
+New from old & density $f(h^{-1}(y))\,|(h^{-1})'(y)|$; $\ F^{-1}(U)$ has the law $F$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+$X$ takes the values 1, 2, 3, 4 with $\mathrm P(X=x)=cx$. Find $c$, $F(2.5)$, the median, the mean and the variance.
+\end{problem}
+\begin{problem}
+A density is $f(x)=c\,x(2-x)$ on $[0,2]$ and 0 elsewhere. Find $c$, $\mathrm E\,X$, $\operatorname{Var}X$ and $\mathrm P(X>1.5)$.
+\end{problem}
+\begin{problem}
+$T$ is geometric: the first success in trials with probability $p$, and $q=1-p$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item After a failure everything starts again. Explain $\mathrm E\,T^2=p+q\,\mathrm E(1+T)^2$. (You may use that $\mathrm E\,T^2$ is finite.)\item Find $\operatorname{Var}T$.\item Find mean and variance of the number of trials until success number $r$.\end{mbrow}
+\end{problem}
+\begin{problem}
+$X$ and $Y$ are independent with means 3 and $-1$ and standard deviations 2 and 1. Find mean and variance of $2X-3Y+1$, and also $\mathrm E\,XY$, $\mathrm E\,X^2$ and $\mathrm E(X-Y)^2$.
+\end{problem}
+\begin{problem}
+Name the law, then calculate. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item At least two sixes in 10 throws of a die.\item You take 5 of 20 batteries, of which 4 are empty. None of yours is empty.\item A phone gets 2 calls an hour at random. No call comes in the next two hours.\item The third head comes at flip 6.\end{mbrow}
+\end{problem}
+\begin{problem}
+Test scores follow $N(100,15^2)$. Find, with \cmd{erf} and \cmd{erfinv} or with the numbers in the text, \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $\mathrm P(85<X<115)$,\item $\mathrm P(X>130)$,\item the score that 90\% don't reach.\end{mbrow}
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A density is never larger than 1.\item If $\operatorname{Cov}(X,Y)=0$, then $X$ and $Y$ are independent.\item $\operatorname{Var}(X+X)=2\operatorname{Var}X$.\item $\mathrm P(X>\mathrm E\,X)=\frac12$ for every continuous $X$.\item $\mathrm E\,X^2\ge(\mathrm E\,X)^2$ if both exist.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+\index{overbooking}An airline sells 186 tickets for 180 seats. Each passenger stays away with probability 0.05, independently. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How likely is it that there are too few seats? Write the sum, and calculate it with \cmd{nchoosek} or \cmd{cumprod}.\item What does the Poisson law give?\item Why is the independence doubtful, and in which direction does the answer move?\end{mbrow}
+\end{problem}
+\begin{problem}
+\index{group testing}A lab mixes $k$ blood samples and tests the mixture. If it is negative, all $k$ are clear with one test. If it is positive, all $k$ are tested one by one. Each sample is positive with probability $p$, independently. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the mean number of tests per sample is $1+\frac1k-(1-p)^k$.\item Which $k$ is best for $p=0.01$, and how much work does it save?\item What changes for $p=0.3$?\end{mbrow}
+\end{problem}
+\begin{problem}
+The hazard of a machine grows with its age: $h(t)=\frac{2t}{\theta^2}$ with $\theta=8$ years. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\mathrm P(T>t)$ and the density.\item Compare $\mathrm P(T>4)$ with $\mathrm P(T>8\mid T>4)$. What does it mean?\item Find the median and, with the tail formula, the mean.\end{mbrow}
+\end{problem}
+\begin{problem}
+Three parts of a server have independent exponential lifetimes with the means 100, 200 and 300 weeks. The server stops with the first failure. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find its mean life and the probability that it runs for 30 weeks.\item Now two servers with exponential lives of mean 100 weeks run side by side. Use $\mathrm P(\max>t)=2e^{-t/100}-e^{-t/50}$ (why?) to find the mean time until both have failed. Why isn't it 200?\end{mbrow}
+\end{problem}
+\begin{problem}
+\index{newsvendor problem}A flower shop buys $q$ bunches in the morning for 4 dollars each and sells them for 10. What is left in the evening is thrown away. The demand $D$ is about uniform on $[20,80]$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show with the tail formula that the mean number sold is $\int_0^q\mathrm P(D>t)\,dt$.\item Which $q$ gives the largest mean profit? Compare it with buying the mean demand, 50.\item Give the rule for any $F$, cost $c$ and price $s>c$.\end{mbrow}
+\end{problem}
+\begin{problem}
+An auditor draws 50 of 500 bills. Of the 500, 40 contain an error. Let $X$ be the number of wrong bills in the sample. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write $X=I_1+\cdots+I_{50}$ with $I_j$ for ``bill $j$ of the sample is wrong''. Find $\operatorname{Cov}(I_1,I_2)$, and derive the variance in the table of Section~2.5.\item Compare $\sigma$ with that of 50 draws \emph{with} putting back.\item How likely is a sample without any error?\end{mbrow}
+\end{problem}
+\begin{problem}
+\index{Cauchy law}A lighthouse stands 1~km off a straight coast. It turns evenly, and at a random time its beam points at the angle $\theta$, uniform in $(-\frac\pi2,\frac\pi2)$, from the shortest way to the coast. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the density of the point $X=\tan\theta$ where the beam hits the coast.\item How likely is $|X|>10$?\item Show that $\mathrm E\,X$ doesn't exist, although the density is symmetric.\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item Line~A runs every 12 minutes sharp. Line~B has gaps with the mean 9 and the standard deviation 9. Which one do you wait for longer?\item A college has four courses with 10, 20, 30 and 140 students and says that its mean class size is 50. Which mean class size do the students see? What has this to do with buses?\end{mbrow}
+\end{problem}
+\begin{problem}
+\index{cluster}A rare illness hits 4 people a year on average in a city of a million, independently of each other. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How likely is it that one given city has 10 or more cases in a year?\item A country has 100 such cities. How likely is it that at least one of them has such a year?\item A newspaper reports 10 cases in one city and asks for the cause. What do you answer?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) A list of 200 fair coin flips. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Estimate by simulation the probability that somewhere at least 7 heads come in a row.\item Find with indicators the mean number of places where such a run begins, and compare $1-e^{-\text{mean}}$ with (a).\item Someone hands you a list of ``200 flips'' without any run of 6 equal results. Do you believe that it came from a coin? (Simulate again.)\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+A fund multiplies your money every year by 1.5 or by 0.6, each with probability $\frac12$, independently. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the mean of the factor after 100 years.\item Find its median, from the median number of good years.\item How likely is it that you have gained anything at all after 100 years?\item Explain how all three can be true at once. Which number would you put in the advertisement, and which one would you want to know?\end{mbrow}
+\end{problem}
+\begin{problem}
+A truck drives 60~km at a constant speed $V$, which is uniform between 30 and 90~km/h. Paul says: ``The mean speed is 60, so the trip takes one hour on average.'' Find the right value, and explain why the mean of $\frac{60}V$ must be larger than an hour. For which quantity would Paul be right?
+\end{problem}
+\begin{problem}
+For which of these lives is the exponential law a fair model, and what does the hazard look like in the other cases? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A glass in a restaurant kitchen,\item a car tire,\item a new electronic board from a careless factory,\item the time until a radioactive atom decays,\item a human life.\end{mbrow} Does it help to replace an exponential part before it fails?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Empty boxes.) $m$ balls fall into $n$ boxes, each ball into a uniform random box, independently. $X$ is the number of empty boxes. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\mathrm E\,X$ and $\operatorname{Var}X$.\item Let $n\to\infty$ and $m=cn$ with a fixed $c>0$. Show that $\frac{\mathrm E\,X}n\to e^{-c}$ and $\frac{\operatorname{Var}X}n\to e^{-c}-(1+c)\,e^{-2c}$.\item If the boxes were independent, the second limit would be $e^{-c}-e^{-2c}$. Why is the true spread smaller?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Thinning.) The number $N$ of emails in a day is Poisson with the mean $\lambda$. Each is spam with probability $p$, independently of the others and of $N$. Let $S$ be the number of spam mails and $R$ that of the others. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $S$ and $R$ are independent and Poisson with the means $p\lambda$ and $(1-p)\lambda$.\item On a day with 30 spam mails, how many others do you expect? What if $N$ were always exactly $\lambda$?\item Conversely, let $S$ and $R$ be independent and Poisson with the means $a$ and $b$. Which law has $S$ if you know that $S+R=n$?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Only the exponential law.)\index{random visitor} Gaps between buses are independent copies of $G>0$ with $\mathrm E\,G=\mu$. A visitor comes at a uniform random time in a very long span, and $W$ is the wait. Let $R(t)=\mathrm P(G>t)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Look at the sawtooth of Figure~\ref{fig:m10-2saw} at the height $w$ and explain why $\mathrm P(W>w)=\frac1\mu\,\mathrm E\max(G-w,0)$.\item Show that this is $\frac1\mu\int_w^\infty R(t)\,dt$. Which density has $W$?\item Suppose that $W$ has the same law as $G$. Prove that $G$ is exponential.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Records.)\index{record} In a climate that doesn't change, the hottest days of the years $1,2,\dots,n$ come in random order, all $n!$ orders equally likely and without ties. Year $k$ is a \emph{record} if it is hotter than all years before. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that year $k$ is a record with the probability $\frac1k$.\item Show that ``$k$ is a record'' and ``$j$ is a record'' are independent for $j<k$.\item Find mean and variance of the number of records, and calculate them for $n=100$.\item In the last 50 of 100 years someone counts 6 records. What does the model say about this?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Buffon's needle without an integral.)\index{Buffon's needle!without an integral} Boards have the width $d$. A wire that is made of straight pieces, with the total length $l$, is thrown on the floor. $X$ is the number of points where it crosses a gap. Let $g(l)$ be the mean number of crossings for one straight needle of length $l$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $g(a+b)=g(a)+g(b)$, and conclude as in Theorem~\ref{thm:m10-2memory} that $g(l)=Cl$.\item Show that $\mathrm E\,X=Cl$ for every wire of this kind, however it is bent.\item Throw a circle with diameter $d$. How often does it cross? Find $C$. (You may use that the result of (b) holds for smooth curves, as limits.)\item Get Buffon's formula for a needle with $l\le d$. What does $\mathrm E\,X$ mean if $l>d$?\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems

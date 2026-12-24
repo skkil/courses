@@ -1,0 +1,271 @@
+\chapter{Markov Chains}
+
+\begin{opening}
+A server is up, slow or down, and what the next hour brings depends only on this one. What share of the year is it down, and when does it fail for the first time?
+\end{opening}
+
+\bigpicture
+
+The arrows in the figure show the chances for the next hour. Whether the server is down in three hours depends on how it is now. For next week it doesn't: the chain forgets where it began, and the three states take fixed shares of the time. You find them with a balance, because in the long run the server goes down as often as it comes up again. This gives 3.5\% down, or 307 hours in a year.
+
+The second question has a different kind of answer. How long until the first failure? Look one hour ahead, and you get one equation for the mean time from each state. The answer is 55 hours. The same method tells a gambler how likely ruin is.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,baseline=(d.south),st/.style={circle,draw=mbblue,line width=0.9pt,fill=mbtint,minimum size=11mm,inner sep=0pt},lk/.style={maparrow}]
+\node[st](u)at(0,0){up};\node[st](s)at(4.4,0){slow};\node[st](d)at(2.2,-2.6){down};
+\begin{scope}[text=black]
+\draw[lk](u)to[bend left=12]node[anchor=south,black]{0.04}(s);\draw[lk](s)to[bend left=12]node[anchor=north,black]{0.30}(u);
+\draw[lk](u)to[bend left=12]node[pos=0.62,anchor=south west,inner sep=1pt,black]{0.01}(d);\draw[lk](d)to[bend left=12]node[anchor=north east,inner sep=2pt,black]{0.50}(u);
+\draw[lk](s)to node[anchor=north west,inner sep=2pt,black]{0.10}(d);
+\draw[lk](u)to[out=205,in=155,looseness=5]node[anchor=east,black]{0.95}(u);\draw[lk](s)to[out=25,in=-25,looseness=5]node[anchor=west,black]{0.60}(s);
+\draw[lk](d)to[out=20,in=-30,looseness=5]node[anchor=west,black]{0.50}(d);
+\end{scope}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[mbaxis,grid=none,axis x line=bottom,axis y line=left,width=7.4cm,height=4.9cm,xmin=0,xmax=14.6,ymin=0,ymax=0.128,xtick={5,10},ytick={0.0351,0.1},yticklabels={3.5\%,10\%},xlabel={hours from now},ylabel={probability to be down},every axis x label/.style={at={(1,0)},anchor=north east,yshift=-9pt},every axis y label/.style={at={(0,1)},anchor=south west,xshift=-4mm}]
+\draw[helper](axis cs:0,0.0351)--(axis cs:14.5,0.0351);
+\addplot[main,mark=*,mark size=1.1pt]coordinates{(0,0.0000)(1,0.0100)(2,0.0185)(3,0.0246)(4,0.0287)(5,0.0313)(6,0.0329)(7,0.0338)(8,0.0344)(9,0.0347)(10,0.0349)(11,0.0350)(12,0.0350)(13,0.0351)(14,0.0351)};
+\addplot[other,mark=o,mark size=1.3pt]coordinates{(0,0.0000)(1,0.1000)(2,0.1130)(3,0.0988)(4,0.0804)(5,0.0649)(6,0.0538)(7,0.0465)(8,0.0418)(9,0.0390)(10,0.0373)(11,0.0363)(12,0.0358)(13,0.0355)(14,0.0353)};
+\node[font=\small,anchor=west]at(axis cs:2.9,0.108){slow now};\node[font=\small,anchor=west,mbblue]at(axis cs:3.0,0.014){up now};
+\end{axis}
+\end{tikzpicture}
+\caption{The chain, and the probability that the server is down some hours later.}\label{fig:m10-5server}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{8\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{5.5mm plus 2mm}{2mm}\tcbset{mbframe/.append style={before skip=3.2mm,after skip=3.2mm,top=2.2mm,bottom=2.2mm}}
+\section{One step of memory}
+
+\keyidea{Collect the chances of one step in a matrix $P$. Then the law after $n$ steps is $\vc vP^n$.}
+
+\begin{definition}{Markov chain}\label{def:m10-5chain}
+A sequence $X_0,X_1,X_2,\dots$ with values in a finite set of \emph{states} $1,\dots,m$ is a \term{Markov chain} with the \term{transition matrix} $P$ if for all states, whenever the condition has a positive probability,
+\[\mathrm P(X_{n+1}=j\mid X_n=i,\,X_{n-1}=i_{n-1},\dots,X_0=i_0)=p_{ij}.\]
+\end{definition}
+
+So given the present, the past doesn't matter, and the rule is the same at all times. $P$ has no negative entry, and each \emph{row} adds to 1: row $i$ says what happens to state $i$. We write the law of $X_n$ as a \emph{row} $\vc v$ with the entries $\mathrm P(X_n=i)$. By total probability the next law has the entries $\sum_iv_ip_{ij}$. This is $\vc vP$, and $n$ steps later the law is $\vc vP^n$. The entry $(i,j)$ of $P^n$ is the probability to go from $i$ to $j$ in $n$ steps. (Volume~M5, Chapter~3 wrote laws as columns. Its Markov matrix $M$ is our $P^T$, and all its results hold with rows in place of columns.)
+
+For the server, with the order up, slow, down,
+\[P=\begin{bmatrix}0.95&0.04&0.01\\0.30&0.60&0.10\\0.50&0&0.50\end{bmatrix},\qquad(1,0,0)\,P^2=(0.95,0.04,0.01)\,P=(0.9195,\,0.0620,\,0.0185).\]
+
+Is a real process Markov? You can often make it so. If the weather depends on the last two days, take \emph{pairs} of days as states. The price is a larger matrix.
+
+\projectstep{Take the number of customers present as the state and one second as the step. You need only the chances of an arrival and of a finished service.}
+
+\quickq{The server is slow now. How likely is it down in two hours?}
+
+\section{Where a chain can go}
+
+\keyidea{States that lead to each other form a class. In the end a finite chain is caught in a class without an exit. A class may have a rhythm, its period.}
+
+State $i$ \emph{leads to} $j$ if $P^n$ has a positive entry $(i,j)$ for some $n\ge0$. States that lead to each other form a \term[class of states]{class}. A class is \term[closed class]{closed} if no arrow leaves it. If all states form one class, the chain is \term[irreducible chain]{irreducible}. A state is \term[recurrent state]{recurrent} if the chain returns to it with probability 1, and otherwise \term[transient state]{transient}.
+
+\begin{theorem}{Classes of a finite chain}\label{thm:m10-5classes}
+A finite chain has at least one closed class. A state is recurrent exactly if its class is closed. If a set $A$ of states can be reached from every state, then the time $T$ until the chain is in $A$ has a finite mean, from every start.
+\end{theorem}
+\begin{proof}[Proof]
+If an arrow leaves a class, no way leads back, or the class would have been larger. So the states of a class that isn't closed are transient. And since there are only finitely many classes to leave, some class must be closed.
+
+Now let every state lead to $A$. With $m$ states, a shortest way to $A$ has at most $m$ steps. So there is an $\varepsilon>0$ such that, wherever the chain is, it reaches $A$ within the next $m$ steps with a probability of at least $\varepsilon$. Then $\mathrm P(T>km)\le(1-\varepsilon)^k$, so $T$ is finite with probability 1, and $\mathrm E\,T=\sum_n\mathrm P(T>n)$ is finite. In a closed class take $A=\{i\}$: the chain returns to $i$ with probability 1.
+\end{proof}
+
+The \term[period of a state]{period} of $i$ is the greatest common divisor of all $n\ge1$ with a positive entry $(i,i)$ in $P^n$, if there are any. All states of a class have the same period (Problem~21). If it is 1, the class is \term[aperiodic chain]{aperiodic}. A single loop $p_{ii}>0$ is enough for that. A walk on the corners of a square has the period 2, since every step changes the color of a chessboard pattern.
+
+\quickq{Find the classes of a chain with the arrows $1\to2$, $2\to1$, $2\to3$, $3\to4$, $4\to3$, $1\to5$, $5\to5$. Which are closed, and which periods do they have?}
+
+\section{The balance}
+
+\keyidea{A law $\vc v$ with $\vc vP=\vc v$ never changes. An irreducible finite chain has exactly one, and you often find it by counting the traffic across a cut.}
+
+\begin{theorem}{Stationary law}\label{thm:m10-5stat}\index{stationary law}
+A law with $\vc vP=\vc v$ is called \textbf{stationary}. An irreducible finite chain has exactly one, and all its entries are positive.
+\end{theorem}
+\begin{proof}[Proof]
+We may be lazy: let $Q=\frac12(I+P)$, which waits with probability $\frac12$ and otherwise takes a step. $\vc vQ=\vc v$ says the same as $\vc vP=\vc v$. With $m$ states, all entries of $M=Q^m$ are positive, because every state can be reached in at most $m$ steps and the rest can be waited. So by Volume~M5, Chapter~3, there is exactly one law with $\vc vM=\vc v$. Then $(\vc vQ)M=\vc vMQ=\vc vQ$, so $\vc vQ$ is such a law too, and it must be $\vc v$. So $\vc v$ is stationary for $P$. Every other stationary law of $P$ would also satisfy $\vc vM=\vc v$. The entries of $\vc v=\vc vM$ are sums with positive factors, so they are positive.
+\end{proof}
+
+\textbf{Cuts.}\index{balance across a cut} Divide the states into two groups. Under a stationary law the probability to pass from the first to the second in one step equals that to pass back, or the first group would lose weight. For one state against all others this is the equation $\vc vP=\vc v$ itself. Larger groups give shortcuts.
+
+\begin{example}{How long is the server down?}\label{ex:m10-5down}
+Cut off ``slow'': $0.04\,v_1=0.4\,v_2$. Cut off ``down'': $0.01\,v_1+0.10\,v_2=0.5\,v_3$. So $v_2=0.1\,v_1$ and $v_3=0.04\,v_1$, and the sum 1 gives $\vc v=\frac1{1.14}(1,\,0.1,\,0.04)=(0.877,\,0.088,\,0.035)$. The server is down 3.5\% of the time, 307 of the 8{,}760 hours of a year.
+\end{example}
+
+\textbf{Walks on graphs.}\index{random walk!on a graph} A walker on a connected graph takes each edge of its corner with the same chance. If corner $i$ has $d_i$ edges and there are $E$ edges in all, then $v_i=\frac{d_i}{2E}$. For every edge $ij$ this law sends $\frac{d_i}{2E}\cdot\frac1{d_i}=\frac1{2E}$ from $i$ to $j$ and the same back, so nothing changes. If $v_ip_{ij}=v_jp_{ji}$ holds for all pairs, as here, one speaks of \term{detailed balance}, and then $\vc v$ is stationary.
+
+\quickq{A gym has a line of three machines. In each minute a person moves from 1 to 2 with probability 0.2, from 2 to 1 with 0.1, from 2 to 3 with 0.1 and from 3 to 2 with 0.4, and otherwise stays. What share of the time is spent at each machine?}
+
+\section{Forgetting the start}
+
+\keyidea{If the chain is irreducible and aperiodic, every start leads to the stationary law. In the long run the distance shrinks per step by the size of the second eigenvalue.}
+
+Measure the distance of two laws by $\|\vc x-\vc y\|_1=\sum|x_i-y_i|$.
+
+\begin{theorem}{Convergence}\label{thm:m10-5conv}\index{convergence!of a Markov chain}
+Let $P$ belong to an irreducible aperiodic finite chain with the stationary law $\vc v$. Then there are $C$ and $q<1$ with $\|\vc xP^n-\vc v\|_1\le C\,q^n$ for every starting law $\vc x$ and all $n$.
+\end{theorem}
+\begin{proof}[Proof]
+\emph{Some power of $P$ has only positive entries.} The numbers $n$ with a positive entry $(i,i)$ in $P^n$ can be added, because two round trips make one. Their greatest common divisor is 1, so they contain all large $n$ (Problem~21). To go from $j$ to $l$, walk to $i$, make a round trip of a suitable length, and walk on to $l$. This works for all large $n$, so for one $N$ and all pairs at once.
+
+\emph{Such a matrix shrinks distances.} Let all entries of $M=P^N$ be at least $\delta>0$, and let the entries of $\vc z$ add to 0. With the matrix $J$ of ones, $\vc zJ=\vc0$, so $\vc zM=\vc z(M-\delta J)$. The matrix $M-\delta J$ has no negative entry, and its rows add to $1-m\delta$. So $\|\vc zM\|_1\le(1-m\delta)\|\vc z\|_1$. Take $\vc z=\vc x-\vc v$, and use $\vc vM=\vc v$: every $N$ steps the distance shrinks by the factor $1-m\delta$. In between it never grows.
+\end{proof}
+
+The proof gives a poor $q$. The true rate comes from the eigenvalues: 1 belongs to $\vc v$, and if $\lambda_2$ is the next in size, the distance shrinks like $|\lambda_2|^n$ (Volume~M5, Chapter~3). For the server $|\lambda_2|=0.53$, so after 10 hours the start hardly matters.
+
+If the chain has a period, the law may swing forever. But for every irreducible finite chain the \emph{share of time} spent in state $i$ tends to $v_i$ with probability 1. So one long run shows all of $\vc v$. (This law of large numbers for chains is proved in Volume~M28, Chapter~2.)
+
+\quickq{Two states with $p_{12}=0.3$ and $p_{21}=0.1$. Find $\vc v$, $\lambda_2$ (use the trace) and the probability of state 1 after 10 steps from state 1.}
+
+\section{Hitting times}
+
+\keyidea{To find a mean time or a chance to reach a goal, take one step and ask again. This gives one linear equation for each state.}
+
+\begin{theorem}{First-step equations}\label{thm:m10-5hit}\index{first-step equation}\index{hitting time}
+Let the set $A$ be reachable from every state. The mean times $m_i$ to reach $A$ from $i$ are the only solution of
+\[m_i=0\ \text{ in }A,\qquad m_i=1+\sum_jp_{ij}m_j\ \text{ outside }A.\]
+If $A$ consists of two parts, the probabilities $h_i$ to reach the first part before the second are the only solution of $h_i=1$ on the first, $h_i=0$ on the second, and $h_i=\sum_jp_{ij}h_j$ elsewhere.
+\end{theorem}
+\begin{proof}[Proof]
+Condition on the first step. All $m_i$ are finite by Theorem~\ref{thm:m10-5classes}. The difference $\vc d$ of two solutions satisfies $\vc d=Q\vc d$, where $Q$ is the part of $P$ outside $A$. So $\vc d=Q^n\vc d$ for all $n$. The entries of row $i$ of $Q^n$ add to the probability to be still outside $A$ after $n$ steps, and this tends to 0. So $\vc d=\vc0$.
+\end{proof}
+
+When does the server fail first? With $m_1$ from up and $m_2$ from slow, $m_1=1+0.95m_1+0.04m_2$ and $m_2=1+0.3m_1+0.6m_2$. So $m_2=2.5+0.75m_1$, and $0.05m_1=1.1+0.03m_1$ gives $m_1=55$ and $m_2=43.75$ hours.
+
+\begin{theorem}{Mean return time}\label{thm:m10-5return}\index{return time}
+In an irreducible finite chain with the stationary law $\vc v$, the mean time from $i$ back to $i$ is $1/v_i$.
+\end{theorem}
+\begin{proof}[Proof]
+Let $\vc m$ be the column of the mean times to reach $i$, with $m_i=0$, and $r$ the mean return time. A first step gives $r=1+(P\vc m)_i$, and $m_j=1+(P\vc m)_j$ for $j\ne i$. Together $\vc m+r\,\vc e_i=\vc1+P\vc m$, with the column $\vc1$ of ones. Multiply by $\vc v$ from the left: $\vc v\vc m+r\,v_i=1+\vc vP\vc m=1+\vc v\vc m$. So $r\,v_i=1$.
+\end{proof}
+
+From one hour ``down'' to the next it takes $\frac{1.14}{0.04}=28.5$ hours on average. Check: with probability 0.5 it is down again after one hour, otherwise it is up, and $1+0.5\cdot55=28.5$.
+
+\begin{mistake}
+$\frac1{v_i}$ is the mean time from $i$ back to $i$, not the mean time until the first visit. The first failure takes 55 hours, not 28.5. Hours of failure come in blocks.
+\end{mistake}
+
+\textbf{The gambler's ruin.} You have $i$ dollars and bet 1 dollar at a time, until you have $N$ or nothing.
+
+\begin{theorem}{Ruin}\label{thm:m10-5ruin}\index{gambler's ruin}
+Win each bet with probability $p$ and lose it with $q=1-p$, $0<p<1$. You reach $N$ before 0 with
+\[h_i=\frac{1-(q/p)^i}{1-(q/p)^N}\ \text{ if }p\ne q,\qquad h_i=\frac iN\ \text{ if }p=q.\]
+\end{theorem}
+\begin{proof}[Proof]
+$h_i=p\,h_{i+1}+q\,h_{i-1}$ says $p\,(h_{i+1}-h_i)=q\,(h_i-h_{i-1})$. So each difference is $\frac qp$ times the one before, and with $h_0=0$ we get $h_i=h_1\bigl(1+\frac qp+\dots+(\frac qp)^{i-1}\bigr)$. Add the geometric sum, and choose $h_1$ so that $h_N=1$.
+\end{proof}
+
+At American roulette red wins with $p=\frac{18}{38}$. You want to double 10 dollars. Bet all at once, and you succeed with 47\%. With bets of 1 dollar it is $\frac1{1+(20/18)^{10}}=26\%$. Every bet costs you $\frac1{19}$ of its size on average, and many small ones add up to more money on the table.
+
+\quickq{In a fair game you begin with 3 dollars and stop at 10 or 0. How likely is ruin? How likely is it for $p=0.6$?}
+
+\lab{A machine that writes}{\cmd{fileread}, \cmd{lower}, \cmd{unique}, fields as in \cmd{c.v}}
+
+Which letter comes next depends mostly on the last one. Take the letters and the gap between words as 27 states. \cmd{prose.txt} holds about 640 sentences from Volumes~M1 to~M7, 45{,}000 signs. \cmd{double} turns a sign into its number, 97 for \cmd{a}. \cmd{accumarray} with \emph{pairs} counts how often each pair occurs. \cmd{rand > cumsum(...)} picks the next letter (inverse method, Chapter~2). The function \cmd{chain} below solves $\vc v(P-I+J)=\vc vJ=(1,\dots,1)$, with the matrix $J$ of ones. It returns a structure \cmd{c} with fields like \cmd{c.v}, the stationary law.
+
+\labcode{labs/ch05_letters.m}
+\labout{labs/out/ch05_letters.txt}
+
+The second line shows the stationary law. The distance to it shrinks by about the size of the second eigenvalue per step, so after five letters the text has forgotten the $q$.
+
+\textbf{Now you.} (a)~Find the stationary law once more with \cmd{eig(P')}. Compare it with the shares of the signs in \cmd{s}. Why do they agree exactly? (b)~Which letter has the longest mean return time, and how long is it? (c)~Let the next letter depend on the last \emph{two}. How many states do you need? Write 65 signs.
+
+\begin{keepbox}{What a finite chain does in the long run}
+\labcode{labs/chain.m}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{28mm}L{122mm}@{}}\toprule
+$n$ steps & $\vc vP^n$ with the law as a row; rows of $P$ add to 1\\
+Classes & a finite chain ends in a closed class; recurrent = class closed\\
+Stationary & $\vc vP=\vc v$; one if irreducible; balance across cuts; on a graph $\frac{d_i}{2E}$\\
+Convergence & if also aperiodic, with the rate $|\lambda_2|$\\
+Hitting & $m_i=1+\sum_jp_{ij}m_j$, and 0 at the goal; mean return time $\frac1{v_i}$\\
+Ruin & $\bigl(1-(q/p)^i\bigr)\big/\bigl(1-(q/p)^N\bigr)$, in a fair game $\frac iN$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+After a dry day the next is wet with probability 0.2, after a wet day dry with 0.4. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write $P$ and find $P^2$.\item Find the stationary law and $\lambda_2$.\item How long does a dry spell last on average?\end{mbrow}
+\end{problem}
+\begin{problem}
+A chain has the states 1 to 6 and the arrows $1\to1,2$; $2\to3$; $3\to2,4$; $4\to5$; $5\to6$; $6\to4,5$. Find the classes, say which are closed, and find their periods. Which states are transient? Where is the chain after a long time?
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Every finite chain has a stationary law.\item It has only one.\item If $\vc v$ is stationary, $X_n$ has nearly the law $\vc v$ for large $n$.\item If each \emph{column} of $P$ adds to 1 as well and the chain is irreducible, all states are equally likely in the long run.\end{mbrow}
+\end{problem}
+\begin{problem}
+The corners $A,B,C,D$ form a square with the edges $AB,AC,BD,CD$, and a roof $E$ sits on $CD$ with the edges $CE$ and $DE$. A walker takes random edges. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the stationary law and the mean return time to $E$.\item Find the mean time from $A$ to $E$ (use the symmetry), and check (a) with it.\end{mbrow}
+\end{problem}
+\begin{problem}
+It rains tomorrow with probability 0.6 if it rained yesterday and today, 0.5 if only today, 0.3 if only yesterday, and 0.1 if on neither day. Make this a Markov chain with four states, and write its matrix. On what share of days does it rain in the long run?
+\end{problem}
+\begin{problem}
+In an irreducible chain with three states every row of $P^{20}$ is, to six digits, $(0.25,\,0.6,\,0.15)$. What do you know about the stationary law, the mean return times and the period? What don't you know?
+\end{problem}
+\begin{problem}
+You have 3 dollars and stop at 10 or 0. Each bet wins or loses 1 dollar. Find the probability to reach 10 for $p=0.5$, 0.6 and 0.4.
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A city has 120 rental bikes at three stations. In a day a bike from station 1 ends at 1, 2, 3 with probability 0.6, 0.3, 0.1, one from station 2 with 0.2, 0.7, 0.1, one from station 3 with 0.2, 0.2, 0.6. How many bikes do you expect at each station after some weeks, if nobody drives them back? After how many days is the start nearly forgotten?
+\end{problem}
+\begin{problem}
+A good machine is worn the next day with probability 0.1, and a worn one is broken the next day with 0.2. A broken day costs 1{,}000 euros, and the machine is good again on the day after. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What does this cost per day in the long run?\item Compare with a service for 150 euros on the evening of every first worn day, after which it is good.\end{mbrow}
+\end{problem}
+\begin{problem}
+(A buffer that overflows.) Each millisecond, first a packet leaves the buffer with probability 0.6 if there is one. Then a new packet arrives with probability 0.5. The buffer holds 3 packets, and one that finds it full is lost. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the stationary law with cuts.\item What share of the packets is lost?\end{mbrow}
+\end{problem}
+\begin{problem}
+In each year of a course, 10\% of the students repeat the year. In years 1, 2, 3 a further 10\%, 5\%, 5\% leave, and the others move on or, after year 3, finish. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How likely is a beginner to finish?\item How many years does a beginner spend there on average?\end{mbrow}
+\end{problem}
+\begin{problem}
+A car insurance has three classes with yearly premiums of 600, 450 and 300 euros. After a year without a claim you move to the next cheaper class, and after a claim (probability 0.1) to the next more expensive one, if there is one. Find the average premium in the long run, and the mean time from the first to the cheapest class.
+\end{problem}
+\begin{problem}
+You have 10 dollars and need 30. Compare two ways at a table with $p=\frac{18}{38}$: \begin{mbrow}[itemjoin=\hspace{0.6em}]\item bets of 1 dollar,\item bets that are as large as possible, but never larger than needed for 30.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Bursts of errors.)\index{burst errors} A radio channel is good or bad. In a good millisecond a bit is wrong with probability 0.001, in a bad one with 0.2. From good to bad it goes with 0.01, back with 0.2. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the share of wrong bits.\item How long does a bad time last on average?\item A code repairs one wrong bit in every 7 in a row. Why is it better to send neighboring bits of the text far apart in time?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) For the server of this chapter you can pay for one improvement: \begin{mbrow}[itemjoin=\hspace{0.6em}]\item A repair succeeds within the hour with 0.75 in place of 0.5.\item The probability of a sudden failure falls from 0.01 to 0.005.\item A slow server is up again with 0.6 in place of 0.3 (and stays slow with 0.3).\end{mbrow} Which one helps most against down time, and which against early failures? Use \cmd{chain}.
+\end{problem}
+\begin{problem}
+Each month an active customer stays active with probability 0.8, falls asleep with 0.15 and leaves for good with 0.05. A sleeping one wakes up with 0.3, sleeps on with 0.5 and leaves with 0.2. An active month brings 12 euros. How many months does a new active customer stay with you, and what is the customer worth? (Put the 12 euros in place of the 1 in the first-step equation.)
+\end{problem}
+\begin{problem}
+(Computer.) You get 10 signs in a row from a text like \cmd{prose.txt}, but perhaps in backward order. Learn the matrix $P$ from the first half of the file and the matrix $R$ of the text read backward. Decide by the sum of $\ln\frac{p_{ij}}{r_{ij}}$ over the pairs (Chapter~1). Test it on pieces of the second half. (Add 0.1 to every count. Why?)
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+A walker on the corners $1,2,3,4$ of a square goes to a neighbor with probability $\frac12$ each. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $P^2$, $P^3$, and say what $P^n$ does for large $n$.\item What does the stationary law mean here?\item Change $P$ as little as you like so that every start leads to the stationary law.\end{mbrow}
+\end{problem}
+\begin{problem}
+A player has 100 dollars, bets 1 dollar at a time with $p=0.49$ and goes home with 110. ``The game is nearly fair, and I need only 10 dollars, so I'll nearly always win.'' How often does it work? How much does the player win or lose on average? What is wrong with the argument?
+\end{problem}
+\begin{problem}
+You read random bits, 0 or 1 with probability $\frac12$ each. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How long do you wait on average for the first ``11'', and how long for the first ``10''?\item Which of the two comes first more often?\item Both have the probability $\frac14$ at every place. Explain why the waits differ.\end{mbrow}
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Numbers that add.)\index{period of a state!why large n@why all large $n$ occur} Let $T$ be a set of whole numbers $\ge1$ that contains with $a$ and $b$ also $a+b$, with the greatest common divisor 1. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $T$ contains two numbers $k$ and $k+1$, or the number 1. (Volume~M2, Chapter~4: 1 is a sum of multiples, some positive, some negative.)\item Conclude that $T$ contains every $n\ge k^2$.\item Show that two states that lead to each other have the same period.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A random knight.)\index{random walk!of a knight} On an empty chessboard a knight makes random moves, each possible one with the same chance. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How long does it take on average from a corner back to the same corner?\item Prove the formula that you use for every connected graph with edges of different weight: from corner $i$ the walker takes the edge $ij$ with probability $\frac{w_{ij}}{w_i}$, where $w_{ij}=w_{ji}>0$ and $w_i=\sum_jw_{ij}$.\item In how many moves can the knight be back? Does its law converge?\item Show that such a walk satisfies detailed balance. Which chains with detailed balance are walks of this kind?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How long the game lasts.)\index{gambler's ruin!duration} Take the game of Theorem~\ref{thm:m10-5ruin}. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that the mean number of bets is $D_i=i(N-i)$ for $p=\frac12$ and $D_i=\frac{i-Nh_i}{q-p}$ otherwise.\item Explain the second formula: compare what the player loses on average in all with the loss per bet.\item Calculate it for 10 dollars, the goal 20 and roulette.\item The bank has no limit. Let $N\to\infty$: for which $p$ is ruin certain, and how likely is it otherwise?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(All visits before the end.)\index{fundamental matrix} Let $Q$ be the part of $P$ for the transient states of a finite chain. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $I-Q$ is invertible and $(I-Q)^{-1}=I+Q+Q^2+\cdots$.\item Show that the entry $n_{ij}$ of this matrix is the mean number of visits to $j$ from the start $i$, the start included.\item Let $R$ be the part of $P$ from the transient states to the states without exit. Show that $(I-Q)^{-1}R$ holds the probabilities to end in each of them.\item Do it for Problem~11.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(A chain made to measure.)\index{Metropolis algorithm} You want to simulate a law $\vc v$ with positive entries, but you know only the ratios $v_j/v_i$. Take a connected graph on the states in which every corner has $d$ neighbors. From $i$ choose a neighbor $j$ at random. Go there with the probability $\min\bigl(1,\frac{v_j}{v_i}\bigr)$, and otherwise stay at $i$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\vc v$ satisfies detailed balance and is the only stationary law.\item Show that the chain is aperiodic if not all $v_i$ are equal.\item Write the matrix for $\vc v=(0.1,0.2,0.3,0.4)$ on a ring of four states, and check $\vc vP=\vc v$.\item Why is it useful that only ratios are needed? What is the price compared with independent random numbers?\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup

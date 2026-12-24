@@ -1,0 +1,25 @@
+\section*{Project: waiting, simulated and solved}\addcontentsline{toc}{section}{Project}
+\textbf{Step 2.} For our log the gaps have the mean 63.0~s ($s=58.1$, SE 5.3) and the services 46.4~s ($s=48.5$, SE 4.4). So $a=0.01586$ and $b=0.02154$. Longer than 30, 60 and 120~s are 65\%, 36\% and 17\% of the gaps, and the model says 62\%, 38\% and 15\%. With 120 values a share has an SE of about 4 points, so this fits. The average wait in the log is 90.7~s. A real service time is often \emph{less} irregular, with $s$ clearly below the mean. Then the last extra is important for you.
+
+\textbf{Step 3.} (a) From 0 to 1 with $a$. For $n\ge1$ up with $a(1-b)$ and down with $b(1-a)$. The chain stays if both happen or neither. (b) $v_0a=v_1b(1-a)$ and $v_na(1-b)=v_{n+1}b(1-a)$. The geometric series needs $r<1$, which is the same as $a<b$, and $1-r=\frac{b-a}{b(1-a)}$. The sum is $v_0\bigl(1+\frac a{b(1-a)(1-r)}\bigr)=v_0\bigl(1+\frac a{b-a}\bigr)=v_0\frac b{b-a}=1$. A check without any series: in the long run as many leave as arrive, so $(1-v_0)\,b=a$. (c) $L=v_1(1+2r+3r^2+\cdots)=\frac{v_1}{(1-r)^2}$ with $v_1=\frac{(b-a)a}{b\cdot b(1-a)}$. This gives $\frac{a(1-a)}{b-a}$. (d) For our numbers $r=0.732$, $v_0=0.264$, $L=2.75$, and the matrix agrees to ten digits.
+
+\textbf{Step 4.} (a) $\mathrm E\,M=\mathrm E\,N-(1-v_0)\,b=L-a$. (b) A geometric time has no memory. However long the service has lasted, the rest has the mean $\frac1b$. Given $M$, the mean wait is $\frac Mb$, so by the tower rule it is $\frac{L-a}b$. Put in $L$: $\frac ab\cdot\frac{1-a-b+a}{b-a}=\frac{a(1-b)}{b(b-a)}$. (c) $\frac{L-a}b+\frac1b=\frac{L+1-a}b$ and $1-a=\frac{L(b-a)}a$, so the sum is $\frac{L(a+b-a)}{ab}=\frac La$. (d) The wait is 127.0~s, and the time in the shop 173.4~s. As $a\to b$ the wait grows without bound, long before the counter is busy all the time. (By Problem~24 of Chapter~3 the time in the shop is geometric, because $M+1$ is. So 18\% of the customers are in the shop for more than five minutes.)
+
+\textbf{Step 5.} $w_k+S_k$ is the time from the arrival of customer $k$ until the counter is free. After $G_k$ seconds the next customer comes and waits for the rest, if there is any. Our first run and the test:
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+& exact & first run & $\pm1.96\,$SE & bars that hold in 20 runs\\\midrule
+mean gap (s) & 63.042 & 63.010 & 0.118 & 18\\
+mean number present & 2.751 & 2.777 & 0.038 & 18\\
+mean wait (s) & 126.98 & 128.43 & 2.14 & 18\\\bottomrule
+\end{tabular}
+\end{center}
+A correct program has 95\% in each run, so 16 or more of 20 with 99.7\%, but 19 or more only with 74\%. (Three quantities at once, and bars that hold in 94 to 95\%, bring the 99.7\% down to about 97\%. If you miss once, run it again with other random numbers. If you miss twice, look for the error.)
+
+\emph{Typical mistakes.} With $s/\sqrt n$ in place of the batches the bar for the wait is six times too short, and it holds in only every fourth run. If geometric times may be 0, the mean gap is one second too short, and its bar shows this at once. If your chain lets a customer be served in the second of the arrival, the exact wait is one second too short, and the bar of 2~s hides it. So test also with $a=0.3$, $b=0.5$: the exact wait is 1.5~s, and this error makes 0.5~s of it. If $a>b$, there is no stationary law, and the averages grow with $n$.
+
+\textbf{Step 6.} (a) 90.7 against 127~s says little. A long line lasts for dozens of customers, so 121 waits are worth only a few independent ones. Another morning with the same $a$ and $b$ may have 50 or 250~s. (b) With gaps of 57.7~s and services of 50.8~s the wait is 368~s. With 68.3 and 42.0~s it is 65~s. The simulation has an error of 2~s, but the uncertainty of $a$ and $b$ makes it a range from one minute to six. A million simulated customers tell you about the model, and nothing about whether $a$ and $b$ are right. To know these better, you must watch longer. (c) 80.2~s in place of 127~s: services 10\% shorter, and the wait falls by 37\%. (d) For example: people come in groups or at certain hours (longer). Some see a long line and leave (shorter). The server hurries when many wait (shorter). Service times are less irregular than geometric ones (shorter).
+
+\textbf{Going further.} \emph{Pairs.} $\mathrm E\,D=\mathrm E\,B=\beta$, and $D$ depends on $N$ with $\mathrm E\,ND=bL$. $B$ is independent of $N$ and $D$. So $0=\mathrm E\,N'^2-\mathrm E\,N^2=2\mathrm E\,N(B-D)+\mathrm E(B-D)^2=2L(\beta-b)+\mathrm E\,B^2-2\beta^2+\beta$, and
+\[L=\frac{\mathrm E\,B^2+\beta-2\beta^2}{2(b-\beta)}.\]
+For single customers $\mathrm E\,B^2=\beta=a$, and this is the old formula. For pairs $\beta=a$ again, but $\mathrm E\,B^2=4\cdot\frac a2=2a$, so $L=\frac{a(3-2a)}{2(b-a)}=4.15$. The wait $\frac La-\frac1b$ is 215~s, 1.7 times as long as before. Our simulation gave $214.6\pm3.7$~s (\cmd{simpairs.m}). (We assume that $\mathrm E\,N^2$ is finite, which holds for $a<b$.) \emph{Fixed service.} With 46~s for everyone we got $60.4\pm0.8$~s, about half. So half of the wait came from the irregular service, and the other half from the irregular arrivals.

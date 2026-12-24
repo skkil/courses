@@ -1,0 +1,255 @@
+\chapter{The Laws of Large Numbers and the Bell Curve}
+
+\begin{opening}
+Add many small independent amounts of almost any kind. Why does the same bell-shaped law appear every time?
+\end{opening}
+
+\bigpicture
+
+Flip a fair coin 100 times, and the number of heads is 50 give or take 5. With 10{,}000 flips it is 5{,}000 give or take 50. The deviation has grown, but only by the factor $\sqrt{100}=10$, while the number of flips grew by 100. So the \emph{share} of heads was off by 0.05 and is now off by 0.005. This is the first law: averages settle down, with an error like $1/\sqrt n$. It is why a casino can plan, and why you can calculate a number by throwing random points.
+
+The second law is about the shape. Measure the deviation of a sum in units of $\sigma\sqrt n$. The law of a single term may be lopsided, as in the figure, but its features wash out. Only the mean and the variance matter in the end, and the shape is that of the normal law. So with two numbers you can calculate probabilities for a sum whose terms you hardly know.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\pgfplotsset{bell/.style={mbaxis,grid=none,axis x line=bottom,axis y line=none,width=6.4cm,height=4.1cm,xmin=-3.4,xmax=3.6,ymin=0,ymax=0.56,xtick={-2,0,2},xlabel={},clip=true},
+  bars/.style={ybar,draw=mbblue,fill=mbmid!55,line width=0.4pt}}
+\begin{axis}[bell]
+\addplot[bars,bar width=0.9865]coordinates{(-0.839,0.5068)(0.148,0.2534)(1.135,0.1520)(2.121,0.1014)};
+\addplot[black,semithick,domain=-3.4:3.4]{exp(-x^2/2)/2.5066};\node[font=\small]at(axis cs:2.2,0.45){$n=1$};
+\end{axis}
+\begin{axis}[bell,xshift=5.3cm]
+\addplot[bars,bar width=0.4933]coordinates{(-1.677,0.1267)(-1.184,0.2534)(-0.691,0.3421)(-0.197,0.3928)(0.296,0.3424)(0.789,0.2547)(1.282,0.1651)(1.776,0.0874)(2.269,0.0406)(2.762,0.0159)(3.256,0.0048)};
+\addplot[black,semithick,domain=-3.4:3.4]{exp(-x^2/2)/2.5066};\node[font=\small]at(axis cs:2.2,0.45){$n=4$};
+\end{axis}
+\begin{axis}[bell,xshift=10.6cm]
+\addplot[bars,bar width=0.18011]coordinates{(-3.332,0.0004)(-3.152,0.0010)(-2.972,0.0023)(-2.792,0.0047)(-2.612,0.0090)(-2.432,0.0160)(-2.251,0.0270)(-2.071,0.0430)(-1.891,0.0650)(-1.711,0.0936)(-1.531,0.1286)(-1.351,0.1692)(-1.171,0.2136)(-0.991,0.2592)(-0.811,0.3029)(-0.630,0.3412)(-0.450,0.3712)(-0.270,0.3903)(-0.090,0.3973)(0.090,0.3916)(0.270,0.3743)(0.450,0.3472)(0.630,0.3126)(0.811,0.2735)(0.991,0.2327)(1.171,0.1925)(1.351,0.1550)(1.531,0.1215)(1.711,0.0927)(1.891,0.0690)(2.071,0.0500)(2.251,0.0353)(2.432,0.0243)(2.612,0.0163)(2.792,0.0107)(2.972,0.0068)(3.152,0.0043)(3.332,0.0026)};
+\addplot[black,semithick,domain=-3.4:3.4]{exp(-x^2/2)/2.5066};\node[font=\small]at(axis cs:2.3,0.45){$n=30$};
+\end{axis}
+\end{tikzpicture}
+\caption{The sum of $n$ independent terms with the values 0, 1, 2, 3 and the probabilities 0.5, 0.25, 0.15, 0.1, measured in standard deviations from its mean. The areas of the bars are probabilities.}\label{fig:m10-4sums}
+\end{figure}
+
+% sections may start lower on a page than usual (until the problems)
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{8\baselineskip}}\predisplaypenalty=100
+\titlespacing*{\section}{0pt}{6mm plus 2mm}{2.2mm}\tcbset{mbframe/.append style={before skip=3.5mm,after skip=3.5mm,top=2.2mm,bottom=2.2mm}}
+\section{Averages settle}
+
+\keyidea{The average of $n$ independent copies has the same mean, but its standard deviation is $\sigma/\sqrt n$. So a large error becomes as unlikely as you like.}
+
+Let $X_1,X_2,\dots$ be independent copies of a variable $X$ (Section~2.1). Put $S_n=X_1+\dots+X_n$ and $\bar X_n=\frac1nS_n$. If $X$ has the mean $\mu$ and the variance $\sigma^2$, then $S_n$ has $n\mu$ and $n\sigma^2$ (Chapter~2), and $\bar X_n$ has $\mu$ and $\frac{\sigma^2}n$.
+
+\begin{theorem}{Weak law of large numbers}\label{thm:m10-4weak}\index{law of large numbers}\index{convergence!in probability}
+For independent copies with mean $\mu$ and finite variance $\sigma^2$, and for every $\varepsilon>0$,
+\[\mathrm P\bigl(|\bar X_n-\mu|\ge\varepsilon\bigr)\le\frac{\sigma^2}{n\,\varepsilon^2}\to0\qquad\text{as }n\to\infty.\]
+One says that $\bar X_n$ \textbf{converges to $\mu$ in probability}.
+\end{theorem}
+\begin{proof}[Proof]
+This is Chebyshev's inequality (Chapter~3) for $\bar X_n$.
+\end{proof}
+
+For an event $A$, count 1 if it happens and 0 if not. Then the theorem says that the share of trials with $A$ tends to $\mathrm P(A)$. So we have found the long-run frequency again, now as a result of the rules of Chapter~1. More is true: with probability 1 the whole sequence $\bar X_1,\bar X_2,\dots$ converges to $\mu$, and for this a finite mean is enough. This is the \emph{strong law of large numbers} (Volume~M35, Chapter~2).
+
+\begin{mistake}
+``After ten heads in a row, tails is due.'' The coin has no memory, and nothing is paid back. The distance between the number of heads and $\frac n2$ is typically \emph{larger} after 10{,}000 flips than after 100. It only becomes small compared with $n$.
+\end{mistake}
+
+\quickq{Bags of rice weigh 1~kg on average, with $\sigma=20$~g. How large is the standard deviation of the average of 25 bags, and of their sum? What does the weak law say about an average that is off by 10~g or more?}
+
+\section{Computing with random points}
+
+\keyidea{An average of $n$ random values estimates a mean with the error $s/\sqrt n$. The formula is the same in every dimension, and the data themselves tell you $s$.}
+
+Many numbers are means in disguise. The volume of a body in a box is the volume of the box times the probability that a random point hits the body. To estimate $\theta=\mathrm E\,f(X)$, simulate $n$ independent copies of $X$ and average the values $y_i=f(X_i)$. This is the \term{Monte Carlo method}.
+
+\begin{method}{A Monte Carlo estimate with its error}\label{met:m10-4mc}\index{standard error}\index{error bar}
+Let $\hat\theta$ be the average of $y_1,\dots,y_n$ and $s$ their standard deviation, $s^2=\frac1{n-1}\sum(y_i-\hat\theta)^2$. The \term{standard error} is $\mathrm{SE}=\frac s{\sqrt n}$. If $f(X)$ has a finite variance and $n$ is large, the interval $\hat\theta\pm1.96\,\mathrm{SE}$ contains $\theta$ in about 95\% of all runs. Always report $\hat\theta$ together with SE.
+\end{method}
+
+(Section~4.3 explains the 1.96, and Volume~M11, Chapter~1 the $n-1$.) For one more digit you need 100 times as many points. That is slow, and for an integral over a line the rules of Volume~M4 are far better. But they need a grid. With 10 points in each direction, a grid in 10 dimensions has $10^{10}$ points. For random points the dimension doesn't appear in the error.
+
+\begin{example}{A ball in ten dimensions}\label{ex:m10-4ball}
+Which volume has the unit ball $x_1^2+\dots+x_{10}^2\le1$? It lies in the cube $[-1,1]^{10}$ with the volume $2^{10}=1024$. A million random points of the cube gave 2{,}498 hits in our run, so $\hat\theta=1024\cdot0.002498=2.558$. The standard deviation of a hit is $\sqrt{p(1-p)}\approx0.050$, and $\mathrm{SE}=1024\cdot\frac{0.050}{1000}=0.051$. The exact value is $\frac{\pi^5}{120}=2.550$. The ball fills only a quarter of a percent of the cube, though it touches all its faces.
+\end{example}
+
+\textbf{Rare events.} How likely is $Z>5$ for a standard normal $Z$? In a million values you will most likely see none. So draw points where the event happens, and correct for it. If $X$ has the density $g$ and $Y$ has a density $h$ that is positive wherever $fg\ne0$, then
+\[\mathrm E\,f(X)=\int f(x)\,g(x)\,dx=\int f(x)\,\frac{g(x)}{h(x)}\,h(x)\,dx=\mathrm E\,f(Y)\,\frac{g(Y)}{h(Y)}.\]
+This is \term{importance sampling}. Take $Y=5+Z$. The weight is $\frac{\varphi(y)}{\varphi(y-5)}=e^{12.5-5y}$. With only 10{,}000 points we got $(2.94\pm0.07)\cdot10^{-7}$, and the exact value is $2.87\cdot10^{-7}$.
+
+\projectstep{You can now put an honest error bar on every average that your simulated queue produces.}
+
+\quickq{A run with $n=10{,}000$ points gives $3.142$ with $\mathrm{SE}=0.016$. How many points do you need for an SE of 0.001?}
+
+\section{The central limit theorem}
+
+\keyidea{A sum of many independent copies is nearly normal, with the mean $n\mu$ and the variance $n\sigma^2$, whatever the law of one term is.}
+
+\begin{theorem}{Central limit theorem}\label{thm:m10-4clt}\index{central limit theorem}\index{normal law!limit of sums}
+Let $X_1,X_2,\dots$ be independent copies with mean $\mu$ and finite variance $\sigma^2>0$. Then for every real $x$
+\[\mathrm P\left(\frac{S_n-n\mu}{\sigma\sqrt n}\le x\right)\to\Phi(x)\qquad\text{as }n\to\infty.\]
+\end{theorem}
+
+In practice: treat $S_n$ as $N(n\mu,\,n\sigma^2)$ and $\bar X_n$ as $N\bigl(\mu,\frac{\sigma^2}n\bigr)$. In particular $|\bar X_n-\mu|\le1.96\,\frac\sigma{\sqrt n}$ with a probability near 95\%, since $\Phi(1.96)=0.975$. This is the interval of Method~\ref{met:m10-4mc}. (That you may put $s$ for $\sigma$ is shown in Volume~M35, Chapter~3.)
+
+If the terms are whole numbers, the bar of the value $k$ in Figure~\ref{fig:m10-4sums} reaches from $k-\frac12$ to $k+\frac12$. So for $\mathrm P(S_n\ge k)$ start the bell at $k-\frac12$. This \term{continuity correction} costs nothing.
+
+\begin{example}{Heads, and claims}\label{ex:m10-4use}
+\step{(a) At least 60 heads in 100 flips} The number has the mean 50 and the standard deviation 5. With the correction $1-\Phi\bigl(\frac{59.5-50}5\bigr)=1-\Phi(1.9)=0.0287$. The exact value is 0.0284, and without the correction you would get 0.0228. Compare this with the bounds of Chapter~3, which gave 0.13 at best.
+
+\step{(b) How much money does the insurer need} In Section~3.4 the claims of a year had the mean 36{,}000 and the standard deviation 9{,}487 euros. The year is a sum of 52 independent weeks with the same law, so it is roughly normal. Since $\Phi(1.645)=0.95$, a reserve of $36{,}000+1.645\cdot9{,}487\approx51{,}600$ euros is enough in about 95\% of all years.
+\end{example}
+
+\quickq{A packet holds 320 seeds, and each grows with probability 0.92, independently. The label promises 290 plants. How likely is the promise kept?}
+
+\section{Why the bell}
+
+\keyidea{Adding multiplies generating functions. Near 0 every generating function looks like $1+\frac{t^2}2$, and the $n$th power of $1+\frac{t^2}{2n}$ tends to $e^{t^2/2}$.}
+
+\begin{proof}[Proof of Theorem~\ref{thm:m10-4clt} if $M(t)=\mathrm E\,e^{tX}$ is finite near 0]
+Let $Y=\frac{X-\mu}\sigma$, with mean 0, variance 1 and the generating function $M_Y$. Its derivatives at 0 are $M_Y(0)=1$, $M_Y'(0)=0$ and $M_Y''(0)=1$. By Taylor's theorem $M_Y(u)=1+\frac{u^2}2+r(u)$ with $\frac{r(u)}{u^2}\to0$ for $u\to0$.
+
+The standardized sum is $\frac1{\sqrt n}(Y_1+\dots+Y_n)$. By the product rule for generating functions (Section~3.5) its generating function is
+\[M_Y\Bigl(\frac t{\sqrt n}\Bigr)^n=\Bigl(1+\frac{a_n}n\Bigr)^n\quad\text{with}\quad a_n=\frac{t^2}2+n\,r\Bigl(\frac t{\sqrt n}\Bigr)\to\frac{t^2}2.\]
+Since $n\ln\bigl(1+\frac{a_n}n\bigr)\to\frac{t^2}2$, it tends to $e^{t^2/2}$, the generating function of the standard normal law. The last step isn't proved here: if generating functions converge near 0 to that of a continuous law, then the distribution functions converge too. Volume~M35, Chapter~4 proves this, and also the case in which only the variance is finite.
+\end{proof}
+
+You see where the details go. The third derivative of $M_Y$, the skewness of $X$, enters with $n\cdot\bigl(\frac t{\sqrt n}\bigr)^3=\frac{t^3}{\sqrt n}$ and dies out. All higher ones die faster. The normal law is what is left when everything but mean and variance is gone.
+
+\quickq{Let $X$ be 1 or $-1$ with probability $\frac12$ each. Find $M_X$ and the limit of $M_X\bigl(\frac t{\sqrt n}\bigr)^n$ directly.}
+
+\section{How fast, and when it fails}
+
+\keyidea{The error falls like $1/\sqrt n$ and is largest for lopsided laws. Far out in the tail the bell can be wrong by a large factor. And it needs many terms of similar size, a finite variance, and independence.}
+
+If $\kappa=\mathrm E|X-\mu|^3/\sigma^3$ is finite, the two sides of the central limit theorem differ by at most $0.48\,\frac\kappa{\sqrt n}$, for every $x$. This is the bound of \emph{Berry and Esseen} (Volume~M35, Chapter~4). For coin flips $\kappa=1$, so at most 0.048 for $n=100$. That is an \emph{absolute} error. For at least 80 heads the bell says $\Phi(-5.9)=1.8\cdot10^{-9}$, three times the exact value $5.6\cdot10^{-10}$. So don't use the bell for probabilities like one in a million. Take a Chernoff bound or importance sampling.
+
+Three things break the theorem or make it useless.
+
+\textbf{No finite variance.} The Cauchy law with the density $\frac1{\pi(1+x^2)}$ (Chapter~3) has no mean, and averaging doesn't help at all:
+
+\begin{theorem}{Averages of Cauchy variables}\label{thm:m10-4cauchy}\index{Cauchy law!averages}
+The average of $n$ independent Cauchy variables has the same Cauchy law, for every $n$.
+\end{theorem}
+\begin{proof}[Proof]
+By the table in Volume~M8, Chapter~3, read backward, $\frac1{\pi(1+x^2)}$ has the Fourier transform $e^{-|\omega|}$. The density of a sum is a convolution, and its transform is the product, $e^{-n|\omega|}$. By the scaling rule this is also the transform of the density of $nX$. The transform determines the density, so $S_n$ has the law of $nX$, and $\frac1nS_n$ that of $X$.
+\end{proof}
+
+\textbf{One term that dominates.} Large claims, city sizes and losses on a market may have a variance so large that one term makes up most of the sum. Then $n$ would have to be huge.
+
+\textbf{Dependent terms.} If all terms share a common part, as the heating of all flats on a cold evening, this part isn't averaged away. Problem~22 shows how many independent values a dependent series is worth.
+
+\quickq{For which of these sums do you expect the bell? (a)~The rounding errors of 1{,}000 numbers. (b)~The damage of 1{,}000 houses in the same town in a year with an earthquake. (c)~The number of sixes in 12 throws of a die.}
+
+\lab{A ball, two bells and no bell}{\cmd{accumarray}}
+
+\cmd{mc} below makes the estimate and its error bar. You give it the function \cmd{f} and a \emph{sampler}, a function that returns $n$ random points, one in each row. \cmd{sum(x.\^{}2, 2)} adds along the rows. The second part takes 4{,}000 averages of $n$ numbers, sorts them, and prints the width of the range that holds the middle half. It does this for uniform, exponential and Cauchy variables, and \cmd{tan(pi*rand)} makes Cauchy variables (Chapter~3).
+
+\labcode{labs/ch04_bell.m}
+\labout{labs/out/ch04_bell.txt}
+
+A hundred times as many terms make the first two widths ten times smaller. The Cauchy column stays near 2, the distance between the quartiles $-1$ and 1 of a single variable. Your numbers will differ by about 2\% in the lower part, and by about 0.05 for the ball.
+
+\textbf{Now you.} (a)~Run the ball 1{,}000 times with $n=10{,}000$. In how many runs does the interval \cmd{ci} contain $\frac{\pi^5}{120}$? What goes wrong with $n=1{,}000$? (b)~Estimate $\mathrm P(Z>5)$ with \cmd{mc}, directly and with $Y=5+Z$. (c)~Draw a histogram of 10{,}000 standardized averages for $n=2$ and $n=30$ exponential terms, and put $\varphi$ over it. \cmd{accumarray(k(:), 1)} counts how often each whole number occurs in \cmd{k}. Scale so that the area is 1.
+
+\begin{keepbox}{Never an average without its error}
+\labcode{labs/mc.m}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{30mm}L{120mm}@{}}\toprule
+$n$ copies & average with mean $\mu$, standard deviation $\sigma/\sqrt n$; tends to $\mu$ in probability\\
+Monte Carlo & $\hat\theta\pm1.96\,s/\sqrt n$; one digit more costs 100 times the points\\
+Rare events & draw from $h$ in place of $g$, with the weight $g/h$\\
+Bell curve & $S_n\approx N(n\mu,n\sigma^2)$; for whole numbers correct by $\frac12$\\
+Its error & like $1/\sqrt n$, worse for lopsided laws, relatively bad far out\\
+It fails & without a finite variance, with one dominating term, with a common cause\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{4\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+A die is thrown 420 times. Find mean and standard deviation of the sum of all points. How likely is a sum above 1{,}540?
+\end{problem}
+\begin{problem}
+A variable has $\sigma=2$ and an unknown law. How many independent copies make their average miss $\mu$ by less than 0.1 with a probability of at least 95\%, \begin{mbrow}[itemjoin=\hspace{0.6em}]\item for certain, by Chebyshev's inequality,\item nearly, by the bell?\end{mbrow}
+\end{problem}
+\begin{problem}
+You throw $n$ random points into the square $[-1,1]^2$ and count those in the unit circle to estimate $\pi$. Show that $\mathrm{SE}=\frac{1.64}{\sqrt n}$. How many points give an SE of 0.001? How many would you need for ten correct decimals?
+\end{problem}
+\begin{problem}
+True or false? Give a reason. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item With more flips, the number of heads gets closer to half the number of flips.\item With four times the data the standard error is half as large.\item By the central limit theorem a large sample has a nearly normal histogram.\item The average of 100 Cauchy variables is more often between $-1$ and 1 than a single one.\end{mbrow}
+\end{problem}
+\begin{problem}
+Each of 400 parts is faulty with the probability 0.1, independently. How likely are at most 30 faulty ones, by the bell with continuity correction? (Exact: 0.0524.) Which bound does Berry and Esseen's theorem give for the error, if $\kappa=2.73$?
+\end{problem}
+\begin{problem}
+Calls arrive at random, 100 an hour on average. How likely are 120 or more in an hour? Why may you treat a Poisson variable with mean 100 as a sum of 100 independent copies? (The exact value is 0.0282.)
+\end{problem}
+\begin{problem}
+Let $X$ be exponential with rate 1. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Which law does the sum of $n$ copies have exactly (Chapter~3)?\item Write down the function $M$ of $\frac{S_n-n}{\sqrt n}$ and show directly that its logarithm tends to $\frac{t^2}2$.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A program adds 1{,}000 prices, each rounded to whole cents. Take the rounding errors as independent and uniform on $(-0.5,0.5)$ cents. How far may the total be off in the worst case? How likely is an error of more than 20 cents?
+\end{problem}
+\begin{problem}
+In American roulette, red wins with $\frac{18}{38}$. Players bet a dollar on red, again and again. How likely is it that the players together are ahead \begin{mbrow}[itemjoin=\hspace{0.6em}]\item after 100 bets,\item after 10{,}000 bets?\item Find mean and standard deviation of what the casino earns with 10{,}000 bets.\end{mbrow}
+\end{problem}
+\begin{problem}
+(One cable for many.) On a winter evening a flat uses 0.9~kW on average, with $\sigma=1.1$~kW, independently of the others. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item For which load must the cable of a district with 400 flats be built, if it may be too weak on 1 evening in 1{,}000? How much is this per flat?\item Do the same for a house with 4 flats. How far can you trust this number?\item Which assumption fails on the coldest evening of the year?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Two random points lie in a unit square. Estimate their mean distance with \cmd{mc}, with an SE below 0.0003. Then replace the square by a cube in 6 dimensions. How do the program and the error change?
+\end{problem}
+\begin{problem}
+(Computer.) Ten waits are independent and exponential with mean 1. How likely is a sum above 40? \begin{mbrow}[itemjoin=\hspace{0.6em}]\item What do you get from \cmd{mc} directly, and what does the bell say?\item Draw waits with mean 4 instead. Show that the weight is $4^{10}e^{-\frac34S}$ for the sum $S$, and estimate again.\item Compare with the exact value from the gamma law.\end{mbrow}
+\end{problem}
+\begin{problem}
+(Spreading by chance.)\index{diffusion}\index{random walk!on a line} In a simple model, a molecule in water is pushed 1{,}000 times a second, each time by 0.5~micrometers to the left or to the right with equal chances. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How far is it typically from its start after a second, and after an hour?\item How likely is it more than 2~mm away after an hour?\item How long does it take to get typically 1~cm far? Why do cells pump and we stir?\end{mbrow}
+\end{problem}
+\begin{problem}
+A thermometer shows $X=\mu+0.3+E$, where 0.3 degrees is a fixed error that you don't know about, and $E$ has the mean 0 and $\sigma=1$ degree. You average $n$ readings. Find the root of the mean squared error for $n=1$, 11, 100 and $n\to\infty$. What does the standard error tell you, and what not?
+\end{problem}
+\begin{problem}
+(Computer.) How good is the bell for a sum of $n$ exponential waits with mean 1? For $n=10$ and $n=100$ compare $\mathrm P(S_n>n+3\sqrt n)$ with $1-\Phi(3)$. By which factor is the bell wrong? Use $\mathrm P(S_n>x)=\sum_{k<n}e^{-x}\frac{x^k}{k!}$, and explain this formula with random arrivals.
+\end{problem}
+\begin{problem}
+A signal sends each bit $m=5$ times, each copy arrives wrong with probability 0.1, and the majority counts. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How often is a bit wrong?\item A message has 10{,}000 bits. How likely are more than 100 wrong bits, by the bell?\item How many wrong copies are there among the 50{,}000? Give mean and standard deviation.\end{mbrow}
+\end{problem}
+\begin{problem}
+You compare two web pages. In a simulation $\hat\theta_A=2.31$ with SE 0.04 and $\hat\theta_B=2.20$ with SE 0.03. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the SE of the difference if the two runs are independent.\item Is $B$ really faster?\item If you use the same random customers for both, the difference has a smaller SE. Explain with a covariance.\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+Find the error in each sentence. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item ``50 million people live here, and that is a large number, so incomes are normally distributed.''\item ``I averaged the temperature of 1{,}000 seconds in a row. The standard error is $s/\sqrt{1000}$.''\item ``I let the simulation run until the interval no longer contained 0. So the effect is real with 95\%.''\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) Since $\int_0^1u^{-0.8}\,du=5$, the average of many numbers $U^{-0.8}$ should be 5. Run \cmd{mc} four times with $n=100{,}000$. How many of the four intervals contain 5? Which condition of Method~\ref{met:m10-4mc} fails? Why are most runs too low?
+\end{problem}
+\begin{problem}
+An old recipe for a normal random number: add 12 uniform numbers and subtract 6. Why 12? The probabilities to be above 3 and above 4 are 0.00101 and $8.5\cdot10^{-6}$. Compare with the normal law. When would you use the recipe, and when not?
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Stirling's formula from the bell.)\index{Stirling's formula} Let $S_n$ be Poisson with mean $n$ and $Y_n=\frac{S_n-n}{\sqrt n}$. We write $y^-=\max(-y,0)$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\mathrm E(S_n-n)^-=\frac{e^{-n}n^{n+1}}{n!}$. (The sum telescopes.)\item Find $\mathrm E\,Z^-$ for a standard normal $Z$.\item Suppose that $\mathrm E\,Y_n^-\to\mathrm E\,Z^-$. Conclude that $\frac{n!}{\sqrt{2\pi n}\,(n/e)^n}\to1$.\item The central limit theorem gives only $\mathrm P(Y_n\le x)\to\Phi(x)$. Justify the limit in (c).\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(What dependent data are worth.)\index{dependent data}\index{effective sample size} Let all $X_i$ have the mean $\mu$ and the variance $\sigma^2$, and let $X_i$ and $X_j$ have the correlation $\rho^{|i-j|}$ with $0\le\rho<1$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $\operatorname{Var}\bar X_n=\frac{\sigma^2}n\Bigl(1+2\sum\limits_{k=1}^{n-1}\bigl(1-\frac kn\bigr)\rho^k\Bigr)$.\item Show that $n\operatorname{Var}\bar X_n\to\sigma^2\,\frac{1+\rho}{1-\rho}$, and that the weak law holds.\item The waits of customers one after the other have $\rho=0.9$. How many independent waits are 1{,}000 of them worth?\item Cut a long series into 100 blocks and take the average of each block. Why may you treat these 100 numbers as nearly independent, and how do you get an honest SE from them?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Only the bell keeps its shape.) $X$ has mean 0, variance 1 and an $M$ that is finite near 0. Suppose that for independent copies $X,Y$ the variable $\frac{X+Y}{\sqrt2}$ has the same law as $X$. Show that $X$ is normal. Why does this explain that no other law with finite variance can be a limit of standardized sums? Where does the Cauchy law fit in?
+\end{starproblem}
+\begin{starproblem}
+(Polynomials from coins.)\index{Bernstein polynomials} Let $f$ be continuous on $[0,1]$, and let
+\[B_n(p)=\sum_{k=0}^nf\Bigl(\frac kn\Bigr)\binom nk\,p^k(1-p)^{n-k}.\]
+ \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Explain $B_n(p)$ as a mean. Why should it be close to $f(p)$?\item For every $\varepsilon>0$ there is a $\delta>0$ such that $|f(x)-f(y)|<\varepsilon$ whenever $|x-y|<\delta$ (Volume~M14, Chapter~4). Use this to prove that the largest $|B_n(p)-f(p)|$ on $[0,1]$ tends to 0.\item Find $B_n$ for $f(x)=x^2$. How fast does it converge?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How much to bet.)\index{Kelly's rule} A coin shows heads with $p>\frac12$. In each round you bet the fraction $x$ of your money on heads, $0\le x<1$, and win or lose what you bet. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Let $W_n$ be your money after $n$ rounds, $W_0=1$. Show that $\frac1n\ln W_n$ tends in probability to $g(x)=p\ln(1+x)+(1-p)\ln(1-x)$.\item Which $x$ makes $g$ largest? And which makes $\mathrm E\,W_n$ largest?\item Let $V_n$ be the money of somebody who bets another fraction $y$ with $g(y)<g(x)$ on the same coin. Show that $\mathrm P(W_n>V_n)\to1$.\item Let $p=0.6$. What becomes typically of 1 dollar in 100 rounds with $x=0.2$ and with $x=0.5$?\end{mbrow}
+\end{starproblem}
+\countproblems
+\endgroup

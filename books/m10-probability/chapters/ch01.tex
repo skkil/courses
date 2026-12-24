@@ -1,0 +1,359 @@
+\chapter{Probability and Conditioning}
+
+\begin{opening}
+A test for a rare illness is right in 99\% of all cases. Your result is positive. Why are you probably healthy?
+\end{opening}
+
+\bigpicture
+
+Suppose one person in 1{,}000 has the illness, and 100{,}000 people take the test. Of the 100 ill people 99 get a positive result. Of the 99{,}900 healthy people 1\% do, and that is 999. So there are 1{,}098 positive results, and only 99 of them belong to ill people. That is 9\%.
+
+A \emph{probability} is a share of a whole: a number from 0 to 1, with 1 for everything that can happen. News cuts the whole down to the part that is still possible, and the shares are taken again inside this part. The positive result threw out 98{,}902 people and left 1{,}098. The 99\% in the question is a share of the ill, and of the healthy. You wanted a share of the positive. So the rules for shares are easy. The hard part comes before them: to say what the whole is, and how you got the news.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig]
+\node[mapbox](a)at(0,0){100{,}000};
+\node[mapbox](i)at(2.6,0.95){100 ill};\node[mapbox](h)at(2.6,-0.95){99{,}900\\healthy};
+\node[anchor=west](ip)at(4.9,1.4){\textbf{99 positive}};\node[anchor=west](in)at(4.9,0.6){1 negative};
+\node[anchor=west](hp)at(4.9,-0.55){\textbf{999 positive}};\node[anchor=west](hn)at(4.9,-1.4){98{,}901 negative};
+\draw[maparrow](a)--(i);\draw[maparrow](a)--(h);
+\draw[maparrow](i)--(ip.west);\draw[maparrow](i)--(in.west);\draw[maparrow](h)--(hp.west);\draw[maparrow](h)--(hn.west);
+\begin{scope}[shift={(8.45,-1.0)},x=1.04mm,y=1.04mm]
+\foreach\x in{0,...,4}\foreach\y in{0,...,17}\fill[mbblue](\x,\y)rectangle++(0.8,0.8);
+\foreach\y in{9,...,17}\fill[mbblue](5,\y)rectangle++(0.8,0.8);
+\foreach\y in{0,...,8}\fill[mbmid!75](5,\y)rectangle++(0.8,0.8);
+\foreach\x in{6,...,60}\foreach\y in{0,...,17}\fill[mbmid!75](\x,\y)rectangle++(0.8,0.8);
+\node[anchor=south]at(30.5,18.2){the 1{,}098 positive results, dark: ill};
+\end{scope}
+\end{tikzpicture}
+\caption{The positive result cuts 100{,}000 people down to 1{,}098. Of these, 99 are ill.}\label{fig:m10-1test}
+\end{figure}
+
+\begingroup\let\mbneed\Needspace\renewcommand{\Needspace}[1]{\mbneed{6.5\baselineskip}}
+\section{Events and two rules}
+
+\keyidea{Events are sets of outcomes, and probabilities add when events can't happen together. All other rules follow from this.}
+
+The \term{sample space} $\Omega$ is the set of all possible outcomes of an experiment. An \term{event} is a subset $A$ of $\Omega$, and $A$ \emph{happens} if the outcome lies in $A$. So the words of Volume~M2 for sets become words about chance: $A\cup B$ is ``$A$ or $B$ (or both)'', $A\cap B$ is ``both'', and the complement $A^c$ is ``not $A$''. Disjoint events can't happen together. If $A_i$ is ``server $i$ is up'', then $A_1\cap A_2$ is ``both are up'', and its complement $A_1^c\cup A_2^c$ is ``at least one is down''.
+
+\begin{definition}{Probability}\label{def:m10-1prob}\index{axioms of probability}
+A \term{probability} on $\Omega$ gives each event $A$ a number $\mathrm P(A)$ so that
+\begin{enumerate}[itemsep=0pt,topsep=0pt]
+\item $\mathrm P(A)\ge0\ $ for every event $A$, and $\ \mathrm P(\Omega)=1$,
+\item $\mathrm P(A_1\cup A_2\cup\cdots)=\mathrm P(A_1)+\mathrm P(A_2)+\cdots$ for finitely or countably many events, no two of which can happen together.
+\end{enumerate}
+\end{definition}
+
+(On an interval, some subsets are so wild that they can't be given a length under these rules. Then only a family of subsets counts as events. It holds every set we'll need: Volume~M31, Chapters~1 and~2.)
+
+\begin{property}{What follows}\label{prop:m10-1rules}\index{union bound}\index{inclusion and exclusion!for probabilities}
+\begin{parts}
+\item $\mathrm P(A^c)=1-\mathrm P(A)$. If $A\subseteq B$, then $\mathrm P(A)\le\mathrm P(B)$.
+\item $\mathrm P(A\cup B)=\mathrm P(A)+\mathrm P(B)-\mathrm P(A\cap B)$, and for $n$ events
+\[\mathrm P(A_1\cup\cdots\cup A_n)=\sum_i\mathrm P(A_i)-\sum_{i<j}\mathrm P(A_i\cap A_j)+\cdots+(-1)^{n+1}\,\mathrm P(A_1\cap\cdots\cap A_n).\]
+\item Union bound: $\mathrm P(A_1\cup A_2\cup\cdots)\le\mathrm P(A_1)+\mathrm P(A_2)+\cdots$ for any events.
+\end{parts}
+\end{property}
+\begin{proof}
+(a) $\Omega$ is the disjoint union of $A$ and $A^c$, and $B$ that of $A$ and $B\setminus A$. (b) Cut $\Omega$ into pieces on which it is fixed which of the $A_i$ happen. By rule 2 both sides are sums over the pieces. A piece that lies in exactly $m\ge1$ of the events is counted $\binom m1-\binom m2+\binom m3-\cdots=1$ time on the right, as in Volume~M2, Chapter~3. (c) Let $B_n$ be the part of $A_n$ that lies in no earlier $A_i$. The $B_n$ are disjoint, they have the same union, and $\mathrm P(B_n)\le\mathrm P(A_n)$.
+\end{proof}
+
+The union bound holds for all events, even if one causes another. If each of 500 parts fails with a probability of at most $10^{-5}$, the probability that any part fails is at most 0.5\%.
+
+\quickq{Let $\mathrm P(A)=0.7$ and $\mathrm P(B)=0.6$. How small can $\mathrm P(A\cap B)$ be?}
+
+\section{Equal chances}
+
+\keyidea{If all outcomes are equally likely, a probability is a fraction of two counts. Often it is easier to count the opposite.}
+
+If $\Omega$ is finite and all outcomes have the same probability, rule 2 gives $\mathrm P(A)=\frac{|A|}{|\Omega|}$, and Volume~M2, Chapter~3, does the rest. A poker hand is 5 of 52 cards, so there are $\binom{52}5=2{,}598{,}960$ hands. A full house has three cards of one rank and two of another: $13\binom43\cdot12\binom42=3{,}744$ hands. That is 0.14\%.
+
+\begin{mistake}
+``Two dice show one of 21 pairs, so a double six has the probability $\frac1{21}$.'' The 21 pairs aren't equally likely. Color one die red: then $(3,5)$ and $(5,3)$ are two outcomes, $(6,6)$ is one, and there are 36. The dice don't care whether you can tell them apart.
+\end{mistake}
+
+\begin{example}{A shared birthday}\label{ex:m10-1bday}\index{birthday problem}
+How likely is a shared birthday among $k$ people, if 365 days are equally likely?
+
+Of the $365^k$ outcomes, $365\cdot364\cdots(366-k)$ have no match. With $n=365$ and $1-x\le e^{-x}$ for each factor,
+\[\mathrm P(\text{no match})=\Bigl(1-\frac1n\Bigr)\Bigl(1-\frac2n\Bigr)\cdots\Bigl(1-\frac{k-1}n\Bigr)\le e^{-(1+2+\cdots+(k-1))/n}=e^{-k(k-1)/(2n)}.\]
+The product is 0.493 for $k=23$ and 0.010 for $k=57$. So with 23 people a match is already more likely than not. What counts is the number of \emph{pairs}, here $\frac{23\cdot22}2=253$, and in general $k\approx1.18\sqrt n$ is enough. The same holds for $k$ balls in $n$ boxes, or $k$ random keys out of $n$.
+\end{example}
+
+\textbf{A checklist for models.}\index{model!for a random experiment} (1)~What is one outcome? Give names to equal objects. (2)~Which outcomes form the event, and which its complement? (3)~Are all outcomes equally likely, and why? (4)~Count, and test the formula on a case small enough to list. (5)~Simulate.
+
+\quickq{Five requests go at random to three servers. Find $\mathrm P(\text{none is idle})$.}
+
+\section{Endless trials and areas}
+
+\keyidea{If events grow or shrink step by step, their probabilities converge. For a uniform random point, probability is a share of area.}
+
+Flip a fair coin forever. ``No head in the first $n$ flips'' has the probability $2^{-n}$, and these events shrink to ``never a head'' as $n$ grows. Do their probabilities shrink to that of ``never''?
+
+\begin{theorem}{Continuity of probability}\label{thm:m10-1cont}\index{continuity!of probability}
+If $A_1\subseteq A_2\subseteq\cdots$, then $\mathrm P(A_1\cup A_2\cup\cdots)=\lim\limits_{n\to\infty}\mathrm P(A_n)$. If $A_1\supseteq A_2\supseteq\cdots$, then $\mathrm P(A_1\cap A_2\cap\cdots)=\lim\limits_{n\to\infty}\mathrm P(A_n)$.
+\end{theorem}
+\begin{proof}
+Let $B_1=A_1$ and $B_n=A_n\setminus A_{n-1}$. These are disjoint and have the same union as the $A_n$. So by rule 2 the probability of the union is the series $\sum\mathrm P(B_n)$, and its partial sums are $\mathrm P(B_1\cup\cdots\cup B_n)=\mathrm P(A_n)$. For falling events take complements.
+\end{proof}
+
+So $\mathrm P(\text{never a head})=0$, and a head comes with probability 1. Every other endless sequence has the probability 0 as well, and yet one of them will happen. In an infinite $\Omega$, probability 0 doesn't mean impossible.
+
+\textbf{Areas.} A point is \term[uniform random point]{uniform} in a region $R$ of the plane if $\mathrm P(\text{it lies in }A)=\frac{\text{area}(A)}{\text{area}(R)}$ for $A\subseteq R$. On an interval take lengths, and in space volumes.
+
+\textbf{Buffon's needle.}\index{Buffon's needle} A needle of length $l$ falls on a floor of boards of width $d\ge l$. How likely is it to lie across a gap? Let $y$ be the distance from the needle's center to the nearest gap and $\theta$ the angle between needle and gaps. We assume that $(\theta,y)$ is uniform in the rectangle $0\le\theta\le\pi$, $0\le y\le\frac d2$. The needle crosses if $y\le\frac l2\sin\theta$ (Figure~\ref{fig:m10-1area}, left). The area under this curve is $\frac l2\int_0^\pi\sin\theta\,d\theta=l$, so the probability is $\frac l{\pi d/2}=\frac{2l}{\pi d}$, or 0.637 for $l=d$. You can measure $\pi$ in this way, but three digits take about a million throws (Chapter~4).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[fig,baseline=(current bounding box.north)]
+\begin{scope}[x=9mm,y=36mm]
+\fill[mbtint]plot[domain=0:3.1416,samples=50,variable=\t](\t,{0.35*sin(\t r)})--cycle;
+\draw[mbgrey](0,0)rectangle(3.1416,0.5);
+\draw[main,line width=1.1pt]plot[domain=0:3.1416,samples=50,variable=\t](\t,{0.35*sin(\t r)});
+\node at(1.57,0.16){crosses};\node[anchor=north,font=\scriptsize]at(0,0){0};\node[anchor=north,font=\scriptsize]at(3.1416,0){$\pi$};\node[anchor=north]at(1.57,-0.01){$\theta$};
+\node[anchor=east,font=\scriptsize]at(0,0.5){$\frac d2$};\node[anchor=east,font=\scriptsize]at(0,0.35){$\frac l2$};\draw(0,0.35)--(0.08,0.35);\node[anchor=east]at(-0.05,0.17){$y$};
+\end{scope}
+\begin{scope}[shift={(5.1,0.55)},scale=1.38]
+\draw[mbmid,line width=0.5pt](213:1)--(206:1)(34:1)--(11:1)(72:1)--(14:1)(273:1)--(0:1)(223:1)--(154:1)(55:1)--(57:1)(134:1)--(138:1)(316:1)--(54:1)(91:1)--(99:1)(58:1)--(103:1)(84:1)--(173:1)(11:1)--(332:1)(247:1)--(242:1)(72:1)--(8:1)(82:1)--(28:1)(131:1)--(112:1)(168:1)--(101:1)(263:1)--(258:1)(58:1)--(86:1)(241:1)--(338:1)(232:1)--(155:1)(351:1)--(2:1)(21:1)--(280:1)(186:1)--(126:1);
+\draw[mbblue,line width=0.7pt](266:1)--(142:1)(320:1)--(173:1)(169:1)--(320:1)(167:1)--(35:1)(132:1)--(337:1)(169:1)--(340:1)(42:1)--(240:1)(104:1)--(242:1)(262:1)--(58:1)(144:1)--(350:1)(147:1)--(16:1)(197:1)--(356:1);
+\draw[mbgrey](0,0)circle(1);\node[anchor=north,align=center]at(0,-1.08){two ends: $\frac13$};\end{scope}
+\begin{scope}[shift={(8.6,0.55)},scale=1.38]
+\draw[mbmid,line width=0.5pt](209:1)--(295:1)(160:1)--(240:1)(311:1)--(12:1)(30:1)--(135:1)(243:1)--(351:1)(350:1)--(77:1)(3:1)--(119:1)(115:1)--(205:1)(265:1)--(306:1)(142:1)--(189:1)(297:1)--(16:1)(291:1)--(46:1)(343:1)--(90:1)(115:1)--(186:1)(72:1)--(184:1)(45:1)--(128:1)(291:1)--(313:1)(190:1)--(254:1);
+\draw[mbblue,line width=0.7pt](217:1)--(6:1)(339:1)--(114:1)(334:1)--(147:1)(168:1)--(318:1)(309:1)--(96:1)(289:1)--(106:1)(46:1)--(211:1)(65:1)--(195:1)(293:1)--(75:1)(30:1)--(197:1)(94:1)--(223:1)(265:1)--(79:1)(119:1)--(295:1)(256:1)--(18:1)(10:1)--(144:1)(358:1)--(146:1)(19:1)--(158:1)(345:1)--(117:1);
+\draw[mbgrey](0,0)circle(1);\node[anchor=north,align=center]at(0,-1.08){distance: $\frac12$};\end{scope}
+\begin{scope}[shift={(12.1,0.55)},scale=1.38]
+\draw[mbmid,line width=0.5pt](26:1)--(53:1)(186:1)--(280:1)(240:1)--(278:1)(20:1)--(66:1)(63:1)--(122:1)(303:1)--(57:1)(156:1)--(215:1)(149:1)--(185:1)(281:1)--(39:1)(334:1)--(82:1)(174:1)--(273:1)(26:1)--(99:1)(126:1)--(194:1)(287:1)--(9:1)(147:1)--(238:1)(181:1)--(218:1)(115:1)--(186:1)(273:1)--(328:1)(341:1)--(96:1)(69:1)--(188:1)(75:1)--(114:1)(193:1)--(268:1)(29:1)--(54:1)(92:1)--(149:1)(186:1)--(232:1)(177:1)--(280:1)(62:1)--(125:1);
+\draw[mbblue,line width=0.7pt](170:1)--(321:1)(311:1)--(96:1)(156:1)--(306:1)(11:1)--(144:1)(328:1)--(94:1)(108:1)--(244:1)(28:1)--(164:1)(156:1)--(298:1)(272:1)--(67:1);
+\draw[mbgrey](0,0)circle(1);\node[anchor=north,align=center]at(0,-1.08){midpoint: $\frac14$};\end{scope}
+\end{tikzpicture}
+\caption{Left: the needle as a point in a rectangle, here $l=0.7d$. Right: 36 chords by each of three methods, with the probability of a long one (dark).}\label{fig:m10-1area}
+\end{figure}
+
+\textbf{One word, three answers.}\index{Bertrand's paradox} Draw a random chord of a circle with radius 1. How likely is it to be longer than the side $\sqrt3$ of the regular triangle inside? That is the case if its distance from the center is less than $\frac12$. There are three ways to draw it. (1)~Its ends are two uniform points on the circle. Turn the first to a corner of the triangle. The second must lie on the middle one of three equal arcs: $\frac13$. (2)~Its distance from the center is uniform in $[0,1]$: $\frac12$. (3)~Its midpoint is uniform in the disk, and it must lie in the disk of radius $\frac12$: $\frac14$. All three are right. ``A random chord'' isn't a model until you say how it is made.
+
+\quickq{A uniform point lies in the unit square, with coordinates $(x,y)$. Find $\mathrm P(x+y\le\frac12)$ and $\mathrm P(x=y)$.}
+
+\section{Conditional probability}
+
+\keyidea{Once you know that $B$ happened, $B$ is the new whole. Split a hard question into cases, and add the cases with their weights.}
+
+On the first page the share of ill among positive people was $\frac{99}{1{,}098}$. The top counts people who are \emph{both} ill and positive, and the bottom counts all who are positive.
+
+\begin{definition}{Conditional probability}\label{def:m10-1cond}
+If $\mathrm P(B)>0$, the \term{conditional probability} of $A$ given $B$ is $\ \displaystyle\mathrm P(A\mid B)=\frac{\mathrm P(A\cap B)}{\mathrm P(B)}$.
+\end{definition}
+
+For fixed $B$ this is a probability on $\Omega$ again and obeys all rules of Section~1.1, but only in its \emph{first} place: $\mathrm P(A^c\mid B)=1-\mathrm P(A\mid B)$, while $\mathrm P(A\mid B^c)$ is a different matter. (For events of probability 0, such as ``the wait is exactly 3 minutes'', see Chapter~3, and Volume~M35, Chapter~5.)
+
+Read as a product, the definition is the \term{multiplication rule}: $\mathrm P(A\cap B)=\mathrm P(B)\,\mathrm P(A\mid B)$, and in the same way $\mathrm P(A\cap B\cap C)=\mathrm P(A)\,\mathrm P(B\mid A)\,\mathrm P(C\mid A\cap B)$. In a tree\index{tree diagram} you multiply along each path. In the birthday product, $1-\frac2{365}$ is the probability that the third birthday is new, given that the first two differ.
+
+\begin{theorem}{Total probability}\label{thm:m10-1total}\index{total probability}
+Let $B_1,B_2,\dots$ (finitely or countably many) be events of which always exactly one happens, all with $\mathrm P(B_i)>0$. Then for every event $A$
+\[\mathrm P(A)=\sum_i\mathrm P(B_i)\,\mathrm P(A\mid B_i).\]
+\end{theorem}
+\begin{proof}
+$A$ is the disjoint union of the parts $A\cap B_i$, and $\mathrm P(A\cap B_i)=\mathrm P(B_i)\,\mathrm P(A\mid B_i)$.
+\end{proof}
+
+\begin{example}{A game that starts again}\label{ex:m10-1craps}\index{craps}\index{first-step equation}
+In the casino game craps you throw two dice. With 7 or 11 you win at once, with 2, 3 or 12 you lose at once. Any other sum $s$ becomes your ``point''. Then you go on until $s$ comes again and you win, or 7 comes and you lose. Which side has the advantage?
+
+Let $w$ be the probability of winning once the point is 4. Split by the \emph{next} throw. It wins with $\frac3{36}$ and loses with $\frac6{36}$. With $\frac{27}{36}$ the game stands where it stood. So $w=\frac3{36}+\frac{27}{36}w$, which gives $w=\frac3{3+6}=\frac13$.
+
+Points 5 and 9 have 4 ways each, so $w=\frac4{10}$, and 6 and 8 have 5, so $\frac5{11}$. So in all
+\[\mathrm P(\text{win})=\tfrac8{36}+2\left(\tfrac3{36}\cdot\tfrac39+\tfrac4{36}\cdot\tfrac4{10}+\tfrac5{36}\cdot\tfrac5{11}\right)=\tfrac{244}{495}\approx0.4929,\]
+and the house wins 50.7\% of the games.
+\end{example}
+
+The equation for $w$ is a \term{first-step argument}, and it replaces an endless series. (The game does end, since $\left(\frac{27}{36}\right)^n\to0$.) With several states it gives a linear system, as in Chapter~5.
+
+\quickq{Ann and Ben throw a die in turn, Ann first. The first six wins. Find $\mathrm P(\text{Ann wins})$.}
+
+\section{Bayes' theorem}
+
+\keyidea{Evidence multiplies the odds. The factor is how much more likely the evidence is if $A$ is true than if it is false.}
+
+The \term{odds} of $A$ are $\frac{\mathrm P(A)}{\mathrm P(A^c)}$. A probability of 0.2 means odds of 1 to 4, and odds $o$ mean the probability $\frac o{1+o}$.
+
+\begin{theorem}{Bayes' theorem}\label{thm:m10-1bayes}\index{Bayes' theorem}\index{prior and posterior}\index{likelihood ratio}
+Let $\mathrm P(E)>0$, and let $B_1,B_2,\dots$ be cases as in Theorem~\ref{thm:m10-1total}. Then
+\[\mathrm P(B_i\mid E)=\frac{\mathrm P(B_i)\,\mathrm P(E\mid B_i)}{\mathrm P(B_1)\,\mathrm P(E\mid B_1)+\mathrm P(B_2)\,\mathrm P(E\mid B_2)+\cdots}.\]
+For the two cases $A$ and $A^c$, if $\mathrm P(E\mid A^c)>0$,
+\[\underbrace{\frac{\mathrm P(A\mid E)}{\mathrm P(A^c\mid E)}}_{\text{posterior odds}}=\underbrace{\frac{\mathrm P(A)}{\mathrm P(A^c)}}_{\text{prior odds}}\cdot\underbrace{\frac{\mathrm P(E\mid A)}{\mathrm P(E\mid A^c)}}_{\text{likelihood ratio}}.\]
+\end{theorem}
+\begin{proof}
+$\mathrm P(B_i\mid E)=\frac{\mathrm P(B_i\cap E)}{\mathrm P(E)}$. The top is $\mathrm P(B_i)\,\mathrm P(E\mid B_i)$, and the bottom is given by total probability. For the odds divide the formulas for $A$ and $A^c$.
+\end{proof}
+
+For the test, the share of ill people who test positive is called its \term{sensitivity}, and the share of healthy people who test negative its \term{specificity}. Here both are 0.99. The likelihood ratio of a positive result is $\frac{0.99}{0.01}=99$. That is strong evidence, but the prior odds are 1 to 999. The posterior odds are 99 to 999, and the probability is $\frac{99}{1098}\approx9.0\%$. The share of ill people before the test, the \term{base rate}, matters as much as the test does. In a clinic where every tenth patient is ill, the odds become $\frac19\cdot99=11$, or 92\%.
+
+\textbf{More evidence.} A positive second test multiplies the odds by 99 again, to $\frac{99^2}{999}\approx9.8$, and the probability is 91\%. This holds if the second result doesn't depend on the first one, \emph{given} your state of health (next section). For many pieces of evidence add logarithms: the log odds start at the prior, and each piece shifts them up or down by its own $\ln\frac{\mathrm P(E\mid A)}{\mathrm P(E\mid A^c)}$. A piece with ratio 1 is worthless, however impressive it looks.
+
+\quickq{What does a negative result do to the odds? And to the probability?}
+
+\section{Independence}
+
+\keyidea{Independent events multiply. Independence is an assumption about the world, and it needs a reason.}
+
+Often news of $B$ changes nothing about $A$: $\mathrm P(A\mid B)=\mathrm P(A)$. Multiplied by $\mathrm P(B)$, this becomes a rule that treats both alike and allows probability 0.
+
+\begin{definition}{Independent events}\label{def:m10-1ind}\index{independent events}\index{conditional independence}
+$A$ and $B$ are \textbf{independent} if $\mathrm P(A\cap B)=\mathrm P(A)\,\mathrm P(B)$. A family of events is independent if the product rule holds for \emph{every} finite choice of different events from it. $A$ and $B$ are \textbf{conditionally independent} given $C$ if $\mathrm P(A\cap B\mid C)=\mathrm P(A\mid C)\,\mathrm P(B\mid C)$.
+\end{definition}
+
+Then $A^c$ and $B$ are independent too, since $\mathrm P(A^c\cap B)=\mathrm P(B)-\mathrm P(A)\,\mathrm P(B)$. Disjoint events are \emph{not} independent unless one has the probability 0. 
+
+\textbf{Pairs aren't enough.}\index{independent events!in pairs only} Flip two fair coins. Let $A$ be ``the first is heads'', $B$ ``the second is heads'', and $C$ ``the two are equal''. Each has the probability $\frac12$, and each two together have $\frac14$, so they are independent in pairs. But all three together are ``two heads'', with $\frac14$, not $\frac18$.
+
+\begin{example}{Two pumps and one cable}\label{ex:m10-1pumps}\index{reliability}
+Parts \emph{in series} must all work, so for independent parts the probabilities multiply. Parts \emph{in parallel} fail only if all fail, so the failure probabilities multiply. A cooling system has two pumps, each of which fails in a year with the probability 0.05. If the failures are independent, both fail with $0.05^2=0.0025$.
+
+But both hang on one cable, which fails with 0.01. The pumps are independent only \emph{given} that the cable is good. By total probability the cooling fails with $0.01\cdot1+0.99\cdot0.0025\approx0.0125$, five times as much. A third pump lowers this to 0.0101 and no further. The shared cable is a \term{common cause}, and it decides.
+\end{example}
+
+The same trap waits in Bayes' theorem. You may multiply likelihood ratios only if the pieces of evidence are independent given $A$ and also given $A^c$. If something in the blood of some healthy people turns the test positive every time, a second positive result is worth far less than 99 (the lab).
+
+\quickq{Two dice, $A$: the first shows 3, $B$: the sum is 7, $C$: the sum is 8. Which pairs are independent?}
+
+\section{How did you learn it?}
+
+\keyidea{Condition on what you saw, and that includes how it came to you. Ask for each case: how likely was I to see exactly this?}
+
+\begin{example}{Three doors, three hosts}\label{ex:m10-1monty}\index{Monty Hall problem}
+In a game show a car stands behind one of three doors, with equal chances. You point at door 1. The host opens door 3, and it is empty. You may now switch to door 2. Should you?
+
+It depends on the host. Let $E$ be ``he opens door 3, and it is empty''. The prior is $\frac13$ for each door, so only the likelihoods $\mathrm P(E\mid\text{car at }i)$ matter. (A host who has a choice between doors 2 and 3 flips a coin.)
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccc@{}}\toprule
+The host & car at 1 & car at 2 & car at 3 & switching wins\\\midrule
+knows, and must open an empty one & $\frac12$ & 1 & 0 & $\frac23$\\
+doesn't know, opens 2 or 3 by chance & $\frac12$ & $\frac12$ & 0 & $\frac12$\\
+opens only if you have the car & $\frac12$ & 0 & 0 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+The last column is $\frac{\text{likelihood at }2}{\text{sum of the row}}$. You saw the same thing each time, but you learned something different.
+\end{example}
+
+\textbf{Two children.} A family has two children, and each is a girl or a boy with equal chances. You hear that at least one is a boy. This leaves BB, BG and GB, equally likely, so the probability of two boys is $\frac13$. Or one of the two, chosen by chance, opens the door, and it is a boy. Now the three cases have the likelihoods $1,\frac12,\frac12$, and it is $\frac12$.
+
+\textbf{The prosecutor's error.}\index{prosecutor's error} A trace at a crime scene matches the suspect, and only one person in a million would match by chance. ``So he is innocent with a probability of one in a million.'' That turns $\mathrm P(\text{match}\mid\text{innocent})$ into $\mathrm P(\text{innocent}\mid\text{match})$. Among 5 million possible culprits about 5 innocent people match too. If nothing else points at him, he is guilty with a probability near $\frac16$. With other evidence the prior odds are better.
+
+\quickq{A fourth host knows where the car is, never shows it, and opens door 3 whenever he can. With what probability does switching win if he opens door 3? And door 2?}
+
+\lab{A crowd in the computer}{\cmd{rng}, \cmd{randi}, \cmd{cumprod}, \cmd{semilogx}}
+
+\cmd{rand(N, 1) < p} gives $N$ answers, 1 with the probability $p$ and 0 otherwise. \cmd{randi(365, 4, 7)} is a 4 by 7 table of random whole numbers from 1 to 365, and \cmd{randperm(n)} shuffles $1,\dots,n$. \cmd{rng(2)} starts the random numbers at a fixed place, so that you can repeat a run. In MATLAB your last digits will still differ from ours. How wrong may they be? A share $p$ counted in $N$ trials has the typical error $\sqrt{p(1-p)/N}$ (Chapter~2), at most 0.0016 for $N=100{,}000$. If you are off by more than three times this size, look for a mistake. In the row 0.001 of the output, $N$ is only the number of positive people, about 11{,}000, and the typical error is 0.003.
+
+\cmd{cumprod} multiplies up a list as \cmd{cumsum} adds it up. \cmd{sort(B, 2)} and \cmd{diff(B, 1, 2)} work along each row, so a shared birthday shows up as a difference 0. \cmd{ill(pos)} keeps the entries of \cmd{ill} where \cmd{pos} is 1. So \cmd{mean(ill(pos))} is $\mathrm P(\text{ill}\mid\text{positive})$: first cut down, then take the share.
+
+\labcode{labs/ch01_test.m}
+\labout{labs/out/ch01_test.txt}
+
+\textbf{Now you.} (a)~Plot the posterior against the prior from $10^{-4}$ to $0.5$ with \cmd{semilogx} (a logarithmic $x$-axis). From which prior on is a positive result more likely right than wrong? (b)~Test everyone twice and keep those with two positive results, once with independent errors, and once with healthy people who repeat a false positive with the probability 0.5. Compare with \cmd{updateodds(0.001, [99 99])}. (c)~Draw 100{,}000 chords by each method, using only the distance from the center, and count the long ones. (d)~Let the first two hosts play 100{,}000 games. For the second, which games must you throw away?
+
+\begin{keepbox}{Odds after each piece of evidence}
+\labcode{labs/updateodds.m}
+\end{keepbox}
+
+\begin{chaptersummary}
+\begin{center}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}L{33mm}L{115mm}@{}}\toprule
+Rules & $\mathrm P(A^c)=1-\mathrm P(A)$; $\ \mathrm P(A\cup B)=\mathrm P(A)+\mathrm P(B)-\mathrm P(A\cap B)$\\
+Equal chances & $|A|/|\Omega|$, or area over area; $\ \mathrm P(\text{no match})\le e^{-k(k-1)/(2n)}$\\
+Given $B$ & $\mathrm P(A\mid B)=\mathrm P(A\cap B)/\mathrm P(B)$; $\ \mathrm P(A)=\sum\mathrm P(B_i)\,\mathrm P(A\mid B_i)$; first step\\
+Bayes & posterior odds = prior odds times likelihood ratio\\
+Independent & every finite choice multiplies; look for a common cause\\
+News & use the likelihood of what you saw, with the way you came to see it\\\bottomrule
+\end{tabular}
+\end{center}
+\end{chaptersummary}
+
+\problems
+\renewcommand{\Needspace}[1]{\mbneed{3\baselineskip}}
+\problemgroup{Check the ideas}
+\begin{problem}
+$A_k$ is ``flight $k$ is late'', $k=1,2,3$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Write ``exactly one is late'' and ``at most two are late'' with $\cup$, $\cap$ and complements.\item Let $\mathrm P(A_1)=0.5$, $\mathrm P(A_2)=0.6$ and $\mathrm P(A_1\cup A_2)=0.8$. Find the probabilities that both are late, exactly one of the two, and neither.\end{mbrow}
+\end{problem}
+\begin{problem}
+Four people are drawn by lot from 8 women and 6 men. Find the probabilities of \begin{mbrow}[itemjoin=\hspace{0.6em}]\item two women and two men,\item at least one man,\item a group with Ann, who is one of the 8.\end{mbrow}
+\end{problem}
+\begin{problem}
+A dart hits a uniform random point of a disk with radius 20~cm. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How likely is it to land within 5~cm of the center?\item How likely is it to land closer to the center than to the edge?\item Use Theorem~\ref{thm:m10-1cont} to show that it hits the exact center with probability 0.\end{mbrow}
+\end{problem}
+\begin{problem}
+Of 400 customers 240 pay by card, 100 buy coffee, and 72 do both. One is chosen at random. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find $\mathrm P(\text{coffee}\mid\text{card})$, $\mathrm P(\text{card}\mid\text{coffee})$ and $\mathrm P(\text{card}\mid\text{no coffee})$.\item How many would do both if the two events were independent?\end{mbrow}
+\end{problem}
+\begin{problem}
+\begin{mbrow}[itemjoin=\hspace{0.6em}]\item A claim has the prior probability 0.2. Three independent pieces of evidence have the likelihood ratios 3, $\frac12$ and 8. Find the posterior probability.\item A claim has the prior 1\%. Which total likelihood ratio brings it to 90\%?\end{mbrow}
+\end{problem}
+\begin{problem}
+$A$ and $B$ are independent with $\mathrm P(A)=0.3$ and $\mathrm P(B)=0.5$. Find $\mathrm P(A\cup B)$, $\mathrm P(A^c\cap B^c)$ and $\mathrm P(A\mid A\cup B)$. Are $A$ and $A\cup B$ independent?
+\end{problem}
+\begin{problem}
+True or false? Give a reason or a counterexample. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item $\mathrm P(A\mid B)+\mathrm P(A\mid B^c)=1$.\item If $\mathrm P(A\mid B)>\mathrm P(A)$, then $\mathrm P(B\mid A)>\mathrm P(B)$.\item An event with probability 1 is independent of every event.\item If $A,B$ are independent and $B,C$ are, then $A,C$ are.\item An event of probability 0 never happens.\end{mbrow}
+\end{problem}
+\problemgroup{Use them}
+\begin{problem}
+A service makes short links from 6 characters, each one of 62 letters and digits, at random. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show for $k$ links and $n$ codes that $1-e^{-k(k-1)/(2n)}\le\mathrm P(\text{two are equal})\le\frac{k(k-1)}{2n}$.\item Which bounds do you get for 100{,}000 links?\item How many characters are enough for a billion links with a risk of at most 1\%?\end{mbrow}
+\end{problem}
+\begin{problem}
+A lab tests 20 substances. A substance without any effect gives a false alarm with the probability $\alpha$. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item No substance has an effect, and the tests are independent. How likely is at least one false alarm with $\alpha=0.05$?\item Which $\alpha$ keeps this below 5\% by the union bound, even if the tests depend on each other?\item How much too careful is this if they are independent?\end{mbrow}
+\end{problem}
+\begin{problem}
+Two trucks arrive at one loading dock at independent uniform times in the same two hours. The first firm's truck needs the dock for 30 minutes, the second firm's for 20. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How likely is it that one of them has to wait?\item One had to wait. How likely is it that this was the second firm's?\end{mbrow}
+\end{problem}
+\begin{problem}
+A suitcase changes planes three times. At the airports $A$, $B$, $C$ it is left behind with the probabilities 0.02, 0.03 and 0.01, if it has come that far. It didn't arrive. Where should the airline look first, and with which probability is it there?
+\end{problem}
+\begin{problem}
+A program flags 90\% of all essays written by a machine and 2\% of those written by students. In a course with 300 essays 10\% are written by a machine. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How likely is it that a flagged essay is machine-made?\item How many students are accused wrongly on average?\item A second program, trained on the same texts, flags the essay too. May you multiply the odds by 45 again?\end{mbrow}
+\end{problem}
+\begin{problem}\index{bridge circuit}
+\begin{minipage}[t]{93mm}\setlength{\parskip}{0.4em}
+Each of the five links in the network works with probability 0.9, independently. How likely is a working path from $S$ to $T$? Split by the state of the link in the middle. What does this link add, compared with the network without it?
+\end{minipage}\hfill\begin{minipage}[t]{46mm}\vspace{-3mm}\centering
+\begin{tikzpicture}[fig,scale=0.75]
+\node[dot](s)at(0,0){};\node[dot](u)at(2,0.8){};\node[dot](v)at(2,-0.8){};\node[dot](t)at(4,0){};
+\draw(s)--(u)--(t)--(v)--(s)(u)--(v);\node[anchor=east]at(s){$S$};\node[anchor=west]at(t){$T$};
+\end{tikzpicture}
+\end{minipage}
+\end{problem}
+\begin{problem}
+In table tennis, from a score of 10:10 on, the players take turns to serve one point each, and whoever is first two points ahead wins the game. Mia wins 60\% of the points when she serves and 45\% when Leo serves, independently. Mia serves first. With what probability does she win? (Look at two points at a time.) Does it matter who serves first?
+\end{problem}
+\begin{problem}
+\index{spam filter}40\% of your mail is spam. Three features of a new mail have the likelihood ratios 4, 5 and 0.1 (spam against no spam). \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Treat them as independent given spam and given no spam, add the log odds, and find the probability of spam.\item The first two features are the words ``click'' and ``here'', and one hardly ever comes without the other. Which result is more honest?\end{mbrow}
+\end{problem}
+\begin{problem}
+A child gets a certain illness only if both parents carry a gene, and then with the probability $\frac14$, independently for each child. Tom is a carrier with $\frac23$, his wife with $\frac1{25}$, independently. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How likely is it that their first child is ill?\item They have three healthy children. How likely is it now that both parents are carriers, and that a fourth child is ill?\end{mbrow}
+\end{problem}
+\begin{problem}
+(Computer.) \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Simulate rooms with $k$ people, and find the smallest $k$ for which \emph{three} share a birthday with a probability above $\frac12$. (In a sorted row compare entries two places apart.)\item How sure can you be of your $k$ with 100{,}000 rooms for each size?\end{mbrow}
+\end{problem}
+\problemgroup{Explore and explain}
+\begin{problem}
+\index{dice!that beat each other}Three fair dice have the faces $A$: 3, 3, 3, 3, 3, 6, $\ B$: 2, 2, 2, 5, 5, 5, $\ C$: 1, 4, 4, 4, 4, 4. The higher number wins. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Find the probabilities that $A$ beats $B$, $B$ beats $C$, and $C$ beats $A$.\item Your friend picks a die, and then you pick one. What do you do?\item (Computer.) Now each die is thrown twice and the sums count. List all cases. What changes?\end{mbrow}
+\end{problem}
+\begin{problem}
+The police compare a trace with a database of 500{,}000 people and find one match, Mr.~K. A random innocent person matches with $\frac1{2{,}000{,}000}$. Suppose that the culprit is one of 3 million people, all equally likely before, and that the database is a part of them. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item How likely is it that Mr.~K left the trace?\item Explain to a judge in four sentences, without formulas, why this isn't 0.9999995.\end{mbrow}
+\end{problem}
+\begin{problem}
+An urn holds 3 red and 2 blue balls. You draw two without putting the first one back. Eva says: ``The first draw is over before the second. So $\mathrm P(\text{first red}\mid\text{second red})=\mathrm P(\text{first red})=\frac35$.'' Find the right value, and explain Eva's error in words.
+\end{problem}
+\problemgroup{Starred problems}
+\begin{starproblem}
+(Nobody's own hat.)\index{matching problem} $n$ people take their $n$ hats back in random order. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Derive $\mathrm P(\text{no match})=\sum_{j=0}^n\frac{(-1)^j}{j!}$ from Property~\ref{prop:m10-1rules}(b), and show that it differs from $\frac1e$ by less than $\frac1{(n+1)!}$.\item Show that exactly $k$ people get their own hat with the probability $\frac1{k!}\sum_{j=0}^{n-k}\frac{(-1)^j}{j!}$. What is the limit for $n\to\infty$?\item Check (b) for $k=n-1$, and explain the result without the formula.\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(How long to look.)\index{sequential test} A coin shows heads with $0.6$ or with $0.4$, both equally likely before. You flip until one of the two has posterior odds of at least 99 to 1, and then you name it. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that you stop as soon as the numbers of heads and tails differ by 12.\item Show that you are wrong with the probability $\frac1{1+1.5^{12}}\approx0.76\%$.\item Prove that you stop with probability 1. (Look at blocks of 24 flips.)\item (Computer.) How many flips does it take on average?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(Infinitely often.)\index{Borel-Cantelli lemmas} Let $A_1,A_2,\dots$ be events and $I$ the event that infinitely many of them happen. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Show that $I$ is the intersection of all $B_m=A_m\cup A_{m+1}\cup\cdots$.\item Show: if $\sum\mathrm P(A_n)$ converges, then $\mathrm P(I)=0$.\item Show: if the $A_n$ are independent and $\sum\mathrm P(A_n)$ diverges, then $\mathrm P(I)=1$. (Use $1-x\le e^{-x}$.)\item Give events with divergent $\sum\mathrm P(A_n)$ and $\mathrm P(I)=\frac12$.\item Day $n$ has a power cut with the probability $\frac1n$, or with $\frac1{n^2}$, independently of the other days. What happens in the long run?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(The needle on tiles.)\index{Buffon's needle!on tiles} A needle of length $l$ falls on a floor of square tiles with sides $d\ge l$. Its center is uniform in a tile, and its angle $\theta$ to one direction of the gaps is uniform in $[0,\frac\pi2]$, independent of the center. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item For a fixed $\theta$, in which part of the tile must the center lie so that the needle crosses no gap?\item Show that it crosses at least one gap with the probability $\frac{4ld-l^2}{\pi d^2}$.\item Are ``it crosses a gap of the first direction'' and ``of the second direction'' independent?\end{mbrow}
+\end{starproblem}
+\begin{starproblem}
+(An urn that learns.)\index{Polya's urn@P\'olya's urn} An urn holds one red and one blue ball. Draw a ball, put it back with one more of the same color, and go on. \begin{mbrow}[itemjoin=\hspace{0.6em}]\item Compare the probabilities of the orders red, red, blue and blue, red, red.\item Show that a given order of $n$ draws with $k$ reds has the probability $\frac{k!\,(n-k)!}{(n+1)!}$.\item Show that the number of reds in $n$ draws is equally likely to be $0,1,\dots,n$.\item You saw $k$ reds in $n$ draws. How likely is a red one next?\item Show that $\int_0^1p^k(1-p)^{n-k}\,dp$ equals the number in (b), and say what this means for a coin whose probability of heads was picked uniformly from $[0,1]$.\end{mbrow}
+\end{starproblem}
+\endgroup
+\countproblems
